@@ -1,0 +1,252 @@
+'use client';
+
+import { useAnalytics } from '@/hooks/api/use-analytics';
+import { useAttendance } from '@/hooks/api/use-attendance';
+import { useResults } from '@/hooks/api/use-results';
+import { useGamification } from '@/hooks/api/use-gamification';
+import { NexusStatsHeader } from '@/modules/student/components/nexus-stats-header';
+import { 
+  BarChart3, 
+  TrendingUp, 
+  Calendar, 
+  Target, 
+  Award, 
+  Activity,
+  FileText
+} from 'lucide-react';
+import { 
+  AreaChart, 
+  Area, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip, 
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell
+} from 'recharts';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
+
+export default function ReportsPage() {
+  const { pulse, isLoading: isPulseLoading } = useAnalytics();
+  const { summary, isLoading: isAttendanceLoading } = useAttendance();
+  const { syndicate, isLoading: isGamificationLoading } = useGamification();
+  const { results: allResults, isLoading: isResultsLoading } = useResults();
+
+  const isLoading = isPulseLoading || isAttendanceLoading || isResultsLoading || isGamificationLoading;
+
+  if (isLoading) {
+    return (
+      <div className="space-y-12 p-4">
+        <div className="h-48 w-full bg-white/5 rounded-[2.5rem] animate-pulse" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+           {[1,2,3].map(i => <Skeleton key={i} className="h-32 rounded-3xl bg-white/5" />)}
+        </div>
+        <div className="h-80 w-full bg-white/5 rounded-[3rem] animate-pulse" />
+      </div>
+    );
+  }
+
+  // Attendance Data for Pie
+  const attendanceData = [
+    { name: 'Present', value: summary?.present || 0, color: '#10b981' },
+    { name: 'Absent', value: (summary?.total || 0) - (summary?.present || 0), color: '#ef4444' },
+  ];
+
+  return (
+    <div className="space-y-12 pb-20 animate-in fade-in duration-1000">
+      
+      {/* 1. Tactical Intelligence Header - REUSED COMPONENT */}
+      <NexusStatsHeader profile={syndicate} isLoading={isLoading} />
+
+      {/* Primary KPI Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-emerald-500/20 transition-all shadow-xl">
+            <div className="absolute top-0 right-0 p-8 -m-4 bg-emerald-500/5 blur-2xl rounded-full" />
+            <div className="flex items-center justify-between relative z-10">
+               <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                  <Activity className="h-6 w-6 text-emerald-500" />
+               </div>
+               <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">VITAL</Badge>
+            </div>
+            <div className="space-y-1 relative z-10">
+               <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Attendance Status</span>
+               <p className="text-3xl font-black italic text-white flex items-baseline gap-2">
+                  {summary?.percentage || 0}<span className="text-xs font-bold text-emerald-500">%</span>
+               </p>
+            </div>
+         </div>
+
+         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-blue-500/20 transition-all shadow-xl">
+            <div className="absolute top-0 right-0 p-8 -m-4 bg-blue-500/5 blur-2xl rounded-full" />
+            <div className="flex items-center justify-between relative z-10">
+               <div className="h-12 w-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+                  <Target className="h-6 w-6 text-blue-500" />
+               </div>
+               <Badge className="bg-blue-500/10 text-blue-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">STABLE</Badge>
+            </div>
+            <div className="space-y-1 relative z-10">
+               <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Missions Completed</span>
+               <p className="text-3xl font-black italic text-white">
+                  {pulse?.totalAssessments || 0}<span className="text-xs font-bold text-blue-400"> Cycles</span>
+               </p>
+            </div>
+         </div>
+
+         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-purple-500/20 transition-all shadow-xl">
+            <div className="absolute top-0 right-0 p-8 -m-4 bg-purple-500/5 blur-2xl rounded-full" />
+            <div className="flex items-center justify-between relative z-10">
+               <div className="h-12 w-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
+                  <Award className="h-6 w-6 text-purple-400" />
+               </div>
+               <Badge className="bg-purple-500/10 text-purple-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">ELITE</Badge>
+            </div>
+            <div className="space-y-1 relative z-10">
+               <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Certifications</span>
+               <p className="text-3xl font-black italic text-white">{(allResults || []).length || 0}</p>
+            </div>
+         </div>
+
+         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-orange-500/20 transition-all shadow-xl">
+            <div className="absolute top-0 right-0 p-8 -m-4 bg-orange-500/5 blur-2xl rounded-full" />
+            <div className="flex items-center justify-between relative z-10">
+               <div className="h-12 w-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                  <TrendingUp className="h-6 w-6 text-orange-500" />
+               </div>
+               <Badge className="bg-orange-500/10 text-orange-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">POSITIVE</Badge>
+            </div>
+            <div className="space-y-1 relative z-10">
+               <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Mastery Index</span>
+               <p className="text-3xl font-black italic text-white">{pulse?.mastery || '0.0'}<span className="text-xs font-bold text-orange-400">%</span></p>
+            </div>
+         </div>
+      </div>
+
+      {/* Visualization Matrix */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+         <div className="lg:col-span-8 p-10 lg:p-12 rounded-[3.5rem] bg-[#050505] border border-white/5 relative overflow-hidden group shadow-2xl">
+            <div className="relative z-10 space-y-8 h-full flex flex-col">
+               <div className="flex items-center justify-between">
+                  <div className="space-y-1">
+                     <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Mark <span className="text-blue-500">Telemetry</span></h2>
+                     <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Chronological Performance Mapping</p>
+                  </div>
+                  <Calendar className="h-6 w-6 text-white/5" />
+               </div>
+
+               <div className="flex-1 w-full min-h-[300px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                     <AreaChart data={pulse?.trend || []}>
+                        <defs>
+                           <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3}/>
+                              <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                           </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#ffffff05" />
+                        <XAxis dataKey="name" stroke="#ffffff20" fontSize={10} tickLine={false} axisLine={false} />
+                        <YAxis stroke="#ffffff20" fontSize={10} tickLine={false} axisLine={false} />
+                        <Tooltip 
+                           contentStyle={{ backgroundColor: '#000', border: '1px solid #ffffff10', borderRadius: '16px', fontSize: '10px' }}
+                           itemStyle={{ color: '#3b82f6', fontWeight: 'bold' }}
+                        />
+                        <Area type="monotone" dataKey="score" stroke="#3b82f6" strokeWidth={4} fill="url(#colorScore)" />
+                     </AreaChart>
+                  </ResponsiveContainer>
+               </div>
+            </div>
+         </div>
+
+         <div className="lg:col-span-4 p-10 lg:p-12 rounded-[3.5rem] bg-[#050505] border border-white/5 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
+            <div className="relative z-10 w-full space-y-8">
+               <div className="space-y-1">
+                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Engagement <span className="text-emerald-500">Pulse</span></h2>
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Present vs Absent Logic</p>
+               </div>
+
+               <div className="h-48 w-full relative">
+                  <ResponsiveContainer width="100%" height="100%">
+                     <PieChart>
+                        <Pie data={attendanceData} cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={8} dataKey="value">
+                           {attendanceData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.color} stroke="none" />
+                           ))}
+                        </Pie>
+                     </PieChart>
+                  </ResponsiveContainer>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                     <span className="text-3xl font-black text-white italic leading-none">{summary?.percentage || 100}%</span>
+                     <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500 mt-1">OPERATIONAL</span>
+                  </div>
+               </div>
+
+               <div className="grid grid-cols-2 gap-4">
+                  <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+                     <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500/60">Sessions Present</span>
+                     <p className="text-xl font-black text-white">{summary?.present || 0}</p>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+                     <span className="text-[8px] font-black uppercase tracking-widest text-red-500/60">Sessions Absent</span>
+                     <p className="text-xl font-black text-white">{(summary?.total || 0) - (summary?.present || 0)}</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      {/* Detailed Diagnostic Table */}
+      <section className="space-y-8">
+         <div className="flex items-center gap-4 px-4">
+            <div className="h-10 w-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+               <FileText className="h-5 w-5 text-orange-500" />
+            </div>
+            <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Operational <span className="text-orange-500">History</span></h2>
+         </div>
+
+         <div className="overflow-hidden rounded-[2.5rem] border border-white/5 bg-black/20 shadow-2xl">
+            <table className="w-full text-left border-collapse">
+               <thead>
+                  <tr className="bg-white/5">
+                     <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40">Identification</th>
+                     <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40">Status</th>
+                     <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Score</th>
+                     <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Verification Date</th>
+                  </tr>
+               </thead>
+               <tbody className="divide-y divide-white/5">
+                  {(pulse?.trend || []).map((assessment, idx) => (
+                    <tr key={idx} className="group hover:bg-white/[0.02] transition-colors">
+                       <td className="p-6">
+                          <span className="text-sm font-black uppercase italic tracking-tight text-white group-hover:text-blue-400 transition-colors">
+                             {assessment.name}
+                          </span>
+                       </td>
+                       <td className="p-6">
+                          <Badge className={cn(
+                             "border-none text-[8px] font-black uppercase tracking-widest px-3 py-1",
+                             assessment.passed ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                          )}>
+                             {assessment.passed ? 'OPTIMAL' : 'BELOW THRESHOLD'}
+                          </Badge>
+                       </td>
+                       <td className="p-6 text-center">
+                          <span className="text-lg font-black italic text-white/80">{assessment.score}</span>
+                       </td>
+                       <td className="p-6 text-center">
+                          <span className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest">
+                             {new Date(assessment.date).toLocaleDateString()}
+                          </span>
+                       </td>
+                    </tr>
+                  ))}
+               </tbody>
+            </table>
+         </div>
+      </section>
+
+    </div>
+  );
+}

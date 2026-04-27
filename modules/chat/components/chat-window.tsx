@@ -1,0 +1,750 @@
+'use client';
+
+import { useState, useRef, useEffect } from 'react';
+import { useChat } from '@/hooks/api/use-chat';
+import { useSession } from '@/hooks/api/use-session';
+import { ChatMessage, Conversation } from '@/types/chat';
+import { cn } from '@/lib/utils';
+import { 
+  Send, 
+  Smile, 
+  Paperclip, 
+  ShieldCheck,
+  Zap,
+  MoreVertical,
+  Loader2,
+  FileIcon,
+  ExternalLink,
+  Mic,
+  Square,
+  Play,
+  Pause
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import api from '@/lib/api-client';
+import { useToast } from '@/hooks/use-toast';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+import { ChatRestrictionModal } from './chat-restriction-modal';
+import { ShieldX } from 'lucide-react';
+
+interface ChatWindowProps {
+  conversation: Conversation;
+}
+
+export const ChatWindow = ({ conversation }: ChatWindowProps) => {
+  const { user } = useSession();
+  const [inputText, setInputText] = useState('');
+  const [isUploading, setIsUploading] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingDuration, setRecordingDuration] = useState(0);
+  const [showEmojis, setShowEmojis] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const recordingTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const { toast } = useToast();
+  const { messages, participants, typingUsers, sendMessage, sendTyping, isConnected } = useChat(conversation.id);
+  
+  // Mention Logic
+  const [mentionSearch, setMentionSearch] = useState<string | null>(null);
+  const [mentionIndex, setMentionIndex] = useState<number>(-1);
+  const [selectedMentionIndex, setSelectedMentionIndex] = useState(0);
+  const mentionDropdownRef = useRef<HTMLDivElement>(null);
+
+  const filteredParticipants = mentionSearch !== null
+    ? participants.filter((p: any) => 
+        p.fullName.toLowerCase().includes(mentionSearch.toLowerCase()) && 
+        p._id !== user?.id
+      )
+    : [];
+
+  // Restriction UI State
+  const [restrictionTarget, setRestrictionTarget] = useState<{ id: string; name: string } | null>(null);
+  const [remainingTime, setRemainingTime] = useState<string>('');
+
+  const isAdminOrTeacher = user?.role === 'admin' || user?.role === 'teacher';
+  
+  // Dynamic Restriction Check
+  const isRestricted = !!(user?.isChatRestricted && 
+                      user.chatRestrictedUntil && 
+                      new Date(user.chatRestrictedUntil) > new Date());
+
+  useEffect(() => {
+    if (!isRestricted) return;
+
+    const updateCountdown = () => {
+      const now = new Date().getTime();
+      const until = new Date(user!.chatRestrictedUntil!).getTime();
+      const diff = until - now;
+
+      if (diff <= 0) {
+        setRemainingTime('Expiring...');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      let parts = [];
+      if (days > 0) parts.push(`${days}d`);
+      if (hours > 0) parts.push(`${hours}h`);
+      if (minutes > 0) parts.push(`${minutes}m`);
+      if (seconds > 0 && days === 0) parts.push(`${seconds}s`);
+
+      setRemainingTime(parts.join(' ') || 'Seconds remaining');
+    };
+
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000);
+    return () => clearInterval(interval);
+  }, [isRestricted, user?.chatRestrictedUntil]);
+
+  const restrictionInfo = isRestricted ? {
+    until: user!.chatRestrictedUntil 
+      ? new Date(user!.chatRestrictedUntil).getTime() > Date.now() + 90 * 365 * 24 * 60 * 60 * 1000 
+        ? 'Permanent' 
+        : new Date(user!.chatRestrictedUntil).toLocaleString()
+      : 'Active',
+    remaining: remainingTime,
+    reason: user!.chatRestrictionReason || 'Administrative modulation'
+  } : null;
+
+  const commonEmojis = ['😊', '😂', '🔥', '🔥', '👍', '❤️', '🙌', '💯', '🚀', '💡', '✅', '❌'];
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+  const startRecording = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = mediaRecorder;
+      audioChunksRef.current = [];
+
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          audioChunksRef.current.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = async () => {
+        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
+        const file = new File([audioBlob], `voice_${Date.now()}.webm`, { type: 'audio/webm' });
+        
+        try {
+          setIsUploading(true);
+          const formData = new FormData();
+          formData.append('file', file);
+
+          const { data } = await api.post('/upload', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }
+          });
+
+          sendMessage('Voice Message', 'voice', data.url);
+          setIsUploading(false);
+        } catch (error) {
+          toast({ variant: "destructive", title: "Transmission Failed", description: "Could not send voice data." });
+          setIsUploading(false);
+        }
+
+        stream.getTracks().forEach(track => track.stop());
+      };
+
+      mediaRecorder.start();
+      setIsRecording(true);
+      setRecordingDuration(0);
+      recordingTimerRef.current = setInterval(() => {
+        setRecordingDuration(prev => prev + 1);
+      }, 1000);
+    } catch (err) {
+      toast({ variant: "destructive", title: "Mic Access Denied", description: "Please enable microphone permissions." });
+    }
+  };
+
+  const stopRecording = () => {
+    if (mediaRecorderRef.current && isRecording) {
+      mediaRecorderRef.current.stop();
+      setIsRecording(false);
+      if (recordingTimerRef.current) clearInterval(recordingTimerRef.current);
+    }
+  };
+
+  const formatDuration = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const handleSend = () => {
+    if (!inputText.trim()) return;
+    
+    // Extract mention IDs from participants by matching @FullName
+    const mentionIds: string[] = [];
+    participants.forEach((p: any) => {
+      if (inputText.includes(`@${p.fullName}`)) {
+        mentionIds.push(p._id);
+      }
+    });
+
+    sendMessage(inputText, 'text', undefined, mentionIds);
+    setInputText('');
+    sendTyping(false);
+    setMentionSearch(null);
+  };
+
+  const selectMention = (participant: any) => {
+    if (mentionIndex === -1) return;
+    
+    const before = inputText.substring(0, mentionIndex);
+    const after = inputText.substring(mentionIndex + (mentionSearch?.length || 0) + 1);
+    
+    // We use a specific format for mentions: @[FullName](userId)
+    const mentionText = ` @${participant.fullName} `;
+    setInputText(before + mentionText + after);
+    setMentionSearch(null);
+    setMentionIndex(-1);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const value = e.target.value;
+    setInputText(value);
+    
+    const cursorPosition = e.target.selectionStart;
+    const lastAt = value.lastIndexOf('@', cursorPosition - 1);
+    
+    if (lastAt !== -1) {
+      const textAfterAt = value.substring(lastAt + 1, cursorPosition);
+      // Check if there's a space between @ and cursor
+      if (!textAfterAt.includes(' ')) {
+        setMentionSearch(textAfterAt);
+        setMentionIndex(lastAt);
+        setSelectedMentionIndex(0);
+      } else {
+        setMentionSearch(null);
+      }
+    } else {
+      setMentionSearch(null);
+    }
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setIsUploading(true);
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const { data } = await api.post('/upload', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+
+      const fileUrl = data.url;
+      const type = file.type.startsWith('image/') ? 'image' : 'file';
+      
+      sendMessage(file.name, type, fileUrl);
+      setIsUploading(false);
+      
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    } catch (error) {
+      console.error('File upload failed:', error);
+      setIsUploading(false);
+      toast({
+        variant: "destructive",
+        title: "Link Failed",
+        description: "Failed to transmit asset through the matrix."
+      });
+    }
+  };
+
+  const handleToggleRestriction = async (userId: string, currentStatus: boolean) => {
+    try {
+      await api.patch(`/user/${userId}/chat-restriction`);
+      toast({
+        title: currentStatus ? "Access Restored" : "Access Modulated",
+        description: currentStatus ? "User communications normalized." : "User has been restricted from the matrix.",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Protocol Failure",
+        description: "Could not execute modulation command."
+      });
+    }
+  };
+
+  const addEmoji = (emoji: string) => {
+    setInputText(prev => prev + emoji);
+    setShowEmojis(false);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (mentionSearch !== null && filteredParticipants.length > 0) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSelectedMentionIndex(prev => (prev + 1) % filteredParticipants.length);
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSelectedMentionIndex(prev => (prev - 1 + filteredParticipants.length) % filteredParticipants.length);
+        return;
+      }
+      if (e.key === 'Enter' || e.key === 'Tab') {
+        e.preventDefault();
+        selectMention(filteredParticipants[selectedMentionIndex]);
+        return;
+      }
+      if (e.key === 'Escape') {
+        setMentionSearch(null);
+        return;
+      }
+    }
+
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    } else {
+      sendTyping(true);
+    }
+  };
+
+  const renderMessageContent = (content: string, isMe: boolean) => {
+    // Simple regex to match @Name or @Full Name
+    const mentionRegex = /(@[\w\s]+?)(?=\s|$)/g;
+    const parts = content.split(mentionRegex);
+    
+    return (
+      <p className="text-xs font-bold leading-relaxed whitespace-pre-wrap">
+        {parts.map((part, i) => {
+          if (part && part.startsWith('@')) {
+            return (
+              <span 
+                key={i} 
+                className={cn(
+                  "px-1.5 py-0.5 rounded-md font-black italic",
+                  isMe ? "bg-black/20 text-black" : "bg-emerald-500/10 text-emerald-500"
+                )}
+              >
+                {part}
+              </span>
+            );
+          }
+          return part;
+        })}
+      </p>
+    );
+  };
+
+  return (
+    <div className="flex-1 flex flex-col bg-[#050505] relative overflow-hidden">
+      {/* HUD Background Decoration */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
+         <div className="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
+      </div>
+
+      {/* Channel Header */}
+      <div className="h-16 md:h-20 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-black/40 backdrop-blur-3xl z-10 shrink-0">
+        <div className="flex items-center gap-3 md:gap-4 min-w-0">
+          <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+            <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-emerald-500" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <span className="text-xs md:text-sm font-black uppercase italic tracking-widest truncate">{conversation.name}</span>
+            <div className="flex items-center gap-1.5 md:gap-2 mt-0.5 md:mt-1">
+               <div className={cn("h-1 w-1 md:h-1.5 md:w-1.5 rounded-full", isConnected ? "bg-emerald-500 animate-pulse" : "bg-red-500")} />
+               <span className="text-[7px] md:text-[9px] font-black tracking-[0.2em] text-muted-foreground uppercase">
+                 {isConnected ? 'Stable' : 'Offline'}
+               </span>
+            </div>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-2 md:gap-4">
+           <div className="hidden xs:flex -space-x-3">
+              {[1,2,3].map(i => (
+                <div key={i} className="h-6 w-6 md:h-8 md:w-8 rounded-full bg-white/5 border-2 border-black flex items-center justify-center text-[8px] md:text-[10px] font-black">
+                   {i}
+                </div>
+              ))}
+           </div>
+           <Button variant="ghost" size="icon" className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground hover:text-white">
+              <MoreVertical className="h-4 w-4 md:h-5 md:w-5" />
+           </Button>
+        </div>
+      </div>
+
+      {/* Message Matrix */}
+      <div 
+        ref={scrollRef}
+        className="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 no-scrollbar z-10"
+      >
+        {messages.map((msg, index) => {
+          const isMe = msg.sender?._id === user?.id;
+          const senderAvatar = msg.sender.avatarUrl;
+          
+          return (
+            <div 
+              key={msg._id || index}
+              className={cn(
+                "flex gap-4 animate-in fade-in duration-500 slide-in-from-bottom-2",
+                isMe ? "flex-row-reverse" : "flex-row"
+              )}
+            >
+              {/* Profile Avatar */}
+              <div className="shrink-0 mt-0.5 md:mt-1">
+                <div className={cn(
+                  "h-8 w-8 md:h-10 md:w-10 rounded-xl md:rounded-2xl overflow-hidden border-2 transition-all",
+                  isMe ? "border-emerald-500/20 shadow-lg shadow-emerald-500/5" : "border-white/5 bg-white/5"
+                )}>
+                  {senderAvatar ? (
+                    <img src={senderAvatar} alt="" className="h-full w-full object-cover" />
+                  ) : (
+                    <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-white/10 to-transparent">
+                       <span className="text-[8px] md:text-[10px] font-black uppercase text-white/40">{msg.sender?.fullName?.charAt(0)}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className={cn(
+                "flex flex-col max-w-[85%] md:max-w-[70%]",
+                isMe ? "items-end" : "items-start"
+              )}>
+                <div className="flex items-center gap-2 mb-2">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger className={cn(
+                      "text-[9px] font-black uppercase tracking-widest transition-colors outline-none",
+                      isMe ? "text-emerald-500/80" : "text-muted-foreground/60",
+                      (isAdminOrTeacher || (user?.role === 'student' && conversation.type === 'DIRECT')) && !isMe && "hover:text-red-500 cursor-pointer"
+                    )}>
+                      {msg.sender?.fullName}
+                    </DropdownMenuTrigger>
+                    {((isAdminOrTeacher) || (user?.role === 'student' && conversation.type === 'DIRECT')) && !isMe && (
+                      <DropdownMenuContent className="bg-black border-white/10 rounded-2xl">
+                        {/* Security Protocol: Teachers only see modulation options for Students */}
+                        {(user?.role === 'admin' || (user?.role === 'teacher' && msg.sender?.role === 'student')) ? (
+                          <DropdownMenuItem 
+                            onClick={() => setRestrictionTarget({ id: msg.sender!._id, name: msg.sender!.fullName })}
+                            className="text-[10px] font-black uppercase tracking-widest text-red-500 gap-2 cursor-pointer focus:bg-red-500/10 focus:text-red-500"
+                          >
+                            <ShieldX className="h-3 w-3" /> Restrict User (Modulation)
+                          </DropdownMenuItem>
+                        ) : (
+                          <DropdownMenuItem 
+                            onClick={async () => {
+                              try {
+                                await api.post(`/chat/talk-requests/peer-restrict/${msg.sender!._id}`);
+                                toast({
+                                  title: "Protocol Restricted",
+                                  description: "This entity has been restricted from your matrix. Automated moderation is in effect.",
+                                });
+                              } catch (error: any) {
+                                toast({
+                                  variant: "destructive",
+                                  title: "Protocol Failure",
+                                  description: error.response?.data?.message || "Could not execute restriction."
+                                });
+                              }
+                            }}
+                            className="text-[10px] font-black uppercase tracking-widest text-red-500 gap-2 cursor-pointer focus:bg-red-500/10 focus:text-red-500"
+                          >
+                            <ShieldX className="h-3 w-3" /> Restrict Peer
+                          </DropdownMenuItem>
+                        )}
+                      </DropdownMenuContent>
+                    )}
+                  </DropdownMenu>
+                  <span className="text-[8px] font-bold text-muted-foreground/40 uppercase">
+                    {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                </div>
+              
+              <div className={cn(
+                "px-4 md:px-6 py-3 md:py-4 rounded-2xl md:rounded-[1.5rem] relative group",
+                isMe 
+                  ? "bg-emerald-500 text-black rounded-tr-none shadow-xl shadow-emerald-500/10" 
+                  : "bg-white/5 border border-white/10 rounded-tl-none"
+              )}>
+                 {msg.type === 'text' || !msg.type ? (
+                    renderMessageContent(msg.content, isMe)
+                 ) : msg.type === 'image' ? (
+                   <div className="space-y-2">
+                     <img 
+                       src={msg.fileUrl} 
+                       alt={msg.content} 
+                       className="max-w-full rounded-xl border border-white/10 hover:opacity-90 transition-opacity cursor-pointer"
+                       onClick={() => window.open(msg.fileUrl, '_blank')}
+                     />
+                     <p className="text-[10px] font-bold opacity-60 italic">{msg.content}</p>
+                   </div>
+                 ) : msg.type === 'voice' ? (
+                    <div className="flex items-center gap-4 py-2 min-w-[200px]">
+                       <div className="h-10 w-10 rounded-full bg-black/20 flex items-center justify-center border border-white/10 shrink-0">
+                          <Mic className={cn("h-4 w-4", isMe ? "text-black" : "text-emerald-500")} />
+                       </div>
+                       <audio 
+                          src={msg.fileUrl} 
+                          controls 
+                          className="h-10 brightness-90 contrast-125 filter invert scale-90 origin-left"
+                       />
+                    </div>
+                 ) : (
+                    <div 
+                      className="flex items-center gap-3 p-3 bg-black/40 rounded-xl border border-white/5 hover:border-emerald-500/30 transition-all cursor-pointer group/file"
+                      onClick={() => window.open(msg.fileUrl, '_blank')}
+                    >
+                      <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                        <FileIcon className="h-5 w-5 text-emerald-500" />
+                      </div>
+                      <div className="flex-1 overflow-hidden">
+                        <p className="text-[11px] font-bold truncate">{msg.content}</p>
+                        <div className="flex items-center gap-1 opacity-40">
+                           <ExternalLink className="h-3 w-3" />
+                           <span className="text-[9px] font-black uppercase">Open Protocol</span>
+                        </div>
+                      </div>
+                    </div>
+                 )}
+                 
+                 {/* Reaction Placeholder */}
+                 <div className={cn(
+                   "absolute -bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity",
+                   isMe ? "right-2" : "left-2"
+                 )}>
+                    <div className="bg-black border border-white/10 rounded-full px-2 py-0.5 flex items-center gap-1">
+                       <Zap className="h-3 w-3 text-emerald-500" />
+                    </div>
+                 </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+        
+        {typingUsers.length > 0 && (
+          <div className="flex items-center gap-2 animate-in fade-in slide-in-from-left-4">
+             <div className="flex gap-1 h-4 items-center">
+                <span className="h-1 w-1 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                <span className="h-1 w-1 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '200ms' }} />
+                <span className="h-1 w-1 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '400ms' }} />
+             </div>
+             <span className="text-[9px] font-black uppercase tracking-widest text-emerald-500/60 lowercase italic">
+               {typingUsers.join(', ')} typing...
+             </span>
+          </div>
+        )}
+      </div>
+
+      {/* Input Terminal */}
+      <div className="p-8 pt-4 z-10 relative">
+        {/* Mention Dropdown */}
+        {mentionSearch !== null && filteredParticipants.length > 0 && (
+          <div 
+            ref={mentionDropdownRef}
+            className="absolute bottom-full left-8 mb-4 w-64 bg-black border border-white/10 backdrop-blur-3xl rounded-[1.5rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50 overflow-hidden"
+          >
+             <div className="p-3 border-b border-white/5 bg-white/[0.02]">
+                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Mention Personnel</span>
+             </div>
+             <ScrollArea className="max-h-60">
+                {filteredParticipants.map((p: any, i: number) => (
+                   <button
+                     key={p._id}
+                     onClick={() => selectMention(p)}
+                     onMouseEnter={() => setSelectedMentionIndex(i)}
+                     className={cn(
+                       "w-full flex items-center gap-3 px-4 py-3 transition-all text-left",
+                       selectedMentionIndex === i ? "bg-emerald-500 text-black" : "hover:bg-white/5"
+                     )}
+                   >
+                      <div className={cn(
+                        "h-8 w-8 rounded-xl overflow-hidden border",
+                        selectedMentionIndex === i ? "border-black/20" : "border-white/10"
+                      )}>
+                         {p.avatarUrl ? (
+                            <img src={p.avatarUrl} alt="" className="h-full w-full object-cover" />
+                         ) : (
+                            <div className="h-full w-full flex items-center justify-center bg-white/10">
+                               <span className="text-[10px] font-black uppercase">{p.fullName.charAt(0)}</span>
+                            </div>
+                         )}
+                      </div>
+                      <div className="flex flex-col overflow-hidden">
+                         <span className="text-xs font-bold truncate leading-none mb-1">{p.fullName}</span>
+                         <span className={cn(
+                           "text-[8px] font-black uppercase tracking-widest opacity-60",
+                           selectedMentionIndex === i ? "text-black" : "text-muted-foreground"
+                         )}>{p.role}</span>
+                      </div>
+                   </button>
+                ))}
+             </ScrollArea>
+          </div>
+        )}
+
+        {showEmojis && (
+          <div className="absolute bottom-full left-8 mb-4 p-4 bg-black border border-white/10 backdrop-blur-3xl rounded-[2rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50">
+             <div className="flex justify-between items-center mb-3 px-2">
+                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Select Reaction</span>
+                <button 
+                  onClick={() => setShowEmojis(false)}
+                  className="h-5 w-5 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
+                >
+                   <ShieldX className="h-3 w-3 text-red-500/60" />
+                </button>
+             </div>
+             <div className="grid grid-cols-6 gap-2">
+             {commonEmojis.map(emoji => (
+               <button 
+                key={emoji}
+                onClick={() => addEmoji(emoji)}
+                className="h-10 w-10 flex items-center justify-center text-xl hover:bg-white/5 rounded-xl transition-all"
+               >
+                 {emoji}
+               </button>
+             ))}
+           </div>
+        </div>
+        )}
+
+        <div className={cn(
+          "p-2 rounded-[2rem] bg-white/[0.03] border backdrop-blur-xl flex items-center gap-2 shadow-2xl transition-all",
+          isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-white/10",
+          isRecording && "border-emerald-500/50 bg-emerald-500/5"
+        )}>
+          <input type="file" hidden ref={fileInputRef} onChange={handleFileUpload} />
+          
+          {!isRecording ? (
+            <>
+              <div className="flex items-center gap-1 md:gap-2">
+                 <Button 
+                   variant="ghost" 
+                   size="icon" 
+                   disabled={isUploading || isRestricted}
+                   className="h-10 w-10 md:h-12 md:w-12 rounded-full text-muted-foreground hover:bg-white/5"
+                   onClick={() => fileInputRef.current?.click()}
+                 >
+                   {isUploading ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin text-emerald-500" /> : <Paperclip className="h-4 w-4 md:h-5 md:w-5" />}
+                 </Button>
+                 
+                 <Button 
+                   variant="ghost" 
+                   size="icon" 
+                   disabled={isRestricted}
+                   onClick={() => setShowEmojis(!showEmojis)}
+                   className={cn("hidden xs:flex h-10 w-10 md:h-12 md:w-12 rounded-full transition-all", showEmojis ? "bg-emerald-500/10 text-emerald-500" : "text-muted-foreground hover:bg-white/5")}
+                 >
+                   <Smile className="h-4 w-4 md:h-5 md:w-5" />
+                 </Button>
+              </div>
+              
+              <textarea 
+                rows={1}
+                readOnly={isRestricted}
+                placeholder={isRestricted ? "SUSPENDED" : "Type message..."}
+                className="flex-1 bg-transparent border-none outline-none resize-none py-2 md:py-3 px-2 md:px-4 text-[13px] md:text-sm font-bold placeholder:text-muted-foreground/30 no-scrollbar max-h-32 min-w-0"
+                value={inputText}
+                onChange={handleInputChange}
+                onKeyDown={handleKeyDown}
+              />
+
+              <div className="flex items-center gap-1 md:gap-2">
+                 {!inputText.trim() && (
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      disabled={isRestricted}
+                      onClick={startRecording}
+                      className="h-10 w-10 md:h-12 md:w-12 rounded-full text-muted-foreground hover:bg-white/5 disabled:opacity-30"
+                    >
+                      <Mic className="h-4 w-4 md:h-5 md:w-5" />
+                    </Button>
+                 )}
+
+                 <Button 
+                   onClick={handleSend}
+                   disabled={!inputText.trim() || isRestricted}
+                   className="h-10 w-10 md:h-14 md:w-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-black shadow-xl shadow-emerald-500/20 shrink-0"
+                 >
+                   <Send className="h-4 w-4 md:h-5 md:w-5" />
+                 </Button>
+              </div>
+            </>
+          ) : (
+            <div className="flex-1 flex items-center justify-between px-4 py-2">
+               <div className="flex items-center gap-3">
+                  <div className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Recording Voice Protocol...</span>
+               </div>
+               <div className="flex items-center gap-4">
+                  <span className="text-sm font-mono font-bold text-white">{formatDuration(recordingDuration)}</span>
+                  <Button 
+                    onClick={stopRecording}
+                    className="h-10 w-10 rounded-full bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/20"
+                  >
+                    <Square className="h-4 w-4 fill-current" />
+                  </Button>
+               </div>
+            </div>
+          )}
+        </div>
+
+          {isRestricted && (
+            <div className="absolute inset-0 bg-black/80 backdrop-blur-md rounded-[2rem] flex flex-col items-center justify-center p-6 text-center z-30 animate-in fade-in duration-500">
+               <div className="relative mb-6">
+                 <div className="absolute inset-0 bg-red-500 blur-2xl opacity-20 animate-pulse" />
+                 <div className="relative h-16 w-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                    <ShieldX className="h-8 w-8 text-red-500" />
+                 </div>
+               </div>
+               <div className="space-y-2">
+                 <h3 className="text-xl font-black uppercase italic tracking-tighter text-red-500">Protocol Lockdown</h3>
+                 <p className="text-[10px] font-bold text-white uppercase tracking-[0.2em] opacity-80">
+                   Communication link suspended by administration
+                 </p>
+               </div>
+               
+               <div className="mt-8 grid grid-cols-2 gap-4 w-full max-w-xs">
+                  <div className="p-3 rounded-xl bg-white/5 border border-white/5">
+                     <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Time Remaining</span>
+                     <span className="text-xs font-black text-white uppercase">{restrictionInfo?.until === 'Permanent' ? 'PERMANENT' : restrictionInfo?.remaining || 'SYNCING...'}</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-white/5 border border-white/5">
+                     <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Authorization</span>
+                     <span className="text-xs font-black text-white uppercase">Sector 7</span>
+                  </div>
+               </div>
+
+               <p className="mt-6 text-[9px] font-bold text-white/40 uppercase tracking-widest max-w-xs italic leading-relaxed">
+                 Rationale: <span className="text-white/80">{restrictionInfo?.reason}</span>
+               </p>
+            </div>
+          )}
+        </div>
+      {/* Administrative Modulation Matrix */}
+      {restrictionTarget && (
+        <ChatRestrictionModal 
+          isOpen={!!restrictionTarget}
+          onClose={() => setRestrictionTarget(null)}
+          userId={restrictionTarget.id}
+          userName={restrictionTarget.name}
+        />
+      )}
+    </div>
+  );
+};

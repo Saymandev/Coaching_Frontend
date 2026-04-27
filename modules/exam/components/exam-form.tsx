@@ -1,0 +1,512 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useForm, useFieldArray } from 'react-hook-form';
+import api from '@/lib/api-client';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Exam, ExamFormData, examSchema, Question } from '@/types/exam';
+import { useBatches } from '@/hooks/api/use-batches';
+import { useCourses } from '@/hooks/api/use-courses';
+
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogDescription 
+} from '@/components/ui/dialog';
+import { 
+  Form, 
+  FormControl, 
+  FormField, 
+  FormItem, 
+  FormLabel, 
+  FormMessage 
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from '@/components/ui/select';
+import { 
+  Plus, 
+  Trash2, 
+  GripVertical, 
+  Loader2, 
+  HelpCircle,
+  Hash,
+  Clock,
+  Layout,
+  FileQuestion,
+  Zap
+} from 'lucide-react';
+
+interface ExamFormProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSubmit: (data: ExamFormData) => void;
+  initialData?: Exam | null;
+  isLoading?: boolean;
+}
+
+export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading }: ExamFormProps) {
+  const { batches, isLoading: isBatchesLoading } = useBatches();
+  const { courses, isLoading: isCoursesLoading } = useCourses();
+  const [isSynthesizing, setIsSynthesizing] = useState(false);
+
+  const handlePdfSynthesis = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsSynthesizing(true);
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      const { data } = await api.post('/exam/synthesize', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+      if (data && Array.isArray(data)) {
+        // Append all synthesized questions
+        data.forEach(q => append(q));
+      }
+    } catch (error) {
+      console.error('Synthesis failed:', error);
+    } finally {
+      setIsSynthesizing(false);
+      if (e.target) e.target.value = ''; 
+    }
+  };
+
+  const form = useForm<ExamFormData>({
+    resolver: zodResolver(examSchema),
+    defaultValues: {
+      title: '',
+      course: '',
+      batch: '',
+      durationMinutes: 60,
+      startTime: '',
+      endTime: '',
+      status: 'draft',
+      negativeMarking: false,
+      negativeMarkPerQuestion: 0,
+      questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5 }],
+    },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "questions",
+  });
+
+  useEffect(() => {
+    if (initialData) {
+      form.reset({
+        title: initialData.title,
+        course: initialData.course?._id || '',
+        batch: initialData.batch?._id || '',
+        durationMinutes: initialData.durationMinutes,
+        startTime: new Date(initialData.startTime).toISOString().slice(0, 16),
+        endTime: new Date(initialData.endTime).toISOString().slice(0, 16),
+        status: initialData.status,
+        negativeMarking: initialData.negativeMarking || false,
+        negativeMarkPerQuestion: initialData.negativeMarkPerQuestion || 0,
+        questions: initialData.questions,
+      });
+    } else if (open) {
+      form.reset({
+        title: '',
+        course: '',
+        batch: '',
+        durationMinutes: 60,
+        startTime: '',
+        endTime: '',
+        status: 'draft',
+        negativeMarking: false,
+        negativeMarkPerQuestion: 0,
+        questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5 }],
+      });
+    }
+  }, [initialData, form, open]);
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[900px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+        <DialogHeader className="p-8 pb-4">
+          <div className="flex items-center gap-3 text-emerald-500 mb-2">
+            <FileQuestion className="h-5 w-5" />
+            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Sector Protocol: Assessment</span>
+          </div>
+          <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
+            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-emerald-500">Examination</span>
+          </DialogTitle>
+          <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
+            Configure the structural and evaluative parameters of the academic assessment.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="px-8 pb-8 max-h-[75vh] overflow-y-auto no-scrollbar">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit((data) => {
+              const totalMarks = data.questions.reduce((acc, q) => acc + q.marks, 0);
+              onSubmit({ ...data, totalMarks } as any);
+            })} className="space-y-8 pt-4">
+              {/* Metadata Cluster */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 rounded-3xl border border-white/5 bg-white/[0.02]">
+                <div className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="title"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Exam Designation</FormLabel>
+                        <FormControl>
+                          <Input placeholder="E.g., Quantum Physics Midterm..." {...field} className="bg-black/40" />
+                        </FormControl>
+                        <FormMessage className="text-[9px] uppercase font-bold text-red-500" />
+                      </FormItem>
+                    )}
+                  />
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="course"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground text-center block">Curriculum</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                            <SelectTrigger className="bg-black/40">
+                              <SelectValue placeholder="Select..." />
+                            </SelectTrigger>
+                            <SelectContent className="bg-black border-white/10">
+                              {courses.map((course: any) => (
+                                <SelectItem key={course._id} value={course._id}>{course.title}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="batch"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground text-center block">Cohort</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                            <SelectTrigger className="bg-black/40">
+                              <SelectValue placeholder="Select..." />
+                            </SelectTrigger>
+                            <SelectContent className="bg-black border-white/10">
+                              {batches.map((batch: any) => (
+                                <SelectItem key={batch._id} value={batch._id}>{batch.name}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                   <div className="grid grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="startTime"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Zero Hour (Start)</FormLabel>
+                            <FormControl>
+                              <Input type="datetime-local" {...field} className="bg-black/40" />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="endTime"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Termination (End)</FormLabel>
+                            <FormControl>
+                              <Input type="datetime-local" {...field} className="bg-black/40" />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                   </div>
+                   
+                   <div className="grid grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="durationMinutes"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Duration (Min)</FormLabel>
+                            <FormControl>
+                              <Input type="number" {...field} onChange={e => field.onChange(Number(e.target.value))} className="bg-black/40" />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="status"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Phase Status</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                              <SelectTrigger className="bg-black/40">
+                                <SelectValue placeholder="Select..." />
+                              </SelectTrigger>
+                              <SelectContent className="bg-black border-white/10">
+                                <SelectItem value="draft">DRAFT</SelectItem>
+                                <SelectItem value="scheduled">SCHEDULED</SelectItem>
+                                <SelectItem value="ongoing">ONGOING</SelectItem>
+                                <SelectItem value="completed">COMPLETED</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                   </div>
+
+                   <div className="grid grid-cols-2 gap-4 mt-4 p-4 rounded-2xl bg-black/20 border border-white/5">
+                      <FormField
+                        control={form.control}
+                        name="negativeMarking"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Negative Marking</FormLabel>
+                            <Select onValueChange={(v) => field.onChange(v === 'true')} value={field.value ? 'true' : 'false'}>
+                              <SelectTrigger className="bg-black/40 h-10">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent className="bg-black border-white/10">
+                                <SelectItem value="false" className="text-[10px] font-black uppercase">Disabled</SelectItem>
+                                <SelectItem value="true" className="text-[10px] font-black uppercase text-red-500">Enabled</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                      {form.watch('negativeMarking') && (
+                        <FormField
+                          control={form.control}
+                          name="negativeMarkPerQuestion"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-[10px] uppercase font-black tracking-widest text-red-500/60">Penalty Mark</FormLabel>
+                              <FormControl>
+                                <Input type="number" step="0.25" {...field} onChange={e => field.onChange(Number(e.target.value))} className="bg-black/40 h-10" />
+                              </FormControl>
+                            </FormItem>
+                          )}
+                        />
+                      )}
+                   </div>
+                </div>
+              </div>
+
+              {/* Question Matrix Sector */}
+              <div className="space-y-6">
+                <div className="flex justify-between items-end border-b border-white/5 pb-4">
+                  <div>
+                    <h3 className="text-xl font-black uppercase italic tracking-tight">Question <span className="text-emerald-500">Matrix</span></h3>
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Defined evaluation vectors for student assessment.</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <input 
+                      type="file" 
+                      id="pdf-upload" 
+                      className="hidden" 
+                      accept=".pdf"
+                      onChange={handlePdfSynthesis}
+                    />
+                    <Button 
+                      type="button" 
+                      variant="outline" 
+                      onClick={() => document.getElementById('pdf-upload')?.click()}
+                      disabled={isSynthesizing}
+                      className="h-10 px-6 rounded-xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                    >
+                      {isSynthesizing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
+                      Synthesize AI (PDF)
+                    </Button>
+                    <Button 
+                      type="button" 
+                      variant="outline" 
+                      onClick={() => append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5 })}
+                      className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                    >
+                      <Plus className="h-4 w-4" /> Add Vector
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  {fields.map((field, index) => (
+                    <div key={field.id} className="p-6 rounded-3xl border border-white/5 bg-white/[0.01] relative group animate-in slide-in-from-right-4 duration-500">
+                      <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button 
+                          type="button" 
+                          variant="ghost" 
+                          size="icon" 
+                          onClick={() => remove(index)}
+                          className="h-8 w-8 text-red-500 hover:bg-red-500/10 hover:text-red-400"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div className="md:col-span-3 space-y-4">
+                          <div className="flex items-center gap-4">
+                            <div className="h-8 w-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 text-[10px] font-black">
+                              {(index + 1).toString().padStart(2, '0')}
+                            </div>
+                            <FormField
+                              control={form.control}
+                              name={`questions.${index}.type`}
+                              render={({ field }) => (
+                                <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                                  <SelectTrigger className="h-8 w-32 text-[9px] font-black uppercase tracking-widest bg-black border-white/5">
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent className="bg-black border-white/10">
+                                    <SelectItem value="mcq" className="text-[9px] font-black uppercase">MCQ</SelectItem>
+                                    <SelectItem value="short_answer" className="text-[9px] font-black uppercase">Short Answer</SelectItem>
+                                    <SelectItem value="essay" className="text-[9px] font-black uppercase">Essay</SelectItem>
+                                    <SelectItem value="true_false" className="text-[9px] font-black uppercase">True/False</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              )}
+                            />
+                            <FormField
+                              control={form.control}
+                              name={`questions.${index}.marks`}
+                              render={({ field }) => (
+                                <div className="flex items-center gap-2">
+                                  <span className="text-[9px] font-black uppercase tracking-tighter text-muted-foreground/40">Marks:</span>
+                                  <Input 
+                                    type="number" 
+                                    {...field} 
+                                    onChange={e => field.onChange(Number(e.target.value))}
+                                    className="h-8 w-16 bg-black border-white/5 text-[10px] text-center"
+                                  />
+                                </div>
+                              )}
+                            />
+                          </div>
+
+                          <FormField
+                            control={form.control}
+                            name={`questions.${index}.questionText`}
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormControl>
+                                  <Textarea 
+                                    placeholder="Enter evaluative question text..." 
+                                    className="bg-black min-h-[80px]" 
+                                    {...field} 
+                                  />
+                                </FormControl>
+                              </FormItem>
+                            )}
+                          />
+
+                          {form.watch(`questions.${index}.type`) === 'mcq' && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                              {[0, 1, 2, 3].map((optIndex) => (
+                                <FormField
+                                  key={optIndex}
+                                  control={form.control}
+                                  name={`questions.${index}.options.${optIndex}`}
+                                  render={({ field }) => (
+                                    <div className="relative group/opt">
+                                      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-muted-foreground/30">
+                                        {String.fromCharCode(65 + optIndex)}
+                                      </div>
+                                      <Input 
+                                        {...field} 
+                                        placeholder={`Option ${optIndex + 1}...`}
+                                        className="pl-8 bg-black/40 h-10 text-xs border-white/5" 
+                                      />
+                                    </div>
+                                  )}
+                                />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="space-y-4">
+                           {['mcq', 'true_false'].includes(form.watch(`questions.${index}.type`)) ? (
+                             <FormField
+                               control={form.control}
+                               name={`questions.${index}.correctAnswer`}
+                               render={({ field }) => (
+                                 <FormItem>
+                                   <FormLabel className="text-[10px] uppercase font-black tracking-widest text-emerald-500/60">Correct Key</FormLabel>
+                                   <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                                     <SelectTrigger className="bg-black/60 border-white/10 h-10">
+                                       <SelectValue placeholder="Solution..." />
+                                     </SelectTrigger>
+                                     <SelectContent className="bg-black border-white/10">
+                                       <SelectItem value="A" className="text-xs">OPTION A</SelectItem>
+                                       <SelectItem value="B" className="text-xs">OPTION B</SelectItem>
+                                       <SelectItem value="C" className="text-xs">OPTION C</SelectItem>
+                                       <SelectItem value="D" className="text-xs">OPTION D</SelectItem>
+                                     </SelectContent>
+                                   </Select>
+                                 </FormItem>
+                               )}
+                             />
+                           ) : (
+                             <div className="h-full flex items-center justify-center p-6 border border-dashed border-white/5 rounded-2xl bg-white/[0.01]">
+                               <div className="text-center">
+                                 <HelpCircle className="h-8 w-8 text-muted-foreground/20 mx-auto mb-2" />
+                                 <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Long Form Response</span>
+                               </div>
+                             </div>
+                           )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex justify-end pt-8 gap-4">
+                <Button 
+                  type="button" 
+                  variant="ghost" 
+                  onClick={() => onOpenChange(false)}
+                  className="h-12 px-8 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:bg-white/5"
+                >
+                  Discard
+                </Button>
+                <Button 
+                  type="submit" 
+                  disabled={isLoading}
+                  className="h-12 px-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20"
+                >
+                  {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Assessment' : 'Deploy Assessment')}
+                </Button>
+              </div>
+            </form>
+          </Form>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

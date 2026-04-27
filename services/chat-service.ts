@@ -1,0 +1,37 @@
+import api from '@/lib/api-client';
+import { ChatMessage, Conversation } from '@/types/chat';
+
+export const ChatService = {
+  getConversations: async () => {
+    // Note: This endpoint should return BATCHES and COURSES the user is part of
+    const { data } = await api.get<Conversation[]>('/chat/conversations');
+    return data;
+  },
+
+  getMessageHistory: async (roomId: string) => {
+    const { data } = await api.get<ChatMessage[]>(`/chat/history/${roomId}`);
+    return data;
+  },
+
+  sendMessage: async (roomId: string, content: string, type: string = 'TEXT') => {
+    const { data } = await api.post<ChatMessage>('/chat', {
+      roomId,
+      content,
+      type
+    });
+    return data;
+  },
+
+  restrictUser: async (userId: string, durationMinutes: number, reason: string) => {
+    const { data } = await api.patch(`/chat/restrict/${userId}`, {
+      durationMinutes,
+      reason
+    });
+    return data;
+  },
+  
+  getParticipants: async (roomId: string) => {
+    const { data } = await api.get<any[]>(`/chat/participants/${roomId}`);
+    return data;
+  }
+};

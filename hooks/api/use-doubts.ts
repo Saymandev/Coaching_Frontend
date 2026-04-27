@@ -1,0 +1,81 @@
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { DoubtService } from '@/services/doubt-service';
+import { useToast } from '@/hooks/use-toast';
+
+export const useDoubts = (params?: any) => {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  const doubtsQuery = useQuery({
+    queryKey: ['doubts', params],
+    queryFn: () => DoubtService.getAll(params),
+  });
+
+  const replyDoubt = useMutation({
+    mutationFn: ({ id, content }: { id: string; content: string }) =>
+      DoubtService.addReply(id, content),
+    onSuccess: (data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['doubts'] });
+      queryClient.invalidateQueries({ queryKey: ['doubt', variables.id] });
+      toast({
+        title: "Query Synchronized",
+        description: "Response has been appended to the academic thread.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Synchronization Interrupted",
+        description: error.response?.data?.message || "Failed to submit response.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const resolveDoubt = useMutation({
+    mutationFn: ({ doubtId, replyId }: { doubtId: string; replyId: string }) =>
+      DoubtService.markAsSolution(doubtId, replyId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['doubts'] });
+      toast({
+         title: "Protocol Resolved",
+         description: "Academic query has been successfully closed with solution.",
+      });
+    },
+  });
+
+  const createDoubt = useMutation({
+    mutationFn: (data: any) => DoubtService.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['doubts'] });
+      toast({
+        title: "Query Dispatched",
+        description: "Your academic signal has been broadcasted to the support matrix.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Dispatch Failure",
+        description: error.response?.data?.message || "Failed to initialize query signal.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const updateStatus = useMutation({
+    mutationFn: ({ id, status }: { id: string; status: string }) =>
+      DoubtService.updateStatus(id, status),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['doubts'] });
+      toast({ title: "Status Recalibrated" });
+    },
+  });
+
+  return {
+    doubts: doubtsQuery.data || [],
+    isLoading: doubtsQuery.isLoading,
+    createDoubt,
+    replyDoubt,
+    resolveDoubt,
+    updateStatus,
+  };
+};

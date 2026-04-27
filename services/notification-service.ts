@@ -1,0 +1,38 @@
+import api from '@/lib/api-client';
+
+export interface Notification {
+  _id: string;
+  title: string;
+  message: string;
+  type: string;
+  category: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export const NotificationService = {
+  getMyNotifications: async () => {
+    const { data } = await api.get<Notification[]>('/notification');
+    return data;
+  },
+
+  getUnreadCount: async () => {
+    const { data } = await api.get<{ count: number }>('/notification/unread-count');
+    return data.count;
+  },
+
+  markAsRead: async (id: string) => {
+    const { data } = await api.patch(`/notification/${id}/read`);
+    return data;
+  },
+
+  markAllAsRead: async () => {
+    const { data } = await api.patch('/notification/read-all');
+    return data;
+  },
+
+  broadcast: async (payload: { title: string; message: string; category?: string }) => {
+    const { data } = await api.post('/notification/broadcast', payload);
+    return data;
+  }
+};

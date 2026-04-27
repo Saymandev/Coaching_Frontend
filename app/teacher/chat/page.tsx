@@ -1,0 +1,59 @@
+'use client';
+
+import { useState } from 'react';
+import { useChat } from '@/hooks/api/use-chat';
+import { ChatSidebar } from '@/modules/chat/components/chat-sidebar';
+import { ChatWindow } from '@/modules/chat/components/chat-window';
+import { ShieldAlert, MessageSquare, Zap } from 'lucide-react';
+
+export default function TeacherChatPage() {
+  const [selectedConversationId, setSelectedConversationId] = useState<string | undefined>(undefined);
+  const { conversations, isLoading } = useChat();
+
+  const selectedConversation = conversations.find(c => c.id === selectedConversationId);
+
+  return (
+    <div className="h-[calc(100vh-160px)] flex bg-black border border-white/5 rounded-[2.5rem] overflow-hidden shadow-2xl relative">
+      {/* Background Ambience */}
+      <div className="absolute inset-0 pointer-events-none opacity-20">
+         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+      </div>
+
+      <ChatSidebar 
+        conversations={conversations}
+        selectedId={selectedConversationId}
+        onSelect={setSelectedConversationId}
+        isLoading={isLoading}
+      />
+
+      <div className="flex-1 flex flex-col relative z-10">
+        {selectedConversationId && selectedConversation ? (
+          <ChatWindow conversation={selectedConversation} />
+        ) : (
+          <div className="flex-1 flex flex-col items-center justify-center p-12 text-center space-y-6">
+            <div className="h-24 w-24 rounded-[2rem] bg-emerald-500/5 border border-emerald-500/10 flex items-center justify-center animate-in zoom-in-50 duration-700">
+               <MessageSquare className="h-10 w-10 text-emerald-500" />
+            </div>
+            <div className="space-y-2 max-w-sm">
+               <h3 className="text-xl font-black uppercase italic tracking-tighter">Handshake <span className="text-emerald-500">Matrix</span></h3>
+               <p className="text-[10px] font-bold text-muted-foreground uppercase leading-relaxed tracking-widest opacity-60">
+                 Select a student handshake or batch node to initialize institutional communication. Encrypted neural links are standing by.
+               </p>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-4 w-full max-w-md">
+               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center gap-2">
+                  <Zap className="h-4 w-4 text-emerald-500" />
+                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 text-center">Real-time Synchronization</span>
+               </div>
+               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center gap-2">
+                  <ShieldAlert className="h-4 w-4 text-emerald-500" />
+                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 text-center">Institutional Encryption</span>
+               </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,54 @@
+import * as z from "zod";
+
+export const questionSchema = z.object({
+  id: z.string().optional(),
+  type: z.union([z.literal('mcq'), z.literal('short_answer'), z.literal('essay'), z.literal('true_false')]),
+  questionText: z.string().min(5, "Question text must be substantive"),
+  options: z.array(z.string()).optional(),
+  correctAnswer: z.string().optional(),
+  marks: z.number().min(1, "Marks must be at least 1"),
+});
+
+export const examSchema = z.object({
+  title: z.string().min(5, "Exam title must be at least 5 characters"),
+  course: z.string().min(1, "Course framework must be selected"),
+  batch: z.string().min(1, "Batch cohort must be assigned"),
+  questions: z.array(questionSchema).min(1, "At least one question is required"),
+  durationMinutes: z.number().min(1, "Duration must be at least 1 minute"),
+  startTime: z.string().min(1, "Start time index required"),
+  endTime: z.string().min(1, "End time index required"),
+  status: z.union([
+    z.literal('draft'),
+    z.literal('scheduled'),
+    z.literal('ongoing'),
+    z.literal('completed')
+  ]),
+  negativeMarking: z.boolean(),
+  negativeMarkPerQuestion: z.number(),
+});
+
+export type ExamFormData = z.infer<typeof examSchema>;
+export type Question = z.infer<typeof questionSchema>;
+
+export interface Exam {
+  _id: string;
+  title: string;
+  course: {
+    _id: string;
+    title: string;
+  };
+  batch: {
+    _id: string;
+    name: string;
+  };
+  questions: Question[];
+  durationMinutes: number;
+  startTime: string;
+  endTime: string;
+  status: 'draft' | 'scheduled' | 'ongoing' | 'completed';
+  negativeMarking: boolean;
+  negativeMarkPerQuestion: number;
+  isDeleted: boolean;
+  createdAt: string;
+  updatedAt: string;
+}

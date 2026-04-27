@@ -1,0 +1,260 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Batch, BatchFormData, batchSchema } from '@/types/batch';
+import { useCourses } from '@/hooks/api/use-courses';
+import { useTeachers } from '@/hooks/api/use-teachers';
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogDescription 
+} from '@/components/ui/dialog';
+import { 
+  Form, 
+  FormControl, 
+  FormField, 
+  FormItem, 
+  FormLabel, 
+  FormMessage 
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from '@/components/ui/select';
+import { Loader2 } from 'lucide-react';
+
+interface BatchFormProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSubmit: (data: BatchFormData) => void;
+  initialData?: Batch | null;
+  isLoading?: boolean;
+}
+
+export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading }: BatchFormProps) {
+  const { courses, isLoading: isCoursesLoading } = useCourses();
+  const { teachers, isLoading: isTeachersLoading } = useTeachers();
+
+  const form = useForm<BatchFormData>({
+    resolver: zodResolver(batchSchema),
+    defaultValues: {
+      name: '',
+      course: '',
+      teacher: '',
+      startTime: '',
+      days: '',
+      maxStudents: 50,
+      status: 'upcoming',
+    },
+  });
+
+  useEffect(() => {
+    if (initialData) {
+      form.reset({
+        name: initialData.name,
+        course: initialData.course?._id || '',
+        teacher: initialData.teacher?._id || '',
+        startTime: initialData.startTime || '',
+        days: initialData.days?.join(', ') || '',
+        maxStudents: initialData.maxStudents,
+        status: initialData.status,
+      });
+    } else {
+      form.reset({
+        name: '',
+        course: '',
+        teacher: '',
+        startTime: '',
+        days: '',
+        maxStudents: 50,
+        status: 'upcoming',
+      });
+    }
+  }, [initialData, form, open]);
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
+        <DialogHeader className="p-6 md:p-8 pb-4">
+          <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
+            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-emerald-500">Cohort</span>
+          </DialogTitle>
+          <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
+            {initialData 
+              ? 'Modify relational parameters for this batch matrix.' 
+              : 'Construct a new deployment cohort bridging curriculum and personnel.'}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="px-6 md:px-8 pb-6 md:pb-8 max-h-[80vh] overflow-y-auto no-scrollbar">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-2">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Cohort Designation</FormLabel>
+                    <FormControl>
+                      <Input placeholder="E.g., Quantum Batch 01..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold" />
+                    </FormControl>
+                    <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                  </FormItem>
+                )}
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="course"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Curriculum Hub</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold">
+                            <SelectValue placeholder={isCoursesLoading ? "SCANNING..." : "SELECT FRAMEWORK..."} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="bg-black border-white/10">
+                          {courses.map((course: any) => (
+                            <SelectItem key={course._id} className="text-[10px] font-bold uppercase" value={course._id}>
+                              {course.title}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="teacher"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Instructor Matrix</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold">
+                            <SelectValue placeholder={isTeachersLoading ? "SCANNING..." : "SELECT PERSONNEL..."} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="bg-black border-white/10">
+                          {teachers.map((teacher: any) => (
+                            <SelectItem key={teacher._id} className="text-[10px] font-bold uppercase" value={teacher._id}>
+                              {teacher.user?.fullName}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="maxStudents"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Capacity Limit</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          {...field} 
+                          onChange={(e) => field.onChange(Number(e.target.value))} 
+                          className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 text-[10px] font-bold"
+                        />
+                      </FormControl>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="status"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Cohort Status</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold">
+                            <SelectValue placeholder="Status..." />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="bg-black border-white/10">
+                          <SelectItem value="upcoming" className="text-[10px] font-bold uppercase">UPCOMING</SelectItem>
+                          <SelectItem value="ongoing" className="text-[10px] font-bold uppercase">ONGOING</SelectItem>
+                          <SelectItem value="completed" className="text-[10px] font-bold uppercase">COMPLETED</SelectItem>
+                          <SelectItem value="cancelled" className="text-[10px] font-bold uppercase">CANCELLED</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="sm:col-span-2">
+                  <FormField
+                    control={form.control}
+                    name="days"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Operational Days</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Mon, Wed, Fri" {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold" />
+                        </FormControl>
+                        <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <div>
+                  <FormField
+                    control={form.control}
+                    name="startTime"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Time Index</FormLabel>
+                        <FormControl>
+                          <Input placeholder="10:00 AM" {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold" />
+                        </FormControl>
+                        <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end pt-4">
+                 <Button 
+                   type="submit" 
+                   disabled={isLoading || isCoursesLoading || isTeachersLoading}
+                   className="h-12 md:h-14 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20 w-full md:w-auto"
+                 >
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Matrix' : 'Synthesize')}
+                 </Button>
+              </div>
+            </form>
+          </Form>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

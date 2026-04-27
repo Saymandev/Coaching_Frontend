@@ -1,0 +1,122 @@
+'use client';
+
+import { Doubt } from '@/types/doubt';
+import { cn } from '@/lib/utils';
+import { 
+  MessageCircle, 
+  ChevronRight, 
+  Clock, 
+  Award, 
+  User,
+  CheckCircle2,
+  HelpCircle,
+  Activity
+} from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+
+interface DoubtFeedProps {
+  doubts: Doubt[];
+  selectedId?: string;
+  onSelect: (doubt: Doubt) => void;
+  isLoading: boolean;
+}
+
+export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeedProps) => {
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case 'PENDING':
+        return <Badge className="bg-orange-500/10 text-orange-400 border-orange-500/20 text-[8px] font-black uppercase tracking-widest px-2 py-0.5">Pending</Badge>;
+      case 'RESOLVED':
+        return <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[8px] font-black uppercase tracking-widest px-2 py-0.5">Resolved</Badge>;
+      default:
+        return <Badge variant="outline" className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 text-muted-foreground">{status}</Badge>;
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="space-y-4">
+        {Array(4).fill(0).map((_, i) => (
+          <div key={i} className="h-32 rounded-3xl bg-white/[0.02] border border-white/5 animate-pulse" />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {doubts.length === 0 ? (
+        <div className="p-12 text-center border border-dashed border-white/5 rounded-[2rem] bg-white/[0.01]">
+          <HelpCircle className="h-12 w-12 text-muted-foreground/20 mx-auto mb-4" />
+          <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No Academic Queries Indexed</p>
+        </div>
+      ) : (
+        doubts.map((doubt) => (
+          <div
+            key={doubt._id}
+            onClick={() => onSelect(doubt)}
+            className={cn(
+              "p-6 rounded-[2rem] border transition-all cursor-pointer group relative overflow-hidden",
+              selectedId === doubt._id 
+                ? "bg-white/[0.05] border-emerald-500/50 shadow-2xl shadow-emerald-500/10" 
+                : "bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10"
+            )}
+          >
+            {/* Design Decoration */}
+            <div className={cn(
+              "absolute top-0 right-0 p-12 bg-emerald-500/10 rounded-full -m-6 blur-2xl transition-opacity",
+              selectedId === doubt._id ? "opacity-100" : "opacity-0"
+            )} />
+
+            <div className="flex justify-between items-start relative z-10">
+              <div className="space-y-3 flex-1">
+                <div className="flex items-center gap-3">
+                   {getStatusBadge(doubt.status)}
+                   <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-white/5 px-2 py-0.5 rounded-full border border-white/5">
+                      {doubt.course?.title}
+                   </span>
+                </div>
+                
+                <h3 className="text-lg font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">
+                  {doubt.title}
+                </h3>
+                
+                <p className="text-[11px] font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-widest line-clamp-2">
+                  {doubt.description}
+                </p>
+
+                <div className="flex items-center gap-6 pt-2">
+                   <div className="flex items-center gap-2">
+                      <User className="h-3.5 w-3.5 text-emerald-500" />
+                      <span className="text-[10px] font-black uppercase text-white/60 tracking-tighter">{doubt.student?.user?.fullName}</span>
+                   </div>
+                   <div className="flex items-center gap-2">
+                      <Clock className="h-3.5 w-3.5 text-muted-foreground/40" />
+                      <span className="text-[10px] font-bold text-muted-foreground/40">{new Date(doubt.createdAt).toLocaleDateString()}</span>
+                   </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col items-end gap-3 relative z-10">
+                 {doubt.bountyXP > 0 && (
+                   <div className="flex items-center gap-2 text-emerald-500 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                      <Award className="h-3 w-3" />
+                      <span className="text-[10px] font-black italic">{doubt.bountyXP} XP</span>
+                   </div>
+                 )}
+                 <div className="flex items-center gap-1.5 opacity-40">
+                    <MessageCircle className="h-4 w-4" />
+                    <span className="text-xs font-black">{doubt.replies?.length || 0}</span>
+                 </div>
+                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-emerald-500 hover:text-black">
+                    <ChevronRight className="h-4 w-4" />
+                 </Button>
+              </div>
+            </div>
+          </div>
+        ))
+      )}
+    </div>
+  );
+};

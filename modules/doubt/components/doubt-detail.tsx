@@ -1,0 +1,205 @@
+'use client';
+
+import { useState } from 'react';
+import { Doubt, DoubtReply } from '@/types/doubt';
+import { useSession } from '@/hooks/api/use-session';
+import { cn } from '@/lib/utils';
+import { 
+  Send, 
+  CheckCircle2, 
+  Award, 
+  User, 
+  Calendar,
+  ShieldCheck, 
+  Zap, 
+  HelpCircle, 
+  MessageSquare,
+  Lock
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+
+interface DoubtDetailProps {
+  doubt: Doubt;
+  onReply: (content: string) => void;
+  onResolve: (replyId: string) => void;
+  onClose: () => void;
+  isReplying?: boolean;
+}
+
+export const DoubtDetail = ({ doubt, onReply, onResolve, onClose, isReplying }: DoubtDetailProps) => {
+  const { user: currentUser } = useSession();
+  const [replyText, setReplyText] = useState('');
+
+  const handleReplySubmit = () => {
+    if (!replyText.trim()) return;
+    onReply(replyText);
+    setReplyText('');
+  };
+
+  return (
+    <div className="flex-1 flex flex-col bg-black/20 backdrop-blur-3xl rounded-[2.5rem] border border-white/5 overflow-hidden animate-in slide-in-from-right-8 duration-500">
+      {/* Detail Header HUD */}
+      <div className="p-4 border-b border-white/5 bg-white/[0.01]">
+         <div className="flex justify-between items-start gap-4">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 text-emerald-500">
+                <HelpCircle className="h-4 w-4" />
+                <span className="text-[10px] font-black uppercase tracking-[0.4em]">Sector Protocol: Query Analysis</span>
+              </div>
+              <h2 className="text-3xl font-black uppercase italic tracking-tighter leading-tight">
+                {doubt.title}
+              </h2>
+              <div className="flex items-center gap-6">
+                 <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/40">
+                    <User className="h-3.5 w-3.5 text-emerald-500" />
+                    {doubt.student?.user?.fullName}
+                 </div>
+                 <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/40">
+                    <Calendar className="h-3.5 w-3.5" />
+                    {new Date(doubt.createdAt).toLocaleDateString()}
+                 </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-end gap-3">
+               <div className="bg-emerald-500 text-black p-4 rounded-3xl flex flex-col items-center gap-1 shadow-2xl shadow-emerald-500/20">
+                  <span className="text-[9px] font-bold uppercase tracking-widest opacity-60">Resolution Reward</span>
+                  <div className="flex items-baseline gap-1">
+                     <span className="text-3xl font-black italic">{doubt.bountyXP}</span>
+                     <span className="text-[10px] font-black uppercase">XP</span>
+                  </div>
+               </div>
+
+               {currentUser?.role !== 'student' && doubt.status === 'open' && (
+                 <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={onClose}
+                    className="h-9 px-4 rounded-xl border-white/10 hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/20 text-[9px] font-black uppercase tracking-widest transition-all gap-2"
+                 >
+                    <Lock className="h-3 w-3" /> Terminate Stream
+                 </Button>
+               )}
+
+               {doubt.status === 'closed' && (
+                 <div className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[9px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                    <Lock className="h-3 w-3" /> Stream Terminated
+                 </div>
+               )}
+            </div>
+         </div>
+
+         <div className="mt-4 p-4 rounded-xl bg-white/5 border border-white/10 relative group">
+            <p className="text-sm font-bold text-white/80 leading-relaxed uppercase tracking-widest">
+              {doubt.description}
+            </p>
+            <div className="absolute -top-3 -left-3 h-10 w-10 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex items-center justify-center">
+               <Zap className="h-5 w-5 text-emerald-500" />
+            </div>
+         </div>
+      </div>
+
+      {/* Thread Matrix */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+         <div className="flex items-center gap-3 mb-2">
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500">Response Spectrum</span>
+            <div className="h-px flex-1 bg-white/5" />
+            <span className="text-[9px] font-bold text-muted-foreground uppercase">{doubt.replies?.length || 0} Signals Detected</span>
+         </div>
+
+         {doubt.replies?.length === 0 ? (
+           <div className="flex flex-col items-center justify-center p-12 gap-4 text-center">
+              <MessageSquare className="h-10 w-10 text-muted-foreground/20" />
+              <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Awaiting Educational Intervention...</p>
+           </div>
+         ) : (
+           doubt.replies.map((reply) => (
+             <div key={reply._id} className={cn(
+               "relative p-6 rounded-3xl border transition-all",
+               reply.isSolution 
+                 ? "bg-emerald-500 border-emerald-500 shadow-xl shadow-emerald-500/20" 
+                 : "bg-white/[0.02] border-white/5"
+             )}>
+                <div className="flex justify-between items-start mb-4">
+                   <div className="flex items-center gap-3">
+                      <div className={cn(
+                        "h-8 w-8 rounded-xl flex items-center justify-center",
+                        reply.isSolution ? "bg-black/20" : "bg-white/5"
+                      )}>
+                         <User className={cn("h-4 w-4", reply.isSolution ? "text-black" : "text-emerald-500")} />
+                      </div>
+                      <div className="flex flex-col">
+                        <span className={cn("text-[10px] font-black uppercase tracking-widest", reply.isSolution ? "text-black" : "text-white")}>
+                          {reply.user?.fullName}
+                        </span>
+                        <span className={cn("text-[8px] font-bold uppercase", reply.isSolution ? "text-black/40" : "text-muted-foreground")}>
+                          {reply.user?.role}
+                        </span>
+                      </div>
+                   </div>
+                   
+                   {!reply.isSolution && currentUser?.role !== 'student' && (
+                     <Button 
+                       variant="ghost" 
+                       size="sm" 
+                       onClick={() => onResolve(reply._id)}
+                       className="h-8 rounded-lg hover:bg-emerald-500 hover:text-black gap-2 text-[9px] font-black uppercase tracking-widest"
+                     >
+                       <CheckCircle2 className="h-3.5 w-3.5" /> Mark Solution
+                     </Button>
+                   )}
+
+                   {reply.isSolution && (
+                      <div className="flex items-center gap-2 bg-black/20 px-3 py-1 rounded-full">
+                         <ShieldCheck className="h-3 w-3 text-black" />
+                         <span className="text-[8px] font-black uppercase tracking-widest text-black">Official Resolution</span>
+                      </div>
+                   )}
+                </div>
+
+                <p className={cn(
+                  "text-xs font-bold leading-relaxed tracking-wider",
+                  reply.isSolution ? "text-black" : "text-white/80"
+                )}>
+                  {reply.content}
+                </p>
+             </div>
+           ))
+         )}
+      </div>
+
+      {/* Resolution Input / Lockdown Interface */}
+      <div className="p-4 border-t border-white/5 bg-white/[0.01]">
+         {doubt.status === 'resolved' ? (
+            <div className="flex flex-col items-center justify-center p-6 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl gap-3 animate-in fade-in zoom-in duration-500">
+               <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                  <Lock className="h-5 w-5 text-emerald-500" />
+               </div>
+               <div className="text-center">
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500 mb-1">Resolution Cycle Complete</h4>
+                  <p className="text-[9px] font-bold text-white/30 uppercase tracking-widest italic">Further communication is restricted to preserve solution integrity.</p>
+               </div>
+            </div>
+         ) : (
+            <div className="relative group">
+               <Textarea 
+                 placeholder="SYNTHESIZE ACADEMIC RESOLUTION..."
+                 className="w-full bg-black/40 border border-white/10 focus:border-emerald-500/50 rounded-xl min-h-[80px] p-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
+                 value={replyText}
+                 onChange={(e) => setReplyText(e.target.value)}
+               />
+               <Button 
+                 onClick={handleReplySubmit}
+                 disabled={isReplying || !replyText.trim()}
+                 className="absolute bottom-2.5 right-2.5 h-9 px-5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 gap-3"
+               >
+                {isReplying ? <div className="h-4 w-4 border-2 border-black/20 border-t-black rounded-full animate-spin" /> : <Send className="h-4 w-4" />}
+                Deploy Response
+              </Button>
+            </div>
+         )}
+      </div>
+    </div>
+  );
+};

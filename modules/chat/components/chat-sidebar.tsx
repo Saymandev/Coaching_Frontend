@@ -1,0 +1,131 @@
+'use client';
+
+import { useState } from 'react';
+import { Conversation } from '@/types/chat';
+import { cn } from '@/lib/utils';
+import { 
+  Search, 
+  Hash, 
+  MessageSquare, 
+  Users, 
+  BookOpen,
+  Circle,
+  UserPlus
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useSession } from '@/hooks/api/use-session';
+import { PeerRecruitModal } from './peer-recruit-modal';
+import { PendingRequests } from './pending-requests';
+
+interface ChatSidebarProps {
+  conversations: Conversation[];
+  selectedId?: string;
+  onSelect: (id: string) => void;
+  isLoading: boolean;
+}
+
+export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading }: ChatSidebarProps) => {
+  const { user } = useSession();
+  const [isRecruitOpen, setIsRecruitOpen] = useState(false);
+  const getIcon = (type: string) => {
+    switch (type) {
+      case 'BATCH': return <Users className="h-4 w-4" />;
+      case 'COURSE': return <BookOpen className="h-4 w-4" />;
+      default: return <MessageSquare className="h-4 w-4" />;
+    }
+  };
+
+  return (
+    <div className="w-full border-r border-white/5 bg-black/40 backdrop-blur-3xl flex flex-col overflow-hidden">
+      {/* Search HUD */}
+      <div className="p-4 md:p-6 pb-2 space-y-4">
+        {(user?.role === 'student' || user?.role === 'admin' || user?.role === 'teacher') && (
+          <Button 
+            onClick={() => setIsRecruitOpen(true)}
+            className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 shadow-xl shadow-emerald-500/10 italic text-[10px]"
+          >
+            <UserPlus className="h-4 w-4" /> 
+            {user?.role === 'student' ? 'Recruit Personnel' : 'Initialize Handshake'}
+          </Button>
+        )}
+        <div className="relative group">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+          <input 
+            placeholder="FILTER COMMUNICATION..."
+            className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30"
+          />
+        </div>
+      </div>
+
+      <PeerRecruitModal 
+        isOpen={isRecruitOpen}
+        onClose={() => setIsRecruitOpen(false)}
+      />
+
+      {/* Conversation Matrix */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-2 no-scrollbar">
+        <div className="px-2 mb-4">
+           <span className="text-[9px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Active Communication Channels</span>
+        </div>
+
+        {/* Pending Requests Intelligence */}
+        <PendingRequests />
+
+        {isLoading ? (
+           Array(5).fill(0).map((_, i) => (
+             <div key={i} className="h-16 rounded-2xl bg-white/[0.02] border border-white/5 animate-pulse" />
+           ))
+        ) : (
+          conversations.map((conv) => (
+            <button
+              key={conv.id}
+              onClick={() => onSelect(conv.id)}
+              className={cn(
+                "w-full p-4 rounded-2xl border transition-all flex items-center gap-4 group text-left",
+                selectedId === conv.id 
+                  ? "bg-emerald-500 border-emerald-500 text-black shadow-lg shadow-emerald-500/20" 
+                  : "bg-white/[0.02] border-white/5 text-white/60 hover:bg-white/5 hover:border-white/10"
+              )}
+            >
+              <div className={cn(
+                "h-10 w-10 rounded-xl flex items-center justify-center transition-colors",
+                selectedId === conv.id ? "bg-black/20" : "bg-white/5"
+              )}>
+                {getIcon(conv.type)}
+              </div>
+
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between">
+                   <span className={cn(
+                     "text-xs font-black uppercase tracking-widest truncate",
+                     selectedId === conv.id ? "text-black" : "text-white"
+                   )}>
+                     {conv.name}
+                   </span>
+                   {conv.unreadCount ? (
+                      <span className="bg-emerald-400 text-black text-[9px] font-black h-4 w-4 rounded-full flex items-center justify-center">
+                        {conv.unreadCount}
+                      </span>
+                   ) : (
+                      <Circle className={cn(
+                        "h-2 w-2 fill-emerald-500 text-emerald-500 opacity-0 transition-opacity",
+                        selectedId === conv.id && "opacity-100"
+                      )} />
+                   )}
+                </div>
+                {conv.lastMessage && (
+                   <p className={cn(
+                     "text-[9px] font-bold uppercase truncate mt-0.5",
+                     selectedId === conv.id ? "text-black/60" : "text-muted-foreground/60"
+                   )}>
+                     {conv.lastMessage.content}
+                   </p>
+                )}
+              </div>
+            </button>
+          ))
+        )}
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,427 @@
+'use client';
+
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { useExams } from '@/hooks/api/use-exams';
+import { 
+  ShieldAlert, 
+  Timer, 
+  ChevronLeft, 
+  ChevronRight, 
+  CheckCircle2, 
+  Binary, 
+  Zap, 
+  Target,
+  Menu,
+  Terminal,
+  Flag,
+  RotateCcw,
+  Network,
+  Activity
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
+import { motion, AnimatePresence } from 'framer-motion';
+
+export default function ExamCockpitPage() {
+  const { attemptId } = useParams();
+  const router = useRouter();
+  const { startExam, submitExam, autosave, reportViolation, useAttemptQuery } = useExams();
+  
+  // 1. Core State
+  const { data: attempt, isLoading, error } = useAttemptQuery(attemptId as string);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [flaggedQuestions, setFlaggedQuestions] = useState<string[]>([]);
+  const [timeLeft, setTimeLeft] = useState<number>(0);
+  const [isSyncing, setIsSyncing] = useState(false);
+
+  // 2. Synchronization & Hydration
+  useEffect(() => {
+    if (attempt) {
+      // Redirect if already completed to avoid collision
+      if (attempt.isCompleted) {
+         router.push(`/courses/exam/result/${attemptId}`);
+         return;
+      }
+
+      // Hydrate answers from backend on first load / refresh
+      if (attempt.answers) {
+         const initialAnswers: Record<string, string> = {};
+         Object.entries(attempt.answers).forEach(([k, v]) => initialAnswers[k] = v as string);
+         setAnswers(prev => ({ ...prev, ...initialAnswers }));
+      }
+      setFlaggedQuestions(attempt.flaggedQuestions || []);
+      
+      // Calculate remaining time
+      const start = new Date(attempt.startTime).getTime();
+      const durationMs = (attempt.exam?.durationMinutes || 0) * 60000;
+      const elapsed = Date.now() - start;
+      const remaining = Math.max(0, Math.floor((durationMs - elapsed) / 1000));
+      setTimeLeft(remaining);
+    }
+  }, [attempt]);
+
+  // 3. Proctoring & Security HUD
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden && attempt && !attempt.isCompleted) {
+        reportViolation.mutate(attemptId as string);
+      }
+    };
+
+    const handleBlur = () => {
+        if (attempt && !attempt.isCompleted) {
+            reportViolation.mutate(attemptId as string);
+        }
+    };
+
+    window.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('blur', handleBlur);
+    return () => {
+      window.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('blur', handleBlur);
+    };
+  }, [attemptId, attempt, reportViolation]);
+
+  // 4. Tactical Timer Controller
+  useEffect(() => {
+    if (timeLeft <= 0 && attempt && !attempt.isCompleted && timeLeft !== 0) {
+      // handleFinalSubmission(); // Disabled auto-submit for safety during initial testing
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setTimeLeft(prev => Math.max(0, prev - 1));
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [timeLeft, attempt]);
+
+  // 5. Telemetry Pulse (Auto-save)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (attempt && !attempt.isCompleted) {
+         setIsSyncing(true);
+         autosave.mutate({ 
+            attemptId: attemptId as string, 
+            payload: { answers, flaggedQuestions } 
+         }, {
+            onSettled: () => setTimeout(() => setIsSyncing(false), 1000)
+         });
+      }
+    }, 60000); // Pulse every 60s
+
+    return () => clearInterval(interval);
+  }, [attemptId, attempt, answers, flaggedQuestions, autosave]);
+
+  // 6. Action Handlers
+  const handleSelectAnswer = (questionId: string, value: string) => {
+    setAnswers(prev => ({ ...prev, [questionId]: value }));
+  };
+
+  const toggleFlag = (questionId: string) => {
+    setFlaggedQuestions(prev => 
+      prev.includes(questionId) ? prev.filter(id => id !== questionId) : [...prev, questionId]
+    );
+  };
+
+  const handleFinalSubmission = () => {
+    if (!attempt) return;
+    const submissionAnswers = Object.entries(answers).map(([id, val]) => {
+      const question = attempt.exam.questions.find((q: any) => q._id?.toString() === id || q.id === id);
+      // If it's an MCQ index (stored as 'idx:0'), convert back to value
+      let finalValue = val;
+      if (val.startsWith('idx:')) {
+         const idx = parseInt(val.split(':')[1]);
+         finalValue = String.fromCharCode(65 + idx);
+      }
+      
+      return {
+        questionId: id,
+        selectedValue: finalValue
+      };
+    });
+
+    submitExam.mutate({
+      examId: (attempt.exam as any)._id,
+      attemptId: attemptId as string,
+      answers: submissionAnswers
+    }, {
+      onSuccess: (data) => {
+        router.push(`/courses/exam/result/${data._id}`);
+      }
+    });
+  };
+
+  if (isLoading) return (
+     <div className="min-h-screen bg-black flex flex-col items-center justify-center space-y-4">
+        <Binary className="h-12 w-12 text-red-500 animate-pulse" />
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Synchronizing War Room Matrix...</p>
+     </div>
+  );
+
+  if (!attempt || !attempt.exam) return (
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center space-y-4 text-center p-8">
+        <ShieldAlert className="h-12 w-12 text-red-500" />
+        <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Signal Interrupted</h2>
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 max-w-xs">The evaluation node could not be retrieved from the central nexus. Verify your mission credentials.</p>
+        <Button onClick={() => router.push('/dashboard')} variant="outline" className="mt-4 border-white/10 text-white font-black uppercase tracking-widest text-[9px]">Return to Nexus</Button>
+    </div>
+  );
+
+  const currentQuestion = attempt.exam.questions[currentQuestionIndex];
+  const progress = (Object.keys(answers).length / attempt.exam.questions.length) * 100;
+  
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white selection:bg-red-500/30 overflow-hidden flex flex-col font-sans">
+      {/* 1. Tactical HUD (Top Bar) */}
+      <header className="h-20 border-b border-white/5 bg-black/40 backdrop-blur-xl px-8 flex items-center justify-between sticky top-0 z-50">
+          <div className="flex items-center gap-2 md:gap-6 min-w-0">
+             <div className="flex items-center gap-2 md:gap-3">
+                <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
+                   <Terminal className="h-4 w-4 md:h-5 md:w-5 text-red-500" />
+                </div>
+                <div className="min-w-0">
+                   <h1 className="text-sm md:text-xl font-black uppercase italic tracking-tighter leading-none truncate max-w-[120px] xs:max-w-[180px] md:max-w-md">{attempt.exam.title}</h1>
+                   <div className="flex items-center gap-2 mt-0.5 md:mt-1">
+                      <Badge variant="outline" className="text-[6px] md:text-[7px] font-black tracking-widest border-red-500/20 text-red-500 uppercase h-3.5 md:h-4 px-1">Active</Badge>
+                      {isSyncing && (
+                         <div className="flex items-center gap-1 animate-pulse">
+                            <Network className="h-2 w-2 md:h-3 md:w-3 text-emerald-500" />
+                            <span className="hidden xs:inline text-[6px] md:text-[7px] font-black uppercase tracking-widest text-emerald-500">Link</span>
+                         </div>
+                      )}
+                   </div>
+                </div>
+             </div>
+          </div>
+
+          <div className="flex items-center gap-3 md:gap-8">
+             <div className="flex flex-col items-end">
+                <span className="hidden xs:block text-[7px] md:text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-0.5 md:mb-1">Time Remaining</span>
+                <div className={cn(
+                  "flex items-center gap-1.5 md:gap-3 px-2 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl border transition-all",
+                  timeLeft < 300 && timeLeft > 0 ? "bg-red-500/10 border-red-500/40 text-red-500 animate-pulse" : "bg-white/5 border-white/10 text-white"
+                )}>
+                   <Timer className="h-3 w-3 md:h-4 md:w-4" />
+                   <span className="text-sm md:text-xl font-black tabular-nums tracking-tighter">{formatTime(timeLeft)}</span>
+                </div>
+             </div>
+
+             <Button 
+                onClick={handleFinalSubmission}
+                disabled={submitExam.isPending}
+                className="h-9 md:h-12 px-3 md:px-8 bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-[0.1em] md:tracking-[0.2em] rounded-lg md:rounded-xl text-[9px] md:text-xs shadow-2xl shadow-red-600/20"
+             >
+                {submitExam.isPending ? "UPLINK..." : "Submit"}
+             </Button>
+          </div>
+      </header>
+
+      {/* 2. Main War Room Layout */}
+      <main className="flex-1 flex overflow-hidden">
+         {/* Left Side: Question Cockpit */}
+         <div className="flex-1 overflow-y-auto p-12 custom-scrollbar relative">
+            <div className="max-w-4xl mx-auto space-y-12">
+               {/* Progress Module */}
+               <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-white/40">Engagement Matrix: Question {currentQuestionIndex + 1}/{attempt.exam.questions.length}</span>
+                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-white/40">{Math.round(progress)}% Optimized</span>
+                  </div>
+                  <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                     <motion.div 
+                        initial={{ width: 0 }}
+                        animate={{ width: `${progress}%` }}
+                        className="h-full bg-gradient-to-r from-red-600 to-red-400 shadow-[0_0_15px_rgba(220,38,38,0.5)]"
+                     />
+                  </div>
+               </div>
+
+               {/* Question Panel */}
+               <AnimatePresence mode="wait">
+                  <motion.div 
+                     key={currentQuestionIndex}
+                     initial={{ opacity: 0, x: 20 }}
+                     animate={{ opacity: 1, x: 0 }}
+                     exit={{ opacity: 0, x: -20 }}
+                     className="space-y-10"
+                  >
+                      <div className="space-y-4">
+                         <div className="flex items-center gap-4">
+                            <div className="h-7 w-7 md:h-8 md:w-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[9px] md:text-[10px] font-black text-white/40">
+                               Q{currentQuestionIndex + 1}
+                            </div>
+                            <Badge className="bg-red-500/10 text-red-500 text-[7px] md:text-[8px] font-black uppercase tracking-widest border-none">
+                               {currentQuestion?.marks} Marks Point
+                            </Badge>
+                         </div>
+                         <h2 className="text-xl xs:text-2xl md:text-4xl font-black uppercase italic tracking-tighter text-white leading-tight underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
+                            {currentQuestion?.questionText}
+                         </h2>
+                      </div>
+
+                     <div className="grid gap-4">
+                        {/* MCQ / True False Logic */}
+                        {(currentQuestion?.type === 'mcq' || currentQuestion?.type === 'true_false') && currentQuestion?.options.map((option: string, idx: number) => (
+                          <div 
+                            key={`${currentQuestion._id}-${idx}`}
+                            onClick={() => handleSelectAnswer(currentQuestion._id, `idx:${idx}`)}
+                            className={cn(
+                              "group relative p-6 rounded-[2rem] border transition-all cursor-pointer overflow-hidden",
+                              answers[currentQuestion._id] === `idx:${idx}` 
+                                ? "bg-red-600/10 border-red-600/50 shadow-2xl shadow-red-600/10" 
+                                : "bg-white/5 border-white/5 hover:bg-white/[0.08] hover:border-white/10"
+                            )}
+                          >
+                             <div className="flex items-center gap-4 md:gap-6 relative z-10">
+                                <div className={cn(
+                                   "h-8 w-8 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[10px] md:text-xs transition-all shrink-0",
+                                   answers[currentQuestion._id] === `idx:${idx}` 
+                                     ? "bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)]" 
+                                     : "border-white/10 text-white/20 group-hover:border-white/30"
+                                )}>
+                                   {String.fromCharCode(65 + idx)}
+                                </div>
+                                <span className={cn(
+                                   "text-xs md:text-sm font-bold uppercase tracking-wider md:tracking-widest transition-all",
+                                   answers[currentQuestion._id] === `idx:${idx}` ? "text-white" : "text-white/60 group-hover:text-white/80"
+                                )}>
+                                   {option}
+                                </span>
+                             </div>
+                             {answers[currentQuestion._id] === option && (
+                                <motion.div 
+                                   layoutId="activeGlow"
+                                   className="absolute inset-0 bg-gradient-to-r from-red-600/5 to-transparent pointer-none"
+                                />
+                             )}
+                          </div>
+                        ))}
+
+                        {/* Subjective Logic (Short Answer / Essay) */}
+                        {(currentQuestion?.type === 'short_answer' || currentQuestion?.type === 'essay') && (
+                           <div className="space-y-4">
+                              <textarea 
+                                 value={answers[currentQuestion._id] || ''}
+                                 onChange={(e) => handleSelectAnswer(currentQuestion._id, e.target.value)}
+                                 placeholder="Initialize intellectual response..."
+                                 className="w-full min-h-[300px] bg-white/[0.02] border border-white/5 rounded-[2.5rem] p-8 text-white font-bold text-sm tracking-wide focus:outline-none focus:border-red-500/40 focus:bg-white/[0.04] transition-all custom-scrollbar placeholder:text-white/10"
+                              />
+                              <div className="flex items-center gap-3 px-4">
+                                 <Terminal className="h-3 w-3 text-red-500/40" />
+                                 <span className="text-[8px] font-black uppercase tracking-widest text-white/20">Uplink active: Character count {answers[currentQuestion._id]?.length || 0}</span>
+                              </div>
+                           </div>
+                        )}
+                     </div>
+                  </motion.div>
+               </AnimatePresence>
+
+               {/* Navigation Actions */}
+               <div className="flex items-center justify-between pt-8 md:pt-12 border-t border-white/5">
+                  <Button 
+                     variant="ghost" 
+                     onClick={() => setCurrentQuestionIndex(prev => Math.max(0, prev - 1))}
+                     disabled={currentQuestionIndex === 0}
+                     className="h-12 md:h-14 px-4 md:px-8 rounded-xl md:rounded-2xl text-white/40 hover:text-white font-black uppercase tracking-widest text-[8px] md:text-[10px]"
+                  >
+                     <ChevronLeft className="mr-1 md:mr-2 h-3 w-3 md:h-4 md:w-4" /> <span className="hidden xs:inline">Back</span>
+                  </Button>
+
+                  <div className="flex items-center gap-2 md:gap-4">
+                     <Button 
+                        variant="outline" 
+                        onClick={() => toggleFlag(currentQuestion?._id)}
+                        className={cn(
+                           "h-12 w-12 md:h-14 md:w-14 rounded-xl md:rounded-2xl border-white/10 transition-all",
+                           currentQuestion && flaggedQuestions.includes(currentQuestion._id) ? "bg-orange-500/20 border-orange-500/50 text-orange-500 shadow-xl shadow-orange-500/10" : "bg-white/5 text-white/40 hover:text-white"
+                        )}
+                     >
+                        <Flag className={cn("h-4 w-4 md:h-5 md:w-5", currentQuestion && flaggedQuestions.includes(currentQuestion._id) && "fill-current")} />
+                     </Button>
+                     <Button 
+                        onClick={() => setCurrentQuestionIndex(prev => Math.min(attempt.exam.questions.length - 1, prev + 1))}
+                        disabled={currentQuestionIndex === attempt.exam.questions.length - 1}
+                        className="h-12 md:h-14 px-6 md:px-12 bg-white hover:bg-white/90 text-black font-black uppercase tracking-[0.1em] md:tracking-[0.2em] rounded-xl md:rounded-2xl text-[8px] md:text-[10px] shadow-2xl"
+                     >
+                        <span className="hidden xs:inline">Forward</span> Vector <ChevronRight className="ml-1 md:ml-2 h-3 w-3 md:h-4 md:w-4" />
+                     </Button>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+         {/* Right Side: Neural Minimap (Hidden on Mobile, Sticky on Desktop) */}
+         <aside className="hidden lg:flex w-96 border-l border-white/5 bg-[#050505] p-8 flex-col gap-8">
+            <div className="space-y-6">
+               <div className="flex items-center gap-3">
+                  <Zap className="h-4 w-4 text-red-500" />
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/60">Neural Minimap</h3>
+               </div>
+
+               <div className="grid grid-cols-5 gap-3">
+                  {attempt.exam.questions.map((q: any, idx: number) => (
+                    <div 
+                      key={q._id}
+                      onClick={() => setCurrentQuestionIndex(idx)}
+                      className={cn(
+                        "h-12 w-full rounded-xl border flex items-center justify-center cursor-pointer transition-all relative overflow-hidden",
+                        currentQuestionIndex === idx ? "border-red-500 shadow-[0_0_15px_rgba(220,38,38,0.2)]" : "border-white/5",
+                        answers[q._id] ? "bg-red-500/10" : "bg-white/[0.02]",
+                        flaggedQuestions.includes(q._id) && "border-orange-500/50 bg-orange-500/10"
+                      )}
+                    >
+                       <span className={cn(
+                          "text-[9px] font-black uppercase tracking-widest",
+                          currentQuestionIndex === idx ? "text-red-500" : (answers[q._id] ? "text-white/60" : "text-white/20")
+                       )}>
+                          {String(idx + 1).padStart(2, '0')}
+                       </span>
+                       {answers[q._id] && !flaggedQuestions.includes(q._id) && (
+                          <div className="absolute top-0 right-0 h-1.5 w-1.5 bg-red-500 rounded-full translate-x-1/2 -translate-y-1/2" />
+                       )}
+                       {flaggedQuestions.includes(q._id) && (
+                          <div className="absolute top-0 right-0 h-1.5 w-1.5 bg-orange-500 rounded-full translate-x-1/2 -translate-y-1/2" />
+                       )}
+                    </div>
+                  ))}
+               </div>
+            </div>
+
+            <div className="mt-auto space-y-4">
+               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-4">
+                  <div className="flex items-center gap-2">
+                     <ShieldAlert className="h-4 w-4 text-red-500" />
+                     <span className="text-[9px] font-black uppercase tracking-widest text-white/60">Integrity Metrics</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                     <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground">Violations</span>
+                     <span className="text-[10px] font-black text-red-500">{attempt.violations || 0}/3</span>
+                  </div>
+                  <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                     <div className="h-full bg-red-500 transition-all duration-500" style={{ width: `${((attempt.violations || 0) / 3) * 100}%` }} />
+                  </div>
+               </div>
+
+               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center gap-4">
+                  <Activity className="h-5 w-5 text-blue-500" />
+                  <div>
+                     <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground block">Tactical Status</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-white">Nominal Operations</span>
+                  </div>
+               </div>
+            </div>
+         </aside>
+      </main>
+    </div>
+  );
+}

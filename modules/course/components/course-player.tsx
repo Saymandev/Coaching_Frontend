@@ -1,0 +1,1165 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { 
+  PlayCircle, 
+  ChevronRight, 
+  ChevronLeft, 
+  Layers, 
+  Lock, 
+  Monitor,
+  Minimize2,
+  VolumeX,
+  Volume2,
+  Play,
+  Pause,
+  RotateCcw,
+  Maximize,
+  Menu,
+  X,
+  Loader2,
+  CheckCircle2
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { cn } from '@/lib/utils';
+import { useCurriculum } from '@/hooks/api/use-courses';
+import { Button } from '@/components/ui/button';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
+import { Module, Lesson, Content } from '@/types/course';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { AssignmentSubmissionModal } from '../../assignment/components/assignment-submission-modal';
+import { MessageSquare, FileText, ClipboardList, Share2, HelpCircle, Send } from 'lucide-react';
+import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Input } from "@/components/ui/input";
+import { useRef } from 'react';
+import { useAuthStore } from '@/store/use-auth-store';
+
+interface CoursePlayerProps {
+  courseId: string;
+  courseTitle: string;
+  backUrl?: string;
+}
+
+export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: CoursePlayerProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const { data: curriculum, isLoading } = useCurriculum(courseId);
+  const [activeLesson, setActiveLessonState] = useState<Lesson | null>(null);
+  const primaryVideo = activeLesson?.content?.find((c: any) => c.type === 'video');
+  
+  const handleBack = () => {
+    router.push(backUrl);
+  };
+  
+  const setActiveLesson = (lesson: Lesson | null) => {
+    setActiveLessonState(lesson);
+    if (lesson) {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set('v', stringifyId(lesson._id));
+      router.replace(`${pathname}?${params.toString()}`);
+    }
+  };
+
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({});
+  const [isTheatreMode, setIsTheatreMode] = useState(false);
+  const { user } = useAuthStore();
+  const [isSecurityBreached, setIsSecurityBreached] = useState(false);
+  const [securityReason, setSecurityReason] = useState('');
+  const [userIp, setUserIp] = useState('FETCHING...');
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Custom Player State
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const hasResumed = useRef(false);
+  const stringifyId = (id: any) => {
+    if (!id) return '';
+    if (typeof id === 'string') return id;
+    return id._id?.toString() || id.toString() || '';
+  };
+  const { 
+    doubts = [], 
+    assignments = [],
+    resources = [],
+    enrollment, 
+    finalizeLesson, 
+    updateActivity,
+    createDoubt,
+    isCreatingDoubt,
+    submitAssignment,
+    isSubmittingAssignment,
+    isFinalizing,
+    isLoading: isNexusLoading
+  } = useLearnerNexus(courseId, activeLesson?._id);
+
+  const [doubtTitle, setDoubtTitle] = useState('');
+  const [doubtText, setDoubtText] = useState('');
+  
+  const [selectedAssignment, setSelectedAssignment] = useState<any>(null);
+  const [isSubmissionModalOpen, setIsSubmissionModalOpen] = useState(false);
+
+  const handleDoubtSubmit = () => {
+    if (!doubtText.trim() || !activeLesson) return;
+    createDoubt.mutate({
+        title: doubtTitle || `Inquiry: ${activeLesson.title}`,
+        description: doubtText,
+        course: courseId,
+        lesson: activeLesson._id,
+        batch: enrollment?.batch?._id
+    }, {
+        onSuccess: () => {
+            setDoubtText('');
+            setDoubtTitle('');
+        }
+    });
+  };
+
+  const isAdmin = user?.role === 'admin';
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [buffered, setBuffered] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [isMuted, setIsMuted] = useState(false);
+  const [playbackSpeed, setPlaybackSpeed] = useState(1);
+  const [showControls, setShowControls] = useState(true);
+  const [watermarkPos, setWatermarkPos] = useState({ top: '20%', left: '20%' });
+
+  // Fetch IP for Watermark
+  useEffect(() => {
+    fetch('https://api.ipify.org?format=json')
+      .then(res => res.json())
+      .then(data => setUserIp(data.ip))
+      .catch(() => setUserIp('PROTECTED'));
+  }, []);
+
+  // Iron-Matrix: DevTools Sentinel
+  useEffect(() => {
+    const threshold = 160;
+    const checkDevTools = () => {
+      const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+      const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+      if (widthThreshold || heightThreshold) {
+        setIsSecurityBreached(true);
+        setSecurityReason('INSPECTION_PROTOCOL_DETECTED');
+        if (isPlaying) videoRef.current?.pause();
+      }
+    };
+    
+    // Debugger trap
+    const devtoolsDetector = () => {
+      const start = new Date().getTime();
+      // eslint-disable-next-line no-debugger
+      debugger;
+      const end = new Date().getTime();
+      if (end - start > 100) {
+        setIsSecurityBreached(true);
+        setSecurityReason('DEBUGGER_ACTIVE');
+        if (isPlaying) videoRef.current?.pause();
+      }
+    };
+
+    const interval = setInterval(() => {
+        checkDevTools();
+        devtoolsDetector();
+    }, 2000);
+    
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  // Iron-Matrix: Focus-Lock Protocol
+  useEffect(() => {
+    const handleBlur = () => {
+      if (isPlaying && videoRef.current) {
+        videoRef.current.pause();
+        setShowControls(true);
+      }
+    };
+    window.addEventListener('blur', handleBlur);
+    return () => window.removeEventListener('blur', handleBlur);
+  }, [isPlaying]);
+
+  // Iron-Matrix: Keyboard Lockdown
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Block F12, Ctrl+Shift+I, Ctrl+U, Ctrl+S
+      if (
+        e.key === 'F12' || 
+        (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+        (e.ctrlKey && e.key === 'u') || 
+        (e.ctrlKey && e.key === 's') ||
+        e.key === 'PrintScreen'
+      ) {
+        e.preventDefault();
+        setIsSecurityBreached(true);
+        setSecurityReason('UNAUTHORIZED_INPUT_PROTOCOL');
+        return false;
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Dynamic Watermark Logic (Accelerated)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setWatermarkPos({
+        top: `${Math.random() * 85 + 5}%`,
+        left: `${Math.random() * 85 + 5}%`
+      });
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) videoRef.current.pause();
+      else videoRef.current.play();
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  const [blobUrl, setBlobUrl] = useState<string | null>(null);
+
+  // Ghost Protocol: Blob URL Masking Handshake
+  useEffect(() => {
+    if (primaryVideo?.url) {
+      // Direct assignment as initial state to prevent black screen
+      setBlobUrl(primaryVideo.url);
+      
+      // Attempt masking protocol in background
+      fetch(primaryVideo.url, { mode: 'cors' })
+        .then(res => {
+          if (!res.ok) throw new Error('Network response not ok');
+          return res.blob();
+        })
+        .then(blob => {
+          const url = URL.createObjectURL(blob);
+          setBlobUrl(url);
+        })
+        .catch(err => {
+          console.warn('[Iron-Matrix] Masking protocol bypassed:', err.message);
+          // Already set to primaryVideo.url above
+        });
+    }
+    return () => {
+      if (blobUrl && blobUrl.startsWith('blob:')) URL.revokeObjectURL(blobUrl);
+    };
+  }, [primaryVideo?.url]);
+
+  // Auto-play when lesson changes
+  useEffect(() => {
+    if (activeLesson && videoRef.current && blobUrl) {
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      }
+    }
+  }, [activeLesson, blobUrl]);
+
+  const handleTimeUpdate = () => {
+    if (videoRef.current) {
+      setCurrentTime(videoRef.current.currentTime);
+      // Track buffered chunks
+      if (videoRef.current.buffered.length > 0) {
+        const lastBuffer = videoRef.current.buffered.end(videoRef.current.buffered.length - 1);
+        setBuffered(lastBuffer);
+      }
+    }
+  };
+
+  const handleLoadedMetadata = () => {
+    if (videoRef.current) setDuration(videoRef.current.duration);
+  };
+
+  const handleScrub = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const time = Number(e.target.value);
+    setCurrentTime(time);
+    if (videoRef.current) videoRef.current.currentTime = time;
+  };
+
+  const skip = (amount: number) => {
+    if (videoRef.current) videoRef.current.currentTime += amount;
+  };
+
+  // Heartbeat: Synchronize Playback Offset with Institutional Matrix
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (isPlaying && activeLesson && enrollment) {
+      interval = setInterval(() => {
+        updateActivity.mutate({ 
+          lId: stringifyId(activeLesson._id), 
+          time: Math.floor(videoRef.current?.currentTime || 0) 
+        });
+      }, 20000); // 20-second heartbeat
+    }
+    return () => clearInterval(interval);
+  }, [isPlaying, activeLesson, enrollment]);
+
+  const handleNextLesson = () => {
+    if (!curriculum || !activeLesson) return;
+
+    // Auto-Finalize current protocol if not already completed
+    const lessonId = stringifyId(activeLesson._id);
+    const isCompleted = enrollment?.completedLessons?.some((id: any) => stringifyId(id) === lessonId);
+    if (!isCompleted && !isAdmin) {
+      finalizeLesson.mutate(activeLesson._id);
+    }
+
+    let found = false;
+    for (const module of curriculum) {
+      for (let i = 0; i < module.lessons.length; i++) {
+        if (module.lessons[i]._id === activeLesson._id) {
+          if (i < module.lessons.length - 1) {
+            setActiveLesson(module.lessons[i + 1]);
+            return;
+          }
+          found = true;
+          break;
+        }
+      }
+      if (found) {
+        // Move to next module's first lesson
+        const nextModuleIndex = curriculum.indexOf(module) + 1;
+        if (nextModuleIndex < curriculum.length) {
+          setActiveLesson(curriculum[nextModuleIndex].lessons[0]);
+          setExpandedModules(prev => ({ ...prev, [curriculum[nextModuleIndex]._id]: true }));
+        }
+        return;
+      }
+    }
+  };
+
+  const handlePrevLesson = () => {
+    if (!curriculum || !activeLesson) return;
+    let found = false;
+    for (const module of curriculum) {
+      for (let i = 0; i < module.lessons.length; i++) {
+        if (module.lessons[i]._id === activeLesson._id) {
+          if (i > 0) {
+            setActiveLesson(module.lessons[i - 1]);
+            return;
+          }
+          found = true;
+          break;
+        }
+      }
+      if (found) {
+        // Move to prev module's last lesson
+        const prevModuleIndex = curriculum.indexOf(module) - 1;
+        if (prevModuleIndex >= 0) {
+          const prevModule = curriculum[prevModuleIndex];
+          setActiveLesson(prevModule.lessons[prevModule.lessons.length - 1]);
+          setExpandedModules(prev => ({ ...prev, [prevModule._id]: true }));
+        }
+        return;
+      }
+    }
+  };
+
+  const toggleFullscreen = () => {
+    if (videoRef.current) {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else videoRef.current.parentElement?.requestFullscreen();
+    }
+  };
+
+  // Sync state to video element
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.volume = volume;
+      videoRef.current.muted = isMuted;
+      videoRef.current.playbackRate = playbackSpeed;
+    }
+  }, [volume, isMuted, playbackSpeed]);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile) setIsSidebarOpen(false);
+  }, [isMobile]);
+
+  // Auto-Resume: Synchronize with Institutional Persistent State
+  useEffect(() => {
+    if (hasResumed.current) return;
+    
+    if (Array.isArray(curriculum) && curriculum.length > 0 && enrollment) {
+      const urlLessonId = searchParams.get('v');
+      const lastLessonId = urlLessonId || stringifyId(enrollment?.lastWatchedLesson);
+      const lastLessonTime = urlLessonId ? 0 : (enrollment?.lastWatchedTime || 0);
+
+      if (lastLessonId) {
+        // Search for the persistent lesson in the matrix
+        for (const module of curriculum) {
+          const found = module.lessons?.find((l: any) => stringifyId(l._id) === lastLessonId);
+          if (found) {
+            hasResumed.current = true;
+            setActiveLessonState(found); // Internal state only on resume
+            setExpandedModules(prev => ({ ...prev, [stringifyId(module._id)]: true }));
+            
+            // Set initial playback offset
+            if (videoRef.current) {
+              const timer = setTimeout(() => {
+                if (videoRef.current) {
+                  videoRef.current.currentTime = lastLessonTime;
+                  setCurrentTime(lastLessonTime);
+                }
+              }, 800);
+              return () => clearTimeout(timer);
+            }
+            return;
+          }
+        }
+      }
+    }
+  }, [curriculum, enrollment]); // Triggers on initial load
+
+  // URL Synchronization: Watch for URL changes (Back/Forward navigation)
+  useEffect(() => {
+    if (!curriculum) return;
+    const urlLessonId = searchParams.get('v');
+    if (urlLessonId && stringifyId(activeLesson?._id) !== urlLessonId) {
+      for (const module of curriculum) {
+        const found = module.lessons?.find((l: any) => stringifyId(l._id) === urlLessonId);
+        if (found) {
+          setActiveLessonState(found);
+          setExpandedModules(prev => ({ ...prev, [stringifyId(module._id)]: true }));
+          break;
+        }
+      }
+    }
+  }, [searchParams, curriculum]);
+
+  // Initial Protocol Selection (Fallback) - Only if not resumed or loading
+  useEffect(() => {
+    if (isLoading || activeLesson || hasResumed.current) return;
+
+    if (Array.isArray(curriculum) && curriculum.length > 0) {
+      const firstModule = curriculum[0];
+      if (firstModule.lessons?.length > 0) {
+        // Final guard: check if we should still consider it "not resumed"
+        // This is a safety net for when enrollment data hasn't arrived but isLoading is false
+        if (!enrollment && !isNexusLoading) {
+            setActiveLesson(firstModule.lessons[0]);
+            setExpandedModules(prev => ({ ...prev, [stringifyId(firstModule._id)]: true }));
+        }
+      }
+    }
+  }, [curriculum, activeLesson, isLoading, enrollment, isNexusLoading]);
+
+  const toggleModule = (id: string) => {
+    const sId = stringifyId(id);
+    setExpandedModules(prev => ({ ...prev, [sId]: !prev[sId] }));
+  };
+
+  if (isLoading) {
+    return (
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-black gap-4">
+        <Loader2 className="h-12 w-12 text-emerald-500 animate-spin" />
+        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-emerald-500/50">Synchronizing Matrix Content...</p>
+      </div>
+    );
+  }
+
+
+
+  return (
+    <div className="h-screen w-full overflow-hidden flex flex-col lg:flex-row bg-black relative">
+       {/* Mobile Overlay */}
+       <AnimatePresence>
+         {isMobile && isSidebarOpen && (
+           <motion.div 
+             initial={{ opacity: 0 }}
+             animate={{ opacity: 1 }}
+             exit={{ opacity: 0 }}
+             onClick={() => setIsSidebarOpen(false)}
+             className="absolute inset-0 bg-black/60 backdrop-blur-sm z-[60]"
+           />
+         )}
+       </AnimatePresence>
+
+      {/* Dynamic Navigation Sidebar */}
+      <motion.aside 
+        initial={false}
+        animate={{ 
+          width: isMobile ? (isSidebarOpen ? '100%' : 0) : ((isSidebarOpen && !isTheatreMode) ? 350 : 0), 
+          opacity: (isSidebarOpen || !isMobile) ? 1 : 0,
+          x: isMobile ? (isSidebarOpen ? 0 : -100) : 0
+        }}
+        className={cn(
+          "border-r border-white/5 bg-[#050505] flex flex-col overflow-hidden transition-all duration-500",
+          isMobile ? "fixed inset-0 z-[70]" : "h-full relative z-50"
+        )}
+      >
+        <div className="p-4 md:p-6 border-b border-white/5 flex items-center justify-between bg-black/40 backdrop-blur-xl">
+          <div className="flex flex-col gap-1">
+             <div className="flex items-center gap-2 text-emerald-500">
+                <Layers className="h-3 w-3" />
+                <span className="text-[8px] md:text-[9px] font-black uppercase tracking-[0.3em]">Course Index</span>
+             </div>
+             <h2 className="text-[10px] md:text-xs font-black uppercase truncate max-w-[200px] text-white/90 italic tracking-tighter">
+                {courseTitle}
+             </h2>
+          </div>
+          <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(false)} className="h-8 w-8 rounded-full hover:bg-white/5">
+             <X className="h-4 w-4" />
+          </Button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-3 md:p-4 custom-scrollbar-emerald">
+          <div className="space-y-2">
+            {curriculum?.map((module: any, mIndex: number) => {
+              const moduleId = stringifyId(module._id);
+              const isExpanded = expandedModules[moduleId];
+              return (
+                <div key={moduleId} className="space-y-1">
+                  <button 
+                    onClick={() => toggleModule(module._id)}
+                    className={cn(
+                      "w-full p-3 md:p-4 rounded-xl md:rounded-2xl flex items-center justify-between text-left transition-all",
+                      isExpanded ? "bg-emerald-500/5 border border-emerald-500/10" : "hover:bg-white/[0.02]"
+                    )}
+                  >
+                    <div className="flex items-center gap-2 md:gap-3">
+                      <div className="h-5 w-5 md:h-6 md:w-6 rounded-lg bg-white/5 flex items-center justify-center text-[8px] md:text-[10px] font-black text-muted-foreground">
+                        {mIndex + 1}
+                      </div>
+                      <span className="text-[10px] md:text-[11px] font-black uppercase tracking-wider text-white/80">{module.title}</span>
+                    </div>
+                    {isExpanded ? <ChevronLeft className="h-4 w-4 -rotate-90 text-emerald-500" /> : <ChevronRight className="h-4 w-4 text-muted-foreground/40" />}
+                  </button>
+
+                  <AnimatePresence>
+                    {isExpanded && (
+                      <motion.div 
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="overflow-hidden pl-3 md:pl-4 pr-1 space-y-1"
+                      >
+                          {module.lessons?.map((lesson: any) => {
+                            const lessonId = stringifyId(lesson._id);
+                            const isActive = stringifyId(activeLesson?._id) === lessonId;
+                            return (
+                              <button
+                                key={lessonId}
+                                onClick={() => {
+                                  setActiveLesson(lesson);
+                                  if (isMobile) setIsSidebarOpen(false);
+                                }}
+                                className={cn(
+                                  "w-full p-3 md:p-4 rounded-lg md:rounded-xl flex items-center justify-between text-left group transition-all",
+                                  isActive ? "bg-white/[0.05] border border-white/10" : "hover:bg-white/[0.01]"
+                                )}
+                              >
+                                <div className="flex items-center gap-2 md:gap-3">
+                                  <div className={cn(
+                                    "h-1.5 w-1.5 md:h-2 md:w-2 rounded-full border transition-all",
+                                    isActive ? "bg-emerald-500 border-emerald-400 shadow-[0_0_10px_#10b981]" : "border-white/10"
+                                  )} />
+                                  <span className={cn(
+                                    "text-[9px] md:text-[10px] font-bold uppercase tracking-[0.15em] transition-all",
+                                    isActive ? "text-white" : "text-muted-foreground group-hover:text-white/60"
+                                  )}>
+                                    {lesson.title}
+                                  </span>
+                                  {enrollment?.completedLessons?.some((id: any) => stringifyId(id) === lessonId) && (
+                                    <CheckCircle2 className="h-2 w-2 md:h-2.5 md:w-2.5 text-emerald-500/60" />
+                                  )}
+                                </div>
+                                <PlayCircle className={cn(
+                                  "h-2.5 w-2.5 md:h-3 md:w-3 transition-all",
+                                  isActive ? "text-emerald-500 opacity-100" : "text-white/10 opacity-0 group-hover:opacity-100"
+                                )} />
+                              </button>
+                            );
+                          })}
+                          {(!module.lessons || module.lessons.length === 0) && (
+                            <div className="p-4 text-center">
+                              <p className="text-[8px] font-black uppercase tracking-widest text-white/20 italic">No protocols found in this sector</p>
+                            </div>
+                          )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </motion.aside>
+
+      {/* Main Playback HUD */}
+      <section className="flex-1 flex flex-col relative h-screen overflow-hidden bg-black">
+         {/* Top Navigation Strip */}
+         <header className="h-auto md:h-[80px] border-b border-white/5 flex flex-col md:flex-row items-center justify-between p-4 md:px-10 bg-black/40 backdrop-blur-xl z-10 shrink-0 gap-4">
+           <div className="flex items-center justify-between w-full md:w-auto md:gap-6">
+              <div className="flex items-center gap-3">
+                {!isSidebarOpen && (
+                  <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(true)} className="h-9 w-9 md:h-10 md:w-10 bg-white/5 hover:bg-emerald-500/10 hover:text-emerald-500 transition-all rounded-xl">
+                    <Menu className="h-4 w-4" />
+                  </Button>
+                )}
+                <div className="flex flex-col min-w-0">
+                   <div className="flex items-center gap-2 overflow-hidden">
+                      <span className="text-[7px] md:text-[10px] font-black uppercase text-emerald-500/80 tracking-[0.2em] md:tracking-[0.4em] whitespace-nowrap">Protocol</span>
+                      <span className="text-[6px] md:text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 uppercase tracking-widest whitespace-nowrap">Live Matrix</span>
+                   </div>
+                   <h1 className="text-xs md:text-xl font-black uppercase italic tracking-tighter text-white truncate max-w-[140px] xs:max-w-[200px] md:max-w-md">
+                     {activeLesson?.title || 'Initializing Protocol...'}
+                   </h1>
+                </div>
+              </div>
+
+              <div className="flex md:hidden items-center gap-2">
+                 <Button 
+                  onClick={() => activeLesson && finalizeLesson.mutate(activeLesson._id)}
+                  disabled={isFinalizing || (enrollment?.completedLessons?.includes(activeLesson?._id) && !isAdmin)}
+                  size="icon"
+                  className="h-9 w-9 rounded-xl bg-emerald-500 text-black shadow-lg shadow-emerald-500/20"
+                >
+                  {isFinalizing ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
+                </Button>
+              </div>
+           </div>
+           
+           <div className="hidden md:flex items-center gap-3">
+              <Button 
+                variant="ghost" 
+                onClick={handleBack}
+                className="h-10 lg:h-12 px-4 lg:px-6 rounded-xl border border-white/5 hover:border-emerald-500/30 text-[9px] lg:text-[10px] font-black uppercase tracking-widest gap-2 lg:gap-3 italic"
+              >
+                 <ChevronLeft className="h-3 w-3" /> <span className="hidden sm:inline">Portal Exit</span>
+              </Button>
+              <Button 
+                onClick={() => activeLesson && finalizeLesson.mutate(activeLesson._id)}
+                disabled={isFinalizing || (enrollment?.completedLessons?.includes(activeLesson?._id) && !isAdmin)}
+                className="h-10 lg:h-12 px-6 lg:px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] lg:text-[10px] font-black uppercase tracking-[0.2em] lg:tracking-[0.3em] gap-2 lg:gap-3 italic shadow-2xl shadow-emerald-500/20 disabled:bg-emerald-500/40"
+              >
+                 {isFinalizing ? <Loader2 className="h-4 w-4 animate-spin" /> : (
+                   <>
+                     <span className="hidden sm:inline">
+                       {enrollment?.completedLessons?.includes(activeLesson?._id) ? "Finalized" : "Finalize"}
+                     </span> 
+                     <CheckCircle2 className="h-4 w-4" />
+                   </>
+                 )}
+              </Button>
+           </div>
+         </header>
+
+          <div className="flex-1 flex flex-col overflow-y-auto custom-scrollbar-emerald pb-10">
+            <div className={cn(
+              "w-full transition-all duration-700 ease-in-out relative",
+              isTheatreMode ? "h-auto max-h-[85vh]" : "max-w-6xl mx-auto px-0 md:px-4 lg:px-12 mt-0 md:mt-6"
+            )}>
+              <div 
+                onContextMenu={(e) => e.preventDefault()}
+                className={cn(
+                  "w-full aspect-video bg-[#0a0a0a] group relative overflow-hidden transition-all duration-700",
+                  isTheatreMode ? "rounded-none" : "rounded-none md:rounded-[2.5rem] shadow-2xl border-b md:border border-white/10"
+                )}
+              >
+                {/* Cinematic Frame Glow */}
+                <div className="absolute inset-0 pointer-events-none z-10 border-[1px] border-emerald-500/10 rounded-inherit" />
+                <div className="absolute -inset-1 bg-emerald-500/10 blur-2xl opacity-0 group-hover:opacity-10 transition-opacity pointer-events-none" />
+                
+                {/* Mode Toggles Overlay */}
+                <div className="absolute top-6 right-6 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0">
+                  <Button 
+                    size="sm" 
+                    variant="secondary" 
+                    onClick={() => setIsTheatreMode(!isTheatreMode)}
+                    className="h-9 bg-black/60 backdrop-blur-md border border-white/10 hover:bg-emerald-500 hover:text-black transition-all rounded-lg text-[9px] font-black uppercase tracking-widest italic flex items-center gap-2"
+                  >
+                    {isTheatreMode ? <Minimize2 className="h-3 w-3" /> : <Monitor className="h-3 w-3" />}
+                    {isTheatreMode ? "Exit Cinema" : "Cinema Mode"}
+                  </Button>
+                </div>
+
+                {primaryVideo?.url ? (
+                  <div 
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="relative w-full h-full group/player overflow-hidden"
+                  >
+                    {/* Visual Camouflage (Moire Shield) Overlay */}
+                    <div className="absolute inset-0 z-20 pointer-events-none opacity-[0.03] overflow-hidden">
+                       <div className="w-full h-full bg-[repeating-linear-gradient(45deg,#000,#000_1px,transparent_1px,transparent_2px)] animate-pulse" />
+                    </div>
+
+                    {!blobUrl && (
+                      <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#050505] gap-4">
+                        <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
+                        <p className="text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/40">Encrypting Stream Matrix...</p>
+                      </div>
+                    )}
+
+                    <video
+                      ref={videoRef}
+                      src={blobUrl || undefined}
+                      className={cn(
+                        "w-full h-full object-contain transition-all duration-500",
+                        isSecurityBreached ? "blur-3xl grayscale scale-110" : "",
+                        !blobUrl ? "opacity-0" : "opacity-100"
+                      )}
+                      onTimeUpdate={handleTimeUpdate}
+                      onLoadedMetadata={handleLoadedMetadata}
+                      onEnded={handleNextLesson}
+                      onPlay={() => {
+                        if (isSecurityBreached) videoRef.current?.pause();
+                        else setIsPlaying(true);
+                      }}
+                      onPause={() => setIsPlaying(false)}
+                      onClick={togglePlay}
+                      playsInline
+                      crossOrigin="anonymous"
+                      disablePictureInPicture
+                      controlsList="nodownload"
+                    />
+
+                    {/* Security Protocol Warning Overlay */}
+                    <AnimatePresence>
+                      {isSecurityBreached && (
+                        <motion.div 
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="absolute inset-0 z-[100] bg-black/90 backdrop-blur-2xl flex flex-col items-center justify-center p-12 text-center"
+                        >
+                           <div className="h-24 w-24 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-8 animate-pulse">
+                              <Lock className="h-10 w-10 text-red-500" />
+                           </div>
+                           <h3 className="text-xl font-black uppercase text-red-500 tracking-[0.5em] mb-4 italic">Security Violation</h3>
+                           <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-10 max-w-sm">
+                             {securityReason}: System access has been suspended due to unauthorized interaction. Please refresh the matrix to continue.
+                           </p>
+                           <Button 
+                             variant="secondary" 
+                             onClick={() => window.location.reload()}
+                             className="bg-white/5 border-white/10 text-white rounded-xl px-10 hover:bg-red-500 hover:text-black transition-all text-[10px] font-black uppercase tracking-widest italic"
+                           >
+                              Reset Matrix Connection
+                           </Button>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    {/* Dynamic Identity Matrix Watermark */}
+                    <motion.div 
+                      animate={{ top: watermarkPos.top, left: watermarkPos.left }}
+                      transition={{ duration: 1, ease: "linear" }}
+                      className="absolute pointer-events-none z-30 opacity-20 select-none whitespace-nowrap"
+                    >
+                      <div className="flex flex-col items-center">
+                        <span className="text-[9px] font-black uppercase text-emerald-500 tracking-[0.3em] bg-black/40 px-2 py-0.5 rounded-lg border border-emerald-500/10 backdrop-blur-md">{user?.email}</span>
+                        <div className="flex gap-2 items-center mt-0.5">
+                           <span className="text-[7px] font-bold text-white/40 tracking-[0.2em] italic leading-none">{userIp}</span>
+                           <div className="h-1 w-1 rounded-full bg-emerald-500/40" />
+                           <span className="text-[7px] font-bold text-white/40 tracking-[0.2em] italic leading-none">{new Date().toLocaleTimeString()}</span>
+                        </div>
+                      </div>
+                    </motion.div>
+
+                    {/* Custom Nexus Control Shell */}
+                    <AnimatePresence>
+                      {showControls && (
+                        <motion.div 
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 20 }}
+                          className="absolute inset-x-0 bottom-0 z-40 p-6 bg-gradient-to-t from-black via-black/60 to-transparent pt-20"
+                        >
+                          {/* Progress Scrubber Container */}
+                          <div className="group/scrub mb-4 relative flex items-center h-4">
+                            {/* Background Track */}
+                            <div className="absolute inset-x-0 h-1.5 bg-white/10 rounded-full" />
+                            
+                            {/* Buffered Track (Chunk Load Indicator) */}
+                            <div 
+                              className="absolute h-1.5 bg-white/20 rounded-full transition-all duration-300"
+                              style={{ width: `${(buffered / duration) * 100}%` }}
+                            />
+
+                            {/* Active Playback Track */}
+                            <div 
+                              className="absolute h-1.5 bg-emerald-500 rounded-full z-10 shadow-[0_0_10px_rgba(16,185,129,0.5)]"
+                              style={{ width: `${(currentTime / duration) * 100}%` }}
+                            />
+
+                            {/* Transparent Interaction Range */}
+                            <input
+                              type="range"
+                              min={0}
+                              max={duration || 0}
+                              value={currentTime}
+                              onChange={handleScrub}
+                              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+                            />
+
+                            {/* Visual Handle (Thumb Indicator) */}
+                            <div 
+                              className="absolute h-4 w-4 bg-white rounded-full border-2 border-emerald-500 z-30 shadow-xl opacity-0 group-hover/scrub:opacity-100 transition-opacity pointer-events-none"
+                              style={{ left: `calc(${(currentTime / duration) * 100}% - 8px)` }}
+                            />
+                          </div>
+
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-6">
+                              <button onClick={togglePlay} className="text-white hover:text-emerald-500 transition-all">
+                                {isPlaying ? <Pause className="h-6 w-6 fill-current" /> : <Play className="h-6 w-6 fill-current" />}
+                              </button>
+                              
+                              <div className="flex items-center gap-3">
+                                <button onClick={handlePrevLesson} className="text-white/40 hover:text-white transition-all p-1">
+                                  <ChevronLeft className="h-5 w-5" />
+                                </button>
+                                <button onClick={handleNextLesson} className="text-white/40 hover:text-white transition-all p-1">
+                                  <ChevronRight className="h-5 w-5" />
+                                </button>
+                              </div>
+
+                              <div className="flex items-center gap-4 ml-2">
+                                <button onClick={() => skip(-10)} className="hidden xs:block text-white/60 hover:text-white transition-all">
+                                  <RotateCcw className="h-4 w-4" />
+                                </button>
+                                <span className="text-[9px] md:text-[10px] font-black text-white/80 font-mono tracking-widest whitespace-nowrap">
+                                  {Math.floor(currentTime / 60)}:{Math.floor(currentTime % 60).toString().padStart(2, '0')} <span className="text-white/20">/</span> {Math.floor(duration / 60)}:{Math.floor(duration % 60).toString().padStart(2, '0')}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                              <div className="flex items-center gap-2 group/volume relative">
+                                <button onClick={() => setIsMuted(!isMuted)} className="text-white/60 hover:text-white transition-all">
+                                  {isMuted || volume === 0 ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                                </button>
+                                <input
+                                  type="range"
+                                  min={0}
+                                  max={1}
+                                  step={0.1}
+                                  value={volume}
+                                  onChange={(e) => setVolume(Number(e.target.value))}
+                                  className="w-0 overflow-hidden group-hover/volume:w-20 transition-all accent-emerald-500 h-1"
+                                />
+                              </div>
+                              <select 
+                                value={playbackSpeed}
+                                onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
+                                className="bg-transparent text-[9px] font-black text-white/60 hover:text-white outline-none cursor-pointer uppercase tracking-tighter"
+                              >
+                                {[0.5, 0.75, 1, 1.25, 1.5, 2].map(speed => (
+                                  <option key={speed} value={speed} className="bg-black text-white">{speed}x Speed</option>
+                                ))}
+                              </select>
+                              <button onClick={() => setIsTheatreMode(!isTheatreMode)} className="hidden md:block text-white/60 hover:text-emerald-500 transition-all">
+                                <Monitor className="h-4 w-4" />
+                              </button>
+                              <button onClick={toggleFullscreen} className="text-emerald-500 hover:text-emerald-400 transition-all p-1">
+                                <Maximize className="h-5 w-5" />
+                              </button>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    {/* Visual Security Watermark Fixed */}
+                    <div className="absolute top-10 left-10 pointer-events-none opacity-20 z-20 select-none">
+                       <div className="flex items-center gap-2 mb-1">
+                          <Lock className="h-2.5 w-2.5 text-emerald-500" />
+                          <span className="text-[7px] font-black text-emerald-500 uppercase tracking-[0.5em] leading-none">Security Protocol Active</span>
+                       </div>
+                       <p className="text-[6px] font-bold text-white/40 uppercase tracking-widest bg-black/40 px-2 py-0.5 rounded-full border border-white/5 backdrop-blur-sm"> Institutional Asset: {courseId} </p>
+                    </div>
+                  </div>
+               ) : (
+                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-[radial-gradient(circle_at_center,_#111_0%,_#000_100%)]">
+                    <div className="h-24 w-24 rounded-full border border-dashed border-emerald-500/20 flex items-center justify-center animate-[pulse_3s_infinite]">
+                       <PlayCircle className="h-8 w-8 text-emerald-500/40" />
+                    </div>
+                    <div className="text-center space-y-2">
+                       <p className="text-[10px] font-black uppercase tracking-[0.5em] text-emerald-500/60">Awaiting Multimedia Uplink</p>
+                       <p className="text-[9px] font-bold text-white/20 uppercase tracking-widest italic">Protocol ID: {activeLesson?._id || 'N/A'}</p>
+                    </div>
+                 </div>
+               )}
+              </div>
+            </div>
+
+         {/* Sub-Viewport Content Briefing - Tabbed Interface */}
+         <div className="max-w-6xl mx-auto w-full p-4 lg:p-12">
+            <Tabs defaultValue="overview" className="w-full">
+               <TabsList className="w-full h-12 md:h-16 bg-white/[0.02] border border-white/5 p-1 rounded-xl md:rounded-2xl mb-6 md:mb-10 overflow-x-auto custom-scrollbar-emerald flex items-center justify-start lg:justify-center gap-1 md:gap-2 no-scrollbar">
+                  <TabsTrigger value="overview" className="h-full px-4 md:px-8 rounded-lg md:rounded-xl text-[8px] md:text-[10px] font-black uppercase tracking-widest data-[state=active]:bg-emerald-500 data-[state=active]:text-black transition-all gap-2 whitespace-nowrap">
+                     <FileText className="h-3 w-3 md:h-4 md:w-4" /> Overview
+                  </TabsTrigger>
+                  <TabsTrigger value="doubts" className="h-full px-4 md:px-8 rounded-lg md:rounded-xl text-[8px] md:text-[10px] font-black uppercase tracking-widest data-[state=active]:bg-emerald-500 data-[state=active]:text-black transition-all gap-2 whitespace-nowrap">
+                     <MessageSquare className="h-3 w-3 md:h-4 md:w-4" /> Doubts <Badge className="hidden xs:flex bg-emerald-500/20 text-emerald-500 text-[8px] border-none ml-1">Live</Badge>
+                  </TabsTrigger>
+                  <TabsTrigger value="resources" className="h-full px-4 md:px-8 rounded-lg md:rounded-xl text-[8px] md:text-[10px] font-black uppercase tracking-widest data-[state=active]:bg-emerald-500 data-[state=active]:text-black transition-all gap-2 whitespace-nowrap">
+                     <Share2 className="h-3 w-3 md:h-4 md:w-4" /> Resources
+                  </TabsTrigger>
+                  <TabsTrigger value="tasks" className="h-full px-4 md:px-8 rounded-lg md:rounded-xl text-[8px] md:text-[10px] font-black uppercase tracking-widest data-[state=active]:bg-emerald-500 data-[state=active]:text-black transition-all gap-2 whitespace-nowrap">
+                     <ClipboardList className="h-3 w-3 md:h-4 md:w-4" /> Assignments
+                  </TabsTrigger>
+               </TabsList>
+
+               <TabsContent value="overview" className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="flex items-center gap-4">
+                     <div className="h-px flex-1 bg-gradient-to-r from-transparent to-white/5" />
+                     <span className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500/60 italic">Briefing Document</span>
+                     <div className="h-px flex-1 bg-gradient-to-l from-transparent to-white/5" />
+                  </div>
+                  <div className="p-8 lg:p-12 rounded-[2.5rem] bg-white/[0.02] border border-white/5 text-muted-foreground/80 leading-relaxed font-medium text-sm lg:text-base">
+                      {activeLesson?.description ? (
+                         <div className="space-y-6">
+                            <div className="prose prose-invert max-w-none text-white/70">
+                                {activeLesson.description}
+                            </div>
+                            <div className="pt-8 border-t border-white/5 space-y-4">
+                                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500/60">Module Scope</span>
+                                <div className="p-6 rounded-2xl bg-white/[0.01] border border-white/5">
+                                   <p className="text-xs font-bold text-white/40 italic">This tactical segment is designed to build core competencies within the overall architecture of {courseTitle}.</p>
+                                </div>
+                            </div>
+                         </div>
+                      ) : (
+                         <div className="text-center space-y-4 py-10">
+                            <HelpCircle className="h-10 w-10 text-white/5 mx-auto" />
+                            <p className="italic opacity-40 text-xs uppercase tracking-widest font-black">No auxiliary briefing available for this protocol segment.</p>
+                         </div>
+                      )}
+                  </div>
+               </TabsContent>
+
+               <TabsContent value="doubts" className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
+                  <div className="flex items-center justify-between">
+                     <h4 className="text-sm font-black uppercase tracking-[0.2em] text-emerald-500/80">Active Inquiry Matrix</h4>
+                     <Badge variant="outline" className="border-white/5 text-muted-foreground/60 text-[8px] tracking-widest">{doubts.length} CHANNELS OPEN</Badge>
+                  </div>
+
+                  <div className="space-y-4 max-h-[600px] overflow-y-auto custom-scrollbar-emerald pr-2">
+                     {doubts.map((doubt: any) => (
+                        <div key={doubt._id} className="p-6 rounded-[1.5rem] bg-white/[0.02] border border-white/5 hover:border-emerald-500/10 transition-all space-y-4">
+                           <div className="flex items-start justify-between">
+                              <div className="flex items-center gap-3">
+                                 <Avatar className="h-8 w-8 border border-white/10">
+                                    <AvatarImage src={doubt.student?.avatarUrl} />
+                                    <AvatarFallback className="bg-emerald-500/10 text-emerald-500 text-[10px] font-black">{doubt.student?.fullName?.[0] || 'U'}</AvatarFallback>
+                                 </Avatar>
+                                 <div>
+                                    <div className="flex items-center gap-2">
+                                       <p className="text-[10px] font-black uppercase tracking-wider text-white/90">{doubt.title}</p>
+                                       {(doubt.student?.role === 'admin' || doubt.student?.role === 'teacher') && (
+                                          <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 text-[6px] font-black uppercase h-4 px-1.5 tracking-tighter">Verified Instructor</Badge>
+                                       )}
+                                    </div>
+                                    <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-widest mt-0.5">{doubt.student?.name || doubt.student?.fullName || 'Anonymous Learner'}</p>
+                                 </div>
+                              </div>
+                              <Badge className={cn(
+                                 "text-[7px] font-black uppercase tracking-tighter",
+                                 doubt.status === 'open' ? "bg-emerald-500/10 text-emerald-500" : "bg-white/5 text-muted-foreground"
+                              )}>{doubt.status}</Badge>
+                           </div>
+                           <p className="text-[11px] text-muted-foreground/80 leading-relaxed pl-11">{doubt.description}</p>
+                           
+                           <div className="pl-11 flex items-center gap-4 text-[9px] font-bold text-emerald-500/60 uppercase tracking-widest">
+                              <button className="hover:text-emerald-500 transition-colors">Analyze Replies ({doubt.replies?.length || 0})</button>
+                              <div className="h-1 w-1 rounded-full bg-white/10" />
+                              <button className="hover:text-emerald-500 transition-colors">Upvote Protocol ({doubt.upvotes || 0})</button>
+                           </div>
+                        </div>
+                     ))}
+
+                     {doubts.length === 0 && (
+                        <div className="h-[400px] rounded-[2.5rem] bg-white/[0.02] border border-white/5 border-dashed flex flex-col items-center justify-center gap-6">
+                           <div className="h-16 w-16 rounded-full bg-emerald-500/5 flex items-center justify-center">
+                              <MessageSquare className="h-6 w-6 text-emerald-500/40" />
+                           </div>
+                           <div className="text-center space-y-2">
+                              <p className="text-[10px] font-black uppercase tracking-[0.5em] text-emerald-500/60">Registry Empty</p>
+                              <p className="text-[9px] font-bold text-white/20 uppercase tracking-widest italic max-w-xs mx-auto">No inquiries active for this course matrix.</p>
+                           </div>
+                        </div>
+                     )}
+                  </div>
+
+                  <div className="pt-6 border-t border-white/5 space-y-4">
+                      <Input 
+                         placeholder="INQUIRY DESIGNATION (OPTIONAL)..." 
+                         value={doubtTitle}
+                         onChange={(e) => setDoubtTitle(e.target.value)}
+                         className="h-12 bg-white/[0.02] border-white/5 rounded-xl text-[10px] uppercase font-black"
+                      />
+                      <div className="relative group">
+                         <Input 
+                            placeholder="SUBMIT NEW INQUIRY TO THE COLLECTIVE..." 
+                            value={doubtText}
+                            onChange={(e) => setDoubtText(e.target.value)}
+                            onKeyDown={(e) => e.key === 'Enter' && handleDoubtSubmit()}
+                            className="h-16 pl-6 pr-16 bg-white/[0.03] border-white/10 rounded-2xl text-[10px] uppercase font-black tracking-widest focus:border-emerald-500/40 transition-all italic"
+                         />
+                         <Button 
+                            onClick={handleDoubtSubmit}
+                            disabled={isCreatingDoubt || !doubtText.trim()}
+                            size="icon" 
+                            className="absolute right-2 top-1/2 -translate-y-1/2 h-12 w-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black shadow-xl"
+                         >
+                            {isCreatingDoubt ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                         </Button>
+                      </div>
+                  </div>
+               </TabsContent>
+
+               <TabsContent value="resources" className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {resources.map((res: any) => (
+                         <div key={res._id} className="group p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-emerald-500/20 transition-all flex items-center justify-between">
+                            <div className="flex items-center gap-5">
+                               <div className="h-14 w-14 rounded-2xl bg-emerald-500/5 group-hover:bg-emerald-500/10 flex items-center justify-center transition-all">
+                                  <FileText className="h-6 w-6 text-emerald-500/40" />
+                               </div>
+                               <div>
+                                  <p className="text-xs font-black uppercase tracking-widest text-white/80">{res.title}</p>
+                                  <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mt-1">{res.description || 'Institutional Briefing'}</p>
+                               </div>
+                            </div>
+                            <Button 
+                                onClick={() => res.fileUrl && window.open(res.fileUrl, '_blank')}
+                                size="icon" variant="ghost" className="h-12 w-12 rounded-xl hover:bg-emerald-500/10 hover:text-emerald-500 transition-all"
+                            >
+                               <ChevronRight className="h-5 w-5" />
+                            </Button>
+                         </div>
+                      ))}
+                      {(resources.length === 0) && (
+                         <div className="col-span-full py-20 text-center space-y-4">
+                            <Lock className="h-10 w-10 text-white/5 mx-auto" />
+                            <p className="italic opacity-20 text-[10px] uppercase tracking-[0.5em] font-black">Archive Registry Empty</p>
+                         </div>
+                      )}
+                  </div>
+               </TabsContent>
+
+                <TabsContent value="tasks" className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="space-y-4">
+                      {assignments.map((assignment: any) => (
+                         <div key={assignment._id} className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-emerald-500/20 transition-all flex items-center justify-between group">
+                            <div className="flex items-center gap-4">
+                               <div className="h-12 w-12 rounded-xl bg-emerald-500/5 flex items-center justify-center">
+                                  <ClipboardList className="h-5 w-5 text-emerald-500/60" />
+                               </div>
+                               <div>
+                                  <p className="text-xs font-black uppercase tracking-widest text-white/90">{assignment.title}</p>
+                                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-[0.2em] mt-1">Due: {new Date(assignment.dueDate).toLocaleDateString()}</p>
+                               </div>
+                            </div>
+                            {(() => {
+                               const isExpired = new Date(assignment.dueDate) < new Date();
+                               const submission = assignment.submission;
+                               const isGraded = submission?.status === 'graded';
+                               
+                               if (submission) {
+                                 return (
+                                   <div className="flex flex-col items-end gap-1">
+                                      <Button 
+                                        disabled={isGraded}
+                                        onClick={() => {
+                                            setSelectedAssignment(assignment);
+                                            setIsSubmissionModalOpen(true);
+                                        }}
+                                        className={cn(
+                                          "h-10 px-6 rounded-lg text-[9px] font-black uppercase transition-all",
+                                          isGraded 
+                                            ? "bg-emerald-500 text-black border-none" 
+                                            : "bg-orange-500/10 text-orange-500 hover:bg-orange-500 hover:text-black border border-orange-500/20"
+                                        )}
+                                      >
+                                        {isGraded ? `Score: ${submission.marksObtained}/${assignment.maxMarks}` : "Re-Upload Artifact"}
+                                      </Button>
+                                      {!isGraded && (
+                                        <span className="text-[7px] font-bold text-orange-500/60 uppercase tracking-widest italic animate-pulse">Pending Evaluation</span>
+                                      )}
+                                      {isGraded && submission.teacherFeedback && (
+                                        <span className="text-[7px] font-bold text-emerald-500/60 uppercase tracking-widest italic truncate max-w-[150px]">Feedback Received</span>
+                                      )}
+                                   </div>
+                                 );
+                               }
+
+                               if (isExpired) {
+                                 return (
+                                   <Button 
+                                     disabled 
+                                     className="h-10 px-6 rounded-lg bg-red-500/5 text-red-500/40 border border-red-500/10 text-[9px] font-black uppercase italic"
+                                   >
+                                     Mission Expired
+                                   </Button>
+                                 );
+                               }
+
+                               return (
+                                 <Button 
+                                    onClick={() => {
+                                        setSelectedAssignment(assignment);
+                                        setIsSubmissionModalOpen(true);
+                                    }}
+                                    className="h-10 px-6 rounded-lg bg-emerald-500/10 hover:bg-emerald-500 text-emerald-500 hover:text-black text-[9px] font-black uppercase transition-all"
+                                 >
+                                    Start Task
+                                 </Button>
+                               );
+                             })()}
+                         </div>
+                      ))}
+                      {assignments.length === 0 && (
+                         <div className="flex flex-col items-center justify-center py-20 gap-6 grayscale opacity-40">
+                            <ClipboardList className="h-12 w-12 text-white" />
+                            <p className="text-[10px] font-black uppercase tracking-[0.5em]">No Missions Assigned for this Protocol</p>
+                         </div>
+                      )}
+                  </div>
+               </TabsContent>
+            </Tabs>
+         </div>
+         </div>
+
+         <AssignmentSubmissionModal 
+            assignment={selectedAssignment}
+            isOpen={isSubmissionModalOpen}
+            onClose={() => setIsSubmissionModalOpen(false)}
+            onSubmit={(data) => {
+                submitAssignment.mutate(data, {
+                    onSuccess: () => setIsSubmissionModalOpen(false)
+                });
+            }}
+            isSubmitting={isSubmittingAssignment}
+         />
+
+         <div className="absolute top-10 right-10 flex gap-2">
+            {curriculum?.map((module: any, i: number) => {
+               const isActive = module.lessons.some((l: any) => l._id === activeLesson?._id);
+               return (
+                  <div key={i} className="h-1 w-12 rounded-full bg-white/5 overflow-hidden">
+                     <div className={cn(
+                       "h-full transition-all duration-1000",
+                       isActive ? "bg-emerald-500 w-full animate-pulse" : "w-0"
+                     )} />
+                  </div>
+               );
+            })}
+         </div>
+      </section>
+    </div>
+  );
+}

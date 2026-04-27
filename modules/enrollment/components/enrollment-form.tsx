@@ -1,0 +1,479 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Enrollment, EnrollmentFormData, enrollmentSchema } from '@/types/enrollment';
+import { useBatches } from '@/hooks/api/use-batches';
+import { useStudents } from '@/hooks/api/use-students';
+import { useCourses } from '@/hooks/api/use-courses';
+import { StudentForm } from '@/modules/student/components/student-form';
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogDescription 
+} from '@/components/ui/dialog';
+import { 
+  Form, 
+  FormControl, 
+  FormField, 
+  FormItem, 
+  FormLabel, 
+  FormMessage 
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from '@/components/ui/select';
+import { Loader2, Check, Zap, UserPlus, BookOpen } from 'lucide-react';
+import { useState } from 'react';
+import api from '@/lib/api-client';
+import { toast } from '@/hooks/use-toast';
+
+interface EnrollmentFormProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSubmit: (data: EnrollmentFormData) => void;
+  initialData?: Enrollment | null;
+  isLoading?: boolean;
+}
+
+export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLoading }: EnrollmentFormProps) {
+  const { courses, isLoading: isCoursesLoading } = useCourses();
+  const { batches, isLoading: isBatchesLoading } = useBatches();
+  const { students, isLoading: isStudentsLoading, refetch: refetchStudents, createStudent } = useStudents();
+
+  const [selectedCourseId, setSelectedCourseId] = useState<string>('');
+
+  const form = useForm<EnrollmentFormData>({
+    resolver: zodResolver(enrollmentSchema),
+    defaultValues: {
+      student: '',
+      batch: '',
+      enrollmentType: 'onlinePurchase',
+      modalityChoice: 'full',
+      totalAmount: 0,
+      paidAmount: 0,
+      overdueDate: '',
+      status: 'PENDING',
+    },
+  });
+
+  const filteredBatches = batches?.filter((b: any) => 
+    !selectedCourseId || (b.course?._id || b.course) === selectedCourseId
+  ) || [];
+
+  const selectedBatchId = form.watch('batch');
+  const watchTotal = form.watch('totalAmount');
+  const watchPaid = form.watch('paidAmount');
+  const watchCoupon = form.watch('couponCode');
+  const watchStudent = form.watch('student');
+
+  const [isValidating, setIsValidating] = useState(false);
+  const [discountInfo, setDiscountInfo] = useState<{ discount: number, final: number } | null>(null);
+  const [isNewUserFormOpen, setIsNewUserFormOpen] = useState(false);
+
+  const handleValidateCoupon = async () => {
+    if (!watchCoupon || !watchTotal) {
+      toast({ title: 'Input Required', description: 'Total value and Token are necessary.', variant: 'destructive' });
+      return;
+    }
+
+    setIsValidating(true);
+    const selectedBatch = batches?.find((b: any) => b._id === selectedBatchId);
+    
+    try {
+      const { data } = await api.get(`/payments/coupons/validate`, {
+        params: {
+          code: watchCoupon,
+          amount: watchTotal,
+          studentId: watchStudent || undefined,
+          batchId: selectedBatchId || undefined,
+          courseId: selectedBatch?.course?._id || undefined
+        }
+      });
+      setDiscountInfo({ discount: data.discountAmount, final: data.finalAmount });
+      
+      // Auto-update paidAmount if it was matching the total (Full Pay mode)
+      if (watchPaid === watchTotal) {
+        form.setValue('paidAmount', data.finalAmount);
+      }
+      
+      toast({ title: 'Promotional Sync', description: `Discount applied: ৳${data.discountAmount}` });
+    } catch (error: any) {
+      setDiscountInfo(null);
+      toast({ title: 'Validation Matrix Error', description: error.response?.data?.message || 'Invalid token for this cohort.', variant: 'destructive' });
+    } finally {
+      setIsValidating(false);
+    }
+  };
+
+  const handleCreateStudentOnFly = async (studentData: any) => {
+    try {
+      await createStudent.mutateAsync(studentData);
+      // Refetch students to ensure the new one appears in the list
+      await refetchStudents();
+      toast({ title: 'Identity Synthesized', description: 'Detailed student node created in fly mode.' });
+      setIsNewUserFormOpen(false);
+    } catch (error) {
+       // Handled in hook
+    }
+  };
+
+  // Effect to auto-select student after fly-mode creation
+  useEffect(() => {
+    if (!watchStudent && students?.length > 0 && !isNewUserFormOpen) {
+       // Optional: logic to find the newest student and select it
+    }
+  }, [students, isNewUserFormOpen, watchStudent]);
+
+  useEffect(() => {
+    if (initialData) {
+      const courseId = (initialData.batch as any)?.course?._id || (initialData.batch as any)?.course || '';
+      setSelectedCourseId(courseId);
+      
+      form.reset({
+        student: initialData.student?._id || '',
+        batch: initialData.batch?._id || '',
+        enrollmentType: initialData.enrollmentType || 'online',
+        modalityChoice: initialData.modalityChoice || 'full',
+        totalAmount: initialData.totalAmount || 0,
+        paidAmount: initialData.paidAmount || 0,
+        overdueDate: initialData.overdueDate ? new Date(initialData.overdueDate).toISOString().split('T')[0] : '',
+        status: initialData.status || 'PENDING',
+      });
+    } else {
+      setSelectedCourseId('');
+      form.reset({
+        student: '',
+        batch: '',
+        enrollmentType: 'onlinePurchase',
+        modalityChoice: 'full',
+        totalAmount: 0,
+        paidAmount: 0,
+        overdueDate: '',
+        status: 'PENDING',
+      });
+    }
+  }, [initialData, form, open]);
+
+  // --- Auto-Price Synthesis ---
+  useEffect(() => {
+    if (selectedBatchId && !initialData) {
+      const selectedBatch = batches?.find((b: any) => b._id === selectedBatchId);
+      if (selectedBatch?.course?.price) {
+        form.setValue('totalAmount', selectedBatch.course.price);
+        form.setValue('paidAmount', selectedBatch.course.price); // Default to full pay for easy entry
+      }
+    }
+  }, [selectedBatchId, batches, form, initialData]);
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+        <DialogHeader className="p-8 pb-4">
+          <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
+            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-emerald-500">Cross-Link</span>
+          </DialogTitle>
+          <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
+            {initialData 
+              ? 'Modify the financial or relational vectors of an existing student bond.' 
+              : 'Bind a student to an active curriculum cohort.'}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="px-8 pb-8 max-h-[75vh] overflow-y-auto no-scrollbar">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="student"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center justify-between">
+                         <span>Student Node (Target)</span>
+                         <Button 
+                           type="button" 
+                           variant="ghost" 
+                           onClick={() => setIsNewUserFormOpen(true)}
+                           className="h-6 px-2 rounded-lg bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-black transition-all gap-1 text-[8px] font-black uppercase"
+                         >
+                            <UserPlus className="h-3 w-3" /> Fly Mode Synthesis
+                         </Button>
+                      </FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                            <SelectValue placeholder={isStudentsLoading ? "Scanning..." : "Select personnel..."} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="bg-black border-white/10 max-h-64">
+                          {students?.map((student: any) => (
+                            <SelectItem key={student._id} className="text-xs" value={student._id}>
+                              {student.user?.fullName} ({student.user?.email})
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="space-y-2">
+                  <FormLabel className="flex items-center gap-2">
+                    <BookOpen className="h-3 w-3 text-emerald-500" /> Curriculum Sector (Filter)
+                  </FormLabel>
+                  <Select onValueChange={setSelectedCourseId} value={selectedCourseId}>
+                    <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                      <SelectValue placeholder={isCoursesLoading ? "Scanning..." : "Select curriculum..."} />
+                    </SelectTrigger>
+                    <SelectContent className="bg-black border-white/10">
+                      <SelectItem value="none" className="text-[10px] font-black uppercase tracking-widest opacity-40 italic">Universal Scan</SelectItem>
+                      {courses?.map((course: any) => (
+                        <SelectItem key={course._id} className="text-xs" value={course._id}>
+                          {course.title}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="batch"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Cohort Nexus (Destination)</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                            <SelectValue placeholder={isBatchesLoading ? "Scanning..." : "Select cohort..."} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="bg-black border-white/10 max-h-64">
+                          {filteredBatches.map((batch: any) => (
+                            <SelectItem key={batch._id} className="text-xs" value={batch._id}>
+                              {batch.name} ({batch.course?.title || 'No Course Link'})
+                            </SelectItem>
+                          ))}
+                          {filteredBatches.length === 0 && (
+                            <div className="p-4 text-center text-[10px] font-black uppercase tracking-widest opacity-20 italic">
+                               No active cohorts detected in this sector.
+                            </div>
+                          )}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="p-4 rounded-xl border border-white/5 bg-white/[0.02] space-y-4">
+                <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-white/5 pb-2">Financial Vectors</h4>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="enrollmentType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Operation Mode</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                              <SelectValue placeholder="Mode..." />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="bg-black border-white/10">
+                            <SelectItem value="onlinePurchase">ONLINE PURCHASE</SelectItem>
+                            <SelectItem value="manual">MANUAL</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="modalityChoice"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Payment Mechanism</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                              <SelectValue placeholder="Mechanism..." />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="bg-black border-white/10">
+                            <SelectItem value="full">ONE-TIME</SelectItem>
+                            <SelectItem value="installments">INSTALLMENTS</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="totalAmount"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Total Valuation (৳)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number" 
+                            {...field} 
+                            onChange={(e) => field.onChange(Number(e.target.value))}
+                          />
+                        </FormControl>
+                        <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="paidAmount"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Initial Clearance (৳)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number" 
+                            {...field} 
+                            onChange={(e) => field.onChange(Number(e.target.value))}
+                          />
+                        </FormControl>
+                        <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="couponCode"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Scholarship Token (Coupon)</FormLabel>
+                        <div className="flex gap-2">
+                          <FormControl>
+                            <Input placeholder="Code..." {...field} className="uppercase font-black border-emerald-500/20" />
+                          </FormControl>
+                          <Button 
+                            type="button" 
+                            onClick={handleValidateCoupon}
+                            disabled={isValidating || !field.value}
+                            variant="secondary"
+                            className="h-10 px-4 rounded-xl font-black text-[10px] uppercase tracking-widest"
+                          >
+                            {isValidating ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
+                          </Button>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {discountInfo && (
+                  <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 flex justify-between items-center animate-in slide-in-from-top-1 duration-300">
+                     <div className="flex items-center gap-2">
+                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                        <span className="text-[10px] font-black uppercase text-emerald-500 tracking-widest">Protocol Adjusted</span>
+                     </div>
+                     <div className="text-right">
+                        <span className="text-[9px] uppercase font-black text-emerald-500/60 block leading-none">Net Settlement</span>
+                        <span className="text-lg font-black italic tracking-tighter text-emerald-400">৳ {discountInfo.final.toLocaleString()}</span>
+                     </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="status"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Link Status</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                            <SelectValue placeholder="Status..." />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent className="bg-black border-white/10">
+                          <SelectItem value="PENDING">PENDING</SelectItem>
+                          <SelectItem value="ACTIVE">ACTIVE</SelectItem>
+                          <SelectItem value="PAID_IN_FULL">PAID_IN_FULL</SelectItem>
+                          <SelectItem value="OVERDUE">OVERDUE</SelectItem>
+                          <SelectItem value="CANCELLED">CANCELLED</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="overdueDate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Overdue Threshold (Date)</FormLabel>
+                      <FormControl>
+                        <Input type="date" className="h-10" {...field} />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="flex justify-end pt-4">
+                 <Button 
+                   type="submit" 
+                   disabled={isLoading || isBatchesLoading || isStudentsLoading}
+                   className="h-12 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20"
+                 >
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Recalibrate Link' : 'Deploy Protocol')}
+                 </Button>
+              </div>
+            </form>
+          </Form>
+        </div>
+      </DialogContent>
+
+      <Dialog open={isNewUserFormOpen} onOpenChange={setIsNewUserFormOpen}>
+        <DialogContent className="max-w-3xl bg-[#0a0a0a] border-white/10 rounded-[2rem] p-8 overflow-hidden">
+          <DialogHeader className="mb-6">
+            <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
+              Fly Mode <span className="text-blue-500">Recruitment</span>
+            </DialogTitle>
+            <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50">
+              Initialize a high-fidelity student identity profile on the fly.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="max-h-[60vh] overflow-y-auto pr-2 no-scrollbar">
+            <StudentForm 
+              onSubmit={handleCreateStudentOnFly}
+              isLoading={createStudent.isPending}
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
+    </Dialog>
+  );
+}

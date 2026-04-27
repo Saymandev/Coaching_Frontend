@@ -1,0 +1,141 @@
+import { useState, useEffect } from 'react';
+import { EnrollmentService, DoubtService, AssignmentService, ResourceService, BatchService } from '@/services/learner-nexus-service';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/hooks/use-toast';
+import { useAuthStore } from '@/store/use-auth-store';
+
+const EMPTY_ARRAY: any[] = [];
+
+export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+  const { user } = useAuthStore();
+  const isAdmin = user?.role?.toLowerCase() === 'admin' || user?.role?.toLowerCase() === 'teacher';
+
+  // 1. Enrollment & Progress Logic
+  const enrollmentsQuery = useQuery({
+    queryKey: ['my-enrollments'],
+    queryFn: () => EnrollmentService.getMyEnrollments(),
+    enabled: !!user && !isAdmin,
+  });
+
+  const myEnrollment = courseId ? enrollmentsQuery.data?.find((e: any) => {
+    const eCourseId = e.course?._id || e.batch?.course?._id || e.batch?.course;
+    return String(eCourseId) === String(courseId);
+  }) : null;
+
+  const finalizeLesson = useMutation({
+    mutationFn: async (lId: string) => {
+      if (isAdmin) return { success: true, preview: true };
+      if (!myEnrollment) throw new Error("No enrollment found for this course.");
+      return EnrollmentService.markLessonComplete(myEnrollment._id, lId);
+    },
+    onSuccess: (data) => {
+      if (!data.preview) {
+        queryClient.invalidateQueries({ queryKey: ['my-enrollments'] });
+      }
+      toast({
+        title: "Protocol Finalized",
+        description: data.preview 
+          ? "Admin Preview Mode: Lesson completion verified." 
+          : "Your progress has been synchronized with the institutional matrix.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Synchronization Error",
+        description: error.message || "Failed to finalize lesson protocol.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // 2. Batch Matrix (For Previews and Context)
+  const batchesQuery = useQuery({
+    queryKey: ['course-batches', courseId],
+    queryFn: () => BatchService.getCourseBatches(courseId),
+    enabled: !!courseId,
+  });
+
+  const resolvedBatchId = myEnrollment?.batch?._id || batchesQuery.data?.[0]?._id;
+
+  // 3. Doubt Matrix
+  const doubtsQuery = useQuery({
+    queryKey: ['course-doubts', courseId],
+    queryFn: () => DoubtService.getCourseDoubts(courseId),
+    enabled: !!courseId,
+  });
+
+  // 4. Assignment Status
+  const lessonAssignmentsQuery = useQuery({
+    queryKey: ['lesson-assignments', lessonId],
+    queryFn: () => AssignmentService.getLessonAssignments(lessonId!),
+    enabled: !!lessonId,
+  });
+
+  const batchAssignmentsQuery = useQuery({
+    queryKey: ['batch-assignments', resolvedBatchId],
+    queryFn: () => AssignmentService.getBatchAssignments(resolvedBatchId!),
+    enabled: !!resolvedBatchId,
+  });
+  
+  // 5. Batch Resources
+  const resourcesQuery = useQuery({
+    queryKey: ['batch-resources', resolvedBatchId],
+    queryFn: () => ResourceService.getBatchResources(resolvedBatchId!),
+    enabled: !!resolvedBatchId,
+  });
+
+  const createDoubt = useMutation({
+    mutationFn: (data: any) => DoubtService.createDoubt(data),
+    onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['course-doubts', courseId] });
+        toast({ title: "Inquiry Broadcast", description: "Your doubt has been synchronized with the academic collective." });
+    },
+    onError: (error: any) => {
+        toast({ title: "Synthesis Failed", description: error.response?.data?.message || "Failed to broadcast inquiry.", variant: "destructive" });
+    }
+  });
+
+  const submitAssignment = useMutation({
+    mutationFn: (data: any) => AssignmentService.submitAssignment(data),
+    onSuccess: (data: any) => {
+        queryClient.invalidateQueries({ queryKey: ['lesson-assignments', lessonId] });
+        queryClient.invalidateQueries({ queryKey: ['batch-assignments', resolvedBatchId] });
+        toast({ 
+            title: "Artifact Uplink Synchronized", 
+            description: `Mission verification hash: ${data.verificationHash || 'SUCCESS'}`,
+        });
+    },
+    onError: (error: any) => {
+        toast({ title: "Uplink Failed", description: error.response?.data?.message || "Mission synchronization failed.", variant: "destructive" });
+    }
+  });
+
+  const updateActivity = useMutation({
+    mutationFn: ({ lId, time }: { lId: string; time: number }) => {
+      if (isAdmin || !myEnrollment) return Promise.resolve();
+      return EnrollmentService.updateActivity(myEnrollment._id, lId, time);
+    },
+  });
+
+  return {
+    enrollments: enrollmentsQuery.data ?? EMPTY_ARRAY,
+    enrollment: myEnrollment,
+    doubts: doubtsQuery.data ?? EMPTY_ARRAY,
+    assignments: [
+        ...(lessonAssignmentsQuery.data ?? []),
+        ...(batchAssignmentsQuery.data ?? [])
+    ].filter((v, i, a) => a.findIndex(t => t._id === v._id) === i),
+    resources: resourcesQuery.data ?? EMPTY_ARRAY,
+    isFinalizing: finalizeLesson.isPending,
+    isCreatingDoubt: createDoubt.isPending,
+    isSubmittingAssignment: submitAssignment.isPending,
+    isLoading: enrollmentsQuery.isLoading,
+    createDoubt,
+    submitAssignment,
+    finalizeLesson,
+    updateActivity,
+    isAdmin
+  };
+};

@@ -1,0 +1,251 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useUIStore } from '@/store/use-ui-store';
+import { useAuthStore } from '@/store/use-auth-store';
+import { useGamification } from '@/hooks/api/use-gamification';
+import { cn } from '@/lib/utils';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  LayoutGrid, 
+  Video, 
+  BookOpen, 
+  FileText, 
+  HelpCircle, 
+  Award,
+  ChevronLeft, 
+  LogOut, 
+  ShieldCheck,
+  Zap,
+  MessageSquare,
+  BarChart3,
+  Rocket
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+const studentNavItems = [
+  {
+    name: 'Academic Core',
+    items: [
+      { name: 'Nexus Overview', href: '/dashboard', icon: LayoutGrid },
+      { name: 'Study Matrix', href: '/courses', icon: BookOpen },
+      { name: 'Explore Units', href: '/explore', icon: Rocket },
+      { name: 'Live Academy', href: '/courses/live', icon: Video },
+    ]
+  },
+  {
+    name: 'Engagement',
+    items: [
+      { name: 'Evaluations', href: '/courses/exams', icon: BarChart3 },
+      { name: 'Assignments', href: '/courses/assignments', icon: FileText },
+      { name: 'Doubt Portal', href: '/courses/doubts', icon: HelpCircle },
+      { name: 'Nexus Chat', href: '/courses/chat', icon: MessageSquare },
+    ]
+  },
+  {
+    name: 'Intelligence',
+    items: [
+      { name: 'Merit Vault', href: '/courses/achievements', icon: Award },
+      { name: 'Tactical Stats', href: '/courses/reports', icon: BarChart3 },
+    ]
+  }
+];
+
+export const StudentSidebar = () => {
+  const pathname = usePathname();
+  const { isSidebarOpen, toggleSidebar } = useUIStore();
+  const { syndicate, isLoading: isGamificationLoading } = useGamification();
+
+  const currentLevel = syndicate?.level || 1;
+  const currentXP = syndicate?.totalXP || syndicate?.xp || 0;
+  // Dynamic threshold: Level * 1000
+  const xpThreshold = currentLevel * 1000;
+  const xpProgress = Math.min((currentXP / xpThreshold) * 100, 100);
+
+  return (
+    <motion.aside
+      initial={false}
+      animate={{ 
+        width: isSidebarOpen ? 280 : 80,
+        x: (typeof window !== 'undefined' && window.innerWidth < 1024) 
+          ? (isSidebarOpen ? 0 : -280) 
+          : 0 
+      }}
+      className={cn(
+        "fixed left-0 top-0 h-screen bg-[#050505] border-r border-white/5 z-50 flex flex-col transition-all duration-500 ease-in-out shadow-[10px_0_30px_rgba(0,0,0,0.5)]",
+        !isSidebarOpen && "items-center",
+        "lg:translate-x-0",
+        !isSidebarOpen ? "-translate-x-full lg:translate-x-0" : "translate-x-0"
+      )}
+    >
+      {/* Nexus Brand Header */}
+      <div className="p-6 flex items-center justify-between h-20 relative overflow-hidden">
+        {isSidebarOpen && (
+           <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 blur-[50px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+        )}
+        
+        <AnimatePresence>
+          {isSidebarOpen && (
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              className="flex items-center gap-3"
+            >
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                <ShieldCheck className="text-black h-5 w-5" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-[15px] font-black tracking-tighter uppercase italic leading-none">Elite</span>
+                <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-[0.2em] leading-none mt-1">Academy</span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleSidebar}
+          className="h-8 w-8 hover:bg-white/5 border border-white/5 rounded-lg"
+        >
+          <ChevronLeft className={cn("h-4 w-4 transition-transform duration-500", !isSidebarOpen && "rotate-180")} />
+        </Button>
+      </div>
+
+      {/* Cognitive Matrix HUD */}
+      <AnimatePresence>
+        {isSidebarOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="px-6 mb-8"
+          >
+            <div className="p-5 rounded-3xl bg-white/[0.03] border border-white/5 relative group overflow-hidden">
+               <div className="absolute top-0 right-0 p-8 -m-4 bg-emerald-500/5 blur-2xl rounded-full group-hover:scale-150 transition-all duration-700" />
+               
+               <div className="relative z-10 space-y-4">
+                  <div className="flex items-center justify-between">
+                     <div className="flex flex-col">
+                        <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mb-1">Intelligence</span>
+                        <span className="text-xl font-black italic text-white tracking-tighter">Level {currentLevel}</span>
+                     </div>
+                     <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                        <Zap className="h-5 w-5 text-emerald-500" />
+                     </div>
+                  </div>
+
+                  <div className="space-y-2">
+                     <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-widest">
+                        <span className="text-muted-foreground/30">Cognitive XP</span>
+                        <span className="text-emerald-500">{currentXP} / {xpThreshold}</span>
+                     </div>
+                     <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                        <motion.div 
+                          initial={{ width: 0 }}
+                          animate={{ width: `${xpProgress}%` }}
+                          className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400"
+                        />
+                     </div>
+                  </div>
+               </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Navigation Matrix */}
+      <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-8 custom-scrollbar-emerald">
+        {studentNavItems.map((section, idx) => (
+          <div key={idx} className="space-y-3">
+            {isSidebarOpen && (
+              <h3 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/30">
+                {section.name}
+              </h3>
+            )}
+            
+            <div className="space-y-1">
+              {section.items.map((item) => (
+                <StudentSidebarLink 
+                  key={item.href} 
+                  item={item} 
+                  isOpen={isSidebarOpen} 
+                  isActive={pathname === item.href || (item.href !== '/courses' && pathname.startsWith(item.href))} 
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Footer Connectivity */}
+      <div className="p-4 border-t border-white/5 bg-white/[0.01]">
+        <div className={cn("flex flex-col gap-2", !isSidebarOpen && "items-center")}>
+          <Button 
+            variant="ghost" 
+            className={cn(
+              "w-full justify-start gap-4 h-12 rounded-xl text-red-500/60 hover:text-red-400 hover:bg-red-500/5 transition-all", 
+              !isSidebarOpen && "justify-center px-0 h-10 w-10"
+            )}
+            onClick={() => {
+              useAuthStore.getState().logout();
+              window.location.href = '/login';
+            }}
+          >
+             <LogOut className="h-5 w-5" />
+             {isSidebarOpen && <span className="text-[10px] font-black uppercase tracking-widest leading-none">Terminate Link</span>}
+          </Button>
+
+          {isSidebarOpen && (
+             <div className="px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/5 mt-2">
+                <div className="flex items-center gap-2 mb-1">
+                   <Zap className="h-3 w-3 text-emerald-500 animate-pulse" />
+                   <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500/60">System Operational</span>
+                </div>
+                <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">Latency: 24ms • Grid OK</p>
+             </div>
+          )}
+        </div>
+      </div>
+    </motion.aside>
+  );
+};
+
+const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boolean, isActive: boolean }) => {
+  return (
+    <Link
+      href={item.href}
+      className={cn(
+        "flex items-center gap-4 px-4 h-11 rounded-[1.2rem] transition-all group relative overflow-hidden",
+        isActive 
+          ? "bg-emerald-500 text-black font-bold shadow-[0_10px_20px_rgba(16,185,129,0.2)]" 
+          : "text-muted-foreground hover:bg-white/[0.03] hover:text-white",
+        !isOpen && "justify-center px-0 h-12 w-12"
+      )}
+    >
+      {isActive && (
+         <motion.div 
+           layoutId="link-active-bg"
+           className="absolute inset-0 bg-emerald-500 z-0" 
+         />
+      )}
+      
+      <item.icon className={cn("h-5 w-5 shrink-0 relative z-10", isActive ? "text-black" : "group-hover:text-emerald-400")} />
+      
+      {isOpen && (
+        <span className="text-[11px] font-black uppercase tracking-widest truncate relative z-10">
+          {item.name}
+        </span>
+      )}
+
+      {/* Tooltip for collapsed state */}
+      {!isOpen && (
+        <div className="absolute left-16 bg-black border border-white/10 px-3 py-2 rounded-xl text-[9px] uppercase font-black tracking-[0.2em] opacity-0 pointer-events-none group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50 whitespace-nowrap shadow-2xl">
+          {item.name}
+          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-black border-l border-b border-white/10 rotate-45" />
+        </div>
+      )}
+    </Link>
+  );
+};

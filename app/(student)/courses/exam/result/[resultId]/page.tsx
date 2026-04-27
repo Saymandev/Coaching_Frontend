@@ -1,0 +1,254 @@
+'use client';
+
+import { useParams, useRouter } from 'next/navigation';
+import { useQuery } from '@tanstack/react-query';
+import api from '@/lib/api-client';
+import { 
+  Trophy, 
+  Target, 
+  Zap, 
+  ArrowRight, 
+  CheckCircle2, 
+  XCircle, 
+  ShieldCheck,
+  Binary,
+  Star,
+  Download
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
+
+export default function ExamResultPage() {
+  const { resultId } = useParams();
+  const router = useRouter();
+
+  const { data: result, isLoading } = useQuery({
+    queryKey: ['exam-result', resultId],
+    queryFn: async () => {
+      const { data } = await api.get<any>(`/result/${resultId}`);
+      return data;
+    },
+    enabled: !!resultId,
+  });
+
+  const handleDownloadPDF = async () => {
+    if (!result) return;
+    
+    try {
+      const domtoimage = (await import('dom-to-image-more' as any)).default;
+      const { jsPDF } = await import('jspdf');
+      const element = document.getElementById('result-content');
+      
+      if (!element) return;
+
+      const dataUrl = await domtoimage.toPng(element, {
+        bgcolor: '#000000',
+        quality: 1,
+        width: element.scrollWidth,
+        height: element.scrollHeight,
+        style: {
+          'border-radius': '0',
+          'padding': '40px',
+          'background': 'black',
+          'color': 'white',
+          'box-shadow': 'none',
+          'text-shadow': 'none',
+          'transition': 'none',
+          'transform': 'none'
+        },
+        filter: (node: any) => {
+          if (node.classList && node.classList.contains('no-print')) return false;
+          if (node.style) {
+            node.style.boxShadow = 'none';
+            node.style.textShadow = 'none';
+            node.style.transition = 'none';
+          }
+          return true;
+        }
+      });
+
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      
+      const img = new Image();
+      img.src = dataUrl;
+      await new Promise((resolve) => (img.onload = resolve));
+      
+      const imgWidth = pdfWidth;
+      const imgHeight = (img.height * pdfWidth) / img.width;
+      
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      // Page 1
+      pdf.addImage(dataUrl, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+      heightLeft -= pageHeight;
+
+      while (heightLeft > 0) {
+        position = -(imgHeight - heightLeft);
+        pdf.addPage();
+        pdf.addImage(dataUrl, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+        heightLeft -= pageHeight;
+      }
+
+      pdf.save(`Exam_Result_${result.exam?.title.replace(/\s+/g, '_')}.pdf`);
+    } catch (error) {
+      console.error('PDF Precision Protocol Failed:', error);
+      window.print();
+    }
+  };
+
+  if (isLoading) return (
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center space-y-4">
+       <Binary className="h-12 w-12 text-blue-500 animate-pulse" />
+       <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Analyzing Statistical Deviations...</p>
+    </div>
+  );
+
+  if (!result) return null;
+
+  const percentage = (result.totalMarksObtained / (result.totalMarks || 100)) * 100;
+  const isPerfect = percentage === 100;
+
+  return (
+    <div className="min-h-screen bg-black text-white p-8 lg:p-20 overflow-hidden relative">
+      {/* Background Decor */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2" />
+
+      <div className="max-w-5xl mx-auto space-y-12 relative z-10" id="result-content">
+         
+         {/* 1. Ritual Header */}
+         <div className="flex flex-col items-center text-center space-y-6">
+            <motion.div 
+               initial={{ scale: 0, rotate: -20 }}
+               animate={{ scale: 1, rotate: 0 }}
+               className="h-24 w-24 rounded-3xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 border border-white/10 flex items-center justify-center shadow-2xl relative"
+            >
+               {result.isPassed ? (
+                  <Trophy className="h-12 w-12 text-emerald-500" />
+               ) : (
+                  <ShieldCheck className="h-12 w-12 text-red-500" />
+               )}
+               {isPerfect && (
+                  <motion.div 
+                     animate={{ scale: [1, 1.2, 1] }} 
+                     transition={{ repeat: Infinity }}
+                     className="absolute -top-2 -right-2 h-8 w-8 rounded-full bg-yellow-500 flex items-center justify-center shadow-lg"
+                  >
+                     <Star className="h-4 w-4 text-black fill-current" />
+                  </motion.div>
+               )}
+            </motion.div>
+
+            <div className="space-y-2">
+               <h1 className="text-4xl lg:text-6xl font-black uppercase italic tracking-tighter">
+                  Protocol <span className={result.isPassed ? "text-emerald-500" : "text-red-500"}>
+                    {result.isPassed ? "Successful" : "Failed"}
+                  </span>
+               </h1>
+               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/30 italic">Assessment Summary: {result.exam?.title}</p>
+            </div>
+         </div>
+
+          {/* 2. Primary Metrics HUD */}
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+             <div className="p-8 rounded-[2.5rem] bg-emerald-500/5 border border-emerald-500/10 flex flex-col items-center justify-center gap-2 group hover:border-emerald-500/20 transition-all">
+                <CheckCircle2 className="h-5 w-5 text-emerald-500 mb-2" />
+                <span className="text-3xl font-black italic text-emerald-500">{result.totalCorrect || 0}</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500/40">Correct Answers</span>
+             </div>
+
+             <div className="p-8 rounded-[2.5rem] bg-red-500/5 border border-red-500/10 flex flex-col items-center justify-center gap-2 group hover:border-red-500/20 transition-all">
+                <XCircle className="h-5 w-5 text-red-500 mb-2" />
+                <span className="text-3xl font-black italic text-red-500">{result.totalWrong || 0}</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-red-500/40">Incorrect Answers</span>
+             </div>
+
+             <div className="p-8 rounded-[2.5rem] bg-amber-500/5 border border-amber-500/10 flex flex-col items-center justify-center gap-2 group hover:border-amber-500/20 transition-all">
+                <Star className="h-5 w-5 text-amber-500 mb-2" />
+                <span className="text-3xl font-black italic text-amber-500">
+                   {result.totalNegativeMarks > 0 ? `-${result.totalNegativeMarks}` : '0'}
+                </span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-amber-500/40">Negative Penalty</span>
+             </div>
+
+             <div className="p-8 rounded-[2.5rem] bg-blue-500/5 border border-blue-500/10 flex flex-col items-center justify-center gap-2 group hover:border-blue-500/20 transition-all">
+                <Trophy className="h-5 w-5 text-blue-500 mb-2" />
+                <div className="flex items-baseline gap-1">
+                   <span className="text-3xl font-black italic text-blue-500">#{result.rank}</span>
+                   <span className="text-[10px] font-bold text-blue-500/20">/ {result.totalParticipants}</span>
+                </div>
+                <span className="text-[8px] font-black uppercase tracking-widest text-blue-500/40">Merit Position</span>
+             </div>
+
+             <div className="p-8 rounded-[2.5rem] bg-white/[0.05] border border-white/10 flex flex-col items-center justify-center gap-2 group hover:border-white/20 transition-all relative overflow-hidden">
+                <div className={cn(
+                  "absolute inset-0 bg-gradient-to-br opacity-[0.03]",
+                  result.isPassed ? "from-emerald-500" : "from-red-500"
+                )} />
+                <Target className={cn("h-5 w-5 mb-2", result.isPassed ? "text-emerald-500" : "text-red-500")} />
+                <div className="flex items-baseline gap-1">
+                   <span className="text-3xl font-black italic text-white">{result.totalMarksObtained}</span>
+                   <span className="text-xs font-bold text-white/20">/ {result.totalMarks}</span>
+                </div>
+                <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Marks Obtained</span>
+             </div>
+          </div>
+
+         {/* 3. Detailed Sector Breakdown */}
+         <div className="rounded-[3rem] border border-white/5 bg-[#050505] p-10 space-y-8">
+            <div className="flex items-center gap-3">
+               <Binary className="h-4 w-4 text-white/40" />
+               <h2 className="text-xs font-black uppercase tracking-[0.4em] text-white/40">Sector Performance Analysis</h2>
+            </div>
+
+            <div className="grid gap-4">
+               {result.answers.map((answer: any, idx: number) => (
+                 <div key={idx} className="flex items-center justify-between p-6 rounded-3xl bg-white/[0.02] border border-white/5 group hover:bg-white/[0.04] transition-all">
+                    <div className="flex items-center gap-6">
+                       <div className={cn(
+                          "h-10 w-10 rounded-2xl flex items-center justify-center font-black text-[10px]",
+                          answer.isCorrect ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                       )}>
+                          {answer.isCorrect ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
+                       </div>
+                       <div className="space-y-1">
+                          <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground/40 block">Question Module {idx + 1}</span>
+                          <span className="text-xs font-black uppercase tracking-tight text-white/80">Result: {answer.isCorrect ? "Validated" : "Corrupted"}</span>
+                       </div>
+                    </div>
+                    
+                    <div className="text-right">
+                       <span className="text-lg font-black italic">{answer.marksObtained}</span>
+                       <span className="text-[9px] font-black text-muted-foreground/30 uppercase ml-2">Points</span>
+                    </div>
+                 </div>
+               ))}
+            </div>
+         </div>
+
+         {/* 4. Navigation Actions */}
+         <div className="flex items-center justify-center gap-6 pt-10 no-print" data-html2canvas-ignore="true">
+            <Button 
+               onClick={() => router.push('/dashboard')}
+               className="h-16 px-12 rounded-[2rem] bg-white text-black hover:bg-emerald-500 transition-all font-black uppercase tracking-[0.2em] text-[10px] group shadow-2xl shadow-emerald-500/10"
+            >
+               Return to Nexus <ArrowRight className="ml-3 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            </Button>
+            <Button 
+               variant="outline" 
+               onClick={handleDownloadPDF}
+               className="h-16 px-10 rounded-[2rem] border-white/10 bg-white/5 hover:bg-white/10 text-white font-black uppercase tracking-[0.2em] text-[10px]"
+            >
+               Secure Result Download <Download className="ml-3 h-4 w-4" />
+            </Button>
+         </div>
+
+      </div>
+    </div>
+  );
+}

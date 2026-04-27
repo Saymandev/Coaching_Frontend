@@ -1,0 +1,213 @@
+'use client';
+
+import { useState } from 'react';
+import { useBatches } from '@/hooks/api/use-batches';
+import { useContent } from '@/hooks/api/use-content';
+import { 
+  Plus, 
+  Search, 
+  FileText, 
+  Video, 
+  Link as LinkIcon, 
+  ShieldCheck,
+  ChevronRight,
+  Layers,
+  Zap,
+  Trash2,
+  Download,
+  BookOpen,
+  Play
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from '@/components/ui/select';
+import { cn } from '@/lib/utils';
+import { CinemaTerminal } from '@/modules/content/components/cinema-terminal';
+import { ResourceForm } from '@/modules/content/components/resource-form';
+
+export default function ContentPage() {
+  const [selectedBatchId, setSelectedBatchId] = useState<string | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{ title: string; url: string } | null>(null);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const { batches, isLoading: isBatchesLoading } = useBatches();
+  const { resources, isLoading: isContentLoading, addResource, deleteResource } = useContent(selectedBatchId || undefined);
+
+  const handleCreateResource = async (data: any) => {
+    if (!selectedBatchId) return;
+    return addResource.mutateAsync({ ...data, batch: selectedBatchId }, {
+      onSuccess: () => setIsFormOpen(false)
+    });
+  };
+
+  const getIcon = (type: string) => {
+    switch (type.toLowerCase()) {
+      case 'video': return <Video className="h-5 w-5" />;
+      case 'pdf': return <FileText className="h-5 w-5" />;
+      case 'link': return <LinkIcon className="h-5 w-5" />;
+      default: return <BookOpen className="h-5 w-5" />;
+    }
+  };
+
+  return (
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      {/* Sector Header */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 text-emerald-500">
+             <ShieldCheck className="h-4 w-4" />
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Sector: Curriculum</span>
+          </div>
+          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
+            Content <br/> <span className="text-emerald-500 not-italic">Library</span>
+          </h1>
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+            Curriculum Core <ChevronRight className="h-3 w-3" /> Digital Repository
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2 min-w-[300px]">
+           <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 ml-1">Target Cohort Protocol</span>
+           <Select onValueChange={setSelectedBatchId} value={selectedBatchId || ''}>
+              <SelectTrigger className="h-14 rounded-2xl bg-white/5 border-white/10 focus:border-emerald-500/40 px-6">
+                 <SelectValue placeholder={isBatchesLoading ? "Scanning Roster..." : "Select Batch..."} />
+              </SelectTrigger>
+              <SelectContent className="bg-black border-white/10">
+                 {batches.map((batch: any) => (
+                   <SelectItem key={batch._id} value={batch._id} className="h-12 text-xs font-bold uppercase tracking-widest">
+                      {batch.name}
+                   </SelectItem>
+                 ))}
+              </SelectContent>
+           </Select>
+        </div>
+      </div>
+
+      {!selectedBatchId ? (
+        <div className="h-96 flex flex-col items-center justify-center border border-dashed border-white/5 rounded-[3rem] bg-white/[0.01] gap-6 text-center px-8 relative overflow-hidden">
+           {/* HUD Background Decoration */}
+           <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
+             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-emerald-500 rounded-full blur-[100px]" />
+           </div>
+
+           <div className="h-20 w-20 rounded-[1.5rem] bg-white/5 border border-white/10 flex items-center justify-center group hover:rotate-12 transition-transform">
+              <Layers className="h-8 w-8 text-emerald-500/40 group-hover:text-emerald-500 transition-colors" />
+           </div>
+           <div className="space-y-2 relative z-10">
+              <h3 className="text-xl font-black uppercase italic tracking-tight">Repository Standby</h3>
+              <p className="max-w-md text-[10px] font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-[0.2em] mx-auto">
+                Select a target cohort from the sector controller to initialize the digital curriculum repository and announcement matrix.
+              </p>
+           </div>
+        </div>
+      ) : (
+        <div className="space-y-8 animate-in slide-in-from-right-8 duration-500">
+           {/* Primary Repository Matrix */}
+           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* Resource Ledger */}
+              <div className="lg:col-span-2 space-y-6">
+                 <div className="flex items-center justify-between px-4">
+                    <h3 className="text-xs font-black uppercase tracking-[0.4em] text-emerald-500">Curriculum Resources</h3>
+                    <Button 
+                       onClick={() => setIsFormOpen(true)}
+                       variant="ghost" 
+                       className="h-8 gap-2 text-[9px] font-black uppercase tracking-widest hover:bg-emerald-500 hover:text-black"
+                    >
+                       <Plus className="h-3 w-3" /> Append Matrix
+                    </Button>
+                 </div>
+
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {isContentLoading ? (
+                      Array(4).fill(0).map((_, i) => (
+                        <div key={i} className="h-40 rounded-3xl bg-white/[0.02] border border-white/5 animate-pulse" />
+                      ))
+                    ) : resources.length === 0 ? (
+                      <div className="col-span-full p-12 text-center border border-dashed border-white/5 rounded-[2.5rem] bg-white/[0.01]">
+                         <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center">No Digital Resources Synced</p>
+                      </div>
+                    ) : (
+                      resources.map((res) => (
+                        <div key={res._id} className="p-6 rounded-[2rem] bg-white/[0.03] border border-white/10 hover:border-emerald-500/30 transition-all group relative overflow-hidden">
+                           <div className="flex justify-between items-start mb-4 relative z-10">
+                              <div className="h-12 w-12 rounded-2xl bg-black/40 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-black transition-all">
+                                 {getIcon(res.type)}
+                              </div>
+                              <div className="flex gap-2">
+                               {res.type === 'video' && (
+                                   <Button 
+                                      variant="ghost" 
+                                      size="icon" 
+                                      onClick={() => setActiveVideo({ title: res.title, url: res.fileUrl })}
+                                      className="h-8 w-8 rounded-lg text-emerald-500 hover:bg-emerald-500 hover:text-black"
+                                   >
+                                      <Play className="h-4 w-4" />
+                                   </Button>
+                                 )}
+                                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-muted-foreground hover:bg-white/5">
+                                    <Download className="h-4 w-4" />
+                                 </Button>
+                                 <Button 
+                                    variant="ghost" 
+                                    size="icon" 
+                                    onClick={() => deleteResource.mutate(res._id)}
+                                    className="h-8 w-8 rounded-lg text-red-500/40 hover:bg-red-500 hover:text-white"
+                                 >
+                                    <Trash2 className="h-4 w-4" />
+                                 </Button>
+                              </div>
+                           </div>
+                           <div className="space-y-1 relative z-10">
+                              <h4 className="text-sm font-black uppercase tracking-widest text-white/90 truncate">{res.title}</h4>
+                              <p className="text-[9px] font-bold text-muted-foreground uppercase line-clamp-2">{res.description}</p>
+                           </div>
+                        </div>
+                      ))
+                    )}
+                 </div>
+              </div>
+
+              {/* Engagement Sector Overview */}
+              <div className="space-y-6">
+                 <div className="p-10 rounded-[3rem] bg-emerald-500 text-black flex flex-col justify-between h-[350px] relative overflow-hidden group shadow-2xl shadow-emerald-500/20">
+                    <div className="absolute top-0 right-0 p-32 bg-white/10 rounded-full blur-2xl group-hover:scale-110 transition-transform" />
+                    <div className="space-y-4 relative z-10">
+                       <div className="h-12 w-12 rounded-2xl bg-black/20 flex items-center justify-center">
+                          <Zap className="h-6 w-6" />
+                       </div>
+                       <h3 className="text-2xl font-black uppercase italic tracking-tighter leading-tight">Curriculum <br/> Synchronization</h3>
+                       <p className="text-[10px] font-bold uppercase tracking-widest leading-relaxed opacity-60">
+                         All curriculum resources are currently synchronized with the cloud-based institutional repository. Student access is active.
+                       </p>
+                    </div>
+                    <div className="relative z-10">
+                       <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Repository Status: PASS</span>
+                    </div>
+                 </div>
+              </div>
+           </div>
+        </div>
+      )}
+
+      {activeVideo && (
+        <CinemaTerminal 
+          open={!!activeVideo}
+          onOpenChange={(open) => !open && setActiveVideo(null)}
+          title={activeVideo.title}
+          videoUrl={activeVideo.url}
+        />
+      )}
+
+      <ResourceForm 
+         open={isFormOpen}
+         onOpenChange={setIsFormOpen}
+         onSubmit={handleCreateResource}
+         isLoading={addResource.isPending}
+      />
+    </div>
+  );
+}

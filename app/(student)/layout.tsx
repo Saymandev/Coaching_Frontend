@@ -1,0 +1,70 @@
+'use client';
+
+import { useUIStore } from '@/store/use-ui-store';
+import { cn } from '@/lib/utils';
+import QueryProvider from '@/components/providers/query-provider';
+import { Toaster } from "@/components/ui/toaster";
+import { useSession } from '@/hooks/api/use-session';
+import { SocketProvider } from '@/providers/socket-provider';
+import { StudentSidebar } from '@/modules/student/components/student-sidebar';
+import { StudentNavbar } from '@/modules/student/components/student-navbar';
+import { usePathname } from 'next/navigation';
+import { NotificationHandler } from '@/components/providers/notification-handler';
+
+export default function StudentLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { isSidebarOpen, toggleSidebar, forceHideSidebar } = useUIStore();
+  const pathname = usePathname();
+  
+  // Immersive Matrix: Detect routes that require zero navigational noise
+  const isImmersive = pathname.includes('/courses/watch/') || 
+                      pathname.includes('/courses/exam/') || 
+                      forceHideSidebar;
+  
+  // Enforce session security
+  const { token } = useSession();
+
+  if (!token) return null; // Prevent flicker during redirect
+
+  return (
+    <QueryProvider>
+      <SocketProvider>
+        <NotificationHandler />
+        <div className="min-h-screen bg-black text-white selection:bg-emerald-500/30 font-sans">
+          {!isImmersive && <StudentSidebar />}
+          
+          {/* Mobile Overlay for Sidebar */}
+          {!isImmersive && isSidebarOpen && (
+            <div 
+              onClick={toggleSidebar}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-300" 
+            />
+          )}
+
+          {/* Main Learner Terminal */}
+          <main 
+            className={cn(
+              "transition-all duration-500 ease-in-out min-h-screen",
+              isImmersive ? "pl-0" : (isSidebarOpen ? "lg:pl-[280px]" : "lg:pl-[80px]"),
+              !isImmersive && "pl-0"
+            )}
+          >
+            {!isImmersive && <StudentNavbar />}
+            
+            <div className={cn(
+              "mx-auto",
+              isImmersive ? "max-w-none p-0" : "p-4 lg:p-8 max-w-[1700px]"
+            )}>
+              {children}
+            </div>
+          </main>
+          
+          <Toaster />
+        </div>
+      </SocketProvider>
+    </QueryProvider>
+  );
+}

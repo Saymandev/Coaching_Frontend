@@ -1,0 +1,38 @@
+import api from '@/lib/api-client';
+import { Result } from '@/types/result';
+
+export const ResultService = {
+  getExamResults: async (examId: string) => {
+    const { data } = await api.get<Result[]>(`/result/exam/${examId}`);
+    return data;
+  },
+
+  getByExamId: async (examId: string) => {
+    return ResultService.getExamResults(examId);
+  },
+
+  getPendingGrading: async () => {
+    const { data } = await api.get<Result[]>('/result/pending-grading');
+    return data;
+  },
+
+  gradeResult: async (id: string, gradeData: any) => {
+    const { data } = await api.patch(`/result/${id}/grade`, gradeData);
+    return data;
+  },
+
+  getAnalytics: async (examId: string) => {
+    const { data } = await api.get(`/result/exam/${examId}/analytics`);
+    return data;
+  },
+
+  getMyResults: async () => {
+    const { data } = await api.get('/result/my');
+    return data;
+  },
+
+  getMyCertificates: async () => {
+    const { data } = await api.get('/result/certificates/my');
+    return data;
+  }
+};
