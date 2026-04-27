@@ -9,14 +9,75 @@ import { EnrollmentStats } from '@/modules/enrollment/components/enrollment-stat
 import { Button } from '@/components/ui/button';
 import { Link2, LayoutDashboard } from 'lucide-react';
 
+import { useDebounce } from '@/hooks/use-debounce';
+import { useCourses } from '@/hooks/api/use-courses';
+import { useBatches } from '@/hooks/api/use-batches';
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { BookOpen, LayoutGrid, Activity, ShieldCheck, UserCheck } from 'lucide-react';
+
 export default function EnrollmentsPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [courseId, setCourseId] = useState<string>('all');
+  const [batchId, setBatchId] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [page, setPage] = useState(1);
+  const debouncedSearch = useDebounce(searchTerm, 500);
+
+  const { courses } = useCourses();
+  const { batches } = useBatches();
+
   const { 
     enrollments, 
+    pagination,
     isLoading, 
     createEnrollment, 
     updateEnrollment, 
     deleteEnrollment 
-  } = useEnrollments();
+  } = useEnrollments({
+    page,
+    limit: 10,
+    search: debouncedSearch,
+    course: courseId === 'all' ? undefined : courseId,
+    batch: batchId === 'all' ? undefined : batchId,
+    status: statusFilter === 'all' ? undefined : statusFilter
+  });
+
+  const enrollmentFilterFields: FilterField[] = [
+    {
+      id: 'courseId',
+      label: 'Curriculum',
+      type: 'select',
+      icon: BookOpen,
+      options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
+    },
+    {
+      id: 'batchId',
+      label: 'Cohort',
+      type: 'select',
+      icon: LayoutGrid,
+      options: batches?.filter((b: any) => courseId === 'all' || (b.course?._id || b.course) === courseId).map((b: any) => ({ label: b.name, value: b._id })) || []
+    },
+    {
+      id: 'status',
+      label: 'Relation Status',
+      type: 'select',
+      icon: UserCheck,
+      options: [
+        { label: 'Active Bond', value: 'active' },
+        { label: 'Completed', value: 'completed' },
+        { label: 'Suspended', value: 'suspended' }
+      ]
+    }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.courseId !== undefined) setCourseId(newFilters.courseId);
+    if (newFilters.batchId !== undefined) setBatchId(newFilters.batchId);
+    if (newFilters.status !== undefined) setStatusFilter(newFilters.status);
+    setPage(1);
+  };
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedEnrollment, setSelectedEnrollment] = useState<Enrollment | null>(null);
@@ -70,6 +131,18 @@ export default function EnrollmentsPage() {
         </Button>
       </div>
 
+      <MatrixFilter 
+        fields={enrollmentFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          courseId,
+          batchId,
+          status: statusFilter
+        }}
+        placeholder="SCAN CROSS-LINK ENGINE..."
+      />
+
       <EnrollmentStats enrollments={enrollments} />
 
       <EnrollmentTable 
@@ -78,6 +151,14 @@ export default function EnrollmentsPage() {
         onEdit={handleOpenEdit} 
         onDelete={handleDelete}
         isDeletingId={isDeletingId}
+      />
+
+      <MatrixPagination 
+        page={pagination?.page || 1}
+        totalPages={pagination?.totalPages || 1}
+        total={pagination?.total || 0}
+        onPageChange={setPage}
+        label="Enrollments"
       />
 
       <EnrollmentForm 

@@ -19,8 +19,8 @@ export interface UserFormData {
 }
 
 export const UserService = {
-  getAll: async () => {
-    const { data } = await api.get('/user');
+  getAll: async (params?: any) => {
+    const { data } = await api.get('/user', { params });
     return data;
   },
   

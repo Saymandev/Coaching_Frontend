@@ -8,8 +8,8 @@ export const TeacherService = {
     return data;
   },
 
-  getAll: async () => {
-    const { data } = await api.get('/teacher');
+  getAll: async (params?: any) => {
+    const { data } = await api.get('/teacher', { params });
     return data;
   },
 

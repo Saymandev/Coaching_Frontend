@@ -29,13 +29,68 @@ import {
 import { cn } from '@/lib/utils';
 import { CinemaTerminal } from '@/modules/content/components/cinema-terminal';
 import { ResourceForm } from '@/modules/content/components/resource-form';
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { useDebounce } from '@/hooks/use-debounce';
+import { useCourses } from '@/hooks/api/use-courses';
 
 export default function ContentPage() {
   const [selectedBatchId, setSelectedBatchId] = useState<string | null>(null);
+  const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [resourceType, setResourceType] = useState('all');
+  const [page, setPage] = useState(1);
+  const debouncedSearch = useDebounce(searchTerm, 500);
+  
   const [activeVideo, setActiveVideo] = useState<{ title: string; url: string } | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  
+  const { courses } = useCourses();
   const { batches, isLoading: isBatchesLoading } = useBatches();
-  const { resources, isLoading: isContentLoading, addResource, deleteResource } = useContent(selectedBatchId || undefined);
+  const { resources, pagination, isLoading: isContentLoading, addResource, deleteResource } = useContent({
+    page,
+    limit: 10,
+    batchId: selectedBatchId || undefined,
+    courseId: selectedCourseId || undefined,
+    search: debouncedSearch,
+    type: resourceType === 'all' ? undefined : resourceType
+  });
+
+  const contentFilterFields: FilterField[] = [
+    {
+      id: 'courseId',
+      label: 'Curriculum',
+      type: 'select',
+      icon: BookOpen,
+      options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
+    },
+    {
+      id: 'batchId',
+      label: 'Batch',
+      type: 'select',
+      icon: Layers,
+      options: batches?.filter((b: any) => !selectedCourseId || (b.course?._id || b.course) === selectedCourseId).map((b: any) => ({ label: b.name, value: b._id })) || []
+    },
+    {
+      id: 'type',
+      label: 'Resource Type',
+      type: 'select',
+      icon: FileText,
+      options: [
+        { label: 'Video Module', value: 'video' },
+        { label: 'PDF Document', value: 'pdf' },
+        { label: 'External Link', value: 'link' }
+      ]
+    }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.courseId !== undefined) setSelectedCourseId(newFilters.courseId);
+    if (newFilters.batchId !== undefined) setSelectedBatchId(newFilters.batchId);
+    if (newFilters.type !== undefined) setResourceType(newFilters.type);
+    setPage(1);
+  };
 
   const handleCreateResource = async (data: any) => {
     if (!selectedBatchId) return;
@@ -70,22 +125,19 @@ export default function ContentPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 min-w-[300px]">
-           <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 ml-1">Target Cohort Protocol</span>
-           <Select onValueChange={setSelectedBatchId} value={selectedBatchId || ''}>
-              <SelectTrigger className="h-14 rounded-2xl bg-white/5 border-white/10 focus:border-emerald-500/40 px-6">
-                 <SelectValue placeholder={isBatchesLoading ? "Scanning Roster..." : "Select Batch..."} />
-              </SelectTrigger>
-              <SelectContent className="bg-black border-white/10">
-                 {batches.map((batch: any) => (
-                   <SelectItem key={batch._id} value={batch._id} className="h-12 text-xs font-bold uppercase tracking-widest">
-                      {batch.name}
-                   </SelectItem>
-                 ))}
-              </SelectContent>
-           </Select>
-        </div>
       </div>
+      
+      <MatrixFilter 
+        fields={contentFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          courseId: selectedCourseId,
+          batchId: selectedBatchId,
+          type: resourceType
+        }}
+        placeholder="SCAN DIGITAL REPOSITORY..."
+      />
 
       {!selectedBatchId ? (
         <div className="h-96 flex flex-col items-center justify-center border border-dashed border-white/5 rounded-[3rem] bg-white/[0.01] gap-6 text-center px-8 relative overflow-hidden">
@@ -131,7 +183,7 @@ export default function ContentPage() {
                          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center">No Digital Resources Synced</p>
                       </div>
                     ) : (
-                      resources.map((res) => (
+                      resources.map((res: any) => (
                         <div key={res._id} className="p-6 rounded-[2rem] bg-white/[0.03] border border-white/10 hover:border-emerald-500/30 transition-all group relative overflow-hidden">
                            <div className="flex justify-between items-start mb-4 relative z-10">
                               <div className="h-12 w-12 rounded-2xl bg-black/40 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-black transition-all">
@@ -169,6 +221,14 @@ export default function ContentPage() {
                       ))
                     )}
                  </div>
+
+                 <MatrixPagination 
+                   page={pagination?.page || 1}
+                   totalPages={pagination?.totalPages || 1}
+                   total={pagination?.total || 0}
+                   onPageChange={setPage}
+                   label="Resources"
+                 />
               </div>
 
               {/* Engagement Sector Overview */}

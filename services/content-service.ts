@@ -3,7 +3,12 @@ import { AcademicResource, AcademicAnnouncement } from '@/types/content';
 
 export const ContentService = {
   getResources: async (batchId: string) => {
-    const { data } = await api.get<AcademicResource[]>(`/academic-content/resource/batch/${batchId}`);
+    const { data } = await api.get<any>(`/academic-content/resource/batch/${batchId}`);
+    return data;
+  },
+
+  getAllResources: async (params?: any) => {
+    const { data } = await api.get<any>('/academic-content/resource', { params });
     return data;
   },
 

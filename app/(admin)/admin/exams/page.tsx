@@ -18,13 +18,24 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { useDebounce } from '@/hooks/use-debounce';
+import { useCourses } from '@/hooks/api/use-courses';
+import { useBatches } from '@/hooks/api/use-batches';
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { BookOpen, LayoutGrid, FileText, Calendar } from 'lucide-react';
 
 export default function ExamsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [courseId, setCourseId] = useState<string>('all');
+  const [batchId, setBatchId] = useState<string>('all');
+  const [examType, setExamType] = useState<string>('all');
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(searchTerm, 500);
+
+  const { courses } = useCourses();
+  const { batches } = useBatches();
 
   const { 
     exams, 
@@ -36,8 +47,46 @@ export default function ExamsPage() {
   } = useExams({ 
     page, 
     limit: 10,
-    search: debouncedSearch 
+    search: debouncedSearch,
+    course: courseId === 'all' ? undefined : courseId,
+    batch: batchId === 'all' ? undefined : batchId,
+    type: examType === 'all' ? undefined : examType
   });
+
+  const examFilterFields: FilterField[] = [
+    {
+      id: 'courseId',
+      label: 'Curriculum',
+      type: 'select',
+      icon: BookOpen,
+      options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
+    },
+    {
+      id: 'batchId',
+      label: 'Batch',
+      type: 'select',
+      icon: LayoutGrid,
+      options: batches?.filter((b: any) => courseId === 'all' || (b.course?._id || b.course) === courseId).map((b: any) => ({ label: b.name, value: b._id })) || []
+    },
+    {
+      id: 'type',
+      label: 'Exam Type',
+      type: 'select',
+      icon: FileText,
+      options: [
+        { label: 'MCQ Matrix', value: 'mcq' },
+        { label: 'Written Assessment', value: 'written' }
+      ]
+    }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.courseId !== undefined) setCourseId(newFilters.courseId);
+    if (newFilters.batchId !== undefined) setBatchId(newFilters.batchId);
+    if (newFilters.type !== undefined) setExamType(newFilters.type);
+    setPage(1);
+  };
 
   const handleEdit = (exam: Exam) => {
     setSelectedExam(exam);
@@ -92,21 +141,17 @@ export default function ExamsPage() {
       </div>
 
       {/* Control Strip */}
-      <div className="flex flex-col md:flex-row gap-4">
-        <div className="relative flex-1 group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
-          <input 
-            placeholder="FILTER BY ASSESSMENT TITLE OR CURRICULUM..."
-            className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
-        <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-2xl px-4 h-14">
-           <Activity className="h-4 w-4 text-emerald-500" />
-           <span className="text-[10px] font-black uppercase tracking-widest">{pagination?.total || 0} ACTIVE ARRAYS</span>
-        </div>
-      </div>
+      <MatrixFilter 
+        fields={examFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          courseId,
+          batchId,
+          type: examType
+        }}
+        placeholder="SCAN ASSESSMENT TERMINAL..."
+      />
 
       {/* Main Table HUD */}
       <ExamTable 
@@ -117,63 +162,13 @@ export default function ExamsPage() {
         isDeletingId={deleteExam.isPending ? 'pending' : undefined} 
       />
 
-      {/* Tactical Pagination HUD */}
-      {pagination && pagination.totalPages > 1 && (
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-white/5">
-          <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-white/5 px-6 py-3 rounded-full border border-white/5">
-            Evaluation Sector <span className="text-emerald-500">{pagination.page}</span> / {pagination.totalPages} 
-            <span className="mx-3 opacity-20">|</span> 
-            Total Arrays: <span className="text-emerald-500">{pagination.total}</span>
-          </div>
-          
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              onClick={() => setPage(p => Math.max(1, p - 1))}
-              disabled={pagination.page === 1}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-emerald-500/10 hover:text-emerald-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
-            >
-              Previous Sector
-            </Button>
-            
-            <div className="flex items-center gap-2">
-              {[...Array(pagination.totalPages)].map((_, i) => {
-                const p = i + 1;
-                if (p === 1 || p === pagination.totalPages || (p >= pagination.page - 1 && p <= pagination.page + 1)) {
-                  return (
-                    <Button
-                      key={p}
-                      variant="ghost"
-                      onClick={() => setPage(p)}
-                      className={cn(
-                        "h-14 w-14 rounded-2xl text-[10px] font-black transition-all",
-                        pagination.page === p 
-                          ? "bg-emerald-500 text-black shadow-2xl shadow-emerald-500/20" 
-                          : "hover:bg-white/5 text-muted-foreground"
-                      )}
-                    >
-                      {p}
-                    </Button>
-                  );
-                }
-                if (p === 2 || p === pagination.totalPages - 1) {
-                  return <span key={p} className="text-muted-foreground/20">...</span>;
-                }
-                return null;
-              })}
-            </div>
-
-            <Button
-              variant="ghost"
-              onClick={() => setPage(p => Math.min(pagination.totalPages, p + 1))}
-              disabled={pagination.page === pagination.totalPages}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-emerald-500/10 hover:text-emerald-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
-            >
-              Next Sector
-            </Button>
-          </div>
-        </div>
-      )}
+      <MatrixPagination 
+        page={pagination?.page || 1}
+        totalPages={pagination?.totalPages || 1}
+        total={pagination?.total || 0}
+        onPageChange={setPage}
+        label="Assessments"
+      />
 
       {/* Assessment Configuration Modal */}
       <ExamForm 

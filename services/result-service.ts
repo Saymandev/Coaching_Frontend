@@ -7,6 +7,11 @@ export const ResultService = {
     return data;
   },
 
+  getAllResults: async (params?: any) => {
+    const { data } = await api.get<any>('/result', { params });
+    return data;
+  },
+
   getByExamId: async (examId: string) => {
     return ResultService.getExamResults(examId);
   },

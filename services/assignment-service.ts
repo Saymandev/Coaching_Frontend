@@ -3,7 +3,7 @@ import { Assignment, AssignmentFormData } from '@/types/assignment';
 
 export const AssignmentService = {
   getAll: async (params?: any) => {
-    const { data } = await api.get<Assignment[]>('/assignment', { params });
+    const { data } = await api.get<any>('/assignment', { params });
     return data;
   },
 

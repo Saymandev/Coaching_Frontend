@@ -7,17 +7,82 @@ import { useDebounce } from '@/hooks/use-debounce';
 import { PaymentTable } from '@/modules/payment/components/payment-table';
 import { PaymentForm } from '@/modules/payment/components/payment-form';
 import { Button } from '@/components/ui/button';
-import { CreditCard, TrendingUp, Users, AlertCircle, Search, Ticket } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { CreditCard, TrendingUp, Users, AlertCircle, Search, Ticket, Wallet, Calendar, Banknote } from 'lucide-react';
 
 export default function PaymentsPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [methodFilter, setMethodFilter] = useState('all');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
+  
+  const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(searchTerm, 500);
 
-  const { payments, isLoading, recordPayment, updatePaymentStatus } = usePayments({ search: debouncedSearch });
+  const { payments, pagination, isLoading, recordPayment, updatePaymentStatus } = usePayments({ 
+    page,
+    limit: 10,
+    search: debouncedSearch,
+    status: statusFilter === 'all' ? undefined : statusFilter,
+    method: methodFilter === 'all' ? undefined : methodFilter,
+    startDate: fromDate || undefined,
+    endDate: toDate || undefined
+  });
+  
   const { data: stats, isLoading: isStatsLoading } = usePaymentStats();
+
+  const paymentFilterFields: FilterField[] = [
+    {
+      id: 'status',
+      label: 'Transaction Status',
+      type: 'select',
+      icon: AlertCircle,
+      options: [
+        { label: 'Completed', value: 'completed' },
+        { label: 'Pending', value: 'pending' },
+        { label: 'Failed', value: 'failed' }
+      ]
+    },
+    {
+      id: 'method',
+      label: 'Payment Method',
+      type: 'select',
+      icon: Wallet,
+      options: [
+        { label: 'Bkash', value: 'bkash' },
+        { label: 'Nagad', value: 'nagad' },
+        { label: 'Rocket', value: 'rocket' },
+        { label: 'Bank Transfer', value: 'bank' },
+        { label: 'Cash', value: 'cash' }
+      ]
+    },
+    {
+      id: 'startDate',
+      label: 'From Date',
+      type: 'date',
+      icon: Calendar
+    },
+    {
+      id: 'endDate',
+      label: 'To Date',
+      type: 'date',
+      icon: Calendar
+    }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.status !== undefined) setStatusFilter(newFilters.status);
+    if (newFilters.method !== undefined) setMethodFilter(newFilters.method);
+    if (newFilters.startDate !== undefined) setFromDate(newFilters.startDate);
+    if (newFilters.endDate !== undefined) setToDate(newFilters.endDate);
+    setPage(1);
+  };
 
 
   const handleRecordSubmit = async (data: any) => {
@@ -83,20 +148,31 @@ export default function PaymentsPage() {
       </div>
 
       {/* Financial Search HUD */}
-      <div className="relative group">
-         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
-         <input 
-           placeholder="SCAN FINANCIAL LEDGER..."
-           className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-xl md:rounded-2xl h-12 md:h-14 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
-           value={searchTerm}
-           onChange={(e) => setSearchTerm(e.target.value)}
-         />
-      </div>
+      <MatrixFilter 
+        fields={paymentFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          status: statusFilter,
+          method: methodFilter,
+          startDate: fromDate,
+          endDate: toDate
+        }}
+        placeholder="SCAN FINANCIAL LEDGER..."
+      />
 
       <PaymentTable 
         payments={payments} 
         isLoading={isLoading} 
         onUpdateStatus={handleStatusUpdate} 
+      />
+
+      <MatrixPagination 
+        page={pagination?.page || 1}
+        totalPages={pagination?.totalPages || 1}
+        total={pagination?.total || 0}
+        onPageChange={setPage}
+        label="Transactions"
       />
 
       <PaymentForm 

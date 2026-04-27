@@ -11,22 +11,33 @@ import { Button } from '@/components/ui/button';
 import { Plus, Search } from 'lucide-react';
 import * as z from 'zod';
 
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+
 export default function TeachersPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedTeacher, setSelectedTeacher] = useState<Teacher | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
   const [isDeletingId, setIsDeletingId] = useState<string | undefined>(undefined);
   const [restrictionTarget, setRestrictionTarget] = useState<{ id: string; name: string } | null>(null);
+  const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(searchTerm, 500);
-
+ 
   const { 
     teachers, 
+    pagination,
     isLoading, 
     createTeacher, 
     updateTeacher, 
     deleteTeacher,
     toggleChatRestriction
-  } = useTeachers({ search: debouncedSearch });
+  } = useTeachers({ 
+    page,
+    limit: 10,
+    search: debouncedSearch,
+    status: statusFilter === 'all' ? undefined : statusFilter
+  });
 
   const handleOpenCreate = () => {
     setSelectedTeacher(null);
@@ -45,18 +56,17 @@ export default function TeachersPage() {
   };
 
   const handleToggleChat = (userId: string) => {
-    const teacher = teachers.find(t => (t.user?._id || t.user) === userId);
+    const teacher = teachers.find((t: any) => (t.user?._id || t.user) === userId);
     if (teacher?.user?.isChatRestricted) {
       toggleChatRestriction.mutate(userId);
     } else {
-      setRestrictionTarget({ id: userId, name: teacher?.user.fullName || 'Personnel' });
+      setRestrictionTarget({ id: userId, name: teacher?.user?.fullName || 'Personnel' });
     }
   };
 
   const handleSubmit = async (data: TeacherFormData) => {
     try {
       if (selectedTeacher) {
-        // Prepare data for update (remove empty password)
         const updateData = { ...data };
         if (!updateData.password) {
           delete updateData.password;
@@ -66,9 +76,25 @@ export default function TeachersPage() {
         await createTeacher.mutateAsync(data);
       }
       setIsFormOpen(false);
-    } catch (error) {
-      // Error is handled in the hook via toast
+    } catch (error) {}
+  };
+
+  const teacherFilterFields: FilterField[] = [
+    {
+      id: 'status',
+      label: 'Status',
+      type: 'select',
+      options: [
+        { label: 'Active', value: 'active' },
+        { label: 'Suspended', value: 'suspended' }
+      ]
     }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.status !== undefined) setStatusFilter(newFilters.status);
+    setPage(1);
   };
 
   return (
@@ -90,16 +116,12 @@ export default function TeachersPage() {
         </Button>
       </div>
 
-      {/* Educator Search HUD */}
-      <div className="relative group">
-         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
-         <input 
-           placeholder="SCAN EDUCATOR MATRIX..."
-           className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-xl md:rounded-2xl h-12 md:h-14 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
-           value={searchTerm}
-           onChange={(e) => setSearchTerm(e.target.value)}
-         />
-      </div>
+      <MatrixFilter 
+        fields={teacherFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{ search: searchTerm }}
+        placeholder="SCAN EDUCATOR MATRIX..."
+      />
 
       <TeacherTable 
         teachers={teachers || []} 
@@ -108,6 +130,14 @@ export default function TeachersPage() {
         onDelete={handleDelete}
         onToggleChat={handleToggleChat}
         isDeletingId={isDeletingId}
+      />
+
+      <MatrixPagination 
+        page={pagination?.page || 1}
+        totalPages={pagination?.totalPages || 1}
+        total={pagination?.total || 0}
+        onPageChange={setPage}
+        label="Personnel"
       />
 
       <TeacherForm 

@@ -38,6 +38,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { ChatRestrictionModal } from '@/modules/chat/components/chat-restriction-modal';
 
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+
 export default function StudentsPage() {
   const { user } = useSession('admin');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -107,7 +110,40 @@ export default function StudentsPage() {
     }
   };
 
+  const studentFilterFields: FilterField[] = [
+    {
+      id: 'courseId',
+      label: 'Curriculum',
+      type: 'select',
+      icon: BookOpen,
+      options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
+    },
+    {
+      id: 'batchId',
+      label: 'Batch',
+      type: 'select',
+      icon: LayoutGrid,
+      options: batches?.filter((b: any) => courseId === 'all' || (b.course?._id || b.course) === courseId).map((b: any) => ({ label: b.name, value: b._id })) || []
+    },
+    {
+      id: 'isRestricted',
+      label: 'Status',
+      type: 'select',
+      icon: ShieldX,
+      options: [
+        { label: 'Active', value: 'false' },
+        { label: 'Restricted', value: 'true' }
+      ]
+    }
+  ];
 
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.courseId !== undefined) setCourseId(newFilters.courseId);
+    if (newFilters.batchId !== undefined) setBatchId(newFilters.batchId);
+    if (newFilters.isRestricted !== undefined) setIsRestricted(newFilters.isRestricted);
+    setPage(1);
+  };
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -137,62 +173,17 @@ export default function StudentsPage() {
         </Button>
       </div>
 
-      {/* Roster Intelligence Filters */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
-        <div className="relative col-span-1 sm:col-span-2 md:col-span-2 group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
-          <input 
-            placeholder="FILTER BY IDENTITY..."
-            className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-xl md:rounded-2xl h-11 md:h-12 pl-11 md:pl-12 pr-4 md:pr-6 outline-none transition-all text-[8px] md:text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
-
-        <Select value={courseId} onValueChange={setCourseId}>
-          <SelectTrigger className="h-11 md:h-12 bg-white/5 border-white/10 rounded-xl md:rounded-2xl text-[8px] md:text-[9px] font-black uppercase tracking-widest">
-            <div className="flex items-center gap-2">
-              <BookOpen className="h-3 md:h-3.5 w-3 md:w-3.5 text-emerald-500" />
-              <SelectValue placeholder="Curriculum" />
-            </div>
-          </SelectTrigger>
-          <SelectContent className="bg-black border-white/10">
-            <SelectItem value="all">Every Curriculum</SelectItem>
-            {courses?.map((course: any) => (
-              <SelectItem key={course._id} value={course._id}>{course.title}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <Select value={batchId} onValueChange={setBatchId}>
-          <SelectTrigger className="h-11 md:h-12 bg-white/5 border-white/10 rounded-xl md:rounded-2xl text-[8px] md:text-[9px] font-black uppercase tracking-widest">
-             <div className="flex items-center gap-2">
-              <LayoutGrid className="h-3 md:h-3.5 w-3 md:w-3.5 text-emerald-500" />
-              <SelectValue placeholder="Batch" />
-            </div>
-          </SelectTrigger>
-          <SelectContent className="bg-black border-white/10">
-            <SelectItem value="all">All Sync Batches</SelectItem>
-            {batches?.filter((b: any) => courseId === 'all' || (b.course?._id || b.course) === courseId).map((batch: any) => (
-              <SelectItem key={batch._id} value={batch._id}>{batch.name}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        <Select value={isRestricted} onValueChange={setIsRestricted}>
-          <SelectTrigger className="h-11 md:h-12 bg-white/5 border-white/10 rounded-xl md:rounded-2xl text-[8px] md:text-[9px] font-black uppercase tracking-widest">
-             <div className="flex items-center gap-2">
-              <ShieldX className="h-3 md:h-3.5 w-3 md:w-3.5 text-red-500" />
-              <SelectValue placeholder="Status" />
-            </div>
-          </SelectTrigger>
-          <SelectContent className="bg-black border-white/10">
-            <SelectItem value="all">Universal Access</SelectItem>
-            <SelectItem value="true">Restricted</SelectItem>
-            <SelectItem value="false">Active</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+      <MatrixFilter 
+        fields={studentFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          courseId,
+          batchId,
+          isRestricted
+        }}
+        placeholder="SCAN STUDENT IDENTITY..."
+      />
 
       {/* Main Table HUD */}
       {isLoading ? (
@@ -211,62 +202,13 @@ export default function StudentsPage() {
             onResolvePeerBlock={(id) => resolvePeerRestriction.mutate(id)}
           />
 
-          {/* Tactical Pagination HUD */}
-          {pagination && pagination.totalPages > 1 && (
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-white/5">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-white/5 px-4 py-2 rounded-full border border-white/5">
-                Sector <span className="text-emerald-500">{pagination.page}</span> / {pagination.totalPages} 
-                <span className="mx-2 opacity-20">|</span> 
-                Total Identites: <span className="text-emerald-500">{pagination.total}</span>
-              </div>
-              
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="ghost"
-                  onClick={() => setPage(p => Math.max(1, p - 1))}
-                  disabled={pagination.page === 1}
-                  className="h-10 px-6 rounded-xl border border-white/10 hover:bg-emerald-500/10 hover:text-emerald-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest"
-                >
-                  Previous
-                </Button>
-                <div className="flex items-center gap-1">
-                  {[...Array(pagination.totalPages)].map((_, i) => {
-                    const p = i + 1;
-                    // Only show limited pages for high-fidelity UX
-                    if (p === 1 || p === pagination.totalPages || (p >= pagination.page - 1 && p <= pagination.page + 1)) {
-                      return (
-                        <Button
-                          key={p}
-                          variant="ghost"
-                          onClick={() => setPage(p)}
-                          className={cn(
-                            "h-10 w-10 rounded-xl text-[10px] font-black transition-all",
-                            pagination.page === p 
-                              ? "bg-emerald-500 text-black shadow-lg shadow-emerald-500/20" 
-                              : "hover:bg-white/5 text-muted-foreground"
-                          )}
-                        >
-                          {p}
-                        </Button>
-                      );
-                    }
-                    if (p === 2 || p === pagination.totalPages - 1) {
-                      return <span key={p} className="text-muted-foreground/20">...</span>;
-                    }
-                    return null;
-                  })}
-                </div>
-                <Button
-                  variant="ghost"
-                  onClick={() => setPage(p => Math.min(pagination.totalPages, p + 1))}
-                  disabled={pagination.page === pagination.totalPages}
-                  className="h-10 px-6 rounded-xl border border-white/10 hover:bg-emerald-500/10 hover:text-emerald-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest"
-                >
-                  Next
-                </Button>
-              </div>
-            </div>
-          )}
+          <MatrixPagination 
+            page={pagination?.page || 1}
+            totalPages={pagination?.totalPages || 1}
+            total={pagination?.total || 0}
+            onPageChange={setPage}
+            label="Identities"
+          />
         </>
       )}
 

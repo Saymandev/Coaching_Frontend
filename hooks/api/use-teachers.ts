@@ -82,7 +82,13 @@ export const useTeachers = (params?: any) => {
   });
 
   return {
-    teachers: teachersQuery.data || [],
+    teachers: teachersQuery.data?.data || [],
+    pagination: teachersQuery.data ? {
+      total: teachersQuery.data.total,
+      page: teachersQuery.data.page,
+      limit: teachersQuery.data.limit,
+      totalPages: teachersQuery.data.totalPages
+    } : null,
     isLoading: teachersQuery.isLoading,
     createTeacher,
     updateTeacher,

@@ -1,9 +1,10 @@
 import api from '@/lib/api-client';
 import { Enrollment, EnrollmentFormData } from '@/types/enrollment';
+import { PaginatedResponse } from '@/types/pagination';
 
 export const EnrollmentService = {
   getAll: async (params?: any) => {
-    const { data } = await api.get<Enrollment[]>('/enrollment', { params });
+    const { data } = await api.get<PaginatedResponse<Enrollment>>('/enrollment', { params });
     return data;
   },
 

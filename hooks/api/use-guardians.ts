@@ -3,13 +3,13 @@ import { GuardianService } from '@/services/guardian-service';
 import { GuardianFormData } from '@/types/guardian';
 import { useToast } from '@/hooks/use-toast';
 
-export const useGuardians = () => {
+export const useGuardians = (params?: any) => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
   const guardiansQuery = useQuery({
-    queryKey: ['guardians'],
-    queryFn: GuardianService.getAll,
+    queryKey: ['guardians', params],
+    queryFn: () => GuardianService.getAll(params),
   });
 
   const createGuardian = useMutation({
@@ -68,7 +68,13 @@ export const useGuardians = () => {
   });
 
   return {
-    guardians: guardiansQuery.data || [],
+    guardians: guardiansQuery.data?.data || [],
+    pagination: guardiansQuery.data ? {
+      total: guardiansQuery.data.total,
+      page: guardiansQuery.data.page,
+      limit: guardiansQuery.data.limit,
+      totalPages: guardiansQuery.data.totalPages
+    } : null,
     isLoading: guardiansQuery.isLoading,
     createGuardian,
     updateGuardian,

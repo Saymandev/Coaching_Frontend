@@ -1,14 +1,16 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { UserService, UserFormData } from '@/services/user-service';
 import { useToast } from '@/hooks/use-toast';
+import { useSession } from '@/hooks/api/use-session';
 
-export const useUsers = () => {
+export const useUsers = (params?: any) => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { user } = useSession();
 
   const usersQuery = useQuery({
-    queryKey: ['users'],
-    queryFn: UserService.getAll,
+    queryKey: ['users', params],
+    queryFn: () => UserService.getAll(params),
   });
 
   const createUser = useMutation({
@@ -67,7 +69,13 @@ export const useUsers = () => {
   });
 
   return {
-    users: usersQuery.data || [],
+    users: usersQuery.data?.data || [],
+    pagination: usersQuery.data ? {
+      total: usersQuery.data.total,
+      page: usersQuery.data.page,
+      limit: usersQuery.data.limit,
+      totalPages: usersQuery.data.totalPages
+    } : null,
     isLoading: usersQuery.isLoading,
     createUser,
     updateUser,

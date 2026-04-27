@@ -11,20 +11,18 @@ import { Assignment, AssignmentFormData } from '@/types/assignment';
 import { useAuthStore } from '@/store/use-auth-store';
 import { 
   Plus, 
-  Search, 
   ChevronRight,
   ShieldCheck,
-  Activity
+  Activity,
+  ChevronLeft,
+  ChevronRight as ChevronRightIcon
 } from 'lucide-react';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { useDebounce } from '@/hooks/use-debounce';
+import { cn } from '@/lib/utils';
 
 export default function AssignmentsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -34,6 +32,8 @@ export default function AssignmentsPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCourse, setSelectedCourse] = useState<string>('all');
   const [selectedBatch, setSelectedBatch] = useState<string>('all');
+  const [page, setPage] = useState(1);
+  const debouncedSearch = useDebounce(searchTerm, 500);
 
   const { toast } = useToast();
   const { user } = useAuthStore();
@@ -41,17 +41,23 @@ export default function AssignmentsPage() {
 
   const { 
     assignments, 
+    pagination,
     isLoading, 
     createAssignment, 
     deleteAssignment 
-  } = useAssignments();
+  } = useAssignments({
+    page,
+    limit: 10,
+    search: debouncedSearch,
+    courseId: selectedCourse === 'all' ? undefined : selectedCourse,
+    batchId: selectedBatch === 'all' ? undefined : selectedBatch
+  });
 
   const { courses } = useCourses();
   const { batches } = useBatches();
 
-  // Smart Filter: If teacher, only show their batches
   const availableBatches = isTeacher 
-    ? batches?.filter((b: any) => b.teacher === user?._id || b.teacher?._id === user?._id)
+    ? batches?.filter((b: any) => b.teacher === user?.id || b.teacher?._id === user?.id)
     : batches;
 
   const availableCourses = isTeacher
@@ -76,8 +82,6 @@ export default function AssignmentsPage() {
 
   const handleFormSubmit = (data: AssignmentFormData) => {
     if (selectedAssignment) {
-      // updateAssignment.mutate(...) // If needed, but createAssignment is enough for now or I can add update
-      // For now, let's just use create or assume update exists if I add it to hook
       toast({ title: "Operation Restricted", description: "Partial updates are currently in development." });
     } else {
       createAssignment.mutate(data, {
@@ -86,18 +90,31 @@ export default function AssignmentsPage() {
     }
   };
 
-  const filteredData = (assignments || []).filter((a: Assignment) => {
-    const matchesSearch = a.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         a.course?.title.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCourse = selectedCourse === 'all' || a.course?._id === selectedCourse || a.course === selectedCourse;
-    const matchesBatch = selectedBatch === 'all' || a.batch?._id === selectedBatch || a.batch === selectedBatch;
-    
-    return matchesSearch && matchesCourse && matchesBatch;
-  });
+  const assignmentFilterFields: FilterField[] = [
+    {
+      id: 'courseId',
+      label: 'Curriculum',
+      type: 'select',
+      icon: ShieldCheck,
+      options: availableCourses?.map((c: any) => ({ label: c.title, value: c._id })) || []
+    },
+    {
+      id: 'batchId',
+      label: 'Cohort',
+      type: 'select',
+      icon: Activity,
+      options: availableBatches?.filter((b: any) => selectedCourse === 'all' || (b.course?._id || b.course) === selectedCourse).map((b: any) => ({ label: b.name, value: b._id })) || []
+    }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.courseId !== undefined) setSelectedCourse(newFilters.courseId);
+    if (newFilters.batchId !== undefined) setSelectedBatch(newFilters.batchId);
+  };
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Sector Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-emerald-500">
@@ -123,58 +140,32 @@ export default function AssignmentsPage() {
         </Button>
       </div>
 
-      {/* Control Strip */}
-      <div className="flex flex-col md:flex-row gap-4">
-        <div className="relative flex-1 group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
-          <input 
-            placeholder="FILTER BY TASK DESIGNATION OR CURRICULUM..."
-            className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
+      <MatrixFilter 
+        fields={assignmentFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          courseId: selectedCourse,
+          batchId: selectedBatch
+        }}
+        placeholder="SCAN ASSIGNMENT HUB..."
+      />
 
-        <div className="flex flex-wrap gap-4">
-            <Select value={selectedCourse} onValueChange={setSelectedCourse}>
-                <SelectTrigger className="h-14 w-[200px] bg-white/5 border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest">
-                    <SelectValue placeholder="COURSE SELECT" />
-                </SelectTrigger>
-                <SelectContent className="bg-[#0a0a0a] border-white/10">
-                    <SelectItem value="all">ALL COURSES</SelectItem>
-                    {availableCourses?.map((c: any) => (
-                        <SelectItem key={c._id} value={c._id}>{c.title}</SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
-
-            <Select value={selectedBatch} onValueChange={setSelectedBatch} disabled={selectedCourse === 'all'}>
-                <SelectTrigger className="h-14 w-[200px] bg-white/5 border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest">
-                    <SelectValue placeholder="BATCH SELECT" />
-                </SelectTrigger>
-                <SelectContent className="bg-[#0a0a0a] border-white/10">
-                    <SelectItem value="all">ALL BATCHES</SelectItem>
-                    {availableBatches?.filter((b: any) => b.course === selectedCourse || b.course?._id === selectedCourse).map((b: any) => (
-                        <SelectItem key={b._id} value={b._id}>{b.name}</SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
-        </div>
-
-        <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-2xl px-4 h-14 shrink-0">
-           <Activity className="h-4 w-4 text-emerald-500" />
-           <span className="text-[10px] font-black uppercase tracking-widest">{filteredData.length} ACTIVE TASKS</span>
-        </div>
-      </div>
-
-      {/* Main Table HUD */}
       <AssignmentTable 
-        assignments={filteredData} 
+        assignments={assignments} 
         isLoading={isLoading} 
         onEdit={handleEdit} 
         onDelete={handleDelete}
         onManageSubmissions={handleManageSubmissions}
         isDeletingId={deleteAssignment.isPending ? 'pending' : undefined} 
+      />
+
+      <MatrixPagination 
+        page={pagination?.page || 1}
+        totalPages={pagination?.totalPages || 1}
+        total={pagination?.total || 0}
+        onPageChange={setPage}
+        label="Assignments"
       />
 
       <SubmissionsManager 
@@ -183,7 +174,6 @@ export default function AssignmentsPage() {
         onOpenChange={setIsSubmissionsOpen}
       />
 
-      {/* Task Configuration Modal */}
       <AssignmentForm 
         open={isModalOpen} 
         onOpenChange={setIsModalOpen} 
@@ -194,5 +184,3 @@ export default function AssignmentsPage() {
     </div>
   );
 }
-
-// No dummy toast needed anymore

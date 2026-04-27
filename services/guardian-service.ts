@@ -1,9 +1,12 @@
 import api from '@/lib/api-client';
 import { Guardian, GuardianFormData } from '@/types/guardian';
+import { PaginatedResponse } from '@/types/pagination';
 
 export const GuardianService = {
-  getAll: async () => {
-    const { data } = await api.get<Guardian[]>('/user?role=guardian');
+  getAll: async (params?: any) => {
+    const { data } = await api.get<PaginatedResponse<Guardian>>('/user', { 
+      params: { ...params, role: 'guardian' } 
+    });
     return data;
   },
 

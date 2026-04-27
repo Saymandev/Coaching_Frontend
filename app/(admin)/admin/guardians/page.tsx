@@ -8,14 +8,50 @@ import { GuardianForm } from '@/modules/guardian/components/guardian-form';
 import { Button } from '@/components/ui/button';
 import { Users } from 'lucide-react';
 
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { useDebounce } from '@/hooks/use-debounce';
+import { ShieldCheck, UserCheck } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
 export default function GuardiansPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [page, setPage] = useState(1);
+  const debouncedSearch = useDebounce(searchTerm, 500);
+
   const { 
     guardians, 
+    pagination,
     isLoading, 
     createGuardian, 
     updateGuardian, 
     deleteGuardian 
-  } = useGuardians();
+  } = useGuardians({ 
+    page,
+    limit: 10,
+    search: debouncedSearch,
+    isActive: statusFilter === 'all' ? undefined : statusFilter === 'true'
+  });
+
+  const guardianFilterFields: FilterField[] = [
+    {
+      id: 'isActive',
+      label: 'Access Status',
+      type: 'select',
+      icon: UserCheck,
+      options: [
+        { label: 'Active Node', value: 'true' },
+        { label: 'Revoked Access', value: 'false' }
+      ]
+    }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.isActive !== undefined) setStatusFilter(newFilters.isActive);
+    setPage(1);
+  };
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedGuardian, setSelectedGuardian] = useState<Guardian | null>(null);
@@ -73,12 +109,30 @@ export default function GuardiansPage() {
         </Button>
       </div>
 
+      <MatrixFilter 
+        fields={guardianFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          isActive: statusFilter
+        }}
+        placeholder="SCAN GUARDIAN NODE..."
+      />
+
       <GuardianTable 
         guardians={guardians} 
         isLoading={isLoading} 
         onEdit={handleOpenEdit} 
         onDelete={handleDelete}
         isDeletingId={isDeletingId}
+      />
+
+      <MatrixPagination 
+        page={pagination?.page || 1}
+        totalPages={pagination?.totalPages || 1}
+        total={pagination?.total || 0}
+        onPageChange={setPage}
+        label="Records"
       />
 
       <GuardianForm 

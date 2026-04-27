@@ -2,13 +2,23 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { ResultService } from '@/services/result-service';
 import { useToast } from '@/hooks/use-toast';
 
-export const useResults = (examId?: string) => {
+export const useResults = (params?: { 
+  examId?: string; 
+  courseId?: string; 
+  batchId?: string; 
+  search?: string;
+  page?: number;
+  limit?: number;
+}) => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
   const resultsQuery = useQuery({
-    queryKey: ['results', examId || 'my'],
-    queryFn: () => examId ? ResultService.getExamResults(examId) : ResultService.getMyResults(),
+    queryKey: ['results', params],
+    queryFn: () => {
+      // Prioritize the global paginated endpoint for unified navigation
+      return ResultService.getAllResults(params);
+    },
     enabled: true,
   });
 
@@ -41,7 +51,13 @@ export const useResults = (examId?: string) => {
   });
 
   return {
-    results: resultsQuery.data || [],
+    results: resultsQuery.data?.data || [],
+    pagination: resultsQuery.data ? {
+      total: resultsQuery.data.total,
+      page: resultsQuery.data.page,
+      limit: resultsQuery.data.limit,
+      totalPages: resultsQuery.data.totalPages
+    } : null,
     isLoading: resultsQuery.isLoading || certificatesQuery.isLoading,
     certificates: certificatesQuery.data || [],
     pendingGrading: pendingGradingQuery.data || [],

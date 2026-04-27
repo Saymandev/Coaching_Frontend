@@ -68,7 +68,13 @@ export const useEnrollments = (params?: any) => {
   });
 
   return {
-    enrollments: enrollmentsQuery.data || [],
+    enrollments: enrollmentsQuery.data?.data || [],
+    pagination: enrollmentsQuery.data ? {
+      total: enrollmentsQuery.data.total,
+      page: enrollmentsQuery.data.page,
+      limit: enrollmentsQuery.data.limit,
+      totalPages: enrollmentsQuery.data.totalPages
+    } : null,
     isLoading: enrollmentsQuery.isLoading,
     createEnrollment,
     updateEnrollment,

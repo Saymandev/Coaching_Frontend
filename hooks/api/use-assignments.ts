@@ -67,7 +67,13 @@ export const useAssignments = (params?: any) => {
   });
 
   return {
-    assignments: (assignmentsQuery.data as Assignment[]) || [],
+    assignments: assignmentsQuery.data?.data || [],
+    pagination: assignmentsQuery.data ? {
+      total: assignmentsQuery.data.total,
+      page: assignmentsQuery.data.page,
+      limit: assignmentsQuery.data.limit,
+      totalPages: assignmentsQuery.data.totalPages
+    } : null,
     isLoading: assignmentsQuery.isLoading,
     createAssignment,
     deleteAssignment,

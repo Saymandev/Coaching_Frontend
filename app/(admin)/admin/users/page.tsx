@@ -6,20 +6,69 @@ import { User, UserFormData } from '@/services/user-service';
 import { UserTable } from '@/modules/admin/components/user-table';
 import { UserForm } from '@/modules/admin/components/user-form';
 import { Button } from '@/components/ui/button';
-import { UserPlus, ShieldAlert } from 'lucide-react';
+import { UserPlus, ShieldAlert, ShieldCheck, UserCog, UserCheck } from 'lucide-react';
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { useDebounce } from '@/hooks/use-debounce';
 
 export default function UsersManagementPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [roleFilter, setRoleFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [page, setPage] = useState(1);
+  const debouncedSearch = useDebounce(searchTerm, 500);
+
   const { 
     users, 
+    pagination,
     isLoading, 
     createUser, 
     updateUser, 
     deleteUser 
-  } = useUsers();
+  } = useUsers({ 
+    page,
+    limit: 10,
+    search: debouncedSearch,
+    role: roleFilter === 'all' ? undefined : roleFilter,
+    isActive: statusFilter === 'all' ? undefined : statusFilter === 'true'
+  });
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [isDeletingId, setIsDeletingId] = useState<string | undefined>();
+
+  const userFilterFields: FilterField[] = [
+    {
+      id: 'role',
+      label: 'Personnel Role',
+      type: 'select',
+      icon: UserCog,
+      options: [
+        { label: 'Administrator', value: 'admin' },
+        { label: 'Educator', value: 'teacher' },
+        { label: 'Student', value: 'student' },
+        { label: 'Guardian', value: 'guardian' },
+        { label: 'Accountant', value: 'accountant' }
+      ]
+    },
+    {
+      id: 'isActive',
+      label: 'Access Status',
+      type: 'select',
+      icon: UserCheck,
+      options: [
+        { label: 'Active Access', value: 'true' },
+        { label: 'Revoked Access', value: 'false' }
+      ]
+    }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.role !== undefined) setRoleFilter(newFilters.role);
+    if (newFilters.isActive !== undefined) setStatusFilter(newFilters.isActive);
+    setPage(1);
+  };
 
   const handleOpenCreate = () => {
     setSelectedUser(null);
@@ -79,6 +128,17 @@ export default function UsersManagementPage() {
         </Button>
       </div>
 
+      <MatrixFilter 
+        fields={userFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          role: roleFilter,
+          isActive: statusFilter
+        }}
+        placeholder="SCAN IDENTITY NEXUS..."
+      />
+
       <div className="grid grid-cols-1 gap-6">
         <UserTable 
           users={users} 
@@ -86,6 +146,14 @@ export default function UsersManagementPage() {
           onEdit={handleOpenEdit} 
           onDelete={handleDelete}
           isDeletingId={isDeletingId}
+        />
+        
+        <MatrixPagination 
+          page={pagination?.page || 1}
+          totalPages={pagination?.totalPages || 1}
+          total={pagination?.total || 0}
+          onPageChange={setPage}
+          label="Identities"
         />
       </div>
 
