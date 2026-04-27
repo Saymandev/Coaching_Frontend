@@ -1,0 +1,128 @@
+'use client';
+
+import { useState } from 'react';
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle,
+  DialogDescription,
+  DialogTrigger
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { 
+  Search, 
+  UserPlus, 
+  ShieldAlert,
+  Loader2,
+  MessageSquare
+} from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import api from '@/lib/api-client';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useSession } from '@/hooks/api/use-session';
+
+interface AdminInitChatModalProps {
+  onSelectUser: (roomId: string) => void;
+}
+
+export function AdminInitChatModal({ onSelectUser }: AdminInitChatModalProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const { user } = useSession();
+
+  // Simple query to search users directly for admin
+  const { data: users, isLoading } = useQuery({
+    queryKey: ['admin-user-search', searchTerm],
+    queryFn: async () => {
+      if (!searchTerm) return [];
+      const res = await api.get('/user', { params: { search: searchTerm, limit: 10 } });
+      return res.data.data || res.data; // Depending on pagination structure
+    },
+    enabled: searchTerm.length > 2 && isOpen,
+  });
+
+  const handleStartChat = (targetUserId: string) => {
+    const adminId = user?.id || (user as any)?._id;
+    if (!adminId) return;
+    // Generate deterministic ID
+    const [id1, id2] = [adminId, targetUserId].sort();
+    const roomId = `DIRECT-${id1}-${id2}`;
+    onSelectUser(roomId);
+    setIsOpen(false);
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button className="w-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-emerald-500/20 italic text-[10px]">
+          <MessageSquare className="h-4 w-4" /> 
+          Initialize Override Link
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="bg-black border-white/10 max-w-md rounded-[2rem] overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none opacity-20">
+           <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,#10b98120,transparent_50%)]" />
+        </div>
+
+        <DialogHeader className="relative z-10">
+          <DialogTitle className="text-xl font-black uppercase italic tracking-tighter flex items-center gap-3">
+             <ShieldAlert className="h-5 w-5 text-emerald-500" />
+             Admin Override Chat
+          </DialogTitle>
+          <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">
+             Directly initiate communication with any registered personnel.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-6 mt-4 relative z-10">
+          <div className="relative group">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+            <Input 
+              placeholder="SEARCH USER IDENTITY (MIN 3 CHARS)..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="bg-white/5 border-white/10 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-emerald-500/40"
+            />
+          </div>
+
+          <div className="space-y-2 max-h-[300px] overflow-y-auto no-scrollbar">
+            {isLoading ? (
+              <div className="flex items-center justify-center py-10">
+                 <Loader2 className="h-6 w-6 text-emerald-500 animate-spin" />
+              </div>
+            ) : users?.length === 0 && searchTerm.length > 2 ? (
+              <div className="py-10 text-center border border-dashed border-white/5 rounded-2xl">
+                 <ShieldAlert className="h-6 w-6 text-muted-foreground/20 mx-auto mb-2" />
+                 <p className="text-[9px] font-black uppercase text-muted-foreground/40 tracking-widest">No matching identities detected</p>
+              </div>
+            ) : (
+              users?.map((u: any) => (
+                <div 
+                  key={u._id}
+                  className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between group hover:bg-white/5 hover:border-white/10 transition-all cursor-pointer"
+                  onClick={() => handleStartChat(u._id)}
+                >
+                  <div className="flex items-center gap-4">
+                    <Avatar className="h-10 w-10 border-2 border-white/5 group-hover:border-emerald-500/20 transition-all">
+                      <AvatarImage src={u.avatarUrl} />
+                      <AvatarFallback className="bg-emerald-500/10 text-emerald-500 font-black uppercase text-xs">
+                        {u.fullName?.charAt(0)}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="flex flex-col">
+                      <span className="text-[11px] font-black uppercase tracking-tight">{u.fullName}</span>
+                      <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">{u.role}</span>
+                    </div>
+                  </div>
+                  <UserPlus className="h-4 w-4 text-white/20 group-hover:text-emerald-500 transition-colors" />
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

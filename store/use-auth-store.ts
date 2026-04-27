@@ -11,6 +11,7 @@ interface User {
   chatRestrictedUntil?: string;
   chatRestrictionReason?: string;
   avatarUrl?: string;
+  phoneNumber?: string;
 }
 
 interface AuthState {

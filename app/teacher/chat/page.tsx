@@ -4,7 +4,9 @@ import { useState } from 'react';
 import { useChat } from '@/hooks/api/use-chat';
 import { ChatSidebar } from '@/modules/chat/components/chat-sidebar';
 import { ChatWindow } from '@/modules/chat/components/chat-window';
-import { ShieldAlert, MessageSquare, Zap } from 'lucide-react';
+import { ShieldAlert, MessageSquare, Zap, ChevronLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 export default function TeacherChatPage() {
   const [selectedConversationId, setSelectedConversationId] = useState<string | undefined>(undefined);
@@ -19,16 +21,32 @@ export default function TeacherChatPage() {
          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
       </div>
 
-      <ChatSidebar 
-        conversations={conversations}
-        selectedId={selectedConversationId}
-        onSelect={setSelectedConversationId}
-        isLoading={isLoading}
-      />
+      <div className={cn(
+        "md:flex w-full md:w-80 border-r border-white/5 relative z-10",
+        selectedConversationId ? "hidden" : "flex"
+      )}>
+        <ChatSidebar 
+          conversations={conversations}
+          selectedId={selectedConversationId}
+          onSelect={setSelectedConversationId}
+          isLoading={isLoading}
+        />
+      </div>
 
-      <div className="flex-1 flex flex-col relative z-10">
+      <div className={cn(
+        "flex-1 flex flex-col relative z-10 min-w-0",
+        !selectedConversationId ? "hidden md:flex" : "flex"
+      )}>
         {selectedConversationId && selectedConversation ? (
-          <ChatWindow conversation={selectedConversation} />
+          <div className="flex-1 flex flex-col h-full relative">
+             <div className="md:hidden p-4 border-b border-white/5 flex items-center gap-3">
+                <Button variant="ghost" size="icon" onClick={() => setSelectedConversationId(undefined)} className="h-8 w-8 rounded-full">
+                   <ChevronLeft className="h-4 w-4" />
+                </Button>
+                <span className="text-[10px] font-black uppercase tracking-widest truncate">{selectedConversation.name}</span>
+             </div>
+             <ChatWindow conversation={selectedConversation} />
+          </div>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center p-12 text-center space-y-6">
             <div className="h-24 w-24 rounded-[2rem] bg-emerald-500/5 border border-emerald-500/10 flex items-center justify-center animate-in zoom-in-50 duration-700">

@@ -1,8 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api-client';
+import { useToast } from '@/hooks/use-toast';
 
 export const useTalkRequests = () => {
   const queryClient = useQueryClient();
+  const { toast } = useToast();
 
   // 1. Fetch Incoming Handshakes
   const incomingQuery = useQuery({
@@ -28,10 +30,22 @@ export const useTalkRequests = () => {
       const { data } = await api.patch(`/chat/talk-requests/${id}`, { action });
       return data;
     },
-    onSuccess: () => {
+    onSuccess: (_, { action }) => {
       queryClient.invalidateQueries({ queryKey: ['talk-requests-incoming'] });
       queryClient.invalidateQueries({ queryKey: ['conversations'] });
+      
+      toast({
+        title: action === 'accepted' ? "Handshake Established" : "Signal Decommissioned",
+        description: action === 'accepted' ? "Uplink confirmed. The channel is now operational." : "Transmission terminated successfully.",
+      });
     },
+    onError: (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "Protocol Failure",
+        description: error.response?.data?.message || "Communication modulation interrupted.",
+      });
+    }
   });
 
   return {

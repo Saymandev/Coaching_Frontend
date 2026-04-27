@@ -34,7 +34,7 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
   }
 
   return (
-    <div className="relative group overflow-hidden rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-8 lg:p-12 shadow-2xl">
+    <div className="relative group overflow-hidden rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-6 md:p-8 lg:p-12 shadow-2xl">
       {/* Abstract Background Elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
@@ -54,7 +54,7 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-none">
               Welcome Back, <br />
               <span className="text-emerald-500 leading-normal">{user?.fullName.split(' ')[0]}</span>
             </h1>
@@ -63,15 +63,15 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-4 pt-4">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 md:gap-4 pt-4">
              {stats.map((stat, i) => (
-               <div key={i} className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/10 group-hover:border-white/20 transition-all">
-                  <div className={`p-2 rounded-xl ${stat.bg}`}>
-                     <stat.icon className={`h-4 w-4 ${stat.color}`} />
+               <div key={i} className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 md:py-3 rounded-2xl bg-white/[0.03] border border-white/10 group-hover:border-white/20 transition-all min-w-0">
+                  <div className={`p-1.5 md:p-2 rounded-xl shrink-0 ${stat.bg}`}>
+                     <stat.icon className={`h-3.5 w-3.5 md:h-4 md:w-4 ${stat.color}`} />
                   </div>
-                  <div>
-                    <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{stat.label}</h4>
-                    <p className="text-sm font-black tracking-tight">{stat.value}</p>
+                  <div className="min-w-0">
+                    <h4 className="text-[7px] md:text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 truncate">{stat.label}</h4>
+                    <p className="text-xs md:text-sm font-black tracking-tight truncate">{stat.value}</p>
                   </div>
                </div>
              ))}

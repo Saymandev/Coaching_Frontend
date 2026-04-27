@@ -10,9 +10,12 @@ import {
   Activity,
   Zap,
   ShieldAlert,
-  ShieldX
+  ShieldX,
+  ChevronLeft
 } from 'lucide-react';
 import { useSession } from '@/hooks/api/use-session';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 export default function ChatPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -25,32 +28,21 @@ export default function ChatPage() {
   // 1. Fetch Conversations (Batches + Accepted DMs)
   const { conversations, isConnected, isLoading } = useChat(selectedId || undefined);
 
-  // 2. Fetch Teachers for the Request Modal
-  const { teachers } = useTeachers();
-  const teacherList = teachers?.map(t => ({
-    id: t._id,
-    fullName: (t.user as any)?.fullName || 'Faculty Member',
-    image: (t.user as any)?.image,
-    subject: t.specialization?.join(', ') || 'Faculty Specialist'
-  })) || [];
+   // 2. Fetch Teachers for the Request Modal
+   const { teachers } = useTeachers();
+   const teacherList = (teachers as any[] | undefined)
+     ?.filter((t: any) => (t.user as any)?._id !== user?.id)
+     ?.map((t: any) => ({
+       id: (t.user as any)?._id || t._id, // USE USER ID FOR TARGETING
+       fullName: (t.user as any)?.fullName || 'Faculty Member',
+       image: (t.user as any)?.avatarUrl,
+       subject: t.specialization?.join(', ') || 'Faculty Specialist'
+     })) || [];
 
   const selectedConversation = conversations.find(c => c.id === selectedId);
 
   return (
     <div className="h-[calc(100vh-140px)] flex flex-col gap-6 animate-in fade-in duration-700">
-      {/* Top Protocol Header */}
-      <div className="flex items-center justify-between px-2">
-         <div className="flex flex-col">
-            <h1 className="text-3xl font-black uppercase italic tracking-tighter text-white">Nexus <span className="text-emerald-500">Matrix</span></h1>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] mt-1 space-x-2 flex items-center">
-               <Activity className={isConnected ? "h-3 w-3 text-emerald-500 animate-pulse" : "h-3 w-3 text-red-500"} />
-               <span>{isConnected ? 'Institutional Signal Grid Operational' : 'Link Interrupted'}</span>
-            </p>
-         </div>
-         
-         <NexusTalkRequestModal teachers={teacherList} />
-      </div>
-
       {isRestricted && (
         <div className="bg-red-500/10 border border-red-500/20 rounded-[2rem] p-6 flex items-center justify-between mb-6 animate-in slide-in-from-top-4 duration-500">
            <div className="flex items-center gap-6">
@@ -73,17 +65,30 @@ export default function ChatPage() {
 
       <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-white/5 bg-black/20 backdrop-blur-3xl shadow-2xl">
         {/* Sidebar Sector */}
-        <ChatSidebar 
-          conversations={conversations} 
-          selectedId={selectedId || undefined} 
-          onSelect={setSelectedId} 
-          isLoading={isLoading} 
-        />
+        <div className={cn(
+          "w-full md:w-80 flex shrink-0",
+          selectedId ? "hidden md:flex" : "flex"
+        )}>
+          <ChatSidebar 
+            conversations={conversations} 
+            selectedId={selectedId || undefined} 
+            onSelect={setSelectedId} 
+            isLoading={isLoading} 
+            teachers={teacherList}
+          />
+        </div>
 
         {/* Message Sector */}
-        {selectedId && selectedConversation ? (
-          <ChatWindow conversation={selectedConversation} />
-        ) : (
+        <div className={cn(
+          "flex-1 flex flex-col min-w-0",
+          !selectedId ? "hidden md:flex" : "flex"
+        )}>
+          {selectedId && selectedConversation ? (
+            <ChatWindow 
+              conversation={selectedConversation} 
+              onBack={() => setSelectedId(null)}
+            />
+          ) : (
           <div className="flex-1 flex flex-col items-center justify-center p-12 text-center relative overflow-hidden bg-[#050505]">
             {/* HUD Background Decoration */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
@@ -113,5 +118,6 @@ export default function ChatPage() {
         )}
       </div>
     </div>
+  </div>
   );
 }

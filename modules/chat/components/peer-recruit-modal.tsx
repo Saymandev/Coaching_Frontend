@@ -22,20 +22,25 @@ import { useStudents } from '@/hooks/api/use-students';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import api from '@/lib/api-client';
 import { useToast } from '@/hooks/use-toast';
+import { useSession } from '@/hooks/api/use-session';
 
 interface PeerRecruitModalProps {
   isOpen: boolean;
   onClose: () => void;
+  activeTargetIds?: string[];
 }
 
-export function PeerRecruitModal({ isOpen, onClose }: PeerRecruitModalProps) {
+export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: PeerRecruitModalProps) {
   const [searchTerm, setSearchTerm] = useState('');
+  const { user } = useSession();
   const { students, isLoading } = useStudents({ search: searchTerm });
   const [isSending, setIsSending] = useState<string | null>(null);
   const { toast } = useToast();
 
-  // With server-side search, we don't need additional client-side filtering
-  const filteredStudents = students.slice(0, 5);
+  // Filter out self, active chats, and limit to 5
+  const filteredStudents = students
+    ?.filter((s: any) => s.user?._id !== user?.id && !activeTargetIds.includes(s.user?._id))
+    ?.slice(0, 5);
 
   const handleSendRequest = async (targetId: string) => {
     try {

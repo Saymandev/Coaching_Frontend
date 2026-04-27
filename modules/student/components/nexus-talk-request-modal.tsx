@@ -33,9 +33,10 @@ interface Teacher {
 
 interface NexusTalkRequestModalProps {
   teachers: Teacher[];
+  activeTargetIds?: string[];
 }
 
-export const NexusTalkRequestModal = ({ teachers }: NexusTalkRequestModalProps) => {
+export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: NexusTalkRequestModalProps) => {
   const [selectedTeacherId, setSelectedTeacherId] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -77,8 +78,8 @@ export const NexusTalkRequestModal = ({ teachers }: NexusTalkRequestModalProps) 
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className="h-12 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest shadow-xl shadow-emerald-500/20 group">
-           <MessageSquare className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />
+        <Button className="w-full h-12 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 group flex items-center justify-center gap-3 transition-all text-[10px] italic">
+           <MessageSquare className="h-4 w-4 shrink-0 group-hover:scale-110 transition-transform" />
            Initialize Talk Protocol
         </Button>
       </DialogTrigger>
@@ -102,7 +103,9 @@ export const NexusTalkRequestModal = ({ teachers }: NexusTalkRequestModalProps) 
            </DialogHeader>
 
            <div className="grid gap-4 py-4 max-h-[300px] overflow-y-auto no-scrollbar">
-              {teachers.map((teacher) => (
+              {teachers
+                .filter(t => !activeTargetIds.includes(t.id))
+                .map((teacher) => (
                 <div 
                   key={teacher.id}
                   onClick={() => !isSending && !isSuccess && setSelectedTeacherId(teacher.id)}

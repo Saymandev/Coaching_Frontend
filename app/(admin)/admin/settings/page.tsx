@@ -1,7 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useSettings } from '@/hooks/api/use-settings';
+import { useAuthStore } from '@/store/use-auth-store';
+import api from '@/lib/api-client';
+import { useToast } from '@/hooks/use-toast';
 import { 
   Settings as SettingsIcon, 
   Save, 
@@ -9,10 +13,11 @@ import {
   Mail, 
   MessageSquare, 
   Building2,
-  Globe,
   Loader2,
   ShieldCheck,
-  Zap
+  User,
+  ShieldAlert,
+  Image as ImageIcon
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,8 +25,229 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
+import { useAuditLogs } from '@/hooks/api/use-audit-logs';
+import { format } from 'date-fns';
+import Link from 'next/link';
 
-export default function AdminSettingsPage() {
+function IdentityProfileTab() {
+  const { user, refreshUser } = useAuthStore();
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    fullName: user?.fullName || '',
+    phoneNumber: user?.phoneNumber || '',
+    avatarUrl: user?.avatarUrl || ''
+  });
+
+  const handleSave = async () => {
+    try {
+      setLoading(true);
+      await api.patch('/user/profile', formData);
+      await refreshUser();
+      toast({ title: 'Profile Updated', description: 'Your identity metadata has been successfully recalibrated.' });
+    } catch (err: any) {
+      toast({ title: 'Update Failed', description: err.response?.data?.message || 'Protocol interrupted.', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-8 animate-in fade-in">
+      <div className="flex items-center justify-between">
+        <div className="space-y-1">
+           <h2 className="text-2xl font-black uppercase tracking-widest flex items-center gap-3">
+             <User className="h-6 w-6 text-emerald-500" /> Identity Profile
+           </h2>
+           <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold ml-9">Manage your personal credentials</p>
+        </div>
+        <Button onClick={handleSave} disabled={loading} className="h-10 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest gap-2">
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Commit
+        </Button>
+      </div>
+
+      <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a]">
+        <CardContent className="p-8 space-y-6">
+           <div className="flex gap-8 items-start">
+              <div className="w-32 h-32 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden shrink-0 relative group">
+                 {formData.avatarUrl ? (
+                    <img src={formData.avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
+                 ) : (
+                    <User className="h-10 w-10 text-white/20" />
+                 )}
+                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                    <ImageIcon className="h-6 w-6 text-emerald-500" />
+                 </div>
+              </div>
+              <div className="space-y-6 flex-1">
+                 <div className="space-y-2">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Avatar URL</Label>
+                    <Input value={formData.avatarUrl} onChange={e => setFormData({...formData, avatarUrl: e.target.value})} placeholder="https://..." className="bg-white/[0.02] border-white/5" />
+                 </div>
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Full Name</Label>
+                       <Input value={formData.fullName} onChange={e => setFormData({...formData, fullName: e.target.value})} className="bg-white/[0.02] border-white/5" />
+                    </div>
+                    <div className="space-y-2">
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Phone Number</Label>
+                       <Input value={formData.phoneNumber} onChange={e => setFormData({...formData, phoneNumber: e.target.value})} className="bg-white/[0.02] border-white/5" />
+                    </div>
+                    <div className="space-y-2">
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Email (Immutable)</Label>
+                       <Input value={user?.email || ''} readOnly disabled className="bg-white/[0.02] border-white/5 opacity-50" />
+                    </div>
+                 </div>
+              </div>
+           </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function SecurityHubTab() {
+  const { toast } = useToast();
+  const { settings, updateBulkSettings } = useSettings();
+  const { recentLogs, isRecentLoading } = useAuditLogs(5);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ oldPass: '', newPass: '', confirmPass: '' });
+
+  const isMaintenance = settings.find((s: any) => s.key === 'MAINTENANCE_MODE')?.value === 'true';
+
+  const handleMaintenanceToggle = () => {
+    updateBulkSettings.mutate({ MAINTENANCE_MODE: (!isMaintenance).toString() });
+  };
+
+  const handleSave = async () => {
+    if (formData.newPass !== formData.confirmPass) {
+      return toast({ title: 'Verification Failed', description: 'New passwords do not match.', variant: 'destructive' });
+    }
+    try {
+      setLoading(true);
+      await api.patch('/user/password', { oldPass: formData.oldPass, newPass: formData.newPass });
+      setFormData({ oldPass: '', newPass: '', confirmPass: '' });
+      toast({ title: 'Security Updated', description: 'Your access protocol has been successfully re-encrypted.' });
+    } catch (err: any) {
+      toast({ title: 'Breach Detected', description: err.response?.data?.message || 'Protocol interrupted.', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-8 animate-in fade-in">
+      <div className="flex items-center justify-between">
+        <div className="space-y-1">
+           <h2 className="text-2xl font-black uppercase tracking-widest flex items-center gap-3">
+             <ShieldAlert className="h-6 w-6 text-emerald-500" /> Security Hub
+           </h2>
+           <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold ml-9">Manage access & encryption protocols</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="space-y-8">
+          {/* Maintenance Control */}
+          <Card className={`rounded-[2rem] border-2 transition-all duration-500 ${isMaintenance ? 'border-red-500 bg-red-500/5' : 'border-white/5 bg-[#0a0a0a]'}`}>
+            <CardHeader className="p-8 pb-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-lg font-black uppercase tracking-widest">Maintenance Mode</CardTitle>
+                  <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Global Institutional Lockdown</CardDescription>
+                </div>
+                <button 
+                  onClick={handleMaintenanceToggle}
+                  disabled={updateBulkSettings.isPending}
+                  className={`w-14 h-7 rounded-full p-1 transition-colors duration-300 relative ${isMaintenance ? 'bg-red-500' : 'bg-white/10'}`}
+                >
+                  <motion.div 
+                    animate={{ x: isMaintenance ? 28 : 0 }}
+                    className="w-5 h-5 bg-white rounded-full shadow-lg"
+                  />
+                </button>
+              </div>
+            </CardHeader>
+            <CardContent className="p-8 pt-0">
+               <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 leading-relaxed">
+                 When active, only Admin identities can access the matrix. All student and teacher terminals will be suspended.
+               </p>
+            </CardContent>
+          </Card>
+
+          {/* Cipher Update */}
+          <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a]">
+            <CardHeader className="p-8 pb-4">
+              <CardTitle className="text-lg font-black uppercase tracking-widest">Credential Encryption</CardTitle>
+              <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Update your access cipher</CardDescription>
+            </CardHeader>
+            <CardContent className="p-8 pt-0 space-y-6">
+              <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Current Cipher</Label>
+                    <Input type="password" value={formData.oldPass} onChange={e => setFormData({...formData, oldPass: e.target.value})} className="bg-white/[0.02] border-white/5" placeholder="••••••••" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">New Cipher</Label>
+                    <Input type="password" value={formData.newPass} onChange={e => setFormData({...formData, newPass: e.target.value})} className="bg-white/[0.02] border-white/5" placeholder="••••••••" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Verify Cipher</Label>
+                    <Input type="password" value={formData.confirmPass} onChange={e => setFormData({...formData, confirmPass: e.target.value})} className="bg-white/[0.02] border-white/5" placeholder="••••••••" />
+                  </div>
+              </div>
+              <Button onClick={handleSave} disabled={loading || !formData.oldPass || !formData.newPass} className="w-full h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest gap-2">
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />} Commit Encryption
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Audit Matrix */}
+        <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a] flex flex-col">
+          <CardHeader className="p-8 pb-4 flex flex-row items-center justify-between">
+            <div>
+              <CardTitle className="text-lg font-black uppercase tracking-widest">Institutional Audit Matrix</CardTitle>
+              <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Real-time activity surveillance</CardDescription>
+            </div>
+            <Link href="/admin/audit-logs">
+              <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/10 h-8">Full Logs</Button>
+            </Link>
+          </CardHeader>
+          <CardContent className="p-8 pt-0 flex-1">
+            {isRecentLoading ? (
+              <div className="flex items-center justify-center h-40">
+                <Loader2 className="h-6 w-6 animate-spin text-emerald-500/20" />
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {recentLogs.map((log: any) => (
+                  <div key={log._id} className="flex items-center gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5 group hover:border-emerald-500/20 transition-all">
+                    <div className={`w-2 h-2 rounded-full ${log.status === 'SUCCESS' ? 'bg-emerald-500' : 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]'}`} />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[11px] font-black uppercase truncate tracking-wider">{log.action} <span className="text-muted-foreground/40 px-1">on</span> {log.resource}</p>
+                        <span className="text-[8px] font-bold text-muted-foreground/30 uppercase">{format(new Date(log.createdAt), 'HH:mm:ss')}</span>
+                      </div>
+                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase truncate tracking-tighter">BY {log.userId?.fullName || 'SYSTEM'}</p>
+                    </div>
+                  </div>
+                ))}
+                {recentLogs.length === 0 && (
+                  <div className="h-40 flex items-center justify-center border-2 border-dashed border-white/5 rounded-2xl">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/20">No activity detected</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function SystemParamsTab() {
   const { settings, isLoading, updateBulkSettings } = useSettings();
   const [formData, setFormData] = useState<Record<string, any>>({});
 
@@ -35,17 +261,12 @@ export default function AdminSettingsPage() {
     }
   }, [settings]);
 
-  const handleChange = (key: string, value: any) => {
-    setFormData(prev => ({ ...prev, [key]: value }));
-  };
-
-  const handleSave = () => {
-    updateBulkSettings.mutate(formData);
-  };
+  const handleChange = (key: string, value: any) => setFormData(prev => ({ ...prev, [key]: value }));
+  const handleSave = () => updateBulkSettings.mutate(formData);
 
   if (isLoading) {
     return (
-      <div className="h-screen w-full flex flex-col items-center justify-center bg-black gap-4">
+      <div className="h-64 w-full flex flex-col items-center justify-center bg-black gap-4 rounded-[2rem] border border-white/5">
         <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
         <p className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500/40">Accessing Institutional Registry...</p>
       </div>
@@ -53,30 +274,12 @@ export default function AdminSettingsPage() {
   }
 
   const sections = [
-    {
-      title: 'Institutional Identity',
-      description: 'Manage core branding and organizational metadata.',
-      icon: Building2,
-      keys: ['INSTITUTION_NAME'],
-      labels: { INSTITUTION_NAME: 'Institution Name' }
-    },
-    {
-      title: 'Support Matrix',
-      description: 'Configure active communication channels for students.',
-      icon: MessageSquare,
-      keys: ['SUPPORT_PHONE', 'SUPPORT_EMAIL', 'WHATSAPP_LINK'],
-      labels: { 
-        SUPPORT_PHONE: 'Support Hotline', 
-        SUPPORT_EMAIL: 'Official Support Email',
-        WHATSAPP_LINK: 'WhatsApp Liaison Number (International Format)'
-      }
-    }
+    { title: 'Institutional Identity', description: 'Manage core branding.', icon: Building2, keys: ['INSTITUTION_NAME'], labels: { INSTITUTION_NAME: 'Institution Name' } },
+    { title: 'Support Matrix', description: 'Configure active communication channels.', icon: MessageSquare, keys: ['SUPPORT_PHONE', 'SUPPORT_EMAIL', 'WHATSAPP_LINK'], labels: { SUPPORT_PHONE: 'Support Hotline', SUPPORT_EMAIL: 'Official Support Email', WHATSAPP_LINK: 'WhatsApp Liaison Number' } }
   ];
 
   return (
-    <div className="p-4 md:p-10 space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-      
-      {/* 1. Header Command Strip */}
+    <div className="space-y-8 animate-in fade-in">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
            <div className="flex items-center gap-3">
@@ -90,31 +293,18 @@ export default function AdminSettingsPage() {
            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Dynamic Institutional Logic Engine</p>
         </div>
 
-        <Button 
-          onClick={handleSave} 
-          disabled={updateBulkSettings.isPending}
-          className="h-12 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest gap-3 shadow-xl shadow-emerald-500/20"
-        >
-          {updateBulkSettings.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          Commit Changes
+        <Button onClick={handleSave} disabled={updateBulkSettings.isPending} className="h-12 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest gap-3 shadow-xl shadow-emerald-500/20">
+          {updateBulkSettings.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Commit Changes
         </Button>
       </div>
 
-      {/* 2. Settings Matrix */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
          {sections.map((section, idx) => (
-           <motion.div
-             key={section.title}
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ delay: idx * 0.1 }}
-           >
+           <motion.div key={section.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.1 }}>
              <Card className="rounded-[2.5rem] border-white/5 bg-[#0a0a0a] shadow-2xl overflow-hidden h-full">
                <CardHeader className="p-8 border-b border-white/5 bg-white/[0.01]">
                  <div className="flex items-center gap-4 mb-2">
-                    <div className="p-2.5 rounded-2xl bg-white/5 text-emerald-500">
-                       <section.icon className="h-5 w-5" />
-                    </div>
+                    <div className="p-2.5 rounded-2xl bg-white/5 text-emerald-500"><section.icon className="h-5 w-5" /></div>
                     <CardTitle className="text-lg font-black uppercase italic tracking-tighter">{section.title}</CardTitle>
                  </div>
                  <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">{section.description}</CardDescription>
@@ -126,12 +316,7 @@ export default function AdminSettingsPage() {
                           <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">{section.labels[key as keyof typeof section.labels] || key}</Label>
                           <Badge variant="outline" className="text-[8px] font-bold text-emerald-500/40 border-emerald-500/10 uppercase tracking-tighter">System Logic: {key}</Badge>
                        </div>
-                       <Input 
-                         value={formData[key] || ''}
-                         onChange={(e) => handleChange(key, e.target.value)}
-                         className="h-14 bg-white/[0.02] border-white/5 rounded-2xl px-6 text-xs font-bold tracking-wider focus:bg-white/[0.04] transition-all"
-                         placeholder={`Enter ${(section.labels[key as keyof typeof section.labels] || 'value').toLowerCase()}...`}
-                       />
+                       <Input value={formData[key] || ''} onChange={(e) => handleChange(key, e.target.value)} className="h-14 bg-white/[0.02] border-white/5 rounded-2xl px-6 text-xs font-bold tracking-wider" />
                     </div>
                   ))}
                </CardContent>
@@ -140,7 +325,6 @@ export default function AdminSettingsPage() {
          ))}
       </div>
 
-      {/* 3. Operational Integrity Banner */}
       <section className="rounded-[2.5rem] border border-emerald-500/10 bg-emerald-500/5 p-8 md:p-12 relative overflow-hidden group">
          <div className="absolute top-0 right-0 p-32 -m-16 bg-emerald-500/5 blur-[100px] rounded-full group-hover:scale-150 transition-transform duration-1000" />
          <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
@@ -153,12 +337,29 @@ export default function AdminSettingsPage() {
                  All changes committed to the institutional matrix will PROFESSIONALLY RECALIBRATE student-facing terminals in real-time. Use caution when modifying situational **Support Links** to ensure navigational stability.
                </p>
             </div>
-            <div className="flex items-center gap-4">
-               <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20 text-[9px] font-black uppercase tracking-widest h-10 px-6 rounded-xl">Matrix Sync Active</Badge>
-            </div>
          </div>
       </section>
-
     </div>
+  );
+}
+
+function SettingsRouter() {
+  const searchParams = useSearchParams();
+  const tab = searchParams.get('tab') || 'devices';
+
+  return (
+    <div className="p-4 md:p-10">
+      {tab === 'profile' && <IdentityProfileTab />}
+      {tab === 'security' && <SecurityHubTab />}
+      {tab === 'devices' && <SystemParamsTab />}
+    </div>
+  );
+}
+
+export default function AdminSettingsPage() {
+  return (
+    <Suspense fallback={<div className="p-10"><Loader2 className="h-8 w-8 animate-spin text-emerald-500" /></div>}>
+      <SettingsRouter />
+    </Suspense>
   );
 }

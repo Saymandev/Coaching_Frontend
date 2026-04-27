@@ -18,7 +18,8 @@ import {
   Mic,
   Square,
   Play,
-  Pause
+  Pause,
+  ChevronLeft
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import api from '@/lib/api-client';
@@ -36,9 +37,10 @@ import { ShieldX } from 'lucide-react';
 
 interface ChatWindowProps {
   conversation: Conversation;
+  onBack?: () => void;
 }
 
-export const ChatWindow = ({ conversation }: ChatWindowProps) => {
+export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const { user } = useSession();
   const [inputText, setInputText] = useState('');
   const [isUploading, setIsUploading] = useState(false);
@@ -73,9 +75,13 @@ export const ChatWindow = ({ conversation }: ChatWindowProps) => {
   const isAdminOrTeacher = user?.role === 'admin' || user?.role === 'teacher';
   
   // Dynamic Restriction Check
-  const isRestricted = !!(user?.isChatRestricted && 
+  // Dynamic Restriction Check: Global or Peer-level
+  const isGlobalRestricted = !!(user?.isChatRestricted && 
                       user.chatRestrictedUntil && 
                       new Date(user.chatRestrictedUntil) > new Date());
+  
+  const isPeerRestricted = !!(conversation as any).isRestrictedByTarget;
+  const isRestricted = isGlobalRestricted || isPeerRestricted;
 
   useEffect(() => {
     if (!isRestricted) return;
@@ -360,6 +366,16 @@ export const ChatWindow = ({ conversation }: ChatWindowProps) => {
       {/* Channel Header */}
       <div className="h-16 md:h-20 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-black/40 backdrop-blur-3xl z-10 shrink-0">
         <div className="flex items-center gap-3 md:gap-4 min-w-0">
+          {onBack && (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={onBack}
+              className="md:hidden h-8 w-8 text-white/40 hover:text-white"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </Button>
+          )}
           <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
             <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-emerald-500" />
           </div>
@@ -713,25 +729,33 @@ export const ChatWindow = ({ conversation }: ChatWindowProps) => {
                  </div>
                </div>
                <div className="space-y-2">
-                 <h3 className="text-xl font-black uppercase italic tracking-tighter text-red-500">Protocol Lockdown</h3>
+                 <h3 className="text-xl font-black uppercase italic tracking-tighter text-red-500">
+                   {isPeerRestricted ? 'Protocol Restricted' : 'Global Lockdown'}
+                 </h3>
                  <p className="text-[10px] font-bold text-white uppercase tracking-[0.2em] opacity-80">
-                   Communication link suspended by administration
+                   {isPeerRestricted 
+                     ? 'This entity has been restricted from your matrix.' 
+                     : 'Communication link suspended by administration'}
                  </p>
                </div>
                
-               <div className="mt-8 grid grid-cols-2 gap-4 w-full max-w-xs">
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                     <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Time Remaining</span>
-                     <span className="text-xs font-black text-white uppercase">{restrictionInfo?.until === 'Permanent' ? 'PERMANENT' : restrictionInfo?.remaining || 'SYNCING...'}</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                     <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Authorization</span>
-                     <span className="text-xs font-black text-white uppercase">Sector 7</span>
-                  </div>
-               </div>
+               {!isPeerRestricted && (
+                 <div className="mt-8 grid grid-cols-2 gap-4 w-full max-w-xs">
+                    <div className="p-3 rounded-xl bg-white/5 border border-white/5">
+                       <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Time Remaining</span>
+                       <span className="text-xs font-black text-white uppercase">{restrictionInfo?.until === 'Permanent' ? 'PERMANENT' : restrictionInfo?.remaining || 'SYNCING...'}</span>
+                    </div>
+                    <div className="p-3 rounded-xl bg-white/5 border border-white/5">
+                       <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Authorization</span>
+                       <span className="text-xs font-black text-white uppercase">Sector 7</span>
+                    </div>
+                 </div>
+               )}
 
                <p className="mt-6 text-[9px] font-bold text-white/40 uppercase tracking-widest max-w-xs italic leading-relaxed">
-                 Rationale: <span className="text-white/80">{restrictionInfo?.reason}</span>
+                 {isPeerRestricted 
+                   ? 'Automated moderation is in effect for this link.'
+                   : <>Rationale: <span className="text-white/80">{restrictionInfo?.reason}</span></>}
                </p>
             </div>
           )}

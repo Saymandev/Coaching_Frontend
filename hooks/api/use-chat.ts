@@ -73,12 +73,22 @@ export const useChat = (roomId?: string) => {
       });
     };
 
+    const handleError = (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "Protocol Lockdown",
+        description: error.message || "Communication link suspended.",
+      });
+    };
+
     socket.on('newMessage', handleNewMessage);
     socket.on('userTyping', handleTyping);
+    socket.on('error', handleError);
 
     return () => {
       socket.off('newMessage');
       socket.off('userTyping');
+      socket.off('error');
     };
   }, [socket, roomId, queryClient]);
 

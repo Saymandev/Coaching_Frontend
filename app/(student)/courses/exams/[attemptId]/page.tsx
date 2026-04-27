@@ -42,7 +42,7 @@ export default function ExamCockpitPage() {
     if (attempt) {
       // Redirect if already completed to avoid collision
       if (attempt.isCompleted) {
-         router.push(`/courses/exam/result/${attemptId}`);
+         router.push(`/courses/exams/result/${attemptId}`);
          return;
       }
 
@@ -150,7 +150,7 @@ export default function ExamCockpitPage() {
       answers: submissionAnswers
     }, {
       onSuccess: (data) => {
-        router.push(`/courses/exam/result/${data._id}`);
+        router.push(`/courses/exams/result/${data._id}`);
       }
     });
   };

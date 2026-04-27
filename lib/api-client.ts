@@ -83,6 +83,13 @@ api.interceptors.response.use(
       }
     }
 
+    // --- Institutional Lockdown Sentinel ---
+    if (error.response?.status === 503 && error.response?.data?.code === 'MAINTENANCE_MODE_ACTIVE') {
+       if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/admin')) {
+         window.location.href = '/maintenance';
+       }
+    }
+
     return Promise.reject(error);
   }
 );

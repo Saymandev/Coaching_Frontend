@@ -21,7 +21,7 @@ export default function StudentLayout({
   
   // Immersive Matrix: Detect routes that require zero navigational noise
   const isImmersive = pathname.includes('/courses/watch/') || 
-                      pathname.includes('/courses/exam/') || 
+                      pathname.includes('/courses/exams/') || 
                       forceHideSidebar;
   
   // Enforce session security

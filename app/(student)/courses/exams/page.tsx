@@ -36,7 +36,7 @@ export default function StudentExamsPage() {
   const handleLaunch = (examId: string) => {
     startExam.mutate(examId, {
       onSuccess: (data) => {
-        router.push(`/courses/exam/${data.attemptId}`);
+        router.push(`/courses/exams/${data.attemptId}`);
       }
     });
   };

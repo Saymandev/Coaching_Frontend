@@ -16,17 +16,27 @@ import { Button } from '@/components/ui/button';
 import { useSession } from '@/hooks/api/use-session';
 import { PeerRecruitModal } from './peer-recruit-modal';
 import { PendingRequests } from './pending-requests';
+import { NexusTalkRequestModal } from '../../student/components/nexus-talk-request-modal';
+import { AdminInitChatModal } from './admin-init-chat-modal';
 
 interface ChatSidebarProps {
   conversations: Conversation[];
   selectedId?: string;
   onSelect: (id: string) => void;
   isLoading: boolean;
+  teachers?: any[];
 }
 
-export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading }: ChatSidebarProps) => {
+export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, teachers = [] }: ChatSidebarProps) => {
   const { user } = useSession();
   const [isRecruitOpen, setIsRecruitOpen] = useState(false);
+
+  // Extract all target IDs we already have active chats with
+  const activeTargetIds = conversations
+    .filter(c => c.type === 'DIRECT')
+    .map(c => (c as any).target?._id || (c as any).targetId)
+    .filter(Boolean);
+
   const getIcon = (type: string) => {
     switch (type) {
       case 'BATCH': return <Users className="h-4 w-4" />;
@@ -38,15 +48,29 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading }: 
   return (
     <div className="w-full border-r border-white/5 bg-black/40 backdrop-blur-3xl flex flex-col overflow-hidden">
       {/* Search HUD */}
-      <div className="p-4 md:p-6 pb-2 space-y-4">
-        {(user?.role === 'student' || user?.role === 'admin' || user?.role === 'teacher') && (
-          <Button 
-            onClick={() => setIsRecruitOpen(true)}
-            className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 shadow-xl shadow-emerald-500/10 italic text-[10px]"
-          >
-            <UserPlus className="h-4 w-4" /> 
-            {user?.role === 'student' ? 'Recruit Personnel' : 'Initialize Handshake'}
-          </Button>
+      <div className="p-4 md:p-6 pb-2 space-y-3">
+        {(user?.role === 'student' || user?.role === 'teacher') && (
+          <div className="flex flex-col gap-3">
+            {user?.role === 'student' && (
+              <NexusTalkRequestModal 
+                teachers={teachers} 
+                activeTargetIds={activeTargetIds}
+              />
+            )}
+            <Button 
+              onClick={() => setIsRecruitOpen(true)}
+              className="w-full bg-white/5 hover:bg-white/10 text-white font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-white/5 italic text-[10px]"
+            >
+              <UserPlus className="h-4 w-4" /> 
+              {user?.role === 'student' ? 'Recruit Personnel' : 'Initialize Handshake'}
+            </Button>
+          </div>
+        )}
+
+        {user?.role === 'admin' && (
+          <div className="flex flex-col gap-3">
+             <AdminInitChatModal onSelectUser={onSelect} />
+          </div>
         )}
         <div className="relative group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
@@ -60,6 +84,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading }: 
       <PeerRecruitModal 
         isOpen={isRecruitOpen}
         onClose={() => setIsRecruitOpen(false)}
+        activeTargetIds={activeTargetIds}
       />
 
       {/* Conversation Matrix */}
