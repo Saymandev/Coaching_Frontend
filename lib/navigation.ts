@@ -69,6 +69,7 @@ export const navigationItems = [
   {
     name: 'System',
     items: [
+      { name: 'Branding', href: '/admin/branding', icon: Layers },
       { name: 'Settings', href: '/admin/settings', icon: Settings },
     ],
   },

@@ -3,6 +3,7 @@
 import { ShieldCheck } from 'lucide-react';
 import { useSession } from '@/hooks/api/use-session';
 import QueryProvider from '@/components/providers/query-provider';
+import { BrandingSlider } from '@/components/auth/branding-slider';
 
 export default function AuthLayout({
   children,
@@ -26,34 +27,34 @@ export default function AuthLayout({
       </div>
 
       {/* Strategic Branding Section */}
-      <div className="hidden md:flex md:w-1/2 lg:w-2/5 p-12 flex-col justify-between bg-white/[0.02] border-r border-white/5 relative z-10">
-        <div className="space-y-8">
+      <div className="w-full md:w-1/2 lg:w-2/5 p-6 md:p-12 flex flex-col justify-between bg-white/[0.02] border-b md:border-b-0 md:border-r border-white/5 relative z-10">
+        <div className="space-y-6 md:space-y-8">
            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                <ShieldCheck className="h-6 w-6 text-black" />
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                <ShieldCheck className="h-5 w-5 md:h-6 md:w-6 text-black" />
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-black tracking-tighter uppercase italic leading-none">Institutional</span>
-                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500 mt-1">Academy Nexus</span>
+                <span className="text-xl md:text-2xl font-black tracking-tighter uppercase italic leading-none">Institutional</span>
+                <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500 mt-0.5 md:mt-1">Academy Nexus</span>
               </div>
            </div>
 
-           <div className="space-y-4">
-              <h2 className="text-5xl font-black uppercase italic leading-none tracking-tighter">
-                Accelerate <br/> <span className="text-emerald-500 not-italic">Academic Mastery</span>
+           <div className="space-y-3 md:space-y-4">
+              <h2 className="text-3xl md:text-5xl font-black uppercase italic leading-none tracking-tighter">
+                Accelerate <br className="hidden md:block" /> <span className="text-emerald-500 not-italic">Academic Mastery</span>
               </h2>
-              <p className="max-w-md text-muted-foreground font-bold text-sm leading-relaxed uppercase tracking-wider">
+              <p className="max-w-md text-muted-foreground font-bold text-[10px] md:text-sm leading-relaxed uppercase tracking-wider">
                 Access the academy terminal to oversee institutional growth, monitor curriculum progress, and synchronize with mentor intelligence.
               </p>
            </div>
+
+           {/* Cinematic Branding Slider */}
+           <div className="pt-4 md:pt-8">
+              <BrandingSlider />
+           </div>
         </div>
 
-        <div className="space-y-6">
-           <div className="flex gap-4">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="w-2 h-2 rounded-full bg-white/10" />
-              ))}
-           </div>
+        <div className="mt-8 md:mt-0 space-y-6 hidden md:block">
            <p className="text-[9px] font-black uppercase tracking-[0.5em] text-muted-foreground/40">
               Protocol v2.4.0 // Zahid Vai Coaching
            </p>

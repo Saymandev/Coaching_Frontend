@@ -1,5 +1,7 @@
 'use client';
 
+import { useState, useEffect } from 'react';
+
 import { Sidebar } from '@/components/admin/sidebar';
 import { Navbar } from '@/components/admin/navbar';
 import { useUIStore } from '@/store/use-ui-store';
@@ -10,20 +12,48 @@ import { useSession } from '@/hooks/api/use-session';
 import { SocketProvider } from '@/providers/socket-provider';
 import { CommandMenu } from '@/modules/search/components/command-menu';
 import { NotificationHandler } from '@/components/providers/notification-handler';
+import { ShieldCheck } from 'lucide-react';
 
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [mounted, setMounted] = useState(false);
   const { isSidebarOpen, toggleSidebar } = useUIStore();
   
   // Enforce session security
   const { token, user } = useSession();
   const isAdmin = user?.role === 'admin';
 
-  if (!token || !isAdmin) {
-    return null; // Prevent flicker or unauthorized access
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Prevent flash of unstyled/unauthorized content
+  if (!mounted || !token) {
+    return null;
+  }
+
+  // If we have a token but user data hasn't loaded yet, show a clean loader
+  // We check 'mounted' to ensure we don't show this during a hydration shift
+  if (token && !user && mounted) {
+    return (
+      <div className="h-screen w-screen bg-black flex flex-col items-center justify-center gap-6">
+        <div className="relative">
+          <div className="h-20 w-20 rounded-full border-2 border-emerald-500/20 border-t-emerald-500 animate-spin" />
+          <ShieldCheck className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-emerald-500" />
+        </div>
+        <div className="text-center space-y-2">
+           <h2 className="text-sm font-black uppercase tracking-[0.5em] text-emerald-500">Recalibrating Identity</h2>
+           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40 animate-pulse">Synchronizing with Institutional Matrix...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAdmin && mounted) {
+    return null; // Should be handled by useSession redirect, but safe guard
   }
 
   return (

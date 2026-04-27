@@ -46,16 +46,22 @@ export const useAuthStore = create<AuthState>()(
       refreshUser: async () => {
         try {
           const { data } = await api.get('/user/me');
-          const currentUser = get().user;
-          if (currentUser) {
-            // Map Mongoose _id to id if necessary
-            const updatedUser = { 
-              ...currentUser, 
-              ...data,
-              id: data.id || data._id || currentUser.id 
-            };
-            set({ user: updatedUser });
+          const currentState = get();
+          
+          // Ensure id is correctly mapped from Mongoose _id or the API response
+          const updatedUser = { 
+            ...currentState.user, 
+            ...data,
+            id: data.id || data._id || (currentState.user ? currentState.user.id : null) 
+          };
+          
+          // Re-sync cookies to ensure middleware doesn't trigger a redirect loop
+          if (typeof window !== 'undefined' && currentState.token) {
+            document.cookie = `auth_token=${currentState.token}; path=/; max-age=86400; SameSite=Strict`;
+            document.cookie = `user_role=${updatedUser.role}; path=/; max-age=86400; SameSite=Strict`;
           }
+
+          set({ user: updatedUser });
         } catch (error) {
           console.error('[Auth Store] Failed to refresh identity matrix:', error);
         }

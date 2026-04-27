@@ -63,6 +63,20 @@ api.interceptors.response.use(
 
         const { access_token } = data;
         localStorage.setItem('auth_token', access_token);
+        
+        // Sync the Zustand store state so the whole app knows we have a new token
+        const { useAuthStore } = await import('@/store/use-auth-store');
+        const currentState = useAuthStore.getState();
+        if (currentState.user) {
+          currentState.setAuth(currentState.user, access_token);
+        } else {
+          // If user is null, still sync the token to cookies so middleware is happy
+          if (typeof window !== 'undefined') {
+            document.cookie = `auth_token=${access_token}; path=/; max-age=86400; SameSite=Strict`;
+          }
+          useAuthStore.setState({ token: access_token });
+        }
+
         api.defaults.headers.common.Authorization = `Bearer ${access_token}`;
         originalRequest.headers.Authorization = `Bearer ${access_token}`;
 
@@ -85,7 +99,10 @@ api.interceptors.response.use(
 
     // --- Institutional Lockdown Sentinel ---
     if (error.response?.status === 503 && error.response?.data?.code === 'MAINTENANCE_MODE_ACTIVE') {
-       if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/admin')) {
+       if (typeof window !== 'undefined' && 
+           !window.location.pathname.startsWith('/admin') && 
+           window.location.pathname !== '/maintenance'
+       ) {
          window.location.href = '/maintenance';
        }
     }

@@ -17,7 +17,10 @@ import {
   ShieldCheck,
   User,
   ShieldAlert,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Activity,
+  Users2,
+  Users
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -109,7 +112,7 @@ function IdentityProfileTab() {
 function SecurityHubTab() {
   const { toast } = useToast();
   const { settings, updateBulkSettings } = useSettings();
-  const { recentLogs, isRecentLoading } = useAuditLogs(5);
+  const { recentLogs, isRecentLoading } = useAuditLogs({ limit: 5 });
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({ oldPass: '', newPass: '', confirmPass: '' });
 
@@ -203,45 +206,72 @@ function SecurityHubTab() {
           </Card>
         </div>
 
-        {/* Audit Matrix */}
-        <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a] flex flex-col">
-          <CardHeader className="p-8 pb-4 flex flex-row items-center justify-between">
-            <div>
-              <CardTitle className="text-lg font-black uppercase tracking-widest">Institutional Audit Matrix</CardTitle>
-              <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Real-time activity surveillance</CardDescription>
-            </div>
-            <Link href="/admin/audit-logs">
-              <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/10 h-8">Full Logs</Button>
-            </Link>
-          </CardHeader>
-          <CardContent className="p-8 pt-0 flex-1">
-            {isRecentLoading ? (
-              <div className="flex items-center justify-center h-40">
-                <Loader2 className="h-6 w-6 animate-spin text-emerald-500/20" />
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {recentLogs.map((log: any) => (
-                  <div key={log._id} className="flex items-center gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5 group hover:border-emerald-500/20 transition-all">
-                    <div className={`w-2 h-2 rounded-full ${log.status === 'SUCCESS' ? 'bg-emerald-500' : 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]'}`} />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-[11px] font-black uppercase truncate tracking-wider">{log.action} <span className="text-muted-foreground/40 px-1">on</span> {log.resource}</p>
-                        <span className="text-[8px] font-bold text-muted-foreground/30 uppercase">{format(new Date(log.createdAt), 'HH:mm:ss')}</span>
-                      </div>
-                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase truncate tracking-tighter">BY {log.userId?.fullName || 'SYSTEM'}</p>
-                    </div>
-                  </div>
-                ))}
-                {recentLogs.length === 0 && (
-                  <div className="h-40 flex items-center justify-center border-2 border-dashed border-white/5 rounded-2xl">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/20">No activity detected</p>
-                  </div>
-                )}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        {/* Surveillance Matrix */}
+        <div className="space-y-8 flex flex-col">
+          {/* Active Sessions Mini-View */}
+          <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a] flex-1">
+             <CardHeader className="p-8 pb-4 flex flex-row items-center justify-between">
+               <div>
+                 <CardTitle className="text-lg font-black uppercase tracking-widest">Live Surveillance</CardTitle>
+                 <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Active Institutional Connections</CardDescription>
+               </div>
+               <Link href="/admin/sessions">
+                 <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/10 h-8 gap-2">
+                   <Activity className="h-3 w-3 animate-pulse" /> Live Feed
+                 </Button>
+               </Link>
+             </CardHeader>
+             <CardContent className="p-8 pt-0">
+                <div className="flex flex-col items-center justify-center py-10 border-2 border-dashed border-white/5 rounded-[2rem] gap-4">
+                   <Users className="h-10 w-10 text-muted-foreground/10" />
+                   <div className="text-center">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Secure Session Monitoring</p>
+                      <p className="text-[9px] font-bold uppercase text-muted-foreground/20">Track active personnel and terminate suspicious links</p>
+                   </div>
+                </div>
+             </CardContent>
+          </Card>
+
+          {/* Audit Matrix */}
+          <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a] flex-1">
+             <CardHeader className="p-8 pb-4 flex flex-row items-center justify-between">
+               <div>
+                 <CardTitle className="text-lg font-black uppercase tracking-widest">Audit Matrix</CardTitle>
+                 <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Real-time activity surveillance</CardDescription>
+               </div>
+               <Link href="/admin/audit-logs">
+                 <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/10 h-8">Full Logs</Button>
+               </Link>
+             </CardHeader>
+             <CardContent className="p-8 pt-0">
+               {isRecentLoading ? (
+                 <div className="flex items-center justify-center h-40">
+                   <Loader2 className="h-6 w-6 animate-spin text-emerald-500/20" />
+                 </div>
+               ) : (
+                 <div className="space-y-4">
+                   {recentLogs.map((log: any) => (
+                     <div key={log._id} className="flex items-center gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5 group hover:border-emerald-500/20 transition-all">
+                       <div className={`w-2 h-2 rounded-full ${log.status === 'SUCCESS' ? 'bg-emerald-500' : 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]'}`} />
+                       <div className="flex-1 min-w-0">
+                         <div className="flex items-center justify-between gap-2">
+                           <p className="text-[11px] font-black uppercase truncate tracking-wider">{log.action} <span className="text-muted-foreground/40 px-1">on</span> {log.resource}</p>
+                           <span className="text-[8px] font-bold text-muted-foreground/30 uppercase">{format(new Date(log.createdAt), 'HH:mm:ss')}</span>
+                         </div>
+                         <p className="text-[9px] font-bold text-muted-foreground/40 uppercase truncate tracking-tighter">BY {log.userId?.fullName || 'SYSTEM'}</p>
+                       </div>
+                     </div>
+                   ))}
+                   {recentLogs.length === 0 && (
+                     <div className="h-40 flex items-center justify-center border-2 border-dashed border-white/5 rounded-2xl">
+                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/20">No activity detected</p>
+                     </div>
+                   )}
+                 </div>
+               )}
+             </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );
