@@ -10,7 +10,7 @@ export const liveClassSchema = z.object({
   durationMinutes: z.number().min(1, "Duration must be at least 1 minute"),
   joinUrl: z.string().url("Must be a valid meeting URL").optional().or(z.literal('')),
   recordingUrl: z.string().url("Must be a valid recording URL").optional().or(z.literal('')),
-  status: z.enum(['scheduled', 'live', 'completed', 'cancelled']).default('scheduled'),
+  status: z.enum(['scheduled', 'live', 'completed', 'cancelled']),
 });
 
 export type LiveClassFormData = z.infer<typeof liveClassSchema>;

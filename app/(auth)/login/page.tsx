@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/api/use-auth';
 import { 
@@ -26,7 +26,7 @@ const loginSchema = z.object({
   password: z.string().min(6, 'Security phrase must be at least 6 characters.'),
 });
 
-export default function LoginPage() {
+function LoginForm() {
   const { login, isLoggingIn } = useAuth();
   const searchParams = useSearchParams();
   const { toast } = useToast();
@@ -119,5 +119,19 @@ export default function LoginPage() {
         </Form>
       </CardContent>
     </Card>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] overflow-hidden animate-pulse">
+        <div className="h-[400px] flex items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+        </div>
+      </Card>
+    }>
+      <LoginForm />
+    </Suspense>
   );
 }

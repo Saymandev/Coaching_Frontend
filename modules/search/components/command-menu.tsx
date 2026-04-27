@@ -108,7 +108,7 @@ export function CommandMenu() {
                   {filteredStudents.length > 0 && (
                     <div className="space-y-2">
                       <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/60">Personnel: Students</h4>
-                      {filteredStudents.map((s) => (
+                      {filteredStudents.map((s: any) => (
                         <button 
                           key={s._id}
                           onClick={() => navigate(`/admin/students`)}
@@ -131,7 +131,7 @@ export function CommandMenu() {
                   {filteredTeachers.length > 0 && (
                     <div className="space-y-2">
                       <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/60">Personnel: Teachers</h4>
-                      {filteredTeachers.map((t) => (
+                      {filteredTeachers.map((t: any) => (
                         <button 
                           key={t._id}
                           onClick={() => navigate(`/admin/teachers`)}
@@ -154,7 +154,7 @@ export function CommandMenu() {
                   {filteredCourses.length > 0 && (
                     <div className="space-y-2">
                       <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/60">Curriculum Frameworks</h4>
-                      {filteredCourses.map((c) => (
+                      {filteredCourses.map((c: any) => (
                         <button 
                           key={c._id}
                           onClick={() => navigate(`/admin/courses`)}
@@ -177,7 +177,7 @@ export function CommandMenu() {
                   {filteredBatches.length > 0 && (
                     <div className="space-y-2">
                       <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/60">Active Cohort Arrays</h4>
-                      {filteredBatches.map((b) => (
+                      {filteredBatches.map((b: any) => (
                         <button 
                           key={b._id}
                           onClick={() => navigate(`/admin/batches`)}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Course, Module, Lesson } from '@/types/course';
+import { Course, Module, Lesson, Content } from '@/types/course';
 import { 
   Dialog, 
   DialogContent, 

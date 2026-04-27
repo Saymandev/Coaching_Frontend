@@ -27,6 +27,7 @@ export interface Batch {
   startTime?: string;
   days: string[];
   maxStudents: number;
+  studentCount?: number;
   status: 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
   isDeleted: boolean;
   createdAt: string;

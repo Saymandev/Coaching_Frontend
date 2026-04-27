@@ -156,7 +156,7 @@ export default function BatchAssignmentsPage() {
             <div className="space-y-1">
                <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Average Max Points</span>
                <h3 className="text-2xl font-black italic tracking-tighter">
-                  {assignments.length > 0 ? Math.round(assignments.reduce((acc, a) => acc + a.maxMarks, 0) / assignments.length) : 0} XP
+                  {assignments.length > 0 ? Math.round(assignments.reduce((acc: number, a: any) => acc + a.maxMarks, 0) / assignments.length) : 0} XP
                </h3>
             </div>
          </Card>

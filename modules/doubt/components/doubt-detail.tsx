@@ -71,7 +71,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onClose, isReplying }: 
                   </div>
                </div>
 
-               {currentUser?.role !== 'student' && doubt.status === 'open' && (
+               {currentUser?.role !== 'student' && doubt.status === 'PENDING' && (
                  <Button 
                     variant="outline" 
                     size="sm" 
@@ -82,7 +82,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onClose, isReplying }: 
                  </Button>
                )}
 
-               {doubt.status === 'closed' && (
+               {doubt.status === 'CLOSED' && (
                  <div className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[9px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                     <Lock className="h-3 w-3" /> Stream Terminated
                  </div>
@@ -171,7 +171,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onClose, isReplying }: 
 
       {/* Resolution Input / Lockdown Interface */}
       <div className="p-4 border-t border-white/5 bg-white/[0.01]">
-         {doubt.status === 'resolved' ? (
+         {doubt.status === 'RESOLVED' ? (
             <div className="flex flex-col items-center justify-center p-6 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl gap-3 animate-in fade-in zoom-in duration-500">
                <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center">
                   <Lock className="h-5 w-5 text-emerald-500" />

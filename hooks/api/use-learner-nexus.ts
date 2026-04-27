@@ -53,7 +53,7 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
   // 2. Batch Matrix (For Previews and Context)
   const batchesQuery = useQuery({
     queryKey: ['course-batches', courseId],
-    queryFn: () => BatchService.getCourseBatches(courseId),
+    queryFn: () => BatchService.getCourseBatches(courseId!),
     enabled: !!courseId,
   });
 
@@ -62,7 +62,7 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
   // 3. Doubt Matrix
   const doubtsQuery = useQuery({
     queryKey: ['course-doubts', courseId],
-    queryFn: () => DoubtService.getCourseDoubts(courseId),
+    queryFn: () => DoubtService.getCourseDoubts(courseId!),
     enabled: !!courseId,
   });
 
