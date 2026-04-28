@@ -70,8 +70,13 @@ export const useDoubts = (params?: any) => {
     },
   });
 
+  const responseData = doubtsQuery.data;
+
   return {
-    doubts: doubtsQuery.data || [],
+    doubts: responseData?.data || [],
+    total: responseData?.total || 0,
+    page: responseData?.page || 1,
+    limit: responseData?.limit || 20,
     isLoading: doubtsQuery.isLoading,
     createDoubt,
     replyDoubt,

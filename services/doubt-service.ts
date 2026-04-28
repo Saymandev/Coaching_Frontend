@@ -3,7 +3,7 @@ import { Doubt, DoubtFormData } from '@/types/doubt';
 
 export const DoubtService = {
   getAll: async (params?: any) => {
-    const { data } = await api.get<Doubt[]>('/doubt', { params });
+    const { data } = await api.get<{ data: Doubt[]; total: number; page: number; limit: number }>('/doubt', { params });
     return data;
   },
 

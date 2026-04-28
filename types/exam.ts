@@ -25,6 +25,14 @@ export const examSchema = z.object({
   ]),
   negativeMarking: z.boolean(),
   negativeMarkPerQuestion: z.number(),
+  isPracticeMode: z.boolean(),
+  shuffleQuestions: z.boolean(),
+  shuffleOptions: z.boolean(),
+  questionsToShow: z.number(),
+  maxAttempts: z.number().min(1),
+  subject: z.string().optional(),
+  paper: z.string().optional(),
+  chapters: z.array(z.string()).optional(),
 });
 
 export type ExamFormData = z.infer<typeof examSchema>;
@@ -48,6 +56,14 @@ export interface Exam {
   status: 'draft' | 'scheduled' | 'ongoing' | 'completed';
   negativeMarking: boolean;
   negativeMarkPerQuestion: number;
+  isPracticeMode: boolean;
+  shuffleQuestions: boolean;
+  shuffleOptions: boolean;
+  questionsToShow: number;
+  maxAttempts: number;
+  subject?: string;
+  paper?: string;
+  chapters?: string[];
   isDeleted: boolean;
   createdAt: string;
   updatedAt: string;

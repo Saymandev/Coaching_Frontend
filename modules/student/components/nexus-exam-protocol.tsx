@@ -51,7 +51,13 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                const isGraded = result?.isGraded;
 
                return (
-                 <div key={exam._id} className="p-5 rounded-[1.8rem] bg-white/[0.02] border border-white/5 hover:border-red-500/30 transition-all space-y-4 group/item">
+                 <div key={exam._id} className={cn(
+                   "p-5 rounded-[1.8rem] bg-white/[0.02] border transition-all space-y-4 group/item relative overflow-hidden",
+                   result ? "border-white/5 hover:border-emerald-500/30" : "border-red-500/30 hover:border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.1)] animate-pulse hover:animate-none"
+                 )}>
+                    {!result && (
+                       <div className="absolute top-0 right-0 w-16 h-16 bg-red-500/10 blur-xl rounded-full pointer-events-none" />
+                    )}
                     <div className="flex items-start justify-between">
                        <div className="space-y-1">
                           <h4 className={cn(

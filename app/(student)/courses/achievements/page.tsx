@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { NexusAchievementVault } from '@/modules/student/components/nexus-achievement-vault';
+import Link from 'next/link';
 
 export default function AchievementsPage() {
   const { syndicate, isLoading: isGamificationLoading } = useGamification();
@@ -115,9 +116,11 @@ export default function AchievementsPage() {
                </div>
                <p className="text-xs font-bold text-muted-foreground/40 uppercase tracking-[0.4em] italic">Synchronize your cognitive signature with the elite collective.</p>
             </div>
-            <Button className="h-16 px-14 rounded-[2rem] bg-white text-black hover:bg-blue-600 hover:text-white transition-all duration-500 font-black uppercase tracking-[0.25em] text-[11px] shadow-2xl flex items-center gap-3">
-               Enter The Syndicate <ExternalLink className="h-4 w-4" />
-            </Button>
+            <Link href="/syndicate">
+              <Button className="h-16 px-14 rounded-[2rem] bg-white text-black hover:bg-blue-600 hover:text-white transition-all duration-500 font-black uppercase tracking-[0.25em] text-[11px] shadow-2xl flex items-center gap-3">
+                 Enter The Syndicate <ExternalLink className="h-4 w-4" />
+              </Button>
+            </Link>
          </div>
       </div>
     </div>

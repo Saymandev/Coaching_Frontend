@@ -39,33 +39,23 @@ export default function ExamResultPage() {
     try {
       const domtoimage = (await import('dom-to-image-more' as any)).default;
       const { jsPDF } = await import('jspdf');
-      const element = document.getElementById('result-content');
+      const element = document.getElementById('pdf-transcript-layer');
       
       if (!element) return;
 
       const dataUrl = await domtoimage.toPng(element, {
-        bgcolor: '#000000',
+        bgcolor: '#ffffff',
         quality: 1,
-        width: element.scrollWidth,
-        height: element.scrollHeight,
+        width: 1200,
         style: {
           'border-radius': '0',
-          'padding': '40px',
-          'background': 'black',
-          'color': 'white',
+          'padding': '0',
+          'background': 'white',
+          'color': 'black',
           'box-shadow': 'none',
           'text-shadow': 'none',
           'transition': 'none',
           'transform': 'none'
-        },
-        filter: (node: any) => {
-          if (node.classList && node.classList.contains('no-print')) return false;
-          if (node.style) {
-            node.style.boxShadow = 'none';
-            node.style.textShadow = 'none';
-            node.style.transition = 'none';
-          }
-          return true;
         }
       });
 
@@ -248,6 +238,112 @@ export default function ExamResultPage() {
             </Button>
          </div>
 
+      </div>
+
+      {/* HIDDEN PROFESSIONAL TRANSCRIPT LAYER (ONLY FOR PDF DOWNLOAD) - UDVASH STYLE */}
+      <div id="pdf-transcript-layer" style={{ position: 'fixed', left: '-9999px', top: 0, width: '1200px', background: 'white', color: 'black', padding: '60px' }}>
+         {result && (
+            <div style={{ fontFamily: 'Arial, sans-serif' }}>
+               {/* 1. Header Section */}
+               <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+                  <div style={{ height: '80px', width: '300px', background: '#f8fafc', margin: '0 auto 10px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px dashed #cbd5e1' }}>
+                     <span style={{ fontSize: '10px', fontWeight: 'bold', color: '#94a3b8' }}>INSTITUTIONAL LOGO SPACE</span>
+                  </div>
+                  <h1 style={{ fontSize: '28px', fontWeight: '900', color: '#1e3a8a', margin: '0 0 5px 0', letterSpacing: '1px' }}>INSTITUTIONAL PERFORMANCE AUDIT</h1>
+               </div>
+
+               {/* 2. Student Info Grid (Udvash Style) */}
+               <table style={{ width: '100%', borderCollapse: 'collapse', border: '2px solid black', marginBottom: '40px' }}>
+                  <tbody>
+                     <tr>
+                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc', width: '15%' }}>Reg. No</th>
+                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold', width: '20%' }}>{result.student?.studentId || 'N/A'}</td>
+                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc', width: '15%' }}>Student Name</th>
+                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>{result.student?.user?.fullName || 'N/A'}</td>
+                     </tr>
+                     <tr>
+                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc' }}>Course</th>
+                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>{result.exam?.course?.title || 'N/A'}</td>
+                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc' }}>Batch</th>
+                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>{result.student?.batch || 'N/A'}</td>
+                     </tr>
+                  </tbody>
+               </table>
+
+               {/* 3. Main Result Table (Udvash Style) */}
+               <table style={{ width: '100%', borderCollapse: 'collapse', border: '2px solid black' }}>
+                  <thead>
+                     <tr style={{ background: '#f8fafc' }}>
+                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center', width: '25%' }}>Exam Name</th>
+                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Correct</th>
+                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Wrong</th>
+                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Negative Marks</th>
+                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center', background: '#dcfce7' }}>Obtained Marks</th>
+                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Highest Marks</th>
+                        <th colSpan={2} style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Merit Position</th>
+                     </tr>
+                     <tr style={{ background: '#f8fafc' }}>
+                        <th style={{ padding: '8px', border: '1px solid black', fontSize: '10px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Batch Rank</th>
+                        <th style={{ padding: '8px', border: '1px solid black', fontSize: '10px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Overall Rank</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                        <tr>
+                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', fontWeight: 'bold' }}>{result.exam?.title}</td>
+                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', color: '#16a34a', fontWeight: 'bold' }}>{result.totalCorrect || 0}</td>
+                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', color: '#dc2626', fontWeight: 'bold' }}>{result.totalWrong || 0}</td>
+                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', color: '#ea580c', fontWeight: 'bold' }}>-{result.totalNegativeMarks || 0}</td>
+                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '12px', textAlign: 'center', fontWeight: '900', color: '#1e3a8a', background: '#dcfce7' }}>{result.totalMarksObtained}</td>
+                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold' }}>{result.totalMarks}</td>
+                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold', color: '#1e3a8a' }}>#{result.rank}</td>
+                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold', color: '#1e3a8a' }}>#{result.rank} / {result.totalParticipants}</td>
+                        </tr>
+                  </tbody>
+               </table>
+
+               {/* 4. Detailed Answers Section (Only in student version) */}
+               <h3 style={{ fontSize: '14px', fontWeight: '900', textTransform: 'uppercase', margin: '40px 0 10px 0', borderBottom: '2px solid black', paddingBottom: '5px' }}>Sector Performance Analysis</h3>
+               <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #e2e8f0' }}>
+                  <thead>
+                     <tr style={{ background: '#f8fafc' }}>
+                        <th style={{ padding: '10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold', textAlign: 'left', width: '10%' }}>Q. No</th>
+                        <th style={{ padding: '10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold', textAlign: 'center', width: '20%' }}>Result</th>
+                        <th style={{ padding: '10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold', textAlign: 'center', width: '20%' }}>Marks</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     {result.answers?.map((answer: any, idx: number) => (
+                        <tr key={idx} style={{ background: answer.isCorrect ? '#f0fdf4' : '#fef2f2' }}>
+                           <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold' }}>Question {idx + 1}</td>
+                           <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', textAlign: 'center', color: answer.isCorrect ? '#16a34a' : '#dc2626', fontWeight: 'bold' }}>
+                              {answer.isCorrect ? "Correct" : "Wrong"}
+                           </td>
+                           <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', textAlign: 'center', fontWeight: 'bold' }}>{answer.marksObtained}</td>
+                        </tr>
+                     ))}
+                  </tbody>
+               </table>
+
+               {/* 5. Signature Section */}
+               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '150px', marginTop: '80px', padding: '0 50px' }}>
+                  <div style={{ textAlign: 'center' }}>
+                     <div style={{ borderTop: '2px solid black', width: '250px', margin: '0 auto 5px' }}></div>
+                     <span style={{ fontSize: '11px', fontWeight: '900', textTransform: 'uppercase' }}>Branch Manager</span>
+                     <p style={{ fontSize: '10px', margin: '5px 0 0 0', color: '#64748b' }}>Date: ________________</p>
+                  </div>
+                  <div style={{ textAlign: 'center' }}>
+                     <div style={{ borderTop: '2px solid black', width: '250px', margin: '0 auto 5px' }}></div>
+                     <span style={{ fontSize: '11px', fontWeight: '900', textTransform: 'uppercase' }}>Guardian</span>
+                     <p style={{ fontSize: '10px', margin: '5px 0 0 0', color: '#64748b' }}>Date: ________________</p>
+                  </div>
+               </div>
+
+               {/* 6. Institutional Footer */}
+               <div style={{ marginTop: '100px', textAlign: 'center', borderTop: '1px solid #e2e8f0', paddingTop: '20px' }}>
+                  <p style={{ fontSize: '9px', fontWeight: 'bold', color: '#64748b', textTransform: 'uppercase', letterSpacing: '2px', margin: 0 }}>Keep Striving for Excellence. Your Hard Work is Your Best Asset.</p>
+               </div>
+            </div>
+         )}
       </div>
     </div>
   );

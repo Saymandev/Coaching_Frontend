@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useDoubts } from '@/hooks/api/use-doubts';
 import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
 import { 
@@ -17,7 +17,11 @@ import {
   Zap,
   Target,
   Activity,
-  ShieldCheck
+  ShieldCheck,
+  Search,
+  Flame,
+  Filter,
+  User
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -41,15 +45,39 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAuthStore } from '@/store/use-auth-store';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
 
 export default function DoubtsPage() {
   const { user } = useAuthStore();
-  const { doubts, isLoading, createDoubt, replyDoubt, resolveDoubt } = useDoubts();
   const { enrollments } = useLearnerNexus();
   
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [selectedDoubt, setSelectedDoubt] = useState<any>(null);
   const [replyContent, setReplyContent] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [filterStatus, setFilterStatus] = useState<'all' | 'open' | 'resolved'>('all');
+  const [showMyDoubts, setShowMyDoubts] = useState(false);
+  const [sortBy, setSortBy] = useState<'newest' | 'upvotes' | 'unanswered'>('newest');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Debounce search to avoid hitting backend on every keystroke
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(searchTerm), 400);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
+  // Backend-driven query params
+  const { doubts, total, isLoading, createDoubt, replyDoubt, resolveDoubt } = useDoubts({
+    search: debouncedSearch || undefined,
+    status: filterStatus !== 'all' ? filterStatus : undefined,
+    sort: sortBy,
+    myDoubts: showMyDoubts ? 'true' : undefined,
+    page: currentPage,
+    limit: 20,
+  });
+
+  const totalPages = Math.ceil(total / 20);
   
   const [newDoubt, setNewDoubt] = useState({
     title: '',
@@ -94,22 +122,23 @@ export default function DoubtsPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
-      <header className="flex items-center justify-between">
+      <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
          <div className="flex flex-col gap-2">
             <div className="flex items-center gap-3">
-               <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+               <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
                   <HelpCircle className="h-5 w-5 text-blue-500" />
                </div>
-               <h1 className="text-3xl font-black uppercase italic tracking-tighter text-white">Query <span className="text-blue-500 text-4xl">Matrix</span></h1>
+               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-white">Query <span className="text-blue-500 text-3xl sm:text-4xl">Matrix</span></h1>
             </div>
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60">Academic Support & Neural Hub</p>
          </div>
 
          <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
-              <Button className="h-12 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase tracking-widest shadow-xl shadow-blue-600/20 group">
+              <Button className="h-12 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase tracking-widest shadow-xl shadow-blue-600/20 group text-[10px] sm:text-xs w-full sm:w-auto">
                   <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform" />
-                  Initialize Query Signal
+                  <span className="hidden sm:inline">Initialize Query Signal</span>
+                  <span className="sm:hidden">New Query</span>
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[500px] bg-black/90 backdrop-blur-2xl border-white/10 p-0 overflow-hidden rounded-[2rem]">
@@ -184,12 +213,61 @@ export default function DoubtsPage() {
          </Dialog>
       </header>
 
+      {/* Search + Filter Controls */}
+      <div className="space-y-4">
+        <div className="relative group">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-blue-500 transition-colors" />
+          <input 
+            placeholder="SEARCH DOUBTS BY TITLE OR CONTENT..."
+            value={searchTerm}
+            onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
+            className="w-full bg-white/5 border border-white/10 focus:border-blue-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+          />
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+          {/* Status Tabs */}
+          <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
+            {(['all', 'open', 'resolved'] as const).map((s) => (
+              <Button key={s} variant="ghost" onClick={() => { setFilterStatus(s); setCurrentPage(1); }}
+                className={cn("h-8 px-4 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all",
+                  filterStatus === s ? "bg-blue-600 text-white shadow-lg" : "text-muted-foreground hover:text-white"
+                )}>{s}</Button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3 flex-wrap">
+            {/* My Doubts Toggle */}
+            <Button variant="ghost" onClick={() => { setShowMyDoubts(!showMyDoubts); setCurrentPage(1); }}
+              className={cn("h-8 px-4 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-all",
+                showMyDoubts ? "bg-blue-500/20 text-blue-400 border-blue-500/30" : "border-white/10 text-muted-foreground"
+              )}>
+              <User className="h-3 w-3 mr-1.5" /> My Doubts
+            </Button>
+
+            {/* Sort */}
+            <Select value={sortBy} onValueChange={(v: any) => { setSortBy(v); setCurrentPage(1); }}>
+              <SelectTrigger className="h-8 w-[140px] bg-white/5 border-white/10 rounded-lg text-[9px] font-black uppercase tracking-widest">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-black border-white/10">
+                <SelectItem value="newest" className="text-[9px] font-black uppercase">Newest</SelectItem>
+                <SelectItem value="upvotes" className="text-[9px] font-black uppercase">Most Upvoted</SelectItem>
+                <SelectItem value="unanswered" className="text-[9px] font-black uppercase">Unanswered</SelectItem>
+              </SelectContent>
+            </Select>
+
+            <span className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">{total} Total</span>
+          </div>
+        </div>
+      </div>
+
       <div className="grid gap-6">
         {doubts?.map((doubt: any) => (
           <div 
             key={doubt._id}
             onClick={() => setSelectedDoubt(doubt)}
-            className="group relative bg-black/20 backdrop-blur-3xl border border-white/5 rounded-[2rem] p-6 hover:border-blue-500/30 transition-all cursor-pointer overflow-hidden flex items-center gap-8"
+            className="group relative bg-black/20 backdrop-blur-3xl border border-white/5 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-blue-500/30 transition-all cursor-pointer overflow-hidden flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8"
           >
             {/* Status Vector */}
             <div className={cn(
@@ -202,14 +280,24 @@ export default function DoubtsPage() {
                <span className="text-[7px] font-black uppercase tracking-widest mt-1">{doubt.status}</span>
             </div>
 
-            <div className="flex-1 flex flex-col items-start gap-2">
-               <div className="flex items-center gap-4">
-                  <h3 className="text-lg font-black uppercase italic tracking-tighter text-white">
+            <div className="flex-1 flex flex-col items-start gap-2 min-w-0">
+               <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="text-lg font-black uppercase italic tracking-tighter text-white truncate">
                     {doubt.title}
                   </h3>
-                  <Badge variant="outline" className="bg-white/5 border-white/5 text-[8px] font-black uppercase tracking-[0.2em] px-2 py-0.5">
+                  <Badge variant="outline" className="bg-white/5 border-white/5 text-[8px] font-black uppercase tracking-[0.2em] px-2 py-0.5 shrink-0">
                     {doubt.course?.title || 'General Query'}
                   </Badge>
+                  {doubt.bountyXP > 0 && (
+                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 text-[8px] font-black uppercase px-2 py-0.5 shrink-0 animate-pulse">
+                      <Flame className="h-3 w-3 mr-1" />+{doubt.bountyXP} XP
+                    </Badge>
+                  )}
+                  {doubt.isEscalated && (
+                    <Badge className="bg-red-500/10 text-red-400 border-red-500/20 text-[8px] font-black uppercase px-2 py-0.5 shrink-0">
+                      <Zap className="h-3 w-3 mr-1" />Escalated
+                    </Badge>
+                  )}
                </div>
                
                <p className="text-[10px] font-bold text-muted-foreground leading-relaxed uppercase tracking-widest opacity-40 line-clamp-1 italic">
@@ -369,6 +457,9 @@ export default function DoubtsPage() {
           </div>
         )}
       </div>
+
+      {/* Pagination */}
+      <MatrixPagination page={currentPage} totalPages={totalPages} total={total} onPageChange={setCurrentPage} label="Doubts" />
     </div>
   );
 }

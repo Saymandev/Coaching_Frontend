@@ -118,6 +118,11 @@ export default function StudentDashboard() {
                            Live Academy Hub
                         </Button>
                      </Link>
+                     <Link href="/courses/exams/routine">
+                        <Button variant="outline" className="h-12 md:h-14 px-6 md:px-10 rounded-xl md:rounded-2xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 font-black uppercase tracking-[0.2em] text-[9px] md:text-[10px] gap-2 w-full xs:w-auto">
+                           Admit & Routine
+                        </Button>
+                     </Link>
                   </div>
                </div>
 

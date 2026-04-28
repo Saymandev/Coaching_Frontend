@@ -124,7 +124,7 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
   return {
     enrollments: enrollmentsList,
     enrollment: myEnrollment,
-    doubts: doubtsQuery.data ?? EMPTY_ARRAY,
+    doubts: Array.isArray(doubtsQuery.data) ? doubtsQuery.data : doubtsQuery.data?.data ?? EMPTY_ARRAY,
     assignments: [
         ...(Array.isArray(lessonAssignmentsQuery.data) ? lessonAssignmentsQuery.data : lessonAssignmentsQuery.data?.data ?? []),
         ...(Array.isArray(batchAssignmentsQuery.data) ? batchAssignmentsQuery.data : batchAssignmentsQuery.data?.data ?? [])

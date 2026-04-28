@@ -1,0 +1,211 @@
+'use client';
+
+import { useGamification } from '@/hooks/api/use-gamification';
+import { 
+  Trophy, 
+  Crown, 
+  Flame,
+  Activity,
+  Star,
+  ShieldAlert,
+  Zap,
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { Skeleton } from '@/components/ui/skeleton';
+
+export default function SyndicateLeaderboardPage() {
+  const { leaderboard, syndicate, isLoading } = useGamification();
+
+  return (
+    <div className="space-y-12 pb-20 animate-in fade-in duration-1000">
+      
+      {/* Syndicate Header */}
+      <section className="relative p-10 lg:p-14 rounded-[4rem] bg-[#030303] border border-white/5 overflow-hidden shadow-2xl group">
+         <div className="absolute inset-0 pointer-events-none opacity-20">
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[140px] translate-x-1/4 -translate-y-1/4" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-500 rounded-full blur-[120px] -translate-x-1/4 translate-y-1/4" />
+         </div>
+
+         <div className="relative z-10 flex flex-col items-center gap-6 text-center">
+            <div className="flex items-center gap-3">
+               <div className="h-2 w-2 rounded-full bg-blue-500 animate-ping" />
+               <span className="text-[10px] font-black uppercase tracking-[0.6em] text-blue-500/60 italic">Global Sync Active</span>
+            </div>
+            
+            <div className="h-24 w-24 rounded-[2rem] bg-gradient-to-br from-blue-500/20 to-emerald-500/20 border border-white/10 flex items-center justify-center mb-2 shadow-[0_0_60px_rgba(59,130,246,0.2)]">
+               <Crown className="h-10 w-10 text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
+            </div>
+
+            <h1 className="text-5xl lg:text-7xl font-black uppercase italic tracking-tighter text-white leading-none">
+              The <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Syndicate</span>
+            </h1>
+            <p className="max-w-xl text-xs font-bold text-muted-foreground uppercase leading-relaxed tracking-[0.2em]">
+              The official institutional roster. Synchronize your cognitive signature and climb the ranks. Only the elite survive the matrix.
+            </p>
+         </div>
+      </section>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+         {/* Leaderboard List */}
+         <div className="lg:col-span-8 space-y-6">
+            <div className="flex items-center justify-between px-4">
+               <h3 className="text-xs font-black uppercase tracking-[0.4em] text-white/50">High-Performance Roster</h3>
+               <span className="text-[10px] font-bold text-emerald-400 uppercase">{leaderboard.length} Personnel</span>
+            </div>
+
+            <div className="space-y-4">
+               {isLoading ? (
+                  Array(7).fill(0).map((_, i) => (
+                    <div key={i} className="h-24 rounded-[2rem] bg-white/[0.02] border border-white/5 animate-pulse" />
+                  ))
+               ) : (
+                  leaderboard.map((entry: any, index: number) => {
+                     const isMe = syndicate && entry._id === syndicate._id;
+                     const isTop3 = index < 3;
+
+                     return (
+                        <div 
+                           key={entry._id || index}
+                           className={cn(
+                              "p-6 rounded-[2rem] border transition-all flex items-center gap-6 group relative overflow-hidden",
+                              isMe 
+                                 ? "bg-blue-600/10 border-blue-500/30 hover:border-blue-500/50" 
+                                 : isTop3
+                                    ? "bg-emerald-500/5 border-emerald-500/20 hover:bg-emerald-500/10"
+                                    : "bg-white/[0.02] border-white/5 hover:bg-white/[0.05]"
+                           )}
+                        >
+                           {/* Rank Badge */}
+                           <div className={cn(
+                              "h-14 w-14 rounded-2xl flex items-center justify-center font-black italic text-2xl transition-colors shrink-0 shadow-inner",
+                              isTop3 
+                                 ? "bg-gradient-to-br from-emerald-400 to-emerald-600 text-black shadow-emerald-500/50" 
+                                 : "bg-white/5 text-white/40"
+                           )}>
+                              #{index + 1}
+                           </div>
+
+                           <div className="flex-1 min-w-0 z-10">
+                              <h4 className={cn(
+                                 "text-lg font-black uppercase tracking-widest truncate flex items-center gap-3",
+                                 isMe ? "text-blue-400" : "text-white/90"
+                              )}>
+                                 {entry.student?.user?.fullName || 'Unknown Operator'}
+                                 {isMe && <span className="text-[9px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">YOU</span>}
+                              </h4>
+                              
+                              <div className="flex items-center gap-4 mt-1.5 text-muted-foreground">
+                                 <span className={cn(
+                                    "text-[10px] font-black flex items-center gap-1.5 uppercase tracking-widest",
+                                    isTop3 && "text-emerald-400/80"
+                                 )}>
+                                    <Activity className="h-3.5 w-3.5" /> {entry.xp || 0} PTS
+                                 </span>
+                                 <div className="h-1 w-1 rounded-full bg-white/10" />
+                                 <span className="text-[10px] font-black flex items-center gap-1.5 uppercase tracking-widest">
+                                    <Star className="h-3 w-3" /> Tier {entry.tier || 'Novice'}
+                                 </span>
+                                 <div className="h-1 w-1 rounded-full bg-white/10" />
+                                 <span className="text-[10px] font-black flex items-center gap-1.5 uppercase tracking-widest">
+                                    <Trophy className="h-3 w-3" /> {entry.badges?.length || 0} Badges
+                                 </span>
+                              </div>
+                           </div>
+
+                           {/* Streak & Top Rank Decorator */}
+                           <div className="flex gap-3 items-center z-10 relative">
+                              {entry.currentStreak > 0 && (
+                                 <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-500 hidden sm:flex">
+                                    <Flame className="h-4 w-4" />
+                                    <span className="text-[10px] font-black">{entry.currentStreak} Day</span>
+                                 </div>
+                              )}
+                              {isTop3 && (
+                                 <div className="h-12 w-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+                                    <Crown className="h-6 w-6 text-emerald-400" />
+                                 </div>
+                              )}
+                           </div>
+
+                           {/* Background Glow for Top Ranks */}
+                           {isTop3 && (
+                              <div className="absolute right-0 top-1/2 -translate-y-1/2 p-24 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+                           )}
+                           {isMe && (
+                              <div className="absolute right-0 top-1/2 -translate-y-1/2 p-24 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+                           )}
+                        </div>
+                     );
+                  })
+               )}
+            </div>
+         </div>
+
+         {/* Sidebar: Personal Stats */}
+         <div className="lg:col-span-4 space-y-6">
+            <div className="flex items-center justify-between px-4">
+               <h3 className="text-xs font-black uppercase tracking-[0.4em] text-white/50">Your Status</h3>
+            </div>
+
+            {isLoading ? (
+               <Skeleton className="h-64 rounded-[3rem] bg-white/[0.02]" />
+            ) : syndicate ? (
+               <div className="p-8 rounded-[3rem] bg-blue-600/5 border border-blue-500/20 flex flex-col items-center text-center relative overflow-hidden shadow-2xl">
+                  <div className="absolute top-0 right-0 p-32 bg-blue-500/10 rounded-full -m-16 blur-3xl pointer-events-none" />
+                  
+                  <div className="h-20 w-20 rounded-[2rem] bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-xl shadow-blue-500/30 mb-6">
+                     <span className="text-3xl font-black text-black italic">
+                        #{syndicate.globalRank || '--'}
+                     </span>
+                  </div>
+
+                  <h3 className="text-2xl font-black uppercase italic tracking-tight text-white mb-2">{syndicate.tier || 'Novice'}</h3>
+                  <div className="w-full flex justify-between px-4 py-4 bg-black/40 rounded-2xl border border-white/5 mb-6">
+                     <div className="space-y-1">
+                        <span className="text-[9px] font-black uppercase tracking-widest text-white/40">Total XP</span>
+                        <p className="text-lg font-black text-blue-400">{syndicate.xp || 0}</p>
+                     </div>
+                     <div className="h-full w-px bg-white/10 mx-2" />
+                     <div className="space-y-1">
+                        <span className="text-[9px] font-black uppercase tracking-widest text-white/40">Level</span>
+                        <p className="text-lg font-black text-white">{syndicate.level || 1}</p>
+                     </div>
+                     <div className="h-full w-px bg-white/10 mx-2" />
+                     <div className="space-y-1">
+                        <span className="text-[9px] font-black uppercase tracking-widest text-white/40">Streak</span>
+                        <p className="text-lg font-black text-orange-500">{syndicate.currentStreak || 0}</p>
+                     </div>
+                  </div>
+
+                  <p className="text-[10px] font-bold text-blue-400/80 uppercase leading-relaxed tracking-[0.2em]">
+                     Maintain your operational streak by logging in daily to accelerate your standing.
+                  </p>
+               </div>
+            ) : (
+               <div className="p-8 rounded-[3rem] bg-red-500/5 border border-red-500/20 flex flex-col items-center text-center">
+                  <ShieldAlert className="h-10 w-10 text-red-500 mb-4 opacity-50" />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-red-400">Profile Not Synchronized</span>
+               </div>
+            )}
+
+            <div className="p-8 rounded-[2.5rem] bg-white/[0.01] border border-white/5 flex items-start gap-5">
+               <div className="h-10 w-10 shrink-0 rounded-xl bg-white/5 flex items-center justify-center">
+                  <Zap className="h-4 w-4 text-yellow-500" />
+               </div>
+               <div className="space-y-2">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-white/60">XP Mechanisms</span>
+                  <ul className="space-y-1.5 text-[9px] font-bold text-muted-foreground uppercase tracking-widest">
+                     <li className="flex justify-between"><span>Daily Login</span><span className="text-emerald-400">+5 XP</span></li>
+                     <li className="flex justify-between"><span>Lesson Completion</span><span className="text-emerald-400">+10 XP</span></li>
+                     <li className="flex justify-between"><span>Doubt Resolution</span><span className="text-emerald-400">+15 XP</span></li>
+                     <li className="flex justify-between"><span>Assignment Submission</span><span className="text-emerald-400">+20 XP</span></li>
+                     <li className="flex justify-between"><span>Exam Passed</span><span className="text-emerald-400">+50 XP</span></li>
+                  </ul>
+               </div>
+            </div>
+
+         </div>
+      </div>
+    </div>
+  );
+}

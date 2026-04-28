@@ -64,26 +64,100 @@ export default function ExamCockpitPage() {
   }, [attempt]);
 
   // 3. Proctoring & Security HUD
+  const [showViolationWarning, setShowViolationWarning] = useState(false);
+  const [violationCount, setViolationCount] = useState(0);
+  const MAX_VIOLATIONS = 3;
+
+  // Sync violation count from backend on load
   useEffect(() => {
+    if (attempt) {
+      setViolationCount(attempt.violations || 0);
+    }
+  }, [attempt]);
+
+  // Core violation handler
+  const triggerViolation = useCallback(() => {
+    if (!attempt || attempt.isCompleted) return;
+    
+    setViolationCount(prev => {
+      const newCount = prev + 1;
+      if (newCount >= MAX_VIOLATIONS) {
+        // Three-strike auto-submit
+        handleFinalSubmission();
+      } else {
+        setShowViolationWarning(true);
+      }
+      return newCount;
+    });
+    reportViolation.mutate(attemptId as string);
+  }, [attempt, attemptId, reportViolation]);
+
+  useEffect(() => {
+    // Tab switch / focus loss detection
     const handleVisibilityChange = () => {
       if (document.hidden && attempt && !attempt.isCompleted) {
-        reportViolation.mutate(attemptId as string);
+        triggerViolation();
       }
     };
 
     const handleBlur = () => {
-        if (attempt && !attempt.isCompleted) {
-            reportViolation.mutate(attemptId as string);
-        }
+      if (attempt && !attempt.isCompleted) {
+        triggerViolation();
+      }
+    };
+
+    // Copy/Paste/Cut/Right-Click blocking
+    const preventCopy = (e: Event) => { e.preventDefault(); };
+    const preventContextMenu = (e: Event) => { e.preventDefault(); };
+    const preventKeyboardShortcuts = (e: KeyboardEvent) => {
+      // Block Ctrl+C, Ctrl+V, Ctrl+A, Ctrl+U, Ctrl+Shift+I, F12
+      if (
+        (e.ctrlKey && ['c', 'v', 'a', 'u', 'p'].includes(e.key.toLowerCase())) ||
+        (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i') ||
+        e.key === 'F12'
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    // Fullscreen exit detection
+    const handleFullscreenChange = () => {
+      if (!document.fullscreenElement && attempt && !attempt.isCompleted) {
+        triggerViolation();
+        // Try to re-enter fullscreen
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      }
     };
 
     window.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('blur', handleBlur);
+    document.addEventListener('copy', preventCopy);
+    document.addEventListener('cut', preventCopy);
+    document.addEventListener('paste', preventCopy);
+    document.addEventListener('contextmenu', preventContextMenu);
+    document.addEventListener('keydown', preventKeyboardShortcuts);
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+
+    // Request fullscreen on mount
+    if (attempt && !attempt.isCompleted) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    }
+
     return () => {
       window.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('blur', handleBlur);
+      document.removeEventListener('copy', preventCopy);
+      document.removeEventListener('cut', preventCopy);
+      document.removeEventListener('paste', preventCopy);
+      document.removeEventListener('contextmenu', preventContextMenu);
+      document.removeEventListener('keydown', preventKeyboardShortcuts);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      // Exit fullscreen on unmount
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
     };
-  }, [attemptId, attempt, reportViolation]);
+  }, [attemptId, attempt, triggerViolation]);
 
   // 4. Tactical Timer Controller
   useEffect(() => {
@@ -181,7 +255,50 @@ export default function ExamCockpitPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-red-500/30 overflow-hidden flex flex-col font-sans">
+    <div className="min-h-screen bg-black text-white selection:bg-red-500/30 overflow-hidden flex flex-col font-sans select-none" style={{ userSelect: 'none', WebkitUserSelect: 'none' }}>
+      
+      {/* Violation Warning Modal */}
+      <AnimatePresence>
+        {showViolationWarning && (
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/90 backdrop-blur-xl z-[100] flex items-center justify-center p-8"
+          >
+            <motion.div 
+              initial={{ scale: 0.8, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              className="max-w-md w-full p-10 rounded-[3rem] border-2 border-red-500/50 bg-[#0a0a0a] shadow-[0_0_60px_rgba(220,38,38,0.3)] text-center space-y-6"
+            >
+              <div className="h-16 w-16 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto">
+                <ShieldAlert className="h-8 w-8 text-red-500 animate-pulse" />
+              </div>
+              <h2 className="text-3xl font-black uppercase italic tracking-tighter text-red-500">Security Alert</h2>
+              <p className="text-sm font-bold text-white/60 leading-relaxed">
+                Unauthorized tab switch or screen exit detected. This incident has been reported. 
+                Your exam will be <span className="text-red-500 font-black">automatically submitted</span> after {MAX_VIOLATIONS} violations.
+              </p>
+              <div className="flex items-center justify-center gap-3 p-4 rounded-2xl bg-red-500/5 border border-red-500/10">
+                <span className="text-[10px] font-black uppercase tracking-widest text-red-500/60">Violations:</span>
+                <div className="flex gap-1.5">
+                  {Array.from({ length: MAX_VIOLATIONS }).map((_, i) => (
+                    <div key={i} className={`h-3 w-8 rounded-full transition-all ${i < violationCount ? 'bg-red-500 shadow-[0_0_10px_rgba(220,38,38,0.5)]' : 'bg-white/10'}`} />
+                  ))}
+                </div>
+                <span className="text-xs font-black text-red-500">{violationCount}/{MAX_VIOLATIONS}</span>
+              </div>
+              <Button 
+                onClick={() => setShowViolationWarning(false)}
+                className="w-full h-14 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-[0.3em] text-xs shadow-2xl"
+              >
+                Acknowledge & Resume
+              </Button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* 1. Tactical HUD (Top Bar) */}
       <header className="h-20 border-b border-white/5 bg-black/40 backdrop-blur-xl px-8 flex items-center justify-between sticky top-0 z-50">
           <div className="flex items-center gap-2 md:gap-6 min-w-0">

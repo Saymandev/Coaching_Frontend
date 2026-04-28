@@ -575,10 +575,16 @@ export default function ReportsPage() {
                         <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>{report.profile.fullName}</td>
                      </tr>
                      <tr>
-                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc' }}>Course</th>
-                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>{report.profile.course || 'N/A'}</td>
-                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc' }}>Batch</th>
-                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>{report.profile.batch}</td>
+                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc' }}>Course / Batch</th>
+                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>{report.profile.course || 'N/A'} ({report.profile.batch})</td>
+                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc' }}>Session Year</th>
+                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>2024-2025</td>
+                     </tr>
+                     <tr>
+                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc' }}>Guardian Name</th>
+                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>{report.profile.guardianName || 'N/A'}</td>
+                        <th style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', background: '#f8fafc' }}>Emergency Phone</th>
+                        <td style={{ padding: '10px', border: '1px solid black', fontSize: '12px', fontWeight: 'bold' }}>{report.profile.guardianPhone || report.profile.phone || 'N/A'}</td>
                      </tr>
                   </tbody>
                </table>

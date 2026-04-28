@@ -90,9 +90,11 @@ export function NexusUpcomingSessions({ sessions, isLoading }: NexusUpcomingSess
                 </div>
               </div>
 
-              <div className="h-8 w-8 rounded-lg bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
-                 <Video className="h-3.5 w-3.5 text-emerald-500" />
-              </div>
+              <Link href="/courses/live">
+                <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:bg-emerald-500/20 hover:scale-110">
+                   <Video className="h-3.5 w-3.5 text-emerald-500" />
+                </div>
+              </Link>
             </motion.div>
           ))
         )}

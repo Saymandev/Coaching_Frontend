@@ -28,7 +28,7 @@ export default function DoubtsPage() {
     replyDoubt, 
     resolveDoubt,
     updateStatus
-  } = useDoubts();
+  } = useDoubts({ search: searchTerm || undefined });
 
   const handleReply = (content: string) => {
     if (!selectedDoubt) return;
@@ -47,10 +47,7 @@ export default function DoubtsPage() {
     }
   };
 
-  const filteredData = (doubts || []).filter((d: Doubt) => 
-    d.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    d.description.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredData = doubts as Doubt[];
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -73,7 +70,7 @@ export default function DoubtsPage() {
            <Zap className="h-6 w-6 text-emerald-500" />
            <div className="flex flex-col">
               <span className="text-xs font-black italic text-emerald-500">BOUNTY TOTAL</span>
-              <span className="text-xl font-black text-white/80">{doubts.reduce((acc, d) => acc + (d.bountyXP || 0), 0)} XP</span>
+              <span className="text-xl font-black text-white/80">{(doubts || []).reduce((acc: number, d: any) => acc + (d.bountyXP || 0), 0)} XP</span>
            </div>
         </div>
       </div>

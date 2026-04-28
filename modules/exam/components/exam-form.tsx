@@ -97,6 +97,14 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       status: 'draft',
       negativeMarking: false,
       negativeMarkPerQuestion: 0,
+      isPracticeMode: false,
+      shuffleQuestions: true,
+      shuffleOptions: true,
+      questionsToShow: 0,
+      maxAttempts: 1,
+      subject: '',
+      paper: '',
+      chapters: [],
       questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5 }],
     },
   });
@@ -118,6 +126,14 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         status: initialData.status,
         negativeMarking: initialData.negativeMarking || false,
         negativeMarkPerQuestion: initialData.negativeMarkPerQuestion || 0,
+        isPracticeMode: initialData.isPracticeMode || false,
+        shuffleQuestions: initialData.shuffleQuestions ?? true,
+        shuffleOptions: initialData.shuffleOptions ?? true,
+        questionsToShow: initialData.questionsToShow ?? 0,
+        maxAttempts: initialData.maxAttempts ?? 1,
+        subject: initialData.subject || '',
+        paper: initialData.paper || '',
+        chapters: initialData.chapters || [],
         questions: initialData.questions,
       });
     } else if (open) {
@@ -131,6 +147,14 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         status: 'draft',
         negativeMarking: false,
         negativeMarkPerQuestion: 0,
+        isPracticeMode: false,
+        shuffleQuestions: true,
+        shuffleOptions: true,
+        questionsToShow: 0,
+        maxAttempts: 1,
+        subject: '',
+        paper: '',
+        chapters: [],
         questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5 }],
       });
     }
@@ -280,7 +304,25 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       />
                    </div>
 
-                   <div className="grid grid-cols-2 gap-4 mt-4 p-4 rounded-2xl bg-black/20 border border-white/5">
+                   <div className="grid grid-cols-3 gap-4 mt-4 p-4 rounded-2xl bg-black/20 border border-white/5">
+                      <FormField
+                        control={form.control}
+                        name="isPracticeMode"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Exam Mode</FormLabel>
+                            <Select onValueChange={(v) => field.onChange(v === 'true')} value={field.value ? 'true' : 'false'}>
+                              <SelectTrigger className="bg-black/40 h-10">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent className="bg-black border-white/10">
+                                <SelectItem value="false" className="text-[10px] font-black uppercase text-red-500">Competitive (Ranked)</SelectItem>
+                                <SelectItem value="true" className="text-[10px] font-black uppercase text-emerald-500">Practice (No Ranking)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
                       <FormField
                         control={form.control}
                         name="negativeMarking"
@@ -314,6 +356,143 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         />
                       )}
                    </div>
+
+                   <div className="grid grid-cols-2 gap-4 mt-4 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10">
+                      <FormField
+                        control={form.control}
+                        name="shuffleQuestions"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-amber-500/80">Shuffle Questions</FormLabel>
+                            <Select onValueChange={(v) => field.onChange(v === 'true')} value={field.value ? 'true' : 'false'}>
+                              <SelectTrigger className="bg-black/40 h-10 border-amber-500/20">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent className="bg-black border-white/10">
+                                <SelectItem value="true" className="text-[10px] font-black uppercase text-amber-500">Enabled (Randomized)</SelectItem>
+                                <SelectItem value="false" className="text-[10px] font-black uppercase">Disabled (Sequential)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="shuffleOptions"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-amber-500/80">Shuffle MCQ Options</FormLabel>
+                            <Select onValueChange={(v) => field.onChange(v === 'true')} value={field.value ? 'true' : 'false'}>
+                              <SelectTrigger className="bg-black/40 h-10 border-amber-500/20">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent className="bg-black border-white/10">
+                                <SelectItem value="true" className="text-[10px] font-black uppercase text-amber-500">Enabled (Anti-Cheat)</SelectItem>
+                                <SelectItem value="false" className="text-[10px] font-black uppercase">Disabled (Fixed Order)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                   </div>
+
+                   <div className="grid grid-cols-2 gap-4 mt-4 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10">
+                      <FormField
+                        control={form.control}
+                        name="questionsToShow"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-amber-500/80">Question Pool — Show Per Student</FormLabel>
+                            <FormControl>
+                              <div className="flex items-center gap-3">
+                                <Input 
+                                  type="number" 
+                                  {...field} 
+                                  onChange={e => field.onChange(Number(e.target.value))}
+                                  className="bg-black/40 h-10 border-amber-500/20 w-20" 
+                                />
+                                <span className="text-[8px] font-bold text-muted-foreground/50 uppercase tracking-widest italic">
+                                  {field.value === 0 
+                                    ? `All ${form.watch('questions')?.length || 0} shown` 
+                                    : `${field.value} / ${form.watch('questions')?.length || 0} random`
+                                  }
+                                </span>
+                              </div>
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="maxAttempts"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-amber-500/80">Max Attempts Per Student</FormLabel>
+                            <FormControl>
+                              <div className="flex items-center gap-3">
+                                <Input 
+                                  type="number" 
+                                  min={1}
+                                  {...field} 
+                                  onChange={e => field.onChange(Number(e.target.value))}
+                                  className="bg-black/40 h-10 border-amber-500/20 w-20" 
+                                />
+                                <span className="text-[8px] font-bold text-muted-foreground/50 uppercase tracking-widest italic">
+                                  {field.value === 1 ? 'Single attempt (strict)' : `${field.value} attempts allowed`}
+                                </span>
+                              </div>
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                   </div>
+
+                   <div className="grid grid-cols-3 gap-4 mt-4 p-4 rounded-2xl bg-blue-500/5 border border-blue-500/10">
+                      <FormField
+                        control={form.control}
+                        name="subject"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/80">Subject Category</FormLabel>
+                            <FormControl>
+                              <Input placeholder="E.g. Physics" {...field} className="bg-black/40 h-10 border-blue-500/20" />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="paper"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/80">Paper</FormLabel>
+                            <FormControl>
+                              <Input placeholder="E.g. 1st Paper" {...field} className="bg-black/40 h-10 border-blue-500/20" />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="chapters"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/80">Chapters (Comma Separated)</FormLabel>
+                            <FormControl>
+                              <Input 
+                                placeholder="E.g. Vector, Dynamics" 
+                                value={field.value?.join(', ') || ''}
+                                onChange={e => {
+                                  const val = e.target.value;
+                                  field.onChange(val ? val.split(',').map(s => s.trim()) : []);
+                                }}
+                                className="bg-black/40 h-10 border-blue-500/20" 
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                   </div>
                 </div>
               </div>
 
@@ -345,7 +524,11 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     <Button 
                       type="button" 
                       variant="outline" 
-                      onClick={() => append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5 })}
+                      onClick={() => {
+                        const currentQuestions = form.getValues('questions') || [];
+                        const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
+                        append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks });
+                      }}
                       className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                     >
                       <Plus className="h-4 w-4" /> Add Vector

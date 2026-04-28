@@ -12,17 +12,30 @@ import {
   Zap, 
   History,
   AlertCircle,
-  Play
+  Play,
+  Calendar
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { BookOpen, LayoutGrid, Search } from 'lucide-react';
 
 export default function StudentExamsPage() {
   const [page, setPage] = useState(1);
-  const { exams, pagination, startExam, isLoading: isExamsLoading } = useExams({ page, limit: 12 });
+  const [subject, setSubject] = useState<string>('all');
+  const [paper, setPaper] = useState<string>('all');
+  const [search, setSearch] = useState<string>('');
+
+  const { exams, pagination, startExam, isLoading: isExamsLoading } = useExams({ 
+    page, 
+    limit: 12,
+    subject: subject !== 'all' ? subject : undefined,
+    paper: paper !== 'all' ? paper : undefined,
+    search: search ? search : undefined,
+  });
   const { results, isLoading: isResultsLoading } = useResults();
   const { enrollments } = useLearnerNexus();
   const router = useRouter();
@@ -39,6 +52,38 @@ export default function StudentExamsPage() {
         router.push(`/courses/exams/${data.attemptId}`);
       }
     });
+  };
+
+  const studentFilterFields: FilterField[] = [
+    {
+      id: 'subject',
+      label: 'Subject',
+      type: 'select',
+      icon: BookOpen,
+      options: [
+        { label: 'Physics', value: 'Physics' },
+        { label: 'Chemistry', value: 'Chemistry' },
+        { label: 'Higher Math', value: 'Higher Math' },
+        { label: 'Biology', value: 'Biology' },
+      ]
+    },
+    {
+      id: 'paper',
+      label: 'Paper',
+      type: 'select',
+      icon: LayoutGrid,
+      options: [
+        { label: '1st Paper', value: '1st Paper' },
+        { label: '2nd Paper', value: '2nd Paper' },
+      ]
+    }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearch(newFilters.search);
+    if (newFilters.subject !== undefined) setSubject(newFilters.subject);
+    if (newFilters.paper !== undefined) setPaper(newFilters.paper);
+    setPage(1);
   };
 
   if (isLoading) {
@@ -67,18 +112,44 @@ export default function StudentExamsPage() {
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60 italic">Scholarly Verification & Tactical Assessments</p>
          </div>
 
-         <div className="flex items-center gap-4 bg-white/[0.02] border border-white/5 p-4 rounded-2xl">
-            <div className="flex flex-col">
-               <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Engagement Rate</span>
-               <span className="text-lg font-black text-white italic">{(pastExams.length / (exams.length || 1) * 100).toFixed(0)}%</span>
+         <div className="flex flex-col md:flex-row items-end md:items-center gap-4">
+            <div className="flex items-center gap-4 bg-white/[0.02] border border-white/5 p-4 rounded-2xl">
+               <div className="flex flex-col">
+                  <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Engagement Rate</span>
+                  <span className="text-lg font-black text-white italic">{(pastExams.length / (exams.length || 1) * 100).toFixed(0)}%</span>
+               </div>
+               <div className="h-8 w-px bg-white/5" />
+               <div className="flex flex-col">
+                  <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Active Cycles</span>
+                  <span className="text-lg font-black text-emerald-500 italic">{activeExams.length}</span>
+               </div>
             </div>
-            <div className="h-8 w-px bg-white/5" />
-            <div className="flex flex-col">
-               <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Active Cycles</span>
-               <span className="text-lg font-black text-emerald-500 italic">{activeExams.length}</span>
-            </div>
+
+            <Button
+               variant="outline"
+               onClick={() => router.push('/courses/exams/routine')}
+               className="h-16 px-6 rounded-2xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-3"
+            >
+               <Calendar className="h-5 w-5" />
+               <div className="flex flex-col items-start">
+                  <span className="text-[11px] font-black uppercase tracking-widest leading-none">Routine & Admit</span>
+                  <span className="text-[8px] font-bold text-blue-500/60 uppercase tracking-[0.2em] mt-1">Download Print Copy</span>
+               </div>
+            </Button>
          </div>
       </header>
+
+      {/* Control Strip */}
+      <MatrixFilter 
+        fields={studentFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: search,
+          subject: subject,
+          paper: paper
+        }}
+        placeholder="SCAN ASSESSMENTS..."
+      />
 
       {/* 1. High Stakes - Active Evaluations */}
       {activeExams.length > 0 && (
@@ -98,9 +169,16 @@ export default function StudentExamsPage() {
                             <h3 className="text-xl font-black uppercase italic tracking-tighter text-white group-hover:text-emerald-400 transition-colors leading-tight">
                                {exam.title}
                             </h3>
-                            <Badge variant="outline" className="bg-emerald-500/10 border-emerald-500/20 text-emerald-500 text-[8px] font-black uppercase tracking-widest">
-                                BATCH: {exam.batch?.name}
-                            </Badge>
+                             <div className="flex gap-2">
+                               <Badge variant="outline" className="bg-emerald-500/10 border-emerald-500/20 text-emerald-500 text-[8px] font-black uppercase tracking-widest">
+                                   BATCH: {exam.batch?.name}
+                               </Badge>
+                               {exam.isPracticeMode && (
+                                 <Badge variant="outline" className="bg-blue-500/10 border-blue-500/20 text-blue-500 text-[8px] font-black uppercase tracking-widest">
+                                     PRACTICE MODE
+                                 </Badge>
+                               )}
+                             </div>
                          </div>
                          <div className="p-3 bg-emerald-500 rounded-2xl shadow-lg shadow-emerald-500/20 group-hover:rotate-12 transition-all">
                             <Play className="h-4 w-4 text-black fill-black" />
@@ -191,6 +269,9 @@ export default function StudentExamsPage() {
                               </span>
                               {isGraded && (
                                 <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-black px-1.5 h-4">GRADED</Badge>
+                              )}
+                              {exam.isPracticeMode && (
+                                <Badge className="bg-blue-500/10 text-blue-500 border-none text-[8px] font-black px-1.5 h-4">PRACTICE</Badge>
                               )}
                             </div>
                          </div>

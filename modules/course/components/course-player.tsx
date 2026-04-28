@@ -951,7 +951,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                   </div>
 
                   <div className="space-y-4 max-h-[600px] overflow-y-auto custom-scrollbar-emerald pr-2">
-                     {doubts.map((doubt: any) => (
+                     {doubts.slice(0, 5).map((doubt: any) => (
                         <div key={doubt._id} className="p-6 rounded-[1.5rem] bg-white/[0.02] border border-white/5 hover:border-emerald-500/10 transition-all space-y-4">
                            <div className="flex items-start justify-between">
                               <div className="flex items-center gap-3">
@@ -983,6 +983,14 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                            </div>
                         </div>
                      ))}
+
+                     {doubts.length > 5 && (
+                        <a href="/courses/doubts" className="block p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 text-center hover:bg-emerald-500/10 transition-all group">
+                           <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500 group-hover:tracking-[0.3em] transition-all">
+                              View All {doubts.length} Doubts →
+                           </span>
+                        </a>
+                     )}
 
                      {doubts.length === 0 && (
                         <div className="h-[400px] rounded-[2.5rem] bg-white/[0.02] border border-white/5 border-dashed flex flex-col items-center justify-center gap-6">
