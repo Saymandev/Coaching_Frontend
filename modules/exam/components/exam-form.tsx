@@ -162,7 +162,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[900px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="sm:max-w-[900px] lg:max-w-[1100px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-emerald-500 mb-2">
             <FileQuestion className="h-5 w-5" />
@@ -183,7 +183,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               onSubmit({ ...data, totalMarks } as any);
             })} className="space-y-8 pt-4">
               {/* Metadata Cluster */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 rounded-3xl border border-white/5 bg-white/[0.02]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 rounded-3xl border border-white/5 bg-white/[0.02]">
                 <div className="space-y-4">
                   <FormField
                     control={form.control}
@@ -205,7 +205,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       name="course"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground text-center block">Curriculum</FormLabel>
+                          <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Curriculum</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                             <SelectTrigger className="bg-black/40">
                               <SelectValue placeholder="Select..." />
@@ -224,7 +224,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       name="batch"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground text-center block">Cohort</FormLabel>
+                          <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Cohort</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                             <SelectTrigger className="bg-black/40">
                               <SelectValue placeholder="Select..." />
@@ -303,8 +303,11 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         )}
                       />
                    </div>
+                </div>
+              </div>
 
-                   <div className="grid grid-cols-3 gap-4 mt-4 p-4 rounded-2xl bg-black/20 border border-white/5">
+              {/* Configuration Sections — Full Width */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-black/20 border border-white/5">
                       <FormField
                         control={form.control}
                         name="isPracticeMode"
@@ -447,7 +450,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       />
                    </div>
 
-                   <div className="grid grid-cols-3 gap-4 mt-4 p-4 rounded-2xl bg-blue-500/5 border border-blue-500/10">
+                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 p-4 rounded-2xl bg-blue-500/5 border border-blue-500/10">
                       <FormField
                         control={form.control}
                         name="subject"
@@ -493,8 +496,6 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         )}
                       />
                    </div>
-                </div>
-              </div>
 
               {/* Question Matrix Sector */}
               <div className="space-y-6">

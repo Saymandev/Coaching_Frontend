@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useExams } from '@/hooks/api/use-exams';
 import { 
@@ -66,6 +66,7 @@ export default function ExamCockpitPage() {
   // 3. Proctoring & Security HUD
   const [showViolationWarning, setShowViolationWarning] = useState(false);
   const [violationCount, setViolationCount] = useState(0);
+  const [isFullscreenReady, setIsFullscreenReady] = useState(false);
   const MAX_VIOLATIONS = 3;
 
   // Sync violation count from backend on load
@@ -76,21 +77,32 @@ export default function ExamCockpitPage() {
   }, [attempt]);
 
   // Core violation handler
+  const fullscreenEnterTime = useRef<number>(0);
+
   const triggerViolation = useCallback(() => {
-    if (!attempt || attempt.isCompleted) return;
+    if (!attempt || attempt.isCompleted || !isFullscreenReady) return;
+    if (Date.now() - fullscreenEnterTime.current < 2000) return; // 2s grace period for browser transition
     
     setViolationCount(prev => {
       const newCount = prev + 1;
-      if (newCount >= MAX_VIOLATIONS) {
-        // Three-strike auto-submit
-        handleFinalSubmission();
-      } else {
+      if (newCount < MAX_VIOLATIONS) {
         setShowViolationWarning(true);
       }
       return newCount;
     });
-    reportViolation.mutate(attemptId as string);
-  }, [attempt, attemptId, reportViolation]);
+    reportViolation.mutate({ attemptId: attemptId as string, payload: { answers } }, {
+      onSuccess: (data) => {
+        if (data.terminated && data.resultId) {
+          // Exit fullscreen before navigating away
+          if (document.fullscreenElement) {
+            document.exitFullscreen?.().catch(() => {});
+          }
+          router.push(`/courses/exams/result/${data.resultId}`);
+        }
+      }
+    });
+  }, [attempt, attemptId, reportViolation, isFullscreenReady, router, answers]);
+
 
   useEffect(() => {
     // Tab switch / focus loss detection
@@ -138,10 +150,7 @@ export default function ExamCockpitPage() {
     document.addEventListener('keydown', preventKeyboardShortcuts);
     document.addEventListener('fullscreenchange', handleFullscreenChange);
 
-    // Request fullscreen on mount
-    if (attempt && !attempt.isCompleted) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    }
+    // Fullscreen is now handled by the fullscreen gate overlay (user gesture required)
 
     return () => {
       window.removeEventListener('visibilitychange', handleVisibilityChange);
@@ -157,7 +166,7 @@ export default function ExamCockpitPage() {
         document.exitFullscreen?.().catch(() => {});
       }
     };
-  }, [attemptId, attempt, triggerViolation]);
+  }, [attemptId, attempt, triggerViolation, isFullscreenReady]);
 
   // 4. Tactical Timer Controller
   useEffect(() => {
@@ -204,18 +213,7 @@ export default function ExamCockpitPage() {
   const handleFinalSubmission = () => {
     if (!attempt) return;
     const submissionAnswers = Object.entries(answers).map(([id, val]) => {
-      const question = attempt.exam.questions.find((q: any) => q._id?.toString() === id || q.id === id);
-      // If it's an MCQ index (stored as 'idx:0'), convert back to value
-      let finalValue = val;
-      if (val.startsWith('idx:')) {
-         const idx = parseInt(val.split(':')[1]);
-         finalValue = String.fromCharCode(65 + idx);
-      }
-      
-      return {
-        questionId: id,
-        selectedValue: finalValue
-      };
+      return { questionId: id, selectedValue: val };
     });
 
     submitExam.mutate({
@@ -224,6 +222,10 @@ export default function ExamCockpitPage() {
       answers: submissionAnswers
     }, {
       onSuccess: (data) => {
+        // Exit fullscreen before navigating away
+        if (document.fullscreenElement) {
+          document.exitFullscreen?.().catch(() => {});
+        }
         router.push(`/courses/exams/result/${data._id}`);
       }
     });
@@ -253,6 +255,52 @@ export default function ExamCockpitPage() {
     const secs = seconds % 60;
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
+
+  // Fullscreen Gate: Require user click to enter fullscreen (browser policy)
+  if (!isFullscreenReady && !attempt.isCompleted) {
+    return (
+      <div className="min-h-screen bg-black flex flex-col items-center justify-center text-center p-8">
+        <div className="space-y-8 max-w-md">
+          <div className="mx-auto w-20 h-20 rounded-full bg-red-500/10 border-2 border-red-500/30 flex items-center justify-center animate-pulse">
+            <ShieldAlert className="h-10 w-10 text-red-500" />
+          </div>
+          <div className="space-y-3">
+            <h2 className="text-3xl font-black uppercase italic tracking-tighter text-white">Examination Protocol</h2>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 leading-relaxed">
+              This exam requires fullscreen mode for integrity monitoring.<br/>
+              Copy, paste, and keyboard shortcuts will be disabled.<br/>
+              Tab switching will trigger violation warnings.
+            </p>
+          </div>
+          <div className="space-y-3 text-left bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-red-400">
+              <span className="w-2 h-2 rounded-full bg-red-500"></span> Fullscreen Mode Required
+            </div>
+            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-amber-400">
+              <span className="w-2 h-2 rounded-full bg-amber-500"></span> 3-Strike Policy Active
+            </div>
+            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-emerald-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Auto-Save Every 60s
+            </div>
+          </div>
+          <button
+            onClick={() => {
+              fullscreenEnterTime.current = Date.now();
+              document.documentElement.requestFullscreen?.()
+                .then(() => setIsFullscreenReady(true))
+                .catch(() => setIsFullscreenReady(true)); // Allow even if fullscreen fails (mobile/unsupported)
+            }}
+            className="w-full py-4 px-8 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-2xl shadow-red-500/20 hover:shadow-red-500/40"
+          >
+            ⚡ Enter Examination Mode
+          </button>
+          <p className="text-[8px] font-bold text-white/20 uppercase tracking-widest">
+            Time: {attempt.exam.durationMinutes} Minutes • Questions: {attempt.exam.questions.length}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-red-500/30 overflow-hidden flex flex-col font-sans select-none" style={{ userSelect: 'none', WebkitUserSelect: 'none' }}>
@@ -391,10 +439,10 @@ export default function ExamCockpitPage() {
                         {(currentQuestion?.type === 'mcq' || currentQuestion?.type === 'true_false') && currentQuestion?.options.map((option: string, idx: number) => (
                           <div 
                             key={`${currentQuestion._id}-${idx}`}
-                            onClick={() => handleSelectAnswer(currentQuestion._id, `idx:${idx}`)}
+                            onClick={() => handleSelectAnswer(currentQuestion._id, option)}
                             className={cn(
                               "group relative p-6 rounded-[2rem] border transition-all cursor-pointer overflow-hidden",
-                              answers[currentQuestion._id] === `idx:${idx}` 
+                              answers[currentQuestion._id] === option
                                 ? "bg-red-600/10 border-red-600/50 shadow-2xl shadow-red-600/10" 
                                 : "bg-white/5 border-white/5 hover:bg-white/[0.08] hover:border-white/10"
                             )}
@@ -402,7 +450,7 @@ export default function ExamCockpitPage() {
                              <div className="flex items-center gap-4 md:gap-6 relative z-10">
                                 <div className={cn(
                                    "h-8 w-8 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[10px] md:text-xs transition-all shrink-0",
-                                   answers[currentQuestion._id] === `idx:${idx}` 
+                                   answers[currentQuestion._id] === option 
                                      ? "bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)]" 
                                      : "border-white/10 text-white/20 group-hover:border-white/30"
                                 )}>
@@ -410,7 +458,7 @@ export default function ExamCockpitPage() {
                                 </div>
                                 <span className={cn(
                                    "text-xs md:text-sm font-bold uppercase tracking-wider md:tracking-widest transition-all",
-                                   answers[currentQuestion._id] === `idx:${idx}` ? "text-white" : "text-white/60 group-hover:text-white/80"
+                                   answers[currentQuestion._id] === option ? "text-white" : "text-white/60 group-hover:text-white/80"
                                 )}>
                                    {option}
                                 </span>
@@ -522,10 +570,10 @@ export default function ExamCockpitPage() {
                   </div>
                   <div className="flex items-center justify-between">
                      <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground">Violations</span>
-                     <span className="text-[10px] font-black text-red-500">{attempt.violations || 0}/3</span>
+                     <span className="text-[10px] font-black text-red-500">{violationCount}/3</span>
                   </div>
                   <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
-                     <div className="h-full bg-red-500 transition-all duration-500" style={{ width: `${((attempt.violations || 0) / 3) * 100}%` }} />
+                     <div className="h-full bg-red-500 transition-all duration-500" style={{ width: `${(violationCount / 3) * 100}%` }} />
                   </div>
                </div>
 

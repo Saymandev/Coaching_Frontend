@@ -48,8 +48,8 @@ export const ExamService = {
     return data;
   },
 
-  reportViolation: async (attemptId: string) => {
-    const { data } = await api.post<any>(`/exam/attempt/${attemptId}/violation`);
+  reportViolation: async (attemptId: string, payload?: { answers: any }) => {
+    const { data } = await api.post<any>(`/exam/attempt/${attemptId}/violation`, payload || {});
     return data;
   }
 };

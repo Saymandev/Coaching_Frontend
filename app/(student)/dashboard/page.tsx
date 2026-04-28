@@ -197,9 +197,9 @@ export default function StudentDashboard() {
                           <div className="space-y-2">
                              <div className="flex items-center justify-between text-[9px] font-black tracking-widest uppercase">
                                 <span className="text-muted-foreground/30">Curriculum Sync</span>
-                                <span className="text-emerald-500">{enrollment.progressPercentage}%</span>
+                                <span className="text-emerald-500">{Math.min(100, enrollment.progressPercentage || 0)}%</span>
                              </div>
-                             <Progress value={enrollment.progressPercentage} className="h-1 bg-white/5" />
+                             <Progress value={Math.min(100, enrollment.progressPercentage || 0)} className="h-1 bg-white/5" />
                           </div>
                        </div>
                     </Link>
@@ -261,7 +261,7 @@ export default function StudentDashboard() {
              onLaunch={(examId) => {
                startExam.mutate(examId, {
                  onSuccess: (data) => {
-                   router.push(`/courses/exam/${data.attemptId}`);
+                   router.push(`/courses/exams/${data.attemptId}`);
                  }
                });
              }}

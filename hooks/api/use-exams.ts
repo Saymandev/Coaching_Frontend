@@ -115,7 +115,7 @@ export const useExams = (params?: any) => {
   });
 
   const reportViolation = useMutation({
-    mutationFn: (attemptId: string) => ExamService.reportViolation(attemptId),
+    mutationFn: ({ attemptId, payload }: { attemptId: string; payload?: { answers: any } }) => ExamService.reportViolation(attemptId, payload),
     onSuccess: (data) => {
       if (data.terminated) {
          toast({
