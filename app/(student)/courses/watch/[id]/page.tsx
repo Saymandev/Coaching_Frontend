@@ -6,9 +6,12 @@ import { CoursePlayer } from '@/modules/course/components/course-player';
 import { useCourses } from '@/hooks/api/use-courses';
 import { Loader2 } from 'lucide-react';
 
+import { useAuthStore } from '@/store/use-auth-store';
+
 function WatchCourseContent() {
   const params = useParams();
   const courseId = params.id as string;
+  const { user } = useAuthStore();
   
   // We can fetch basic course info for the title
   // and curriculum is handled inside the player
@@ -24,10 +27,15 @@ function WatchCourseContent() {
     );
   }
 
+  let backUrl = '/courses';
+  if (user?.role === 'admin') backUrl = '/admin/courses';
+  else if (user?.role === 'teacher') backUrl = '/teacher/courses';
+
   return (
     <CoursePlayer 
       courseId={courseId} 
       courseTitle={course?.title || 'Tactical Module'} 
+      backUrl={backUrl}
     />
   );
 }

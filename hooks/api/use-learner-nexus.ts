@@ -19,7 +19,9 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
     enabled: !!user && !isAdmin,
   });
 
-  const myEnrollment = courseId ? enrollmentsQuery.data?.find((e: any) => {
+  const enrollmentsList = Array.isArray(enrollmentsQuery.data) ? enrollmentsQuery.data : (enrollmentsQuery.data?.data ?? EMPTY_ARRAY);
+
+  const myEnrollment = courseId ? enrollmentsList.find((e: any) => {
     const eCourseId = e.course?._id || e.batch?.course?._id || e.batch?.course;
     return String(eCourseId) === String(courseId);
   }) : null;
@@ -120,7 +122,7 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
   });
 
   return {
-    enrollments: enrollmentsQuery.data ?? EMPTY_ARRAY,
+    enrollments: enrollmentsList,
     enrollment: myEnrollment,
     doubts: doubtsQuery.data ?? EMPTY_ARRAY,
     assignments: [

@@ -217,9 +217,14 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
 
   const togglePlay = () => {
     if (videoRef.current) {
-      if (isPlaying) videoRef.current.pause();
-      else videoRef.current.play();
-      setIsPlaying(!isPlaying);
+      if (isPlaying) {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        videoRef.current.play()
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      }
     }
   };
 
@@ -240,14 +245,22 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
     }
   }, [streamContentId]);
 
-  // Auto-play when lesson changes
+  // Auto-play when lesson changes — wait for source to be loadable
   useEffect(() => {
-    if (activeLesson && videoRef.current && streamUrl) {
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
-      }
-    }
+    const video = videoRef.current;
+    if (!activeLesson || !video || !streamUrl) return;
+
+    // Force reload the source when URL changes
+    video.load();
+
+    const handleCanPlay = () => {
+      video.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    };
+
+    video.addEventListener('canplay', handleCanPlay, { once: true });
+    return () => video.removeEventListener('canplay', handleCanPlay);
   }, [activeLesson, streamUrl]);
 
   const handleTimeUpdate = () => {
@@ -711,7 +724,6 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                       onPause={() => setIsPlaying(false)}
                       onClick={togglePlay}
                       playsInline
-                      crossOrigin="anonymous"
                       disablePictureInPicture
                       controlsList="nodownload"
                     />
