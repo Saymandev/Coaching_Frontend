@@ -16,6 +16,7 @@ export interface Content {
   title: string;
   type: 'video' | 'text' | 'pdf' | 'quiz' | 'html';
   url?: string;
+  streamId?: string; // Secure video stream reference (replaces url for video content)
   body?: string;
   duration?: number;
   order: number;

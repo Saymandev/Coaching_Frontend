@@ -33,7 +33,7 @@ import { MatrixFilter, FilterField } from '@/components/admin/matrix-filter';
 export default function AuditLogsPage() {
   const [filters, setFilters] = useState({
     page: 1,
-    limit: 50,
+    limit: 20,
     action: '',
     resource: '',
     startDate: '',
@@ -51,7 +51,11 @@ export default function AuditLogsPage() {
   };
 
   const handleFilterChange = (key: string, value: any) => {
-    setFilters(prev => ({ ...prev, [key]: value, page: 1 }));
+    setFilters(prev => ({ 
+      ...prev, 
+      [key]: value, 
+      ...(key !== 'page' && { page: 1 }) 
+    }));
   };
 
   const handleClearFilters = () => {

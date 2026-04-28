@@ -1,11 +1,12 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useParams } from 'next/navigation';
 import { CoursePlayer } from '@/modules/course/components/course-player';
 import { useCourses } from '@/hooks/api/use-courses';
 import { Loader2 } from 'lucide-react';
 
-export default function WatchCoursePage() {
+function WatchCourseContent() {
   const params = useParams();
   const courseId = params.id as string;
   
@@ -28,5 +29,18 @@ export default function WatchCoursePage() {
       courseId={courseId} 
       courseTitle={course?.title || 'Tactical Module'} 
     />
+  );
+}
+
+export default function WatchCoursePage() {
+  return (
+    <Suspense fallback={
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-black gap-4">
+        <Loader2 className="h-8 w-8 text-emerald-500 animate-spin" />
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500/40 italic">Initializing Secure Player...</p>
+      </div>
+    }>
+      <WatchCourseContent />
+    </Suspense>
   );
 }

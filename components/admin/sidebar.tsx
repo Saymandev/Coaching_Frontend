@@ -8,10 +8,17 @@ import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, LogOut, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/hooks/api/use-auth';
+import { useSettings } from '@/hooks/api/use-settings';
 
 export const Sidebar = () => {
   const pathname = usePathname();
   const { isSidebarOpen, toggleSidebar } = useUIStore();
+  const { logout, isLoggingOut } = useAuth();
+  const { settings } = useSettings();
+
+  const brandNameSetting = settings?.find((s: any) => s.key === 'INSTITUTION_NAME');
+  const brandName = brandNameSetting?.value || 'Institutional';
 
   return (
     <motion.aside
@@ -39,10 +46,10 @@ export const Sidebar = () => {
               exit={{ opacity: 0, x: -20 }}
               className="flex items-center gap-2"
             >
-              <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center shrink-0">
                 <ShieldCheck className="text-black h-5 w-5" />
               </div>
-              <span className="text-lg font-black tracking-tighter uppercase italic">Institutional</span>
+              <span className="text-lg font-black tracking-tighter uppercase italic truncate">{brandName}</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -81,9 +88,14 @@ export const Sidebar = () => {
 
       {/* Footer Actions */}
       <div className="p-4 border-t border-white/5">
-        <Button variant="ghost" className={cn("w-full justify-start gap-4 h-12 rounded-xl text-red-500 hover:text-red-400 hover:bg-red-500/5", !isSidebarOpen && "justify-center px-0")}>
-           <LogOut className="h-5 w-5" />
-           {isSidebarOpen && <span className="text-xs font-bold uppercase tracking-widest">Terminate Session</span>}
+        <Button 
+          variant="ghost" 
+          onClick={() => logout()}
+          disabled={isLoggingOut}
+          className={cn("w-full justify-start gap-4 h-12 rounded-xl text-red-500 hover:text-red-400 hover:bg-red-500/5", !isSidebarOpen && "justify-center px-0")}
+        >
+           <LogOut className="h-5 w-5 shrink-0" />
+           {isSidebarOpen && <span className="text-xs font-bold uppercase tracking-widest">{isLoggingOut ? 'Terminating...' : 'Terminate Session'}</span>}
         </Button>
       </div>
     </motion.aside>

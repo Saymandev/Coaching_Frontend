@@ -124,10 +124,10 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
     enrollment: myEnrollment,
     doubts: doubtsQuery.data ?? EMPTY_ARRAY,
     assignments: [
-        ...(lessonAssignmentsQuery.data ?? []),
-        ...(batchAssignmentsQuery.data ?? [])
+        ...(Array.isArray(lessonAssignmentsQuery.data) ? lessonAssignmentsQuery.data : lessonAssignmentsQuery.data?.data ?? []),
+        ...(Array.isArray(batchAssignmentsQuery.data) ? batchAssignmentsQuery.data : batchAssignmentsQuery.data?.data ?? [])
     ].filter((v, i, a) => a.findIndex(t => t._id === v._id) === i),
-    resources: resourcesQuery.data ?? EMPTY_ARRAY,
+    resources: Array.isArray(resourcesQuery.data) ? resourcesQuery.data : resourcesQuery.data?.data ?? EMPTY_ARRAY,
     isFinalizing: finalizeLesson.isPending,
     isCreatingDoubt: createDoubt.isPending,
     isSubmittingAssignment: submitAssignment.isPending,

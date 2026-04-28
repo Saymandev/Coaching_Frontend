@@ -1,5 +1,7 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+
 import { useAnalytics } from '@/hooks/api/use-analytics';
 import { 
   Users, 
@@ -24,34 +26,31 @@ import {
 import { cn } from '@/lib/utils';
 
 export default function DashboardPage() {
+  const router = useRouter();
   const { stats, revenueTrends, isLoading } = useAnalytics();
 
   const metrics = [
     {
       name: 'Collective Revenue',
       value: stats ? `৳${stats.revenue.toLocaleString()}` : '৳0',
-      change: '+12.5%',
       icon: CreditCard,
       color: 'emerald'
     },
     {
       name: 'Total Enrollments',
       value: stats?.enrollments || '0',
-      change: '+4.2%',
       icon: Users,
       color: 'blue'
     },
     {
       name: 'Active Assessments',
       value: stats?.examsCount || '0',
-      change: '+2',
       icon: BookOpen,
       color: 'purple'
     },
     {
       name: 'Unresolved Doubts',
       value: stats?.pendingDoubts || '0',
-      change: '-5',
       icon: HelpCircle,
       color: 'orange'
     }
@@ -95,10 +94,6 @@ export default function DashboardPage() {
               <div className="flex justify-between items-start mb-4 md:mb-6 relative z-10">
                  <div className="p-2.5 md:p-3 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 group-hover:border-emerald-500/20 transition-colors">
                     <metric.icon className="h-4 w-4 md:h-5 md:w-5 text-emerald-500" />
-                 </div>
-                 <div className="flex items-center gap-1 text-[8px] md:text-[10px] font-black text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                    <TrendingUp className="h-3 w-3" />
-                    {metric.change}
                  </div>
               </div>
 
@@ -184,7 +179,10 @@ export default function DashboardPage() {
                </p>
             </div>
 
-            <button className="w-full h-12 md:h-14 bg-black rounded-xl md:rounded-2xl text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] text-white hover:bg-white hover:text-black transition-all shadow-xl relative z-10 mt-6 md:mt-8">
+            <button 
+              onClick={() => router.push('/admin/analytics')}
+              className="w-full h-12 md:h-14 bg-black rounded-xl md:rounded-2xl text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] text-white hover:bg-white hover:text-black transition-all shadow-xl relative z-10 mt-6 md:mt-8"
+            >
                Launch Intelligence Sector
             </button>
          </div>

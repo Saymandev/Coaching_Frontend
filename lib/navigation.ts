@@ -16,7 +16,9 @@ import {
   LayoutDashboard,
   CalendarDays,
   Gamepad2,
-  TableProperties
+  TableProperties,
+  Activity,
+  ShieldAlert
 } from 'lucide-react';
 
 export const navigationItems = [
@@ -69,6 +71,8 @@ export const navigationItems = [
   {
     name: 'System',
     items: [
+      { name: 'Active Sessions', href: '/admin/sessions', icon: Activity },
+      { name: 'Audit Logs', href: '/admin/audit-logs', icon: ShieldAlert },
       { name: 'Branding', href: '/admin/branding', icon: Layers },
       { name: 'Settings', href: '/admin/settings', icon: Settings },
     ],

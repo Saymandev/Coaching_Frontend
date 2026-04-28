@@ -49,6 +49,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
   const { data: curriculum, isLoading } = useCurriculum(courseId);
   const [activeLesson, setActiveLessonState] = useState<Lesson | null>(null);
   const primaryVideo = activeLesson?.content?.find((c: any) => c.type === 'video');
+  const streamContentId = primaryVideo?.streamId || primaryVideo?._id;
   
   const handleBack = () => {
     router.push(backUrl);
@@ -222,43 +223,32 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
     }
   };
 
-  const [blobUrl, setBlobUrl] = useState<string | null>(null);
+  const [streamUrl, setStreamUrl] = useState<string | null>(null);
 
-  // Ghost Protocol: Blob URL Masking Handshake
+  // Secure Stream: Build authenticated proxy URL
   useEffect(() => {
-    if (primaryVideo?.url) {
-      // Direct assignment as initial state to prevent black screen
-      setBlobUrl(primaryVideo.url);
-      
-      // Attempt masking protocol in background
-      fetch(primaryVideo.url, { mode: 'cors' })
-        .then(res => {
-          if (!res.ok) throw new Error('Network response not ok');
-          return res.blob();
-        })
-        .then(blob => {
-          const url = URL.createObjectURL(blob);
-          setBlobUrl(url);
-        })
-        .catch(err => {
-          console.warn('[Iron-Matrix] Masking protocol bypassed:', err.message);
-          // Already set to primaryVideo.url above
-        });
+    if (streamContentId) {
+      const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : null;
+      if (token) {
+        const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
+        setStreamUrl(`${baseUrl}/content/stream/${streamContentId}?token=${token}`);
+      } else {
+        setStreamUrl(null);
+      }
+    } else {
+      setStreamUrl(null);
     }
-    return () => {
-      if (blobUrl && blobUrl.startsWith('blob:')) URL.revokeObjectURL(blobUrl);
-    };
-  }, [primaryVideo?.url]);
+  }, [streamContentId]);
 
   // Auto-play when lesson changes
   useEffect(() => {
-    if (activeLesson && videoRef.current && blobUrl) {
+    if (activeLesson && videoRef.current && streamUrl) {
       const playPromise = videoRef.current.play();
       if (playPromise !== undefined) {
         playPromise.then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
       }
     }
-  }, [activeLesson, blobUrl]);
+  }, [activeLesson, streamUrl]);
 
   const handleTimeUpdate = () => {
     if (videoRef.current) {
@@ -667,6 +657,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                   "w-full aspect-video bg-[#0a0a0a] group relative overflow-hidden transition-all duration-700",
                   isTheatreMode ? "rounded-none" : "rounded-none md:rounded-[2.5rem] shadow-2xl border-b md:border border-white/10"
                 )}
+                style={{ userSelect: 'none', WebkitTouchCallout: 'none' } as any}
               >
                 {/* Cinematic Frame Glow */}
                 <div className="absolute inset-0 pointer-events-none z-10 border-[1px] border-emerald-500/10 rounded-inherit" />
@@ -685,7 +676,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                   </Button>
                 </div>
 
-                {primaryVideo?.url ? (
+                {streamContentId ? (
                   <div 
                     onContextMenu={(e) => e.preventDefault()}
                     className="relative w-full h-full group/player overflow-hidden"
@@ -695,20 +686,20 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                        <div className="w-full h-full bg-[repeating-linear-gradient(45deg,#000,#000_1px,transparent_1px,transparent_2px)] animate-pulse" />
                     </div>
 
-                    {!blobUrl && (
+                    {!streamUrl && (
                       <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#050505] gap-4">
                         <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
-                        <p className="text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/40">Encrypting Stream Matrix...</p>
+                        <p className="text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/40">Initializing Secure Stream...</p>
                       </div>
                     )}
 
                     <video
                       ref={videoRef}
-                      src={blobUrl || undefined}
+                      src={streamUrl || undefined}
                       className={cn(
                         "w-full h-full object-contain transition-all duration-500",
                         isSecurityBreached ? "blur-3xl grayscale scale-110" : "",
-                        !blobUrl ? "opacity-0" : "opacity-100"
+                        !streamUrl ? "opacity-0" : "opacity-100"
                       )}
                       onTimeUpdate={handleTimeUpdate}
                       onLoadedMetadata={handleLoadedMetadata}
