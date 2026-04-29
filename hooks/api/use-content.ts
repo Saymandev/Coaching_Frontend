@@ -18,8 +18,8 @@ export const useContent = (params?: {
     queryFn: () => {
       // Use the global resource endpoint which supports full filtering and pagination
       const queryParams: any = { ...params };
-      if (params?.batchId) queryParams.batch = params.batchId;
-      if (params?.courseId) queryParams.course = params.courseId;
+      if (params?.batchId) queryParams.batchId = params.batchId;
+      if (params?.courseId) queryParams.courseId = params.courseId;
       
       return ContentService.getAllResources(queryParams);
     },

@@ -14,8 +14,12 @@ import {
   CheckCircle2,
   Clock,
   Zap,
-  Activity
+  Activity,
+  Printer,
+  UploadCloud
 } from 'lucide-react';
+import { useRef } from 'react';
+import { useReactToPrint } from 'react-to-print';
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,6 +30,10 @@ import { ResultTable } from '@/modules/result/components/result-table';
 import { Result } from '@/types/result';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
+import { OfflineEntryModal } from '@/modules/result/components/offline-entry-modal';
+import { OMRSheetGenerator } from '@/modules/exam/components/omr-sheet-generator';
+import { QuestionPaperGenerator } from '@/modules/exam/components/question-paper-generator';
+import { BulkUploadModal } from '@/modules/result/components/bulk-upload-modal';
 
 export default function ExamResultsPage() {
   const params = useParams();
@@ -34,6 +42,21 @@ export default function ExamResultsPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
+  const [isOfflineModalOpen, setIsOfflineModalOpen] = useState(false);
+  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [numberOfSets, setNumberOfSets] = useState(4);
+  const printRef = useRef<HTMLDivElement>(null);
+  const questionPaperPrintRef = useRef<HTMLDivElement>(null);
+
+  const handlePrintOMR = useReactToPrint({
+    contentRef: printRef,
+    documentTitle: `OMR_Sheets_Exam_${examId}`,
+  });
+
+  const handlePrintQuestionPaper = useReactToPrint({
+    contentRef: questionPaperPrintRef,
+    documentTitle: `Question_Papers_Exam_${examId}`,
+  });
 
   // Fetch exam details for header
   const { data: exam, isLoading: isExamLoading } = useQuery({
@@ -43,7 +66,7 @@ export default function ExamResultsPage() {
   });
 
   // Fetch results for this exam
-  const { data: results = [], isLoading: isResultsLoading } = useQuery({
+  const { data: results = [], isLoading: isResultsLoading, refetch } = useQuery({
     queryKey: ['exam-results', examId],
     queryFn: () => ResultService.getByExamId(examId),
     enabled: !!examId
@@ -107,6 +130,8 @@ export default function ExamResultsPage() {
                 {totalSubmissions > 0 ? Math.round((passedSubmissions / totalSubmissions) * 100) : 0}%
               </span>
            </Card>
+           
+
         </div>
       </div>
 
@@ -147,6 +172,7 @@ export default function ExamResultsPage() {
             <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No submission artifacts detected in this assessment node</p>
          </div>
       )}
+
     </div>
   );
 }

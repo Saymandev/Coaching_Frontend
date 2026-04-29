@@ -16,7 +16,8 @@ import {
   Zap,
   Briefcase,
   Layers,
-  Video
+  Video,
+  Printer
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useUIStore } from '@/store/use-ui-store';
@@ -32,6 +33,7 @@ const navItems = [
   { icon: HelpCircle, label: 'Doubt Protocol', href: '/teacher/doubts' },
   { icon: MessageSquare, label: 'Handshake Matrix', href: '/teacher/chat' },
   { icon: Layers, label: 'Asset Repository', href: '/teacher/resources' },
+  { icon: Printer, label: 'Offline Assessments', href: '/teacher/offline-exams' },
 ];
 
 export function TeacherSidebar() {

@@ -34,4 +34,19 @@ export const GuardianService = {
     const { data } = await api.get(`/guardian/summary/${studentId}`);
     return data;
   },
+
+  getWardResults: async (studentId: string) => {
+    const { data } = await api.get(`/guardian/results/${studentId}`);
+    return data;
+  },
+
+  getWardAttendance: async (studentId: string) => {
+    const { data } = await api.get(`/guardian/attendance/${studentId}`);
+    return data;
+  },
+
+  getWardPayments: async (studentId: string) => {
+    const { data } = await api.get(`/guardian/payments/${studentId}`);
+    return data;
+  },
 };

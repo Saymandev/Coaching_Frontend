@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { useEnrollments } from '@/hooks/api/use-enrollments';
+import { usePayments } from '@/hooks/api/use-payments';
+import { PaymentForm } from '@/modules/payment/components/payment-form';
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +24,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function AccountantDefaultersPage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const { recordPayment } = usePayments();
+  
+  const handleRecordSubmit = async (data: any) => {
+    await recordPayment.mutateAsync(data);
+    setIsFormOpen(false);
+  };
   
   const { enrollments, isLoading } = useEnrollments({ 
     balanceAmount: { $gt: 0 } 
@@ -75,6 +84,12 @@ export default function AccountantDefaultersPage() {
               className="h-12 md:h-14 pl-12 bg-white/5 border-white/10 rounded-xl md:rounded-2xl text-[10px] md:text-[11px] font-bold uppercase tracking-widest focus:ring-amber-500/20 focus:border-amber-500/50 transition-all"
             />
          </div>
+         <Button 
+            onClick={() => setIsFormOpen(true)}
+            className="h-12 md:h-14 px-8 rounded-xl md:rounded-2xl bg-indigo-500 text-white font-black uppercase text-[10px] md:text-[11px] tracking-widest hover:bg-indigo-600 shadow-xl shadow-indigo-500/10 transition-all active:scale-95"
+         >
+            Record Settlement
+         </Button>
          <Button className="h-12 md:h-14 px-8 rounded-xl md:rounded-2xl bg-amber-500 text-black font-black uppercase text-[10px] md:text-[11px] tracking-widest hover:bg-amber-600 shadow-xl shadow-amber-500/10 transition-all active:scale-95">
             Broadcast Reminders
          </Button>
@@ -146,9 +161,10 @@ export default function AccountantDefaultersPage() {
                            <MessageSquare className="h-4 w-4" />
                         </Button>
                         <Button 
+                          onClick={() => setIsFormOpen(true)}
                           className="flex-[2] sm:flex-none h-11 md:h-12 px-6 rounded-xl bg-white/5 text-white font-black uppercase text-[10px] md:text-[11px] tracking-widest hover:bg-white/10 transition-all gap-2"
                         >
-                           Audit <ChevronRight className="h-3 w-3" />
+                           Settle <ChevronRight className="h-3 w-3" />
                         </Button>
                      </div>
                   </div>
@@ -157,7 +173,13 @@ export default function AccountantDefaultersPage() {
           ))
         )}
       </div>
+
+      <PaymentForm 
+        open={isFormOpen} 
+        onOpenChange={setIsFormOpen} 
+        onSubmit={handleRecordSubmit}
+        isLoading={recordPayment.isPending}
+      />
     </div>
-       
   );
 }

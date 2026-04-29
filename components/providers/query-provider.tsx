@@ -10,7 +10,10 @@ export default function QueryProvider({ children }: { children: ReactNode }) {
         defaultOptions: {
           queries: {
             staleTime: 60 * 1000,
-            retry: 1,
+            retry: (failureCount, error: any) => {
+              if (error?.response?.status === 401 || error?.response?.status === 403) return false;
+              return failureCount < 1;
+            },
           },
         },
       })

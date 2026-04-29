@@ -39,6 +39,11 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
+    // Do not attempt to refresh tokens during Server-Side Rendering
+    if (typeof window === 'undefined') {
+      return Promise.reject(error);
+    }
+
     if (error.response?.status === 401 && !originalRequest._retry) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
@@ -72,7 +77,7 @@ api.interceptors.response.use(
         } else {
           // If user is null, still sync the token to cookies so middleware is happy
           if (typeof window !== 'undefined') {
-            document.cookie = `auth_token=${access_token}; path=/; max-age=86400; SameSite=Strict`;
+            document.cookie = `auth_token=${access_token}; path=/; max-age=86400; SameSite=Lax`;
           }
           useAuthStore.setState({ token: access_token });
         }

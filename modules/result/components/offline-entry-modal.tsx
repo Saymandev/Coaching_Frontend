@@ -1,0 +1,194 @@
+import { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Search, Calculator, CheckCircle2 } from 'lucide-react';
+import { useStudents } from '@/hooks/api/use-students';
+import { ResultService } from '@/services/result-service';
+import { useToast } from '@/hooks/use-toast';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+
+interface OfflineEntryModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  examId: string;
+  batchId: string;
+  examTitle: string;
+  totalMarks: number;
+  existingResults: any[]; // To filter out students who already submitted
+}
+
+export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTitle, totalMarks, existingResults }: OfflineEntryModalProps) {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedStudent, setSelectedStudent] = useState<string | null>(null);
+  const [marks, setMarks] = useState('');
+  
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  const { students, isLoading } = useStudents({ batchId, limit: 1000 });
+
+  const existingStudentIds = new Set(existingResults.map(r => r.student?._id || r.student));
+
+  const eligibleStudents = students.filter((s: any) => 
+    !existingStudentIds.has(s._id) &&
+    (s.user?.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+     s.studentId?.toLowerCase().includes(searchTerm.toLowerCase()))
+  );
+
+  const submitMutation = useMutation({
+    mutationFn: async () => {
+      if (!selectedStudent || !marks) throw new Error("Missing parameters");
+      return ResultService.submitOfflineResult({
+        examId,
+        studentId: selectedStudent,
+        marksObtained: Number(marks)
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['exam-results', examId] });
+      toast({
+        title: "Assessment Synchronized",
+        description: "The offline marks have been successfully committed to the database.",
+      });
+      setSelectedStudent(null);
+      setMarks('');
+      setSearchTerm('');
+      // Keep modal open to allow rapid entry of multiple students
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Synchronization Error",
+        description: error.response?.data?.message || "Failed to commit assessment.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (Number(marks) > totalMarks) {
+      toast({
+        title: "Validation Error",
+        description: `Marks cannot exceed the total exam value of ${totalMarks}.`,
+        variant: "destructive"
+      });
+      return;
+    }
+    submitMutation.mutate();
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[600px] bg-black border-white/10 p-0 overflow-hidden rounded-[2rem]">
+        <div className="absolute top-0 right-0 p-40 -m-20 bg-emerald-500/[0.03] blur-[100px] rounded-full pointer-events-none" />
+        
+        <div className="p-8 pb-6">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-black uppercase tracking-tighter flex items-center gap-3">
+               <Calculator className="h-6 w-6 text-emerald-500" />
+               Offline Entry <span className="text-emerald-500">Terminal</span>
+            </DialogTitle>
+            <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+               Synchronize physical assessment scores for <span className="text-emerald-500">{examTitle}</span>.
+            </DialogDescription>
+          </DialogHeader>
+        </div>
+
+        <div className="px-8 pb-8 space-y-6 relative z-10">
+          {!selectedStudent ? (
+             <div className="space-y-4">
+                <div className="relative">
+                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                   <Input 
+                     placeholder="Search personnel by name or ID..."
+                     value={searchTerm}
+                     onChange={(e) => setSearchTerm(e.target.value)}
+                     className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-xs font-bold uppercase tracking-widest focus:border-emerald-500/50 transition-all"
+                   />
+                </div>
+                
+                <div className="max-h-[300px] overflow-y-auto space-y-2 pr-2 custom-scrollbar">
+                   {isLoading ? (
+                     <div className="text-center py-10 text-xs font-black uppercase text-muted-foreground/50">Initializing Roster...</div>
+                   ) : eligibleStudents.length === 0 ? (
+                     <div className="text-center py-10 text-xs font-black uppercase text-muted-foreground/50">No eligible personnel found</div>
+                   ) : (
+                     eligibleStudents.map((student: any) => (
+                       <button
+                         key={student._id}
+                         onClick={() => setSelectedStudent(student._id)}
+                         className="w-full flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-emerald-500/10 border border-transparent hover:border-emerald-500/20 transition-all text-left"
+                       >
+                         <div className="flex items-center gap-4">
+                           <Avatar className="h-10 w-10 border border-white/10">
+                              <AvatarImage src={student.user?.avatarUrl} />
+                              <AvatarFallback className="bg-black text-[10px]">{student.user?.fullName?.[0]}</AvatarFallback>
+                           </Avatar>
+                           <div>
+                             <p className="text-xs font-black uppercase tracking-wider">{student.user?.fullName}</p>
+                             <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{student.studentId}</p>
+                           </div>
+                         </div>
+                         <div className="h-6 w-6 rounded-full bg-white/5 flex items-center justify-center">
+                            <CheckCircle2 className="h-3 w-3 text-muted-foreground" />
+                         </div>
+                       </button>
+                     ))
+                   )}
+                </div>
+             </div>
+          ) : (
+             <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                   <div className="flex items-center gap-4">
+                     <Avatar className="h-12 w-12 border border-white/10">
+                        <AvatarImage src={students.find((s:any) => s._id === selectedStudent)?.user?.avatarUrl} />
+                        <AvatarFallback className="bg-black text-[10px]">{students.find((s:any) => s._id === selectedStudent)?.user?.fullName?.[0]}</AvatarFallback>
+                     </Avatar>
+                     <div>
+                       <p className="text-xs font-black uppercase tracking-wider">{students.find((s:any) => s._id === selectedStudent)?.user?.fullName}</p>
+                       <p className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">Selected Identity</p>
+                     </div>
+                   </div>
+                   <Button 
+                     type="button" 
+                     variant="ghost" 
+                     size="sm"
+                     onClick={() => setSelectedStudent(null)}
+                     className="text-[9px] font-black uppercase hover:bg-white/10"
+                   >
+                      Change
+                   </Button>
+                </div>
+
+                <div className="space-y-2">
+                   <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Marks Obtained (Out of {totalMarks})</label>
+                   <Input 
+                     type="number"
+                     required
+                     step="0.5"
+                     min="0"
+                     max={totalMarks}
+                     value={marks}
+                     onChange={(e) => setMarks(e.target.value)}
+                     className="h-16 text-center text-xl font-black bg-white/5 border-white/10 focus:border-emerald-500/50 rounded-2xl"
+                     placeholder="0.0"
+                   />
+                </div>
+
+                <Button 
+                  type="submit" 
+                  disabled={submitMutation.isPending || !marks}
+                  className="w-full h-14 rounded-2xl bg-emerald-500 text-black font-black uppercase tracking-[0.2em] hover:bg-emerald-600 transition-all shadow-xl shadow-emerald-500/20"
+                >
+                  {submitMutation.isPending ? 'Synchronizing...' : 'Commit Marks'}
+                </Button>
+             </form>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

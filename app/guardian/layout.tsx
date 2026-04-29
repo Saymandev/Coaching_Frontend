@@ -8,6 +8,7 @@ import { useSession } from '@/hooks/api/use-session';
 import { SocketProvider } from '@/providers/socket-provider';
 import { GuardianSidebar } from '@/modules/guardian/components/guardian-sidebar';
 import { NotificationHandler } from '@/components/providers/notification-handler';
+import { NotificationPanel } from '@/modules/notification/components/notification-panel';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -67,6 +68,8 @@ export default function GuardianLayout({
                </div>
                
                <div className="flex items-center gap-4">
+                  <NotificationPanel />
+                  <div className="h-8 w-[1px] bg-white/10 mx-2 hidden sm:block" />
                   <div className="flex flex-col items-end">
                      <span className="text-[10px] font-black uppercase tracking-widest truncate max-w-[120px]">{user?.fullName}</span>
                      <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest italic hidden xs:block">Institutional Guardian</span>

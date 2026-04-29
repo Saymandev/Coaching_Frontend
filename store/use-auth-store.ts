@@ -32,8 +32,8 @@ export const useAuthStore = create<AuthState>()(
         if (typeof window !== 'undefined') {
           localStorage.setItem('auth_token', token);
           // Set cookies for middleware access
-          document.cookie = `auth_token=${token}; path=/; max-age=86400; SameSite=Strict`;
-          document.cookie = `user_role=${user.role}; path=/; max-age=86400; SameSite=Strict`;
+          document.cookie = `auth_token=${token}; path=/; max-age=86400; SameSite=Lax`;
+          document.cookie = `user_role=${user.role}; path=/; max-age=86400; SameSite=Lax`;
         }
         set({ user, token });
       },
@@ -57,8 +57,8 @@ export const useAuthStore = create<AuthState>()(
           
           // Re-sync cookies to ensure middleware doesn't trigger a redirect loop
           if (typeof window !== 'undefined' && currentState.token) {
-            document.cookie = `auth_token=${currentState.token}; path=/; max-age=86400; SameSite=Strict`;
-            document.cookie = `user_role=${updatedUser.role}; path=/; max-age=86400; SameSite=Strict`;
+            document.cookie = `auth_token=${currentState.token}; path=/; max-age=86400; SameSite=Lax`;
+            document.cookie = `user_role=${updatedUser.role}; path=/; max-age=86400; SameSite=Lax`;
           }
 
           set({ user: updatedUser });

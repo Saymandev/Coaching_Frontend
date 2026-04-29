@@ -14,9 +14,25 @@ import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
 
 export default function LiveAcademyPage() {
   const { currentSessions, upcomingSessions, isStudentSessionsLoading, recordHeartbeat } = useLiveClasses();
+  const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!activeSessionId) return;
+    
+    // Initial heartbeat on join
+    recordHeartbeat.mutate(activeSessionId);
+
+    // Continuous heartbeat every 60 seconds
+    const interval = setInterval(() => {
+      recordHeartbeat.mutate(activeSessionId);
+    }, 60000);
+
+    return () => clearInterval(interval);
+  }, [activeSessionId]);
 
   return (
     <div className="space-y-12 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-1000">
@@ -97,7 +113,7 @@ export default function LiveAcademyPage() {
 
                          <Button 
                             onClick={() => {
-                               recordHeartbeat.mutate(session._id);
+                               setActiveSessionId(session._id);
                                window.open(session.joinUrl, '_blank', 'noopener,noreferrer');
                             }}
                             className="h-20 px-10 rounded-[1.5rem] bg-red-500 hover:bg-red-600 text-white font-black uppercase tracking-[0.3em] group/btn transition-all shadow-xl shadow-red-500/20 border-none"

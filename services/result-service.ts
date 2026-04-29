@@ -39,5 +39,15 @@ export const ResultService = {
   getMyCertificates: async () => {
     const { data } = await api.get('/result/certificates/my');
     return data;
+  },
+
+  submitOfflineResult: async (payload: { examId: string, studentId: string, marksObtained: number }) => {
+    const { data } = await api.post('/result/offline', payload);
+    return data;
+  },
+
+  submitBulkOfflineResults: async (examId: string, results: { studentId: string, marksObtained: number }[]) => {
+    const { data } = await api.post('/result/bulk-offline', { examId, results });
+    return data;
   }
 };

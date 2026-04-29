@@ -18,7 +18,8 @@ import {
   Gamepad2,
   TableProperties,
   Activity,
-  ShieldAlert
+  ShieldAlert,
+  Printer
 } from 'lucide-react';
 
 export const navigationItems = [
@@ -52,6 +53,7 @@ export const navigationItems = [
     items: [
       { name: 'Exams', href: '/admin/exams', icon: FileText },
       { name: 'Results', href: '/admin/results', icon: BarChart3 },
+      { name: 'Offline Assessments', href: '/admin/offline-exams', icon: Printer },
       { name: 'Assignments', href: '/admin/assignments', icon: ClipboardList },
     ],
   },

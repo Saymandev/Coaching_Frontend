@@ -31,7 +31,7 @@ export default function AcademicMatrixPage() {
     }
   }, [wards, selectedWardId]);
 
-  const { summary, isSummaryLoading } = useGuardianNexus(selectedWardId || undefined);
+  const { summary, isSummaryLoading, wardResults, isResultsLoading } = useGuardianNexus(selectedWardId || undefined);
 
   if (isWardsLoading) {
     return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-white/5 rounded-[3rem]" /></div>;
@@ -81,7 +81,7 @@ export default function AcademicMatrixPage() {
         </h1>
       </div>
 
-      {isSummaryLoading ? (
+      {(isSummaryLoading || isResultsLoading) ? (
         <div className="space-y-6">
            <Skeleton className="h-64 rounded-[2.5rem] bg-white/5" />
            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -106,51 +106,58 @@ export default function AcademicMatrixPage() {
                  </div>
 
                  <div className="space-y-4">
-                    {summary.results.map((result: any) => (
-                       <div key={result.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-6 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all gap-4">
-                          <div className="flex items-center gap-5">
-                             <div className={cn(
-                               "h-14 w-14 rounded-2xl flex items-center justify-center border",
-                               result.isPassed ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-red-500/10 border-red-500/20 text-red-500"
-                             )}>
-                                <BarChart3 className="h-7 w-7" />
-                             </div>
-                             <div className="flex flex-col">
-                                <span className="text-base font-black uppercase tracking-tight">{result.examTitle}</span>
-                                <div className="flex items-center gap-3 text-muted-foreground/40 mt-1">
-                                   <div className="flex items-center gap-1">
-                                      <Calendar className="h-3 w-3" />
-                                      <span className="text-[9px] font-bold uppercase tracking-widest">{format(new Date(result.date), 'MMM dd, yyyy')}</span>
-                                   </div>
-                                   <div className="flex items-center gap-1">
-                                      <Clock className="h-3 w-3" />
-                                      <span className="text-[9px] font-bold uppercase tracking-widest">{format(new Date(result.date), 'hh:mm aa')}</span>
-                                   </div>
-                                </div>
-                             </div>
-                          </div>
-                          <div className="flex items-center gap-8">
-                             <div className="flex flex-col items-end">
-                                <span className="text-2xl font-black italic tracking-tighter leading-none">{result.score}</span>
-                                <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 mt-1">Obtained</span>
-                             </div>
-                             <div className="h-10 w-[1px] bg-white/5 hidden sm:block" />
-                             <div className="flex flex-col items-end">
-                                <span className="text-2xl font-black italic tracking-tighter leading-none opacity-20">{result.maxMarks}</span>
-                                <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 mt-1">Standard</span>
-                             </div>
-                             <div className="min-w-[100px] flex justify-end">
-                                <Badge className={cn(
-                                   "text-[10px] font-black uppercase px-4 py-1 rounded-lg border-none",
-                                   result.isPassed ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
-                                )}>
-                                   {result.isPassed ? 'CLEARED' : 'NEEDS REHEARSAL'}
-                                </Badge>
-                             </div>
-                          </div>
-                       </div>
-                    ))}
-                 </div>
+                     {wardResults.length === 0 ? (
+                        <div className="py-16 text-center opacity-30 border border-dashed border-white/10 rounded-3xl">
+                           <BarChart3 className="h-8 w-8 mx-auto mb-2" />
+                           <p className="text-[10px] font-black uppercase tracking-widest">No evaluation data recorded</p>
+                        </div>
+                     ) : wardResults.map((result: any) => (
+                        <div key={result.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-6 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all gap-4">
+                           <div className="flex items-center gap-5">
+                              <div className={cn(
+                                "h-14 w-14 rounded-2xl flex items-center justify-center border",
+                                result.isPassed ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-red-500/10 border-red-500/20 text-red-500"
+                              )}>
+                                 <BarChart3 className="h-7 w-7" />
+                              </div>
+                              <div className="flex flex-col">
+                                 <div className="flex items-center gap-2">
+                                    <span className="text-base font-black uppercase tracking-tight">{result.examTitle}</span>
+                                    {result.isFlagged && <Badge className="bg-red-500/10 text-red-500 border-none text-[7px] font-black uppercase px-1.5 py-0">FLAGGED</Badge>}
+                                 </div>
+                                 <div className="flex items-center gap-3 text-muted-foreground/40 mt-1">
+                                    <div className="flex items-center gap-1">
+                                       <Calendar className="h-3 w-3" />
+                                       <span className="text-[9px] font-bold uppercase tracking-widest">{format(new Date(result.submittedAt), 'MMM dd, yyyy')}</span>
+                                    </div>
+                                    <span className="text-[8px] font-bold uppercase tracking-widest">
+                                       ✓{result.totalCorrect} ✗{result.totalWrong} ○{result.totalSkipped}
+                                    </span>
+                                 </div>
+                              </div>
+                           </div>
+                           <div className="flex items-center gap-8">
+                              <div className="flex flex-col items-end">
+                                 <span className="text-2xl font-black italic tracking-tighter leading-none">{result.marksObtained}</span>
+                                 <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 mt-1">Obtained</span>
+                              </div>
+                              <div className="h-10 w-[1px] bg-white/5 hidden sm:block" />
+                              <div className="flex flex-col items-end">
+                                 <span className="text-2xl font-black italic tracking-tighter leading-none opacity-20">{result.totalMarks}</span>
+                                 <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 mt-1">Standard</span>
+                              </div>
+                              <div className="min-w-[100px] flex justify-end">
+                                 <Badge className={cn(
+                                    "text-[10px] font-black uppercase px-4 py-1 rounded-lg border-none",
+                                    result.isPassed ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                                 )}>
+                                    {result.isPassed ? 'CLEARED' : 'NEEDS REHEARSAL'}
+                                 </Badge>
+                              </div>
+                           </div>
+                        </div>
+                     ))}
+                  </div>
               </div>
            </Card>
 
@@ -212,7 +219,7 @@ export default function AcademicMatrixPage() {
                           </div>
                        </div>
                     </div>
-                    <Button className="w-full h-12 rounded-2xl bg-black text-amber-500 font-black uppercase tracking-widest hover:bg-black/90 transition-all">
+                    <Button onClick={() => window.print()} className="w-full h-12 rounded-2xl bg-black text-amber-500 font-black uppercase tracking-widest hover:bg-black/90 transition-all">
                        Download Transcript
                     </Button>
                  </div>

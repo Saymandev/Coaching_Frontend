@@ -267,6 +267,7 @@ export default function ContentPage() {
          onOpenChange={setIsFormOpen}
          onSubmit={handleCreateResource}
          isLoading={addResource.isPending}
+         batches={batches || []}
       />
     </div>
   );

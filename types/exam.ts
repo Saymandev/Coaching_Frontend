@@ -50,6 +50,8 @@ export interface Exam {
     name: string;
   };
   questions: Question[];
+  totalMarks: number;
+  passingMarks?: number;
   durationMinutes: number;
   startTime: string;
   endTime: string;

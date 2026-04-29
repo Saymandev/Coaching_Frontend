@@ -7,9 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { 
   CalendarCheck, 
   Clock, 
-  MapPin, 
-  Users,
-  Search,
+  Video,
   CheckCircle2,
   XCircle,
   Zap
@@ -29,11 +27,14 @@ export default function AttendanceRegistryPage() {
     }
   }, [wards, selectedWardId]);
 
-  const { summary, isSummaryLoading } = useGuardianNexus(selectedWardId || undefined);
+  const { summary, isSummaryLoading, wardAttendance, isAttendanceLoading } = useGuardianNexus(selectedWardId || undefined);
 
   if (isWardsLoading) {
     return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-white/5 rounded-[3rem]" /></div>;
   }
+
+  const liveClasses = wardAttendance?.liveClasses || [];
+  const generalRecords = wardAttendance?.general || [];
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -69,11 +70,11 @@ export default function AttendanceRegistryPage() {
         </h1>
       </div>
 
-      {isSummaryLoading ? (
+      {(isSummaryLoading || isAttendanceLoading) ? (
         <Skeleton className="h-[500px] rounded-[2.5rem] bg-white/5" />
       ) : summary && (
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-           {/* Detailed Attendance Logs */}
+           {/* Live Class Attendance Logs */}
            <Card className="xl:col-span-2 bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-10 relative overflow-hidden group">
               <div className="absolute top-0 right-0 p-40 -m-20 bg-amber-500/5 blur-[100px] rounded-full" />
               
@@ -81,20 +82,98 @@ export default function AttendanceRegistryPage() {
                  <div className="flex items-center justify-between">
                     <div className="flex flex-col">
                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Residency Logs</span>
-                       <h3 className="text-2xl font-black uppercase italic tracking-tighter">Participation Feed</h3>
+                       <h3 className="text-2xl font-black uppercase italic tracking-tighter">Live Session Feed</h3>
                     </div>
                     <Badge className="bg-white/5 text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-white/10 text-muted-foreground">
-                       Real-time Updates
+                       {liveClasses.length} Sessions
                     </Badge>
                  </div>
 
                  <div className="space-y-4">
-                    {/* Attendance logic to be expanded as needed - showing placeholder for the detailed feed */}
-                    <div className="py-32 text-center border border-dashed border-white/10 rounded-[2.5rem] opacity-30 italic">
-                       <Clock className="h-8 w-8 mx-auto mb-2 text-muted-foreground/30" />
-                       <p className="text-[10px] font-black uppercase tracking-widest">Attendance residency logs are Professionally synchronized in real-time.</p>
-                    </div>
+                    {liveClasses.length === 0 ? (
+                       <div className="py-20 text-center border border-dashed border-white/10 rounded-[2.5rem] opacity-30 italic">
+                          <Clock className="h-8 w-8 mx-auto mb-2 text-muted-foreground/30" />
+                          <p className="text-[10px] font-black uppercase tracking-widest">No live session attendance records yet</p>
+                       </div>
+                    ) : (
+                       liveClasses.map((record: any) => (
+                          <div key={record.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-6 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all gap-4">
+                             <div className="flex items-center gap-5">
+                                <div className={cn(
+                                   "h-12 w-12 rounded-2xl flex items-center justify-center border",
+                                   record.status === 'present' ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-red-500/10 border-red-500/20 text-red-500"
+                                )}>
+                                   {record.status === 'present' ? <CheckCircle2 className="h-6 w-6" /> : <XCircle className="h-6 w-6" />}
+                                </div>
+                                <div className="flex flex-col">
+                                   <span className="text-sm font-black uppercase tracking-tight">{record.sessionTitle || 'Live Session'}</span>
+                                   <div className="flex items-center gap-3 text-muted-foreground/40 mt-1">
+                                      {record.scheduledAt && (
+                                         <div className="flex items-center gap-1">
+                                            <CalendarCheck className="h-3 w-3" />
+                                            <span className="text-[9px] font-bold uppercase tracking-widest">{format(new Date(record.scheduledAt), 'MMM dd, yyyy')}</span>
+                                         </div>
+                                      )}
+                                      {record.joinedAt && (
+                                         <div className="flex items-center gap-1">
+                                            <Clock className="h-3 w-3" />
+                                            <span className="text-[9px] font-bold uppercase tracking-widest">Joined {format(new Date(record.joinedAt), 'hh:mm aa')}</span>
+                                         </div>
+                                      )}
+                                   </div>
+                                </div>
+                             </div>
+                             <div className="flex items-center gap-6">
+                                <div className="flex flex-col items-end">
+                                   <span className="text-xl font-black italic tracking-tighter">{record.residencyMinutes}</span>
+                                   <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground/40">Minutes</span>
+                                </div>
+                                <div className="flex flex-col items-end">
+                                   <span className="text-xl font-black italic tracking-tighter text-blue-400">{record.engagementPoints}</span>
+                                   <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground/40">XP</span>
+                                </div>
+                                <Badge className={cn(
+                                   "text-[9px] font-black uppercase border-none px-3 py-1",
+                                   record.status === 'present' ? "bg-emerald-500/10 text-emerald-500" : 
+                                   record.status === 'late' ? "bg-amber-500/10 text-amber-500" :
+                                   "bg-red-500/10 text-red-500"
+                                )}>
+                                   {record.status.toUpperCase()}
+                                </Badge>
+                             </div>
+                          </div>
+                       ))
+                    )}
                  </div>
+
+                 {/* General Attendance Summary */}
+                 {generalRecords.length > 0 && (
+                    <div className="space-y-4">
+                       <h4 className="text-sm font-black uppercase italic tracking-tighter text-amber-500 border-t border-white/5 pt-6">General Attendance</h4>
+                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          {generalRecords.slice(0, 10).map((record: any, idx: number) => (
+                             <div key={idx} className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                   {record.status === 'present' ? (
+                                      <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                                   ) : (
+                                      <XCircle className="h-4 w-4 text-red-500" />
+                                   )}
+                                   <span className="text-[10px] font-bold uppercase tracking-widest">
+                                      {record.date ? format(new Date(record.date), 'MMM dd') : 'N/A'}
+                                   </span>
+                                </div>
+                                <Badge className={cn(
+                                   "text-[8px] font-black uppercase border-none",
+                                   record.status === 'present' ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                                )}>
+                                   {record.status}
+                                </Badge>
+                             </div>
+                          ))}
+                       </div>
+                    </div>
+                 )}
               </div>
            </Card>
 
@@ -131,8 +210,12 @@ export default function AttendanceRegistryPage() {
                           <span>{summary.metrics.attendance.liveTheater.residency} Min</span>
                        </div>
                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-3">
-                          <span className="text-muted-foreground/40 text-[9px]">Engagement Level</span>
-                          <span className="text-emerald-500">Active Node</span>
+                          <span className="text-muted-foreground/40 text-[9px]">Live Sessions Attended</span>
+                          <span className="text-emerald-500">{liveClasses.filter((r: any) => r.status === 'present').length} / {liveClasses.length}</span>
+                       </div>
+                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest">
+                          <span className="text-muted-foreground/40 text-[9px]">Total Engagement</span>
+                          <span className="text-blue-400">{summary.metrics.attendance.liveTheater.engagement} XP</span>
                        </div>
                     </div>
 
@@ -140,7 +223,7 @@ export default function AttendanceRegistryPage() {
                        <div className="flex items-center gap-2">
                           <Zap className="h-3 w-3 text-amber-500 animate-pulse" />
                           <p className="text-[8px] font-bold uppercase tracking-widest text-amber-500/60 leading-relaxed">
-                             Attendance is PROFESSIONALLY MONITORED via real-time residency tracking.
+                             Attendance is tracked via live session heartbeats and class check-ins.
                           </p>
                        </div>
                     </div>

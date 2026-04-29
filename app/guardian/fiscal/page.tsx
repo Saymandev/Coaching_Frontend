@@ -1,5 +1,7 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+
 import { useState, useEffect } from 'react';
 import { useGuardianNexus } from '@/hooks/api/use-guardian-nexus';
 import { Card } from "@/components/ui/card";
@@ -31,7 +33,8 @@ export default function FinancialLedgerPage() {
     }
   }, [wards, selectedWardId]);
 
-  const { summary, isSummaryLoading } = useGuardianNexus(selectedWardId || undefined);
+  const { summary, isSummaryLoading, wardPayments, isPaymentsLoading } = useGuardianNexus(selectedWardId || undefined);
+  const router = useRouter();
 
   if (isWardsLoading) {
     return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-white/5 rounded-[3rem]" /></div>;
@@ -81,7 +84,7 @@ export default function FinancialLedgerPage() {
         </h1>
       </div>
 
-      {isSummaryLoading ? (
+      {(isSummaryLoading || isPaymentsLoading) ? (
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
            <Skeleton className="xl:col-span-2 h-[500px] rounded-[2.5rem] bg-white/5" />
            <Skeleton className="h-[500px] rounded-[2.5rem] bg-white/5" />
@@ -104,42 +107,51 @@ export default function FinancialLedgerPage() {
                  </div>
 
                  <div className="space-y-4">
-                    {!summary.transactions || summary.transactions.length === 0 ? (
-                       <div className="py-20 text-center opacity-30 border border-dashed border-white/10 rounded-3xl">
-                          <Clock className="h-8 w-8 mx-auto mb-2" />
-                          <p className="text-[10px] font-black uppercase tracking-widest">No transaction signals detected yet</p>
-                       </div>
-                    ) : (
-                       summary.transactions.map((tx: any) => (
-                          <div key={tx.id} className="flex items-center justify-between p-6 rounded-3xl bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all group/item">
-                             <div className="flex items-center gap-5">
-                                <div className={cn(
-                                  "h-12 w-12 rounded-2xl flex items-center justify-center border transition-all",
-                                  tx.status === 'completed' ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-amber-500/10 border-amber-500/20 text-amber-500"
-                                )}>
-                                   <CreditCard className="h-6 w-6" />
-                                </div>
-                                <div className="flex flex-col">
-                                   <span className="text-sm font-black uppercase tracking-tight group-hover/item:text-amber-500 transition-colors">{tx.invoiceId}</span>
-                                   <div className="flex items-center gap-2 mt-1">
-                                      <span className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest">{tx.method}</span>
-                                      <span className="text-[9px] font-bold text-muted-foreground/20">•</span>
-                                      <span className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest">{format(new Date(tx.date), 'MMM dd, yyyy')}</span>
-                                   </div>
-                                </div>
-                             </div>
-                             <div className="flex flex-col items-end">
-                                <span className="text-xl font-black italic tracking-tighter">৳{tx.amount}</span>
-                                <Badge className={cn(
-                                   "text-[8px] font-black uppercase border-none",
-                                   tx.status === 'completed' ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"
-                                )}>
-                                   {tx.status}
-                                </Badge>
-                             </div>
-                          </div>
-                       ))
-                    )}
+                     {wardPayments.length === 0 ? (
+                        <div className="py-20 text-center opacity-30 border border-dashed border-white/10 rounded-3xl">
+                           <Clock className="h-8 w-8 mx-auto mb-2" />
+                           <p className="text-[10px] font-black uppercase tracking-widest">No transaction signals detected yet</p>
+                        </div>
+                     ) : (
+                        wardPayments.map((tx: any) => (
+                           <div key={tx.id} className="flex items-center justify-between p-6 rounded-3xl bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all group/item">
+                              <div className="flex items-center gap-5">
+                                 <div className={cn(
+                                   "h-12 w-12 rounded-2xl flex items-center justify-center border transition-all",
+                                   tx.status === 'PAID' ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" :
+                                   tx.status === 'REJECTED' ? "bg-red-500/10 border-red-500/20 text-red-500" :
+                                   "bg-amber-500/10 border-amber-500/20 text-amber-500"
+                                 )}>
+                                    <CreditCard className="h-6 w-6" />
+                                 </div>
+                                 <div className="flex flex-col">
+                                    <span className="text-sm font-black uppercase tracking-tight group-hover/item:text-amber-500 transition-colors">{tx.invoiceId || 'Payment'}</span>
+                                    <div className="flex items-center gap-2 mt-1">
+                                       <span className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest">{tx.method}</span>
+                                       <span className="text-[9px] font-bold text-muted-foreground/20">•</span>
+                                       <span className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest">{format(new Date(tx.date), 'MMM dd, yyyy')}</span>
+                                       {tx.transactionId && (
+                                          <><span className="text-[9px] font-bold text-muted-foreground/20">•</span>
+                                          <span className="text-[8px] font-bold text-muted-foreground/30 uppercase tracking-widest">TXN: {tx.transactionId}</span></>
+                                       )}
+                                    </div>
+                                 </div>
+                              </div>
+                              <div className="flex flex-col items-end">
+                                 <span className="text-xl font-black italic tracking-tighter">৳{tx.finalAmount}</span>
+                                 {tx.discount > 0 && <span className="text-[8px] font-bold text-emerald-500/60 uppercase">-৳{tx.discount} Discount</span>}
+                                 <Badge className={cn(
+                                    "text-[8px] font-black uppercase border-none mt-1",
+                                    tx.status === 'PAID' ? "bg-emerald-500/10 text-emerald-500" :
+                                    tx.status === 'REJECTED' ? "bg-red-500/10 text-red-500" :
+                                    "bg-amber-500/10 text-amber-500"
+                                 )}>
+                                    {tx.status}
+                                 </Badge>
+                              </div>
+                           </div>
+                        ))
+                     )}
                  </div>
               </div>
            </Card>
@@ -167,9 +179,12 @@ export default function FinancialLedgerPage() {
                           )}
                        </div>
 
-                       <Button className="w-full h-14 rounded-2xl bg-black text-amber-500 font-black uppercase tracking-widest hover:bg-black/90 transition-all gap-2 group-hover:scale-[1.02]">
-                          Initiate Settlement <ArrowUpRight className="h-4 w-4" />
-                       </Button>
+                       <Button 
+                          onClick={() => router.push('/guardian/support')}
+                          className="w-full h-14 rounded-2xl bg-black text-amber-500 font-black uppercase tracking-widest hover:bg-black/90 transition-all gap-2 group-hover:scale-[1.02]"
+                       >
+                           Contact for Settlement <ArrowUpRight className="h-4 w-4" />
+                        </Button>
                     </div>
                  </div>
               </Card>
@@ -201,7 +216,7 @@ export default function FinancialLedgerPage() {
                        </div>
                     </div>
 
-                    <Button variant="ghost" className="w-full h-12 rounded-xl bg-white/5 hover:bg-white/10 text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-white transition-all">
+                    <Button onClick={() => window.print()} variant="ghost" className="w-full h-12 rounded-xl bg-white/5 hover:bg-white/10 text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-white transition-all">
                        Download Statement
                     </Button>
                  </div>

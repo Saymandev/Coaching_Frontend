@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { usePayments } from '@/hooks/api/use-payments';
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +29,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 export default function AccountantInvoicesPage() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState<string | null>(null);
   
@@ -38,6 +40,8 @@ export default function AccountantInvoicesPage() {
 
   const handlePrint = (payment: any) => {
     // Logic to open printable invoice view
+    router.push(`/accountant/invoices/${payment._id}`);
+    return;
     if (payment.receiptUrl) {
       window.open(payment.receiptUrl, '_blank');
     } else {

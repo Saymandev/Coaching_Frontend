@@ -26,14 +26,16 @@ import {
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useDebounce } from '@/hooks/use-debounce';
+import { PaymentForm } from '@/modules/payment/components/payment-form';
 
 export default function AccountantPaymentsPage() {
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const [filterStatus, setFilterStatus] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(searchQuery, 500);
   
-  const { payments, pagination, isLoading, updatePaymentStatus } = usePayments({ 
+  const { payments, pagination, isLoading, updatePaymentStatus, recordPayment } = usePayments({ 
     status: filterStatus || undefined,
     search: debouncedSearch || undefined,
     page
@@ -41,6 +43,11 @@ export default function AccountantPaymentsPage() {
 
   const handleVerify = async (id: string, status: 'PAID' | 'REJECTED') => {
     await updatePaymentStatus.mutateAsync({ id, status });
+  };
+
+  const handleRecordSubmit = async (data: any) => {
+    await recordPayment.mutateAsync(data);
+    setIsFormOpen(false);
   };
 
   const getStatusColor = (status: string) => {
@@ -76,6 +83,13 @@ export default function AccountantPaymentsPage() {
         </div>
 
         <div className="flex items-center gap-3 w-full lg:w-auto">
+           <Button 
+             onClick={() => setIsFormOpen(true)}
+             className="h-14 px-6 rounded-2xl bg-blue-500 hover:bg-blue-600 text-black font-black uppercase tracking-widest transition-all shadow-xl shadow-blue-500/20"
+           >
+              Record Payment
+           </Button>
+
            <div className="relative flex-1 lg:w-80">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40" />
               <Input 
@@ -262,6 +276,13 @@ export default function AccountantPaymentsPage() {
           </div>
         </div>
       )}
+
+      <PaymentForm 
+        open={isFormOpen} 
+        onOpenChange={setIsFormOpen} 
+        onSubmit={handleRecordSubmit}
+        isLoading={recordPayment.isPending}
+      />
     </div>
   );
 }

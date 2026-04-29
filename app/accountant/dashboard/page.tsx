@@ -1,5 +1,8 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+
 import { usePayments, usePaymentStats, usePaymentTrends } from '@/hooks/api/use-payments';
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +37,8 @@ import {
 } from 'recharts';
 
 export default function AccountantDashboardPage() {
+  const router = useRouter();
+  const [isBulkVerifying, setIsBulkVerifying] = useState(false);
   const { data: stats, isLoading: isStatsLoading } = usePaymentStats() as any;
   const { data: trendData, isLoading: isTrendLoading } = usePaymentTrends();
   const { payments: pendingPayments, isLoading: isPendingLoading, updatePaymentStatus } = usePayments({ status: 'PENDING' });
@@ -54,6 +59,19 @@ export default function AccountantDashboardPage() {
 
   const handleVerify = async (id: string, status: 'PAID' | 'REJECTED') => {
     await updatePaymentStatus.mutateAsync({ id, status });
+  };
+
+  const handleBulkVerify = async () => {
+    if (pendingPayments.length === 0) return;
+    if (!confirm(`Approve all ${pendingPayments.length} pending payments? This action cannot be undone.`)) return;
+    setIsBulkVerifying(true);
+    try {
+      for (const payment of pendingPayments) {
+        await updatePaymentStatus.mutateAsync({ id: payment._id, status: 'PAID' });
+      }
+    } finally {
+      setIsBulkVerifying(false);
+    }
   };
 
   // Format real trend data for chart
@@ -201,7 +219,7 @@ export default function AccountantDashboardPage() {
                     </div>
                     <span className="text-2xl md:text-3xl font-black tracking-tighter">৳{stats?.totalBalance || 0}</span>
                  </div>
-                 <Button className="w-full h-12 md:h-14 rounded-xl md:rounded-2xl bg-white text-blue-600 font-black uppercase tracking-widest hover:bg-white/90 transition-all gap-2 group-hover:scale-[1.02] text-[9px] md:text-[10px]">
+                 <Button onClick={() => router.push("/accountant/defaulters")} className="w-full h-12 md:h-14 rounded-xl md:rounded-2xl bg-white text-blue-600 font-black uppercase tracking-widest hover:bg-white/90 transition-all gap-2 group-hover:scale-[1.02] text-[9px] md:text-[10px]">
                     Audit Nodes <ArrowUpRight className="h-4 w-4" />
                  </Button>
               </div>
@@ -234,8 +252,8 @@ export default function AccountantDashboardPage() {
                     </div>
                  </div>
 
-                 <Button variant="ghost" className="w-full h-11 md:h-12 rounded-xl bg-white/5 hover:bg-white/10 text-[8px] md:text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-white transition-all">
-                    Generate Fiscal Report
+                 <Button variant="ghost" onClick={() => router.push("/accountant/trends")} className="w-full h-11 md:h-12 rounded-xl bg-white/5 hover:bg-white/10 text-[8px] md:text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-white transition-all">
+                    View Revenue Trends
                  </Button>
               </div>
            </Card>
@@ -252,8 +270,8 @@ export default function AccountantDashboardPage() {
                   <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Signal Audit Matrix</span>
                   <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">Verification Nexus</h3>
                </div>
-               <Button className="w-full sm:w-auto h-11 md:h-12 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 hover:bg-emerald-500 hover:text-black font-black uppercase tracking-widest transition-all">
-                  Bulk Verify Grid
+               <Button onClick={handleBulkVerify} disabled={pendingPayments.length === 0 || isBulkVerifying} className="w-full sm:w-auto h-11 md:h-12 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 hover:bg-emerald-500 hover:text-black font-black uppercase tracking-widest transition-all disabled:opacity-30">
+                  {isBulkVerifying ? "Verifying..." : `Bulk Verify (${pendingPayments.length})`}
                </Button>
             </div>
 

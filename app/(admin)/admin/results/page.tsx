@@ -20,7 +20,9 @@ import {
   Loader2,
   BookOpen,
   LayoutGrid,
-  FileText
+  FileText,
+  Printer,
+  UploadCloud
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -38,6 +40,12 @@ import { useCourses } from '@/hooks/api/use-courses';
 import { useBatches } from '@/hooks/api/use-batches';
 import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
 import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { useRef } from 'react';
+import { useReactToPrint } from 'react-to-print';
+import { OMRSheetGenerator } from '@/modules/exam/components/omr-sheet-generator';
+import { QuestionPaperGenerator } from '@/modules/exam/components/question-paper-generator';
+import { BulkUploadModal } from '@/modules/result/components/bulk-upload-modal';
+import { OfflineEntryModal } from '@/modules/result/components/offline-entry-modal';
 
 export default function ResultsPage() {
   const [selectedExamId, setSelectedExamId] = useState<string | null>(null);
@@ -51,6 +59,22 @@ export default function ResultsPage() {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [editMarks, setEditMarks] = useState<Record<string, { marks: number; feedback: string }>>({});
 
+  const [isOfflineModalOpen, setIsOfflineModalOpen] = useState(false);
+  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [numberOfSets, setNumberOfSets] = useState(4);
+  const printRef = useRef<HTMLDivElement>(null);
+  const questionPaperPrintRef = useRef<HTMLDivElement>(null);
+
+  const handlePrintOMR = useReactToPrint({
+    contentRef: printRef,
+    documentTitle: `OMR_Sheets_Exam_${selectedExamId}`,
+  });
+
+  const handlePrintQuestionPaper = useReactToPrint({
+    contentRef: questionPaperPrintRef,
+    documentTitle: `Question_Papers_Exam_${selectedExamId}`,
+  });
+
   const { courses } = useCourses();
   const { batches } = useBatches();
   const { exams, isLoading: isExamsLoading } = useExams();
@@ -62,6 +86,8 @@ export default function ResultsPage() {
     batchId: selectedBatchId || undefined,
     search: debouncedSearch
   });
+
+  const selectedExam = exams?.find((e: any) => e._id === selectedExamId);
 
   const resultFilterFields: FilterField[] = [
     {
@@ -152,6 +178,8 @@ export default function ResultsPage() {
             Evaluation Hub <ChevronRight className="h-3 w-3" /> Performance Analytics
           </div>
         </div>
+
+
       </div>
 
       <MatrixFilter 

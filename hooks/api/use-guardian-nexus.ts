@@ -13,11 +13,35 @@ export const useGuardianNexus = (studentId?: string) => {
     enabled: !!studentId,
   });
 
+  const resultsQuery = useQuery({
+    queryKey: ['guardian', 'results', studentId],
+    queryFn: () => GuardianService.getWardResults(studentId!),
+    enabled: !!studentId,
+  });
+
+  const attendanceQuery = useQuery({
+    queryKey: ['guardian', 'attendance', studentId],
+    queryFn: () => GuardianService.getWardAttendance(studentId!),
+    enabled: !!studentId,
+  });
+
+  const paymentsQuery = useQuery({
+    queryKey: ['guardian', 'payments', studentId],
+    queryFn: () => GuardianService.getWardPayments(studentId!),
+    enabled: !!studentId,
+  });
+
   return {
     wards: wardsQuery.data || [],
     isWardsLoading: wardsQuery.isLoading,
     summary: summaryQuery.data,
     isSummaryLoading: summaryQuery.isLoading,
+    wardResults: resultsQuery.data || [],
+    isResultsLoading: resultsQuery.isLoading,
+    wardAttendance: attendanceQuery.data,
+    isAttendanceLoading: attendanceQuery.isLoading,
+    wardPayments: paymentsQuery.data || [],
+    isPaymentsLoading: paymentsQuery.isLoading,
     refetchWards: wardsQuery.refetch,
     refetchSummary: summaryQuery.refetch,
   };
