@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +16,7 @@ interface OfflineEntryModalProps {
   batchId: string;
   examTitle: string;
   totalMarks: number;
-  existingResults: any[]; // To filter out students who already submitted
+  existingResults?: any[]; // Optional: if not provided, fetched automatically
 }
 
 export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTitle, totalMarks, existingResults }: OfflineEntryModalProps) {
@@ -29,7 +29,15 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
 
   const { students, isLoading } = useStudents({ batchId, limit: 1000 });
 
-  const existingStudentIds = new Set(existingResults.map(r => r.student?._id || r.student));
+  // Fetch existing results for this exam to filter out students who already have scores
+  const { data: fetchedResults } = useQuery({
+    queryKey: ['exam-results', examId],
+    queryFn: () => ResultService.getExamResults(examId),
+    enabled: open && !!examId, // Only fetch when modal is open
+  });
+
+  const allResults = existingResults?.length ? existingResults : (fetchedResults || []);
+  const existingStudentIds = new Set(allResults.map((r: any) => r.student?._id || r.student));
 
   const eligibleStudents = students.filter((s: any) => 
     !existingStudentIds.has(s._id) &&

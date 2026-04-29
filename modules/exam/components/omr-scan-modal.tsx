@@ -205,7 +205,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     try {
       // Send result to the existing offline bulk endpoint (or create a specific one later)
       // The current bulk upload expects an array of { studentId, marksObtained }
-      await api.post(`/result/offline/bulk`, {
+      await api.post(`/result/bulk-offline`, {
         examId: scanResult.examId,
         results: [
           {

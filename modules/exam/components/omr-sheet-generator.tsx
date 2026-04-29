@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { QRCodeSVG } from 'qrcode.react';
+import { QRCodeCanvas } from 'qrcode.react';
 import api from '@/lib/api-client';
 
 interface OMRSheetGeneratorProps {
@@ -149,9 +149,8 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
            pageBreakAfter: 'always',
         }}
       >
-        {/* Fiducial Markers - Absolute Corners */}
+        {/* Fiducial Markers - 3 corners only (top-right uses QR code as anchor) */}
         <div className="absolute top-4 left-4 w-6 h-6 bg-black" />
-        <div className="absolute top-4 right-4 w-6 h-6 bg-black" />
         <div className="absolute bottom-4 left-4 w-6 h-6 bg-black" />
         <div className="absolute bottom-4 right-4 w-6 h-6 bg-black" />
 
@@ -167,12 +166,13 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
               </div>
             </div>
             
-            <div className="flex flex-col items-center gap-1 absolute right-10 top-10">
+            <div className="flex flex-col items-center gap-1 ml-4 shrink-0">
               <div className="border-[3px] border-black p-0.5" data-omr-qr="true">
-                <QRCodeSVG 
+                <QRCodeCanvas 
                   value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
                   size={60} 
-                  level="H" 
+                  level="H"
+                  includeMargin={false}
                 />
               </div>
               <span className="text-[7px] font-black uppercase tracking-widest">{exam._id.slice(-6)}</span>
