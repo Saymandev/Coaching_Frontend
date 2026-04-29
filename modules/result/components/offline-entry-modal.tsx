@@ -33,8 +33,8 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
 
   const eligibleStudents = students.filter((s: any) => 
     !existingStudentIds.has(s._id) &&
-    (s.user?.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) || 
-     s.studentId?.toLowerCase().includes(searchTerm.toLowerCase()))
+    ((s.user?.fullName || '').toLowerCase().includes((searchTerm || '').toLowerCase()) || 
+     (s.studentId || '').toLowerCase().includes((searchTerm || '').toLowerCase()))
   );
 
   const submitMutation = useMutation({

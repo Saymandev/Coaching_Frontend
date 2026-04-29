@@ -1,0 +1,429 @@
+'use client';
+
+import { useState, useRef, useEffect } from 'react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Camera, FileImage, Loader2, ScanLine, User, CheckCircle2, AlertCircle, UploadCloud, AlertTriangle } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
+import api from '@/lib/api-client';
+
+interface OmrScanModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  examId: string;
+  examTitle: string;
+}
+
+export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanModalProps) {
+  const [isScanning, setIsScanning] = useState(false);
+  const [scanResult, setScanResult] = useState<any | null>(null);
+  const [students, setStudents] = useState<any[]>([]);
+  const [selectedStudent, setSelectedStudent] = useState<string>('');
+  const [isSaving, setIsSaving] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+  
+  // Live Camera Viewfinder State
+  const [isCameraActive, setIsCameraActive] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  const { toast } = useToast();
+
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current = null;
+    }
+    setIsCameraActive(false);
+  };
+
+  // Fetch students for dropdown
+  useEffect(() => {
+    if (open) {
+      fetchStudents();
+    } else {
+      // Reset state when closed
+      setScanResult(null);
+      setSelectedStudent('');
+      setIsScanning(false);
+      setIsSaving(false);
+      stopCamera();
+    }
+  }, [open]);
+
+  const fetchStudents = async () => {
+    try {
+      const { data } = await api.get('/student');
+      setStudents(Array.isArray(data) ? data : (data?.data || []));
+    } catch (error) {
+      console.error('Failed to fetch students', error);
+    }
+  };
+
+  const processImageFile = async (file: File | Blob) => {
+    setIsScanning(true);
+    setScanResult(null);
+
+    const formData = new FormData();
+    formData.append('file', file, 'scan.jpg');
+
+    try {
+      const { data } = await api.post('/omr/scan', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+      
+      const result = data.data;
+      setScanResult(result);
+      
+      // Auto-select student by Registration Number
+      if (result.detectedRegNumber && students.length > 0) {
+        const matchedStudent = students.find((s: any) => 
+          s.sscRegistration === result.detectedRegNumber || 
+          s.hscRegistration === result.detectedRegNumber
+        );
+        if (matchedStudent) {
+          setSelectedStudent(matchedStudent._id);
+          toast({
+            title: 'Student Auto-Detected',
+            description: `Matched Registration No: ${result.detectedRegNumber}`,
+          });
+        } else {
+          toast({
+            variant: 'destructive',
+            title: 'Student Not Found',
+            description: `No student matches Registration No: ${result.detectedRegNumber}. Please select manually.`,
+          });
+        }
+      } else {
+        toast({ title: 'Success', description: 'OMR sheet scanned successfully.' });
+      }
+    } catch (error: any) {
+      toast({ 
+        title: 'Error', 
+        description: error.response?.data?.message || 'Failed to scan OMR sheet. Ensure the QR code is clearly visible.',
+        variant: 'destructive'
+      });
+      console.error('OMR Scan error:', error);
+    } finally {
+      setIsScanning(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) await processImageFile(file);
+  };
+
+  const startCamera = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } } 
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+      setIsCameraActive(true);
+    } catch (err) {
+      console.error('Failed to access camera', err);
+      toast({ 
+        title: 'Camera Error', 
+        description: 'Could not access the camera. Please ensure permissions are granted or use the file upload option.',
+        variant: 'destructive'
+      });
+    }
+  };
+
+  const capturePhoto = () => {
+    if (!videoRef.current || !canvasRef.current) return;
+    
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    
+    canvas.toBlob(async (blob) => {
+      if (blob) {
+        stopCamera();
+        await processImageFile(blob);
+      }
+    }, 'image/jpeg', 0.95);
+  };
+
+  const toggleOverride = (questionNumber: number, option: string) => {
+    if (!scanResult) return;
+    
+    setScanResult((prev: any) => {
+      const updatedResults = prev.results.map((r: any) => {
+        if (r.questionNumber === questionNumber) {
+          const isCorrect = option === r.correctAnswer;
+          return {
+            ...r,
+            detectedAnswer: option,
+            isCorrect,
+            confidence: 'high', // Mark as high since teacher manually verified
+            awardedMarks: isCorrect ? (r.questionMarks || 1) : 0, 
+          };
+        }
+        return r;
+      });
+
+      // Recalculate total score
+      const newScore = updatedResults.reduce((acc: number, r: any) => acc + (r.awardedMarks || 0), 0);
+
+      return {
+        ...prev,
+        results: updatedResults,
+        totalScore: newScore,
+      };
+    });
+  };
+
+  const handleSave = async () => {
+    if (!selectedStudent || !scanResult) {
+      toast({ 
+        title: 'Validation Error', 
+        description: 'Please select a student first.',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      // Send result to the existing offline bulk endpoint (or create a specific one later)
+      // The current bulk upload expects an array of { studentId, marksObtained }
+      await api.post(`/result/offline/bulk`, {
+        examId: scanResult.examId,
+        results: [
+          {
+            studentId: selectedStudent,
+            marksObtained: scanResult.totalScore,
+            answers: scanResult.results
+          }
+        ]
+      });
+
+      toast({ title: 'Success', description: 'Result saved successfully.' });
+      onOpenChange(false);
+    } catch (error: any) {
+      toast({ 
+        title: 'Error', 
+        description: error.response?.data?.message || 'Failed to save result.',
+        variant: 'destructive'
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+        <DialogHeader className="p-8 pb-4">
+          <div className="flex items-center gap-3 text-emerald-500 mb-2">
+            <ScanLine className="h-5 w-5" />
+            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Optical Mark Recognition</span>
+          </div>
+          <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
+            OMR Auto <span className="text-emerald-500">Scanner</span>
+          </DialogTitle>
+          <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
+            {examTitle}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="p-8 pt-4">
+          {isCameraActive ? (
+            <div className="relative rounded-3xl overflow-hidden bg-black aspect-[3/4] max-h-[60vh] w-full flex flex-col items-center justify-center border-2 border-emerald-500/50 mx-auto">
+              <video 
+                ref={videoRef} 
+                autoPlay 
+                playsInline 
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <canvas ref={canvasRef} className="hidden" />
+              
+              {/* Alignment Guide Overlay */}
+              <div className="absolute inset-0 pointer-events-none z-10 flex flex-col items-center justify-center">
+                 <div className="w-[85%] h-[90%] border-2 border-emerald-500/30 relative shadow-[0_0_0_9999px_rgba(0,0,0,0.6)]">
+                    {/* Pulsing Corner Brackets */}
+                    <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-emerald-500 animate-pulse" />
+                    <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-emerald-500 animate-pulse" />
+                    <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-500 animate-pulse" />
+                    <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-emerald-500 animate-pulse" />
+                 </div>
+                 <div className="absolute top-8 text-center w-full flex justify-center">
+                    <p className="bg-black/60 px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest backdrop-blur-md border border-white/10">
+                      Align OMR sheet within the frame
+                    </p>
+                 </div>
+              </div>
+
+              {/* Camera Controls */}
+              <div className="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-10 z-20">
+                 <Button type="button" variant="outline" className="rounded-full bg-black/50 border-white/20 text-white backdrop-blur-md" onClick={stopCamera}>
+                   Cancel
+                 </Button>
+                 
+                 <button 
+                   type="button" 
+                   onClick={capturePhoto}
+                   className="w-16 h-16 rounded-full bg-transparent hover:bg-white/10 border-4 border-emerald-500 p-1 flex items-center justify-center transition-colors focus:outline-none"
+                 >
+                   <div className="w-12 h-12 bg-white rounded-full shadow-lg" />
+                 </button>
+                 
+                 <div className="w-[74px]" /> {/* Spacer for centering */}
+              </div>
+            </div>
+          ) : !scanResult ? (
+            <div className="flex gap-4">
+              <input 
+                type="file" 
+                accept="image/jpeg, image/png" 
+                className="hidden" 
+                ref={fileInputRef}
+                onChange={handleFileUpload}
+                disabled={isScanning}
+              />
+
+              {isScanning ? (
+                <div className="w-full border-2 border-dashed border-emerald-500/50 rounded-3xl p-12 flex flex-col items-center justify-center text-center bg-emerald-500/[0.02]">
+                  <Loader2 className="w-12 h-12 text-emerald-500 animate-spin mb-4" />
+                  <h3 className="text-sm font-black uppercase tracking-widest text-emerald-500">Scanning Document...</h3>
+                  <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">Analyzing QR and bubbles</p>
+                </div>
+              ) : (
+                <>
+                  <div 
+                    className="flex-1 border-2 border-dashed border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/[0.02] transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
+                    onClick={startCamera}
+                  >
+                    <Camera className="w-10 h-10 text-emerald-500 mb-4" />
+                    <h3 className="text-sm font-black uppercase tracking-widest">Take Photo</h3>
+                    <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">Use mobile camera</p>
+                  </div>
+
+                  <div 
+                    className="flex-1 border-2 border-dashed border-white/10 hover:border-blue-500/50 hover:bg-blue-500/[0.02] transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <FileImage className="w-10 h-10 text-blue-500 mb-4" />
+                    <h3 className="text-sm font-black uppercase tracking-widest">Upload File</h3>
+                    <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">JPG or PNG format</p>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-6">
+              {/* Review Header */}
+              <div className="flex items-center justify-between p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+                <div>
+                  <h3 className="text-sm font-black uppercase tracking-widest text-emerald-500">Scan Complete</h3>
+                  <p className="text-xs text-muted-foreground font-medium mt-1">Detected Score: <span className="text-white font-bold">{scanResult.totalScore} / {scanResult.maxScore}</span></p>
+                </div>
+                
+                <div className="w-64">
+                  <Select value={selectedStudent} onValueChange={setSelectedStudent}>
+                    <SelectTrigger className="bg-black border-white/10 h-10">
+                      <SelectValue placeholder="Select Student..." />
+                    </SelectTrigger>
+                    <SelectContent className="bg-black border-white/10 max-h-60">
+                      {students.map((s) => (
+                        <SelectItem key={s._id} value={s._id}>
+                          <div className="flex items-center gap-2">
+                            <User className="h-3 w-3 text-emerald-500" />
+                            <span className="text-xs font-bold">{s.user?.fullName || 'Unknown'} ({s.studentId || 'No Roll'})</span>
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Legend */}
+              <div className="flex items-center gap-6 px-4 py-2 bg-black/20 rounded-lg text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-3 w-3 text-emerald-500/50" />
+                  <span>Confident Mark</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <AlertTriangle className="h-3 w-3 text-amber-500" />
+                  <span>Blank or Ambiguous Mark (Review Needed)</span>
+                </div>
+              </div>
+
+              {/* Review Matrix */}
+              <div className="h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
+                <div className="grid grid-cols-2 gap-4">
+                  {scanResult.results.map((r: any) => (
+                    <div key={r.questionNumber} className={`p-3 rounded-xl border flex items-center justify-between ${r.confidence === 'low' ? 'border-amber-500/50 bg-amber-500/5' : 'border-white/5 bg-white/[0.02]'}`}>
+                      <div className="flex items-center gap-3">
+                        <span className="text-xs font-black w-6 text-muted-foreground">{r.questionNumber}.</span>
+                        <div className="flex gap-1.5">
+                          {['A', 'B', 'C', 'D'].map((opt) => (
+                            <button
+                              key={opt}
+                              type="button"
+                              onClick={() => toggleOverride(r.questionNumber, opt)}
+                              className={`w-6 h-6 rounded-full text-[10px] font-bold transition-all ${
+                                r.detectedAnswer === opt 
+                                  ? 'bg-emerald-500 text-black border-emerald-500' 
+                                  : 'border border-white/20 text-muted-foreground hover:border-emerald-500/50'
+                              }`}
+                            >
+                              {opt}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      {r.confidence === 'low' ? (
+                        <AlertTriangle className="h-4 w-4 text-amber-500" />
+                      ) : (
+                        <CheckCircle2 className="h-4 w-4 text-emerald-500/50" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
+                <Button 
+                  variant="ghost" 
+                  onClick={() => setScanResult(null)}
+                  className="text-xs font-black uppercase tracking-widest text-muted-foreground"
+                >
+                  Scan Another
+                </Button>
+                <Button 
+                  onClick={handleSave}
+                  disabled={isSaving || !selectedStudent}
+                  className="bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-black uppercase tracking-widest"
+                >
+                  {isSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                  Confirm & Save
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

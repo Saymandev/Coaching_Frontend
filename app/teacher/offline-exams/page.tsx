@@ -28,6 +28,7 @@ import { OMRSheetGenerator } from '@/modules/exam/components/omr-sheet-generator
 import { QuestionPaperGenerator } from '@/modules/exam/components/question-paper-generator';
 import { BulkUploadModal } from '@/modules/result/components/bulk-upload-modal';
 import { OfflineEntryModal } from '@/modules/result/components/offline-entry-modal';
+import { OmrScanModal } from '@/modules/exam/components/omr-scan-modal';
 import { 
   Table, 
   TableBody, 
@@ -68,6 +69,7 @@ export default function OfflineExamsPage() {
   const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
   const [isOfflineModalOpen, setIsOfflineModalOpen] = useState(false);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [isOmrScanModalOpen, setIsOmrScanModalOpen] = useState(false);
   
   // Print Refs
   const [numberOfSets, setNumberOfSets] = useState(4);
@@ -106,6 +108,11 @@ export default function OfflineExamsPage() {
   const openBulkUpload = (exam: Exam) => {
     setSelectedExam(exam);
     setIsBulkModalOpen(true);
+  };
+
+  const openOmrScan = (exam: Exam) => {
+    setSelectedExam(exam);
+    setIsOmrScanModalOpen(true);
   };
 
   const examFilterFields: FilterField[] = [
@@ -261,6 +268,12 @@ export default function OfflineExamsPage() {
                               <UploadCloud className="mr-2 h-4 w-4" />
                               Bulk CSV Upload
                             </DropdownMenuItem>
+                            {(!exam.questions || exam.questions.length === 0 || exam.questions.some((q: any) => q.type === 'mcq')) && (
+                              <DropdownMenuItem onClick={() => openOmrScan(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-emerald-500/10 focus:text-emerald-500">
+                                <Activity className="mr-2 h-4 w-4" />
+                                Auto-Scan OMR (Camera/Image)
+                              </DropdownMenuItem>
+                            )}
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </div>
@@ -283,7 +296,7 @@ export default function OfflineExamsPage() {
 
       {/* Hidden print components rendered only when an exam is selected */}
       {selectedExam && (
-        <div style={{ display: 'none' }}>
+        <div className="absolute opacity-0 pointer-events-none -z-50 h-[1px] w-[1px] overflow-hidden">
           <OMRSheetGenerator 
             ref={printRef}
             exam={selectedExam}
@@ -321,6 +334,12 @@ export default function OfflineExamsPage() {
                // Usually would trigger a toast or navigate to results page
                window.location.reload();
             }}
+          />
+          <OmrScanModal 
+            open={isOmrScanModalOpen}
+            onOpenChange={setIsOmrScanModalOpen}
+            examId={selectedExam._id}
+            examTitle={selectedExam.title || 'Exam'}
           />
         </>
       )}

@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
+import api from '@/lib/api-client';
 
 interface OMRSheetGeneratorProps {
   exam: any;
@@ -8,22 +9,131 @@ interface OMRSheetGeneratorProps {
   numberOfSets?: number;
 }
 
-export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGeneratorProps>(({ exam, courseTitle, batchName, numberOfSets = 4 }, ref) => {
+export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGeneratorProps>(({ exam, courseTitle, batchName, numberOfSets = 4 }, externalRef) => {
+  const internalRef = useRef<HTMLDivElement>(null);
+  
+  // Use combined ref to support both printing and local measurement
+  const setRefs = (element: HTMLDivElement) => {
+    internalRef.current = element;
+    if (typeof externalRef === 'function') {
+      externalRef(element);
+    } else if (externalRef) {
+      externalRef.current = element;
+    }
+  };
+
   if (!exam) return null;
 
-  // For a beautiful 2-column or 4-column layout, we calculate rows
-  const numQuestions = exam.questions?.length || 50;
+  // Auto-Calibration
+  useEffect(() => {
+    if (!exam?._id || !internalRef.current) return;
+    
+    // Slight delay to ensure DOM is fully painted with proper dimensions
+    const timer = setTimeout(async () => {
+      const container = internalRef.current;
+      if (!container) return;
+
+      const containerRect = container.getBoundingClientRect();
+      
+      // Safety check: if width is 0, component is likely completely hidden/unmounted
+      if (containerRect.width === 0) return;
+
+      const layoutMap: Record<string, any> = {
+        qr: null,
+        bubbles: {},
+        regBubbles: [],
+        setBubbles: {}
+      };
+
+      // Measure QR
+      const qrEl = container.querySelector('[data-omr-qr]');
+      if (qrEl) {
+        const rect = qrEl.getBoundingClientRect();
+        layoutMap.qr = {
+          x: rect.left - containerRect.left,
+          y: rect.top - containerRect.top,
+          width: rect.width,
+          height: rect.height
+        };
+      }
+
+      // Measure Answer Bubbles
+      const bubbles = container.querySelectorAll('[data-omr-bubble]');
+      bubbles.forEach(b => {
+        const id = b.getAttribute('data-omr-bubble'); // format: "1-A"
+        if (!id) return;
+        const [qNum, opt] = id.split('-');
+        
+        if (!layoutMap.bubbles[qNum]) layoutMap.bubbles[qNum] = {};
+        
+        const rect = b.getBoundingClientRect();
+        layoutMap.bubbles[qNum][opt] = {
+          x: (rect.left - containerRect.left) + (rect.width / 2),
+          y: (rect.top - containerRect.top) + (rect.height / 2),
+          width: rect.width,
+          height: rect.height
+        };
+      });
+
+      // Measure Registration Bubbles
+      const regBubbles = container.querySelectorAll('[data-omr-reg]');
+      regBubbles.forEach(b => {
+        const id = b.getAttribute('data-omr-reg'); // format: "col-row"
+        if (!id) return;
+        const [col, row] = id.split('-').map(Number);
+        
+        if (!layoutMap.regBubbles[col]) layoutMap.regBubbles[col] = [];
+        
+        const rect = b.getBoundingClientRect();
+        layoutMap.regBubbles[col][row] = {
+          x: (rect.left - containerRect.left) + (rect.width / 2),
+          y: (rect.top - containerRect.top) + (rect.height / 2),
+          width: rect.width,
+          height: rect.height
+        };
+      });
+
+      // Measure Set Code Bubbles
+      const setBubbles = container.querySelectorAll('[data-omr-set]');
+      setBubbles.forEach(b => {
+        const setCode = b.getAttribute('data-omr-set');
+        if (!setCode) return;
+        
+        const rect = b.getBoundingClientRect();
+        layoutMap.setBubbles[setCode] = {
+          x: (rect.left - containerRect.left) + (rect.width / 2),
+          y: (rect.top - containerRect.top) + (rect.height / 2),
+          width: rect.width,
+          height: rect.height
+        };
+      });
+
+      try {
+        await api.post(`/exam/${exam._id}/omr-layout`, layoutMap);
+        console.log('[OMR] Auto-calibrated layout map sent to server.');
+      } catch (err) {
+        console.error('[OMR] Failed to save layout map', err);
+      }
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [exam._id, exam.questions?.length, exam.questionsToShow]);
+
+  // Use questionsToShow if set, otherwise fall back to total questions
+  const totalQuestions = exam.questions?.length || 50;
+  const numQuestions = (exam.questionsToShow && exam.questionsToShow > 0) ? Math.min(exam.questionsToShow, totalQuestions) : totalQuestions;
   const questions = Array.from({ length: numQuestions }, (_, i) => i + 1);
 
-  // Determine columns (up to 25 questions per column)
+  // Determine columns — use 4 columns for compact layout
   const columns = [];
-  const chunkSize = 25;
+  const numCols = numQuestions <= 20 ? 2 : numQuestions <= 60 ? 4 : 4;
+  const chunkSize = Math.ceil(numQuestions / numCols);
   for (let i = 0; i < questions.length; i += chunkSize) {
     columns.push(questions.slice(i, i + chunkSize));
   }
 
   return (
-    <div className="hidden">
+    <div className="absolute top-0 left-0 -z-[9999] opacity-0 pointer-events-none">
       <style type="text/css" media="print">
         {`
           @page { size: A4; margin: 0; }
@@ -31,7 +141,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         `}
       </style>
       <div 
-        ref={ref} 
+        ref={setRefs} 
         className="bg-white text-black font-sans w-[210mm] h-[297mm] p-[10mm] relative box-border overflow-hidden"
         style={{
            width: '210mm',
@@ -58,7 +168,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
             </div>
             
             <div className="flex flex-col items-center gap-1 absolute right-10 top-10">
-              <div className="border-[3px] border-black p-0.5">
+              <div className="border-[3px] border-black p-0.5" data-omr-qr="true">
                 <QRCodeSVG 
                   value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
                   size={60} 
@@ -108,6 +218,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                     {Array.from({ length: 10 }).map((_, rowIndex) => (
                       <div 
                         key={`rg-${colIndex}-${rowIndex}`} 
+                        data-omr-reg={`${colIndex}-${rowIndex}`}
                         className="w-[14px] h-[14px] rounded-full border border-black flex items-center justify-center text-[7px] font-bold"
                       >
                         {rowIndex}
@@ -125,7 +236,10 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                 {['A', 'B', 'C', 'D'].slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
                   <div key={`set-${set}`} className="flex flex-col gap-2 items-center">
                     <span className="text-[10px] font-black bg-black text-white w-4 h-4 flex items-center justify-center">{set}</span>
-                    <div className="w-[16px] h-[16px] rounded-full border-[1.5px] border-black flex items-center justify-center text-[9px] font-bold mt-2">
+                    <div 
+                      data-omr-set={set}
+                      className="w-[16px] h-[16px] rounded-full border-[1.5px] border-black flex items-center justify-center text-[9px] font-bold mt-2"
+                    >
                       {set}
                     </div>
                   </div>
@@ -135,18 +249,19 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
           </div>
 
           {/* Answer Matrix - BOTTOM */}
-          <div className="flex-1 p-4">
-            <div className="flex justify-between px-4">
+          <div className="flex-1 flex items-start justify-center pt-4">
+            <div className="flex gap-6">
               {columns.map((columnGroup, colGroupIndex) => (
-                <div key={`col-${colGroupIndex}`} className="flex flex-col border-r last:border-r-0 border-black/20 pr-4 last:pr-0">
+                <div key={`col-${colGroupIndex}`} className="flex flex-col  ">
                   {columnGroup.map((qNum) => (
-                    <div key={`q-${qNum}`} className="flex items-center gap-2 mb-[6px]">
-                      <span className="text-[11px] font-black w-5 text-right">{qNum}.</span>
-                      <div className="flex gap-1.5">
+                    <div key={`q-${qNum}`} className="flex items-center gap-3 mb-[5px]">
+                      <span className="text-[11px] font-black w-6 text-right">{qNum}.</span>
+                      <div className="flex gap-2.5">
                         {['A', 'B', 'C', 'D'].map((opt) => (
                           <div 
                             key={`opt-${qNum}-${opt}`}
-                            className="w-[16px] h-[16px] rounded-full border border-black flex items-center justify-center text-[8px] font-bold text-black/80"
+                            data-omr-bubble={`${qNum}-${opt}`}
+                            className="w-[18px] h-[18px] rounded-full border-[1.5px] border-black flex items-center justify-center text-[8px] font-bold text-black/80"
                           >
                             {opt}
                           </div>
