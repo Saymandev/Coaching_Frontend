@@ -37,7 +37,8 @@ export default function GlobalEvaluationsPage() {
       const { data } = await api.get('/exam', { 
         params: { teacher: profile?._id } 
       });
-      return data;
+      // Handle both paginated { data: [...] } and plain array responses
+      return Array.isArray(data) ? data : (data?.data || []);
     },
     enabled: !!profile?._id
   });
@@ -49,7 +50,8 @@ export default function GlobalEvaluationsPage() {
       const { data } = await api.get('/assignment', { 
         params: { teacher: profile?._id } 
       });
-      return data;
+      // Handle both paginated { data: [...] } and plain array responses
+      return Array.isArray(data) ? data : (data?.data || []);
     },
     enabled: !!profile?._id
   });

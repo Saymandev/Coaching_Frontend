@@ -17,7 +17,8 @@ import {
   Briefcase,
   Layers,
   Video,
-  Printer
+  Printer,
+  X
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useUIStore } from '@/store/use-ui-store';
@@ -57,17 +58,31 @@ export function TeacherSidebar() {
 
       <div className="relative h-full flex flex-col p-4">
         {/* Logo Section */}
-        <div className="flex items-center gap-4 px-2 mb-10 h-12">
-          <div className="h-10 w-10 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-             <Briefcase className="text-black h-5 w-5" />
+        <div className="flex items-center justify-between px-2 mb-10 h-12">
+          <div className="flex items-center gap-4">
+            <div className="h-10 w-10 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+               <Briefcase className="text-black h-5 w-5" />
+            </div>
+            <div className={cn(
+              "flex flex-col transition-all duration-300",
+              !isSidebarOpen && "opacity-0 invisible translate-x-[-10px]"
+            )}>
+              <span className="text-sm font-black uppercase italic tracking-tighter leading-none">Mentor <span className="text-emerald-500">Node</span></span>
+              <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-[0.3em] mt-1">Institutional Expert</span>
+            </div>
           </div>
-          <div className={cn(
-            "flex flex-col transition-all duration-300",
-            !isSidebarOpen && "opacity-0 invisible translate-x-[-10px]"
-          )}>
-            <span className="text-sm font-black uppercase italic tracking-tighter leading-none">Mentor <span className="text-emerald-500">Node</span></span>
-            <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-[0.3em] mt-1">Institutional Expert</span>
-          </div>
+
+          {/* Mobile Close Button */}
+          {isSidebarOpen && (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={toggleSidebar}
+              className="h-10 w-10 rounded-xl hover:bg-white/5 lg:hidden shrink-0 text-muted-foreground hover:text-white"
+            >
+              <X className="h-5 w-5" />
+            </Button>
+          )}
         </div>
 
         {/* Navigation Matrix */}
@@ -78,6 +93,11 @@ export function TeacherSidebar() {
               <Link
                 key={item.label}
                 href={item.href}
+                onClick={() => {
+                  if (window.innerWidth < 1024) {
+                    toggleSidebar();
+                  }
+                }}
                 className={cn(
                   "flex items-center gap-4 px-3 py-3 rounded-2xl transition-all duration-300 group/item relative",
                   isActive 

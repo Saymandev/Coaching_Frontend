@@ -5,6 +5,7 @@ export const courseSchema = z.object({
   description: z.string().optional(),
   price: z.number().min(0, "Pricing cannot be negative"),
   thumbnail: z.string().optional(),
+  duration: z.string().optional(),
   category: z.string().optional(),
   status: z.union([z.literal('DRAFT'), z.literal('PUBLISHED'), z.literal('ARCHIVED')]),
 });
@@ -44,6 +45,7 @@ export interface Course {
   description?: string;
   price: number;
   thumbnail?: string;
+  duration?: string;
   category?: string;
   status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
   modules: Module[];

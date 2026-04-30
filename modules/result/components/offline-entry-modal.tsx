@@ -23,6 +23,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedStudent, setSelectedStudent] = useState<string | null>(null);
   const [marks, setMarks] = useState('');
+  const [localSubmittedIds, setLocalSubmittedIds] = useState<Set<string>>(new Set());
   
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -41,6 +42,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
 
   const eligibleStudents = students.filter((s: any) => 
     !existingStudentIds.has(s._id) &&
+    !localSubmittedIds.has(s._id) &&
     ((s.user?.fullName || '').toLowerCase().includes((searchTerm || '').toLowerCase()) || 
      (s.studentId || '').toLowerCase().includes((searchTerm || '').toLowerCase()))
   );
@@ -55,9 +57,13 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
       });
     },
     onSuccess: () => {
+      // Immediately track this student locally so they disappear from the list
+      if (selectedStudent) {
+        setLocalSubmittedIds(prev => new Set(prev).add(selectedStudent));
+      }
       queryClient.invalidateQueries({ queryKey: ['exam-results', examId] });
       toast({
-        title: "Assessment Synchronized",
+        title: "✅ Assessment Synchronized",
         description: "The offline marks have been successfully committed to the database.",
       });
       setSelectedStudent(null);
@@ -66,11 +72,16 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
       // Keep modal open to allow rapid entry of multiple students
     },
     onError: (error: any) => {
+      const errorMsg = error?.response?.data?.message || error?.message || "Failed to commit assessment.";
       toast({
-        title: "Synchronization Error",
-        description: error.response?.data?.message || "Failed to commit assessment.",
-        variant: "destructive"
+        title: "⛔ Duplicate Entry Blocked",
+        description: errorMsg,
+        variant: "destructive",
+        duration: 6000,
       });
+      // Also go back to student selection so they can pick another student
+      setSelectedStudent(null);
+      setMarks('');
     }
   });
 

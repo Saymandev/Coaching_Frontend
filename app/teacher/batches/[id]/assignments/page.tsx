@@ -46,7 +46,11 @@ export default function BatchAssignmentsPage() {
   // Fetch assignments for this batch
   const { data: assignments = [], isLoading: isAssignmentsLoading } = useQuery({
     queryKey: ['batch-assignments', batchId],
-    queryFn: () => AssignmentService.getBatchAssignments(batchId),
+    queryFn: async () => {
+      const data = await AssignmentService.getBatchAssignments(batchId);
+      // Handle both paginated { data: [...] } and plain array responses
+      return Array.isArray(data) ? data : (data?.data || []);
+    },
     enabled: !!batchId
   });
 

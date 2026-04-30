@@ -21,7 +21,7 @@ interface BulkUploadModalProps {
 
 export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSuccess }: BulkUploadModalProps) {
   const [isUploading, setIsUploading] = useState(false);
-  const [results, setResults] = useState<{ processed: number; skipped: number } | null>(null);
+  const [results, setResults] = useState<{ processed: number; skipped: number; skippedDetails: any[] } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -71,13 +71,22 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
       
       setResults({
         processed: res.processedCount,
-        skipped: res.skippedCount
+        skipped: res.skippedCount,
+        skippedDetails: res.skipped || []
       });
 
-      toast({
-        title: "Bulk Upload Complete",
-        description: `Processed: ${res.processedCount}. Skipped: ${res.skippedCount}.`,
-      });
+      if (res.skippedCount > 0) {
+        toast({
+          title: "⚠️ Bulk Upload Complete (With Skips)",
+          description: `Saved: ${res.processedCount}. Skipped: ${res.skippedCount} (duplicates/invalid).`,
+          variant: res.processedCount === 0 ? "destructive" : "default",
+        });
+      } else {
+        toast({
+          title: "✅ Bulk Upload Complete",
+          description: `All ${res.processedCount} results saved successfully.`,
+        });
+      }
 
       if (res.processedCount > 0) {
         onSuccess();
@@ -154,12 +163,24 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
               </div>
 
               {results.skipped > 0 && (
-                <div className="p-6 rounded-3xl border border-red-500/10 bg-red-500/5 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <AlertCircle className="w-6 h-6 text-red-500" />
-                    <span className="text-xs font-black uppercase tracking-widest">Skipped (Invalid/Duplicates)</span>
+                <div className="space-y-2">
+                  <div className="p-6 rounded-3xl border border-red-500/10 bg-red-500/5 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <AlertCircle className="w-6 h-6 text-red-500" />
+                      <span className="text-xs font-black uppercase tracking-widest">Skipped (Duplicates/Invalid)</span>
+                    </div>
+                    <span className="text-2xl font-black text-red-500">{results.skipped}</span>
                   </div>
-                  <span className="text-2xl font-black text-red-500">{results.skipped}</span>
+                  {results.skippedDetails && results.skippedDetails.length > 0 && (
+                    <div className="max-h-32 overflow-y-auto space-y-1 pr-2 custom-scrollbar">
+                      {results.skippedDetails.map((s: any, i: number) => (
+                        <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-red-500/5 border border-red-500/10 text-xs">
+                          <span className="font-bold text-white/80">{s.studentId}</span>
+                          <span className="font-bold text-red-400 text-[10px] uppercase">{s.reason}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
               

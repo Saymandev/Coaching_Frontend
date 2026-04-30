@@ -148,7 +148,9 @@ export default function ExplorationNexusPage() {
                           </div>
                           <div className="flex flex-col">
                              <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/30">Duration</span>
-                             <span className="text-[11px] font-bold text-white uppercase italic">12 Weeks</span>
+                             <span className="text-[11px] font-bold text-white uppercase italic">
+                               {batch.course?.duration || `${batch.course?.lessonCount || 0} Lessons`}
+                             </span>
                           </div>
                        </div>
                     </div>

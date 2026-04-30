@@ -203,9 +203,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
     setIsSaving(true);
     try {
-      // Send result to the existing offline bulk endpoint (or create a specific one later)
-      // The current bulk upload expects an array of { studentId, marksObtained }
-      await api.post(`/result/bulk-offline`, {
+      const { data } = await api.post(`/result/bulk-offline`, {
         examId: scanResult.examId,
         results: [
           {
@@ -216,11 +214,22 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
         ]
       });
 
-      toast({ title: 'Success', description: 'Result saved successfully.' });
-      onOpenChange(false);
+      // Check if the result was actually saved or skipped (duplicate)
+      if (data.skipped && data.skipped.length > 0) {
+        const reason = data.skipped[0]?.reason || 'Duplicate entry detected';
+        toast({ 
+          title: '⛔ Result Already Exists', 
+          description: `This student already has a recorded result for this exam. ${reason}`,
+          variant: 'destructive',
+          duration: 6000,
+        });
+      } else {
+        toast({ title: '✅ Result Saved', description: 'OMR result saved successfully.' });
+        onOpenChange(false);
+      }
     } catch (error: any) {
       toast({ 
-        title: 'Error', 
+        title: '⛔ Save Failed', 
         description: error.response?.data?.message || 'Failed to save result.',
         variant: 'destructive'
       });

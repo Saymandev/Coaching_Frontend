@@ -16,7 +16,8 @@ import {
   CheckCircle2,
   BookOpen,
   LayoutGrid,
-  Zap
+  Zap,
+  AlertTriangle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useDebounce } from '@/hooks/use-debounce';
@@ -217,7 +218,24 @@ export default function OfflineExamsPage() {
                   <TableRow key={exam._id} className="border-white/5 hover:bg-white/[0.02] transition-colors h-24 group">
                     <TableCell className="pl-8">
                       <div className="flex flex-col">
-                        <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">{exam.title}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">{exam.title}</span>
+                          {exam.status === 'completed' && (
+                            <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-red-500/10 text-red-500 border border-red-500/20 flex items-center gap-1">
+                              <AlertTriangle className="h-2.5 w-2.5" /> Expired
+                            </span>
+                          )}
+                          {exam.status === 'draft' && (
+                            <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                              Draft
+                            </span>
+                          )}
+                          {exam.status === 'ongoing' && (
+                            <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                              Live
+                            </span>
+                          )}
+                        </div>
                         <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest flex items-center gap-2 mt-1">
                           <Clock className="h-3 w-3" /> {exam.durationMinutes} Minutes Duration
                         </span>

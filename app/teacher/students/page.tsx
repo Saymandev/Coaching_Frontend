@@ -40,7 +40,8 @@ export default function GlobalPersonnelHub() {
       const { data } = await api.get('/student', { 
         params: { teacherId: profile?._id } 
       });
-      return data;
+      // Handle both paginated { data: [...] } and plain array responses
+      return Array.isArray(data) ? data : (data?.data || []);
     },
     enabled: !!profile?._id
   });

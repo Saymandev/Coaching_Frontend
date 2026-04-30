@@ -41,6 +41,11 @@ export const ResultService = {
     return data;
   },
 
+  getById: async (id: string) => {
+    const { data } = await api.get(`/result/${id}`);
+    return data;
+  },
+
   submitOfflineResult: async (payload: { examId: string, studentId: string, marksObtained: number }) => {
     const { data } = await api.post('/result/offline', payload);
     return data;

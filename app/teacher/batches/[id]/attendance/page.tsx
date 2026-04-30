@@ -48,7 +48,8 @@ export default function BatchAttendancePage() {
     queryKey: ['batch-students', id],
     queryFn: async () => {
       const { data } = await api.get('/student', { params: { batchId: id } });
-      return data;
+      // Handle both paginated { data: [...] } and plain array responses
+      return Array.isArray(data) ? data : (data?.data || []);
     },
     enabled: !!id
   });

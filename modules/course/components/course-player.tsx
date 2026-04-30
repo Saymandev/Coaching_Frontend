@@ -313,25 +313,40 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
     }
 
     let found = false;
+    let nextLessonCandidate: Lesson | null = null;
+    let nextModuleIdCandidate: string | null = null;
+
     for (const module of curriculum) {
       for (let i = 0; i < module.lessons.length; i++) {
         if (module.lessons[i]._id === activeLesson._id) {
           if (i < module.lessons.length - 1) {
-            setActiveLesson(module.lessons[i + 1]);
-            return;
+            nextLessonCandidate = module.lessons[i + 1];
+          } else {
+             // Move to next module's first lesson
+            const nextModuleIndex = curriculum.indexOf(module) + 1;
+            if (nextModuleIndex < curriculum.length) {
+              nextLessonCandidate = curriculum[nextModuleIndex].lessons[0];
+              nextModuleIdCandidate = curriculum[nextModuleIndex]._id;
+            }
           }
           found = true;
           break;
         }
       }
-      if (found) {
-        // Move to next module's first lesson
-        const nextModuleIndex = curriculum.indexOf(module) + 1;
-        if (nextModuleIndex < curriculum.length) {
-          setActiveLesson(curriculum[nextModuleIndex].lessons[0]);
-          setExpandedModules(prev => ({ ...prev, [curriculum[nextModuleIndex]._id]: true }));
+      if (found) break;
+    }
+
+    if (nextLessonCandidate) {
+      // Check if next lesson is locked
+      if (isAdmin || isCompleted || enrollment?.completedLessons?.some((id: any) => stringifyId(id) === stringifyId(nextLessonCandidate?._id))) {
+        setActiveLesson(nextLessonCandidate);
+        if (nextModuleIdCandidate) {
+          setExpandedModules(prev => ({ ...prev, [nextModuleIdCandidate!]: true }));
         }
-        return;
+      } else {
+        // Next lesson is locked because current one was just finalized (or not)
+        // Wait for mutation to succeed or just stay on current?
+        // Usually, after finalize succeeds, the next one unlocks.
       }
     }
   };
@@ -463,6 +478,19 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
     setExpandedModules(prev => ({ ...prev, [sId]: !prev[sId] }));
   };
 
+  const flattenedLessons = curriculum?.reduce((acc: any[], mod: any) => [...acc, ...mod.lessons], []) || [];
+  
+  const isLessonLocked = (lessonId: string) => {
+    if (isAdmin) return false;
+    const lessonIndex = flattenedLessons.findIndex((l: any) => stringifyId(l._id) === lessonId);
+    if (lessonIndex <= 0) return false; // First lesson is never locked
+    
+    const prevLesson = flattenedLessons[lessonIndex - 1];
+    const isPrevCompleted = enrollment?.completedLessons?.some((id: any) => stringifyId(id) === stringifyId(prevLesson._id));
+    
+    return !isPrevCompleted;
+  };
+
   if (isLoading) {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-black gap-4">
@@ -549,41 +577,52 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                         className="overflow-hidden pl-3 md:pl-4 pr-1 space-y-1"
                       >
                           {module.lessons?.map((lesson: any) => {
-                            const lessonId = stringifyId(lesson._id);
-                            const isActive = stringifyId(activeLesson?._id) === lessonId;
-                            return (
-                              <button
-                                key={lessonId}
-                                onClick={() => {
-                                  setActiveLesson(lesson);
-                                  if (isMobile) setIsSidebarOpen(false);
-                                }}
-                                className={cn(
-                                  "w-full p-3 md:p-4 rounded-lg md:rounded-xl flex items-center justify-between text-left group transition-all",
-                                  isActive ? "bg-white/[0.05] border border-white/10" : "hover:bg-white/[0.01]"
-                                )}
-                              >
-                                <div className="flex items-center gap-2 md:gap-3">
-                                  <div className={cn(
-                                    "h-1.5 w-1.5 md:h-2 md:w-2 rounded-full border transition-all",
-                                    isActive ? "bg-emerald-500 border-emerald-400 shadow-[0_0_10px_#10b981]" : "border-white/10"
-                                  )} />
-                                  <span className={cn(
-                                    "text-[9px] md:text-[10px] font-bold uppercase tracking-[0.15em] transition-all",
-                                    isActive ? "text-white" : "text-muted-foreground group-hover:text-white/60"
-                                  )}>
-                                    {lesson.title}
-                                  </span>
-                                  {enrollment?.completedLessons?.some((id: any) => stringifyId(id) === lessonId) && (
-                                    <CheckCircle2 className="h-2 w-2 md:h-2.5 md:w-2.5 text-emerald-500/60" />
-                                  )}
-                                </div>
-                                <PlayCircle className={cn(
-                                  "h-2.5 w-2.5 md:h-3 md:w-3 transition-all",
-                                  isActive ? "text-emerald-500 opacity-100" : "text-white/10 opacity-0 group-hover:opacity-100"
-                                )} />
-                              </button>
-                            );
+                              const lessonId = stringifyId(lesson._id);
+                             const isActive = stringifyId(activeLesson?._id) === lessonId;
+                             const isLocked = isLessonLocked(lessonId);
+
+                             return (
+                               <button
+                                 key={lessonId}
+                                 disabled={isLocked}
+                                 onClick={() => {
+                                   if (!isLocked) {
+                                     setActiveLesson(lesson);
+                                     if (isMobile) setIsSidebarOpen(false);
+                                   }
+                                 }}
+                                 className={cn(
+                                   "w-full p-3 md:p-4 rounded-lg md:rounded-xl flex items-center justify-between text-left group transition-all relative",
+                                   isActive ? "bg-white/[0.05] border border-white/10" : "hover:bg-white/[0.01]",
+                                   isLocked && "opacity-40 cursor-not-allowed grayscale"
+                                 )}
+                               >
+                                 <div className="flex items-center gap-2 md:gap-3">
+                                   <div className={cn(
+                                     "h-1.5 w-1.5 md:h-2 md:w-2 rounded-full border transition-all",
+                                     isActive ? "bg-emerald-500 border-emerald-400 shadow-[0_0_10px_#10b981]" : "border-white/10",
+                                     isLocked && "bg-white/5 border-white/5"
+                                   )} />
+                                   <span className={cn(
+                                     "text-[9px] md:text-[10px] font-bold uppercase tracking-[0.15em] transition-all",
+                                     isActive ? "text-white" : "text-muted-foreground group-hover:text-white/60"
+                                   )}>
+                                     {lesson.title}
+                                   </span>
+                                   {enrollment?.completedLessons?.some((id: any) => stringifyId(id) === lessonId) && (
+                                     <CheckCircle2 className="h-2 w-2 md:h-2.5 md:w-2.5 text-emerald-500/60" />
+                                   )}
+                                 </div>
+                                 {isLocked ? (
+                                   <Lock className="h-2.5 w-2.5 md:h-3 md:w-3 text-white/20" />
+                                 ) : (
+                                   <PlayCircle className={cn(
+                                     "h-2.5 w-2.5 md:h-3 md:w-3 transition-all",
+                                     isActive ? "text-emerald-500 opacity-100" : "text-white/10 opacity-0 group-hover:opacity-100"
+                                   )} />
+                                 )}
+                               </button>
+                             );
                           })}
                           {(!module.lessons || module.lessons.length === 0) && (
                             <div className="p-4 text-center">

@@ -5,6 +5,7 @@ import { useExams } from '@/hooks/api/use-exams';
 import { useResults } from '@/hooks/api/use-results';
 import { ResultTable } from '@/modules/result/components/result-table';
 import { Result } from '@/types/result';
+import { ResultService } from '@/services/result-service';
 import { 
   Plus, 
   Search, 
@@ -22,7 +23,8 @@ import {
   LayoutGrid,
   FileText,
   Printer,
-  UploadCloud
+  UploadCloud,
+  CheckCircle2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -56,6 +58,8 @@ export default function ResultsPage() {
   const debouncedSearch = useDebounce(searchTerm, 500);
 
   const [selectedResult, setSelectedResult] = useState<Result | null>(null);
+  const [fullResult, setFullResult] = useState<any>(null);
+  const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [editMarks, setEditMarks] = useState<Record<string, { marks: number; feedback: string }>>({});
 
@@ -121,17 +125,36 @@ export default function ResultsPage() {
     setPage(1);
   };
 
-  const handleViewDetails = (result: Result) => {
+  const handleViewDetails = async (result: Result) => {
     setSelectedResult(result);
-    const initialMarks: Record<string, { marks: number; feedback: string }> = {};
-    result.answers.forEach(ans => {
-      initialMarks[ans.questionId] = {
-        marks: ans.marksObtained,
-        feedback: ans.teacherFeedback || ''
-      };
-    });
-    setEditMarks(initialMarks);
     setIsDetailOpen(true);
+    setIsLoadingDetail(true);
+    try {
+      const full = await ResultService.getById(result._id);
+      setFullResult(full);
+      const initialMarks: Record<string, { marks: number; feedback: string }> = {};
+      (full.answers || []).forEach((ans: any) => {
+        initialMarks[ans.questionId] = {
+          marks: ans.marksObtained,
+          feedback: ans.teacherFeedback || ''
+        };
+      });
+      setEditMarks(initialMarks);
+    } catch (e) {
+      console.error('Failed to fetch result details:', e);
+      // Fallback to list data
+      setFullResult(result);
+      const initialMarks: Record<string, { marks: number; feedback: string }> = {};
+      result.answers.forEach(ans => {
+        initialMarks[ans.questionId] = {
+          marks: ans.marksObtained,
+          feedback: ans.teacherFeedback || ''
+        };
+      });
+      setEditMarks(initialMarks);
+    } finally {
+      setIsLoadingDetail(false);
+    }
   };
 
   const handleUpdateMark = (questionId: string, marks: number) => {
@@ -288,9 +311,18 @@ export default function ResultsPage() {
             </div>
           </DialogHeader>
 
-          <div className="flex-1 overflow-y-auto pr-4 no-scrollbar min-h-0">
+           <div className="flex-1 overflow-y-auto pr-4 no-scrollbar min-h-0">
              <div className="relative z-10 space-y-6">
-              {selectedResult?.answers.map((answer, index) => (
+              {isLoadingDetail ? (
+                <div className="flex flex-col items-center justify-center py-20 gap-4">
+                  <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+                  <span className="text-xs font-black uppercase tracking-widest text-muted-foreground">Loading Question Data...</span>
+                </div>
+              ) : (fullResult || selectedResult)?.answers.map((answer: any, index: number) => {
+                // Find the matching question from the exam's embedded questions
+                const examQuestions = (fullResult || selectedResult)?.exam?.questions || [];
+                const question = examQuestions.find((q: any) => q._id?.toString() === answer.questionId?.toString() || q._id === answer.questionId);
+                return (
                 <div key={index} className="p-6 rounded-3xl bg-white/[0.02] border border-white/5 space-y-4">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Vector {(index+1).toString().padStart(2, '0')}</span>
@@ -299,16 +331,40 @@ export default function ResultsPage() {
                     </Badge>
                   </div>
                   <div className="space-y-4">
-                    <div className="text-sm font-bold text-white/80 leading-relaxed italic">
-                        Question Ref: {answer.questionId}
+                    <div className="text-sm font-bold text-white/80 leading-relaxed">
+                        {question?.questionText || `Question #${index + 1}`}
                     </div>
+                    {question?.options && question.options.length > 0 && (
+                      <div className="grid grid-cols-2 gap-2">
+                        {question.options.map((opt: string, oi: number) => {
+                          const optionLetter = String.fromCharCode(65 + oi);
+                          const isStudentChoice = answer.studentAnswer === opt || answer.studentAnswer === optionLetter;
+                          const isCorrectOption = question.correctAnswer === optionLetter;
+                          return (
+                            <div key={oi} className={`p-3 rounded-xl border text-xs font-bold flex items-center gap-2 ${
+                              isCorrectOption ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-400' : 
+                              isStudentChoice && !answer.isCorrect ? 'border-red-500/30 bg-red-500/5 text-red-400' : 
+                              'border-white/5 bg-black text-white/60'
+                            }`}>
+                              <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-black ${
+                                isCorrectOption ? 'bg-emerald-500/20 text-emerald-500' : 
+                                isStudentChoice ? 'bg-red-500/20 text-red-500' : 
+                                'bg-white/5 text-white/30'
+                              }`}>{optionLetter}</span>
+                              {opt}
+                              {isCorrectOption && <CheckCircle2 className="h-3 w-3 ml-auto text-emerald-500" />}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                     <div className="grid grid-cols-2 gap-4">
                        <div className="p-4 rounded-2xl bg-black border border-white/5">
                           <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Personnel Response</span>
-                          <span className="text-xs font-bold text-white line-clamp-4">{answer.studentAnswer}</span>
+                          <span className="text-xs font-bold text-white line-clamp-4">{answer.studentAnswer || <span className="text-muted-foreground italic">No response</span>}</span>
                        </div>
                        <div className="p-4 rounded-2xl bg-black border border-white/5">
-                          <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Assigned Marks</span>
+                          <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Assigned Marks ({question?.marks || 0} max)</span>
                           <Input 
                             type="number"
                             value={editMarks[answer.questionId]?.marks || 0}
@@ -328,7 +384,8 @@ export default function ResultsPage() {
                     </div>
                   </div>
                 </div>
-              ))}
+              );
+              })}
              </div>
           </div>
 
