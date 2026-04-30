@@ -12,9 +12,10 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Edit2, Search, Trash2 } from 'lucide-react';
+import { Edit2, Search, Trash2, ArrowRightLeft } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
+import { TransferBatchModal } from './transfer-batch-modal';
 
 interface EnrollmentTableProps {
   enrollments: Enrollment[];
@@ -22,10 +23,13 @@ interface EnrollmentTableProps {
   onEdit: (enrollment: Enrollment) => void;
   onDelete: (id: string) => void;
   isDeletingId?: string;
+  onTransfer?: (enrollmentId: string, targetBatchId: string) => Promise<void>;
+  isTransferring?: boolean;
 }
 
-export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDeletingId }: EnrollmentTableProps) {
+export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDeletingId, onTransfer, isTransferring = false }: EnrollmentTableProps) {
   const [searchTerm, setSearchTerm] = useState('');
+  const [transferEnrollment, setTransferEnrollment] = useState<Enrollment | null>(null);
 
   const filteredEnrollments = enrollments.filter((e) => 
     e.student?.user?.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -142,6 +146,17 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                       >
                         <Edit2 className="h-4 w-4" />
                       </Button>
+                      {onTransfer && (
+                         <Button 
+                           variant="ghost" 
+                           size="icon" 
+                           onClick={() => setTransferEnrollment(en)}
+                           className="h-8 w-8 hover:bg-blue-500/10 hover:text-blue-500"
+                           title="Transfer Cohort"
+                         >
+                           <ArrowRightLeft className="h-4 w-4" />
+                         </Button>
+                      )}
                       <Button 
                         variant="ghost" 
                         size="icon" 
@@ -159,6 +174,16 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
           </TableBody>
         </Table>
       </div>
+
+      {onTransfer && (
+        <TransferBatchModal 
+          open={!!transferEnrollment}
+          onOpenChange={(open) => !open && setTransferEnrollment(null)}
+          enrollment={transferEnrollment}
+          onTransfer={onTransfer}
+          isTransferring={isTransferring}
+        />
+      )}
     </div>
   );
 }

@@ -42,5 +42,10 @@ export const UserService = {
   toggleChatRestriction: async (userId: string) => {
     const { data } = await api.patch(`/user/${userId}/chat-restriction`);
     return data;
+  },
+
+  reactivateUser: async (userId: string) => {
+    const { data } = await api.patch(`/user/${userId}/reactivate`);
+    return data;
   }
 };

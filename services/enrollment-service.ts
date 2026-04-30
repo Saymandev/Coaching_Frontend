@@ -32,4 +32,9 @@ export const EnrollmentService = {
     const { data } = await api.patch(`/enrollment/${enrollmentId}/activity`, { lessonId, time });
     return data;
   },
+
+  transferBatch: async (enrollmentId: string, targetBatchId: string) => {
+    const { data } = await api.patch(`/enrollment/${enrollmentId}/transfer`, { targetBatchId });
+    return data;
+  },
 };

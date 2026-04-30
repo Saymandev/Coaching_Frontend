@@ -24,7 +24,8 @@ export default function UsersManagementPage() {
     isLoading, 
     createUser, 
     updateUser, 
-    deleteUser 
+    deleteUser,
+    reactivateUser 
   } = useUsers({ 
     page,
     limit: 10,
@@ -88,6 +89,12 @@ export default function UsersManagementPage() {
     }
   };
 
+  const handleReactivate = async (id: string) => {
+    if (confirm('Are you sure you want to restore access for this user? If they are a student, their guardian access will also be restored.')) {
+      await reactivateUser.mutateAsync(id);
+    }
+  };
+
   const handleSubmit = async (data: UserFormData) => {
     try {
       if (selectedUser) {
@@ -145,6 +152,7 @@ export default function UsersManagementPage() {
           isLoading={isLoading} 
           onEdit={handleOpenEdit} 
           onDelete={handleDelete}
+          onReactivate={handleReactivate}
           isDeletingId={isDeletingId}
         />
         

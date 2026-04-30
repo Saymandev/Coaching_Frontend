@@ -15,7 +15,8 @@ export default function AccountantEnrollmentsPage() {
     isLoading, 
     createEnrollment, 
     updateEnrollment, 
-    deleteEnrollment 
+    deleteEnrollment,
+    transferBatch
   } = useEnrollments();
 
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -53,6 +54,10 @@ export default function AccountantEnrollmentsPage() {
     }
   };
 
+  const handleTransfer = async (enrollmentId: string, targetBatchId: string) => {
+    await transferBatch.mutateAsync({ id: enrollmentId, targetBatchId });
+  };
+
   return (
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Header Matrix */}
@@ -87,6 +92,8 @@ export default function AccountantEnrollmentsPage() {
           onEdit={handleOpenEdit} 
           onDelete={handleDelete}
           isDeletingId={isDeletingId}
+          onTransfer={handleTransfer}
+          isTransferring={transferBatch.isPending}
         />
       </div>
 

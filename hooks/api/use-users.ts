@@ -68,6 +68,24 @@ export const useUsers = (params?: any) => {
     },
   });
 
+  const reactivateUser = useMutation({
+    mutationFn: (id: string) => UserService.reactivateUser(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+      toast({
+        title: "Account Reactivated",
+        description: "User identity access has been restored.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Reactivation Failed",
+        description: error.response?.data?.message || "Failed to restore access.",
+        variant: "destructive",
+      });
+    },
+  });
+
   return {
     users: usersQuery.data?.data || [],
     pagination: usersQuery.data ? {
@@ -80,5 +98,6 @@ export const useUsers = (params?: any) => {
     createUser,
     updateUser,
     deleteUser,
+    reactivateUser,
   };
 };

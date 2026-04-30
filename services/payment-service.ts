@@ -37,4 +37,25 @@ export const PaymentService = {
     const { data } = await api.post<Payment>('/payment/request', requestData);
     return data;
   },
+
+  downloadInvoice: async (id: string) => {
+    const response = await api.get(`/payment/${id}/invoice`, {
+      responseType: 'blob'
+    });
+    
+    // Create a Blob from the PDF Stream
+    const blob = new Blob([response.data], { type: 'application/pdf' });
+    const url = window.URL.createObjectURL(blob);
+    
+    // Create a hidden link and click it to download
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `invoice-${id}.pdf`);
+    document.body.appendChild(link);
+    link.click();
+    
+    // Cleanup
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  },
 };

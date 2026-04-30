@@ -6,6 +6,8 @@ import { usePayments, usePaymentStats } from '@/hooks/api/use-payments';
 import { useDebounce } from '@/hooks/use-debounce';
 import { PaymentTable } from '@/modules/payment/components/payment-table';
 import { PaymentForm } from '@/modules/payment/components/payment-form';
+import { PaymentService } from '@/services/payment-service';
+import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -23,6 +25,7 @@ export default function PaymentsPage() {
   
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(searchTerm, 500);
+  const { toast } = useToast();
 
   const { payments, pagination, isLoading, recordPayment, updatePaymentStatus } = usePayments({ 
     page,
@@ -92,6 +95,22 @@ export default function PaymentsPage() {
 
   const handleStatusUpdate = async (id: string, status: string) => {
     await updatePaymentStatus.mutateAsync({ id, status });
+  };
+
+  const handleDownloadInvoice = async (id: string) => {
+    try {
+      await PaymentService.downloadInvoice(id);
+      toast({
+        title: "Download Initiated",
+        description: "Your invoice PDF is being generated.",
+      });
+    } catch (error) {
+      toast({
+        title: "Download Failed",
+        description: "Failed to generate invoice PDF.",
+        variant: "destructive"
+      });
+    }
   };
 
   return (
@@ -165,6 +184,7 @@ export default function PaymentsPage() {
         payments={payments} 
         isLoading={isLoading} 
         onUpdateStatus={handleStatusUpdate} 
+        onDownloadInvoice={handleDownloadInvoice}
       />
 
       <MatrixPagination 

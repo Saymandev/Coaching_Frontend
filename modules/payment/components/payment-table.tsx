@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, ExternalLink, CheckCircle2, XCircle, Clock, Eye, RotateCcw } from 'lucide-react';
+import { Search, ExternalLink, CheckCircle2, XCircle, Clock, Eye, RotateCcw, Download } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { PaymentDetailsModal } from './payment-details-modal';
@@ -21,9 +21,10 @@ interface PaymentTableProps {
   payments: Payment[];
   isLoading: boolean;
   onUpdateStatus: (id: string, status: string) => void;
+  onDownloadInvoice?: (id: string) => void;
 }
 
-export function PaymentTable({ payments, isLoading, onUpdateStatus }: PaymentTableProps) {
+export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadInvoice }: PaymentTableProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
@@ -220,11 +221,15 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus }: PaymentTab
                            </Button>
                          )
                        )}
-                       {payment.receiptUrl && (
-                         <Button variant="ghost" size="icon" asChild className="h-8 w-8 hover:bg-white/10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                            <a href={payment.receiptUrl} target="_blank" rel="noopener noreferrer">
-                               <ExternalLink className="h-4 w-4" />
-                            </a>
+                       {payment.status === 'completed' && onDownloadInvoice && (
+                         <Button 
+                           variant="ghost" 
+                           size="icon" 
+                           onClick={(e) => { e.stopPropagation(); onDownloadInvoice(payment._id); }} 
+                           className="h-8 w-8 hover:bg-blue-500/10 hover:text-blue-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                           title="Download Invoice PDF"
+                         >
+                            <Download className="h-4 w-4" />
                          </Button>
                        )}
                     </div>

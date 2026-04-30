@@ -67,6 +67,25 @@ export const useEnrollments = (params?: any) => {
     },
   });
 
+  const transferBatch = useMutation({
+    mutationFn: ({ id, targetBatchId }: { id: string; targetBatchId: string }) => 
+      EnrollmentService.transferBatch(id, targetBatchId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['enrollments'] });
+      toast({
+        title: "Transfer Complete",
+        description: "Student successfully transferred to new batch.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Transfer Failed",
+        description: error.response?.data?.message || "Failed to transfer student.",
+        variant: "destructive",
+      });
+    },
+  });
+
   return {
     enrollments: enrollmentsQuery.data?.data || [],
     pagination: enrollmentsQuery.data ? {
@@ -79,5 +98,6 @@ export const useEnrollments = (params?: any) => {
     createEnrollment,
     updateEnrollment,
     deleteEnrollment,
+    transferBatch,
   };
 };

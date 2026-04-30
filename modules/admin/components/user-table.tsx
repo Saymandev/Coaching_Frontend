@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Edit2, Search, Trash2, UserPlus } from 'lucide-react';
+import { Edit2, Search, Trash2, UserPlus, CheckCircle } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -22,6 +22,7 @@ interface UserTableProps {
   isLoading: boolean;
   onEdit: (user: User) => void;
   onDelete: (id: string) => void;
+  onReactivate?: (id: string) => void;
   isDeletingId?: string;
 }
 
@@ -33,7 +34,7 @@ const roleColors = {
   accountant: 'text-cyan-400 bg-cyan-400/10 border-cyan-400/20',
 };
 
-export function UserTable({ users, isLoading, onEdit, onDelete, isDeletingId }: UserTableProps) {
+export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, isDeletingId }: UserTableProps) {
   const [searchTerm, setSearchTerm] = useState('');
 
   const filteredUsers = users.filter((u) => 
@@ -116,8 +117,19 @@ export function UserTable({ users, isLoading, onEdit, onDelete, isDeletingId }: 
                       >
                         <Edit2 className="h-4 w-4" />
                       </Button>
+                      {!user.isActive && onReactivate && (
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          onClick={() => onReactivate(user._id)}
+                          className="h-9 w-9 rounded-xl hover:bg-emerald-500/10 hover:text-emerald-400 border border-transparent hover:border-emerald-500/20"
+                          title="Reactivate Account"
+                        >
+                          <CheckCircle className="h-4 w-4" />
+                        </Button>
+                      )}
                       <Button 
-                        variant="ghost" 
+                        variant="ghost"  
                         size="icon" 
                         onClick={() => onDelete(user._id)}
                         disabled={isDeletingId === user._id}

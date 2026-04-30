@@ -1,0 +1,126 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Enrollment } from '@/types/enrollment';
+import { Batch } from '@/types/batch';
+import { BatchService } from '@/services/batch-service';
+import { ArrowRightLeft, AlertCircle } from 'lucide-react';
+
+interface TransferBatchModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  enrollment: Enrollment | null;
+  onTransfer: (enrollmentId: string, targetBatchId: string) => Promise<void>;
+  isTransferring: boolean;
+}
+
+export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer, isTransferring }: TransferBatchModalProps) {
+  const [batches, setBatches] = useState<Batch[]>([]);
+  const [selectedBatchId, setSelectedBatchId] = useState<string>('');
+  const [isLoadingBatches, setIsLoadingBatches] = useState(false);
+
+  useEffect(() => {
+    if (open && enrollment) {
+      fetchBatches();
+      setSelectedBatchId('');
+    }
+  }, [open, enrollment]);
+
+  const fetchBatches = async () => {
+    setIsLoadingBatches(true);
+    try {
+      // Fetch active batches, possibly filtering by course if needed, but for now fetch all to allow cross-course transfers
+      const allBatches = await BatchService.getAll();
+      setBatches(allBatches);
+    } catch (error) {
+      console.error('Failed to fetch batches:', error);
+    } finally {
+      setIsLoadingBatches(false);
+    }
+  };
+
+  const handleTransfer = async () => {
+    if (!enrollment || !selectedBatchId) return;
+    await onTransfer(enrollment._id, selectedBatchId);
+    onOpenChange(false);
+  };
+
+  if (!enrollment) return null;
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[425px] bg-[#0a0a0a] border-white/10 text-white shadow-2xl shadow-blue-500/10">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2 text-xl font-black uppercase tracking-widest text-blue-400">
+            <ArrowRightLeft className="h-5 w-5" /> Cohort Transfer
+          </DialogTitle>
+          <DialogDescription className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground/80">
+            Reassign student to a new operational cohort.
+          </DialogDescription>
+        </DialogHeader>
+        
+        <div className="grid gap-6 py-4">
+          <div className="space-y-2 p-4 bg-white/5 rounded-xl border border-white/5">
+            <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Current Status</h4>
+            <div className="flex flex-col gap-1">
+              <span className="font-bold">{enrollment.student?.user?.fullName}</span>
+              <span className="text-xs text-blue-400">{enrollment.batch?.name}</span>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Target Cohort</label>
+            <Select value={selectedBatchId} onValueChange={setSelectedBatchId} disabled={isLoadingBatches || isTransferring}>
+              <SelectTrigger className="bg-black/50 border-white/10 h-12 rounded-xl focus:ring-blue-500/50">
+                <SelectValue placeholder={isLoadingBatches ? "Scanning cohorts..." : "Select target cohort"} />
+              </SelectTrigger>
+              <SelectContent className="bg-[#0f0f0f] border-white/10 text-white max-h-[200px]">
+                {batches
+                  .filter(b => b._id !== (typeof enrollment.batch === 'object' ? enrollment.batch?._id : enrollment.batch))
+                  .map((batch) => (
+                  <SelectItem key={batch._id} value={batch._id} className="focus:bg-white/10 focus:text-blue-400">
+                    <div className="flex flex-col gap-1">
+                       <span className="font-bold">{batch.name}</span>
+                       <span className="text-[9px] text-muted-foreground uppercase">{batch.course?.title}</span>
+                    </div>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 flex items-start gap-3 mt-2">
+            <AlertCircle className="h-5 w-5 text-amber-500 shrink-0" />
+            <div className="flex flex-col gap-1">
+               <h4 className="text-[10px] font-black uppercase tracking-widest text-amber-500">Financial Integrity Advisory</h4>
+               <p className="text-[9px] text-muted-foreground uppercase leading-relaxed font-semibold">
+                 This transfer protocol only modifies academic access. If the target cohort has a different valuation, financial ledgers will not be automatically recalibrated. You must manually process payments or refunds in the Financial Ledger.
+               </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-end gap-3 mt-4">
+          <Button 
+            variant="ghost" 
+            onClick={() => onOpenChange(false)}
+            className="text-[10px] font-black uppercase tracking-widest hover:bg-white/5"
+            disabled={isTransferring}
+          >
+            Abort
+          </Button>
+          <Button 
+            onClick={handleTransfer} 
+            disabled={!selectedBatchId || isTransferring}
+            className="bg-blue-500 hover:bg-blue-600 text-black text-[10px] font-black uppercase tracking-widest px-6 shadow-lg shadow-blue-500/20"
+          >
+            {isTransferring ? 'Transferring...' : 'Execute Transfer'}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
