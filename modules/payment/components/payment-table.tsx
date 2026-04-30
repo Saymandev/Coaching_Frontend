@@ -12,9 +12,10 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, ExternalLink, CheckCircle2, XCircle, Clock } from 'lucide-react';
+import { Search, ExternalLink, CheckCircle2, XCircle, Clock, Eye, RotateCcw } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
+import { PaymentDetailsModal } from './payment-details-modal';
 
 interface PaymentTableProps {
   payments: Payment[];
@@ -24,11 +25,25 @@ interface PaymentTableProps {
 
 export function PaymentTable({ payments, isLoading, onUpdateStatus }: PaymentTableProps) {
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [refundConfirmId, setRefundConfirmId] = useState<string | null>(null);
+
+  const handleShowDetails = (payment: Payment) => {
+    setSelectedPayment(payment);
+    setIsDetailsOpen(true);
+  };
+
+  const handleRefund = (paymentId: string) => {
+    onUpdateStatus(paymentId, 'refunded');
+    setRefundConfirmId(null);
+  };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'completed': return <CheckCircle2 className="h-3 w-3 mr-1 text-emerald-500" />;
       case 'pending': return <Clock className="h-3 w-3 mr-1 text-amber-500" />;
+      case 'refunded': return <RotateCcw className="h-3 w-3 mr-1 text-orange-500" />;
       case 'rejected':
       case 'failed': return <XCircle className="h-3 w-3 mr-1 text-red-500" />;
       default: return null;
@@ -39,6 +54,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus }: PaymentTab
     switch (status) {
       case 'completed': return 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20';
       case 'pending': return 'text-amber-400 bg-amber-400/10 border-amber-400/20';
+      case 'refunded': return 'text-orange-400 bg-orange-400/10 border-orange-400/20';
       case 'rejected':
       case 'failed': return 'text-red-400 bg-red-400/10 border-red-400/20';
       default: return 'text-muted-foreground bg-white/5 border-white/10';
@@ -100,7 +116,11 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus }: PaymentTab
               </TableRow>
             ) : (
               filteredPayments.map((payment) => (
-                <TableRow key={payment._id} className="border-white/5 hover:bg-white/[0.02] transition-colors group">
+                <TableRow 
+                  key={payment._id} 
+                  className="border-white/5 hover:bg-white/[0.02] transition-colors group cursor-pointer"
+                  onClick={() => handleShowDetails(payment)}
+                >
                   <TableCell className="py-4 md:py-5">
                     <div className="flex flex-col">
                       <span className="font-mono text-[10px] md:text-xs font-black tracking-tighter text-emerald-500">{payment.invoiceId}</span>
@@ -135,8 +155,17 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus }: PaymentTab
                       </span>
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-right py-4 md:py-5">
+                  <TableCell className="text-right py-4 md:py-5" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center justify-end gap-1 md:gap-2">
+                       <Button 
+                         variant="ghost" 
+                         size="icon" 
+                         onClick={() => handleShowDetails(payment)}
+                         className="h-8 w-8 hover:bg-emerald-500/10 hover:text-emerald-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                         title="View Dossier"
+                       >
+                          <Eye className="h-4 w-4" />
+                       </Button>
                        {payment.status === 'pending' && (
                          <>
                             <Button 
@@ -159,6 +188,38 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus }: PaymentTab
                             </Button>
                          </>
                        )}
+                       {payment.status === 'completed' && (
+                         refundConfirmId === payment._id ? (
+                           <div className="flex items-center gap-1 animate-in fade-in duration-200">
+                             <Button 
+                               variant="ghost"
+                               size="sm"
+                               onClick={() => handleRefund(payment._id)}
+                               className="h-7 px-2 text-[8px] font-black uppercase tracking-widest text-red-400 hover:bg-red-500/10 hover:text-red-500"
+                             >
+                               Confirm
+                             </Button>
+                             <Button 
+                               variant="ghost"
+                               size="sm"
+                               onClick={() => setRefundConfirmId(null)}
+                               className="h-7 px-2 text-[8px] font-black uppercase tracking-widest text-muted-foreground hover:bg-white/5"
+                             >
+                               Cancel
+                             </Button>
+                           </div>
+                         ) : (
+                           <Button 
+                             variant="ghost" 
+                             size="icon" 
+                             onClick={() => setRefundConfirmId(payment._id)}
+                             className="h-8 w-8 hover:bg-amber-500/10 hover:text-amber-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                             title="Refund"
+                           >
+                             <RotateCcw className="h-4 w-4" />
+                           </Button>
+                         )
+                       )}
                        {payment.receiptUrl && (
                          <Button variant="ghost" size="icon" asChild className="h-8 w-8 hover:bg-white/10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                             <a href={payment.receiptUrl} target="_blank" rel="noopener noreferrer">
@@ -174,6 +235,12 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus }: PaymentTab
           </TableBody>
         </Table>
       </div>
+
+      <PaymentDetailsModal 
+        open={isDetailsOpen} 
+        onOpenChange={setIsDetailsOpen} 
+        payment={selectedPayment} 
+      />
     </div>
   );
 }

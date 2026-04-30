@@ -90,14 +90,12 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
     const selectedBatch = batches?.find((b: any) => b._id === selectedBatchId);
     
     try {
-      const { data } = await api.get(`/payments/coupons/validate`, {
-        params: {
-          code: watchCoupon,
-          amount: watchTotal,
-          studentId: watchStudent || undefined,
-          batchId: selectedBatchId || undefined,
-          courseId: selectedBatch?.course?._id || undefined
-        }
+      const { data } = await api.post(`/payment/coupon/validate`, {
+        code: watchCoupon,
+        amount: watchTotal,
+        studentId: watchStudent || undefined,
+        batchId: selectedBatchId || undefined,
+        courseId: selectedBatch?.course?._id || undefined
       });
       setDiscountInfo({ discount: data.discountAmount, final: data.finalAmount });
       

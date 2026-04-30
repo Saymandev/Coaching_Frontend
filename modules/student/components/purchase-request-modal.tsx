@@ -101,8 +101,12 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
   };
 
   const handleSubmit = () => {
-    if (!paymentMethod || !transactionId) {
-      toast({ title: "Incomplete Protocol", description: "Verification data missing.", variant: "destructive" });
+    if (!paymentMethod) {
+      toast({ title: "Protocol Breach", description: "Please select a Transfer Channel (Bkash/Nagad/Rocket).", variant: "destructive" });
+      return;
+    }
+    if (!transactionId) {
+      toast({ title: "Incomplete Protocol", description: "Correlation Hash (TxID) is mandatory.", variant: "destructive" });
       return;
     }
 

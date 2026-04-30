@@ -49,6 +49,12 @@ export interface Payment {
   amount: number;
   discountAmount: number;
   finalAmount: number;
+  coupon?: {
+    _id: string;
+    code: string;
+    discountType: 'percentage' | 'fixed';
+    discountValue: number;
+  };
   method: string;
   status: string;
   transactionId?: string;

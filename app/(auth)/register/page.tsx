@@ -38,6 +38,25 @@ const registerSchema = z.object({
   studentType: z.union([z.literal('online'), z.literal('offline')]).optional(),
   institution: z.string().optional(),
   guardianPhone: z.string().optional(),
+  sscRoll: z.string().optional().or(z.literal('')),
+  sscRegistration: z.string().optional().or(z.literal('')),
+}).superRefine((data, ctx) => {
+  if (data.role === 'student') {
+    if (!data.sscRoll || data.sscRoll.length < 5) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "SSC Roll is required for students.",
+        path: ["sscRoll"],
+      });
+    }
+    if (!data.sscRegistration || data.sscRegistration.length !== 10) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "10-digit Registration Number is required for students.",
+        path: ["sscRegistration"],
+      });
+    }
+  }
 });
 
 export default function RegisterPage() {
@@ -54,6 +73,8 @@ export default function RegisterPage() {
       studentType: 'online',
       institution: '',
       guardianPhone: '',
+      sscRoll: '',
+      sscRegistration: '',
     },
   });
 
@@ -85,7 +106,7 @@ export default function RegisterPage() {
                 <FormItem>
                   <FormLabel>Identity Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter full name..." {...field} />
+                    <Input placeholder="Enter full name..." {...field} value={field.value || ""} />
                   </FormControl>
                   <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                 </FormItem>
@@ -100,7 +121,7 @@ export default function RegisterPage() {
                    <FormItem>
                      <FormLabel>Identity Email</FormLabel>
                      <FormControl>
-                       <Input type="email" placeholder="example@academy.com" {...field} />
+                       <Input type="email" placeholder="example@academy.com" {...field} value={field.value || ""} />
                      </FormControl>
                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                    </FormItem>
@@ -113,7 +134,7 @@ export default function RegisterPage() {
                    <FormItem>
                      <FormLabel>Contact Sequence</FormLabel>
                      <FormControl>
-                       <Input placeholder="+880..." {...field} />
+                       <Input placeholder="+880..." {...field} value={field.value || ""} />
                      </FormControl>
                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                    </FormItem>
@@ -172,8 +193,35 @@ export default function RegisterPage() {
                     <FormItem>
                       <FormLabel>Origin Hub</FormLabel>
                       <FormControl>
-                        <Input placeholder="Institution..." {...field} />
+                        <Input placeholder="Institution..." {...field} value={field.value || ""} />
                       </FormControl>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="sscRoll"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>SSC Roll Number</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Roll No..." {...field} value={field.value || ""} />
+                      </FormControl>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="sscRegistration"
+                  render={({ field }) => (
+                    <FormItem className="sm:col-span-2">
+                      <FormLabel className="text-emerald-500 font-black italic">10-Digit Board Registration Number (SSC/HSC)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter 10-digit registration..." {...field} value={field.value || ""} maxLength={10} className="border-emerald-500/30 focus:border-emerald-500" />
+                      </FormControl>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
                   )}
                 />
@@ -187,7 +235,7 @@ export default function RegisterPage() {
                 <FormItem>
                   <FormLabel>Security Phrase</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="Min 6 characters..." {...field} />
+                    <Input type="password" placeholder="Min 6 characters..." {...field} value={field.value || ""} />
                   </FormControl>
                   <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                 </FormItem>

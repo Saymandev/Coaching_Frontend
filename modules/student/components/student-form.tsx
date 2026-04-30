@@ -21,7 +21,7 @@ import {
   SelectValue 
 } from '@/components/ui/select';
 import { ImageUpload } from '@/components/image-upload';
-import { Loader2, Save, Zap } from 'lucide-react';
+import { Loader2, Save, Zap, Shield, UserPlus } from 'lucide-react';
 import { useEffect } from 'react';
 
 import { useGuardians } from '@/hooks/api/use-guardians';
@@ -34,7 +34,7 @@ interface StudentFormProps {
 
 export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormProps) => {
   const { guardians } = useGuardians();
-  const form = useForm<StudentFormValues>({
+  const form = useForm({
     resolver: zodResolver(studentSchema),
     defaultValues: {
       fullName: '',
@@ -54,6 +54,9 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
       avatarUrl: '',
       password: '',
       guardian: '',
+      createGuardianProfile: false,
+      guardianEmail: '',
+      guardianPassword: '',
     },
   });
 
@@ -98,7 +101,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Full Legal Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter student name..." {...field} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                    <Input placeholder="Enter student name..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>
@@ -127,7 +130,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Institutional Email</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="example@academy.com" {...field} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                    <Input type="email" placeholder="example@academy.com" {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>
@@ -140,7 +143,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Contact Sequence</FormLabel>
                   <FormControl>
-                    <Input placeholder="+880..." {...field} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                    <Input placeholder="+880..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>
@@ -237,7 +240,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Origin Institution</FormLabel>
                   <FormControl>
-                    <Input placeholder="School/College..." {...field} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-blue-500/50" />
+                    <Input placeholder="School/College..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-blue-500/50" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -260,7 +263,16 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Linked Guardian User</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                  <Select 
+                    onValueChange={(val) => {
+                      field.onChange(val);
+                      if (val !== 'none') {
+                        form.setValue('createGuardianProfile', false);
+                      }
+                    }} 
+                    defaultValue={field.value} 
+                    value={field.value}
+                  >
                     <FormControl>
                       <SelectTrigger className="bg-emerald-500/5 border-emerald-500/20 rounded-xl h-12 focus:border-emerald-500 text-[10px] font-bold">
                         <SelectValue placeholder="Registered Guardian..." />
@@ -279,6 +291,69 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 </FormItem>
               )}
             />
+
+            {!initialData && (
+              <div className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="createGuardianProfile"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <div className="space-y-0.5">
+                        <FormLabel className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
+                          <UserPlus className="h-3 w-3 text-amber-500" />
+                          Create Guardian Account?
+                        </FormLabel>
+                        <p className="text-[8px] font-bold text-muted-foreground uppercase">Enable portal access for parent</p>
+                      </div>
+                      <FormControl>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            field.onChange(!field.value);
+                            if (!field.value) form.setValue('guardian', 'none');
+                          }}
+                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${field.value ? 'bg-amber-500' : 'bg-white/10'}`}
+                        >
+                          <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${field.value ? 'translate-x-6' : 'translate-x-1'}`} />
+                        </button>
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+
+                {form.watch('createGuardianProfile') && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <FormField
+                      control={form.control}
+                      name="guardianEmail"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[10px] font-black uppercase tracking-widest text-amber-500/70">Guardian Email</FormLabel>
+                          <FormControl>
+                            <Input placeholder="guardian@example.com" {...field} value={field.value || ""} className="bg-amber-500/5 border-amber-500/10 rounded-xl h-11 text-xs focus:border-amber-500/50" />
+                          </FormControl>
+                          <FormMessage className="text-[9px]" />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="guardianPassword"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[10px] font-black uppercase tracking-widest text-amber-500/70">Guardian Password</FormLabel>
+                          <FormControl>
+                            <Input type="password" placeholder="Min 6 chars..." {...field} value={field.value || ""} className="bg-amber-500/5 border-amber-500/10 rounded-xl h-11 text-xs focus:border-amber-500/50" />
+                          </FormControl>
+                          <FormMessage className="text-[9px]" />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
             <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
                <Zap className="h-5 w-5 text-amber-500 shrink-0" />
                <p className="text-[8px] md:text-[9px] font-medium text-amber-500/60 uppercase leading-relaxed">Diagnostic metrics synchronization protocols enabled upon guardian linkage.</p>
@@ -293,7 +368,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Guardian Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Parent/Guardian..." {...field} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-amber-500/50" />
+                    <Input placeholder="Parent/Guardian..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-amber-500/50" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -306,7 +381,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Relationship</FormLabel>
                   <FormControl>
-                    <Input placeholder="Father/Mother/Other..." {...field} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-amber-500/50" />
+                    <Input placeholder="Father/Mother/Other..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-amber-500/50" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -319,7 +394,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem className="sm:col-span-2 md:col-span-1">
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Liaison Contact</FormLabel>
                   <FormControl>
-                    <Input placeholder="+880..." {...field} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-amber-500/50" />
+                    <Input placeholder="+880..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-amber-500/50" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -336,7 +411,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               <FormItem>
                 <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Security Phrase</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="Min 6 characters..." {...field} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                  <Input type="password" placeholder="Min 6 characters..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
