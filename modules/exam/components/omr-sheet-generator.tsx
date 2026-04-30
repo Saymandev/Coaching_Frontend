@@ -149,8 +149,9 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
            pageBreakAfter: 'always',
         }}
       >
-        {/* Fiducial Markers - 3 corners only (top-right uses QR code as anchor) */}
+        {/* Fiducial Markers - 4 corners for professional alignment */}
         <div className="absolute top-4 left-4 w-6 h-6 bg-black" />
+        <div className="absolute top-4 right-4 w-6 h-6 bg-black" />
         <div className="absolute bottom-4 left-4 w-6 h-6 bg-black" />
         <div className="absolute bottom-4 right-4 w-6 h-6 bg-black" />
 

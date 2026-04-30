@@ -80,7 +80,7 @@ export default function ExamCockpitPage() {
   const fullscreenEnterTime = useRef<number>(0);
 
   const triggerViolation = useCallback(() => {
-    if (!attempt || attempt.isCompleted || !isFullscreenReady) return;
+    if (!attempt || attempt.isCompleted || !isFullscreenReady || submitExam.isPending) return;
     if (Date.now() - fullscreenEnterTime.current < 2000) return; // 2s grace period for browser transition
     
     setViolationCount(prev => {

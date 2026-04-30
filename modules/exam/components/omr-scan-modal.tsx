@@ -78,6 +78,19 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
       });
       
       const result = data.data;
+      
+      // --- CRITICAL SECURITY CHECK: Exam Mismatch Validation ---
+      if (result.examId !== examId) {
+        toast({
+          variant: 'destructive',
+          title: '⛔ Exam Mismatch Detected',
+          description: `This OMR sheet belongs to "${result.examTitle || 'a different exam'}". You are currently in "${examTitle}". Please scan the correct sheet.`,
+          duration: 10000,
+        });
+        setScanResult(null);
+        return;
+      }
+
       setScanResult(result);
       
       // Auto-select student by Registration Number
@@ -90,7 +103,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           setSelectedStudent(matchedStudent._id);
           toast({
             title: 'Student Auto-Detected',
-            description: `Matched Registration No: ${result.detectedRegNumber}`,
+            description: `Matched Registration No: ${result.detectedRegNumber} (${matchedStudent.user?.fullName || 'Student'})`,
           });
         } else {
           toast({
@@ -204,7 +217,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     setIsSaving(true);
     try {
       const { data } = await api.post(`/result/bulk-offline`, {
-        examId: scanResult.examId,
+        examId: examId, // Use the prop examId to guarantee we save to the correct screen
         results: [
           {
             studentId: selectedStudent,

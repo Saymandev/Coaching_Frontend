@@ -28,14 +28,14 @@ export default function CouponsPage() {
   const { data: coupons, isLoading } = useQuery({
     queryKey: ['admin-coupons'],
     queryFn: async () => {
-      const { data } = await api.get('/payments/coupons/all');
+      const { data } = await api.get('/payment/coupon/all');
       return data;
     }
   });
 
   // 2. Create Mutation (New Campaign)
   const createMutation = useMutation({
-    mutationFn: (data: any) => api.post('/payments/coupons', data),
+    mutationFn: (data: any) => api.post('/payment/coupon', data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-coupons'] });
       setIsCreating(false);
@@ -55,7 +55,7 @@ export default function CouponsPage() {
 
   // 3. Delete Mutation (Deactivate)
   const deleteMutation = useMutation({
-    mutationFn: (id: string) => api.delete(`/payments/coupons/${id}`),
+    mutationFn: (id: string) => api.delete(`/payment/coupon/${id}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-coupons'] });
       toast({
