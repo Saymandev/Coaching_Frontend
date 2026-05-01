@@ -8,6 +8,11 @@ export const PaymentService = {
     return data;
   },
 
+  getById: async (id: string) => {
+    const { data } = await api.get<Payment>(`/payment/${id}`);
+    return data;
+  },
+
   record: async (paymentData: PaymentFormData) => {
     const { data } = await api.post<Payment>('/payment', paymentData);
     return data;

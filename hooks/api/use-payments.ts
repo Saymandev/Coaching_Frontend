@@ -71,3 +71,18 @@ export const usePaymentTrends = () => {
     queryFn: PaymentService.getTrends,
   });
 };
+
+export const useDefaulters = () => {
+  return useQuery({
+    queryKey: ['payment-defaulters'],
+    queryFn: PaymentService.getDefaulters,
+  });
+};
+
+export const usePayment = (id: string) => {
+  return useQuery({
+    queryKey: ['payment', id],
+    queryFn: () => PaymentService.getById(id),
+    enabled: !!id,
+  });
+};

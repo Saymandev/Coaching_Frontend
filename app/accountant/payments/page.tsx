@@ -1,48 +1,94 @@
 'use client';
 
 import { useState } from 'react';
-import { usePayments } from '@/hooks/api/use-payments';
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { 
-  Search, 
-  Filter, 
-  CheckCircle2, 
-  XCircle, 
-  Clock, 
-  DollarSign, 
-  FileText,
-  ArrowUpRight,
-  ChevronDown
-} from 'lucide-react';
-import { 
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { cn } from '@/lib/utils';
-import { format } from 'date-fns';
+import { usePayments, usePaymentStats, usePaymentTrends, useDefaulters } from '@/hooks/api/use-payments';
 import { useDebounce } from '@/hooks/use-debounce';
+import { PaymentTable } from '@/modules/payment/components/payment-table';
 import { PaymentForm } from '@/modules/payment/components/payment-form';
+import { RevenueChart } from '@/modules/payment/components/revenue-chart';
+import { DefaultersModal } from '@/modules/payment/components/defaulters-modal';
+import { PaymentService } from '@/services/payment-service';
+import { useToast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { CreditCard, TrendingUp, Users, AlertCircle, Calendar, Wallet, ShieldAlert, CheckCircle2 } from 'lucide-react';
 
 export default function AccountantPaymentsPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [filterStatus, setFilterStatus] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [page, setPage] = useState(1);
-  const debouncedSearch = useDebounce(searchQuery, 500);
+  const [isDefaultersOpen, setIsDefaultersOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [methodFilter, setMethodFilter] = useState('all');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
   
-  const { payments, pagination, isLoading, updatePaymentStatus, recordPayment } = usePayments({ 
-    status: filterStatus || undefined,
-    search: debouncedSearch || undefined,
-    page
-  });
+  const [page, setPage] = useState(1);
+  const debouncedSearch = useDebounce(searchTerm, 500);
+  const { toast } = useToast();
 
-  const handleVerify = async (id: string, status: 'PAID' | 'REJECTED') => {
-    await updatePaymentStatus.mutateAsync({ id, status });
+  const { payments, pagination, isLoading, recordPayment, updatePaymentStatus } = usePayments({ 
+    page,
+    limit: 10,
+    search: debouncedSearch,
+    status: statusFilter === 'all' ? undefined : statusFilter,
+    method: methodFilter === 'all' ? undefined : methodFilter,
+    startDate: fromDate || undefined,
+    endDate: toDate || undefined
+  });
+  
+  const { data: stats, isLoading: isStatsLoading } = usePaymentStats();
+  const { data: trends, isLoading: isTrendsLoading } = usePaymentTrends();
+  const { data: defaulters, isLoading: isDefaultersLoading } = useDefaulters();
+
+  const paymentFilterFields: FilterField[] = [
+    {
+      id: 'status',
+      label: 'Transaction Status',
+      type: 'select',
+      icon: AlertCircle,
+      options: [
+        { label: 'Completed', value: 'completed' },
+        { label: 'Pending', value: 'pending' },
+        { label: 'Failed', value: 'failed' }
+      ]
+    },
+    {
+      id: 'method',
+      label: 'Payment Method',
+      type: 'select',
+      icon: Wallet,
+      options: [
+        { label: 'Bkash', value: 'bkash' },
+        { label: 'Nagad', value: 'nagad' },
+        { label: 'Rocket', value: 'rocket' },
+        { label: 'Bank Transfer', value: 'bank' },
+        { label: 'Cash', value: 'cash' }
+      ]
+    },
+    {
+      id: 'startDate',
+      label: 'From Date',
+      type: 'date',
+      icon: Calendar
+    },
+    {
+      id: 'endDate',
+      label: 'To Date',
+      type: 'date',
+      icon: Calendar
+    }
+  ];
+
+  const handleFilterChange = (newFilters: Record<string, any>) => {
+    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
+    if (newFilters.status !== undefined) setStatusFilter(newFilters.status);
+    if (newFilters.method !== undefined) setMethodFilter(newFilters.method);
+    if (newFilters.startDate !== undefined) setFromDate(newFilters.startDate);
+    if (newFilters.endDate !== undefined) setToDate(newFilters.endDate);
+    setPage(1);
   };
 
   const handleRecordSubmit = async (data: any) => {
@@ -50,238 +96,126 @@ export default function AccountantPaymentsPage() {
     setIsFormOpen(false);
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status.toLowerCase()) {
-      case 'paid':
-      case 'completed':
-        return 'text-emerald-500 border-emerald-500/20 bg-emerald-500/5';
-      case 'pending':
-        return 'text-amber-500 border-amber-500/20 bg-amber-500/5';
-      case 'rejected':
-      case 'failed':
-        return 'text-red-500 border-red-500/20 bg-red-500/5';
-      default:
-        return 'text-muted-foreground border-white/5 bg-white/5';
+  const handleStatusUpdate = async (id: string, status: string) => {
+    await updatePaymentStatus.mutateAsync({ id, status });
+  };
+
+  const handleDownloadInvoice = async (id: string) => {
+    try {
+      await PaymentService.downloadInvoice(id);
+      toast({
+        title: "Download Initiated",
+        description: "Your invoice PDF is being generated.",
+      });
+    } catch (error) {
+      toast({
+        title: "Download Failed",
+        description: "Failed to generate invoice PDF.",
+        variant: "destructive"
+      });
     }
   };
 
   return (
-    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Header Matrix */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/5 pb-8">
         <div>
           <div className="flex items-center gap-3 mb-2">
             <div className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500/60">Institutional Ledger</span>
           </div>
-          <h1 className="text-5xl font-black uppercase tracking-tighter italic leading-none">
+          <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic leading-none">
             Signal <span className="text-blue-500 text-stroke">Nexus</span>
           </h1>
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50 mt-3 max-w-xl leading-relaxed">
+          <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/50 mt-3 max-w-xl leading-relaxed">
             High-fidelity verification matrix for all institutional fiscal signals. Audit, verify, or neutralize transaction nodes in real-time.
           </p>
         </div>
-
-        <div className="flex items-center gap-3 w-full lg:w-auto">
-           <Button 
-             onClick={() => setIsFormOpen(true)}
-             className="h-14 px-6 rounded-2xl bg-blue-500 hover:bg-blue-600 text-black font-black uppercase tracking-widest transition-all shadow-xl shadow-blue-500/20"
-           >
-              Record Payment
-           </Button>
-
-           <div className="relative flex-1 lg:w-80">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40" />
-              <Input 
-                placeholder="Audit Invoice or Transaction ID..." 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-[11px] font-bold uppercase tracking-widest focus:ring-blue-500/20 focus:border-blue-500/50 transition-all"
-              />
-           </div>
-           
-           <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                 <Button className="h-14 px-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all gap-3">
-                    <Filter className="h-4 w-4 text-blue-500" />
-                    <span className="text-[10px] font-black uppercase tracking-widest">
-                       {filterStatus || 'All Signals'}
-                    </span>
-                    <ChevronDown className="h-3 w-3 opacity-30" />
-                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-black border-white/10 p-2 rounded-xl min-w-[160px]">
-                 <DropdownMenuItem onClick={() => setFilterStatus(null)} className="text-[9px] font-black uppercase tracking-widest focus:bg-blue-500 focus:text-white rounded-lg p-3">All Matrix Nodes</DropdownMenuItem>
-                 <DropdownMenuItem onClick={() => setFilterStatus('PAID')} className="text-[9px] font-black uppercase tracking-widest focus:bg-emerald-500 focus:text-white rounded-lg p-3">Settled Flux (Paid)</DropdownMenuItem>
-                 <DropdownMenuItem onClick={() => setFilterStatus('PENDING')} className="text-[9px] font-black uppercase tracking-widest focus:bg-amber-500 focus:text-white rounded-lg p-3">Active Signals (Pending)</DropdownMenuItem>
-                 <DropdownMenuItem onClick={() => setFilterStatus('REJECTED')} className="text-[9px] font-black uppercase tracking-widest focus:bg-red-500 focus:text-white rounded-lg p-3">Neutralized (Rejected)</DropdownMenuItem>
-              </DropdownMenuContent>
-           </DropdownMenu>
+        <div className="flex flex-col xs:flex-row gap-3 w-full md:w-auto">
+          <Button 
+            onClick={() => setIsDefaultersOpen(true)}
+            variant="outline"
+            className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl border-red-500/20 bg-red-500/10 text-red-500 text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all hover:bg-red-500 hover:text-black hover:border-red-500 w-full xs:w-auto shadow-xl shadow-red-500/5"
+          >
+            <ShieldAlert className="mr-2 h-4 w-4" /> Defaulters
+          </Button>
+          <Button 
+            onClick={() => setIsFormOpen(true)}
+            className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-blue-500 hover:bg-blue-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-blue-500/20 w-full xs:w-auto"
+          >
+            <CreditCard className="mr-2 h-4 w-4" /> Record Payment
+          </Button>
         </div>
       </div>
 
-      {/* Grid Ledger */}
-      <div className="grid grid-cols-1 gap-6">
-        {isLoading ? (
-          Array(5).fill(0).map((_, i) => (
-            <div key={i} className="h-32 bg-white/5 rounded-3xl animate-pulse" />
-          ))
-        ) : payments.length === 0 ? (
-          <div className="py-40 text-center border-2 border-dashed border-white/5 rounded-[3rem] opacity-20">
-             <FileText className="h-16 w-16 mx-auto mb-6" />
-             <p className="text-[14px] font-black uppercase tracking-widest">No matching fiscal signals detected in the ledger</p>
-          </div>
-        ) : (
-          payments.map((payment: any) => (
-            <Card key={payment._id} className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 hover:border-blue-500/30 transition-all group relative overflow-hidden shadow-2xl">
-               <div className="absolute top-0 right-0 p-40 -m-20 bg-blue-500/[0.02] blur-[100px] rounded-full pointer-events-none" />
-               
-               <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                  <div className="flex items-center gap-6">
-                     <div className={cn(
-                       "h-16 w-16 rounded-[1.5rem] flex items-center justify-center border group-hover:scale-110 transition-transform",
-                       getStatusColor(payment.status)
-                     )}>
-                        <DollarSign className="h-8 w-8" />
-                     </div>
-                     <div className="space-y-2">
-                        <div className="flex items-center gap-3">
-                           <span className="text-xl font-black uppercase tracking-tighter italic">
-                              {(payment.student as any)?.user?.fullName || 'Identity Expunged'}
-                           </span>
-                           <Badge variant="outline" className={cn("text-[9px] font-black uppercase tracking-widest border", getStatusColor(payment.status))}>
-                              {payment.status}
-                           </Badge>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-4">
-                           <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-widest">Invoice:</span>
-                              <span className="text-[10px] font-bold text-blue-500 uppercase tracking-widest">{payment.invoiceId}</span>
-                           </div>
-                           <div className="h-1 w-1 rounded-full bg-white/10" />
-                           <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-widest">Method:</span>
-                              <span className="text-[10px] font-bold text-white/60 uppercase tracking-widest">{payment.method}</span>
-                           </div>
-                           {payment.transactionId && (
-                              <>
-                                 <div className="h-1 w-1 rounded-full bg-white/10" />
-                                 <div className="flex items-center gap-2">
-                                    <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-widest">TXID:</span>
-                                    <span className="text-[10px] font-bold text-white/60 uppercase tracking-widest">{payment.transactionId}</span>
-                                 </div>
-                              </>
-                           )}
-                        </div>
-                     </div>
-                  </div>
-
-                  <div className="flex items-center justify-between lg:justify-end gap-10 border-t lg:border-t-0 border-white/5 pt-6 lg:pt-0">
-                     <div className="flex flex-col items-end">
-                        <span className="text-3xl font-black italic tracking-tighter text-white">৳{payment.amount}</span>
-                        <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">
-                           {payment.createdAt ? format(new Date(payment.createdAt), 'MMM dd, yyyy • HH:mm') : 'Chronology Unknown'}
-                        </span>
-                     </div>
-
-                     <div className="flex items-center gap-3">
-                        {payment.status.toLowerCase() === 'pending' ? (
-                           <>
-                              <Button 
-                                className="h-12 px-6 rounded-xl bg-emerald-500 text-black font-black uppercase tracking-widest hover:bg-emerald-600 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all"
-                                onClick={() => handleVerify(payment._id, 'PAID')}
-                              >
-                                 <CheckCircle2 className="mr-2 h-4 w-4" /> Verify Signal
-                              </Button>
-                              <Button 
-                                variant="ghost"
-                                className="h-12 px-6 rounded-xl bg-white/5 text-red-500 font-black uppercase tracking-widest hover:bg-red-500 hover:text-white active:scale-95 transition-all"
-                                onClick={() => handleVerify(payment._id, 'REJECTED')}
-                              >
-                                 <XCircle className="mr-2 h-4 w-4" /> Neutralize
-                              </Button>
-                           </>
-                        ) : (
-                           <Button 
-                             variant="ghost" 
-                             className="h-12 px-6 rounded-xl bg-white/5 text-muted-foreground hover:text-white transition-all gap-2"
-                             onClick={() => window.open(payment.receiptUrl, '_blank')}
-                             disabled={!payment.receiptUrl}
-                           >
-                              <ArrowUpRight className="h-4 w-4" /> Audit Evidence
-                           </Button>
-                        )}
-                     </div>
-                  </div>
-               </div>
-            </Card>
-          ))
-        )}
-      </div>
-
-      {/* Tactical Pagination HUD */}
-      {pagination && pagination.totalPages > 1 && (
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-white/5">
-          <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-white/5 px-6 py-3 rounded-full border border-white/5">
-            Ledger Sector <span className="text-blue-500">{pagination.page}</span> / {pagination.totalPages} 
-            <span className="mx-3 opacity-20">|</span> 
-            Total Signals: <span className="text-blue-500">{pagination.total}</span>
-          </div>
-          
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              onClick={() => setPage(p => Math.max(1, p - 1))}
-              disabled={pagination.page === 1}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-blue-500/10 hover:text-blue-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
-            >
-              Previous Sector
-            </Button>
-            
-            <div className="flex items-center gap-2">
-              {[...Array(pagination.totalPages)].map((_, i) => {
-                const p = i + 1;
-                if (p === 1 || p === pagination.totalPages || (p >= pagination.page - 1 && p <= pagination.page + 1)) {
-                  return (
-                    <Button
-                      key={p}
-                      variant="ghost"
-                      onClick={() => setPage(p)}
-                      className={cn(
-                        "h-14 w-14 rounded-2xl text-[10px] font-black transition-all",
-                        pagination.page === p 
-                          ? "bg-blue-500 text-white shadow-2xl shadow-blue-500/20" 
-                          : "hover:bg-white/5 text-muted-foreground"
-                      )}
-                    >
-                      {p}
-                    </Button>
-                  );
-                }
-                if (p === 2 || p === pagination.totalPages - 1) {
-                  return <span key={p} className="text-muted-foreground/20">...</span>;
-                }
-                return null;
-              })}
+      {/* Financial Health Matrix */}
+      <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          { label: 'Total Revenue', value: stats?.totalRevenue, icon: TrendingUp, color: 'text-blue-500' },
+          { label: 'Pending', value: stats?.pendingCount, icon: AlertCircle, color: 'text-amber-500' },
+          { label: 'Completed', value: stats?.completedCount, icon: CheckCircle2, color: 'text-emerald-500' },
+          { label: 'Unique Payers', value: stats?.uniqueStudents, icon: Users, color: 'text-purple-500' },
+        ].map((stat, i) => (
+          <Card key={i} className="bg-white/[0.02] border-white/5 p-4 md:p-6 rounded-xl md:rounded-2xl relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-3 md:p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+              {stat.icon && <stat.icon className="h-10 w-10 md:h-12 md:w-12" />}
             </div>
+            <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">{stat.label}</p>
+            {isStatsLoading ? (
+              <Skeleton className="h-6 md:h-8 w-20 md:w-24 bg-white/5" />
+            ) : (
+              <h3 className={`text-xl md:text-2xl font-black tracking-tighter ${stat.color}`}>
+                {typeof stat.value === 'number' && stat.label.includes('Revenue') ? `৳${stat.value.toLocaleString()}` : stat.value || 0}
+              </h3>
+            )}
+          </Card>
+        ))}
+      </div>
 
-            <Button
-              variant="ghost"
-              onClick={() => setPage(p => Math.min(pagination.totalPages, p + 1))}
-              disabled={pagination.page === pagination.totalPages}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-blue-500/10 hover:text-blue-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
-            >
-              Next Sector
-            </Button>
-          </div>
-        </div>
-      )}
+      {/* Revenue Trends Chart */}
+      <RevenueChart data={trends} isLoading={isTrendsLoading} />
+
+      {/* Financial Search HUD */}
+      <MatrixFilter 
+        fields={paymentFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          status: statusFilter,
+          method: methodFilter,
+          startDate: fromDate,
+          endDate: toDate
+        }}
+        placeholder="SCAN FISCAL SIGNALS..."
+      />
+
+      <PaymentTable 
+        payments={payments} 
+        isLoading={isLoading} 
+        onUpdateStatus={handleStatusUpdate} 
+        onDownloadInvoice={handleDownloadInvoice}
+      />
+
+      <MatrixPagination 
+        page={pagination?.page || 1}
+        totalPages={pagination?.totalPages || 1}
+        total={pagination?.total || 0}
+        onPageChange={setPage}
+        label="Signals"
+      />
 
       <PaymentForm 
         open={isFormOpen} 
         onOpenChange={setIsFormOpen} 
         onSubmit={handleRecordSubmit}
         isLoading={recordPayment.isPending}
+      />
+
+      <DefaultersModal 
+        open={isDefaultersOpen}
+        onOpenChange={setIsDefaultersOpen}
+        defaulters={defaulters}
+        isLoading={isDefaultersLoading}
       />
     </div>
   );

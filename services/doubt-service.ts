@@ -45,5 +45,10 @@ export const DoubtService = {
   attachBounty: async (id: string, bountyXP: number) => {
     const { data } = await api.patch(`/doubt/${id}/bounty`, { bountyXP });
     return data;
+  },
+
+  remove: async (id: string) => {
+    const { data } = await api.delete(`/doubt/${id}`);
+    return data;
   }
 };

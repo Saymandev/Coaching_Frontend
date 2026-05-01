@@ -88,6 +88,23 @@ export const useDoubts = (params?: any) => {
     },
   });
 
+  const attachBounty = useMutation({
+    mutationFn: ({ id, bountyXP }: { id: string; bountyXP: number }) =>
+      DoubtService.attachBounty(id, bountyXP),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['doubts'] });
+      toast({ title: "Bounty Deployed", description: "XP incentive has been attached to this query." });
+    },
+  });
+
+  const deleteDoubt = useMutation({
+    mutationFn: (id: string) => DoubtService.remove(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['doubts'] });
+      toast({ title: "Signal Purged", description: "Doubt has been removed from the roster." });
+    },
+  });
+
   const responseData = doubtsQuery.data;
 
   return {
@@ -102,5 +119,7 @@ export const useDoubts = (params?: any) => {
     updateStatus,
     upvoteDoubt,
     upvoteReply,
+    attachBounty,
+    deleteDoubt,
   };
 };

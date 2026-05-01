@@ -38,7 +38,7 @@ export interface Payment {
   invoiceId: string;
   student: {
     _id: string;
-    user: { fullName: string; email: string; };
+    user: { fullName: string; email: string; phone?: string; };
   };
   enrollment?: string;
   item: {

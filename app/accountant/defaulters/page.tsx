@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useEnrollments } from '@/hooks/api/use-enrollments';
+import { useDefaulters } from '@/hooks/api/use-payments';
 import { usePayments } from '@/hooks/api/use-payments';
 import { PaymentForm } from '@/modules/payment/components/payment-form';
 import { Card } from "@/components/ui/card";
@@ -32,13 +32,12 @@ export default function AccountantDefaultersPage() {
     setIsFormOpen(false);
   };
   
-  const { enrollments, isLoading } = useEnrollments({ 
-    balanceAmount: { $gt: 0 } 
-  });
+  const { data: enrollments = [], isLoading } = useDefaulters();
 
   const filteredDefaulters = enrollments.filter((e: any) => 
     e.student?.user?.fullName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    e.student?.studentId?.toLowerCase().includes(searchQuery.toLowerCase())
+    e.student?.studentId?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    e.student?.user?.phone?.includes(searchQuery)
   );
 
   const totalDeficit = filteredDefaulters.reduce((acc: number, e: any) => acc + (e.balanceAmount || 0), 0);
@@ -131,7 +130,7 @@ export default function AccountantDefaultersPage() {
                         <div className="flex items-center gap-2 md:gap-4 text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">
                            <span className="text-white/60 truncate">{defaulter.batch?.name}</span>
                            <div className="h-1 w-1 rounded-full bg-white/10 shrink-0" />
-                           <span className="shrink-0">{new Date(defaulter.enrollmentDate).toLocaleDateString()}</span>
+                           <span className="shrink-0">{new Date(defaulter.createdAt).toLocaleDateString()}</span>
                         </div>
                      </div>
                   </div>

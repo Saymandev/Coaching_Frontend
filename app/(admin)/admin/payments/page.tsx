@@ -2,10 +2,12 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { usePayments, usePaymentStats } from '@/hooks/api/use-payments';
+import { usePayments, usePaymentStats, usePaymentTrends, useDefaulters } from '@/hooks/api/use-payments';
 import { useDebounce } from '@/hooks/use-debounce';
 import { PaymentTable } from '@/modules/payment/components/payment-table';
 import { PaymentForm } from '@/modules/payment/components/payment-form';
+import { RevenueChart } from '@/modules/payment/components/revenue-chart';
+import { DefaultersModal } from '@/modules/payment/components/defaulters-modal';
 import { PaymentService } from '@/services/payment-service';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
@@ -13,10 +15,11 @@ import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
 import { MatrixPagination } from '@/components/shared/matrix-pagination';
-import { CreditCard, TrendingUp, Users, AlertCircle, Search, Ticket, Wallet, Calendar, Banknote } from 'lucide-react';
+import { CreditCard, TrendingUp, Users, AlertCircle, Search, Ticket, Wallet, Calendar, Banknote, ShieldAlert } from 'lucide-react';
 
 export default function PaymentsPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isDefaultersOpen, setIsDefaultersOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [methodFilter, setMethodFilter] = useState('all');
@@ -38,6 +41,8 @@ export default function PaymentsPage() {
   });
   
   const { data: stats, isLoading: isStatsLoading } = usePaymentStats();
+  const { data: trends, isLoading: isTrendsLoading } = usePaymentTrends();
+  const { data: defaulters, isLoading: isDefaultersLoading } = useDefaulters();
 
   const paymentFilterFields: FilterField[] = [
     {
@@ -134,6 +139,13 @@ export default function PaymentsPage() {
             </Button>
           </Link>
           <Button 
+            onClick={() => setIsDefaultersOpen(true)}
+            variant="outline"
+            className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl border-red-500/20 bg-red-500/10 text-red-500 text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all hover:bg-red-500 hover:text-black hover:border-red-500 w-full xs:w-auto"
+          >
+            <ShieldAlert className="mr-2 h-4 w-4" /> Defaulters
+          </Button>
+          <Button 
             onClick={() => setIsFormOpen(true)}
             className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20 w-full xs:w-auto"
           >
@@ -165,6 +177,9 @@ export default function PaymentsPage() {
           </Card>
         ))}
       </div>
+
+      {/* Revenue Trends Chart */}
+      <RevenueChart data={trends} isLoading={isTrendsLoading} />
 
       {/* Financial Search HUD */}
       <MatrixFilter 
@@ -200,6 +215,13 @@ export default function PaymentsPage() {
         onOpenChange={setIsFormOpen} 
         onSubmit={handleRecordSubmit}
         isLoading={recordPayment.isPending}
+      />
+
+      <DefaultersModal 
+        open={isDefaultersOpen}
+        onOpenChange={setIsDefaultersOpen}
+        defaulters={defaulters}
+        isLoading={isDefaultersLoading}
       />
     </div>
   );

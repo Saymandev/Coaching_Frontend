@@ -135,8 +135,15 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                     </div>
                   </TableCell>
                   <TableCell className="hidden md:table-cell py-4 md:py-5">
-                    <div className="flex flex-col">
-                      <span className="font-mono text-xs md:text-sm font-black">৳{payment.finalAmount.toLocaleString()}</span>
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs md:text-sm font-black">৳{payment.finalAmount.toLocaleString()}</span>
+                        {payment.coupon && (
+                          <Badge variant="outline" className="text-[7px] font-black uppercase tracking-widest border-emerald-500/30 text-emerald-400 bg-emerald-500/10 px-1 py-0 h-4">
+                            {payment.coupon.code}
+                          </Badge>
+                        )}
+                      </div>
                       {payment.discountAmount > 0 && (
                         <span className="text-[8px] md:text-[9px] text-red-400 font-bold italic line-through opacity-60">৳{payment.amount.toLocaleString()}</span>
                       )}

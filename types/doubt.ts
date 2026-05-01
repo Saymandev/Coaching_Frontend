@@ -17,6 +17,7 @@ export interface DoubtReply {
     role: string;
   };
   content: string;
+  attachmentUrl?: string;
   isSolution: boolean;
   upvotes: number;
   createdAt: string;
@@ -26,13 +27,15 @@ export interface Doubt {
   _id: string;
   title: string;
   description: string;
+  attachmentUrl?: string;
   course: { _id: string; title: string };
   batch: { _id: string; name: string };
-  student: { _id: string; user: { fullName: string } };
+  student: { _id: string; user?: { fullName: string }; fullName?: string };
   replies: DoubtReply[];
   status: 'PENDING' | 'RESOLVED' | 'CLOSED';
   upvotes: number;
   bountyXP: number;
+  isEscalated?: boolean;
   createdAt: string;
   updatedAt: string;
 }

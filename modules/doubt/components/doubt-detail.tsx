@@ -14,27 +14,55 @@ import {
   Zap, 
   HelpCircle, 
   MessageSquare,
-  Lock
+  Lock,
+  Paperclip,
+  ImageIcon,
+  FileIcon,
+  ArrowUpCircle,
+  X,
+  Loader2
 } from 'lucide-react';
+import { UploadService } from '@/services/upload-service';
+import { useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 
 interface DoubtDetailProps {
   doubt: Doubt;
-  onReply: (content: string) => void;
+  onReply: (content: string, attachmentUrl?: string) => void;
   onResolve: (replyId: string) => void;
+  onUpvoteReply: (replyId: string) => void;
   onClose: () => void;
   isReplying?: boolean;
 }
 
-export const DoubtDetail = ({ doubt, onReply, onResolve, onClose, isReplying }: DoubtDetailProps) => {
+export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose, isReplying }: DoubtDetailProps) => {
   const { user: currentUser } = useSession();
   const [replyText, setReplyText] = useState('');
+  const [attachedFile, setAttachedFile] = useState<File | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleReplySubmit = () => {
+  const handleReplySubmit = async () => {
     if (!replyText.trim()) return;
-    onReply(replyText);
+    
+    let attachmentUrl = '';
+    if (attachedFile) {
+        try {
+            setIsUploading(true);
+            const res = await UploadService.uploadFile(attachedFile);
+            attachmentUrl = res.url;
+        } catch (error) {
+            console.error('Upload failed', error);
+            return;
+        } finally {
+            setIsUploading(false);
+        }
+    }
+
+    onReply(replyText, attachmentUrl);
     setReplyText('');
+    setAttachedFile(null);
   };
 
   return (
@@ -53,7 +81,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onClose, isReplying }: 
               <div className="flex items-center gap-6">
                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/40">
                     <User className="h-3.5 w-3.5 text-emerald-500" />
-                    {doubt.student?.user?.fullName}
+                    {doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'Personnel'}
                  </div>
                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/40">
                     <Calendar className="h-3.5 w-3.5" />
@@ -90,10 +118,19 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onClose, isReplying }: 
             </div>
          </div>
 
-         <div className="mt-4 p-4 rounded-xl bg-white/5 border border-white/10 relative group">
-            <p className="text-sm font-bold text-white/80 leading-relaxed uppercase tracking-widest">
+         <div className="mt-4 p-5 rounded-2xl bg-white/5 border border-white/10 relative group">
+            <p className="text-sm font-bold text-white/80 leading-relaxed uppercase tracking-widest whitespace-pre-wrap">
               {doubt.description}
             </p>
+            {doubt.attachmentUrl && (
+              <div className="mt-4">
+                 <img 
+                    src={doubt.attachmentUrl} 
+                    onClick={() => window.open(doubt.attachmentUrl, '_blank')}
+                    className="h-32 w-auto rounded-xl border border-white/10 cursor-pointer hover:scale-105 transition-transform" 
+                 />
+              </div>
+            )}
             <div className="absolute -top-3 -left-3 h-10 w-10 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex items-center justify-center">
                <Zap className="h-5 w-5 text-emerald-500" />
             </div>
@@ -164,6 +201,32 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onClose, isReplying }: 
                 )}>
                   {reply.content}
                 </p>
+
+                {reply.attachmentUrl && (
+                   <div className="mt-3">
+                      <img 
+                         src={reply.attachmentUrl} 
+                         onClick={() => window.open(reply.attachmentUrl, '_blank')}
+                         className={cn(
+                           "h-20 w-auto rounded-lg border cursor-pointer hover:opacity-80 transition-opacity",
+                           reply.isSolution ? "border-black/20" : "border-white/5"
+                         )} 
+                      />
+                   </div>
+                )}
+
+                <div className="mt-3">
+                   <button 
+                      onClick={() => onUpvoteReply(reply._id)}
+                      className={cn(
+                        "flex items-center gap-1.5 text-[8px] font-black uppercase transition-colors",
+                        reply.isSolution ? "text-black/40 hover:text-black" : "text-muted-foreground/40 hover:text-emerald-500"
+                      )}
+                   >
+                      <ArrowUpCircle className="h-3 w-3" />
+                      {reply.upvotes || 0} Upvotes
+                   </button>
+                </div>
              </div>
            ))
          )}
@@ -182,21 +245,50 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onClose, isReplying }: 
                </div>
             </div>
          ) : (
-            <div className="relative group">
-               <Textarea 
-                 placeholder="SYNTHESIZE ACADEMIC RESOLUTION..."
-                 className="w-full bg-black/40 border border-white/10 focus:border-emerald-500/50 rounded-xl min-h-[80px] p-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
-                 value={replyText}
-                 onChange={(e) => setReplyText(e.target.value)}
-               />
-               <Button 
-                 onClick={handleReplySubmit}
-                 disabled={isReplying || !replyText.trim()}
-                 className="absolute bottom-2.5 right-2.5 h-9 px-5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 gap-3"
-               >
-                {isReplying ? <div className="h-4 w-4 border-2 border-black/20 border-t-black rounded-full animate-spin" /> : <Send className="h-4 w-4" />}
-                Deploy Response
-              </Button>
+            <div className="space-y-4">
+               {attachedFile && (
+                  <div className="flex items-center gap-3 p-2 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
+                     <FileIcon className="h-4 w-4 text-emerald-500" />
+                     <span className="text-[8px] font-black text-white/60 truncate uppercase flex-1">{attachedFile.name}</span>
+                     <button onClick={() => setAttachedFile(null)} className="text-white/20 hover:text-red-500">
+                        <X className="h-3 w-3" />
+                     </button>
+                  </div>
+               )}
+               <div className="relative group">
+                  <input 
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={(e) => setAttachedFile(e.target.files?.[0] || null)}
+                    className="hidden"
+                    accept="image/*,.pdf"
+                  />
+                  <div className="absolute left-2 top-1/2 -translate-y-1/2 z-10">
+                     <Button 
+                       type="button"
+                       onClick={() => fileInputRef.current?.click()}
+                       variant="ghost" 
+                       size="icon" 
+                       className="h-10 w-10 text-white/10 hover:text-emerald-500"
+                     >
+                        <Paperclip className="h-4 w-4" />
+                     </Button>
+                  </div>
+                  <Textarea 
+                    placeholder="SYNTHESIZE ACADEMIC RESOLUTION..."
+                    className="w-full bg-black/40 border border-white/10 focus:border-emerald-500/50 rounded-xl min-h-[80px] py-4 pl-12 pr-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
+                    value={replyText}
+                    onChange={(e) => setReplyText(e.target.value)}
+                  />
+                  <Button 
+                    onClick={handleReplySubmit}
+                    disabled={isReplying || isUploading || !replyText.trim()}
+                    className="absolute bottom-2.5 right-2.5 h-9 px-5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 gap-3"
+                  >
+                   {isReplying || isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                   Deploy Response
+                 </Button>
+               </div>
             </div>
          )}
       </div>

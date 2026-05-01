@@ -1,25 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { Card } from "@/components/ui/card";
 import { format } from 'date-fns';
 import { Printer, ArrowLeft, Building2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
-import { usePayments } from '@/hooks/api/use-payments';
+import { usePayment } from '@/hooks/api/use-payments';
 
 export default function InvoicePrintPage() {
   const { id } = useParams() as { id: string };
   const router = useRouter();
-  const { payments, isLoading } = usePayments();
-  const [invoice, setInvoice] = useState<any>(null);
-
-  useEffect(() => {
-    if (!isLoading && payments) {
-      const found = payments.find((p: any) => p._id === id);
-      setInvoice(found);
-    }
-  }, [id, payments, isLoading]);
+  const { data: invoice, isLoading } = usePayment(id);
 
   useEffect(() => {
     if (invoice) {
@@ -35,7 +27,7 @@ export default function InvoicePrintPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-black p-8 md:p-12 print:p-0 print:bg-white print:text-black">
+    <div className="bg-white text-black p-8 md:p-12 print:p-0 print:bg-white print:text-black">
       
       {/* Non-printable navigation header */}
       <div className="flex items-center justify-between mb-8 print:hidden">
@@ -71,7 +63,7 @@ export default function InvoicePrintPage() {
                <h2 className="text-4xl font-black uppercase tracking-tighter text-black/20">INVOICE</h2>
                <div className="text-sm font-black uppercase tracking-widest text-indigo-600">#{invoice.invoiceId}</div>
                <div className="text-xs font-bold uppercase tracking-widest text-black/40">
-                  Issued: {format(new Date(invoice.createdAt || invoice.date), 'MMM dd, yyyy')}
+                  Issued: {format(new Date(invoice.createdAt || invoice.paymentDate), 'MMM dd, yyyy')}
                </div>
             </div>
          </div>
@@ -84,7 +76,7 @@ export default function InvoicePrintPage() {
                   <h3 className="text-lg font-black uppercase tracking-tight">{invoice.student?.user?.fullName || 'Walk-in Student'}</h3>
                   <div className="text-xs font-bold text-black/60 uppercase tracking-widest mt-1">
                      ID: {invoice.student?._id?.toString().slice(-6).toUpperCase() || 'N/A'}<br />
-                     {invoice.student?.user?.phoneNumber || 'No Contact Info'}
+                     {invoice.student?.user?.phone || 'No Contact Info'}
                   </div>
                </div>
             </div>
@@ -92,7 +84,7 @@ export default function InvoicePrintPage() {
                <span className="text-[10px] font-black uppercase tracking-widest text-black/40 border-b border-black/10 pb-2 block">Payment Details</span>
                <div className="grid grid-cols-2 gap-4 text-xs font-bold uppercase tracking-widest text-black/60">
                   <div>Status:</div>
-                  <div className={`font-black ${invoice.status === 'PAID' ? 'text-emerald-600' : 'text-amber-600'}`}>{invoice.status}</div>
+                  <div className={`font-black ${(invoice.status === 'completed' || invoice.status === 'PAID') ? 'text-emerald-600' : 'text-amber-600'}`}>{invoice.status}</div>
                   <div>Method:</div>
                   <div>{invoice.method || 'CASH'}</div>
                   {invoice.transactionId && (
@@ -106,7 +98,7 @@ export default function InvoicePrintPage() {
          </div>
 
          {/* Line Items */}
-         <div className="border-2 border-black/10 rounded-3xl overflow-hidden">
+         <div className="border-t-2 border-black/10 pt-12">
             <table className="w-full text-left border-collapse">
                <thead>
                   <tr className="bg-black/5 text-[10px] font-black uppercase tracking-widest text-black/40">
@@ -118,27 +110,34 @@ export default function InvoicePrintPage() {
                   <tr>
                      <td className="p-6 border-b border-black/5">
                         <div className="font-black text-black">Academic Enrollment / Services</div>
-                        <div className="text-[10px] text-black/40 mt-1">Institutional Fee - {format(new Date(invoice.createdAt || invoice.date), 'MMMM yyyy')}</div>
+                        <div className="text-[10px] text-black/40 mt-1">Institutional Fee - {format(new Date(invoice.createdAt || invoice.paymentDate), 'MMMM yyyy')}</div>
                      </td>
                      <td className="p-6 border-b border-black/5 text-right font-black">
-                        ৳{invoice.amount + (invoice.discount || 0)}
+                        ৳{invoice.amount + (invoice.discountAmount || 0)}
                      </td>
                   </tr>
-                  {invoice.discount > 0 && (
+                  {invoice.discountAmount > 0 && (
                      <tr>
                         <td className="p-6 border-b border-black/5">
-                           <div className="font-black text-amber-600">Applied Discount</div>
+                           <div className="font-black text-amber-600 uppercase tracking-widest text-[10px]">
+                              Applied Discount {invoice.coupon?.code && `(${invoice.coupon.code})`}
+                           </div>
+                           {invoice.coupon?.discountType === 'percentage' && (
+                              <div className="text-[8px] text-amber-600/60 mt-0.5">
+                                 {invoice.coupon.discountValue}% Performance Scholarship Applied
+                              </div>
+                           )}
                         </td>
                         <td className="p-6 border-b border-black/5 text-right font-black text-amber-600">
-                           -৳{invoice.discount}
+                           -৳{invoice.discountAmount}
                         </td>
                      </tr>
                   )}
                </tbody>
                <tfoot>
-                  <tr className="bg-indigo-600 text-white">
-                     <td className="p-6 text-[10px] font-black uppercase tracking-widest text-white/60">Total Settlement</td>
-                     <td className="p-6 text-right text-2xl font-black italic tracking-tighter">৳{invoice.amount}</td>
+                  <tr className="border-t-4 border-black">
+                     <td className="p-6 text-[10px] font-black uppercase tracking-widest text-black/40">Total Settlement</td>
+                     <td className="p-6 text-right text-3xl font-black italic tracking-tighter text-black">৳{invoice.amount}</td>
                   </tr>
                </tfoot>
             </table>

@@ -1,53 +1,102 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { usePayments } from '@/hooks/api/use-payments';
+import { PaymentService } from '@/services/payment-service';
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { 
-  Search, 
   FileText, 
   Download, 
-  Eye, 
-  Filter, 
-  ArrowUpRight,
   Printer,
-  Calendar,
-  User,
   ChevronRight
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
-import { 
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { MatrixFilter } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { FilterField } from '@/components/shared/matrix-filter';
+import { AlertCircle, Wallet, Calendar } from 'lucide-react';
 
 export default function AccountantInvoicesPage() {
   const router = useRouter();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [filterStatus, setFilterStatus] = useState<string | null>(null);
-  
-  const { payments, isLoading } = usePayments({ 
-    search: searchQuery || undefined,
-    status: filterStatus || undefined
+  const [page, setPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
+  const [methodFilter, setMethodFilter] = useState('');
+  const [fromDate, setFromDate] = useState<Date | undefined>();
+  const [toDate, setToDate] = useState<Date | undefined>();
+
+  const { payments, pagination, isLoading } = usePayments({
+    page,
+    limit: 10,
+    search: searchTerm || undefined,
+    status: statusFilter || undefined,
+    method: methodFilter || undefined,
+    startDate: fromDate?.toISOString(),
+    endDate: toDate?.toISOString(),
   });
 
-  const handlePrint = (payment: any) => {
-    // Logic to open printable invoice view
-    router.push(`/accountant/invoices/${payment._id}`);
-    return;
-    if (payment.receiptUrl) {
-      window.open(payment.receiptUrl, '_blank');
-    } else {
-      // Fallback or generic print
-      window.print();
+  const invoiceFilterFields: FilterField[] = [
+    {
+      id: 'status',
+      label: 'Transaction Status',
+      type: 'select',
+      icon: AlertCircle,
+      options: [
+        { label: 'Completed', value: 'completed' },
+        { label: 'Pending', value: 'pending' },
+        { label: 'Failed', value: 'failed' }
+      ]
+    },
+    {
+      id: 'method',
+      label: 'Payment Method',
+      type: 'select',
+      icon: Wallet,
+      options: [
+        { label: 'Bkash', value: 'bkash' },
+        { label: 'Nagad', value: 'nagad' },
+        { label: 'Rocket', value: 'rocket' },
+        { label: 'Bank Transfer', value: 'bank' },
+        { label: 'Cash', value: 'cash' }
+      ]
+    },
+    {
+      id: 'startDate',
+      label: 'From Date',
+      type: 'date',
+      icon: Calendar
+    },
+    {
+      id: 'endDate',
+      label: 'To Date',
+      type: 'date',
+      icon: Calendar
     }
+  ];
+
+  const handleFilterChange = useCallback((filters: any) => {
+    setSearchTerm(filters.search || '');
+    setStatusFilter(filters.status || '');
+    setMethodFilter(filters.method || '');
+    setFromDate(filters.startDate);
+    setToDate(filters.endDate);
+    setPage(1);
+  }, []);
+
+  const handleDownloadInvoice = async (invoiceId: string) => {
+    try {
+      await PaymentService.downloadInvoice(invoiceId);
+    } catch (error) {
+      console.error('Failed to download invoice:', error);
+    }
+  };
+
+  const handlePrint = (paymentId: string) => {
+    router.push(`/accountant/invoices/${paymentId}`);
   };
 
   return (
@@ -66,49 +115,21 @@ export default function AccountantInvoicesPage() {
             High-fidelity ledger for institutional fiscal documentation. Audit, export, and verify situational invoice nodes in real-time.
           </p>
         </div>
-
-        <div className="flex items-center gap-3">
-           <Button className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-black uppercase tracking-widest hover:bg-white/10 transition-all gap-2">
-              <Download className="h-4 w-4" /> Export Ledger
-           </Button>
-        </div>
       </div>
 
-      {/* Audit Controls */}
-      <div className="flex flex-col md:flex-row items-center gap-3">
-         <div className="relative flex-1 w-full">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40" />
-            <Input 
-              placeholder="Audit Invoice Node, Student, or TXID..." 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-[11px] font-bold uppercase tracking-widest focus:ring-indigo-500/20 focus:border-indigo-500/50 transition-all"
-            />
-         </div>
-         
-         <div className="flex items-center gap-3 w-full md:w-auto">
-            <DropdownMenu>
-               <DropdownMenuTrigger asChild>
-                  <Button className="h-14 px-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all gap-3 flex-1 md:flex-none">
-                     <Filter className="h-4 w-4 text-indigo-500" />
-                     <span className="text-[10px] font-black uppercase tracking-widest">
-                        {filterStatus || 'All Statuses'}
-                     </span>
-                  </Button>
-               </DropdownMenuTrigger>
-               <DropdownMenuContent className="bg-black border-white/10 p-2 rounded-xl min-w-[180px]">
-                  <DropdownMenuItem onClick={() => setFilterStatus(null)} className="text-[9px] font-black uppercase tracking-widest focus:bg-indigo-500 focus:text-white rounded-lg p-3">All Matrix Nodes</DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setFilterStatus('PAID')} className="text-[9px] font-black uppercase tracking-widest focus:bg-emerald-500 focus:text-white rounded-lg p-3">Settled (Paid)</DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setFilterStatus('PENDING')} className="text-[9px] font-black uppercase tracking-widest focus:bg-amber-500 focus:text-white rounded-lg p-3">Awaiting (Pending)</DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setFilterStatus('REJECTED')} className="text-[9px] font-black uppercase tracking-widest focus:bg-red-500 focus:text-white rounded-lg p-3">Neutralized (Rejected)</DropdownMenuItem>
-               </DropdownMenuContent>
-            </DropdownMenu>
-
-            <Button variant="outline" className="h-14 w-14 rounded-2xl bg-white/5 border-white/10 p-0 flex-none">
-               <Calendar className="h-4 w-4 opacity-40" />
-            </Button>
-         </div>
-      </div>
+      {/* Financial Search HUD */}
+      <MatrixFilter 
+        fields={invoiceFilterFields}
+        onFilterChange={handleFilterChange}
+        initialFilters={{
+          search: searchTerm,
+          status: statusFilter,
+          method: methodFilter,
+          startDate: fromDate,
+          endDate: toDate
+        }}
+        placeholder="SCAN FISCAL NODES..."
+      />
 
       {/* Invoice Grid */}
       <div className="grid grid-cols-1 gap-6">
@@ -135,8 +156,10 @@ export default function AccountantInvoicesPage() {
                         <div className="flex items-center gap-3">
                            <span className="text-[10px] font-black text-indigo-500 uppercase tracking-widest">#{invoice.invoiceId}</span>
                            <Badge variant="outline" className={cn(
-                             "text-[8px] font-black uppercase tracking-widest",
-                             invoice.status === 'PAID' ? "text-emerald-500 border-emerald-500/20" : "text-amber-500 border-amber-500/20"
+                             "text-[8px] font-black uppercase tracking-widest px-2 py-0.5",
+                             (invoice.status === 'completed' || invoice.status === 'PAID') 
+                               ? "text-emerald-500 border-emerald-500/20 bg-emerald-500/5" 
+                               : "text-amber-500 border-amber-500/20 bg-amber-500/5"
                            )}>
                               {invoice.status}
                            </Badge>
@@ -166,19 +189,23 @@ export default function AccountantInvoicesPage() {
                         <Button 
                           variant="ghost" 
                           size="icon" 
-                          onClick={() => handlePrint(invoice)}
+                          onClick={() => handlePrint(invoice._id)}
                           className="h-12 w-12 rounded-xl bg-white/5 hover:bg-indigo-500 hover:text-black transition-all"
+                          title="Print Web Invoice"
                         >
                            <Printer className="h-4 w-4" />
                         </Button>
                         <Button 
                           variant="ghost" 
                           size="icon" 
+                          onClick={() => handleDownloadInvoice(invoice._id)}
                           className="h-12 w-12 rounded-xl bg-white/5 hover:bg-white/10 transition-all"
+                          title="Download PDF"
                         >
                            <Download className="h-4 w-4" />
                         </Button>
                         <Button 
+                          onClick={() => handlePrint(invoice._id)}
                           className="h-12 px-6 rounded-xl bg-white/5 text-white font-black uppercase tracking-widest hover:bg-white/10 transition-all gap-2"
                         >
                            Audit <ChevronRight className="h-3 w-3" />
@@ -190,6 +217,14 @@ export default function AccountantInvoicesPage() {
           ))
         )}
       </div>
+
+      <MatrixPagination 
+        page={pagination?.page || 1}
+        totalPages={pagination?.totalPages || 1}
+        total={pagination?.total || 0}
+        onPageChange={setPage}
+        label="Invoices"
+      />
     </div>
   );
 }
