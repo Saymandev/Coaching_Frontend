@@ -29,7 +29,7 @@ export default function StudentExamsPage() {
   const [paper, setPaper] = useState<string>('all');
   const [search, setSearch] = useState<string>('');
 
-  const { exams, pagination, startExam, isLoading: isExamsLoading } = useExams({ 
+  const { exams, ongoingExams, pagination, startExam, isLoading: isExamsLoading } = useExams({ 
     page, 
     limit: 12,
     subject: subject !== 'all' ? subject : undefined,
@@ -39,10 +39,10 @@ export default function StudentExamsPage() {
   const { results, isLoading: isResultsLoading } = useResults();
   const { enrollments } = useLearnerNexus();
   const router = useRouter();
-
+ 
   const isLoading = isExamsLoading || isResultsLoading;
-
-  const activeExams = exams.filter((e: any) => e.status === 'ongoing');
+ 
+  const activeExams = ongoingExams;
   const upcomingExams = exams.filter((e: any) => e.status === 'scheduled');
   const pastExams = exams.filter((e: any) => e.status === 'completed');
 

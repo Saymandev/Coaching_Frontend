@@ -135,6 +135,7 @@ export const useExams = (params?: any) => {
 
   return {
     exams: examsQuery.data?.data || [],
+    ongoingExams: examsQuery.data?.ongoingExams || [],
     pagination: examsQuery.data ? {
       total: examsQuery.data.total,
       page: examsQuery.data.page,

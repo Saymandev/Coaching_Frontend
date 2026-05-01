@@ -41,7 +41,7 @@ export default function StudentDashboard() {
   const { upcomingSessions, isStudentSessionsLoading } = useLiveClasses();
   const { enrollments, isLoading: isNexusLoading } = useLearnerNexus();
   const { assignments, isLoading: isAssignmentsLoading } = useAssignments();
-  const { exams, startExam, isLoading: isExamsLoading } = useExams();
+  const { exams, ongoingExams, startExam, isLoading: isExamsLoading } = useExams();
   const { results, certificates, isLoading: isResultsLoading } = useResults();
   const [tacticalTip, setTacticalTip] = useState("");
 
@@ -256,7 +256,7 @@ export default function StudentDashboard() {
         <div className="lg:col-span-3 space-y-8">
            {/* 3. Examination Protocol - High Priority Logic */}
            <NexusExamProtocol 
-             activeExams={exams.filter((e: any) => e.status === 'published' || e.status === 'ongoing').slice(0, 5)} 
+             activeExams={ongoingExams.slice(0, 5)} 
              results={results}
              onLaunch={(examId) => {
                startExam.mutate(examId, {
