@@ -159,7 +159,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
           {/* Header Section */}
           <div className="flex justify-between items-center border-b-2 border-black pb-4 mb-4 px-4 pt-2">
             <div className="flex flex-col items-center flex-1">
-              <h1 className="text-3xl font-black uppercase tracking-widest text-center">Zahid Vai Coaching</h1>
+              <h1 className="text-3xl font-black uppercase tracking-widest text-center">ZAHID COACHING</h1>
               <h2 className="text-lg font-bold uppercase mt-1 text-center bg-black text-white px-4 py-1">{exam.title}</h2>
               <div className="flex gap-8 text-xs font-bold uppercase text-black/80 mt-2">
                 <span>Course: {courseTitle}</span>

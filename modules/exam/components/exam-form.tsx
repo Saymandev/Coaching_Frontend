@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Exam, ExamFormData, examSchema, Question } from '@/types/exam';
 import { useBatches } from '@/hooks/api/use-batches';
 import { useCourses } from '@/hooks/api/use-courses';
+import { CourseBatchSelector } from '@/components/shared/course-batch-selector';
 
 import { 
   Dialog, 
@@ -199,46 +200,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     )}
                   />
 
-                  <div className="grid grid-cols-2 gap-4">
-                    <FormField
-                      control={form.control}
-                      name="course"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Curriculum</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                            <SelectTrigger className="bg-black/40">
-                              <SelectValue placeholder="Select..." />
-                            </SelectTrigger>
-                            <SelectContent className="bg-black border-white/10">
-                              {courses.map((course: any) => (
-                                <SelectItem key={course._id} value={course._id}>{course.title}</SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="batch"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Cohort</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                            <SelectTrigger className="bg-black/40">
-                              <SelectValue placeholder="Select..." />
-                            </SelectTrigger>
-                            <SelectContent className="bg-black border-white/10">
-                              {batches.map((batch: any) => (
-                                <SelectItem key={batch._id} value={batch._id}>{batch.name}</SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+                  <CourseBatchSelector 
+                    control={form.control} 
+                    setValue={form.setValue} 
+                  />
                 </div>
 
                 <div className="space-y-4">

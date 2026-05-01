@@ -52,7 +52,7 @@ export const QuestionPaperGenerator = React.forwardRef<HTMLDivElement, QuestionP
           >
             <div className="flex justify-between items-start border-b-2 border-black pb-4 mb-6">
               <div className="space-y-1 max-w-[70%]">
-                <h1 className="text-3xl font-black uppercase tracking-tighter">Zahid Vai Coaching</h1>
+                <h1 className="text-3xl font-black uppercase tracking-tighter">ZAHID COACHING</h1>
                 <h2 className="text-xl font-bold uppercase">{exam.title}</h2>
                 <div className="flex gap-4 text-xs font-bold uppercase text-black/60">
                   <span>Course: {courseTitle}</span>

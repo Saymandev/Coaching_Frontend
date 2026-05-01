@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Assignment, AssignmentFormData, assignmentSchema } from '@/types/assignment';
 import { useBatches } from '@/hooks/api/use-batches';
 import { useCourses } from '@/hooks/api/use-courses';
+import { CourseBatchSelector } from '@/components/shared/course-batch-selector';
 import { 
   Dialog, 
   DialogContent, 
@@ -44,7 +45,7 @@ interface AssignmentFormProps {
 export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLoading }: AssignmentFormProps) {
   const { batches, isLoading: isBatchesLoading } = useBatches();
   const { courses, isLoading: isCoursesLoading } = useCourses();
-
+  
   const form = useForm<AssignmentFormData>({
     resolver: zodResolver(assignmentSchema),
     defaultValues: {
@@ -136,57 +137,10 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                 )}
               />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <FormField
-                  control={form.control}
-                  name="course"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Curriculum Context</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50">
-                            <SelectValue placeholder={isCoursesLoading ? "Scanning..." : "Select framework..."} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent className="bg-black border-white/10 max-h-64">
-                          {courses.map((course: any) => (
-                            <SelectItem key={course._id} className="text-xs" value={course._id}>
-                              {course.title}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
-                    </FormItem>
-                  )}
+                <CourseBatchSelector 
+                  control={form.control} 
+                  setValue={form.setValue} 
                 />
-
-                <FormField
-                  control={form.control}
-                  name="batch"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Target Cohort</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50">
-                            <SelectValue placeholder={isBatchesLoading ? "Scanning..." : "Select cohort..."} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent className="bg-black border-white/10 max-h-64">
-                          {batches.map((batch: any) => (
-                            <SelectItem key={batch._id} className="text-xs" value={batch._id}>
-                              {batch.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
-                    </FormItem>
-                  )}
-                />
-              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-3xl border border-white/5 bg-white/[0.02]">
                 <FormField

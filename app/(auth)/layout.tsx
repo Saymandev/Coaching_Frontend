@@ -56,7 +56,7 @@ export default function AuthLayout({
 
         <div className="mt-8 md:mt-0 space-y-6 hidden md:block">
            <p className="text-[9px] font-black uppercase tracking-[0.5em] text-muted-foreground/40">
-              Protocol v2.4.0 // Zahid Vai Coaching
+              Protocol v2.4.0 // ZAHID COACHING
            </p>
         </div>
       </div>

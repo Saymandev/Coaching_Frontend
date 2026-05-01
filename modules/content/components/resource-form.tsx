@@ -30,12 +30,14 @@ import {
 } from '@/components/ui/select';
 import { Loader2, ShieldCheck, Upload, Link as LinkIcon, FileCheck } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
+import { CourseBatchSelector } from '@/components/shared/course-batch-selector';
 
 const resourceSchema = z.object({
   title: z.string().min(2, 'Designation required'),
   description: z.string().min(5, 'Operational summary required'),
   type: z.enum(['video', 'pdf', 'link', 'doc', 'image']),
   fileUrl: z.string().optional(),
+  courseId: z.string().min(1, 'Curriculum required'),
   batchId: z.string().min(1, 'Cohort target required'),
 });
 
@@ -62,6 +64,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
       description: '',
       type: 'pdf',
       fileUrl: '',
+      courseId: '',
       batchId: '',
     },
   });
@@ -172,29 +175,12 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="batchId"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Target Cohort Matrix</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50">
-                          <SelectValue placeholder="DESIGNATE TARGET BATCH..." />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent className="bg-black border-white/10">
-                        {batches.map((batch) => (
-                          <SelectItem key={batch._id} value={batch._id}>
-                             {batch.name} — {batch.course?.title}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
-                  </FormItem>
-                )}
+              <CourseBatchSelector 
+                control={form.control} 
+                setValue={form.setValue} 
+                courseFieldName="courseId"
+                batchFieldName="batchId"
+                layout="stack"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

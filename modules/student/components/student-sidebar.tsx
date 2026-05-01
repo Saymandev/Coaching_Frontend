@@ -20,7 +20,8 @@ import {
   Zap,
   MessageSquare,
   BarChart3,
-  Rocket
+  Rocket,
+  CreditCard
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -48,6 +49,12 @@ const studentNavItems = [
     items: [
       { name: 'Merit Vault', href: '/courses/achievements', icon: Award },
       { name: 'Tactical Stats', href: '/courses/reports', icon: BarChart3 },
+    ]
+  },
+  {
+    name: 'Finance',
+    items: [
+      { name: 'Payment Portal', href: '/dashboard/payments', icon: CreditCard },
     ]
   }
 ];

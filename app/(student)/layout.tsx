@@ -19,9 +19,9 @@ export default function StudentLayout({
   const { isSidebarOpen, toggleSidebar, forceHideSidebar } = useUIStore();
   const pathname = usePathname();
   
-  // Immersive Matrix: Detect routes that require zero navigational noise
+  // Immersive Matrix: Detect routes that require zero navigational noise (Watching videos or Taking Exams)
   const isImmersive = pathname.includes('/courses/watch/') || 
-                      pathname.includes('/courses/exams/') || 
+                      (pathname.includes('/courses/exams/') && !pathname.includes('/routine')) || 
                       forceHideSidebar;
   
   // Enforce session security

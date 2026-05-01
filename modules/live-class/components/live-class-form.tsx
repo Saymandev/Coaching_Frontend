@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { LiveClass, LiveClassFormData, liveClassSchema } from '@/types/live-class';
 import { useBatches } from '@/hooks/api/use-batches';
 import { useTeachers } from '@/hooks/api/use-teachers';
+import { CourseBatchSelector } from '@/components/shared/course-batch-selector';
 import { 
   Dialog, 
   DialogContent, 
@@ -53,6 +54,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
     defaultValues: {
       title: '',
       description: '',
+      course: '',
       batch: '',
       teacher: providedBatches ? 'self' : '',
       scheduledAt: '',
@@ -68,6 +70,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
       form.reset({
         title: initialData.title,
         description: initialData.description || '',
+        course: initialData.course?._id || '',
         batch: initialData.batch?._id,
         teacher: initialData.teacher?._id,
         scheduledAt: new Date(initialData.scheduledAt).toISOString().slice(0, 16),
@@ -139,29 +142,12 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                 )}
               />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="batch"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Cohort Destination</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10">
-                            <SelectValue placeholder={isBatchesLoading ? "Scanning..." : "Select batch..."} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent className="bg-black border-white/10 max-h-64">
-                          {batches?.map((batch: any) => (
-                            <SelectItem key={batch._id} className="text-xs" value={batch._id}>
-                              {batch.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </FormItem>
-                  )}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                <CourseBatchSelector 
+                  control={form.control} 
+                  setValue={form.setValue} 
+                  layout="stack"
+                  className="md:col-span-1 space-y-4"
                 />
 
                 {!providedBatches && (
@@ -169,7 +155,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                     control={form.control}
                     name="teacher"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="mb-0">
                         <FormLabel>Presiding Teacher</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                           <FormControl>
