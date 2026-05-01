@@ -143,6 +143,17 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
 
              <div className="p-4 rounded-2xl bg-white/[0.01] border border-white/5 space-y-3">
                 <div className="flex items-center gap-2 opacity-40">
+                   <UserCheck className="h-3.5 w-3.5" />
+                   <span className="text-[9px] font-black uppercase tracking-widest">Sender ID</span>
+                </div>
+                <div className="space-y-1">
+                   <p className="font-mono text-xs font-black tracking-tighter text-emerald-500/80 uppercase">{payment.senderNumber || 'NOT RECORDED'}</p>
+                   <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest opacity-60">Phone Number</p>
+                </div>
+             </div>
+
+             <div className="p-4 rounded-2xl bg-white/[0.01] border border-white/5 space-y-3">
+                <div className="flex items-center gap-2 opacity-40">
                    <Wallet className="h-3.5 w-3.5" />
                    <span className="text-[9px] font-black uppercase tracking-widest">Transfer Channel</span>
                 </div>

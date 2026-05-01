@@ -26,6 +26,7 @@ export const paymentSchema = z.object({
   method: paymentMethodSchema,
   status: paymentStatusSchema,
   transactionId: z.string().optional(),
+  senderNumber: z.string().optional(),
   paymentDate: z.string().optional(),
   couponCode: z.string().optional(),
 });
@@ -58,6 +59,7 @@ export interface Payment {
   method: string;
   status: string;
   transactionId?: string;
+  senderNumber?: string;
   receiptUrl?: string;
   paymentDate: string;
   collectedBy?: {

@@ -17,9 +17,12 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useState, useEffect } from 'react';
+import { PurchaseRequestModal } from '@/modules/student/components/purchase-request-modal';
 
 export default function StudentPaymentsPage() {
   const [contactInfo, setContactInfo] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedBatchForBalance, setSelectedBatchForBalance] = useState<any>(null);
 
   useEffect(() => {
     const syncContact = async () => {
@@ -79,7 +82,9 @@ export default function StudentPaymentsPage() {
                   <CreditCard className="h-12 w-12 text-muted-foreground/20 mb-6" />
                   <p className="text-xs font-bold text-muted-foreground/40 uppercase tracking-widest">No transaction signals detected in the ledger.</p>
                </div>
-            ) : payments?.map((payment: any) => (
+                        ) : payments?.map((payment: any) => {
+               const hasBalance = payment.enrollment?.balanceAmount > 0;
+               return (
                <Card key={payment._id} className="p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-emerald-500/20 transition-all flex flex-col md:flex-row justify-between items-center gap-6 group relative overflow-hidden">
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500 scale-y-0 group-hover:scale-y-100 transition-transform origin-top" />
                   
@@ -97,27 +102,56 @@ export default function StudentPaymentsPage() {
                         <p className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest flex items-center gap-2">
                            <Clock className="h-3 w-3" /> {new Date(payment.createdAt).toLocaleDateString()} • {payment.method.toUpperCase()}
                         </p>
+                        <p className="text-[9px] font-bold uppercase text-emerald-500/60 tracking-wider">
+                           Target: {payment.item?.title || payment.item?.name || 'Academic Unit'}
+                        </p>
                      </div>
                   </div>
 
                   <div className="flex items-center gap-8 w-full md:w-auto justify-between md:justify-end">
-                     <div className="text-right">
+                     <div className="text-right flex flex-col items-end">
                         <span className="text-[10px] font-black uppercase text-muted-foreground/60 tracking-widest block mb-1">Amount Settled</span>
                         <h3 className="text-3xl font-black italic tracking-tighter text-emerald-400">৳{payment.finalAmount.toLocaleString()}</h3>
+                        {hasBalance && (
+                           <Badge variant="outline" className="mt-2 border-amber-500/20 text-amber-500 text-[8px] font-black uppercase tracking-widest">
+                              Remaining: ৳{payment.enrollment.balanceAmount.toLocaleString()}
+                           </Badge>
+                        )}
                      </div>
                      
                      <div className="h-12 w-px bg-white/5 hidden md:block" />
 
-                     <Button 
-                        variant="ghost" 
-                        className="h-14 px-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-emerald-500 hover:text-black transition-all group/btn"
-                     >
-                        <Download className="mr-2 h-4 w-4 group-hover/btn:animate-bounce" />
-                        <span className="text-[10px] font-black uppercase tracking-widest">Archive Receipt</span>
-                     </Button>
+                     <div className="flex items-center gap-2">
+                        {hasBalance && payment.status === 'completed' && (
+                           <Button 
+                              onClick={() => {
+                                 setSelectedBatchForBalance({
+                                    _id: payment.item._id,
+                                    course: { 
+                                       title: payment.item.title || payment.item.name,
+                                       price: payment.enrollment.balanceAmount
+                                    },
+                                    enrollmentId: payment.enrollment._id
+                                 });
+                                 setIsModalOpen(true);
+                              }}
+                              className="h-14 px-6 rounded-2xl bg-amber-500 text-black hover:bg-amber-600 transition-all group/balance"
+                           >
+                              <span className="text-[10px] font-black uppercase tracking-widest">Settle Balance</span>
+                           </Button>
+                        )}
+                        <Button 
+                           variant="ghost" 
+                           onClick={() => window.open(`${process.env.NEXT_PUBLIC_API_URL}/payments/${payment._id}/invoice`, '_blank')}
+                           className="h-14 px-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-emerald-500 hover:text-black transition-all group/btn"
+                        >
+                           <Download className="mr-2 h-4 w-4 group-hover/btn:animate-bounce" />
+                           <span className="text-[10px] font-black uppercase tracking-widest">Archive Receipt</span>
+                        </Button>
+                     </div>
                   </div>
                </Card>
-            ))}
+            )})}
          </div>
       </div>
 
@@ -146,6 +180,12 @@ export default function StudentPaymentsPage() {
             </Button>
          </div>
       </div>
+
+       <PurchaseRequestModal 
+         open={isModalOpen} 
+         onOpenChange={setIsModalOpen} 
+         batch={selectedBatchForBalance} 
+       />
     </div>
   );
 }

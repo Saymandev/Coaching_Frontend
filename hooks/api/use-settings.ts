@@ -43,11 +43,21 @@ export const useSettings = () => {
     },
   });
 
+  const publicPaymentNumbersQuery = useQuery({
+    queryKey: ['public-payment-numbers'],
+    queryFn: async () => {
+      const { data } = await api.get('/settings/public-payment-numbers');
+      return data;
+    },
+  });
+
   return {
     settings: settingsQuery.data || [],
     isLoading: settingsQuery.isLoading,
     updateBulkSettings,
     publicContact: publicContactQuery.data,
     isPublicLoading: publicContactQuery.isLoading,
+    paymentNumbers: publicPaymentNumbersQuery.data,
+    isPaymentNumbersLoading: publicPaymentNumbersQuery.isLoading,
   };
 };

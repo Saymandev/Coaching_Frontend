@@ -32,6 +32,8 @@ import api from '@/lib/api-client';
 import { PaymentService } from '@/services/payment-service';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { useSettings } from '@/hooks/api/use-settings';
+
 interface PurchaseRequestModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -41,6 +43,7 @@ interface PurchaseRequestModalProps {
 export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequestModalProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { paymentNumbers, isPaymentNumbersLoading } = useSettings();
   
   const [couponCode, setCouponCode] = useState('');
   const [isValidating, setIsValidating] = useState(false);
@@ -48,6 +51,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
   
   const [paymentMethod, setPaymentMethod] = useState<string>('');
   const [transactionId, setTransactionId] = useState('');
+  const [senderNumber, setSenderNumber] = useState('');
 
   const handleValidateCoupon = async () => {
     if (!couponCode) return;
@@ -98,6 +102,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
     setDiscountInfo(null);
     setPaymentMethod('');
     setTransactionId('');
+    setSenderNumber('');
   };
 
   const handleSubmit = () => {
@@ -109,6 +114,10 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
       toast({ title: "Incomplete Protocol", description: "Correlation Hash (TxID) is mandatory.", variant: "destructive" });
       return;
     }
+    if (!senderNumber) {
+      toast({ title: "Incomplete Protocol", description: "Sender Number is mandatory for manual verification.", variant: "destructive" });
+      return;
+    }
 
     requestMutation.mutate({
       item: batch._id,
@@ -117,6 +126,8 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
       couponCode: discountInfo ? couponCode : undefined,
       method: paymentMethod as any,
       transactionId,
+      senderNumber,
+      enrollmentId: batch.enrollmentId,
     });
   };
 
@@ -124,6 +135,15 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
 
   const basePrice = batch.course?.price || 0;
   const finalPrice = discountInfo ? discountInfo.final : basePrice;
+
+  // Determine which number to display based on the selected method
+  const getGatewayNumber = () => {
+    if (!paymentMethod || isPaymentNumbersLoading || !paymentNumbers) return 'our merchant gateway';
+    if (paymentMethod === 'bkash') return `bKash (${paymentNumbers.bkash || '01700000000'})`;
+    if (paymentMethod === 'nagad') return `Nagad (${paymentNumbers.nagad || '01700000000'})`;
+    if (paymentMethod === 'rocket') return `Rocket (${paymentNumbers.rocket || '01700000000'})`;
+    return 'our merchant gateway';
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -157,25 +177,27 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                 )}
              </div>
 
-             <div className="pt-4 border-t border-white/5 space-y-3">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Scholarship Token</Label>
-                <div className="flex gap-2">
-                   <Input 
-                     placeholder="ENTER CODE..." 
-                     value={couponCode}
-                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                     className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-emerald-500/50"
-                   />
-                   <Button 
-                     variant="secondary"
-                     onClick={handleValidateCoupon}
-                     disabled={isValidating || !couponCode}
-                     className="h-10 px-4 rounded-xl text-[10px] font-bold uppercase"
-                   >
-                      {isValidating ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Sync'}
-                   </Button>
+              {!batch.enrollmentId && (
+                <div className="pt-4 border-t border-white/5 space-y-3">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Scholarship Token</Label>
+                    <div className="flex gap-2">
+                      <Input 
+                        placeholder="ENTER CODE..." 
+                        value={couponCode}
+                        onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                        className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-emerald-500/50"
+                      />
+                      <Button 
+                        variant="secondary"
+                        onClick={handleValidateCoupon}
+                        disabled={isValidating || !couponCode}
+                        className="h-10 px-4 rounded-xl text-[10px] font-bold uppercase"
+                      >
+                          {isValidating ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Sync'}
+                      </Button>
+                    </div>
                 </div>
-             </div>
+              )}
           </div>
 
           {/* Payment Protocol Data */}
@@ -204,11 +226,21 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                    />
                 </div>
              </div>
+             
+             <div className="space-y-2">
+                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Sender Phone Number</Label>
+                <Input 
+                  placeholder="017XXXXXXXX" 
+                  value={senderNumber}
+                  onChange={(e) => setSenderNumber(e.target.value)}
+                  className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-emerald-500/50"
+                />
+             </div>
 
              <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10 flex gap-3">
                 <Wallet className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
                 <p className="text-[9px] text-amber-500/80 font-bold leading-relaxed uppercase tracking-wider">
-                   Please send exactly <span className="text-amber-400">৳{finalPrice.toLocaleString()}</span> to our merchant gateway before submitting the verification hash.
+                   Please send exactly <span className="text-amber-400">৳{finalPrice.toLocaleString()}</span> to <span className="text-amber-400">{getGatewayNumber()}</span> before submitting the verification hash.
                 </p>
              </div>
           </div>
