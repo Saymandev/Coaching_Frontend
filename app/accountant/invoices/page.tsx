@@ -182,7 +182,13 @@ export default function AccountantInvoicesPage() {
 
                      <div className="flex flex-col items-start lg:items-end">
                         <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Final Settlement</span>
-                        <span className="text-2xl font-black italic tracking-tighter text-white">৳{invoice.amount}</span>
+                        <span className="text-2xl font-black italic tracking-tighter text-white">৳{invoice.finalAmount || invoice.amount}</span>
+                        {invoice.discountAmount > 0 && (
+                           <span className="text-[9px] font-bold text-amber-500/80">
+                              Discount: ৳{invoice.discountAmount}
+                              {invoice.coupon?.code && ` (${invoice.coupon.code})`}
+                           </span>
+                        )}
                      </div>
 
                      <div className="flex items-center gap-2">

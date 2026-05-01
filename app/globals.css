@@ -174,3 +174,61 @@
 .custom-scrollbar-emerald::-webkit-scrollbar-thumb:hover {
   background: rgba(16, 185, 129, 0.6);
 }
+
+/* ========== Print Sovereignty ========== */
+@page {
+  margin: 0;
+  size: auto;
+}
+
+@media print {
+  /* Nuclear hide: sidebar, header, overlays, and anything with data-no-print */
+  aside,
+  nav,
+  [data-sidebar],
+  [data-sidebar-overlay],
+  [data-no-print] {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
+  }
+
+  /* Kill fixed positioning (sidebar uses position:fixed) */
+  [style*="position: fixed"],
+  [style*="position:fixed"] {
+    display: none !important;
+  }
+
+  /* Reset layout: remove sidebar offset */
+  main {
+    padding-left: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Force white background everywhere */
+  html, body, div, main, section {
+    background: white !important;
+    background-color: white !important;
+    color: black !important;
+  }
+
+  /* Color accuracy for badges and accents */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Remove border styling from layout wrappers */
+  body > div,
+  body > div > div {
+    border: none !important;
+    min-height: auto !important;
+  }
+}

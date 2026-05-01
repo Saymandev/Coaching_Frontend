@@ -46,11 +46,11 @@ export default function AccountantLayout({
             className={cn(
               "transition-all duration-500 ease-in-out min-h-screen",
               isSidebarOpen ? "lg:pl-[280px]" : "lg:pl-[80px]",
-              "pl-0"
+              "pl-0 print:pl-0"
             )}
           >
             {/* Header placeholder */}
-            <div className="h-20 border-b border-white/5 bg-black/50 backdrop-blur-xl flex items-center px-4 md:px-8 justify-between sticky top-0 z-40 gap-4">
+            <div className="h-20 border-b border-white/5 bg-black/50 backdrop-blur-xl flex items-center px-4 md:px-8 justify-between sticky top-0 z-40 gap-4 print:hidden">
                <div className="flex items-center gap-4">
                   <Button 
                     variant="ghost" 
