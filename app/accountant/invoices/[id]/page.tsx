@@ -205,7 +205,7 @@ export default function InvoicePrintPage() {
                   <Building2 className="h-6 w-6" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-black uppercase tracking-tighter italic leading-none text-black">Zahid Vai</h1>
+                  <h1 className="text-2xl font-black uppercase tracking-tighter italic leading-none text-black">ZAHID</h1>
                   <span className="text-[10px] font-black uppercase tracking-widest text-indigo-600">Educational Institution</span>
                 </div>
               </div>
