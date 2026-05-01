@@ -18,8 +18,10 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useState, useEffect } from 'react';
 import { PurchaseRequestModal } from '@/modules/student/components/purchase-request-modal';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
 
 export default function StudentPaymentsPage() {
+  const [page, setPage] = useState(1);
   const [contactInfo, setContactInfo] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedBatchForBalance, setSelectedBatchForBalance] = useState<any>(null);
@@ -37,9 +39,9 @@ export default function StudentPaymentsPage() {
   }, []);
 
   const { data: response, isLoading } = useQuery({
-    queryKey: ['my-payments'],
+    queryKey: ['my-payments', page],
     queryFn: async () => {
-      const { data } = await api.get('/payment/my'); 
+      const { data } = await api.get('/payment/my', { params: { page, limit: 10 } }); 
       return data;
     }
   });
@@ -169,6 +171,16 @@ export default function StudentPaymentsPage() {
                   </div>
                </Card>
             )})}
+         </div>
+
+         <div className="pt-10">
+            <MatrixPagination 
+              page={response?.page || 1}
+              totalPages={response?.totalPages || 1}
+              total={response?.total || 0}
+              onPageChange={setPage}
+              label="Transactions"
+            />
          </div>
       </div>
 

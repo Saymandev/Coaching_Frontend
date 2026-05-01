@@ -22,8 +22,8 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
 
   const stats = [
     { label: 'Intelligence Level', value: profile?.level || 1, icon: Cpu, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-    { label: 'Cognitive XP', value: profile?.totalXP || 0, icon: Zap, color: 'text-amber-500', bg: 'bg-amber-500/10' },
-    { label: 'Academy Rank', value: `#${profile?.rank || 'N/A'}`, icon: Trophy, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
+    { label: 'Cognitive XP', value: profile?.xp || 0, icon: Zap, color: 'text-amber-500', bg: 'bg-amber-500/10' },
+    { label: 'Academy Rank', value: `#${profile?.globalRank || 'N/A'}`, icon: Trophy, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
     { label: 'Badges earned', value: profile?.badges?.length || 0, icon: Award, color: 'text-purple-500', bg: 'bg-purple-500/10' },
   ];
 

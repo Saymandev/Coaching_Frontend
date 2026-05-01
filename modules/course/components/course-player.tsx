@@ -16,8 +16,6 @@ import {
   RotateCcw,
   Maximize,
   Menu,
-  X,
-  Loader2,
   CheckCircle2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -29,12 +27,23 @@ import { Module, Lesson, Content } from '@/types/course';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { AssignmentSubmissionModal } from '../../assignment/components/assignment-submission-modal';
-import { MessageSquare, FileText, ClipboardList, Share2, HelpCircle, Send } from 'lucide-react';
+import { MessageSquare, FileText, ClipboardList, Share2, HelpCircle, Send, Paperclip, ImageIcon, FileIcon, ArrowUpCircle, Zap, Target, ShieldCheck, Loader2, X, Flame } from 'lucide-react';
 import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
+import { useDoubts } from '@/hooks/api/use-doubts';
+import { useSocket } from '@/providers/socket-provider';
+import { useQueryClient } from '@tanstack/react-query';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogDescription 
+} from "@/components/ui/dialog";
 import { useRef } from 'react';
 import { useAuthStore } from '@/store/use-auth-store';
+import { UploadService } from '@/services/upload-service';
 
 interface CoursePlayerProps {
   courseId: string;
@@ -98,25 +107,102 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
 
   const [doubtTitle, setDoubtTitle] = useState('');
   const [doubtText, setDoubtText] = useState('');
+  const [attachedFile, setAttachedFile] = useState<File | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
   const [selectedAssignment, setSelectedAssignment] = useState<any>(null);
   const [isSubmissionModalOpen, setIsSubmissionModalOpen] = useState(false);
+  
+  const [activeThread, setActiveThread] = useState<any>(null);
+  const [replyText, setReplyText] = useState('');
+  const [replyFile, setReplyFile] = useState<File | null>(null);
+  const [isReplying, setIsReplying] = useState(false);
+  const replyFileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleDoubtSubmit = () => {
+  const { upvoteDoubt, upvoteReply, resolveDoubt, replyDoubt } = useDoubts();
+  const { socket } = useSocket();
+  const queryClient = useQueryClient();
+
+  const currentThread = doubts.find((d: any) => d._id === activeThread?._id) || activeThread;
+
+  useEffect(() => {
+    if (!socket || !currentThread?._id) return;
+    
+    const eventName = `doubt_sync_${currentThread._id}`;
+    const handleSync = () => {
+        queryClient.invalidateQueries({ queryKey: ['course-doubts', courseId] });
+        queryClient.invalidateQueries({ queryKey: ['doubts'] });
+    };
+
+    socket.on(eventName, handleSync);
+    return () => {
+        socket.off(eventName, handleSync);
+    };
+  }, [socket, currentThread?._id, courseId, queryClient]);
+  const handleDoubtSubmit = async () => {
     if (!doubtText.trim() || !activeLesson) return;
+    
+    let attachmentUrl = '';
+    if (attachedFile) {
+        try {
+            setIsUploading(true);
+            const res = await UploadService.uploadFile(attachedFile);
+            attachmentUrl = res.url;
+        } catch (error) {
+            console.error('Upload failed', error);
+            return;
+        } finally {
+            setIsUploading(false);
+        }
+    }
+
     createDoubt.mutate({
         title: doubtTitle || `Inquiry: ${activeLesson.title}`,
         description: doubtText,
         course: courseId,
         lesson: activeLesson._id,
-        batch: enrollment?.batch?._id
+        batch: enrollment?.batch?._id,
+        attachmentUrl
     }, {
         onSuccess: () => {
             setDoubtText('');
             setDoubtTitle('');
+            setAttachedFile(null);
         }
     });
   };
+
+  const handleReplySubmit = async () => {
+    if (!replyText.trim() || !activeThread) return;
+    
+    let attachmentUrl = '';
+    if (replyFile) {
+        try {
+            setIsReplying(true);
+            const res = await UploadService.uploadFile(replyFile);
+            attachmentUrl = res.url;
+        } catch (error) {
+            console.error('Upload failed', error);
+            return;
+        } finally {
+            setIsReplying(false);
+        }
+    }
+
+    replyDoubt.mutate({
+        id: activeThread._id,
+        content: replyText,
+        attachmentUrl
+    }, {
+        onSuccess: () => {
+            setReplyText('');
+            setReplyFile(null);
+            // Refresh active thread from the updated doubts list
+        }
+    });
+  };
+
 
   const isAdmin = user?.role === 'admin';
   const [isPlaying, setIsPlaying] = useState(false);
@@ -1015,10 +1101,36 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                            </div>
                            <p className="text-[11px] text-muted-foreground/80 leading-relaxed pl-11">{doubt.description}</p>
                            
+                           {doubt.attachmentUrl && (
+                              <div className="pl-11 pt-2">
+                                 <div 
+                                    onClick={() => window.open(doubt.attachmentUrl, '_blank')}
+                                    className="relative h-20 w-32 rounded-xl overflow-hidden border border-white/10 group/img cursor-pointer"
+                                 >
+                                    <img src={doubt.attachmentUrl} className="w-full h-full object-cover transition-transform group-hover/img:scale-110" />
+                                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
+                                       <ImageIcon className="h-4 w-4 text-white" />
+                                    </div>
+                                 </div>
+                              </div>
+                           )}
+                           
                            <div className="pl-11 flex items-center gap-4 text-[9px] font-bold text-emerald-500/60 uppercase tracking-widest">
-                              <button className="hover:text-emerald-500 transition-colors">Analyze Replies ({doubt.replies?.length || 0})</button>
+                              <button 
+                                onClick={() => setActiveThread(doubt)}
+                                className="hover:text-emerald-500 transition-colors flex items-center gap-1"
+                              >
+                                 <MessageSquare className="h-3 w-3" />
+                                 Analyze Replies ({doubt.replies?.length || 0})
+                              </button>
                               <div className="h-1 w-1 rounded-full bg-white/10" />
-                              <button className="hover:text-emerald-500 transition-colors">Upvote Protocol ({doubt.upvotes || 0})</button>
+                              <button 
+                                onClick={() => upvoteDoubt.mutate(doubt._id)}
+                                className="hover:text-emerald-500 transition-colors flex items-center gap-1"
+                              >
+                                 <ArrowUpCircle className="h-3 w-3" />
+                                 Upvote Protocol ({doubt.upvotes || 0})
+                              </button>
                            </div>
                         </div>
                      ))}
@@ -1051,21 +1163,54 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                          onChange={(e) => setDoubtTitle(e.target.value)}
                          className="h-12 bg-white/[0.02] border-white/5 rounded-xl text-[10px] uppercase font-black"
                       />
+                      
+                      {attachedFile && (
+                         <div className="flex items-center gap-3 p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10 animate-in fade-in slide-in-from-left-4">
+                            <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                               <FileIcon className="h-5 w-5 text-emerald-500" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                               <p className="text-[10px] font-black text-white truncate uppercase tracking-widest">{attachedFile.name}</p>
+                               <p className="text-[8px] font-bold text-emerald-500/60 uppercase">Ready for Uplink ({(attachedFile.size / 1024 / 1024).toFixed(2)} MB)</p>
+                            </div>
+                            <Button variant="ghost" size="icon" onClick={() => setAttachedFile(null)} className="h-8 w-8 rounded-full hover:bg-red-500/10 hover:text-red-500">
+                               <X className="h-4 w-4" />
+                            </Button>
+                         </div>
+                      )}
+
                       <div className="relative group">
+                         <input 
+                            type="file"
+                            ref={fileInputRef}
+                            onChange={(e) => setAttachedFile(e.target.files?.[0] || null)}
+                            className="hidden"
+                            accept="image/*,.pdf,.zip"
+                         />
+                         <div className="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-10">
+                            <Button 
+                               onClick={() => fileInputRef.current?.click()}
+                               variant="ghost" 
+                               size="icon" 
+                               className="h-12 w-12 rounded-xl text-white/20 hover:text-emerald-500 hover:bg-emerald-500/10 transition-all"
+                            >
+                               <Paperclip className="h-5 w-5" />
+                            </Button>
+                         </div>
                          <Input 
                             placeholder="SUBMIT NEW INQUIRY TO THE COLLECTIVE..." 
                             value={doubtText}
                             onChange={(e) => setDoubtText(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleDoubtSubmit()}
-                            className="h-16 pl-6 pr-16 bg-white/[0.03] border-white/10 rounded-2xl text-[10px] uppercase font-black tracking-widest focus:border-emerald-500/40 transition-all italic"
+                            className="h-16 pl-14 pr-16 bg-white/[0.03] border-white/10 rounded-2xl text-[10px] uppercase font-black tracking-widest focus:border-emerald-500/40 transition-all italic"
                          />
                          <Button 
                             onClick={handleDoubtSubmit}
-                            disabled={isCreatingDoubt || !doubtText.trim()}
+                            disabled={isCreatingDoubt || isUploading || !doubtText.trim()}
                             size="icon" 
                             className="absolute right-2 top-1/2 -translate-y-1/2 h-12 w-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black shadow-xl"
                          >
-                            {isCreatingDoubt ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                            {isCreatingDoubt || isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                          </Button>
                       </div>
                   </div>
@@ -1183,6 +1328,176 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
             </Tabs>
          </div>
          </div>
+
+       {/* Detailed Thread Dialog */}
+       <Dialog open={!!activeThread} onOpenChange={(open) => !open && setActiveThread(null)}>
+          <DialogContent className="sm:max-w-[600px] bg-black/90 backdrop-blur-3xl border-white/10 p-0 overflow-hidden rounded-[2.5rem] max-h-[85vh] flex flex-col">
+            <div className="p-8 space-y-6 overflow-y-auto flex-1 custom-scrollbar-emerald">
+               <DialogHeader className="space-y-4 text-left">
+                  <div className="flex items-center justify-between">
+                     <Badge className={cn("text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-lg", 
+                       currentThread?.status === 'resolved' ? "bg-emerald-500/20 text-emerald-500" : "bg-blue-500/20 text-blue-500"
+                     )}>
+                        {currentThread?.status} SIGNAL
+                     </Badge>
+                     <span className="text-[9px] font-black text-white/20 uppercase tracking-widest">Hash: {currentThread?._id?.slice(-8)}</span>
+                  </div>
+                  <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter text-white leading-none underline decoration-emerald-500/30 underline-offset-8 decoration-4">
+                     {currentThread?.title}
+                  </DialogTitle>
+                  <div className="p-5 bg-white/5 rounded-2xl border border-white/5 mt-4">
+                     <p className="text-[11px] font-bold text-white/60 uppercase leading-relaxed tracking-wider italic">
+                        {currentThread?.description}
+                     </p>
+                     {currentThread?.attachmentUrl && (
+                        <div className="mt-4">
+                           <img 
+                              src={currentThread.attachmentUrl} 
+                              onClick={() => window.open(currentThread.attachmentUrl, '_blank')}
+                              className="h-32 w-auto rounded-xl border border-white/10 cursor-pointer hover:scale-105 transition-transform" 
+                           />
+                        </div>
+                     )}
+                  </div>
+               </DialogHeader>
+
+               <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                     <Zap className="h-4 w-4 text-emerald-500" />
+                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/40 italic">Response Matrix</h4>
+                     <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
+                  </div>
+
+                  <div className="space-y-4">
+                    {currentThread?.replies?.map((reply: any) => (
+                      <div 
+                        key={reply._id}
+                        className={cn(
+                          "p-5 rounded-2xl border transition-all",
+                          reply.isSolution 
+                            ? "bg-emerald-500/5 border-emerald-500/20 ring-1 ring-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.1)]" 
+                            : "bg-white/5 border-white/5"
+                        )}
+                      >
+                        <div className="flex items-center justify-between mb-3">
+                           <div className="flex items-center gap-3">
+                              <Avatar className="h-8 w-8 border border-white/10">
+                                 <AvatarImage src={reply.user?.avatarUrl} />
+                                 <AvatarFallback className="bg-emerald-500/10 text-emerald-500 text-[10px] font-black">{reply.user?.fullName?.[0] || 'U'}</AvatarFallback>
+                              </Avatar>
+                              <div className="flex flex-col">
+                                 <span className="text-[10px] font-black text-white uppercase tracking-wider">{reply.user?.fullName}</span>
+                                 <span className="text-[8px] font-bold text-white/20 uppercase tracking-widest leading-none mt-1">{reply.user?.role}</span>
+                              </div>
+                           </div>
+                           
+                           <div className="flex items-center gap-2">
+                              {reply.isSolution && (
+                                <Badge className="bg-emerald-500 text-black text-[7px] font-black uppercase tracking-widest border-none">Accepted Solution</Badge>
+                              )}
+                              
+                              {currentThread?.status !== 'resolved' && (user?.id === currentThread?.student?._id || user?.id === currentThread?.student || isAdmin) && (
+                                <Button 
+                                 onClick={() => resolveDoubt.mutate({ doubtId: currentThread._id, replyId: reply._id })}
+                                 size="sm" 
+                                 variant="ghost" 
+                                 className="h-7 text-[7px] font-black uppercase tracking-widest border border-emerald-500/30 text-emerald-500 hover:bg-emerald-500 hover:text-black transition-all"
+                                >
+                                  Mark as Solution
+                                </Button>
+                              )}
+                              
+                              <button 
+                                 onClick={() => upvoteReply.mutate({ doubtId: currentThread._id, replyId: reply._id })}
+                                 className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-white/40 hover:text-emerald-500 transition-all text-[8px] font-black uppercase"
+                              >
+                                 <ArrowUpCircle className="h-3 w-3" />
+                                 {reply.upvotes || 0}
+                              </button>
+                           </div>
+                        </div>
+                        <p className="text-[10px] font-medium text-white/80 leading-relaxed tracking-wide italic">
+                          {reply.content}
+                        </p>
+                        {reply.attachmentUrl && (
+                           <div className="mt-3">
+                              <img 
+                                 src={reply.attachmentUrl} 
+                                 onClick={() => window.open(reply.attachmentUrl, '_blank')}
+                                 className="h-20 w-auto rounded-lg border border-white/5 cursor-pointer hover:opacity-80 transition-opacity" 
+                              />
+                           </div>
+                        )}
+                      </div>
+                    ))}
+
+                    {(!currentThread?.replies || currentThread.replies.length === 0) && (
+                      <div className="py-12 text-center space-y-3 opacity-20">
+                         <Target className="h-10 w-10 mx-auto" />
+                         <p className="text-[9px] font-black uppercase tracking-[0.2em]">Awaiting tactical reinforcement...</p>
+                      </div>
+                    )}
+                  </div>
+               </div>
+            </div>
+
+            {currentThread?.status !== 'resolved' ? (
+              <div className="p-6 bg-black/40 backdrop-blur-xl border-t border-white/5 space-y-4">
+                {replyFile && (
+                   <div className="flex items-center gap-3 p-2 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
+                      <FileIcon className="h-4 w-4 text-emerald-500" />
+                      <span className="text-[8px] font-black text-white/60 truncate uppercase flex-1">{replyFile.name}</span>
+                      <button onClick={() => setReplyFile(null)} className="text-white/20 hover:text-red-500">
+                         <X className="h-3 w-3" />
+                      </button>
+                   </div>
+                )}
+                <div className="relative group">
+                  <input 
+                    type="file"
+                    ref={replyFileInputRef}
+                    onChange={(e) => setReplyFile(e.target.files?.[0] || null)}
+                    className="hidden"
+                    accept="image/*,.pdf"
+                  />
+                  <div className="absolute left-2 top-1/2 -translate-y-1/2 z-10">
+                     <Button 
+                       onClick={() => replyFileInputRef.current?.click()}
+                       variant="ghost" 
+                       size="icon" 
+                       className="h-10 w-10 text-white/20 hover:text-emerald-500"
+                     >
+                        <Paperclip className="h-4 w-4" />
+                     </Button>
+                  </div>
+                  <Input 
+                     placeholder="INJECT RESPONSE..."
+                     className="h-14 bg-white/5 border-white/5 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-white placeholder:text-white/10"
+                     value={replyText}
+                     onChange={(e) => setReplyText(e.target.value)}
+                     onKeyDown={(e) => e.key === 'Enter' && handleReplySubmit()}
+                  />
+                  <Button 
+                    onClick={handleReplySubmit}
+                    size="icon" 
+                    className="absolute right-2 top-2 h-10 w-10 bg-emerald-500 hover:bg-emerald-600 text-black rounded-xl shadow-xl shadow-emerald-500/20"
+                    disabled={replyDoubt.isPending || isReplying || !replyText.trim()}
+                  >
+                    {replyDoubt.isPending || isReplying ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="p-8 bg-emerald-500/5 border-t border-emerald-500/10 flex items-center justify-center gap-4">
+                 <ShieldCheck className="h-5 w-5 text-emerald-500" />
+                 <div className="flex flex-col">
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500">Resolution Lockdown</span>
+                    <span className="text-[8px] font-bold text-white/20 uppercase tracking-widest">This architectural query has been archived.</span>
+                 </div>
+              </div>
+            )}
+          </DialogContent>
+       </Dialog>
 
          <AssignmentSubmissionModal 
             assignment={selectedAssignment}

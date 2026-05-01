@@ -18,8 +18,8 @@ export const EnrollmentService = {
 };
 
 export const DoubtService = {
-  getCourseDoubts: async (courseId: string) => {
-    const { data } = await api.get('/doubt', { params: { course: courseId } });
+  getCourseDoubts: async (courseId: string, lessonId?: string) => {
+    const { data } = await api.get('/doubt', { params: { course: courseId, lesson: lessonId } });
     return data;
   },
 

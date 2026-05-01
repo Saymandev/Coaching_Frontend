@@ -63,8 +63,8 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
 
   // 3. Doubt Matrix
   const doubtsQuery = useQuery({
-    queryKey: ['course-doubts', courseId],
-    queryFn: () => DoubtService.getCourseDoubts(courseId!),
+    queryKey: ['course-doubts', courseId, lessonId],
+    queryFn: () => DoubtService.getCourseDoubts(courseId!, lessonId),
     enabled: !!courseId,
   });
 

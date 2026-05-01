@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useDoubts } from '@/hooks/api/use-doubts';
 import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
 import { 
@@ -46,6 +46,11 @@ import {
 } from "@/components/ui/select";
 import { useAuthStore } from '@/store/use-auth-store';
 import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { UploadService } from '@/services/upload-service';
+import { useSocket } from '@/providers/socket-provider';
+import { useQueryClient } from '@tanstack/react-query';
+import { FileIcon, ImageIcon, Paperclip, Loader2 } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function DoubtsPage() {
   const { user } = useAuthStore();
@@ -60,12 +65,15 @@ export default function DoubtsPage() {
   const [showMyDoubts, setShowMyDoubts] = useState(false);
   const [sortBy, setSortBy] = useState<'newest' | 'upvotes' | 'unanswered'>('newest');
   const [currentPage, setCurrentPage] = useState(1);
+  const [attachedFile, setAttachedFile] = useState<File | null>(null);
+  const [replyFile, setReplyFile] = useState<File | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [isReplying, setIsReplying] = useState(false);
+  const fileInputRef = useRef<any>(null);
+  const replyFileInputRef = useRef<any>(null);
 
-  // Debounce search to avoid hitting backend on every keystroke
-  useEffect(() => {
-    const timer = setTimeout(() => setDebouncedSearch(searchTerm), 400);
-    return () => clearTimeout(timer);
-  }, [searchTerm]);
+  const { socket } = useSocket();
+  const queryClient = useQueryClient();
 
   // Backend-driven query params
   const { doubts, total, isLoading, createDoubt, replyDoubt, resolveDoubt } = useDoubts({
@@ -77,6 +85,24 @@ export default function DoubtsPage() {
     limit: 20,
   });
 
+  const currentDoubt = doubts?.find((d: any) => d._id === selectedDoubt?._id) || selectedDoubt;
+
+  useEffect(() => {
+    if (!socket || !currentDoubt?._id) return;
+    const eventName = `doubt_sync_${currentDoubt._id}`;
+    const handleSync = () => {
+        queryClient.invalidateQueries({ queryKey: ['doubts'] });
+    };
+    socket.on(eventName, handleSync);
+    return () => { socket.off(eventName, handleSync); };
+  }, [socket, currentDoubt?._id, queryClient]);
+
+  // Debounce search to avoid hitting backend on every keystroke
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(searchTerm), 400);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
   const totalPages = Math.ceil(total / 20);
   
   const [newDoubt, setNewDoubt] = useState({
@@ -86,28 +112,60 @@ export default function DoubtsPage() {
     course: ''
   });
 
-  const handleCreateSubmit = (e: React.FormEvent) => {
+  const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    createDoubt.mutate(newDoubt, {
+    
+    let attachmentUrl = '';
+    if (attachedFile) {
+        try {
+            setIsUploading(true);
+            const res = await UploadService.uploadFile(attachedFile);
+            attachmentUrl = res.url;
+        } catch (error) {
+            console.error('Upload failed', error);
+            return;
+        } finally {
+            setIsUploading(false);
+        }
+    }
+
+    createDoubt.mutate({ ...newDoubt, attachmentUrl }, {
       onSuccess: () => {
         setIsCreateOpen(false);
         setNewDoubt({ title: '', description: '', batch: '', course: '' });
+        setAttachedFile(null);
       }
     });
   };
 
-  const handleReplySubmit = (e: React.FormEvent) => {
+  const { upvoteDoubt, upvoteReply } = useDoubts();
+
+  const handleReplySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!replyContent.trim()) return;
-    replyDoubt.mutate({ id: selectedDoubt._id, content: replyContent }, {
+
+    let attachmentUrl = '';
+    if (replyFile) {
+        try {
+            setIsReplying(true);
+            const res = await UploadService.uploadFile(replyFile);
+            attachmentUrl = res.url;
+        } catch (error) {
+            console.error('Upload failed', error);
+            return;
+        } finally {
+            setIsReplying(false);
+        }
+    }
+
+    replyDoubt.mutate({ id: selectedDoubt._id, content: replyContent, attachmentUrl }, {
       onSuccess: () => {
         setReplyContent('');
-        // Optimization: TanStack Query will invalidate, but we can also update local state if needed
+        setReplyFile(null);
       }
     });
   };
 
-  const currentDoubt = doubts?.find((d: any) => d._id === selectedDoubt?._id) || selectedDoubt;
 
   if (isLoading) {
     return (
@@ -198,16 +256,45 @@ export default function DoubtsPage() {
                       onChange={(e) => setNewDoubt({ ...newDoubt, description: e.target.value })}
                       required
                     />
-                  </div>
+                   </div>
+ 
+                   <div className="space-y-2">
+                     <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Auxiliary Intelligence (Attachment)</label>
+                     {attachedFile ? (
+                        <div className="flex items-center gap-3 p-3 rounded-xl bg-blue-500/5 border border-blue-500/10">
+                           <FileIcon className="h-5 w-5 text-blue-500" />
+                           <span className="text-[10px] font-black text-white truncate uppercase flex-1">{attachedFile.name}</span>
+                           <Button variant="ghost" size="icon" onClick={() => setAttachedFile(null)} className="h-8 w-8 text-white/20 hover:text-red-500">
+                              <X className="h-4 w-4" />
+                           </Button>
+                        </div>
+                     ) : (
+                        <Button 
+                          type="button"
+                          onClick={() => fileInputRef.current?.click()}
+                          variant="outline" 
+                          className="w-full h-12 border-dashed border-white/10 bg-white/[0.02] hover:bg-white/[0.05] rounded-xl text-[9px] font-black uppercase tracking-widest text-muted-foreground"
+                        >
+                           <Paperclip className="h-4 w-4 mr-2" /> Upload Visual Artifact
+                        </Button>
+                     )}
+                     <input 
+                        type="file" 
+                        ref={fileInputRef} 
+                        className="hidden" 
+                        onChange={(e) => setAttachedFile(e.target.files?.[0] || null)}
+                        accept="image/*,.pdf,.zip"
+                     />
+                   </div>
 
-                  <Button 
-                    type="submit" 
-                    className="w-full h-14 bg-white hover:bg-white/90 text-black font-black uppercase tracking-[0.2em] rounded-2xl text-[11px] shadow-2xl shadow-white/10"
-                    disabled={createDoubt.isPending}
-                  >
-                    {createDoubt.isPending ? "UPLINKING..." : "DISPATCH SIGNAL"}
-                  </Button>
-                </form>
+                   <Button 
+                     type="submit" 
+                     className="w-full h-14 bg-white hover:bg-white/90 text-black font-black uppercase tracking-[0.2em] rounded-2xl text-[11px] shadow-2xl shadow-white/10"
+                     disabled={createDoubt.isPending || isUploading}
+                   >
+                     {createDoubt.isPending || isUploading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : "DISPATCH SIGNAL"}
+                   </Button>
+                 </form>
               </div>
             </DialogContent>
          </Dialog>
@@ -304,17 +391,24 @@ export default function DoubtsPage() {
                   {doubt.description}
                </p>
 
+                {doubt.attachmentUrl && (
+                  <div className="mt-2 relative h-12 w-20 rounded-lg overflow-hidden border border-white/5 opacity-40 group-hover:opacity-100 transition-opacity">
+                     <img src={doubt.attachmentUrl} className="w-full h-full object-cover" />
+                  </div>
+                )}
+
                <div className="flex items-center gap-6 mt-2">
                   <div className="flex items-center gap-2">
                      <MessageSquare className="h-3 w-3 text-muted-foreground/40" />
                      <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{doubt.replies?.length || 0} Responses</span>
                   </div>
-                  {doubt.upvotes > 0 && (
-                    <div className="flex items-center gap-2">
-                       <ArrowUpCircle className="h-3 w-3 text-emerald-500/60" />
-                       <span className="text-[9px] font-black uppercase tracking-widest text-emerald-500/60">{doubt.upvotes} Consensus</span>
-                    </div>
-                  )}
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); upvoteDoubt.mutate(doubt._id); }}
+                    className="flex items-center gap-2 group/upvote"
+                  >
+                     <ArrowUpCircle className="h-3 w-3 text-muted-foreground/40 group-hover/upvote:text-emerald-500 transition-colors" />
+                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 group-hover/upvote:text-emerald-500">{doubt.upvotes || 0} Consensus</span>
+                  </button>
                   <div className="flex items-center gap-2">
                      <Calendar className="h-3 w-3 text-muted-foreground/40" />
                      <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{new Date(doubt.createdAt).toLocaleDateString()}</span>
@@ -351,6 +445,15 @@ export default function DoubtsPage() {
                      <p className="text-[11px] font-bold text-muted-foreground uppercase leading-relaxed tracking-wider opacity-80 whitespace-pre-wrap">
                         {currentDoubt?.description}
                      </p>
+                     {currentDoubt?.attachmentUrl && (
+                        <div className="mt-4">
+                           <img 
+                              src={currentDoubt.attachmentUrl} 
+                              onClick={() => window.open(currentDoubt.attachmentUrl, '_blank')}
+                              className="h-32 w-auto rounded-xl border border-white/10 cursor-pointer hover:scale-105 transition-transform" 
+                           />
+                        </div>
+                     )}
                   </div>
                </DialogHeader>
 
@@ -399,6 +502,24 @@ export default function DoubtsPage() {
                         <p className="text-[10px] font-medium text-muted-foreground leading-relaxed tracking-wide">
                           {reply.content}
                         </p>
+                        {reply.attachmentUrl && (
+                           <div className="mt-3">
+                              <img 
+                                 src={reply.attachmentUrl} 
+                                 onClick={() => window.open(reply.attachmentUrl, '_blank')}
+                                 className="h-20 w-auto rounded-lg border border-white/5 cursor-pointer hover:opacity-80 transition-opacity" 
+                              />
+                           </div>
+                        )}
+                        <div className="mt-3">
+                           <button 
+                              onClick={() => upvoteReply.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
+                              className="flex items-center gap-1.5 text-[8px] font-black uppercase text-muted-foreground/40 hover:text-emerald-500 transition-colors"
+                           >
+                              <ArrowUpCircle className="h-3 w-3" />
+                              {reply.upvotes || 0} Upvotes
+                           </button>
+                        </div>
                       </div>
                     ))}
 
@@ -413,11 +534,38 @@ export default function DoubtsPage() {
             </div>
 
             {currentDoubt?.status !== 'resolved' ? (
-              <footer className="p-6 bg-black border-t border-white/5">
-                <form onSubmit={handleReplySubmit} className="relative">
+              <footer className="p-6 bg-black border-t border-white/5 space-y-4">
+                {replyFile && (
+                   <div className="flex items-center gap-3 p-2 rounded-xl bg-blue-500/5 border border-blue-500/10">
+                      <FileIcon className="h-4 w-4 text-blue-500" />
+                      <span className="text-[8px] font-black text-white/60 truncate uppercase flex-1">{replyFile.name}</span>
+                      <button onClick={() => setReplyFile(null)} className="text-white/20 hover:text-red-500">
+                         <X className="h-3 w-3" />
+                      </button>
+                   </div>
+                )}
+                <form onSubmit={handleReplySubmit} className="relative group">
+                  <input 
+                    type="file"
+                    ref={replyFileInputRef}
+                    onChange={(e) => setReplyFile(e.target.files?.[0] || null)}
+                    className="hidden"
+                    accept="image/*,.pdf"
+                  />
+                  <div className="absolute left-2 top-1/2 -translate-y-1/2 z-10">
+                     <Button 
+                       type="button"
+                       onClick={() => replyFileInputRef.current?.click()}
+                       variant="ghost" 
+                       size="icon" 
+                       className="h-10 w-10 text-white/20 hover:text-blue-500"
+                     >
+                        <Paperclip className="h-4 w-4" />
+                     </Button>
+                  </div>
                   <Input 
                      placeholder="DECODE QUERY & PROVIDE INTELLIGENCE..."
-                     className="h-14 bg-white/5 border-white/5 rounded-2xl pr-16 text-[10px] font-black uppercase tracking-widest text-white placeholder:text-muted-foreground/20"
+                     className="h-14 bg-white/5 border-white/5 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-white placeholder:text-muted-foreground/20"
                      value={replyContent}
                      onChange={(e) => setReplyContent(e.target.value)}
                   />
@@ -425,9 +573,9 @@ export default function DoubtsPage() {
                     type="submit"
                     size="icon" 
                     className="absolute right-2 top-2 h-10 w-10 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xl shadow-blue-600/20"
-                    disabled={replyDoubt.isPending || !replyContent.trim()}
+                    disabled={replyDoubt.isPending || isReplying || !replyContent.trim()}
                   >
-                    <Send className="h-4 w-4" />
+                    {replyDoubt.isPending || isReplying ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                   </Button>
                 </form>
               </footer>

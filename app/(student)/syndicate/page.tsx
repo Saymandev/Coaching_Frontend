@@ -11,10 +11,13 @@ import {
   Zap,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
+import { useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function SyndicateLeaderboardPage() {
-  const { leaderboard, syndicate, isLoading } = useGamification();
+  const [page, setPage] = useState(1);
+  const { leaderboard, pagination, syndicate, isLoading } = useGamification({ page, limit: 5 });
 
   return (
     <div className="space-y-12 pb-20 animate-in fade-in duration-1000">
@@ -61,7 +64,7 @@ export default function SyndicateLeaderboardPage() {
                ) : (
                   leaderboard.map((entry: any, index: number) => {
                      const isMe = syndicate && entry._id === syndicate._id;
-                     const isTop3 = index < 3;
+                     const isTop3 = entry.rank <= 3;
 
                      return (
                         <div 
@@ -82,7 +85,7 @@ export default function SyndicateLeaderboardPage() {
                                  ? "bg-gradient-to-br from-emerald-400 to-emerald-600 text-black shadow-emerald-500/50" 
                                  : "bg-white/5 text-white/40"
                            )}>
-                              #{index + 1}
+                              #{entry.rank}
                            </div>
 
                            <div className="flex-1 min-w-0 z-10">
@@ -138,6 +141,16 @@ export default function SyndicateLeaderboardPage() {
                      );
                   })
                )}
+            </div>
+
+            <div className="pt-10">
+               <MatrixPagination 
+                  page={pagination.page}
+                  totalPages={pagination.totalPages}
+                  total={pagination.total}
+                  onPageChange={setPage}
+                  label="Personnel"
+               />
             </div>
          </div>
 

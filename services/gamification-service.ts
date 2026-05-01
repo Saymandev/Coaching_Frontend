@@ -17,8 +17,8 @@ export interface LeaderboardEntry {
 }
 
 export const GamificationService = {
-  getLeaderboard: async () => {
-    const { data } = await api.get<LeaderboardEntry[]>('/gamification/leaderboard');
+  getLeaderboard: async (params?: any) => {
+    const { data } = await api.get('/gamification/leaderboard', { params });
     return data;
   },
 

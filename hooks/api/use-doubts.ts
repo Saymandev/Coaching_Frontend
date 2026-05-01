@@ -12,8 +12,8 @@ export const useDoubts = (params?: any) => {
   });
 
   const replyDoubt = useMutation({
-    mutationFn: ({ id, content }: { id: string; content: string }) =>
-      DoubtService.addReply(id, content),
+    mutationFn: ({ id, content, attachmentUrl }: { id: string; content: string; attachmentUrl?: string }) =>
+      DoubtService.addReply(id, content, attachmentUrl),
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
       queryClient.invalidateQueries({ queryKey: ['doubt', variables.id] });
@@ -28,6 +28,24 @@ export const useDoubts = (params?: any) => {
         description: error.response?.data?.message || "Failed to submit response.",
         variant: "destructive",
       });
+    },
+  });
+
+  const upvoteDoubt = useMutation({
+    mutationFn: (id: string) => DoubtService.upvote(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['doubts'] });
+      toast({ title: "Endorsement Logged" });
+    },
+  });
+
+  const upvoteReply = useMutation({
+    mutationFn: ({ doubtId, replyId }: { doubtId: string; replyId: string }) => 
+      DoubtService.upvoteReply(doubtId, replyId),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['doubts'] });
+      queryClient.invalidateQueries({ queryKey: ['doubt', variables.doubtId] });
+      toast({ title: "Response Endorsed" });
     },
   });
 
@@ -82,5 +100,7 @@ export const useDoubts = (params?: any) => {
     replyDoubt,
     resolveDoubt,
     updateStatus,
+    upvoteDoubt,
+    upvoteReply,
   };
 };

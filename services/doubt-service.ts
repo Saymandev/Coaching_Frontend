@@ -17,8 +17,18 @@ export const DoubtService = {
     return data;
   },
 
-  addReply: async (id: string, content: string) => {
-    const { data } = await api.post<Doubt>(`/doubt/${id}/reply`, { content });
+  addReply: async (id: string, content: string, attachmentUrl?: string) => {
+    const { data } = await api.post<Doubt>(`/doubt/${id}/reply`, { content, attachmentUrl });
+    return data;
+  },
+
+  upvote: async (id: string) => {
+    const { data } = await api.patch(`/doubt/${id}/upvote`);
+    return data;
+  },
+
+  upvoteReply: async (doubtId: string, replyId: string) => {
+    const { data } = await api.patch(`/doubt/${doubtId}/reply/${replyId}/upvote`);
     return data;
   },
 
