@@ -36,13 +36,15 @@ export default function StudentPaymentsPage() {
     syncContact();
   }, []);
 
-  const { data: payments, isLoading } = useQuery({
+  const { data: response, isLoading } = useQuery({
     queryKey: ['my-payments'],
     queryFn: async () => {
-      const { data } = await api.get('/payments/my-payments'); 
+      const { data } = await api.get('/payment/my'); 
       return data;
     }
   });
+
+  const payments = response?.data || [];
 
   return (
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -142,7 +144,22 @@ export default function StudentPaymentsPage() {
                         )}
                         <Button 
                            variant="ghost" 
-                           onClick={() => window.open(`${process.env.NEXT_PUBLIC_API_URL}/payments/${payment._id}/invoice`, '_blank')}
+                           onClick={async () => {
+                              try {
+                                 const response = await api.get(`/payment/${payment._id}/invoice`, { 
+                                    responseType: 'blob' 
+                                 });
+                                 const url = window.URL.createObjectURL(new Blob([response.data]));
+                                 const link = document.createElement('a');
+                                 link.href = url;
+                                 link.setAttribute('download', `invoice-${payment.invoiceId}.pdf`);
+                                 document.body.appendChild(link);
+                                 link.click();
+                                 link.remove();
+                              } catch (error) {
+                                 console.error('Invoice Download Failure:', error);
+                              }
+                           }}
                            className="h-14 px-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-emerald-500 hover:text-black transition-all group/btn"
                         >
                            <Download className="mr-2 h-4 w-4 group-hover/btn:animate-bounce" />

@@ -170,16 +170,20 @@ export default function ExamCockpitPage() {
 
   // 4. Tactical Timer Controller
   useEffect(() => {
-    if (timeLeft <= 0 && attempt && !attempt.isCompleted && timeLeft !== 0) {
-      // handleFinalSubmission(); // Disabled auto-submit for safety during initial testing
-      return;
+    // Only trigger if attempt is loaded and not completed
+    if (attempt && !attempt.isCompleted) {
+      if (timeLeft === 0) {
+        // AUTO-SUBMIT: When time hits zero, trigger the final uplink
+        handleFinalSubmission();
+        return;
+      }
+
+      const timer = setInterval(() => {
+        setTimeLeft(prev => Math.max(0, prev - 1));
+      }, 1000);
+
+      return () => clearInterval(timer);
     }
-
-    const timer = setInterval(() => {
-      setTimeLeft(prev => Math.max(0, prev - 1));
-    }, 1000);
-
-    return () => clearInterval(timer);
   }, [timeLeft, attempt]);
 
   // 5. Telemetry Pulse (Auto-save)
