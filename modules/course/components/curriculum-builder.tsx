@@ -38,6 +38,22 @@ interface CurriculumBuilderProps {
   course: Course | null;
 }
 
+const getVideoDuration = (file: File): Promise<number> => {
+  return new Promise((resolve) => {
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.onloadedmetadata = () => {
+      URL.revokeObjectURL(video.src);
+      resolve(Math.round(video.duration));
+    };
+    video.onerror = () => {
+      URL.revokeObjectURL(video.src);
+      resolve(0);
+    };
+    video.src = URL.createObjectURL(file);
+  });
+};
+
 export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuilderProps) {
   const [localModules, setLocalModules] = useState<Module[]>([]);
   const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({});
@@ -133,10 +149,14 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
     setUploadingLessons(prev => ({ ...prev, [uploadKey]: true }));
 
     try {
+      // Calculate duration dynamically on the client side since Bunny Stream
+      // does not return duration synchronously upon upload.
+      const localDuration = await getVideoDuration(file);
+      
       const response = await UploadService.uploadFile(file);
       updateLessonContent(moduleIndex, lessonIndex, { 
         url: response.url,
-        duration: response.duration 
+        duration: response.duration || localDuration 
       });
       toast({
         title: "Asset Synchronized",
