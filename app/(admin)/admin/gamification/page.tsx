@@ -62,7 +62,7 @@ export default function GamificationPage() {
                     <div key={i} className="h-20 rounded-3xl bg-white/[0.02] border border-white/5 animate-pulse" />
                   ))
                ) : (
-                  leaderboard.map((entry: any, index) => (
+                  leaderboard.map((entry: any, index: number) => (
                     <div 
                       key={entry._id || `rank-${index}`}
                       className={cn(

@@ -4,7 +4,7 @@ import { PaginatedResponse } from '@/types/pagination';
 
 export const ExamService = {
   getAll: async (params?: any) => {
-    const { data } = await api.get<PaginatedResponse<Exam>>('/exam', { params });
+    const { data } = await api.get<PaginatedResponse<Exam> & { ongoingExams?: any[] }>('/exam', { params });
     return data;
   },
 

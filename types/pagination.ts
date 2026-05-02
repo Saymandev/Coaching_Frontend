@@ -4,4 +4,5 @@ export interface PaginatedResponse<T> {
   page: number;
   limit: number;
   totalPages: number;
+  [key: string]: any;
 }
