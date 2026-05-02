@@ -849,6 +849,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                       onPause={() => setIsPlaying(false)}
                       onClick={togglePlay}
                       playsInline
+                      preload="auto"
                       disablePictureInPicture
                       controlsList="nodownload"
                     />
