@@ -18,6 +18,7 @@ export interface Content {
   type: 'video' | 'text' | 'pdf' | 'quiz' | 'html';
   url?: string;
   streamId?: string; // Secure video stream reference (replaces url for video content)
+  isHls?: boolean; // Flag to indicate if the stream is an HLS (Bunny Stream) playlist
   body?: string;
   duration?: number;
   order: number;

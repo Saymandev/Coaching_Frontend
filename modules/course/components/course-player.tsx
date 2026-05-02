@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Hls from 'hls.js';
 import { 
   PlayCircle, 
   ChevronRight, 
@@ -336,18 +337,50 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
     const video = videoRef.current;
     if (!activeLesson || !video || !streamUrl) return;
 
-    // Force reload the source when URL changes
-    video.load();
+    let hls: Hls | null = null;
+    let canPlayHandler: (() => void) | null = null;
 
-    const handleCanPlay = () => {
-      video.play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+    if (primaryVideo?.isHls && Hls.isSupported()) {
+      hls = new Hls({
+        maxBufferLength: 30,
+        maxMaxBufferLength: 60,
+      });
+      hls.loadSource(streamUrl);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        video.play()
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      });
+    } else if (primaryVideo?.isHls && video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = streamUrl;
+      video.addEventListener('loadedmetadata', () => {
+        video.play()
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      }, { once: true });
+    } else {
+      // Legacy Cloudinary fallback (mp4)
+      video.load();
+
+      canPlayHandler = () => {
+        video.play()
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      };
+
+      video.addEventListener('canplay', canPlayHandler, { once: true });
+    }
+
+    return () => {
+      if (hls) {
+        hls.destroy();
+      }
+      if (canPlayHandler) {
+        video.removeEventListener('canplay', canPlayHandler);
+      }
     };
-
-    video.addEventListener('canplay', handleCanPlay, { once: true });
-    return () => video.removeEventListener('canplay', handleCanPlay);
-  }, [activeLesson, streamUrl]);
+  }, [activeLesson, streamUrl, primaryVideo?.isHls]);
 
   const handleTimeUpdate = () => {
     if (videoRef.current) {
@@ -833,7 +866,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
 
                     <video
                       ref={videoRef}
-                      src={streamUrl || undefined}
+                      src={primaryVideo?.isHls ? undefined : (streamUrl || undefined)}
                       className={cn(
                         "w-full h-full object-contain transition-all duration-500",
                         isSecurityBreached ? "blur-3xl grayscale scale-110" : "",
