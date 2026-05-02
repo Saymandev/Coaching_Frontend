@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Search, ExternalLink, CheckCircle2, XCircle, Clock, Eye, RotateCcw, Download } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 import { PaymentDetailsModal } from './payment-details-modal';
 
 interface PaymentTableProps {
@@ -43,7 +44,15 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'completed': return <CheckCircle2 className="h-3 w-3 mr-1 text-emerald-500" />;
-      case 'pending': return <Clock className="h-3 w-3 mr-1 text-amber-500" />;
+      case 'pending': return (
+        <div className="flex items-center">
+          <Clock className="h-3 w-3 mr-1 text-amber-500" />
+          <span className="relative flex h-1.5 w-1.5 mr-1.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500"></span>
+          </span>
+        </div>
+      );
       case 'refunded': return <RotateCcw className="h-3 w-3 mr-1 text-orange-500" />;
       case 'rejected':
       case 'failed': return <XCircle className="h-3 w-3 mr-1 text-red-500" />;
@@ -119,7 +128,10 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
               filteredPayments.map((payment) => (
                 <TableRow 
                   key={payment._id} 
-                  className="border-white/5 hover:bg-white/[0.02] transition-colors group cursor-pointer"
+                  className={cn(
+                    "border-white/5 hover:bg-white/[0.02] transition-colors group cursor-pointer relative",
+                    payment.status === 'pending' && "bg-amber-500/[0.02] border-l-2 border-l-amber-500/50 shadow-[inset_4px_0_12px_-4px_rgba(245,158,11,0.1)]"
+                  )}
                   onClick={() => handleShowDetails(payment)}
                 >
                   <TableCell className="py-4 md:py-5">

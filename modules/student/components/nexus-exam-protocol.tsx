@@ -19,31 +19,31 @@ interface NexusExamProtocolProps {
 
 export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamProtocolProps) {
   return (
-    <div className="rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-8 space-y-8 shadow-2xl relative overflow-hidden group">
-       <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/5 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
+    <div className="rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 md:space-y-8 shadow-2xl relative overflow-hidden group">
+       <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-red-500/5 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
        
-       <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-             <div className="p-3 rounded-2xl bg-red-500/10 border border-red-500/20 group-hover:animate-pulse">
-                <Terminal className="h-6 w-6 text-red-400" />
+       <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 sm:gap-4">
+             <div className="p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-red-500/10 border border-red-500/20 group-hover:animate-pulse">
+                <Terminal className="h-4 w-4 sm:h-5 md:h-6 sm:w-5 md:w-6 text-red-400" />
              </div>
              <div>
-                <h3 className="text-xl font-black uppercase italic tracking-tighter">Exam <span className="text-red-400">Protocol</span></h3>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40">Evaluation Interface</p>
+                <h3 className="text-base sm:text-lg md:text-xl font-black uppercase italic tracking-tighter">Exam <span className="text-red-400">Protocol</span></h3>
+                <p className="text-[8px] sm:text-[9px] md:text-[10px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/40">Evaluation Interface</p>
              </div>
           </div>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-red-500/5 border border-red-500/10">
-             <div className="h-1.5 w-1.5 rounded-full bg-red-500 animate-ping" />
-             <span className="text-[8px] font-black uppercase tracking-widest text-red-500">Live Grid</span>
+          <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-red-500/5 border border-red-500/10 flex-shrink-0">
+             <div className="h-1 w-1 sm:h-1.5 sm:w-1.5 rounded-full bg-red-500 animate-ping" />
+             <span className="text-[7px] sm:text-[8px] font-black uppercase tracking-widest text-red-500">Live Grid</span>
           </div>
        </div>
 
-       <div className="space-y-4">
+       <div className="space-y-3 sm:space-y-4">
           {activeExams.length === 0 ? (
-             <div className="p-12 rounded-[2rem] border border-white/5 bg-white/[0.01] flex flex-col items-center justify-center gap-3 text-center">
-                <Binary className="h-8 w-8 text-muted-foreground/10" />
-                <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/20">No active evaluation nodes detected.</p>
+             <div className="p-8 sm:p-12 rounded-2xl sm:rounded-[2rem] border border-white/5 bg-white/[0.01] flex flex-col items-center justify-center gap-2 sm:gap-3 text-center">
+                <Binary className="h-6 w-6 sm:h-8 sm:w-8 text-muted-foreground/10" />
+                <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground/20">No active evaluation nodes detected.</p>
              </div>
           ) : (
              activeExams.map((exam) => {
@@ -52,29 +52,29 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
 
                return (
                  <div key={exam._id} className={cn(
-                   "p-5 rounded-[1.8rem] bg-white/[0.02] border transition-all space-y-4 group/item relative overflow-hidden",
+                   "p-4 sm:p-5 rounded-2xl sm:rounded-[1.8rem] bg-white/[0.02] border transition-all space-y-3 sm:space-y-4 group/item relative overflow-hidden",
                    result ? "border-white/5 hover:border-emerald-500/30" : "border-red-500/30 hover:border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.1)] animate-pulse hover:animate-none"
                  )}>
                     {!result && (
-                       <div className="absolute top-0 right-0 w-16 h-16 bg-red-500/10 blur-xl rounded-full pointer-events-none" />
+                       <div className="absolute top-0 right-0 w-12 sm:w-16 h-12 sm:h-16 bg-red-500/10 blur-xl rounded-full pointer-events-none" />
                     )}
-                    <div className="flex items-start justify-between">
-                       <div className="space-y-1">
+                    <div className="flex items-start justify-between gap-2">
+                       <div className="space-y-1 min-w-0 flex-1">
                           <h4 className={cn(
-                            "text-sm font-black uppercase tracking-tight line-clamp-1",
+                            "text-xs sm:text-sm font-black uppercase tracking-tight line-clamp-2",
                             result && "text-white/40"
                           )}>
                             {exam.title}
                           </h4>
-                          <div className="flex items-center gap-4">
-                             <div className="flex items-center gap-1.5">
-                                <Timer className="h-3 w-3 text-muted-foreground/40" />
-                                <span className="text-[9px] font-black uppercase tracking-widest text-white/50">{exam.durationMinutes}m Duration</span>
+                          <div className="flex items-center flex-wrap gap-x-3 sm:gap-x-4 gap-y-1">
+                             <div className="flex items-center gap-1 sm:gap-1.5">
+                                <Timer className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-muted-foreground/40" />
+                                <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-white/50">{exam.durationMinutes}m Duration</span>
                              </div>
                              {result && (
-                               <div className="flex items-center gap-1.5">
-                                 <FileCheck className="h-3 w-3 text-emerald-500/60" />
-                                 <span className="text-[9px] font-black uppercase tracking-widest text-emerald-500/60 italic font-black">Performance Evaluated</span>
+                               <div className="flex items-center gap-1 sm:gap-1.5">
+                                 <FileCheck className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-emerald-500/60" />
+                                 <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-emerald-500/60 italic">Evaluated</span>
                                </div>
                              )}
                           </div>
@@ -82,28 +82,28 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                     </div>
 
                     {result ? (
-                      <div className="flex flex-col gap-3">
-                         <div className="flex items-baseline justify-between p-4 rounded-2xl bg-white/[0.01] border border-white/5">
-                            <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Achieved Matrix</span>
+                      <div className="flex flex-col gap-2 sm:gap-3">
+                         <div className="flex items-baseline justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.01] border border-white/5">
+                            <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Achieved Matrix</span>
                             <div className="flex items-baseline gap-1">
-                               <span className="text-2xl font-black italic text-emerald-500">{result.totalMarksObtained}</span>
-                               <span className="text-[9px] font-black uppercase text-emerald-500/30">Pts</span>
+                               <span className="text-xl sm:text-2xl font-black italic text-emerald-500">{result.totalMarksObtained}</span>
+                               <span className="text-[8px] sm:text-[9px] font-black uppercase text-emerald-500/30">Pts</span>
                             </div>
                          </div>
                          {!isGraded && (
-                           <div className="px-4 py-2 rounded-xl bg-orange-500/5 border border-orange-500/10 text-center">
-                              <span className="text-[8px] font-black uppercase tracking-widest text-orange-500/60 italic">Processing Verification...</span>
+                           <div className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-orange-500/5 border border-orange-500/10 text-center">
+                              <span className="text-[7px] sm:text-[8px] font-black uppercase tracking-widest text-orange-500/60 italic">Processing Verification...</span>
                            </div>
                          )}
                       </div>
                     ) : (
                       <Button 
                         onClick={() => onLaunch(exam._id)}
-                        className="w-full h-12 rounded-xl bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/10 group/btn"
+                        className="w-full h-10 sm:h-12 rounded-lg sm:rounded-xl bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/10 group/btn"
                       >
-                         <div className="flex items-center justify-center gap-3">
-                            <span className="text-[9px] font-black uppercase tracking-[0.4em]">Initialize Attempt</span>
-                            <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                         <div className="flex items-center justify-center gap-2 sm:gap-3">
+                            <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em]">Initialize Attempt</span>
+                            <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 group-hover/btn:translate-x-1 transition-transform" />
                          </div>
                       </Button>
                     )}
@@ -113,9 +113,9 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
           )}
        </div>
 
-       <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/5">
-          <FileCheck className="h-4 w-4 text-emerald-500/60" />
-          <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 italic">Last Scan: Result Matrix Synchronized</span>
+       <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5">
+          <FileCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-500/60 flex-shrink-0" />
+          <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/50 italic">Last Scan: Result Matrix Synchronized</span>
        </div>
     </div>
   );

@@ -15,7 +15,14 @@ import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
 import { MatrixPagination } from '@/components/shared/matrix-pagination';
-import { CreditCard, TrendingUp, Users, AlertCircle, Search, Ticket, Wallet, Calendar, Banknote, ShieldAlert } from 'lucide-react';
+import { CreditCard, TrendingUp, Users, AlertCircle, Search, Ticket, Wallet, Calendar, Banknote, ShieldAlert, ChevronDown, Zap } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 
 export default function PaymentsPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -130,27 +137,59 @@ export default function PaymentsPage() {
           </p>
         </div>
         <div className="flex flex-col xs:flex-row gap-3 w-full md:w-auto">
-          <Link href="/admin/payments/coupons" className="w-full xs:w-auto">
-            <Button 
-              variant="outline"
-              className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl border-white/5 bg-white/5 text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all hover:bg-emerald-500/10 hover:text-emerald-500 hover:border-emerald-500/20 w-full"
-            >
-              <Ticket className="mr-2 h-4 w-4" /> Coupons
-            </Button>
-          </Link>
-          <Button 
-            onClick={() => setIsDefaultersOpen(true)}
-            variant="outline"
-            className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl border-red-500/20 bg-red-500/10 text-red-500 text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all hover:bg-red-500 hover:text-black hover:border-red-500 w-full xs:w-auto"
-          >
-            <ShieldAlert className="mr-2 h-4 w-4" /> Defaulters
-          </Button>
-          <Button 
-            onClick={() => setIsFormOpen(true)}
-            className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20 w-full xs:w-auto"
-          >
-            <CreditCard className="mr-2 h-4 w-4" /> Record Entry
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button 
+                className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20 w-full md:w-auto flex items-center justify-center gap-2"
+              >
+                <Zap className="h-4 w-4 fill-current" /> Tactical Operations <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64 bg-[#0a0a0a] border-white/10 rounded-2xl p-2 shadow-2xl animate-in slide-in-from-top-2 duration-300">
+              <DropdownMenuItem 
+                onClick={() => setIsFormOpen(true)}
+                className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-emerald-500/10 focus:bg-emerald-500/10 transition-colors group"
+              >
+                <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-black transition-all">
+                  <CreditCard className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Record Entry</p>
+                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Inject manual transaction</p>
+                </div>
+              </DropdownMenuItem>
+              
+              <DropdownMenuItem 
+                onClick={() => setIsDefaultersOpen(true)}
+                className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-red-500/10 focus:bg-red-500/10 transition-colors group"
+              >
+                <div className="h-10 w-10 rounded-lg bg-red-500/10 flex items-center justify-center group-hover:bg-red-500 group-hover:text-white transition-all text-red-500">
+                  <ShieldAlert className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-red-500">Defaulters List</p>
+                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Scan overdue accounts</p>
+                </div>
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator className="bg-white/5 mx-2 my-1" />
+
+              <DropdownMenuItem asChild>
+                <Link 
+                  href="/admin/payments/coupons"
+                  className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-white/5 focus:bg-white/5 transition-colors group"
+                >
+                  <div className="h-10 w-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-all text-white/40 group-hover:text-white">
+                    <Ticket className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-white/80">Coupon Matrix</p>
+                    <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Manage discount codes</p>
+                  </div>
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 

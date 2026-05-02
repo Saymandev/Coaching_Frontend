@@ -3,7 +3,17 @@ import { Assignment, AssignmentFormData } from '@/types/assignment';
 
 export const AssignmentService = {
   getAll: async (params?: any) => {
-    const { data } = await api.get<any>('/assignment', { params });
+    // Map frontend filter names to backend expected names
+    const mappedParams = { ...params };
+    if (mappedParams.courseId) {
+      mappedParams.course = mappedParams.courseId;
+      delete mappedParams.courseId;
+    }
+    if (mappedParams.batchId) {
+      mappedParams.batch = mappedParams.batchId;
+      delete mappedParams.batchId;
+    }
+    const { data } = await api.get<any>('/assignment', { params: mappedParams });
     return data;
   },
 
