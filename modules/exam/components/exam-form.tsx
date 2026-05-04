@@ -44,10 +44,12 @@ import {
   Clock,
   FileQuestion,
   Zap,
-  BookOpen
+  BookOpen,
+  Languages
 } from 'lucide-react';
 import { PdfUpload } from '@/components/pdf-upload';
 import { ImageUpload } from '@/components/image-upload';
+import bnAnsiToUnicode from 'bn-ansi-to-unicode';
 
 interface ExamFormProps {
   open: boolean;
@@ -86,6 +88,29 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       setIsSynthesizing(false);
       if (e.target) e.target.value = ''; 
     }
+  };
+
+  const handleConvertBijoyToUnicode = () => {
+    const currentQuestions = form.getValues('questions') || [];
+    const newQuestions = currentQuestions.map(q => ({
+      ...q,
+      questionText: q.questionText ? bnAnsiToUnicode(q.questionText) : '',
+      options: q.options ? q.options.map(opt => opt ? bnAnsiToUnicode(opt) : '') : [],
+      explanation: q.explanation ? bnAnsiToUnicode(q.explanation) : '',
+    }));
+    
+    const currentTitle = form.getValues('title');
+    if (currentTitle) form.setValue('title', bnAnsiToUnicode(currentTitle));
+    const currentSubject = form.getValues('subject');
+    if (currentSubject) form.setValue('subject', bnAnsiToUnicode(currentSubject));
+    const currentPaper = form.getValues('paper');
+    if (currentPaper) form.setValue('paper', bnAnsiToUnicode(currentPaper));
+    const currentChapters = form.getValues('chapters');
+    if (currentChapters && currentChapters.length > 0) {
+       form.setValue('chapters', currentChapters.map((c: string) => bnAnsiToUnicode(c)));
+    }
+    
+    form.setValue('questions', newQuestions);
   };
 
   const form = useForm<ExamFormData>({
@@ -545,6 +570,14 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       Synthesize AI (PDF)
                     </Button>
                     <div className="flex items-center gap-2">
+                      <Button 
+                        type="button" 
+                        variant="outline" 
+                        onClick={handleConvertBijoyToUnicode}
+                        className="h-10 px-4 rounded-xl border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/10 text-amber-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                      >
+                        <Languages className="h-4 w-4" /> Bijoy to Unicode
+                      </Button>
                       <Button 
                         type="button" 
                         variant="outline" 
