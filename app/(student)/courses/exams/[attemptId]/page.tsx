@@ -34,7 +34,7 @@ export default function ExamCockpitPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [flaggedQuestions, setFlaggedQuestions] = useState<string[]>([]);
-  const [timeLeft, setTimeLeft] = useState<number>(0);
+  const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
 
   // 2. Synchronization & Hydration
@@ -170,8 +170,8 @@ export default function ExamCockpitPage() {
 
   // 4. Tactical Timer Controller
   useEffect(() => {
-    // Only trigger if attempt is loaded and not completed
-    if (attempt && !attempt.isCompleted) {
+    // Only trigger if attempt is loaded and not completed and time is initialized
+    if (attempt && !attempt.isCompleted && timeLeft !== null) {
       if (timeLeft === 0) {
         // AUTO-SUBMIT: When time hits zero, trigger the final uplink
         handleFinalSubmission();
@@ -179,7 +179,7 @@ export default function ExamCockpitPage() {
       }
 
       const timer = setInterval(() => {
-        setTimeLeft(prev => Math.max(0, prev - 1));
+        setTimeLeft(prev => prev !== null ? Math.max(0, prev - 1) : 0);
       }, 1000);
 
       return () => clearInterval(timer);
@@ -378,10 +378,10 @@ export default function ExamCockpitPage() {
                 <span className="hidden xs:block text-[7px] md:text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-0.5 md:mb-1">Time Remaining</span>
                 <div className={cn(
                   "flex items-center gap-1.5 md:gap-3 px-2 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl border transition-all",
-                  timeLeft < 300 && timeLeft > 0 ? "bg-red-500/10 border-red-500/40 text-red-500 animate-pulse" : "bg-white/5 border-white/10 text-white"
+                  (timeLeft !== null && timeLeft < 300 && timeLeft > 0) ? "bg-red-500/10 border-red-500/40 text-red-500 animate-pulse" : "bg-white/5 border-white/10 text-white"
                 )}>
                    <Timer className="h-3 w-3 md:h-4 md:w-4" />
-                   <span className="text-sm md:text-xl font-black tabular-nums tracking-tighter">{formatTime(timeLeft)}</span>
+                   <span className="text-sm md:text-xl font-black tabular-nums tracking-tighter">{formatTime(timeLeft || 0)}</span>
                 </div>
              </div>
 
