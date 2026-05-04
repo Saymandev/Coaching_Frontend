@@ -199,6 +199,34 @@ export default function ExamResultPage() {
             <div className="grid gap-4">
                {result.answers.map((answer: any, idx: number) => {
                  const examQuestion = result.exam?.questions?.find((q: any) => q._id === answer.questionId);
+                 const isUnattempted = !answer.studentAnswer || answer.studentAnswer.trim() === '';
+                 
+                 // Determine the correct answer text to display
+                 let correctAnswerText = '';
+                 if (examQuestion) {
+                    if (examQuestion.type === 'mcq' || examQuestion.type === 'true_false') {
+                        const originalIndex = String(examQuestion.correctAnswer || '').trim().charCodeAt(0) - 65;
+                        correctAnswerText = String(examQuestion.options?.[originalIndex] || examQuestion.correctAnswer || '').trim();
+                    } else {
+                        correctAnswerText = String(examQuestion.correctAnswer || '').trim();
+                    }
+                 }
+                 
+                 let statusColor = "bg-white/10 text-white/50";
+                 let statusText = "Unattempted";
+                 let Icon = Binary;
+                 
+                 if (!isUnattempted) {
+                     if (answer.isCorrect) {
+                         statusColor = "bg-emerald-500/10 text-emerald-500";
+                         statusText = "Validated";
+                         Icon = CheckCircle2;
+                     } else {
+                         statusColor = "bg-red-500/10 text-red-500";
+                         statusText = "Corrupted";
+                         Icon = XCircle;
+                     }
+                 }
                  
                  return (
                  <div key={idx} className="flex flex-col p-6 rounded-3xl bg-white/[0.02] border border-white/5 group hover:bg-white/[0.04] transition-all space-y-4">
@@ -206,21 +234,30 @@ export default function ExamResultPage() {
                        <div className="flex items-center gap-6">
                           <div className={cn(
                              "h-10 w-10 rounded-2xl flex items-center justify-center font-black text-[10px] shrink-0",
-                             answer.isCorrect ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                             statusColor
                           )}>
-                             {answer.isCorrect ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
+                             <Icon className="h-4 w-4" />
                           </div>
                           <div className="space-y-1 min-w-0">
                              <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground/40 block">Question Module {idx + 1}</span>
-                             <span className="text-xs font-black uppercase tracking-tight text-white/80">Result: {answer.isCorrect ? "Validated" : "Corrupted"}</span>
-                             {!answer.isCorrect && answer.studentAnswer && (
-                                <span className="text-[10px] font-bold text-red-400 block mt-1">Your Answer: {answer.studentAnswer}</span>
+                             <span className="text-xs font-black uppercase tracking-tight text-white/80">Result: {statusText}</span>
+                             
+                             {!isUnattempted && (
+                                <span className={cn("text-[10px] font-bold block mt-1", answer.isCorrect ? "text-emerald-400" : "text-red-400")}>
+                                   Your Answer: {answer.studentAnswer}
+                                </span>
+                             )}
+                             
+                             {(!answer.isCorrect || isUnattempted) && correctAnswerText && (
+                                <span className="text-[10px] font-bold text-emerald-500/80 block mt-1">
+                                   Correct Key: {correctAnswerText}
+                                </span>
                              )}
                           </div>
                        </div>
                        
                        <div className="text-right shrink-0">
-                          <span className="text-lg font-black italic">{answer.marksObtained}</span>
+                          <span className={cn("text-lg font-black italic", answer.marksObtained < 0 ? "text-red-500" : "")}>{answer.marksObtained}</span>
                           <span className="text-[9px] font-black text-muted-foreground/30 uppercase ml-2">Points</span>
                        </div>
                     </div>

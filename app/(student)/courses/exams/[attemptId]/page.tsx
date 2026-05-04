@@ -428,13 +428,13 @@ export default function ExamCockpitPage() {
 
                {/* PDF Viewer — always visible on desktop, toggle on mobile */}
                <div className={cn(
-                  "flex-1 overflow-hidden relative border-r border-white/5 bg-white/5",
-                  mobileOmrTab !== 'pdf' ? "hidden md:block" : "block"
+                  "flex-1 overflow-hidden relative border-r border-white/5 bg-white/5 flex flex-col",
+                  mobileOmrTab !== 'pdf' ? "hidden md:flex" : "flex"
                )}>
                   {attempt.exam.pdfUrl ? (
-                     <iframe src={`${attempt.exam.pdfUrl}#toolbar=0`} className="w-full h-full border-none min-h-[60vh] md:min-h-0" title="Exam Paper" />
+                     <iframe src={`${attempt.exam.pdfUrl}#toolbar=0`} className="w-full h-full border-none flex-1" title="Exam Paper" />
                   ) : (
-                     <div className="w-full h-full flex flex-col items-center justify-center text-white/20 space-y-4 min-h-[60vh] md:min-h-0">
+                     <div className="w-full h-full flex flex-col items-center justify-center text-white/20 space-y-4 flex-1">
                         <Binary className="h-12 w-12 opacity-50" />
                         <span className="font-black uppercase tracking-widest text-xs">Awaiting PDF Document</span>
                      </div>
@@ -443,7 +443,7 @@ export default function ExamCockpitPage() {
 
                {/* Digital OMR — always visible on desktop, toggle on mobile */}
                <aside className={cn(
-                  "w-full md:w-[400px] bg-[#050505] p-4 md:p-8 overflow-y-auto custom-scrollbar flex flex-col gap-4 md:gap-8",
+                  "w-full md:w-[400px] bg-[#050505] p-4 md:p-8 overflow-y-auto custom-scrollbar flex-col gap-4 md:gap-8 flex-1 md:flex-none",
                   mobileOmrTab !== 'omr' ? "hidden md:flex" : "flex"
                )}>
                   <div className="space-y-4 md:space-y-6">
