@@ -36,6 +36,7 @@ export default function ExamCockpitPage() {
   const [flaggedQuestions, setFlaggedQuestions] = useState<string[]>([]);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
+  const [mobileOmrTab, setMobileOmrTab] = useState<'omr' | 'pdf'>('omr');
 
   // 2. Synchronization & Hydration
   useEffect(() => {
@@ -396,38 +397,75 @@ export default function ExamCockpitPage() {
       </header>
 
       {/* 2. Main War Room Layout */}
-      <main className="flex-1 flex overflow-hidden">
+      <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
          {attempt.exam.examMode === 'pdf_omr' ? (
             <>
-               {/* Left Side: PDF Viewer */}
-               <div className="flex-1 overflow-hidden relative border-r border-white/5 bg-white/5">
+               {/* Mobile Tab Switcher — only visible on small screens */}
+               <div className="md:hidden flex border-b border-white/5 bg-[#050505] shrink-0">
+                  <button
+                     onClick={() => setMobileOmrTab('omr')}
+                     className={cn(
+                        "flex-1 py-3 text-[9px] font-black uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-2",
+                        mobileOmrTab === 'omr'
+                           ? "text-red-500 border-b-2 border-red-500 bg-red-500/5"
+                           : "text-white/40 border-b-2 border-transparent"
+                     )}
+                  >
+                     <Binary className="h-3 w-3" /> OMR Sheet
+                  </button>
+                  <button
+                     onClick={() => setMobileOmrTab('pdf')}
+                     className={cn(
+                        "flex-1 py-3 text-[9px] font-black uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-2",
+                        mobileOmrTab === 'pdf'
+                           ? "text-red-500 border-b-2 border-red-500 bg-red-500/5"
+                           : "text-white/40 border-b-2 border-transparent"
+                     )}
+                  >
+                     <Target className="h-3 w-3" /> Question Paper
+                  </button>
+               </div>
+
+               {/* PDF Viewer — always visible on desktop, toggle on mobile */}
+               <div className={cn(
+                  "flex-1 overflow-hidden relative border-r border-white/5 bg-white/5",
+                  mobileOmrTab !== 'pdf' ? "hidden md:block" : "block"
+               )}>
                   {attempt.exam.pdfUrl ? (
-                     <iframe src={`${attempt.exam.pdfUrl}#toolbar=0`} className="w-full h-full border-none" title="Exam Paper" />
+                     <iframe src={`${attempt.exam.pdfUrl}#toolbar=0`} className="w-full h-full border-none min-h-[60vh] md:min-h-0" title="Exam Paper" />
                   ) : (
-                     <div className="w-full h-full flex flex-col items-center justify-center text-white/20 space-y-4">
+                     <div className="w-full h-full flex flex-col items-center justify-center text-white/20 space-y-4 min-h-[60vh] md:min-h-0">
                         <Binary className="h-12 w-12 opacity-50" />
                         <span className="font-black uppercase tracking-widest text-xs">Awaiting PDF Document</span>
                      </div>
                   )}
                </div>
 
-               {/* Right Side: Digital OMR */}
-               <aside className="w-full md:w-[400px] bg-[#050505] p-6 md:p-8 overflow-y-auto custom-scrollbar flex flex-col gap-8">
-                  <div className="space-y-6">
+               {/* Digital OMR — always visible on desktop, toggle on mobile */}
+               <aside className={cn(
+                  "w-full md:w-[400px] bg-[#050505] p-4 md:p-8 overflow-y-auto custom-scrollbar flex flex-col gap-4 md:gap-8",
+                  mobileOmrTab !== 'omr' ? "hidden md:flex" : "flex"
+               )}>
+                  <div className="space-y-4 md:space-y-6">
                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                           <Binary className="h-4 w-4 text-red-500" />
-                           <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/60">Digital OMR Matrix</h3>
+                        <div className="flex items-center gap-2 md:gap-3">
+                           <Binary className="h-3.5 w-3.5 md:h-4 md:w-4 text-red-500" />
+                           <h3 className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white/60">Digital OMR Matrix</h3>
                         </div>
-                        <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">{Math.round(progress)}%</span>
+                        <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white/40">{Math.round(progress)}%</span>
                      </div>
 
-                     <div className="space-y-4">
+                     {/* Progress bar for mobile */}
+                     <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden md:hidden">
+                        <div className="h-full bg-gradient-to-r from-red-600 to-red-400 transition-all duration-500" style={{ width: `${progress}%` }} />
+                     </div>
+
+                     <div className="space-y-2 md:space-y-4">
                         {attempt.exam.questions.map((q: any, idx: number) => (
-                           <div key={q._id} className={cn("p-4 rounded-2xl border transition-all", answers[q._id] ? "border-red-500/30 bg-red-500/5 shadow-[0_0_20px_rgba(220,38,38,0.05)]" : "border-white/5 bg-white/[0.02]")}>
-                              <div className="flex items-center justify-between gap-4">
-                                 <span className="w-6 text-left text-[11px] font-black text-white/40 tracking-wider">{String(idx + 1).padStart(2, '0')}.</span>
-                                 <div className="flex gap-3">
+                           <div key={q._id} className={cn("p-2.5 md:p-4 rounded-xl md:rounded-2xl border transition-all", answers[q._id] ? "border-red-500/30 bg-red-500/5 shadow-[0_0_20px_rgba(220,38,38,0.05)]" : "border-white/5 bg-white/[0.02]")}>
+                              <div className="flex items-center justify-between gap-2 md:gap-4">
+                                 <span className="w-5 md:w-6 text-left text-[10px] md:text-[11px] font-black text-white/40 tracking-wider">{String(idx + 1).padStart(2, '0')}.</span>
+                                 <div className="flex gap-2 md:gap-3">
                                     {q.options?.length > 0 ? q.options.map((option: string, optIdx: number) => {
                                        const label = String.fromCharCode(65 + optIdx);
                                        const actualOptionValue = option.trim() ? option : label;
@@ -437,7 +475,7 @@ export default function ExamCockpitPage() {
                                              key={optIdx}
                                              onClick={() => handleSelectAnswer(q._id, actualOptionValue)}
                                              className={cn(
-                                                "h-8 w-8 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[10px] md:text-xs transition-all",
+                                                "h-9 w-9 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[11px] md:text-xs transition-all active:scale-95",
                                                 isSelected ? "bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)] scale-110" : "border-white/10 text-white/20 hover:border-white/30 hover:bg-white/5"
                                              )}
                                           >
@@ -445,7 +483,6 @@ export default function ExamCockpitPage() {
                                           </button>
                                        )
                                     }) : (
-                                       // Fallback for short answers in PDF mode
                                        <input 
                                           type="text" 
                                           value={answers[q._id] || ''}
@@ -459,7 +496,7 @@ export default function ExamCockpitPage() {
                                     variant="ghost" 
                                     size="icon" 
                                     onClick={() => toggleFlag(q._id)}
-                                    className={cn("h-8 w-8 rounded-lg", flaggedQuestions.includes(q._id) ? "text-orange-500 bg-orange-500/10" : "text-white/20 hover:text-white")}
+                                    className={cn("h-7 w-7 md:h-8 md:w-8 rounded-lg", flaggedQuestions.includes(q._id) ? "text-orange-500 bg-orange-500/10" : "text-white/20 hover:text-white")}
                                  >
                                     <Flag className={cn("h-3 w-3", flaggedQuestions.includes(q._id) && "fill-current")} />
                                  </Button>
@@ -468,13 +505,25 @@ export default function ExamCockpitPage() {
                         ))}
                      </div>
                   </div>
+
+                  {/* Mobile: Floating switch to PDF button */}
+                  {attempt.exam.pdfUrl && (
+                     <div className="md:hidden sticky bottom-0 pt-3 pb-1 bg-gradient-to-t from-[#050505] via-[#050505] to-transparent">
+                        <button
+                           onClick={() => setMobileOmrTab('pdf')}
+                           className="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-[9px] font-black uppercase tracking-[0.2em] text-white/60 flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+                        >
+                           <Target className="h-3.5 w-3.5" /> View Question Paper
+                        </button>
+                     </div>
+                  )}
                </aside>
             </>
          ) : (
             <>
          {/* Left Side: Question Cockpit */}
-         <div className="flex-1 overflow-y-auto p-12 custom-scrollbar relative">
-            <div className="max-w-4xl mx-auto space-y-12">
+         <div className="flex-1 overflow-y-auto p-4 xs:p-6 md:p-12 custom-scrollbar relative">
+            <div className="max-w-4xl mx-auto space-y-6 md:space-y-12">
                {/* Progress Module */}
                <div className="space-y-3">
                   <div className="flex items-center justify-between">
