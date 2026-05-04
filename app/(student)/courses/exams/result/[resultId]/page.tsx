@@ -236,10 +236,10 @@ export default function ExamResultPage() {
                  const isMcqType = examQuestion?.type === 'mcq' || examQuestion?.type === 'true_false';
                  
                  return (
-                 <div key={idx} className={cn("rounded-3xl border p-6 md:p-8 transition-all space-y-5", statusColor)}>
+                 <div key={idx} className={cn("rounded-3xl border p-5 md:p-8 transition-all space-y-5", statusColor)}>
                     {/* Question Header */}
-                    <div className="flex items-start justify-between gap-4">
-                       <div className="flex items-start gap-4 min-w-0 flex-1">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                       <div className="flex items-start gap-3 md:gap-4 min-w-0 flex-1">
                           <div className="flex items-center gap-2 shrink-0 mt-1">
                              <span className="text-[10px] font-black text-white/30 tabular-nums w-6">Q{idx + 1}</span>
                              <div className={cn("h-7 w-7 rounded-lg flex items-center justify-center shrink-0", statusBadge)}>
@@ -263,7 +263,7 @@ export default function ExamResultPage() {
                              </div>
                           </div>
                        </div>
-                       <div className="text-right shrink-0">
+                       <div className="text-left sm:text-right shrink-0 pl-10 sm:pl-0 mt-2 sm:mt-0">
                           <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-500" : answer.marksObtained > 0 ? "text-emerald-500" : "text-white/30")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
                        </div>
                     </div>
@@ -274,7 +274,8 @@ export default function ExamResultPage() {
                           {examQuestion.options.map((option: string, optIdx: number) => {
                              const optionLabel = String.fromCharCode(65 + optIdx);
                              const isCorrectOption = optIdx === correctOptionIndex;
-                             const isStudentPick = answer.studentAnswer === option;
+                             const studentAnsClean = String(answer.studentAnswer || '').trim().toUpperCase();
+                             const isStudentPick = studentAnsClean === String(option).trim().toUpperCase() || studentAnsClean === optionLabel;
                              const isWrongPick = isStudentPick && !answer.isCorrect;
                              
                              let optionStyle = "border-white/5 bg-white/[0.02] text-white/50";
@@ -303,10 +304,10 @@ export default function ExamResultPage() {
                                    <div className={cn("h-7 w-7 rounded-full border-2 flex items-center justify-center text-[10px] font-black shrink-0", labelStyle)}>
                                       {optionLabel}
                                    </div>
-                                   <span className="text-sm font-medium leading-relaxed flex-1">{option}</span>
+                                   <span className="text-sm font-medium leading-relaxed flex-1 break-words">{option}</span>
                                    {iconEl}
                                    {isStudentPick && (
-                                      <span className="text-[8px] font-black uppercase tracking-widest text-white/30 shrink-0">Your Pick</span>
+                                      <span className="text-[8px] font-black uppercase tracking-widest text-white/30 shrink-0 hidden sm:inline-block">Your Pick</span>
                                    )}
                                 </div>
                              );
