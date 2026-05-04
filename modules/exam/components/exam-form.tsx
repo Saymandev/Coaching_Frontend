@@ -188,6 +188,13 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         <div className="px-8 pb-8 max-h-[75vh] overflow-y-auto no-scrollbar">
           <Form {...form}>
             <form onSubmit={form.handleSubmit((data) => {
+              if (data.examMode === 'pdf_omr') {
+                 data.questions = data.questions.map(q => ({
+                    ...q,
+                    options: ['A', 'B', 'C', 'D'],
+                    questionText: q.questionText || 'See attached PDF document.'
+                 }));
+              }
               const totalMarks = data.questions.reduce((acc, q) => acc + q.marks, 0);
               onSubmit({ ...data, totalMarks } as any);
             })} className="space-y-8 pt-4">
@@ -537,18 +544,42 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       {isSynthesizing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
                       Synthesize AI (PDF)
                     </Button>
-                    <Button 
-                      type="button" 
-                      variant="outline" 
-                      onClick={() => {
-                        const currentQuestions = form.getValues('questions') || [];
-                        const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
-                        append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
-                      }}
-                      className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
-                    >
-                      <Plus className="h-4 w-4" /> Add Vector
-                    </Button>
+                    <div className="flex items-center gap-2">
+                      <Button 
+                        type="button" 
+                        variant="outline" 
+                        onClick={() => {
+                          const currentQuestions = form.getValues('questions') || [];
+                          const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
+                          append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
+                        }}
+                        className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                      >
+                        <Plus className="h-4 w-4" /> Add Vector
+                      </Button>
+                      
+                      <Button 
+                        type="button" 
+                        variant="outline" 
+                        onClick={() => {
+                          const currentQuestions = form.getValues('questions') || [];
+                          const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
+                          const newQuestions = Array.from({ length: 10 }).map(() => ({ 
+                             type: 'mcq' as const, 
+                             questionText: '', 
+                             options: ['', '', '', ''], 
+                             correctAnswer: '', 
+                             marks: lastMarks, 
+                             explanation: '', 
+                             explanationImageUrl: '' 
+                          }));
+                          append(newQuestions);
+                        }}
+                        className="h-10 px-6 rounded-xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                      >
+                        <Plus className="h-4 w-4" /> Bulk Add (+10)
+                      </Button>
+                    </div>
                   </div>
                 </div>
 
@@ -607,45 +638,49 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                             />
                           </div>
 
-                            <FormField
-                              control={form.control}
-                              name={`questions.${index}.questionText`}
-                              render={({ field }) => (
-                                <FormItem>
-                                  <FormControl>
-                                    <Textarea 
-                                      placeholder={form.watch('examMode') === 'pdf_omr' ? "(Optional) Question text is not required in PDF Mode..." : "Enter evaluative question text..."} 
-                                      className="bg-black min-h-[80px]" 
-                                      {...field} 
-                                    />
-                                  </FormControl>
-                                </FormItem>
-                              )}
-                            />
+                           {form.watch('examMode') !== 'pdf_omr' && (
+                             <>
+                               <FormField
+                                 control={form.control}
+                                 name={`questions.${index}.questionText`}
+                                 render={({ field }) => (
+                                   <FormItem>
+                                     <FormControl>
+                                       <Textarea 
+                                         placeholder="Enter evaluative question text..." 
+                                         className="bg-black min-h-[80px]" 
+                                         {...field} 
+                                       />
+                                     </FormControl>
+                                   </FormItem>
+                                 )}
+                               />
 
-                          {form.watch(`questions.${index}.type`) === 'mcq' && (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-                              {[0, 1, 2, 3].map((optIndex) => (
-                                <FormField
-                                  key={optIndex}
-                                  control={form.control}
-                                  name={`questions.${index}.options.${optIndex}`}
-                                  render={({ field }) => (
-                                    <div className="relative group/opt">
-                                      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-muted-foreground/30">
-                                        {String.fromCharCode(65 + optIndex)}
-                                      </div>
-                                      <Input 
-                                        {...field} 
-                                        placeholder={`Option ${optIndex + 1}...`}
-                                        className="pl-8 bg-black/40 h-10 text-xs border-white/5" 
-                                      />
-                                    </div>
-                                  )}
-                                />
-                              ))}
-                            </div>
-                          )}
+                               {form.watch(`questions.${index}.type`) === 'mcq' && (
+                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                                   {[0, 1, 2, 3].map((optIndex) => (
+                                     <FormField
+                                       key={optIndex}
+                                       control={form.control}
+                                       name={`questions.${index}.options.${optIndex}`}
+                                       render={({ field }) => (
+                                         <div className="relative group/opt">
+                                           <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-muted-foreground/30">
+                                             {String.fromCharCode(65 + optIndex)}
+                                           </div>
+                                           <Input 
+                                             {...field} 
+                                             placeholder={`Option ${optIndex + 1}...`}
+                                             className="pl-8 bg-black/40 h-10 text-xs border-white/5" 
+                                           />
+                                         </div>
+                                       )}
+                                     />
+                                   ))}
+                                 </div>
+                               )}
+                             </>
+                           )}
                         </div>
 
                         <div className="space-y-4">
@@ -703,7 +738,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                <FormItem className="mt-4">
                                  <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/60">Or Upload Handwritten Solution (Image)</FormLabel>
                                  <FormControl>
-                                   <div className="h-32">
+                                   <div className="h-24 w-48 max-w-full">
                                      <ImageUpload value={field.value || ''} onChange={field.onChange} className="h-full" />
                                    </div>
                                  </FormControl>
@@ -714,6 +749,45 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       </div>
                     </div>
                   ))}
+                  
+                  {/* Floating Footer Add Actions */}
+                  {fields.length > 5 && (
+                     <div className="flex items-center justify-center gap-4 mt-8 pb-4">
+                       <Button 
+                         type="button" 
+                         variant="outline" 
+                         onClick={() => {
+                           const currentQuestions = form.getValues('questions') || [];
+                           const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
+                           append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
+                         }}
+                         className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                       >
+                         <Plus className="h-4 w-4" /> Add Vector
+                       </Button>
+                       <Button 
+                         type="button" 
+                         variant="outline" 
+                         onClick={() => {
+                           const currentQuestions = form.getValues('questions') || [];
+                           const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
+                           const newQuestions = Array.from({ length: 10 }).map(() => ({ 
+                              type: 'mcq' as const, 
+                              questionText: '', 
+                              options: ['', '', '', ''], 
+                              correctAnswer: '', 
+                              marks: lastMarks, 
+                              explanation: '', 
+                              explanationImageUrl: '' 
+                           }));
+                           append(newQuestions);
+                         }}
+                         className="h-10 px-6 rounded-xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                       >
+                         <Plus className="h-4 w-4" /> Bulk Add (+10)
+                       </Button>
+                     </div>
+                  )}
                 </div>
               </div>
 
