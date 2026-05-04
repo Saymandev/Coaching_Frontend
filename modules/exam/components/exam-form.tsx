@@ -92,24 +92,29 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
 
   const smartBijoyConvert = (text: string) => {
     if (!text) return text;
-    // Protect common physics/math units when they immediately follow a number
-    const unitRegex = /(kg|m3|m\^3|m\/s|ms-1|ms-2|Hz|Pa|cm|mm|km|sec|min|rad|J|N|V|A|C|W|m|s)\b/gi;
-    const parts = text.split(unitRegex);
-    let result = '';
+    // Protect common physics/math units, options, Delta symbols, math variables, and multiplication signs
+    const protectRegex = /(?<=\d\s*)(kg|m3|m\^3|m\/s|ms-1|ms-2|Hz|Pa|cm|mm|km|sec|min|rad|J|N|V|A|C|W|m|s)\b|\b[A-Z]\s*:|∆\s*[A-Za-z0-9]+|\b[A-Za-z]+\d+\b|(?<=\s|^)[A-Z](?=\s|$)|[\(\)]\s*×\s*|\s*×\s*(?=\d)/gm;
     
-    for (let i = 0; i < parts.length; i++) {
-        if (i % 2 === 0) {
-            result += bnAnsiToUnicode(parts[i]);
-        } else {
-            const prevPart = parts[i - 1];
-            if (/\d\s*$/.test(prevPart)) {
-                result += parts[i]; // Keep unit exactly as typed
-            } else {
-                result += bnAnsiToUnicode(parts[i]);
-            }
-        }
-    }
-    return result;
+    const protectedMatches: string[] = [];
+    // We use a special unicode block symbol ␢ to ensure it doesn't collide with user text
+    let protectedText = text.replace(protectRegex, (match) => {
+        protectedMatches.push(match);
+        return `␢${protectedMatches.length - 1}␢`;
+    });
+
+    let converted = bnAnsiToUnicode(protectedText);
+
+    // bnAnsiToUnicode translates english digits (0-9) to bengali digits (০-৯).
+    // Our placeholders like ␢0␢ become ␢০␢. We must translate the digits back to English to find the array index.
+    const bnDigitToEn = (str: string) => str.replace(/[০-৯]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x09E6 + 48));
+
+    // Restore the protected math strings exactly as they were
+    converted = converted.replace(/␢([০-৯]+)␢/g, (match, digits) => {
+        const index = parseInt(bnDigitToEn(digits), 10);
+        return protectedMatches[index] || match;
+    });
+
+    return converted;
   };
 
   const handleConvertBijoyToUnicode = () => {
