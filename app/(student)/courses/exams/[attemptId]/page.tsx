@@ -430,11 +430,12 @@ export default function ExamCockpitPage() {
                                  <div className="flex gap-3">
                                     {q.options?.length > 0 ? q.options.map((option: string, optIdx: number) => {
                                        const label = String.fromCharCode(65 + optIdx);
-                                       const isSelected = answers[q._id] === option;
+                                       const actualOptionValue = option.trim() ? option : label;
+                                       const isSelected = answers[q._id] === actualOptionValue;
                                        return (
                                           <button
                                              key={optIdx}
-                                             onClick={() => handleSelectAnswer(q._id, option)}
+                                             onClick={() => handleSelectAnswer(q._id, actualOptionValue)}
                                              className={cn(
                                                 "h-8 w-8 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[10px] md:text-xs transition-all",
                                                 isSelected ? "bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)] scale-110" : "border-white/10 text-white/20 hover:border-white/30 hover:bg-white/5"
