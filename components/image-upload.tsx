@@ -60,11 +60,11 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
   };
 
   return (
-    <div className={cn("space-y-4 w-full", className)}>
+    <div className={cn("w-full h-full", className)}>
       <div 
         onClick={() => !isUploading && fileInputRef.current?.click()}
         className={cn(
-          "relative group cursor-pointer border-2 border-dashed border-white/5 rounded-[2rem] h-52 flex flex-col items-center justify-center transition-all hover:border-emerald-500/30 hover:bg-emerald-500/[0.02] overflow-hidden bg-white/[0.01]",
+          "relative group cursor-pointer border-2 border-dashed border-white/5 rounded-xl h-full flex flex-col items-center justify-center transition-all hover:border-emerald-500/30 hover:bg-emerald-500/[0.02] overflow-hidden bg-white/[0.01]",
           value && "border-none shadow-2xl shadow-emerald-500/5"
         )}
       >
@@ -79,11 +79,11 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
         {value ? (
           <>
             <img src={value} alt="Upload" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-            <div className="absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-3">
-               <div className="h-14 w-14 rounded-full bg-emerald-500 flex items-center justify-center shadow-2xl shadow-emerald-500/40">
-                  <UploadCloud className="h-7 w-7 text-black" />
+            <div className="absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-1">
+               <div className="h-8 w-8 rounded-full bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/40">
+                  <UploadCloud className="h-4 w-4 text-black" />
                </div>
-               <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white drop-shadow-md">Update Identity Matrix</span>
+               <span className="text-[8px] font-black uppercase tracking-[0.2em] text-white drop-shadow-md">Replace</span>
             </div>
             <button 
               type="button"
@@ -91,29 +91,29 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
                 e.stopPropagation();
                 onChange('');
               }}
-              className="absolute top-4 right-4 h-10 w-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white flex items-center justify-center hover:bg-red-500 hover:border-red-500 transition-all shadow-xl z-20"
+              className="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white flex items-center justify-center hover:bg-red-500 hover:border-red-500 transition-all shadow-xl z-20"
             >
-              <X className="h-5 w-5" />
+              <X className="h-3 w-3" />
             </button>
           </>
         ) : (
-          <div className="flex flex-col items-center gap-4 text-muted-foreground group-hover:text-emerald-500 transition-all duration-500">
+          <div className="flex flex-col items-center gap-1.5 text-muted-foreground group-hover:text-emerald-500 transition-all duration-500">
             {isUploading ? (
               <div className="relative">
                  <div className="absolute inset-0 bg-emerald-500/20 blur-xl animate-pulse rounded-full" />
-                 <Loader2 className="h-12 w-12 animate-spin text-emerald-500 relative" />
+                 <Loader2 className="h-6 w-6 animate-spin text-emerald-500 relative" />
               </div>
             ) : (
-              <div className="h-20 w-20 rounded-[1.5rem] bg-white/[0.03] border border-white/5 flex items-center justify-center mb-1 group-hover:scale-110 group-hover:border-emerald-500/20 transition-all duration-500 shadow-inner">
-                 <ImageIcon className="h-10 w-10 opacity-40 group-hover:opacity-100 transition-opacity" />
+              <div className="h-10 w-10 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center group-hover:scale-110 group-hover:border-emerald-500/20 transition-all duration-500 shadow-inner">
+                 <ImageIcon className="h-5 w-5 opacity-40 group-hover:opacity-100 transition-opacity" />
               </div>
             )}
-            <div className="text-center space-y-1">
-              <p className="text-[11px] font-black uppercase tracking-[0.2em] group-hover:tracking-[0.3em] transition-all">
-                {isUploading ? "Transmitting Signal..." : "Initialize Asset Upload"}
+            <div className="text-center space-y-0.5">
+              <p className="text-[8px] font-black uppercase tracking-[0.15em] group-hover:tracking-[0.2em] transition-all">
+                {isUploading ? "Uploading..." : "Upload"}
               </p>
-              <p className="text-[9px] font-bold opacity-30 uppercase tracking-widest">
-                Support: JPG • PNG • WebP
+              <p className="text-[7px] font-bold opacity-30 uppercase tracking-widest">
+                JPG • PNG • WebP
               </p>
             </div>
           </div>
