@@ -598,8 +598,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         </Button>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                        <div className="md:col-span-3 space-y-4">
+                      <div className={form.watch('examMode') === 'pdf_omr' ? "grid grid-cols-1 gap-4" : "grid grid-cols-1 md:grid-cols-4 gap-6"}>
+                        <div className={form.watch('examMode') === 'pdf_omr' ? "space-y-4" : "md:col-span-3 space-y-4"}>
                           <div className="flex items-center gap-4">
                             <div className="h-8 w-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 text-[10px] font-black">
                               {(index + 1).toString().padStart(2, '0')}
@@ -636,6 +636,29 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                 </div>
                               )}
                             />
+                            {/* Inline Correct Key for PDF OMR mode */}
+                            {form.watch('examMode') === 'pdf_omr' && ['mcq', 'true_false'].includes(form.watch(`questions.${index}.type`)) && (
+                              <FormField
+                                control={form.control}
+                                name={`questions.${index}.correctAnswer`}
+                                render={({ field }) => (
+                                  <div className="flex items-center gap-2 ml-auto">
+                                    <span className="text-[9px] font-black uppercase tracking-tighter text-emerald-500/60">Key:</span>
+                                    <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                                      <SelectTrigger className="bg-black/60 border-white/10 h-8 w-20 text-[9px] font-black">
+                                        <SelectValue placeholder="..." />
+                                      </SelectTrigger>
+                                      <SelectContent className="bg-black border-white/10">
+                                        <SelectItem value="A" className="text-xs">A</SelectItem>
+                                        <SelectItem value="B" className="text-xs">B</SelectItem>
+                                        <SelectItem value="C" className="text-xs">C</SelectItem>
+                                        <SelectItem value="D" className="text-xs">D</SelectItem>
+                                      </SelectContent>
+                                    </Select>
+                                  </div>
+                                )}
+                              />
+                            )}
                           </div>
 
                            {form.watch('examMode') !== 'pdf_omr' && (
@@ -683,6 +706,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                            )}
                         </div>
 
+                        {/* Right side panel — only in traditional mode */}
+                        {form.watch('examMode') !== 'pdf_omr' && (
                         <div className="space-y-4">
                            {['mcq', 'true_false'].includes(form.watch(`questions.${index}.type`)) ? (
                              <FormField
@@ -738,7 +763,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                <FormItem className="mt-4">
                                  <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/60">Or Upload Handwritten Solution (Image)</FormLabel>
                                  <FormControl>
-                                   <div className="h-24 w-48 max-w-full">
+                                   <div className="h-20 w-40 max-w-full">
                                      <ImageUpload value={field.value || ''} onChange={field.onChange} className="h-full" />
                                    </div>
                                  </FormControl>
@@ -746,6 +771,43 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                              )}
                            />
                         </div>
+                        )}
+
+                        {/* Collapsible explanation section for PDF OMR mode */}
+                        {form.watch('examMode') === 'pdf_omr' && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2 pt-3 border-t border-white/5">
+                            <FormField
+                              control={form.control}
+                              name={`questions.${index}.explanation`}
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel className="text-[9px] uppercase font-black tracking-widest text-blue-500/50">Explanation (Optional)</FormLabel>
+                                  <FormControl>
+                                    <Textarea 
+                                       placeholder="Solution logic..." 
+                                       className="bg-black border-white/5 text-xs min-h-[50px] focus:border-blue-500/50" 
+                                       {...field} 
+                                    />
+                                  </FormControl>
+                                </FormItem>
+                              )}
+                            />
+                            <FormField
+                              control={form.control}
+                              name={`questions.${index}.explanationImageUrl`}
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel className="text-[9px] uppercase font-black tracking-widest text-blue-500/50">Solution Image (Optional)</FormLabel>
+                                  <FormControl>
+                                    <div className="h-16 w-32">
+                                      <ImageUpload value={field.value || ''} onChange={field.onChange} className="h-full" />
+                                    </div>
+                                  </FormControl>
+                                </FormItem>
+                              )}
+                            />
+                          </div>
+                        )}
                       </div>
                     </div>
                   ))}
