@@ -225,13 +225,20 @@ export default function ExamResultPage() {
                        </div>
                     </div>
 
-                    {examQuestion?.explanation && (
+                    {(examQuestion?.explanation || examQuestion?.explanationImageUrl) && (
                        <div className="mt-4 p-4 rounded-2xl bg-blue-500/5 border border-blue-500/10 text-left">
                           <div className="flex items-center gap-2 mb-2">
                              <Zap className="h-3 w-3 text-blue-500" />
                              <span className="text-[9px] font-black uppercase tracking-widest text-blue-500">Official Explanation</span>
                           </div>
-                          <p className="text-xs font-bold text-white/70 whitespace-pre-wrap">{examQuestion.explanation}</p>
+                          {examQuestion?.explanation && (
+                            <p className="text-xs font-bold text-white/70 whitespace-pre-wrap">{examQuestion.explanation}</p>
+                          )}
+                          {examQuestion?.explanationImageUrl && (
+                            <div className="mt-3 rounded-xl overflow-hidden border border-blue-500/20 max-w-2xl bg-white">
+                               <img src={examQuestion.explanationImageUrl} alt="Handwritten Explanation" className="w-full h-auto object-contain" />
+                            </div>
+                          )}
                        </div>
                     )}
                  </div>

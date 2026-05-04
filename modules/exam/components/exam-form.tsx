@@ -47,6 +47,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { PdfUpload } from '@/components/pdf-upload';
+import { ImageUpload } from '@/components/image-upload';
 
 interface ExamFormProps {
   open: boolean;
@@ -109,7 +110,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       chapters: [],
       examMode: 'traditional',
       pdfUrl: '',
-      questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5, explanation: '' }],
+      questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5, explanation: '', explanationImageUrl: '' }],
     },
   });
 
@@ -140,7 +141,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         chapters: initialData.chapters || [],
         examMode: initialData.examMode || 'traditional',
         pdfUrl: initialData.pdfUrl || '',
-        questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '' })),
+        questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '', explanationImageUrl: q.explanationImageUrl || '' })),
       });
     } else if (open) {
       form.reset({
@@ -163,7 +164,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         chapters: [],
         examMode: 'traditional',
         pdfUrl: '',
-        questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5, explanation: '' }],
+        questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5, explanation: '', explanationImageUrl: '' }],
       });
     }
   }, [initialData, form, open]);
@@ -542,7 +543,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       onClick={() => {
                         const currentQuestions = form.getValues('questions') || [];
                         const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
-                        append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '' });
+                        append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
                       }}
                       className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                     >
@@ -683,13 +684,28 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                              name={`questions.${index}.explanation`}
                              render={({ field }) => (
                                <FormItem className="mt-4">
-                                 <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/60">Official Logic / Explanation</FormLabel>
+                                 <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/60">Official Logic / Explanation (Text)</FormLabel>
                                  <FormControl>
                                    <Textarea 
                                       placeholder="Provide step-by-step mathematical or logical solution for post-exam review..." 
                                       className="bg-black border-white/5 text-xs min-h-[80px] focus:border-blue-500/50" 
                                       {...field} 
                                    />
+                                 </FormControl>
+                               </FormItem>
+                             )}
+                           />
+                           
+                           <FormField
+                             control={form.control}
+                             name={`questions.${index}.explanationImageUrl`}
+                             render={({ field }) => (
+                               <FormItem className="mt-4">
+                                 <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/60">Or Upload Handwritten Solution (Image)</FormLabel>
+                                 <FormControl>
+                                   <div className="h-32">
+                                     <ImageUpload value={field.value || ''} onChange={field.onChange} className="h-full" />
+                                   </div>
                                  </FormControl>
                                </FormItem>
                              )}
