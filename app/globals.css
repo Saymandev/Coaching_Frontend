@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans), var(--font-noto-bengali), "Noto Sans Bengali", "Kalpurush", sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -231,4 +231,27 @@
     border: none !important;
     min-height: auto !important;
   }
+}
+
+/* ========== Bangla / Bengali Script Safety ========== */
+/* Force proper Bengali font rendering in all form inputs and textareas.
+   Bengali conjunct characters (যুক্তবর্ণ) break under text-transform: uppercase 
+   and wide letter-spacing. These overrides ensure Bangla text renders correctly. */
+
+[data-slot="input"],
+[data-slot="textarea"],
+input[type="text"],
+textarea {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-feature-settings: "liga" 1, "calt" 1;
+  line-height: 1.6;
+}
+
+/* Ensure Bangla text in exam display areas (options, questions, explanations) is not corrupted */
+.bangla-safe,
+.bangla-safe * {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-feature-settings: "liga" 1, "calt" 1;
 }

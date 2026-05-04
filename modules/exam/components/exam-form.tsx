@@ -694,7 +694,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                            <Input 
                                              {...field} 
                                              placeholder={`Option ${optIndex + 1}...`}
-                                             className="pl-8 bg-black/40 h-10 text-xs border-white/5" 
+                                             className="pl-8 bg-black/40 h-10 text-sm border-white/5" 
                                            />
                                          </div>
                                        )}
@@ -748,7 +748,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                  <FormControl>
                                    <Textarea 
                                       placeholder="Provide step-by-step mathematical or logical solution for post-exam review..." 
-                                      className="bg-black border-white/5 text-xs min-h-[80px] focus:border-blue-500/50" 
+                                      className="bg-black border-white/5 text-sm min-h-[80px] focus:border-blue-500/50" 
                                       {...field} 
                                    />
                                  </FormControl>
@@ -785,7 +785,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                   <FormControl>
                                     <Textarea 
                                        placeholder="Solution logic..." 
-                                       className="bg-black border-white/5 text-xs min-h-[50px] focus:border-blue-500/50" 
+                                       className="bg-black border-white/5 text-sm min-h-[50px] focus:border-blue-500/50" 
                                        {...field} 
                                     />
                                   </FormControl>

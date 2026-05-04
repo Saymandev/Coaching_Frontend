@@ -557,7 +557,7 @@ export default function ExamCockpitPage() {
                                {currentQuestion?.marks} Marks Point
                             </Badge>
                          </div>
-                         <h2 className="text-xl xs:text-2xl md:text-4xl font-black uppercase italic tracking-tighter text-white leading-tight underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
+                         <h2 className="text-xl xs:text-2xl md:text-4xl font-black tracking-tight text-white leading-relaxed underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
                             {currentQuestion?.questionText}
                          </h2>
                       </div>
@@ -585,7 +585,7 @@ export default function ExamCockpitPage() {
                                    {String.fromCharCode(65 + idx)}
                                 </div>
                                 <span className={cn(
-                                   "text-xs md:text-sm font-bold uppercase tracking-wider md:tracking-widest transition-all",
+                                   "text-sm md:text-base font-semibold transition-all leading-relaxed",
                                    answers[currentQuestion._id] === option ? "text-white" : "text-white/60 group-hover:text-white/80"
                                 )}>
                                    {option}
