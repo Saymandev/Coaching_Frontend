@@ -428,11 +428,11 @@ export default function ExamCockpitPage() {
 
                {/* PDF Viewer — always visible on desktop, toggle on mobile */}
                <div className={cn(
-                  "flex-1 overflow-hidden relative border-r border-white/5 bg-white/5 flex flex-col",
+                  "flex-1 overflow-y-auto relative border-r border-white/5 bg-white/5 flex flex-col custom-scrollbar",
                   mobileOmrTab !== 'pdf' ? "hidden md:flex" : "flex"
                )}>
                   {attempt.exam.pdfUrl ? (
-                     <iframe src={`${attempt.exam.pdfUrl}#toolbar=0`} className="w-full h-full border-none flex-1" title="Exam Paper" />
+                     <iframe src={`${attempt.exam.pdfUrl}#toolbar=0`} className="w-full h-full border-none flex-1 min-h-[100vh] md:min-h-0" title="Exam Paper" />
                   ) : (
                      <div className="w-full h-full flex flex-col items-center justify-center text-white/20 space-y-4 flex-1">
                         <Binary className="h-12 w-12 opacity-50" />
