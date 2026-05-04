@@ -90,24 +90,46 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
     }
   };
 
+  const smartBijoyConvert = (text: string) => {
+    if (!text) return text;
+    // Protect common physics/math units when they immediately follow a number
+    const unitRegex = /(kg|m3|m\^3|m\/s|ms-1|ms-2|Hz|Pa|cm|mm|km|sec|min|rad|J|N|V|A|C|W|m|s)\b/gi;
+    const parts = text.split(unitRegex);
+    let result = '';
+    
+    for (let i = 0; i < parts.length; i++) {
+        if (i % 2 === 0) {
+            result += bnAnsiToUnicode(parts[i]);
+        } else {
+            const prevPart = parts[i - 1];
+            if (/\d\s*$/.test(prevPart)) {
+                result += parts[i]; // Keep unit exactly as typed
+            } else {
+                result += bnAnsiToUnicode(parts[i]);
+            }
+        }
+    }
+    return result;
+  };
+
   const handleConvertBijoyToUnicode = () => {
     const currentQuestions = form.getValues('questions') || [];
     const newQuestions = currentQuestions.map(q => ({
       ...q,
-      questionText: q.questionText ? bnAnsiToUnicode(q.questionText) : '',
-      options: q.options ? q.options.map(opt => opt ? bnAnsiToUnicode(opt) : '') : [],
-      explanation: q.explanation ? bnAnsiToUnicode(q.explanation) : '',
+      questionText: q.questionText ? smartBijoyConvert(q.questionText) : '',
+      options: q.options ? q.options.map(opt => opt ? smartBijoyConvert(opt) : '') : [],
+      explanation: q.explanation ? smartBijoyConvert(q.explanation) : '',
     }));
     
     const currentTitle = form.getValues('title');
-    if (currentTitle) form.setValue('title', bnAnsiToUnicode(currentTitle));
+    if (currentTitle) form.setValue('title', smartBijoyConvert(currentTitle));
     const currentSubject = form.getValues('subject');
-    if (currentSubject) form.setValue('subject', bnAnsiToUnicode(currentSubject));
+    if (currentSubject) form.setValue('subject', smartBijoyConvert(currentSubject));
     const currentPaper = form.getValues('paper');
-    if (currentPaper) form.setValue('paper', bnAnsiToUnicode(currentPaper));
+    if (currentPaper) form.setValue('paper', smartBijoyConvert(currentPaper));
     const currentChapters = form.getValues('chapters');
     if (currentChapters && currentChapters.length > 0) {
-       form.setValue('chapters', currentChapters.map((c: string) => bnAnsiToUnicode(c)));
+       form.setValue('chapters', currentChapters.map((c: string) => smartBijoyConvert(c)));
     }
     
     form.setValue('questions', newQuestions);
