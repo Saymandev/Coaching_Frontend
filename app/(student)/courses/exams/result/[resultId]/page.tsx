@@ -197,27 +197,46 @@ export default function ExamResultPage() {
             </div>
 
             <div className="grid gap-4">
-               {result.answers.map((answer: any, idx: number) => (
-                 <div key={idx} className="flex items-center justify-between p-6 rounded-3xl bg-white/[0.02] border border-white/5 group hover:bg-white/[0.04] transition-all">
-                    <div className="flex items-center gap-6">
-                       <div className={cn(
-                          "h-10 w-10 rounded-2xl flex items-center justify-center font-black text-[10px]",
-                          answer.isCorrect ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
-                       )}>
-                          {answer.isCorrect ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
+               {result.answers.map((answer: any, idx: number) => {
+                 const examQuestion = result.exam?.questions?.find((q: any) => q._id === answer.questionId);
+                 
+                 return (
+                 <div key={idx} className="flex flex-col p-6 rounded-3xl bg-white/[0.02] border border-white/5 group hover:bg-white/[0.04] transition-all space-y-4">
+                    <div className="flex items-center justify-between">
+                       <div className="flex items-center gap-6">
+                          <div className={cn(
+                             "h-10 w-10 rounded-2xl flex items-center justify-center font-black text-[10px] shrink-0",
+                             answer.isCorrect ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                          )}>
+                             {answer.isCorrect ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
+                          </div>
+                          <div className="space-y-1 min-w-0">
+                             <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground/40 block">Question Module {idx + 1}</span>
+                             <span className="text-xs font-black uppercase tracking-tight text-white/80">Result: {answer.isCorrect ? "Validated" : "Corrupted"}</span>
+                             {!answer.isCorrect && answer.studentAnswer && (
+                                <span className="text-[10px] font-bold text-red-400 block mt-1">Your Answer: {answer.studentAnswer}</span>
+                             )}
+                          </div>
                        </div>
-                       <div className="space-y-1">
-                          <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground/40 block">Question Module {idx + 1}</span>
-                          <span className="text-xs font-black uppercase tracking-tight text-white/80">Result: {answer.isCorrect ? "Validated" : "Corrupted"}</span>
+                       
+                       <div className="text-right shrink-0">
+                          <span className="text-lg font-black italic">{answer.marksObtained}</span>
+                          <span className="text-[9px] font-black text-muted-foreground/30 uppercase ml-2">Points</span>
                        </div>
                     </div>
-                    
-                    <div className="text-right">
-                       <span className="text-lg font-black italic">{answer.marksObtained}</span>
-                       <span className="text-[9px] font-black text-muted-foreground/30 uppercase ml-2">Points</span>
-                    </div>
+
+                    {examQuestion?.explanation && (
+                       <div className="mt-4 p-4 rounded-2xl bg-blue-500/5 border border-blue-500/10 text-left">
+                          <div className="flex items-center gap-2 mb-2">
+                             <Zap className="h-3 w-3 text-blue-500" />
+                             <span className="text-[9px] font-black uppercase tracking-widest text-blue-500">Official Explanation</span>
+                          </div>
+                          <p className="text-xs font-bold text-white/70 whitespace-pre-wrap">{examQuestion.explanation}</p>
+                       </div>
+                    )}
                  </div>
-               ))}
+                 );
+               })}
             </div>
          </div>
 
