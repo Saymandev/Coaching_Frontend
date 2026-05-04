@@ -88,7 +88,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
   };
 
   const form = useForm<ExamFormData>({
-    resolver: zodResolver(examSchema),
+    resolver: zodResolver(examSchema) as any,
     defaultValues: {
       title: '',
       course: '',
