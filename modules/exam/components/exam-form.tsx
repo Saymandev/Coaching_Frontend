@@ -42,10 +42,11 @@ import {
   HelpCircle,
   Hash,
   Clock,
-  Layout,
   FileQuestion,
-  Zap
+  Zap,
+  BookOpen
 } from 'lucide-react';
+import { PdfUpload } from '@/components/pdf-upload';
 
 interface ExamFormProps {
   open: boolean;
@@ -106,7 +107,9 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       subject: '',
       paper: '',
       chapters: [],
-      questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5 }],
+      examMode: 'traditional',
+      pdfUrl: '',
+      questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5, explanation: '' }],
     },
   });
 
@@ -135,7 +138,9 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         subject: initialData.subject || '',
         paper: initialData.paper || '',
         chapters: initialData.chapters || [],
-        questions: initialData.questions,
+        examMode: initialData.examMode || 'traditional',
+        pdfUrl: initialData.pdfUrl || '',
+        questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '' })),
       });
     } else if (open) {
       form.reset({
@@ -156,7 +161,9 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         subject: '',
         paper: '',
         chapters: [],
-        questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5 }],
+        examMode: 'traditional',
+        pdfUrl: '',
+        questions: [{ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: 5, explanation: '' }],
       });
     }
   }, [initialData, form, open]);
@@ -275,10 +282,28 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-black/20 border border-white/5">
                       <FormField
                         control={form.control}
+                        name="examMode"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-emerald-500/80">Exam Format</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value}>
+                              <SelectTrigger className="bg-black/40 h-10 border-emerald-500/20">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent className="bg-black border-white/10">
+                                <SelectItem value="traditional" className="text-[10px] font-black uppercase">Traditional (Text/UI)</SelectItem>
+                                <SelectItem value="pdf_omr" className="text-[10px] font-black uppercase text-emerald-500">PDF + Digital OMR</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
                         name="isPracticeMode"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Exam Mode</FormLabel>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Evaluation Type</FormLabel>
                             <Select onValueChange={(v) => field.onChange(v === 'true')} value={field.value ? 'true' : 'false'}>
                               <SelectTrigger className="bg-black/40 h-10">
                                 <SelectValue />
@@ -462,6 +487,30 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       />
                    </div>
 
+              {form.watch('examMode') === 'pdf_omr' && (
+                 <div className="p-6 rounded-3xl bg-emerald-500/[0.02] border border-emerald-500/10 space-y-4">
+                    <div className="flex items-center gap-3">
+                       <BookOpen className="h-5 w-5 text-emerald-500" />
+                       <div>
+                          <h4 className="text-sm font-black uppercase tracking-widest text-emerald-500">Question Paper PDF</h4>
+                          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Attach the high-resolution PDF paper for the OMR interface.</p>
+                       </div>
+                    </div>
+                    <FormField
+                      control={form.control}
+                      name="pdfUrl"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <PdfUpload value={field.value || ''} onChange={field.onChange} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                 </div>
+              )}
+
               {/* Question Matrix Sector */}
               <div className="space-y-6">
                 <div className="flex justify-between items-end border-b border-white/5 pb-4">
@@ -493,7 +542,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       onClick={() => {
                         const currentQuestions = form.getValues('questions') || [];
                         const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
-                        append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks });
+                        append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '' });
                       }}
                       className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                     >
@@ -557,21 +606,21 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                             />
                           </div>
 
-                          <FormField
-                            control={form.control}
-                            name={`questions.${index}.questionText`}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <Textarea 
-                                    placeholder="Enter evaluative question text..." 
-                                    className="bg-black min-h-[80px]" 
-                                    {...field} 
-                                  />
-                                </FormControl>
-                              </FormItem>
-                            )}
-                          />
+                            <FormField
+                              control={form.control}
+                              name={`questions.${index}.questionText`}
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormControl>
+                                    <Textarea 
+                                      placeholder={form.watch('examMode') === 'pdf_omr' ? "(Optional) Question text is not required in PDF Mode..." : "Enter evaluative question text..."} 
+                                      className="bg-black min-h-[80px]" 
+                                      {...field} 
+                                    />
+                                  </FormControl>
+                                </FormItem>
+                              )}
+                            />
 
                           {form.watch(`questions.${index}.type`) === 'mcq' && (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
@@ -628,6 +677,23 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                </div>
                              </div>
                            )}
+                           
+                           <FormField
+                             control={form.control}
+                             name={`questions.${index}.explanation`}
+                             render={({ field }) => (
+                               <FormItem className="mt-4">
+                                 <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/60">Official Logic / Explanation</FormLabel>
+                                 <FormControl>
+                                   <Textarea 
+                                      placeholder="Provide step-by-step mathematical or logical solution for post-exam review..." 
+                                      className="bg-black border-white/5 text-xs min-h-[80px] focus:border-blue-500/50" 
+                                      {...field} 
+                                   />
+                                 </FormControl>
+                               </FormItem>
+                             )}
+                           />
                         </div>
                       </div>
                     </div>

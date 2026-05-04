@@ -3,10 +3,11 @@ import * as z from "zod";
 export const questionSchema = z.object({
   id: z.string().optional(),
   type: z.union([z.literal('mcq'), z.literal('short_answer'), z.literal('essay'), z.literal('true_false')]),
-  questionText: z.string().min(5, "Question text must be substantive"),
+  questionText: z.string().optional().default(''),
   options: z.array(z.string()).optional(),
   correctAnswer: z.string().optional(),
   marks: z.number().min(1, "Marks must be at least 1"),
+  explanation: z.string().optional(),
 });
 
 export const examSchema = z.object({
@@ -23,6 +24,8 @@ export const examSchema = z.object({
     z.literal('ongoing'),
     z.literal('completed')
   ]),
+  examMode: z.union([z.literal('traditional'), z.literal('pdf_omr')]).optional().default('traditional'),
+  pdfUrl: z.string().optional(),
   negativeMarking: z.boolean(),
   negativeMarkPerQuestion: z.number(),
   isPracticeMode: z.boolean(),
@@ -66,6 +69,8 @@ export interface Exam {
   subject?: string;
   paper?: string;
   chapters?: string[];
+  examMode?: 'traditional' | 'pdf_omr';
+  pdfUrl?: string;
   isDeleted: boolean;
   createdAt: string;
   updatedAt: string;
