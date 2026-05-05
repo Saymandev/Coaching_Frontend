@@ -739,6 +739,21 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                  )}
                                />
 
+                               <FormField
+                                 control={form.control}
+                                 name={`questions.${index}.questionImageUrl`}
+                                 render={({ field }) => (
+                                   <FormItem className="mt-2">
+                                     <FormLabel className="text-[10px] uppercase font-black tracking-widest text-emerald-500/60">Question Image (Optional)</FormLabel>
+                                     <FormControl>
+                                       <div className="h-20 w-40 max-w-full">
+                                         <ImageUpload value={field.value || ''} onChange={field.onChange} className="h-full" />
+                                       </div>
+                                     </FormControl>
+                                   </FormItem>
+                                 )}
+                               />
+
                                {form.watch(`questions.${index}.type`) === 'mcq' && (
                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                                    {[0, 1, 2, 3].map((optIndex) => (

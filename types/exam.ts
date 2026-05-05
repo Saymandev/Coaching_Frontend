@@ -9,6 +9,7 @@ export const questionSchema = z.object({
   marks: z.number().min(1, "Marks must be at least 1"),
   explanation: z.string().optional(),
   explanationImageUrl: z.string().optional(),
+  questionImageUrl: z.string().optional(),
 });
 
 export const examSchema = z.object({

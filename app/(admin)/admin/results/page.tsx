@@ -334,6 +334,11 @@ export default function ResultsPage() {
                     <div className="text-sm font-bold text-white/80 leading-relaxed">
                         {question?.questionText || `Question #${index + 1}`}
                     </div>
+                    {question?.questionImageUrl && (
+                        <div className="mt-2 rounded-xl overflow-hidden border border-white/10 max-w-[200px] bg-black/50 p-2">
+                           <img src={question.questionImageUrl} alt="Question" className="w-full h-auto object-contain" />
+                        </div>
+                    )}
                     {question?.options && question.options.length > 0 && (
                       <div className="grid grid-cols-2 gap-2">
                         {question.options.map((opt: string, oi: number) => {

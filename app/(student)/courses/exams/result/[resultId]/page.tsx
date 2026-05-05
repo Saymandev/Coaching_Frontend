@@ -254,6 +254,15 @@ export default function ExamResultPage() {
                                    <MathRenderer content={examQuestion.questionText} />
                                 </p>
                              )}
+                             {examQuestion?.questionImageUrl && (
+                                <div className="mt-2 mb-4 rounded-xl overflow-hidden bg-black/50 p-2 border border-white/10">
+                                   <img 
+                                      src={examQuestion.questionImageUrl} 
+                                      alt="Question Illustration" 
+                                      className="max-w-full max-h-[250px] object-contain mx-auto"
+                                   />
+                                </div>
+                             )}
                              <div className="flex items-center gap-3 mt-1">
                                 <Badge variant="outline" className={cn("text-[8px] font-black uppercase tracking-widest border-none h-5 px-2", statusBadge)}>
                                    {statusText}
