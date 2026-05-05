@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { MathRenderer } from '@/components/ui/math-renderer';
 
 export default function ExamResultPage() {
   const { resultId } = useParams();
@@ -250,7 +251,7 @@ export default function ExamResultPage() {
                              {/* Question Text */}
                              {examQuestion?.questionText && (
                                 <p className="text-sm md:text-base font-semibold text-white/90 leading-relaxed mb-1">
-                                   {examQuestion.questionText}
+                                   <MathRenderer content={examQuestion.questionText} />
                                 </p>
                              )}
                              <div className="flex items-center gap-3 mt-1">
@@ -304,7 +305,9 @@ export default function ExamResultPage() {
                                    <div className={cn("h-7 w-7 rounded-full border-2 flex items-center justify-center text-[10px] font-black shrink-0", labelStyle)}>
                                       {optionLabel}
                                    </div>
-                                   <span className="text-sm font-medium leading-relaxed flex-1 break-words">{option}</span>
+                                   <span className="text-sm font-medium leading-relaxed flex-1 break-words">
+                                      <MathRenderer content={option} />
+                                   </span>
                                    {iconEl}
                                    {isStudentPick && (
                                       <span className="text-[8px] font-black uppercase tracking-widest text-white/30 shrink-0 hidden sm:inline-block">Your Pick</span>
@@ -341,7 +344,9 @@ export default function ExamResultPage() {
                              <span className="text-[9px] font-black uppercase tracking-widest text-blue-500">Solution</span>
                           </div>
                           {examQuestion?.explanation && (
-                            <p className="text-sm font-medium text-white/70 whitespace-pre-wrap leading-relaxed">{examQuestion.explanation}</p>
+                            <p className="text-sm font-medium text-white/70 whitespace-pre-wrap leading-relaxed">
+                               <MathRenderer content={examQuestion.explanation} />
+                            </p>
                           )}
                           {examQuestion?.explanationImageUrl && (
                             <div className="mt-3 rounded-xl overflow-hidden border border-blue-500/20 max-w-2xl bg-white">

@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { MathRenderer } from '@/components/ui/math-renderer';
 
 export default function ExamCockpitPage() {
   const { attemptId } = useParams();
@@ -558,7 +559,7 @@ export default function ExamCockpitPage() {
                             </Badge>
                          </div>
                          <h2 className="text-xl xs:text-2xl md:text-4xl font-black tracking-tight text-white leading-relaxed underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
-                            {currentQuestion?.questionText}
+                            <MathRenderer content={currentQuestion?.questionText || ''} />
                          </h2>
                       </div>
 
@@ -588,7 +589,7 @@ export default function ExamCockpitPage() {
                                    "text-sm md:text-base font-semibold transition-all leading-relaxed",
                                    answers[currentQuestion._id] === option ? "text-white" : "text-white/60 group-hover:text-white/80"
                                 )}>
-                                   {option}
+                                    <MathRenderer content={option} />
                                 </span>
                              </div>
                              {answers[currentQuestion._id] === option && (
