@@ -225,7 +225,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         }}>
 
           {/* ============================================================
-              TOP ROW: [Logo + Student Info] (left, fixed)  |  [Roll No | SET | QR] (right, horizontal)
+              TOP ROW: Logo (fixed) | Student Info (flex:1) | Roll+SET+QR (fixed)
               ============================================================ */}
           <div style={{
             display: 'flex',
@@ -234,103 +234,87 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
             gap: '2mm',
           }}>
 
-            {/* --- LEFT BLOCK: Logo + Student Info — fixed narrow width --- */}
+            {/* --- LOGO BLOCK: fixed narrow --- */}
             <div style={{
-              width: '58mm',
+              width: '45mm',
               flexShrink: 0,
               display: 'flex',
-              flexDirection: 'column',
-              gap: '1.5mm',
+              alignItems: 'center',
+              gap: '2mm',
             }}>
-              {/* Logo Row */}
+              {/* Logo circle */}
               <div style={{
+                width: '13mm',
+                height: '13mm',
+                borderRadius: '50%',
+                border: '2px solid #c0392b',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '2mm',
+                justifyContent: 'center',
+                flexShrink: 0,
               }}>
-                {/* Logo circle */}
-                <div style={{
-                  width: '13mm',
-                  height: '13mm',
-                  borderRadius: '50%',
-                  border: '2px solid #c0392b',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}>
-                  <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
-                    <path d="M20 5L5 15L20 25L35 15Z" fill="#c0392b" opacity="0.85"/>
-                    <path d="M9 17V29L20 35L31 29V17" stroke="#c0392b" strokeWidth="2" fill="none"/>
-                    <rect x="19" y="14" width="2" height="12" fill="#c0392b"/>
-                    <circle cx="20" cy="12" r="2.5" fill="#c0392b"/>
-                  </svg>
-                </div>
-                {/* Brand text */}
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{
-                    fontSize: '16pt',
-                    fontWeight: 900,
-                    color: '#c0392b',
-                    lineHeight: 1,
-                  }}>
-                    জাহিদ
-                  </span>
-                  <span style={{
-                    fontSize: '6.5pt',
-                    fontWeight: 700,
-                    color: '#c0392b',
-                    lineHeight: 1.2,
-                    letterSpacing: '0.03em',
-                  }}>
-                    এ্যাডমিশন কেয়ার
-                  </span>
-                </div>
+                <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+                  <path d="M20 5L5 15L20 25L35 15Z" fill="#c0392b" opacity="0.85"/>
+                  <path d="M9 17V29L20 35L31 29V17" stroke="#c0392b" strokeWidth="2" fill="none"/>
+                  <rect x="19" y="14" width="2" height="12" fill="#c0392b"/>
+                  <circle cx="20" cy="12" r="2.5" fill="#c0392b"/>
+                </svg>
               </div>
-
-              {/* Student Info Fields (compact, below logo) */}
-              <div style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.6mm',
-              }}>
-                {[
-                  { label: 'Name:', key: 'name' },
-                  { label: 'Batch Name:', key: 'batch' },
-                  { label: 'Exam Name:', key: 'exam' },
-                  { label: 'Exam Date:', key: 'date' },
-                ].map((field, idx) => (
-                  <div 
-                    key={field.key}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      backgroundColor: idx === 3 ? '#f8bbd0' : '#fce4ec',
-                      padding: '0.3mm 2mm',
-                      borderRadius: '0.5mm',
-                      height: '4mm',
-                    }}
-                  >
-                    <span style={{ 
-                      fontSize: '6pt', 
-                      fontWeight: 900,
-                      color: '#c0392b',
-                      width: '18mm',
-                      flexShrink: 0,
-                    }}>
-                      {field.label}
-                    </span>
-                    <div style={{
-                      flex: 1,
-                      borderBottom: '1px solid rgba(192,57,43,0.4)',
-                      height: '100%',
-                    }} />
-                  </div>
-                ))}
+              {/* Brand text */}
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <span style={{ fontSize: '16pt', fontWeight: 900, color: '#c0392b', lineHeight: 1 }}>
+                  জাহিদ
+                </span>
+                <span style={{ fontSize: '6.5pt', fontWeight: 700, color: '#c0392b', lineHeight: 1.2, letterSpacing: '0.03em' }}>
+                  এ্যাডমিশন কেয়ার
+                </span>
               </div>
             </div>
 
-            {/* --- RIGHT BLOCK: Roll Number | SET | QR — horizontal, fixed width --- */}
+            {/* --- STUDENT INFO: stretches to fill middle --- */}
+            <div style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.8mm',
+              paddingTop: '1mm',
+            }}>
+              {[
+                { label: 'Name:', key: 'name' },
+                { label: 'Batch Name:', key: 'batch' },
+                { label: 'Exam Name:', key: 'exam' },
+                { label: 'Exam Date:', key: 'date' },
+              ].map((field, idx) => (
+                <div
+                  key={field.key}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    backgroundColor: idx === 3 ? '#f8bbd0' : '#fce4ec',
+                    padding: '0.3mm 2mm',
+                    borderRadius: '0.5mm',
+                    height: '4mm',
+                  }}
+                >
+                  <span style={{
+                    fontSize: '6pt',
+                    fontWeight: 900,
+                    color: '#c0392b',
+                    width: '18mm',
+                    flexShrink: 0,
+                  }}>
+                    {field.label}
+                  </span>
+                  <div style={{
+                    flex: 1,
+                    borderBottom: '1px solid rgba(192,57,43,0.4)',
+                    height: '100%',
+                  }} />
+                </div>
+              ))}
+            </div>
+
+            {/* --- RIGHT BLOCK: Roll Number | SET | QR — fixed, never shrinks --- */}
             <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.3mm' }}>
               {/* Roll Number Label */}
               <span style={{ fontSize: '5.5pt', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', alignSelf: 'flex-end', marginBottom: '0.3mm', paddingRight: '2mm' }}>
