@@ -226,107 +226,112 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         }}>
 
           {/* ============================================================
-              TOP ROW: Logo (left) | Student Info (center) | Roll Number + QR+SET (right)
+              TOP ROW: [Logo + Student Info] (left)  |  [Roll Number + QR + SET] (right)
               ============================================================ */}
           <div style={{
             display: 'flex',
             alignItems: 'flex-start',
-            marginBottom: '1.5mm',
-            gap: '2mm',
+            marginBottom: '1mm',
+            gap: '3mm',
           }}>
 
-            {/* --- LEFT: Logo & Branding --- */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '2mm',
-              flexShrink: 0,
-            }}>
-              {/* Logo circle */}
-              <div style={{
-                width: '15mm',
-                height: '15mm',
-                borderRadius: '50%',
-                border: '2px solid #c0392b',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}>
-                <svg viewBox="0 0 40 40" width="26" height="26" fill="none">
-                  <path d="M20 5L5 15L20 25L35 15Z" fill="#c0392b" opacity="0.85"/>
-                  <path d="M9 17V29L20 35L31 29V17" stroke="#c0392b" strokeWidth="2" fill="none"/>
-                  <rect x="19" y="14" width="2" height="12" fill="#c0392b"/>
-                  <circle cx="20" cy="12" r="2.5" fill="#c0392b"/>
-                </svg>
-              </div>
-              {/* Brand text */}
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{
-                  fontSize: '18pt',
-                  fontWeight: 900,
-                  color: '#c0392b',
-                  lineHeight: 1.05,
-                }}>
-                  জাহিদ
-                </span>
-                <span style={{
-                  fontSize: '7pt',
-                  fontWeight: 700,
-                  color: '#c0392b',
-                  lineHeight: 1.2,
-                  letterSpacing: '0.03em',
-                }}>
-                  এ্যাডমিশন কেয়ার
-                </span>
-              </div>
-            </div>
-
-            {/* --- CENTER: Student Info Fields (pink, compact) --- */}
+            {/* --- LEFT BLOCK: Logo on top, Student Info below --- */}
             <div style={{
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
-              gap: '0.8mm',
-              paddingTop: '0.5mm',
+              gap: '1.5mm',
             }}>
-              {[
-                { label: 'NAME:', key: 'name' },
-                { label: 'BATCH NAME:', key: 'batch' },
-                { label: 'EXAM NAME:', key: 'exam' },
-                { label: 'EXAM DATE:', key: 'date' },
-              ].map((field, idx) => (
-                <div 
-                  key={field.key}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    backgroundColor: idx === 3 ? '#f8bbd0' : '#fce4ec',
-                    padding: '0.5mm 2mm',
-                    borderRadius: '0.5mm',
-                    height: '4mm',
-                  }}
-                >
-                  <span style={{ 
-                    fontSize: '6pt', 
+              {/* Logo Row */}
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2mm',
+              }}>
+                {/* Logo circle */}
+                <div style={{
+                  width: '13mm',
+                  height: '13mm',
+                  borderRadius: '50%',
+                  border: '2px solid #c0392b',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}>
+                  <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+                    <path d="M20 5L5 15L20 25L35 15Z" fill="#c0392b" opacity="0.85"/>
+                    <path d="M9 17V29L20 35L31 29V17" stroke="#c0392b" strokeWidth="2" fill="none"/>
+                    <rect x="19" y="14" width="2" height="12" fill="#c0392b"/>
+                    <circle cx="20" cy="12" r="2.5" fill="#c0392b"/>
+                  </svg>
+                </div>
+                {/* Brand text */}
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <span style={{
+                    fontSize: '16pt',
                     fontWeight: 900,
                     color: '#c0392b',
-                    width: '18mm',
-                    flexShrink: 0,
-                    textTransform: 'uppercase',
+                    lineHeight: 1,
                   }}>
-                    {field.label}
+                    জাহিদ
                   </span>
-                  <div style={{
-                    flex: 1,
-                    borderBottom: '1px solid rgba(192,57,43,0.25)',
-                    height: '100%',
-                  }} />
+                  <span style={{
+                    fontSize: '6.5pt',
+                    fontWeight: 700,
+                    color: '#c0392b',
+                    lineHeight: 1.2,
+                    letterSpacing: '0.03em',
+                  }}>
+                    এ্যাডমিশন কেয়ার
+                  </span>
                 </div>
-              ))}
+              </div>
+
+              {/* Student Info Fields (compact, below logo) */}
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.6mm',
+              }}>
+                {[
+                  { label: 'NAME:', key: 'name' },
+                  { label: 'BATCH NAME:', key: 'batch' },
+                  { label: 'EXAM NAME:', key: 'exam' },
+                  { label: 'EXAM DATE:', key: 'date' },
+                ].map((field, idx) => (
+                  <div 
+                    key={field.key}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      backgroundColor: idx === 3 ? '#f8bbd0' : '#fce4ec',
+                      padding: '0.3mm 2mm',
+                      borderRadius: '0.5mm',
+                      height: '3.5mm',
+                    }}
+                  >
+                    <span style={{ 
+                      fontSize: '5.5pt', 
+                      fontWeight: 900,
+                      color: '#c0392b',
+                      width: '16mm',
+                      flexShrink: 0,
+                      textTransform: 'uppercase',
+                    }}>
+                      {field.label}
+                    </span>
+                    <div style={{
+                      flex: 1,
+                      borderBottom: '1px solid rgba(192,57,43,0.25)',
+                      height: '100%',
+                    }} />
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* --- RIGHT: Roll Number Grid + QR + SET --- */}
+            {/* --- RIGHT BLOCK: Roll Number + QR + SET --- */}
             <div style={{
               display: 'flex',
               flexDirection: 'column',
@@ -393,8 +398,8 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                 </div>
               </div>
 
-              {/* QR Code + Set Code (below roll number) */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2mm', marginTop: '0.5mm' }}>
+              {/* QR Code + Set Code (beside roll number grid) */}
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2mm', marginTop: '0.3mm' }}>
                 <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
                   <QRCodeCanvas 
                     value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
