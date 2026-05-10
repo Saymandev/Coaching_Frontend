@@ -219,7 +219,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
           position: 'absolute',
           top: '9mm',
           left: '9mm',
-          right: '10mm',
+          right: '14mm',
           bottom: '6mm',
           display: 'flex',
           flexDirection: 'column',
@@ -235,9 +235,9 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
             gap: '2mm',
           }}>
 
-            {/* --- LEFT BLOCK: Logo on top, Student Info below — fixed width --- */}
+            {/* --- LEFT BLOCK: Logo + Student Info — fixed narrow width --- */}
             <div style={{
-              width: '110mm',
+              width: '95mm',
               flexShrink: 0,
               display: 'flex',
               flexDirection: 'column',
@@ -331,8 +331,8 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
               </div>
             </div>
 
-            {/* --- RIGHT BLOCK: Roll Number | SET | QR — all horizontal --- */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', flexShrink: 0 }}>
+            {/* --- RIGHT BLOCK: Roll Number | SET | QR — horizontal, flex to fill remaining space --- */}
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.3mm' }}>
               {/* Roll Number Label */}
               <span style={{ fontSize: '5.5pt', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', alignSelf: 'flex-end', marginBottom: '0.3mm', paddingRight: '2mm' }}>
                 Roll Number
@@ -381,7 +381,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                   <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
                     <QRCodeCanvas 
                       value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
-                      size={34} 
+                      size={30} 
                       level="H"
                       includeMargin={false}
                     />
