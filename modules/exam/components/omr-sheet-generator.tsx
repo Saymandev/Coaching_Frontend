@@ -236,7 +236,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
 
             {/* --- LEFT BLOCK: Logo + Student Info — fixed narrow width --- */}
             <div style={{
-              width: '75mm',
+              width: '58mm',
               flexShrink: 0,
               display: 'flex',
               flexDirection: 'column',
