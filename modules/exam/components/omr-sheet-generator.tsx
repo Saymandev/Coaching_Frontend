@@ -189,12 +189,32 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
           pageBreakAfter: 'always',
         }}
       >
+        {/* ====== FIDUCIAL CORNER MARKERS ====== */}
+        <div style={{ position: 'absolute', top: '3mm', left: '3mm', width: '4mm', height: '4mm', backgroundColor: '#000' }} />
+        <div style={{ position: 'absolute', top: '3mm', right: '3mm', width: '4mm', height: '4mm', backgroundColor: '#000' }} />
+        <div style={{ position: 'absolute', bottom: '3mm', left: '3mm', width: '4mm', height: '4mm', backgroundColor: '#000' }} />
+        <div style={{ position: 'absolute', bottom: '3mm', right: '3mm', width: '4mm', height: '4mm', backgroundColor: '#000' }} />
+
+        {/* ====== TIMING MARKS — LEFT EDGE ====== */}
+        <div style={{ position: 'absolute', left: '3mm', top: '10mm', display: 'flex', flexDirection: 'column', gap: '5.5mm' }}>
+          {Array.from({ length: 30 }).map((_, i) => (
+            <div key={`tl-${i}`} style={{ width: '2.5mm', height: '2mm', backgroundColor: '#000' }} />
+          ))}
+        </div>
+
+        {/* ====== TIMING MARKS — RIGHT EDGE ====== */}
+        <div style={{ position: 'absolute', right: '3mm', top: '10mm', display: 'flex', flexDirection: 'column', gap: '5.5mm' }}>
+          {Array.from({ length: 30 }).map((_, i) => (
+            <div key={`tr-${i}`} data-omr-timing-right={i} style={{ width: '2.5mm', height: '2mm', backgroundColor: '#000' }} />
+          ))}
+        </div>
+
         {/* ====== MAIN CONTENT CONTAINER ====== */}
         <div style={{
           position: 'absolute',
           top: '9mm',
           left: '9mm',
-          right: '5mm',
+          right: '9mm',
           bottom: '6mm',
           display: 'flex',
           flexDirection: 'column',
@@ -290,8 +310,8 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
               ))}
             </div>
 
-            {/* --- RIGHT BLOCK: Roll Number | SET | QR — fixed, never shrinks --- */}
-            <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.3mm' }}>
+            {/* --- RIGHT BLOCK: fixed 70mm — never shrinks, never overflows --- */}
+            <div style={{ width: '70mm', flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.3mm' }}>
               {/* Roll Number Label */}
               <span style={{ fontSize: '5.5pt', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', alignSelf: 'flex-end', marginBottom: '0.3mm', paddingRight: '2mm' }}>
                 Roll Number
