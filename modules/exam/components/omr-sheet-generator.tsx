@@ -172,7 +172,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
     <div className="absolute top-0 left-0 -z-[9999] opacity-0 pointer-events-none">
       <style type="text/css" media="print">
         {`
-          @page { size: A4 landscape; margin: 0; }
+          @page { size: 297mm 210mm; margin: 0; }
           body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         `}
       </style>

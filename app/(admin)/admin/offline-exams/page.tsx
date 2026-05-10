@@ -83,7 +83,7 @@ export default function OfflineExamsPage() {
   const handlePrintOMR = useReactToPrint({
     contentRef: printRef,
     documentTitle: `OMR_Sheets_Exam_${selectedExam?._id}`,
-    pageStyle: `@page { size: landscape; margin: 0; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }`,
+    pageStyle: `@page { size: 297mm 210mm; margin: 0; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }`,
   });
 
   const handlePrintQuestionPaper = useReactToPrint({
