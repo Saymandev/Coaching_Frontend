@@ -187,6 +187,8 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
           fontFamily: "'Noto Sans Bengali', 'Hind Siliguri', sans-serif",
           boxSizing: 'border-box',
           pageBreakAfter: 'always',
+          pageBreakInside: 'avoid',
+          breakInside: 'avoid',
         }}
       >
         {/* ====== FIDUCIAL CORNER MARKERS ====== */}
@@ -312,17 +314,18 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
 
             {/* --- RIGHT BLOCK: fixed 70mm — never shrinks, never overflows --- */}
             <div style={{ width: '70mm', flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.3mm' }}>
-              {/* Roll Number Label */}
-              <span style={{ fontSize: '5.5pt', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', alignSelf: 'flex-end', marginBottom: '0.3mm', paddingRight: '2mm' }}>
-                Roll Number
-              </span>
 
               {/* Horizontal: Roll Number Grid | SET | QR */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2mm' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '2mm' }}>
 
-                {/* Roll Number Bubble Grid */}
-                <div style={{ border: '1px solid #000', padding: '0.5mm', display: 'inline-flex' }}>
-                  <div style={{ display: 'flex', gap: '0.3mm' }}>
+                {/* Roll Number Section */}
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1mm' }}>
+                  <span style={{ fontSize: '5.5pt', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                    Roll Number
+                  </span>
+                  {/* Roll Number Bubble Grid */}
+                  <div style={{ border: '1px solid #000', padding: '0.5mm', display: 'inline-flex' }}>
+                    <div style={{ display: 'flex', gap: '0.3mm' }}>
                     {Array.from({ length: REG_DIGITS }).map((_, colIndex) => (
                       <div key={`reg-${colIndex}`} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15mm' }}>
                         <div style={{ width: '3.4mm', height: '3.6mm', border: '1px solid #000', backgroundColor: '#fff' }} />
@@ -338,6 +341,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                       </div>
                     ))}
                   </div>
+                </div>
                 </div>
 
                 {/* SET Bubbles — beside roll number */}
