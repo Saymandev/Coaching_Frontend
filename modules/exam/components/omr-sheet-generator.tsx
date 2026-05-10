@@ -226,18 +226,19 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         }}>
 
           {/* ============================================================
-              TOP ROW: [Logo + Student Info] (left)  |  [Roll Number + QR + SET] (right)
+              TOP ROW: [Logo + Student Info] (left, fixed)  |  [Roll No | SET | QR] (right, horizontal)
               ============================================================ */}
           <div style={{
             display: 'flex',
             alignItems: 'flex-start',
             marginBottom: '1mm',
-            gap: '3mm',
+            gap: '2mm',
           }}>
 
-            {/* --- LEFT BLOCK: Logo on top, Student Info below --- */}
+            {/* --- LEFT BLOCK: Logo on top, Student Info below — fixed width --- */}
             <div style={{
-              flex: 1,
+              width: '110mm',
+              flexShrink: 0,
               display: 'flex',
               flexDirection: 'column',
               gap: '1.5mm',
@@ -295,10 +296,10 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                 gap: '0.6mm',
               }}>
                 {[
-                  { label: 'NAME:', key: 'name' },
-                  { label: 'BATCH NAME:', key: 'batch' },
-                  { label: 'EXAM NAME:', key: 'exam' },
-                  { label: 'EXAM DATE:', key: 'date' },
+                  { label: 'Name:', key: 'name' },
+                  { label: 'Batch Name:', key: 'batch' },
+                  { label: 'Exam Name:', key: 'exam' },
+                  { label: 'Exam Date:', key: 'date' },
                 ].map((field, idx) => (
                   <div 
                     key={field.key}
@@ -308,22 +309,21 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                       backgroundColor: idx === 3 ? '#f8bbd0' : '#fce4ec',
                       padding: '0.3mm 2mm',
                       borderRadius: '0.5mm',
-                      height: '3.5mm',
+                      height: '4mm',
                     }}
                   >
                     <span style={{ 
-                      fontSize: '5.5pt', 
+                      fontSize: '6pt', 
                       fontWeight: 900,
                       color: '#c0392b',
-                      width: '16mm',
+                      width: '18mm',
                       flexShrink: 0,
-                      textTransform: 'uppercase',
                     }}>
                       {field.label}
                     </span>
                     <div style={{
                       flex: 1,
-                      borderBottom: '1px solid rgba(192,57,43,0.25)',
+                      borderBottom: '1px solid rgba(192,57,43,0.4)',
                       height: '100%',
                     }} />
                   </div>
@@ -331,101 +331,63 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
               </div>
             </div>
 
-            {/* --- RIGHT BLOCK: Roll Number + QR + SET --- */}
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              flexShrink: 0,
-              gap: '0.5mm',
-            }}>
+            {/* --- RIGHT BLOCK: Roll Number | SET | QR — all horizontal --- */}
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', flexShrink: 0 }}>
               {/* Roll Number Label */}
-              <span style={{
-                fontSize: '5.5pt',
-                fontWeight: 900,
-                textTransform: 'uppercase',
-                letterSpacing: '0.15em',
-                width: '100%',
-                textAlign: 'center',
-              }}>
+              <span style={{ fontSize: '5.5pt', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', alignSelf: 'flex-end', marginBottom: '0.3mm', paddingRight: '2mm' }}>
                 Roll Number
               </span>
 
-              {/* Roll Number Bubble Grid */}
-              <div style={{
-                border: '1px solid #000',
-                padding: '0.5mm',
-                display: 'inline-flex',
-              }}>
-                <div style={{ display: 'flex', gap: '0.3mm' }}>
-                  {Array.from({ length: REG_DIGITS }).map((_, colIndex) => (
-                    <div key={`reg-${colIndex}`} style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '0.15mm',
-                    }}>
-                      {/* Write-in box at top */}
-                      <div style={{
-                        width: '3.4mm',
-                        height: '3.6mm',
-                        border: '1px solid #000',
-                        backgroundColor: '#fff',
-                      }} />
-                      {/* 0-9 bubbles */}
-                      {Array.from({ length: 10 }).map((_, rowIndex) => (
-                        <div 
-                          key={`rg-${colIndex}-${rowIndex}`} 
-                          data-omr-reg={`${colIndex}-${rowIndex}`}
-                          style={{
-                            width: '3mm',
-                            height: '3mm',
-                            borderRadius: '50%',
-                            border: '0.8px solid #000',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: '4.5pt',
-                            fontWeight: 700,
-                            lineHeight: 1,
-                          }}
-                        >
-                          {rowIndex}
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
+              {/* Horizontal: Roll Number Grid | SET | QR */}
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2mm' }}>
 
-              {/* QR Code + Set Code (beside roll number grid) */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2mm', marginTop: '0.3mm' }}>
-                <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
-                  <QRCodeCanvas 
-                    value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
-                    size={32} 
-                    level="H"
-                    includeMargin={false}
-                  />
+                {/* Roll Number Bubble Grid */}
+                <div style={{ border: '1px solid #000', padding: '0.5mm', display: 'inline-flex' }}>
+                  <div style={{ display: 'flex', gap: '0.3mm' }}>
+                    {Array.from({ length: REG_DIGITS }).map((_, colIndex) => (
+                      <div key={`reg-${colIndex}`} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15mm' }}>
+                        <div style={{ width: '3.4mm', height: '3.6mm', border: '1px solid #000', backgroundColor: '#fff' }} />
+                        {Array.from({ length: 10 }).map((_, rowIndex) => (
+                          <div 
+                            key={`rg-${colIndex}-${rowIndex}`} 
+                            data-omr-reg={`${colIndex}-${rowIndex}`}
+                            style={{ width: '3mm', height: '3mm', borderRadius: '50%', border: '0.8px solid #000', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '4.5pt', fontWeight: 700, lineHeight: 1 }}
+                          >
+                            {rowIndex}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                {/* Set Code */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5mm' }}>
-                  <span style={{ fontSize: '5pt', fontWeight: 900, textAlign: 'center', letterSpacing: '0.1em' }}>SET</span>
+
+                {/* SET Bubbles — beside roll number */}
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4mm' }}>
+                  <span style={{ fontSize: '5pt', fontWeight: 900, letterSpacing: '0.1em' }}>SET</span>
                   {SET_CODES.slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
                     <div key={`set-${set}`} style={{ display: 'flex', alignItems: 'center', gap: '1mm' }}>
-                      <span style={{ fontSize: '5.5pt', fontWeight: 900, width: '4mm', textAlign: 'right' }}>{set}</span>
+                      <span style={{ fontSize: '5.5pt', fontWeight: 900, width: '3.5mm', textAlign: 'right' }}>{set}</span>
                       <div 
                         data-omr-set={set}
-                        style={{
-                          width: '3.5mm',
-                          height: '3.5mm',
-                          borderRadius: '50%',
-                          border: '1px solid #000',
-                        }}
+                        style={{ width: '4mm', height: '4mm', borderRadius: '50%', border: '1px solid #000' }}
                       />
                     </div>
                   ))}
                 </div>
+
+                {/* QR Code — beside SET */}
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4mm' }}>
+                  <span style={{ fontSize: '5pt', fontWeight: 900, letterSpacing: '0.1em' }}>SCAN</span>
+                  <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
+                    <QRCodeCanvas 
+                      value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
+                      size={34} 
+                      level="H"
+                      includeMargin={false}
+                    />
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
@@ -528,7 +490,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                     </span>
 
                     {/* A B C D bubbles */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '3mm' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.5mm' }}>
                       {OPTIONS.map((opt) => (
                         <div
                           key={`opt-${qNum}-${opt}`}
