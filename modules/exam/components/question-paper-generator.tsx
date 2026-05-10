@@ -43,48 +43,97 @@ export const QuestionPaperGenerator = React.forwardRef<HTMLDivElement, QuestionP
   return (
     <div className="hidden">
       <div ref={ref} className="bg-white text-black font-sans box-border">
+        <style type="text/css" media="print">
+          {`
+            @page { size: A4 portrait; margin: 10mm 12mm; }
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          `}
+        </style>
+
         {/* Render Question Papers for Each Set */}
         {sets.map((set, setIndex) => (
           <div 
             key={`set-${set.code}`}
-            className="w-[210mm] min-h-[297mm] p-[15mm] relative"
             style={{ pageBreakAfter: 'always' }}
           >
-            <div className="flex justify-between items-start border-b-2 border-black pb-4 mb-6">
-              <div className="space-y-1 max-w-[70%]">
-                <h1 className="text-3xl font-black uppercase tracking-tighter">ZAHID COACHING</h1>
-                <h2 className="text-xl font-bold uppercase">{exam.title}</h2>
-                <div className="flex gap-4 text-xs font-bold uppercase text-black/60">
+            {/* Set Header */}
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              borderBottom: '2px solid #000',
+              paddingBottom: '3mm',
+              marginBottom: '3mm',
+            }}>
+              <div style={{ maxWidth: '75%' }}>
+                <h1 style={{ fontSize: '16pt', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '-0.02em', margin: 0 }}>
+                  ZAHID COACHING
+                </h1>
+                <h2 style={{ fontSize: '11pt', fontWeight: 700, textTransform: 'uppercase', margin: '1mm 0 0 0' }}>
+                  {exam.title}
+                </h2>
+                <div style={{ display: 'flex', gap: '4mm', fontSize: '7pt', fontWeight: 700, textTransform: 'uppercase', color: 'rgba(0,0,0,0.55)', marginTop: '1mm' }}>
                   <span>Course: {courseTitle}</span>
                   <span>Batch: {batchName}</span>
                   <span>Total Marks: {exam.totalMarks}</span>
                 </div>
               </div>
               
-              <div className="flex flex-col items-center border-4 border-black px-4 py-2 bg-black text-white">
-                <span className="text-[10px] uppercase tracking-widest font-bold">SET CODE</span>
-                <span className="text-4xl font-black">{set.code}</span>
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                border: '3px solid #000',
+                padding: '1.5mm 4mm',
+                backgroundColor: '#000',
+                color: '#fff',
+              }}>
+                <span style={{ fontSize: '6pt', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700 }}>SET CODE</span>
+                <span style={{ fontSize: '24pt', fontWeight: 900 }}>{set.code}</span>
               </div>
             </div>
 
-            <div className="space-y-6">
+            {/* Questions — Compact layout */}
+            <div style={{ columns: '2', columnGap: '5mm', fontSize: '8.5pt', lineHeight: 1.45 }}>
               {set.questions.map((q: any, i: number) => (
-                <div key={q._id || i} className="flex gap-3">
-                  <span className="font-bold">{i + 1}.</span>
-                  <div className="flex-1 space-y-2">
-                    <p className="font-medium">{q.questionText}</p>
+                <div 
+                  key={q._id || i} 
+                  style={{ 
+                    display: 'flex', 
+                    gap: '1.5mm', 
+                    marginBottom: '2mm',
+                    breakInside: 'avoid',
+                    pageBreakInside: 'avoid',
+                  }}
+                >
+                  <span style={{ fontWeight: 700, minWidth: '5mm', flexShrink: 0 }}>{i + 1}.</span>
+                  <div style={{ flex: 1 }}>
+                    <p style={{ fontWeight: 600, margin: 0 }}>{q.questionText}</p>
+                    {q.questionImage && (
+                      <img 
+                        src={q.questionImage} 
+                        alt={`Q${i+1}`} 
+                        style={{ maxHeight: '25mm', marginTop: '1mm', marginBottom: '1mm' }} 
+                      />
+                    )}
                     {q.type === 'mcq' && q.options && (
-                      <div className="grid grid-cols-2 gap-2 text-sm">
+                      <div style={{ 
+                        display: 'grid', 
+                        gridTemplateColumns: '1fr 1fr', 
+                        gap: '0.5mm 3mm', 
+                        fontSize: '8pt',
+                        marginTop: '0.5mm',
+                      }}>
                         {q.options.map((opt: string, optIdx: number) => (
-                          <div key={optIdx} className="flex gap-2">
-                            <span className="font-bold">({String.fromCharCode(65 + optIdx)})</span>
+                          <div key={optIdx} style={{ display: 'flex', gap: '1mm' }}>
+                            <span style={{ fontWeight: 700 }}>({String.fromCharCode(65 + optIdx)})</span>
                             <span>{opt}</span>
                           </div>
                         ))}
                       </div>
                     )}
                   </div>
-                  <span className="text-xs font-bold whitespace-nowrap">[{q.marks}]</span>
+                  <span style={{ fontSize: '7pt', fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}>[{q.marks}]</span>
                 </div>
               ))}
             </div>
@@ -92,20 +141,27 @@ export const QuestionPaperGenerator = React.forwardRef<HTMLDivElement, QuestionP
         ))}
 
         {/* Render Master Answer Key Page */}
-        <div className="w-[210mm] min-h-[297mm] p-[15mm] relative">
-           <h1 className="text-3xl font-black uppercase border-b-4 border-black pb-4 mb-8">Master Answer Keys</h1>
+        <div style={{ pageBreakBefore: 'always' }}>
+           <h1 style={{ fontSize: '16pt', fontWeight: 900, textTransform: 'uppercase', borderBottom: '3px solid #000', paddingBottom: '3mm', marginBottom: '5mm' }}>
+             Master Answer Keys
+           </h1>
            
-           <div className="grid grid-cols-2 gap-12">
+           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8mm' }}>
              {sets.map((set) => (
-               <div key={`key-${set.code}`} className="border-2 border-black p-4">
-                 <h2 className="text-xl font-black uppercase text-center border-b-2 border-black pb-2 mb-4 bg-black text-white">
+               <div key={`key-${set.code}`} style={{ border: '2px solid #000', padding: '3mm' }}>
+                 <h2 style={{ 
+                   fontSize: '12pt', fontWeight: 900, textTransform: 'uppercase', textAlign: 'center',
+                   borderBottom: '2px solid #000', paddingBottom: '2mm', marginBottom: '3mm',
+                   backgroundColor: '#000', color: '#fff', padding: '1.5mm',
+                   margin: '-3mm -3mm 3mm -3mm',
+                 }}>
                    SET {set.code} KEY
                  </h2>
-                 <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5mm 4mm', fontSize: '8pt' }}>
                    {set.questions.map((q: any, i: number) => (
-                     <div key={`ans-${set.code}-${i}`} className="flex justify-between border-b border-black/20">
-                       <span className="font-bold">{i + 1}.</span>
-                       <span className="font-black">{q.correctAnswer || '—'}</span>
+                     <div key={`ans-${set.code}-${i}`} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '0.5px solid rgba(0,0,0,0.15)', padding: '0.3mm 0' }}>
+                       <span style={{ fontWeight: 700 }}>{i + 1}.</span>
+                       <span style={{ fontWeight: 900 }}>{q.correctAnswer || '—'}</span>
                      </div>
                    ))}
                  </div>
