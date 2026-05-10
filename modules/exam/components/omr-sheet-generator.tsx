@@ -12,11 +12,11 @@ interface OMRSheetGeneratorProps {
 // Fixed 100-slot layout constants
 const TOTAL_SLOTS = 100;
 const ROWS_PER_COL = 20;
-const NUM_COLS = 5; // 5 columns × 20 rows = 100
+const NUM_COLS = 5;
 const OPTIONS = ['A', 'B', 'C', 'D'];
 const REG_DIGITS = 10;
 const SET_CODES = ['A', 'B', 'C', 'D'];
-const TIMING_MARK_COUNT = 25; // Timing marks along edges
+const TIMING_MARK_COUNT = 22;
 
 export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGeneratorProps>(({ exam, courseTitle, batchName, numberOfSets = 4 }, externalRef) => {
   const internalRef = useRef<HTMLDivElement>(null);
@@ -38,9 +38,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
     const start = col * ROWS_PER_COL + 1;
     const end = Math.min(start + ROWS_PER_COL - 1, TOTAL_SLOTS);
     const group: number[] = [];
-    for (let q = start; q <= end; q++) {
-      group.push(q);
-    }
+    for (let q = start; q <= end; q++) group.push(q);
     columns.push(group);
   }
 
@@ -60,8 +58,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         bubbles: {},
         regBubbles: [],
         setBubbles: {},
-        timingMarksLeft: [],
-        timingMarksBottom: [],
+        timingMarksRight: [],
       };
 
       // Measure QR
@@ -122,25 +119,12 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         };
       });
 
-      // Measure Timing Marks (Left)
-      const leftMarks = container.querySelectorAll('[data-omr-timing-left]');
-      leftMarks.forEach(b => {
-        const idx = Number(b.getAttribute('data-omr-timing-left'));
+      // Measure Timing Marks (Right edge)
+      const rightMarks = container.querySelectorAll('[data-omr-timing-right]');
+      rightMarks.forEach(b => {
+        const idx = Number(b.getAttribute('data-omr-timing-right'));
         const rect = b.getBoundingClientRect();
-        layoutMap.timingMarksLeft[idx] = {
-          x: (rect.left - containerRect.left) + (rect.width / 2),
-          y: (rect.top - containerRect.top) + (rect.height / 2),
-          width: rect.width,
-          height: rect.height
-        };
-      });
-
-      // Measure Timing Marks (Bottom)
-      const bottomMarks = container.querySelectorAll('[data-omr-timing-bottom]');
-      bottomMarks.forEach(b => {
-        const idx = Number(b.getAttribute('data-omr-timing-bottom'));
-        const rect = b.getBoundingClientRect();
-        layoutMap.timingMarksBottom[idx] = {
+        layoutMap.timingMarksRight[idx] = {
           x: (rect.left - containerRect.left) + (rect.width / 2),
           y: (rect.top - containerRect.top) + (rect.height / 2),
           width: rect.width,
@@ -163,7 +147,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
     <div className="absolute top-0 left-0 -z-[9999] opacity-0 pointer-events-none">
       <style type="text/css" media="print">
         {`
-          @page { size: A4; margin: 0; }
+          @page { size: A4 landscape; margin: 0; }
           body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         `}
       </style>
@@ -171,38 +155,26 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         ref={setRefs} 
         className="bg-white text-black relative box-border overflow-hidden"
         style={{
-          width: '210mm',
-          height: '297mm',
+          width: '297mm',
+          height: '210mm',
           fontFamily: "'Noto Sans Bengali', 'Hind Siliguri', Arial, sans-serif",
           pageBreakAfter: 'always',
         }}
       >
         {/* ====== FIDUCIAL CORNER MARKERS ====== */}
-        <div className="absolute top-[3mm] left-[3mm] w-[5mm] h-[5mm] bg-black" />
-        <div className="absolute top-[3mm] right-[3mm] w-[5mm] h-[5mm] bg-black" />
-        <div className="absolute bottom-[3mm] left-[3mm] w-[5mm] h-[5mm] bg-black" />
-        <div className="absolute bottom-[3mm] right-[3mm] w-[5mm] h-[5mm] bg-black" />
+        <div className="absolute top-[3mm] left-[3mm] w-[4mm] h-[4mm] bg-black" />
+        <div className="absolute top-[3mm] right-[3mm] w-[4mm] h-[4mm] bg-black" />
+        <div className="absolute bottom-[3mm] left-[3mm] w-[4mm] h-[4mm] bg-black" />
+        <div className="absolute bottom-[3mm] right-[3mm] w-[4mm] h-[4mm] bg-black" />
 
-        {/* ====== TIMING MARKS — LEFT EDGE ====== */}
-        <div className="absolute left-[3mm] top-[12mm] flex flex-col" style={{ gap: '8.5mm' }}>
+        {/* ====== TIMING MARKS — RIGHT EDGE (matching physical sheet) ====== */}
+        <div className="absolute right-[3mm] top-[10mm] flex flex-col" style={{ gap: '6.5mm' }}>
           {Array.from({ length: TIMING_MARK_COUNT }).map((_, i) => (
             <div 
-              key={`tl-${i}`}
-              data-omr-timing-left={i}
+              key={`tr-${i}`}
+              data-omr-timing-right={i}
               className="bg-black"
               style={{ width: '4mm', height: '2.5mm' }}
-            />
-          ))}
-        </div>
-
-        {/* ====== TIMING MARKS — BOTTOM EDGE ====== */}
-        <div className="absolute bottom-[3mm] left-[12mm] flex flex-row" style={{ gap: '5.5mm' }}>
-          {Array.from({ length: TIMING_MARK_COUNT }).map((_, i) => (
-            <div 
-              key={`tb-${i}`}
-              data-omr-timing-bottom={i}
-              className="bg-black"
-              style={{ width: '2.5mm', height: '4mm' }}
             />
           ))}
         </div>
@@ -211,243 +183,228 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         <div 
           className="absolute flex flex-col"
           style={{
-            top: '10mm',
-            left: '10mm',
-            right: '6mm',
-            bottom: '10mm',
+            top: '8mm',
+            left: '8mm',
+            right: '10mm',
+            bottom: '6mm',
           }}
         >
-          {/* ---- HEADER ---- */}
-          <div className="flex items-start border-b-[2px] border-black" style={{ paddingBottom: '3mm', marginBottom: '2mm' }}>
-            {/* Left: Branding */}
-            <div className="flex-1 flex flex-col items-center justify-center" style={{ paddingTop: '1mm' }}>
-              <h1 
-                className="font-black uppercase tracking-[0.15em] text-center leading-none"
-                style={{ fontSize: '18pt' }}
-              >
-                জাহিদ কোচিং
-              </h1>
-              <div 
-                className="bg-black text-white font-bold uppercase text-center leading-tight"
-                style={{ fontSize: '8pt', padding: '1mm 4mm', marginTop: '1.5mm', letterSpacing: '0.1em' }}
-              >
-                {exam.title}
-              </div>
-              <div className="flex gap-4 items-center" style={{ marginTop: '1.5mm' }}>
-                <span className="font-bold uppercase" style={{ fontSize: '7pt', color: '#333' }}>
-                  কোর্স: {courseTitle}
-                </span>
-                <span style={{ fontSize: '7pt', color: '#999' }}>|</span>
-                <span className="font-bold uppercase" style={{ fontSize: '7pt', color: '#333' }}>
-                  ব্যাচ: {batchName}
-                </span>
+          {/* ======== TOP SECTION: HEADER + STUDENT INFO + ROLL NUMBER ======== */}
+          <div className="flex" style={{ marginBottom: '2mm', gap: '3mm' }}>
+
+            {/* LEFT: Logo & Branding */}
+            <div className="flex items-center shrink-0" style={{ width: '75mm' }}>
+              <div className="flex items-center" style={{ gap: '3mm' }}>
+                {/* Logo circle */}
+                <div 
+                  className="rounded-full border-[2.5px] border-[#c0392b] flex items-center justify-center shrink-0"
+                  style={{ width: '18mm', height: '18mm' }}
+                >
+                  <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+                    <path d="M20 4L4 14L20 24L36 14Z" fill="#c0392b" opacity="0.8"/>
+                    <path d="M8 16V28L20 34L32 28V16" stroke="#c0392b" strokeWidth="2" fill="none"/>
+                    <rect x="19" y="14" width="2" height="12" fill="#c0392b"/>
+                    <circle cx="20" cy="12" r="3" fill="#c0392b"/>
+                  </svg>
+                </div>
+                <div className="flex flex-col">
+                  <h1 
+                    className="font-black text-[#c0392b] leading-none"
+                    style={{ fontSize: '22pt' }}
+                  >
+                    জাহিদ
+                  </h1>
+                  <span 
+                    className="font-bold text-[#c0392b] leading-tight"
+                    style={{ fontSize: '8pt', letterSpacing: '0.05em' }}
+                  >
+                    এ্যাডমিশন কেয়ার
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* Right: QR Code */}
-            <div className="flex flex-col items-center shrink-0" style={{ marginLeft: '3mm' }}>
-              <div className="border-[2px] border-black p-[1px]" data-omr-qr="true">
-                <QRCodeCanvas 
-                  value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
-                  size={52} 
-                  level="H"
-                  includeMargin={false}
-                />
+            {/* CENTER: Student Info Fields (pink background like physical sheet) */}
+            <div className="flex-1 flex flex-col" style={{ gap: '1mm' }}>
+              {[
+                { label: 'Name:', key: 'name' },
+                { label: 'Batch Name:', key: 'batch' },
+                { label: 'Exam Name:', key: 'exam' },
+                { label: 'Exam Date:', key: 'date' },
+              ].map((field, idx) => (
+                <div 
+                  key={field.key}
+                  className="flex items-center"
+                  style={{
+                    backgroundColor: idx < 3 ? '#fce4ec' : '#f8bbd0',
+                    padding: '0.8mm 2mm',
+                    borderRadius: '0.5mm',
+                  }}
+                >
+                  <span 
+                    className="font-black uppercase shrink-0"
+                    style={{ 
+                      fontSize: '7pt', 
+                      width: '22mm',
+                      color: '#c0392b',
+                    }}
+                  >
+                    {field.label}
+                  </span>
+                  <div 
+                    className="flex-1 border-b border-[#c0392b]/30"
+                    style={{ minHeight: '3.5mm' }}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* RIGHT: Roll Number Grid + QR Code */}
+            <div className="shrink-0 flex flex-col items-end" style={{ width: '42mm', gap: '1mm' }}>
+              {/* Roll Number Label */}
+              <span 
+                className="font-black uppercase text-center w-full"
+                style={{ fontSize: '5.5pt', letterSpacing: '0.1em' }}
+              >
+                Roll Number
+              </span>
+              {/* Roll Number Bubble Grid */}
+              <div className="border border-black" style={{ padding: '0.5mm' }}>
+                <div className="flex" style={{ gap: '0.3mm' }}>
+                  {Array.from({ length: REG_DIGITS }).map((_, colIndex) => (
+                    <div key={`reg-${colIndex}`} className="flex flex-col items-center" style={{ gap: '0.2mm' }}>
+                      {/* Write-in box */}
+                      <div 
+                        className="border border-black bg-white"
+                        style={{ width: '3.2mm', height: '3.5mm' }}
+                      />
+                      {/* 0-9 bubbles */}
+                      {Array.from({ length: 10 }).map((_, rowIndex) => (
+                        <div 
+                          key={`rg-${colIndex}-${rowIndex}`} 
+                          data-omr-reg={`${colIndex}-${rowIndex}`}
+                          className="rounded-full border-[0.8px] border-black flex items-center justify-center"
+                          style={{
+                            width: '2.8mm',
+                            height: '2.8mm',
+                            fontSize: '4pt',
+                            fontWeight: 700,
+                            lineHeight: 1,
+                          }}
+                        >
+                          {rowIndex}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
-              <span className="font-black uppercase tracking-[0.2em]" style={{ fontSize: '5pt', marginTop: '0.5mm' }}>
-                {exam._id.slice(-6)}
+
+              {/* QR Code (small, tucked under roll number) */}
+              <div className="flex items-center" style={{ gap: '1mm', marginTop: '0.5mm' }}>
+                <div className="border border-black p-[0.5px]" data-omr-qr="true">
+                  <QRCodeCanvas 
+                    value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
+                    size={28} 
+                    level="H"
+                    includeMargin={false}
+                  />
+                </div>
+                <div className="flex flex-col" style={{ gap: '0.5mm' }}>
+                  {SET_CODES.slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
+                    <div key={`set-${set}`} className="flex items-center" style={{ gap: '1mm' }}>
+                      <span className="font-black" style={{ fontSize: '5pt' }}>{set}</span>
+                      <div 
+                        data-omr-set={set}
+                        className="rounded-full border-[0.8px] border-black"
+                        style={{ width: '3mm', height: '3mm' }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ======== INSTRUCTIONS (Bengali) ======== */}
+          <div 
+            className="border-t border-b border-black/40"
+            style={{ padding: '1mm 2mm', marginBottom: '1.5mm', fontSize: '5.5pt', lineHeight: 1.4 }}
+          >
+            <span className="font-bold">
+              ১. উত্তরপত্রে ইংরেজি বল, কালো ও মোটার প্রভৃতি কলম দিয়ে পূরণ করতে হবে।
+            </span><br/>
+            <span className="font-bold">
+              ২. প্রত্যেক প্রশ্নের সঠিক উত্তরের বৃত্ত সম্পূর্ণভাবে কালো (⬤) করতে হবে।
+            </span><br/>
+            <span className="font-bold">
+              ৩. প্রতিটি ভুল উত্তরের জন্য (০.২৫) নম্বর কাটা যাবে।
+            </span>
+          </div>
+
+          {/* Signature of Invigilator (right-aligned, before grid) */}
+          <div className="flex justify-end" style={{ marginBottom: '1mm', paddingRight: '15mm' }}>
+            <div className="text-center">
+              <div className="border-b border-black" style={{ width: '40mm', marginBottom: '0.3mm' }} />
+              <span className="font-bold italic" style={{ fontSize: '5.5pt' }}>
+                Signature of Invigilator
               </span>
             </div>
           </div>
 
-          {/* ---- INSTRUCTIONS ---- */}
-          <div 
-            className="border border-black text-center leading-tight"
-            style={{ padding: '1.2mm 2mm', marginBottom: '2mm', fontSize: '6.5pt', backgroundColor: '#fafafa' }}
-          >
-            <span className="font-bold">
-              ১. উত্তরপত্র পূরণের জন্য কালো বল পয়েন্ট কলম ব্যবহার করুন।
-              ২. সঠিক উত্তরের বৃত্ত সম্পূর্ণ কালো করুন (⬤)।
-              ৩. পেন্সিল বা হোয়াইটনার ব্যবহার করবেন না।
-              ৪. ভাঁজ করবেন না।
-            </span>
-          </div>
-
-          {/* ---- STUDENT INFO FIELDS ---- */}
-          <div className="flex border-b-[2px] border-black" style={{ paddingBottom: '2mm', marginBottom: '2mm', gap: '3mm' }}>
-            <div className="flex-1 flex flex-col" style={{ gap: '1.5mm' }}>
-              <div className="flex items-center" style={{ gap: '2mm' }}>
-                <span className="font-black uppercase whitespace-nowrap" style={{ fontSize: '7pt' }}>Name:</span>
-                <div className="flex-1 border-b border-black" style={{ minHeight: '4mm' }} />
-              </div>
-              <div className="flex items-center" style={{ gap: '2mm' }}>
-                <span className="font-black uppercase whitespace-nowrap" style={{ fontSize: '7pt' }}>Exam Name:</span>
-                <div className="flex-1 border-b border-black" style={{ minHeight: '4mm' }} />
-              </div>
-            </div>
-            <div className="flex-1 flex flex-col" style={{ gap: '1.5mm' }}>
-              <div className="flex items-center" style={{ gap: '2mm' }}>
-                <span className="font-black uppercase whitespace-nowrap" style={{ fontSize: '7pt' }}>Batch Name:</span>
-                <div className="flex-1 border-b border-black" style={{ minHeight: '4mm' }} />
-              </div>
-              <div className="flex items-center" style={{ gap: '2mm' }}>
-                <span className="font-black uppercase whitespace-nowrap" style={{ fontSize: '7pt' }}>Exam Date:</span>
-                <div className="flex-1 border-b border-black" style={{ minHeight: '4mm' }} />
-              </div>
-            </div>
-          </div>
-
-          {/* ---- ANSWER GRID (5 columns × 20 rows) ---- */}
-          <div className="flex-1 flex flex-col">
-            <div 
-              className="flex justify-center"
-              style={{ gap: '1mm' }}
-            >
-              {columns.map((colQuestions, colIdx) => (
+          {/* ======== ANSWER GRID (5 columns × 20 rows) — LANDSCAPE LAYOUT ======== */}
+          <div className="flex-1 flex" style={{ gap: '1.5mm' }}>
+            {columns.map((colQuestions, colIdx) => (
+              <div 
+                key={`acol-${colIdx}`}
+                className="flex flex-col border border-black"
+                style={{ flex: 1 }}
+              >
+                {/* Column Header */}
                 <div 
-                  key={`acol-${colIdx}`}
-                  className="flex flex-col border border-black"
-                  style={{ flex: 1 }}
+                  className="bg-black/5 font-black text-center uppercase border-b border-black"
+                  style={{ fontSize: '5pt', padding: '0.3mm 0', letterSpacing: '0.1em' }}
                 >
-                  {/* Column Header */}
-                  <div 
-                    className="bg-black text-white font-black text-center uppercase"
-                    style={{ fontSize: '6pt', padding: '0.5mm 0', letterSpacing: '0.1em' }}
-                  >
-                    {colQuestions[0]}–{colQuestions[colQuestions.length - 1]}
-                  </div>
-
-                  {/* Question Rows */}
-                  {colQuestions.map((qNum, rowIdx) => (
-                    <div 
-                      key={`q-${qNum}`}
-                      className="flex items-center border-t border-black/30"
-                      style={{ 
-                        padding: '0.3mm 1mm',
-                        backgroundColor: rowIdx % 2 === 0 ? '#ffffff' : '#f7f7f7',
-                      }}
-                    >
-                      <span 
-                        className="font-black text-right shrink-0"
-                        style={{ fontSize: '7pt', width: '5mm', marginRight: '1.5mm' }}
-                      >
-                        {String(qNum).padStart(2, '0')}
-                      </span>
-                      <div className="flex items-center" style={{ gap: '2mm' }}>
-                        {OPTIONS.map((opt) => (
-                          <div
-                            key={`opt-${qNum}-${opt}`}
-                            data-omr-bubble={`${qNum}-${opt}`}
-                            className="rounded-full border-[1.2px] border-black flex items-center justify-center font-bold"
-                            style={{
-                              width: '4mm',
-                              height: '4mm',
-                              fontSize: '5.5pt',
-                              lineHeight: 1,
-                            }}
-                          >
-                            {opt}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                  Q
                 </div>
-              ))}
-            </div>
-          </div>
 
-          {/* ---- BOTTOM SECTION: REG NO + SET CODE + SIGNATURE ---- */}
-          <div 
-            className="border-t-[2px] border-black flex items-start"
-            style={{ paddingTop: '2mm', marginTop: '1.5mm', gap: '3mm' }}
-          >
-            {/* Registration Number Grid */}
-            <div className="border-[1.5px] border-black shrink-0" style={{ padding: '1.5mm' }}>
-              <h3 
-                className="font-black uppercase text-center border-b border-black"
-                style={{ fontSize: '6pt', paddingBottom: '0.5mm', marginBottom: '1mm', letterSpacing: '0.15em' }}
-              >
-                Registration No.
-              </h3>
-              <div className="flex" style={{ gap: '0.5mm' }}>
-                {Array.from({ length: REG_DIGITS }).map((_, colIndex) => (
-                  <div key={`reg-${colIndex}`} className="flex flex-col items-center" style={{ gap: '0.3mm' }}>
-                    {/* Write-in box */}
-                    <div 
-                      className="border border-black bg-white"
-                      style={{ width: '3.5mm', height: '4mm', marginBottom: '0.3mm' }}
-                    />
-                    {/* 0-9 bubbles */}
-                    {Array.from({ length: 10 }).map((_, rowIndex) => (
-                      <div 
-                        key={`rg-${colIndex}-${rowIndex}`} 
-                        data-omr-reg={`${colIndex}-${rowIndex}`}
-                        className="rounded-full border-[1px] border-black flex items-center justify-center font-bold"
-                        style={{
-                          width: '3.2mm',
-                          height: '3.2mm',
-                          fontSize: '4.5pt',
-                          lineHeight: 1,
-                        }}
-                      >
-                        {rowIndex}
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Set Code */}
-            <div className="border-[1.5px] border-black shrink-0" style={{ padding: '1.5mm' }}>
-              <h3 
-                className="font-black uppercase text-center border-b border-black"
-                style={{ fontSize: '6pt', paddingBottom: '0.5mm', marginBottom: '1mm', letterSpacing: '0.15em' }}
-              >
-                Set Code
-              </h3>
-              <div className="flex flex-col items-center" style={{ gap: '1.5mm' }}>
-                {SET_CODES.slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
-                  <div key={`set-${set}`} className="flex items-center" style={{ gap: '2mm' }}>
+                {/* Question Rows */}
+                {colQuestions.map((qNum, rowIdx) => (
+                  <div 
+                    key={`q-${qNum}`}
+                    className="flex items-center border-t border-black/20"
+                    style={{ 
+                      padding: '0.2mm 0.8mm',
+                      backgroundColor: rowIdx % 2 === 0 ? '#ffffff' : '#fafafa',
+                    }}
+                  >
                     <span 
-                      className="font-black bg-black text-white flex items-center justify-center"
-                      style={{ width: '3.5mm', height: '3.5mm', fontSize: '6pt' }}
+                      className="font-black text-right shrink-0"
+                      style={{ fontSize: '6pt', width: '5mm', marginRight: '1mm' }}
                     >
-                      {set}
+                      {String(qNum).padStart(2, '0')}
                     </span>
-                    <div 
-                      data-omr-set={set}
-                      className="rounded-full border-[1.2px] border-black flex items-center justify-center font-bold"
-                      style={{
-                        width: '4mm',
-                        height: '4mm',
-                        fontSize: '5.5pt',
-                        lineHeight: 1,
-                      }}
-                    >
-                      {set}
+                    <div className="flex items-center" style={{ gap: '1.8mm' }}>
+                      {OPTIONS.map((opt) => (
+                        <div
+                          key={`opt-${qNum}-${opt}`}
+                          data-omr-bubble={`${qNum}-${opt}`}
+                          className="rounded-full border-[1px] border-black flex items-center justify-center font-bold"
+                          style={{
+                            width: '3.8mm',
+                            height: '3.8mm',
+                            fontSize: '5pt',
+                            lineHeight: 1,
+                          }}
+                        >
+                          {opt}
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Signatures */}
-            <div className="flex-1 flex items-end justify-between" style={{ paddingTop: '10mm' }}>
-              <div className="text-center" style={{ width: '35mm' }}>
-                <div className="border-t border-black" style={{ marginBottom: '0.5mm' }} />
-                <span className="font-black uppercase" style={{ fontSize: '5.5pt' }}>
-                  পরীক্ষার্থীর স্বাক্ষর
-                </span>
-              </div>
-              <div className="text-center" style={{ width: '35mm' }}>
-                <div className="border-t border-black" style={{ marginBottom: '0.5mm' }} />
-                <span className="font-black uppercase" style={{ fontSize: '5.5pt' }}>
-                  তত্ত্বাবধায়কের স্বাক্ষর
-                </span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
