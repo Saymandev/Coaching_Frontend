@@ -226,7 +226,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         }}>
 
           {/* ============================================================
-              TOP ROW: QR+SET (far left) | Logo (left) | Student Info (center) | Roll Number (right)
+              TOP ROW: Logo (left) | Student Info (center) | Roll Number + QR+SET (right)
               ============================================================ */}
           <div style={{
             display: 'flex',
@@ -234,42 +234,6 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
             marginBottom: '1.5mm',
             gap: '2mm',
           }}>
-
-            {/* --- FAR LEFT: QR Code + Set Code Bubbles --- */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '1.5mm',
-              flexShrink: 0,
-              paddingTop: '0.5mm',
-            }}>
-              <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
-                <QRCodeCanvas 
-                  value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
-                  size={38} 
-                  level="H"
-                  includeMargin={false}
-                />
-              </div>
-              {/* Set Code */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5mm' }}>
-                <span style={{ fontSize: '5pt', fontWeight: 900, textAlign: 'center', letterSpacing: '0.1em' }}>SET</span>
-                {SET_CODES.slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
-                  <div key={`set-${set}`} style={{ display: 'flex', alignItems: 'center', gap: '1mm' }}>
-                    <span style={{ fontSize: '5.5pt', fontWeight: 900, width: '4mm', textAlign: 'right' }}>{set}</span>
-                    <div 
-                      data-omr-set={set}
-                      style={{
-                        width: '3.5mm',
-                        height: '3.5mm',
-                        borderRadius: '50%',
-                        border: '1px solid #000',
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
 
             {/* --- LEFT: Logo & Branding --- */}
             <div style={{
@@ -362,7 +326,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
               ))}
             </div>
 
-            {/* --- RIGHT: Roll Number Grid --- */}
+            {/* --- RIGHT: Roll Number Grid + QR + SET --- */}
             <div style={{
               display: 'flex',
               flexDirection: 'column',
@@ -424,6 +388,36 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                           {rowIndex}
                         </div>
                       ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* QR Code + Set Code (below roll number) */}
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2mm', marginTop: '0.5mm' }}>
+                <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
+                  <QRCodeCanvas 
+                    value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
+                    size={32} 
+                    level="H"
+                    includeMargin={false}
+                  />
+                </div>
+                {/* Set Code */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5mm' }}>
+                  <span style={{ fontSize: '5pt', fontWeight: 900, textAlign: 'center', letterSpacing: '0.1em' }}>SET</span>
+                  {SET_CODES.slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
+                    <div key={`set-${set}`} style={{ display: 'flex', alignItems: 'center', gap: '1mm' }}>
+                      <span style={{ fontSize: '5.5pt', fontWeight: 900, width: '4mm', textAlign: 'right' }}>{set}</span>
+                      <div 
+                        data-omr-set={set}
+                        style={{
+                          width: '3.5mm',
+                          height: '3.5mm',
+                          borderRadius: '50%',
+                          border: '1px solid #000',
+                        }}
+                      />
                     </div>
                   ))}
                 </div>
@@ -529,7 +523,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                     </span>
 
                     {/* A B C D bubbles */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.8mm' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '3mm' }}>
                       {OPTIONS.map((opt) => (
                         <div
                           key={`opt-${qNum}-${opt}`}
