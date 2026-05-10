@@ -189,36 +189,12 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
           pageBreakAfter: 'always',
         }}
       >
-        {/* ====== FIDUCIAL CORNER MARKERS ====== */}
-        <div style={{ position: 'absolute', top: '3mm', left: '3mm', width: '4mm', height: '4mm', backgroundColor: '#000' }} />
-        <div style={{ position: 'absolute', top: '3mm', right: '3mm', width: '4mm', height: '4mm', backgroundColor: '#000' }} />
-        <div style={{ position: 'absolute', bottom: '3mm', left: '3mm', width: '4mm', height: '4mm', backgroundColor: '#000' }} />
-        <div style={{ position: 'absolute', bottom: '3mm', right: '3mm', width: '4mm', height: '4mm', backgroundColor: '#000' }} />
-
-        {/* ====== TIMING MARKS — RIGHT EDGE ====== */}
-        <div style={{
-          position: 'absolute',
-          right: '3mm',
-          top: '10mm',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '6.5mm',
-        }}>
-          {Array.from({ length: TIMING_MARK_COUNT }).map((_, i) => (
-            <div 
-              key={`tr-${i}`}
-              data-omr-timing-right={i}
-              style={{ width: '4mm', height: '2.5mm', backgroundColor: '#000' }}
-            />
-          ))}
-        </div>
-
         {/* ====== MAIN CONTENT CONTAINER ====== */}
         <div style={{
           position: 'absolute',
           top: '9mm',
           left: '9mm',
-          right: '12mm',
+          right: '5mm',
           bottom: '6mm',
           display: 'flex',
           flexDirection: 'column',
