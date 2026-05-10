@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { QRCodeCanvas } from 'qrcode.react';
+import { QRCodeSVG } from 'qrcode.react';
 import api from '@/lib/api-client';
 
 interface OMRSheetGeneratorProps {
@@ -196,14 +196,14 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         <div style={{ position: 'absolute', bottom: '3mm', right: '3mm', width: '4mm', height: '4mm', backgroundColor: '#000' }} />
 
         {/* ====== TIMING MARKS — LEFT EDGE ====== */}
-        <div style={{ position: 'absolute', left: '3mm', top: '10mm', display: 'flex', flexDirection: 'column', gap: '5.5mm' }}>
+        <div style={{ position: 'absolute', left: '3mm', top: '10mm', bottom: '10mm', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           {Array.from({ length: 30 }).map((_, i) => (
             <div key={`tl-${i}`} style={{ width: '2.5mm', height: '2mm', backgroundColor: '#000' }} />
           ))}
         </div>
 
         {/* ====== TIMING MARKS — RIGHT EDGE ====== */}
-        <div style={{ position: 'absolute', right: '3mm', top: '10mm', display: 'flex', flexDirection: 'column', gap: '5.5mm' }}>
+        <div style={{ position: 'absolute', right: '3mm', top: '10mm', bottom: '10mm', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           {Array.from({ length: 30 }).map((_, i) => (
             <div key={`tr-${i}`} data-omr-timing-right={i} style={{ width: '2.5mm', height: '2mm', backgroundColor: '#000' }} />
           ))}
@@ -358,7 +358,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4mm' }}>
                   <span style={{ fontSize: '5pt', fontWeight: 900, letterSpacing: '0.1em' }}>SCAN</span>
                   <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
-                    <QRCodeCanvas 
+                    <QRCodeSVG 
                       value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
                       size={30} 
                       level="H"
