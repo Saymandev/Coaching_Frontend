@@ -361,10 +361,10 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                 {/* QR Code — beside SET */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4mm' }}>
                   <span style={{ fontSize: '5pt', fontWeight: 900, letterSpacing: '0.1em' }}>SCAN</span>
-                  <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
+                  <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '1.5mm', lineHeight: 0, backgroundColor: '#fff' }}>
                     <QRCodeSVG 
                       value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
-                      size={30} 
+                      size={35} 
                       level="H"
                       includeMargin={false}
                     />
