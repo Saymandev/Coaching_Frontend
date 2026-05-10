@@ -80,12 +80,6 @@ export default function OfflineExamsPage() {
   const printRef = useRef<HTMLDivElement>(null);
   const questionPaperPrintRef = useRef<HTMLDivElement>(null);
 
-  const handlePrintOMR = useReactToPrint({
-    contentRef: printRef,
-    documentTitle: `OMR_Sheets_Exam_${selectedExam?._id}`,
-    pageStyle: `@page { size: 297mm 210mm; margin: 0; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }`,
-  });
-
   const handlePrintQuestionPaper = useReactToPrint({
     contentRef: questionPaperPrintRef,
     documentTitle: `Question_Papers_Exam_${selectedExam?._id}`,
@@ -95,7 +89,33 @@ export default function OfflineExamsPage() {
   const triggerPrintOMR = (exam: Exam) => {
     setSelectedExam(exam);
     setTimeout(() => {
-      if (printRef.current) handlePrintOMR();
+      if (printRef.current) {
+        const printWindow = window.open('', '_blank');
+        if (printWindow) {
+          printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+              <head>
+                <title>OMR_Sheets_Exam_${exam._id}</title>
+                <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@100..900&display=swap" rel="stylesheet">
+                <style>
+                  @page { size: 297mm 210mm landscape; margin: 0; }
+                  body { margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: white; }
+                </style>
+              </head>
+              <body>
+                ${printRef.current.outerHTML}
+              </body>
+            </html>
+          `);
+          printWindow.document.close();
+          printWindow.focus();
+          setTimeout(() => {
+            printWindow.print();
+            printWindow.close();
+          }, 500);
+        }
+      }
     }, 100);
   };
 
