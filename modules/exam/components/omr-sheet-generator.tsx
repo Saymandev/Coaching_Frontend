@@ -537,13 +537,14 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                             width: '3.8mm',
                             height: '3.8mm',
                             borderRadius: '50%',
-                            border: '1px solid #000',
+                            border: '1px solid #c0392b',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             fontSize: '5pt',
                             fontWeight: 700,
                             lineHeight: 1,
+                            color: '#c0392b',
                           }}
                         >
                           {opt}
