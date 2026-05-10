@@ -226,28 +226,62 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
         }}>
 
           {/* ============================================================
-              TOP ROW: Logo (left) + Student Info (center) + Roll Number (right)
+              TOP ROW: QR+SET (far left) | Logo (left) | Student Info (center) | Roll Number (right)
               ============================================================ */}
           <div style={{
             display: 'flex',
             alignItems: 'flex-start',
-            marginBottom: '2mm',
-            gap: '0mm',
+            marginBottom: '1.5mm',
+            gap: '2mm',
           }}>
+
+            {/* --- FAR LEFT: QR Code + Set Code Bubbles --- */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '1.5mm',
+              flexShrink: 0,
+              paddingTop: '0.5mm',
+            }}>
+              <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
+                <QRCodeCanvas 
+                  value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
+                  size={38} 
+                  level="H"
+                  includeMargin={false}
+                />
+              </div>
+              {/* Set Code */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5mm' }}>
+                <span style={{ fontSize: '5pt', fontWeight: 900, textAlign: 'center', letterSpacing: '0.1em' }}>SET</span>
+                {SET_CODES.slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
+                  <div key={`set-${set}`} style={{ display: 'flex', alignItems: 'center', gap: '1mm' }}>
+                    <span style={{ fontSize: '5.5pt', fontWeight: 900, width: '4mm', textAlign: 'right' }}>{set}</span>
+                    <div 
+                      data-omr-set={set}
+                      style={{
+                        width: '3.5mm',
+                        height: '3.5mm',
+                        borderRadius: '50%',
+                        border: '1px solid #000',
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {/* --- LEFT: Logo & Branding --- */}
             <div style={{
-              width: '58mm',
               display: 'flex',
               alignItems: 'center',
-              gap: '2.5mm',
-              paddingTop: '2mm',
+              gap: '2mm',
               flexShrink: 0,
             }}>
               {/* Logo circle */}
               <div style={{
-                width: '16mm',
-                height: '16mm',
+                width: '15mm',
+                height: '15mm',
                 borderRadius: '50%',
                 border: '2px solid #c0392b',
                 display: 'flex',
@@ -255,7 +289,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                 justifyContent: 'center',
                 flexShrink: 0,
               }}>
-                <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+                <svg viewBox="0 0 40 40" width="26" height="26" fill="none">
                   <path d="M20 5L5 15L20 25L35 15Z" fill="#c0392b" opacity="0.85"/>
                   <path d="M9 17V29L20 35L31 29V17" stroke="#c0392b" strokeWidth="2" fill="none"/>
                   <rect x="19" y="14" width="2" height="12" fill="#c0392b"/>
@@ -265,7 +299,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
               {/* Brand text */}
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <span style={{
-                  fontSize: '20pt',
+                  fontSize: '18pt',
                   fontWeight: 900,
                   color: '#c0392b',
                   lineHeight: 1.05,
@@ -273,7 +307,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                   জাহিদ
                 </span>
                 <span style={{
-                  fontSize: '7.5pt',
+                  fontSize: '7pt',
                   fontWeight: 700,
                   color: '#c0392b',
                   lineHeight: 1.2,
@@ -284,12 +318,12 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
               </div>
             </div>
 
-            {/* --- CENTER: Student Info Fields (pink background) --- */}
+            {/* --- CENTER: Student Info Fields (pink, compact) --- */}
             <div style={{
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
-              gap: '1.2mm',
+              gap: '0.8mm',
               paddingTop: '0.5mm',
             }}>
               {[
@@ -304,16 +338,16 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                     display: 'flex',
                     alignItems: 'center',
                     backgroundColor: idx === 3 ? '#f8bbd0' : '#fce4ec',
-                    padding: '1mm 2.5mm',
+                    padding: '0.5mm 2mm',
                     borderRadius: '0.5mm',
-                    height: '5mm',
+                    height: '4mm',
                   }}
                 >
                   <span style={{ 
-                    fontSize: '6.5pt', 
+                    fontSize: '6pt', 
                     fontWeight: 900,
                     color: '#c0392b',
-                    width: '20mm',
+                    width: '18mm',
                     flexShrink: 0,
                     textTransform: 'uppercase',
                   }}>
@@ -328,15 +362,13 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
               ))}
             </div>
 
-            {/* --- RIGHT: Roll Number Grid + QR + Set Code --- */}
+            {/* --- RIGHT: Roll Number Grid --- */}
             <div style={{
-              width: '48mm',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'flex-end',
               flexShrink: 0,
-              gap: '1mm',
-              paddingLeft: '3mm',
+              gap: '0.5mm',
             }}>
               {/* Roll Number Label */}
               <span style={{
@@ -392,36 +424,6 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
                           {rowIndex}
                         </div>
                       ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* QR Code + Set Code Bubbles (side by side) */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2mm' }}>
-                <div data-omr-qr="true" style={{ border: '1px solid #000', padding: '0.5px', lineHeight: 0 }}>
-                  <QRCodeCanvas 
-                    value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
-                    size={32} 
-                    level="H"
-                    includeMargin={false}
-                  />
-                </div>
-                {/* Set Code */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6mm' }}>
-                  <span style={{ fontSize: '4.5pt', fontWeight: 900, textAlign: 'center' }}>SET</span>
-                  {SET_CODES.slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
-                    <div key={`set-${set}`} style={{ display: 'flex', alignItems: 'center', gap: '1mm' }}>
-                      <span style={{ fontSize: '5pt', fontWeight: 900, width: '4mm', textAlign: 'right' }}>{set}</span>
-                      <div 
-                        data-omr-set={set}
-                        style={{
-                          width: '3.2mm',
-                          height: '3.2mm',
-                          borderRadius: '50%',
-                          border: '0.8px solid #000',
-                        }}
-                      />
                     </div>
                   ))}
                 </div>
