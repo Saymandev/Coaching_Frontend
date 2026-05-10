@@ -83,11 +83,13 @@ export default function OfflineExamsPage() {
   const handlePrintOMR = useReactToPrint({
     contentRef: printRef,
     documentTitle: `OMR_Sheets_Exam_${selectedExam?._id}`,
+    pageStyle: `@page { size: A4 landscape; margin: 0; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }`,
   });
 
   const handlePrintQuestionPaper = useReactToPrint({
     contentRef: questionPaperPrintRef,
     documentTitle: `Question_Papers_Exam_${selectedExam?._id}`,
+    pageStyle: `@page { size: A4 portrait; margin: 0; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }`,
   });
 
   const triggerPrintOMR = (exam: Exam) => {
