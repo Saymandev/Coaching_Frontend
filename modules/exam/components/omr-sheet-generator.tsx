@@ -185,7 +185,6 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
           backgroundColor: '#fff',
           color: '#000',
           fontFamily: "'Noto Sans Bengali', 'Hind Siliguri', sans-serif",
-          overflow: 'hidden',
           boxSizing: 'border-box',
           pageBreakAfter: 'always',
         }}
@@ -219,7 +218,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
           position: 'absolute',
           top: '9mm',
           left: '9mm',
-          right: '14mm',
+          right: '12mm',
           bottom: '6mm',
           display: 'flex',
           flexDirection: 'column',
@@ -331,8 +330,8 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
               </div>
             </div>
 
-            {/* --- RIGHT BLOCK: Roll Number | SET | QR — horizontal, flex to fill remaining space --- */}
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.3mm' }}>
+            {/* --- RIGHT BLOCK: Roll Number | SET | QR — horizontal, fixed width --- */}
+            <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.3mm' }}>
               {/* Roll Number Label */}
               <span style={{ fontSize: '5.5pt', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', alignSelf: 'flex-end', marginBottom: '0.3mm', paddingRight: '2mm' }}>
                 Roll Number
