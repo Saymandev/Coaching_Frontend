@@ -30,6 +30,7 @@ import { QuestionPaperGenerator } from '@/modules/exam/components/question-paper
 import { BulkUploadModal } from '@/modules/result/components/bulk-upload-modal';
 import { OfflineEntryModal } from '@/modules/result/components/offline-entry-modal';
 import { OmrScanModal } from '@/modules/exam/components/omr-scan-modal';
+import { BulkOmrScanner } from '@/modules/exam/components/bulk-omr-scanner';
 import { 
   Table, 
   TableBody, 
@@ -72,6 +73,7 @@ export default function OfflineExamsPage() {
   const [isOfflineModalOpen, setIsOfflineModalOpen] = useState(false);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
   const [isOmrScanModalOpen, setIsOmrScanModalOpen] = useState(false);
+  const [isBulkOmrOpen, setIsBulkOmrOpen] = useState(false);
   
   // Print Refs
   const [numberOfSets, setNumberOfSets] = useState(4);
@@ -115,6 +117,11 @@ export default function OfflineExamsPage() {
   const openOmrScan = (exam: Exam) => {
     setSelectedExam(exam);
     setIsOmrScanModalOpen(true);
+  };
+
+  const openBulkOmrScan = (exam: Exam) => {
+    setSelectedExam(exam);
+    setIsBulkOmrOpen(true);
   };
 
   const examFilterFields: FilterField[] = [
@@ -283,11 +290,17 @@ export default function OfflineExamsPage() {
                               Bulk CSV Upload
                             </DropdownMenuItem>
                             {(!exam.questions || exam.questions.length === 0 || exam.questions.some((q: any) => q.type === 'mcq')) && (
-                              <DropdownMenuItem onClick={() => openOmrScan(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-emerald-500/10 focus:text-emerald-500">
-                                <Activity className="mr-2 h-4 w-4" />
-                                Auto-Scan OMR (Camera/Image)
-                              </DropdownMenuItem>
-                            )}
+                              <>
+                               <DropdownMenuItem onClick={() => openBulkOmrScan(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-emerald-500/10 focus:text-emerald-500">
+                                 <Activity className="mr-2 h-4 w-4" />
+                                 Bulk OMR Scan (Batch)
+                               </DropdownMenuItem>
+                               <DropdownMenuItem onClick={() => openOmrScan(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-white/5 focus:text-white">
+                                 <Activity className="mr-2 h-4 w-4" />
+                                 Single OMR Scan
+                               </DropdownMenuItem>
+                              </>
+                             )}
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </div>
@@ -352,6 +365,12 @@ export default function OfflineExamsPage() {
           <OmrScanModal 
             open={isOmrScanModalOpen}
             onOpenChange={setIsOmrScanModalOpen}
+            examId={selectedExam._id}
+            examTitle={selectedExam.title || 'Exam'}
+          />
+          <BulkOmrScanner
+            open={isBulkOmrOpen}
+            onOpenChange={setIsBulkOmrOpen}
             examId={selectedExam._id}
             examTitle={selectedExam.title || 'Exam'}
           />

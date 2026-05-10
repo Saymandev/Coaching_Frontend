@@ -9,10 +9,18 @@ interface OMRSheetGeneratorProps {
   numberOfSets?: number;
 }
 
+// Fixed 100-slot layout constants
+const TOTAL_SLOTS = 100;
+const ROWS_PER_COL = 20;
+const NUM_COLS = 5; // 5 columns × 20 rows = 100
+const OPTIONS = ['A', 'B', 'C', 'D'];
+const REG_DIGITS = 10;
+const SET_CODES = ['A', 'B', 'C', 'D'];
+const TIMING_MARK_COUNT = 25; // Timing marks along edges
+
 export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGeneratorProps>(({ exam, courseTitle, batchName, numberOfSets = 4 }, externalRef) => {
   const internalRef = useRef<HTMLDivElement>(null);
   
-  // Use combined ref to support both printing and local measurement
   const setRefs = (element: HTMLDivElement) => {
     internalRef.current = element;
     if (typeof externalRef === 'function') {
@@ -24,25 +32,36 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
 
   if (!exam) return null;
 
-  // Auto-Calibration
+  // Build the 5-column answer grid
+  const columns: number[][] = [];
+  for (let col = 0; col < NUM_COLS; col++) {
+    const start = col * ROWS_PER_COL + 1;
+    const end = Math.min(start + ROWS_PER_COL - 1, TOTAL_SLOTS);
+    const group: number[] = [];
+    for (let q = start; q <= end; q++) {
+      group.push(q);
+    }
+    columns.push(group);
+  }
+
+  // Auto-Calibration: Measure all bubble positions and send to backend
   useEffect(() => {
     if (!exam?._id || !internalRef.current) return;
     
-    // Slight delay to ensure DOM is fully painted with proper dimensions
     const timer = setTimeout(async () => {
       const container = internalRef.current;
       if (!container) return;
 
       const containerRect = container.getBoundingClientRect();
-      
-      // Safety check: if width is 0, component is likely completely hidden/unmounted
       if (containerRect.width === 0) return;
 
       const layoutMap: Record<string, any> = {
         qr: null,
         bubbles: {},
         regBubbles: [],
-        setBubbles: {}
+        setBubbles: {},
+        timingMarksLeft: [],
+        timingMarksBottom: [],
       };
 
       // Measure QR
@@ -60,12 +79,10 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
       // Measure Answer Bubbles
       const bubbles = container.querySelectorAll('[data-omr-bubble]');
       bubbles.forEach(b => {
-        const id = b.getAttribute('data-omr-bubble'); // format: "1-A"
+        const id = b.getAttribute('data-omr-bubble');
         if (!id) return;
         const [qNum, opt] = id.split('-');
-        
         if (!layoutMap.bubbles[qNum]) layoutMap.bubbles[qNum] = {};
-        
         const rect = b.getBoundingClientRect();
         layoutMap.bubbles[qNum][opt] = {
           x: (rect.left - containerRect.left) + (rect.width / 2),
@@ -78,12 +95,10 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
       // Measure Registration Bubbles
       const regBubbles = container.querySelectorAll('[data-omr-reg]');
       regBubbles.forEach(b => {
-        const id = b.getAttribute('data-omr-reg'); // format: "col-row"
+        const id = b.getAttribute('data-omr-reg');
         if (!id) return;
         const [col, row] = id.split('-').map(Number);
-        
         if (!layoutMap.regBubbles[col]) layoutMap.regBubbles[col] = [];
-        
         const rect = b.getBoundingClientRect();
         layoutMap.regBubbles[col][row] = {
           x: (rect.left - containerRect.left) + (rect.width / 2),
@@ -98,9 +113,34 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
       setBubbles.forEach(b => {
         const setCode = b.getAttribute('data-omr-set');
         if (!setCode) return;
-        
         const rect = b.getBoundingClientRect();
         layoutMap.setBubbles[setCode] = {
+          x: (rect.left - containerRect.left) + (rect.width / 2),
+          y: (rect.top - containerRect.top) + (rect.height / 2),
+          width: rect.width,
+          height: rect.height
+        };
+      });
+
+      // Measure Timing Marks (Left)
+      const leftMarks = container.querySelectorAll('[data-omr-timing-left]');
+      leftMarks.forEach(b => {
+        const idx = Number(b.getAttribute('data-omr-timing-left'));
+        const rect = b.getBoundingClientRect();
+        layoutMap.timingMarksLeft[idx] = {
+          x: (rect.left - containerRect.left) + (rect.width / 2),
+          y: (rect.top - containerRect.top) + (rect.height / 2),
+          width: rect.width,
+          height: rect.height
+        };
+      });
+
+      // Measure Timing Marks (Bottom)
+      const bottomMarks = container.querySelectorAll('[data-omr-timing-bottom]');
+      bottomMarks.forEach(b => {
+        const idx = Number(b.getAttribute('data-omr-timing-bottom'));
+        const rect = b.getBoundingClientRect();
+        layoutMap.timingMarksBottom[idx] = {
           x: (rect.left - containerRect.left) + (rect.width / 2),
           y: (rect.top - containerRect.top) + (rect.height / 2),
           width: rect.width,
@@ -119,19 +159,6 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
     return () => clearTimeout(timer);
   }, [exam._id, exam.questions?.length, exam.questionsToShow]);
 
-  // Use questionsToShow if set, otherwise fall back to total questions
-  const totalQuestions = exam.questions?.length || 50;
-  const numQuestions = (exam.questionsToShow && exam.questionsToShow > 0) ? Math.min(exam.questionsToShow, totalQuestions) : totalQuestions;
-  const questions = Array.from({ length: numQuestions }, (_, i) => i + 1);
-
-  // Determine columns — use 4 columns for compact layout
-  const columns = [];
-  const numCols = numQuestions <= 20 ? 2 : numQuestions <= 60 ? 4 : 4;
-  const chunkSize = Math.ceil(numQuestions / numCols);
-  for (let i = 0; i < questions.length; i += chunkSize) {
-    columns.push(questions.slice(i, i + chunkSize));
-  }
-
   return (
     <div className="absolute top-0 left-0 -z-[9999] opacity-0 pointer-events-none">
       <style type="text/css" media="print">
@@ -142,127 +169,182 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
       </style>
       <div 
         ref={setRefs} 
-        className="bg-white text-black font-sans w-[210mm] h-[297mm] p-[10mm] relative box-border overflow-hidden"
+        className="bg-white text-black relative box-border overflow-hidden"
         style={{
-           width: '210mm',
-           height: '297mm',
-           pageBreakAfter: 'always',
+          width: '210mm',
+          height: '297mm',
+          fontFamily: "'Noto Sans Bengali', 'Hind Siliguri', Arial, sans-serif",
+          pageBreakAfter: 'always',
         }}
       >
-        {/* Fiducial Markers - 4 corners for professional alignment */}
-        <div className="absolute top-4 left-4 w-6 h-6 bg-black" />
-        <div className="absolute top-4 right-4 w-6 h-6 bg-black" />
-        <div className="absolute bottom-4 left-4 w-6 h-6 bg-black" />
-        <div className="absolute bottom-4 right-4 w-6 h-6 bg-black" />
+        {/* ====== FIDUCIAL CORNER MARKERS ====== */}
+        <div className="absolute top-[3mm] left-[3mm] w-[5mm] h-[5mm] bg-black" />
+        <div className="absolute top-[3mm] right-[3mm] w-[5mm] h-[5mm] bg-black" />
+        <div className="absolute bottom-[3mm] left-[3mm] w-[5mm] h-[5mm] bg-black" />
+        <div className="absolute bottom-[3mm] right-[3mm] w-[5mm] h-[5mm] bg-black" />
 
-        <div className="px-6 py-4 h-full flex flex-col border-[3px] border-black">
-          {/* Header Section */}
-          <div className="flex justify-between items-center border-b-2 border-black pb-4 mb-4 px-4 pt-2">
-            <div className="flex flex-col items-center flex-1">
-              <h1 className="text-3xl font-black uppercase tracking-widest text-center">ZAHID COACHING</h1>
-              <h2 className="text-lg font-bold uppercase mt-1 text-center bg-black text-white px-4 py-1">{exam.title}</h2>
-              <div className="flex gap-8 text-xs font-bold uppercase text-black/80 mt-2">
-                <span>Course: {courseTitle}</span>
-                <span>Batch: {batchName}</span>
+        {/* ====== TIMING MARKS — LEFT EDGE ====== */}
+        <div className="absolute left-[3mm] top-[12mm] flex flex-col" style={{ gap: '8.5mm' }}>
+          {Array.from({ length: TIMING_MARK_COUNT }).map((_, i) => (
+            <div 
+              key={`tl-${i}`}
+              data-omr-timing-left={i}
+              className="bg-black"
+              style={{ width: '4mm', height: '2.5mm' }}
+            />
+          ))}
+        </div>
+
+        {/* ====== TIMING MARKS — BOTTOM EDGE ====== */}
+        <div className="absolute bottom-[3mm] left-[12mm] flex flex-row" style={{ gap: '5.5mm' }}>
+          {Array.from({ length: TIMING_MARK_COUNT }).map((_, i) => (
+            <div 
+              key={`tb-${i}`}
+              data-omr-timing-bottom={i}
+              className="bg-black"
+              style={{ width: '2.5mm', height: '4mm' }}
+            />
+          ))}
+        </div>
+
+        {/* ====== MAIN CONTENT AREA ====== */}
+        <div 
+          className="absolute flex flex-col"
+          style={{
+            top: '10mm',
+            left: '10mm',
+            right: '6mm',
+            bottom: '10mm',
+          }}
+        >
+          {/* ---- HEADER ---- */}
+          <div className="flex items-start border-b-[2px] border-black" style={{ paddingBottom: '3mm', marginBottom: '2mm' }}>
+            {/* Left: Branding */}
+            <div className="flex-1 flex flex-col items-center justify-center" style={{ paddingTop: '1mm' }}>
+              <h1 
+                className="font-black uppercase tracking-[0.15em] text-center leading-none"
+                style={{ fontSize: '18pt' }}
+              >
+                জাহিদ কোচিং
+              </h1>
+              <div 
+                className="bg-black text-white font-bold uppercase text-center leading-tight"
+                style={{ fontSize: '8pt', padding: '1mm 4mm', marginTop: '1.5mm', letterSpacing: '0.1em' }}
+              >
+                {exam.title}
+              </div>
+              <div className="flex gap-4 items-center" style={{ marginTop: '1.5mm' }}>
+                <span className="font-bold uppercase" style={{ fontSize: '7pt', color: '#333' }}>
+                  কোর্স: {courseTitle}
+                </span>
+                <span style={{ fontSize: '7pt', color: '#999' }}>|</span>
+                <span className="font-bold uppercase" style={{ fontSize: '7pt', color: '#333' }}>
+                  ব্যাচ: {batchName}
+                </span>
               </div>
             </div>
-            
-            <div className="flex flex-col items-center gap-1 ml-4 shrink-0">
-              <div className="border-[3px] border-black p-0.5" data-omr-qr="true">
+
+            {/* Right: QR Code */}
+            <div className="flex flex-col items-center shrink-0" style={{ marginLeft: '3mm' }}>
+              <div className="border-[2px] border-black p-[1px]" data-omr-qr="true">
                 <QRCodeCanvas 
                   value={JSON.stringify({ type: 'OMR', eId: exam._id })} 
-                  size={60} 
+                  size={52} 
                   level="H"
                   includeMargin={false}
                 />
               </div>
-              <span className="text-[7px] font-black uppercase tracking-widest">{exam._id.slice(-6)}</span>
+              <span className="font-black uppercase tracking-[0.2em]" style={{ fontSize: '5pt', marginTop: '0.5mm' }}>
+                {exam._id.slice(-6)}
+              </span>
             </div>
           </div>
 
-          {/* Instructions Box */}
-          <div className="mx-4 mb-4 border border-black p-2 bg-gray-50/50">
-            <p className="text-[9px] font-bold uppercase text-center leading-tight">
-              ⚠️ INSTRUCTIONS: Use a black ballpoint pen to fill the circles completely (⬤). Do not use pencil. Do not fold the sheet. Stray marks may cause invalidation.
-            </p>
+          {/* ---- INSTRUCTIONS ---- */}
+          <div 
+            className="border border-black text-center leading-tight"
+            style={{ padding: '1.2mm 2mm', marginBottom: '2mm', fontSize: '6.5pt', backgroundColor: '#fafafa' }}
+          >
+            <span className="font-bold">
+              ১. উত্তরপত্র পূরণের জন্য কালো বল পয়েন্ট কলম ব্যবহার করুন।
+              ২. সঠিক উত্তরের বৃত্ত সম্পূর্ণ কালো করুন (⬤)।
+              ৩. পেন্সিল বা হোয়াইটনার ব্যবহার করবেন না।
+              ৪. ভাঁজ করবেন না।
+            </span>
           </div>
 
-          {/* Identity Section - TOP */}
-          <div className="flex justify-around items-start border-b-2 border-black pb-6 mx-4">
-            {/* Roll Number */}
-            <div className="flex flex-col items-center border-2 border-black p-2">
-              <h3 className="text-[10px] font-black uppercase tracking-widest border-b border-black w-full text-center pb-1 mb-2">Roll Number</h3>
-              <div className="flex justify-between gap-1">
-                {Array.from({ length: 6 }).map((_, colIndex) => (
-                  <div key={`roll-${colIndex}`} className="flex flex-col gap-1 items-center">
-                    <div className="w-5 h-6 border border-black mb-1 bg-white" />
-                    {Array.from({ length: 10 }).map((_, rowIndex) => (
-                      <div 
-                        key={`r-${colIndex}-${rowIndex}`} 
-                        className="w-[14px] h-[14px] rounded-full border border-black flex items-center justify-center text-[7px] font-bold"
-                      >
-                        {rowIndex}
-                      </div>
-                    ))}
-                  </div>
-                ))}
+          {/* ---- STUDENT INFO FIELDS ---- */}
+          <div className="flex border-b-[2px] border-black" style={{ paddingBottom: '2mm', marginBottom: '2mm', gap: '3mm' }}>
+            <div className="flex-1 flex flex-col" style={{ gap: '1.5mm' }}>
+              <div className="flex items-center" style={{ gap: '2mm' }}>
+                <span className="font-black uppercase whitespace-nowrap" style={{ fontSize: '7pt' }}>Name:</span>
+                <div className="flex-1 border-b border-black" style={{ minHeight: '4mm' }} />
+              </div>
+              <div className="flex items-center" style={{ gap: '2mm' }}>
+                <span className="font-black uppercase whitespace-nowrap" style={{ fontSize: '7pt' }}>Exam Name:</span>
+                <div className="flex-1 border-b border-black" style={{ minHeight: '4mm' }} />
               </div>
             </div>
-
-            {/* Registration Number */}
-            <div className="flex flex-col items-center border-2 border-black p-2">
-              <h3 className="text-[10px] font-black uppercase tracking-widest border-b border-black w-full text-center pb-1 mb-2">Registration No.</h3>
-              <div className="flex justify-between gap-1">
-                {Array.from({ length: 10 }).map((_, colIndex) => (
-                  <div key={`reg-${colIndex}`} className="flex flex-col gap-1 items-center">
-                    <div className="w-5 h-6 border border-black mb-1 bg-white" />
-                    {Array.from({ length: 10 }).map((_, rowIndex) => (
-                      <div 
-                        key={`rg-${colIndex}-${rowIndex}`} 
-                        data-omr-reg={`${colIndex}-${rowIndex}`}
-                        className="w-[14px] h-[14px] rounded-full border border-black flex items-center justify-center text-[7px] font-bold"
-                      >
-                        {rowIndex}
-                      </div>
-                    ))}
-                  </div>
-                ))}
+            <div className="flex-1 flex flex-col" style={{ gap: '1.5mm' }}>
+              <div className="flex items-center" style={{ gap: '2mm' }}>
+                <span className="font-black uppercase whitespace-nowrap" style={{ fontSize: '7pt' }}>Batch Name:</span>
+                <div className="flex-1 border-b border-black" style={{ minHeight: '4mm' }} />
+              </div>
+              <div className="flex items-center" style={{ gap: '2mm' }}>
+                <span className="font-black uppercase whitespace-nowrap" style={{ fontSize: '7pt' }}>Exam Date:</span>
+                <div className="flex-1 border-b border-black" style={{ minHeight: '4mm' }} />
               </div>
             </div>
+          </div>
 
-            {/* Set Code */}
-            <div className="flex flex-col items-center border-2 border-black p-2">
-              <h3 className="text-[10px] font-black uppercase tracking-widest border-b border-black w-full text-center pb-1 mb-2">Set Code</h3>
-              <div className="flex justify-center gap-2">
-                {['A', 'B', 'C', 'D'].slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
-                  <div key={`set-${set}`} className="flex flex-col gap-2 items-center">
-                    <span className="text-[10px] font-black bg-black text-white w-4 h-4 flex items-center justify-center">{set}</span>
+          {/* ---- ANSWER GRID (5 columns × 20 rows) ---- */}
+          <div className="flex-1 flex flex-col">
+            <div 
+              className="flex justify-center"
+              style={{ gap: '1mm' }}
+            >
+              {columns.map((colQuestions, colIdx) => (
+                <div 
+                  key={`acol-${colIdx}`}
+                  className="flex flex-col border border-black"
+                  style={{ flex: 1 }}
+                >
+                  {/* Column Header */}
+                  <div 
+                    className="bg-black text-white font-black text-center uppercase"
+                    style={{ fontSize: '6pt', padding: '0.5mm 0', letterSpacing: '0.1em' }}
+                  >
+                    {colQuestions[0]}–{colQuestions[colQuestions.length - 1]}
+                  </div>
+
+                  {/* Question Rows */}
+                  {colQuestions.map((qNum, rowIdx) => (
                     <div 
-                      data-omr-set={set}
-                      className="w-[16px] h-[16px] rounded-full border-[1.5px] border-black flex items-center justify-center text-[9px] font-bold mt-2"
+                      key={`q-${qNum}`}
+                      className="flex items-center border-t border-black/30"
+                      style={{ 
+                        padding: '0.3mm 1mm',
+                        backgroundColor: rowIdx % 2 === 0 ? '#ffffff' : '#f7f7f7',
+                      }}
                     >
-                      {set}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Answer Matrix - BOTTOM */}
-          <div className="flex-1 flex items-start justify-center pt-4">
-            <div className="flex gap-6">
-              {columns.map((columnGroup, colGroupIndex) => (
-                <div key={`col-${colGroupIndex}`} className="flex flex-col  ">
-                  {columnGroup.map((qNum) => (
-                    <div key={`q-${qNum}`} className="flex items-center gap-3 mb-[5px]">
-                      <span className="text-[11px] font-black w-6 text-right">{qNum}.</span>
-                      <div className="flex gap-2.5">
-                        {['A', 'B', 'C', 'D'].map((opt) => (
-                          <div 
+                      <span 
+                        className="font-black text-right shrink-0"
+                        style={{ fontSize: '7pt', width: '5mm', marginRight: '1.5mm' }}
+                      >
+                        {String(qNum).padStart(2, '0')}
+                      </span>
+                      <div className="flex items-center" style={{ gap: '2mm' }}>
+                        {OPTIONS.map((opt) => (
+                          <div
                             key={`opt-${qNum}-${opt}`}
                             data-omr-bubble={`${qNum}-${opt}`}
-                            className="w-[18px] h-[18px] rounded-full border-[1.5px] border-black flex items-center justify-center text-[8px] font-bold text-black/80"
+                            className="rounded-full border-[1.2px] border-black flex items-center justify-center font-bold"
+                            style={{
+                              width: '4mm',
+                              height: '4mm',
+                              fontSize: '5.5pt',
+                              lineHeight: 1,
+                            }}
                           >
                             {opt}
                           </div>
@@ -275,13 +357,96 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
             </div>
           </div>
 
-          {/* Signatures */}
-          <div className="border-t-2 border-black pt-8 px-8 pb-4 mt-auto flex justify-between">
-            <div className="w-48 text-center border-t border-black pt-1">
-              <p className="text-[10px] font-black uppercase">Candidate's Signature</p>
+          {/* ---- BOTTOM SECTION: REG NO + SET CODE + SIGNATURE ---- */}
+          <div 
+            className="border-t-[2px] border-black flex items-start"
+            style={{ paddingTop: '2mm', marginTop: '1.5mm', gap: '3mm' }}
+          >
+            {/* Registration Number Grid */}
+            <div className="border-[1.5px] border-black shrink-0" style={{ padding: '1.5mm' }}>
+              <h3 
+                className="font-black uppercase text-center border-b border-black"
+                style={{ fontSize: '6pt', paddingBottom: '0.5mm', marginBottom: '1mm', letterSpacing: '0.15em' }}
+              >
+                Registration No.
+              </h3>
+              <div className="flex" style={{ gap: '0.5mm' }}>
+                {Array.from({ length: REG_DIGITS }).map((_, colIndex) => (
+                  <div key={`reg-${colIndex}`} className="flex flex-col items-center" style={{ gap: '0.3mm' }}>
+                    {/* Write-in box */}
+                    <div 
+                      className="border border-black bg-white"
+                      style={{ width: '3.5mm', height: '4mm', marginBottom: '0.3mm' }}
+                    />
+                    {/* 0-9 bubbles */}
+                    {Array.from({ length: 10 }).map((_, rowIndex) => (
+                      <div 
+                        key={`rg-${colIndex}-${rowIndex}`} 
+                        data-omr-reg={`${colIndex}-${rowIndex}`}
+                        className="rounded-full border-[1px] border-black flex items-center justify-center font-bold"
+                        style={{
+                          width: '3.2mm',
+                          height: '3.2mm',
+                          fontSize: '4.5pt',
+                          lineHeight: 1,
+                        }}
+                      >
+                        {rowIndex}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="w-48 text-center border-t border-black pt-1">
-              <p className="text-[10px] font-black uppercase">Invigilator's Signature</p>
+
+            {/* Set Code */}
+            <div className="border-[1.5px] border-black shrink-0" style={{ padding: '1.5mm' }}>
+              <h3 
+                className="font-black uppercase text-center border-b border-black"
+                style={{ fontSize: '6pt', paddingBottom: '0.5mm', marginBottom: '1mm', letterSpacing: '0.15em' }}
+              >
+                Set Code
+              </h3>
+              <div className="flex flex-col items-center" style={{ gap: '1.5mm' }}>
+                {SET_CODES.slice(0, Math.max(2, Math.min(numberOfSets, 4))).map((set) => (
+                  <div key={`set-${set}`} className="flex items-center" style={{ gap: '2mm' }}>
+                    <span 
+                      className="font-black bg-black text-white flex items-center justify-center"
+                      style={{ width: '3.5mm', height: '3.5mm', fontSize: '6pt' }}
+                    >
+                      {set}
+                    </span>
+                    <div 
+                      data-omr-set={set}
+                      className="rounded-full border-[1.2px] border-black flex items-center justify-center font-bold"
+                      style={{
+                        width: '4mm',
+                        height: '4mm',
+                        fontSize: '5.5pt',
+                        lineHeight: 1,
+                      }}
+                    >
+                      {set}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Signatures */}
+            <div className="flex-1 flex items-end justify-between" style={{ paddingTop: '10mm' }}>
+              <div className="text-center" style={{ width: '35mm' }}>
+                <div className="border-t border-black" style={{ marginBottom: '0.5mm' }} />
+                <span className="font-black uppercase" style={{ fontSize: '5.5pt' }}>
+                  পরীক্ষার্থীর স্বাক্ষর
+                </span>
+              </div>
+              <div className="text-center" style={{ width: '35mm' }}>
+                <div className="border-t border-black" style={{ marginBottom: '0.5mm' }} />
+                <span className="font-black uppercase" style={{ fontSize: '5.5pt' }}>
+                  তত্ত্বাবধায়কের স্বাক্ষর
+                </span>
+              </div>
             </div>
           </div>
         </div>

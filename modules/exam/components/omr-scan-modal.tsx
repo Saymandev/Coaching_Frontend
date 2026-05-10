@@ -394,7 +394,11 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               <div className="h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
                 <div className="grid grid-cols-2 gap-4">
                   {scanResult.results.map((r: any) => (
-                    <div key={r.questionNumber} className={`p-3 rounded-xl border flex items-center justify-between ${r.confidence === 'low' ? 'border-amber-500/50 bg-amber-500/5' : 'border-white/5 bg-white/[0.02]'}`}>
+                    <div key={r.questionNumber} className={`p-3 rounded-xl border flex items-center justify-between ${
+                      r.confidence === 'low' ? 'border-amber-500/50 bg-amber-500/5' : 
+                      r.confidence === 'medium' ? 'border-yellow-500/30 bg-yellow-500/5' :
+                      'border-white/5 bg-white/[0.02]'
+                    }`}>
                       <div className="flex items-center gap-3">
                         <span className="text-xs font-black w-6 text-muted-foreground">{r.questionNumber}.</span>
                         <div className="flex gap-1.5">
@@ -415,11 +419,21 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                         </div>
                       </div>
                       
-                      {r.confidence === 'low' ? (
-                        <AlertTriangle className="h-4 w-4 text-amber-500" />
-                      ) : (
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500/50" />
-                      )}
+                      <div className="flex items-center gap-1.5">
+                        {r.confidenceScore !== undefined && (
+                          <span className={`text-[9px] font-bold ${
+                            r.confidence === 'high' ? 'text-emerald-500/60' :
+                            r.confidence === 'medium' ? 'text-yellow-500' : 'text-amber-500'
+                          }`}>{r.confidenceScore}%</span>
+                        )}
+                        {r.confidence === 'low' ? (
+                          <AlertTriangle className="h-4 w-4 text-amber-500" />
+                        ) : r.confidence === 'medium' ? (
+                          <AlertTriangle className="h-4 w-4 text-yellow-500/70" />
+                        ) : (
+                          <CheckCircle2 className="h-4 w-4 text-emerald-500/50" />
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
