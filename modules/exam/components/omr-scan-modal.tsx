@@ -71,10 +71,11 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     formData.append('file', file, 'scan.jpg');
 
     try {
-      const { data } = await api.post('/omr/scan', formData, {
+      const { data } = await api.post(`/omr/scan?examId=${examId}`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
+        timeout: 60000, // 60s for AI vision processing
       });
       
       const result = data.data;

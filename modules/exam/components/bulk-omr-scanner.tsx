@@ -92,9 +92,9 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
       setProgressLabel(`Processing ${selectedFiles.length} sheets...`);
       setProgress(30);
 
-      const { data } = await api.post('/omr/scan/bulk', formData, {
+      const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
-        timeout: 300000, // 5 min timeout for large batches
+        timeout: 600000, // 10 min timeout for large batches with AI vision
       });
 
       setProgress(100);
