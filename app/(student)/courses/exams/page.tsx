@@ -256,7 +256,18 @@ export default function StudentExamsPage() {
                  const isGraded = result?.isGraded;
 
                  return (
-                   <div key={exam._id} className="p-6 bg-white/[0.02] border border-white/5 rounded-3xl flex items-center justify-between group hover:border-purple-500/20 transition-all">
+                    <div 
+                      key={exam._id} 
+                      className={cn(
+                        "p-6 bg-white/[0.02] border border-white/5 rounded-3xl flex items-center justify-between group transition-all",
+                        result && isGraded ? "hover:border-emerald-500/30 cursor-pointer" : "hover:border-purple-500/20"
+                      )}
+                      onClick={() => {
+                        if (result && isGraded) {
+                          router.push(`/courses/exams/result/${result._id}`);
+                        }
+                      }}
+                    >
                       <div className="flex items-center gap-4">
                          <div className="h-12 w-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-500">
                             <ShieldCheck className="h-5 w-5" />
@@ -278,9 +289,12 @@ export default function StudentExamsPage() {
                       </div>
 
                       {result && isGraded && (
-                        <div className="flex items-baseline gap-1 bg-white/[0.02] px-4 py-2 rounded-xl border border-white/5">
-                           <span className="text-xl font-black italic text-purple-400">{result.totalMarksObtained}</span>
-                           <span className="text-[9px] font-black uppercase text-purple-500/30">/ {exam.totalMarks}</span>
+                        <div className="flex items-center gap-3">
+                           <div className="flex items-baseline gap-1 bg-white/[0.02] px-4 py-2 rounded-xl border border-white/5 group-hover:border-emerald-500/20 transition-all">
+                              <span className="text-xl font-black italic text-purple-400 group-hover:text-emerald-400 transition-colors">{result.totalMarksObtained}</span>
+                              <span className="text-[9px] font-black uppercase text-purple-500/30">/ {exam.totalMarks}</span>
+                           </div>
+                           <ChevronRight className="h-5 w-5 text-white/10 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
                         </div>
                       )}
 
