@@ -107,22 +107,22 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
         });
       }, 500);
 
-      const { data } = await api.post('/omr/scan/bulk', formData, {
+      const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
-        timeout: 300000, // 5 min timeout for large batches
+        timeout: 600000, // 10 min timeout for AI vision processing
       });
 
       clearInterval(progressInterval);
       setProgress(100);
 
       const result = data.data;
-      setSuccessResults(result.successResults || []);
-      setFailedResults(result.failedResults || []);
+      setSuccessResults(result.autoSaved || []);
+      setFailedResults([...(result.flagged || []), ...(result.failed || [])]);
       setState('complete');
 
       toast({
         title: 'Bulk Scan Complete',
-        description: `${result.successCount} saved, ${result.failedCount} need review.`,
+        description: `${result.autoSavedCount || 0} saved, ${(result.flaggedCount || 0) + (result.failedCount || 0)} need review.`,
       });
     } catch (error: any) {
       toast({
@@ -236,7 +236,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
               </div>
               <div className="text-center space-y-2">
                 <h3 className="text-lg font-black uppercase tracking-widest">Processing {selectedFiles.length} Sheets...</h3>
-                <p className="text-[11px] text-muted-foreground font-bold">Extracting QR Codes • Reading Registration Numbers • Scoring Answers</p>
+                <p className="text-[11px] text-muted-foreground font-bold">AI Vision Reading Bubbles • Detecting Registration Numbers • Scoring Answers</p>
               </div>
               {/* Progress Bar */}
               <div className="w-full max-w-md">
