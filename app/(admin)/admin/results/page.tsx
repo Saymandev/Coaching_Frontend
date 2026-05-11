@@ -345,19 +345,25 @@ export default function ResultsPage() {
                           const optionLetter = String.fromCharCode(65 + oi);
                           const isStudentChoice = answer.studentAnswer === opt || answer.studentAnswer === optionLetter;
                           const isCorrectOption = question.correctAnswer === optionLetter;
+                          const isCorrectAndChosen = isStudentChoice && isCorrectOption;
+                          const isWrongChoice = isStudentChoice && !isCorrectOption;
                           return (
                             <div key={oi} className={`p-3 rounded-xl border text-xs font-bold flex items-center gap-2 ${
+                              isCorrectAndChosen ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400 ring-2 ring-emerald-500/40' :
+                              isWrongChoice ? 'border-red-500/30 bg-red-500/5 text-red-400' : 
                               isCorrectOption ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-400' : 
-                              isStudentChoice && !answer.isCorrect ? 'border-red-500/30 bg-red-500/5 text-red-400' : 
                               'border-white/5 bg-black text-white/60'
                             }`}>
                               <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-black ${
+                                isCorrectAndChosen ? 'bg-emerald-500 text-black' :
+                                isWrongChoice ? 'bg-red-500/20 text-red-500' :
                                 isCorrectOption ? 'bg-emerald-500/20 text-emerald-500' : 
-                                isStudentChoice ? 'bg-red-500/20 text-red-500' : 
                                 'bg-white/5 text-white/30'
                               }`}>{optionLetter}</span>
                               {opt}
-                              {isCorrectOption && <CheckCircle2 className="h-3 w-3 ml-auto text-emerald-500" />}
+                              {isCorrectAndChosen && <CheckCircle2 className="h-4 w-4 ml-auto text-emerald-500" />}
+                              {isCorrectOption && !isStudentChoice && <CheckCircle2 className="h-3 w-3 ml-auto text-emerald-500/50" />}
+                              {isWrongChoice && <span className="ml-auto text-[9px] text-red-400 font-black">✗</span>}
                             </div>
                           );
                         })}
