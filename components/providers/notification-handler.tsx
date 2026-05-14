@@ -12,7 +12,7 @@ export const NotificationHandler = () => {
   
   useEffect(() => {
     // Log stable sync status for diagnostics
-    console.log('[Notification System] Global Sync Active. Pending Transmissions:', unreadCount);
+   
   }, [unreadCount]);
 
   return null; // Purely functional component for hook anchoring

@@ -140,7 +140,7 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
 
       try {
         await api.post(`/exam/${exam._id}/omr-layout`, layoutMap);
-        console.log('[OMR] Auto-calibrated layout map sent to server.');
+        
       } catch (err) {
         console.error('[OMR] Failed to save layout map', err);
       }

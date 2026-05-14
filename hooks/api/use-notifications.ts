@@ -45,11 +45,11 @@ export const useNotifications = () => {
     });
 
     nsSocket.on('connect', () => {
-      console.log('Notification Hub Connected');
+     
     });
 
     nsSocket.on('notification', (data) => {
-      console.log('New Transmission Received:', data);
+      
       playNotificationSound();
       
       // Invalidate queries to refresh UI

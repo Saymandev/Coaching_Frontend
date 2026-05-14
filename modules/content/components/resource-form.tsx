@@ -86,7 +86,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
 
   const handleSubmit = async (values: ResourceFormData) => {
     try {
-      console.log('[Content Flow] Initiating Asset Injection Protocol:', values);
+    
       let finalUrl = values.fileUrl;
 
       if (selectedFile) {
@@ -99,7 +99,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
         });
         finalUrl = data.url;
         setIsUploading(false);
-        console.log('[Content Flow] Cloud Synchronization Successful:', finalUrl);
+        
       }
 
       if (!finalUrl && values.type !== 'link') {
@@ -126,7 +126,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
 
       await Promise.resolve(onSubmit(submissionData));
       
-      console.log('[Content Flow] Curriculum Matrix Synchronized Successfully.');
+     
       form.reset();
       setSelectedFile(null);
     } catch (error) {
