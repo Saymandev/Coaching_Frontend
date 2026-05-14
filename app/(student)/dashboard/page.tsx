@@ -41,7 +41,7 @@ export default function StudentDashboard() {
   const { upcomingSessions, studentSessions, isStudentSessionsLoading } = useLiveClasses();
   const { enrollments, isLoading: isNexusLoading } = useLearnerNexus();
   const { assignments, isLoading: isAssignmentsLoading } = useAssignments();
-  const { exams, ongoingExams, startExam, isLoading: isExamsLoading } = useExams();
+  const { exams, ongoingExams, startExam, isLoading: isExamsLoading } = useExams({ excludeAttended: true });
   const { results, certificates, isLoading: isResultsLoading } = useResults();
   const [tacticalTip, setTacticalTip] = useState("");
 

@@ -42,9 +42,9 @@ export default function StudentExamsPage() {
  
   const isLoading = isExamsLoading || isResultsLoading;
  
-  const activeExams = ongoingExams;
+  const activeExams = ongoingExams.filter((e: any) => !e.isAttended);
   const upcomingExams = exams.filter((e: any) => e.status === 'scheduled');
-  const pastExams = exams.filter((e: any) => e.status === 'completed');
+  const pastExams = exams.filter((e: any) => e.status === 'completed' || e.isAttended);
 
   const handleLaunch = (examId: string) => {
     startExam.mutate(examId, {

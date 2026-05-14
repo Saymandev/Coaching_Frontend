@@ -1,5 +1,7 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+
 import { useAnalytics } from '@/hooks/api/use-analytics';
 import { useAttendance } from '@/hooks/api/use-attendance';
 import { useResults } from '@/hooks/api/use-results';
@@ -35,6 +37,7 @@ export default function ReportsPage() {
   const { summary, isLoading: isAttendanceLoading } = useAttendance();
   const { syndicate, isLoading: isGamificationLoading } = useGamification();
   const { results: allResults, isLoading: isResultsLoading } = useResults();
+  const router = useRouter();
 
   const isLoading = isPulseLoading || isAttendanceLoading || isResultsLoading || isGamificationLoading;
 
@@ -217,27 +220,31 @@ export default function ReportsPage() {
                   </tr>
                </thead>
                <tbody className="divide-y divide-white/5">
-                  {(pulse?.trend || []).map((assessment, idx) => (
-                    <tr key={idx} className="group hover:bg-white/[0.02] transition-colors">
+                  {(allResults || []).map((result: any, idx: number) => (
+                    <tr 
+                      key={idx} 
+                      onClick={() => router.push(`/courses/exams/result/${result._id}`)}
+                      className="group hover:bg-white/[0.02] transition-colors cursor-pointer"
+                    >
                        <td className="p-6">
                           <span className="text-sm font-black uppercase italic tracking-tight text-white group-hover:text-blue-400 transition-colors">
-                             {assessment.name}
+                             {result.exam?.title || 'External Assessment'}
                           </span>
                        </td>
                        <td className="p-6">
                           <Badge className={cn(
                              "border-none text-[8px] font-black uppercase tracking-widest px-3 py-1",
-                             assessment.passed ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                             result.isPassed ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
                           )}>
-                             {assessment.passed ? 'OPTIMAL' : 'BELOW THRESHOLD'}
+                             {result.isPassed ? 'OPTIMAL' : 'BELOW THRESHOLD'}
                           </Badge>
                        </td>
                        <td className="p-6 text-center">
-                          <span className="text-lg font-black italic text-white/80">{assessment.score}</span>
+                          <span className="text-lg font-black italic text-white/80">{result.totalMarksObtained}</span>
                        </td>
                        <td className="p-6 text-center">
                           <span className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest">
-                             {new Date(assessment.date).toLocaleDateString()}
+                             {new Date(result.submittedAt).toLocaleDateString()}
                           </span>
                        </td>
                     </tr>
