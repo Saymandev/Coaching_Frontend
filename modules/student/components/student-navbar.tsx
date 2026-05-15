@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useStudents } from '@/hooks/api/use-students';
 import { useNotifications } from '@/hooks/api/use-notifications';
 import { useUIStore } from '@/store/use-ui-store';
@@ -169,10 +171,12 @@ export const StudentNavbar = () => {
               </DropdownMenuLabel>
               <DropdownMenuSeparator className="bg-white/5" />
               
-              <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-white/5 cursor-pointer">
-                <User className="h-4 w-4 text-emerald-500" />
-                <span className="text-[10px] font-black uppercase tracking-widest">Profile Matrix</span>
-              </DropdownMenuItem>
+              <Link href="/profile">
+                <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-white/5 cursor-pointer">
+                  <User className="h-4 w-4 text-emerald-500" />
+                  <span className="text-[10px] font-black uppercase tracking-widest">Profile Matrix</span>
+                </DropdownMenuItem>
+              </Link>
               
               <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-white/5 cursor-pointer">
                 <Settings className="h-4 w-4 text-blue-500" />

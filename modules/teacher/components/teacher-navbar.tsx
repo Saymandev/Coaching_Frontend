@@ -93,10 +93,12 @@ export function TeacherNavbar() {
             <ChevronDown className="h-3 w-3 text-muted-foreground" />
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56 bg-[#0a0a0a] border-white/10 rounded-2xl p-2" align="end">
-            <DropdownMenuItem className="p-3 rounded-xl focus:bg-white/5 cursor-pointer">
-               <User className="mr-3 h-4 w-4" />
-               <span className="text-[10px] font-black uppercase tracking-widest">My Profile</span>
-            </DropdownMenuItem>
+            <Link href="/teacher/profile">
+              <DropdownMenuItem className="p-3 rounded-xl focus:bg-white/5 cursor-pointer">
+                 <User className="mr-3 h-4 w-4" />
+                 <span className="text-[10px] font-black uppercase tracking-widest">My Profile</span>
+              </DropdownMenuItem>
+            </Link>
             <DropdownMenuItem className="p-3 rounded-xl focus:bg-white/5 cursor-pointer">
                <Settings className="mr-3 h-4 w-4" />
                <span className="text-[10px] font-black uppercase tracking-widest">Settings</span>
