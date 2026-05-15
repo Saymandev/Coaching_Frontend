@@ -90,7 +90,7 @@ export default function StudentProfilePage() {
                  <div className="absolute -inset-4 bg-emerald-500/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition duration-700" />
                  <div className="relative h-44 w-44 rounded-3xl p-1 bg-gradient-to-br from-emerald-500/20 to-white/5 overflow-hidden">
                     <Avatar className="h-full w-full rounded-[1.4rem] border border-white/10 relative z-10">
-                       <AvatarImage src={user.avatar} className="object-cover" />
+                       <AvatarImage src={user.avatarUrl} className="object-cover" />
                        <AvatarFallback className="bg-black text-5xl font-black text-emerald-500/20">{user.fullName?.[0]}</AvatarFallback>
                     </Avatar>
                     <div className="absolute inset-0 bg-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
