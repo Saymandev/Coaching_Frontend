@@ -106,8 +106,8 @@ export function CourseTable({
                   </TableCell>
                   <TableCell className="hidden md:table-cell py-4 md:py-5">
                     <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-wider border-white/10 px-1 py-0 ${
-                      course.status === 'PUBLISHED' ? 'text-emerald-400 bg-emerald-400/10' : 
-                      course.status === 'DRAFT' ? 'text-amber-400 bg-amber-400/10' : 
+                      course.status === 'published' ? 'text-emerald-400 bg-emerald-400/10' : 
+                      course.status === 'draft' ? 'text-amber-400 bg-amber-400/10' : 
                       'text-red-400 bg-red-400/10'
                     }`}>
                       {course.status}
