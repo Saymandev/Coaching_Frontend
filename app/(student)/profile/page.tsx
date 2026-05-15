@@ -88,14 +88,16 @@ export default function StudentProfilePage() {
               {/* Profile Biometrics */}
               <div className="relative group">
                  <div className="absolute -inset-4 bg-emerald-500/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition duration-700" />
-                 <div className="relative h-44 w-44 rounded-3xl p-1 bg-gradient-to-br from-emerald-500/20 to-white/5 overflow-hidden">
-                    <Avatar className="h-full w-full rounded-[1.4rem] border border-white/10 relative z-10">
-                       <AvatarImage src={user.avatarUrl} className="object-cover" />
-                       <AvatarFallback className="bg-black text-5xl font-black text-emerald-500/20">{user.fullName?.[0]}</AvatarFallback>
-                    </Avatar>
-                    <div className="absolute inset-0 bg-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                 <div className="relative h-44 w-44 rounded-3xl p-1 bg-gradient-to-br from-emerald-500/20 to-white/5">
+                    <div className="absolute inset-0 rounded-[1.8rem] overflow-hidden">
+                       <Avatar className="h-full w-full border border-white/10 relative z-10">
+                          <AvatarImage src={user.avatarUrl} className="object-cover" />
+                          <AvatarFallback className="bg-black text-5xl font-black text-emerald-500/20">{user.fullName?.[0]}</AvatarFallback>
+                       </Avatar>
+                       <div className="absolute inset-0 bg-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    </div>
                  </div>
-                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-[0_5px_15px_rgba(16,185,129,0.4)]">
+                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-[0_5px_15px_rgba(16,185,129,0.4)] z-20">
                     Verified Learner
                  </div>
               </div>

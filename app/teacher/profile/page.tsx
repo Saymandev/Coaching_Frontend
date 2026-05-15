@@ -89,14 +89,16 @@ export default function TeacherProfilePage() {
               {/* Mentor Biometrics */}
               <div className="relative group">
                  <div className="absolute -inset-6 bg-indigo-500/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition duration-1000" />
-                 <div className="relative h-52 w-52 rounded-[2.5rem] p-1 bg-gradient-to-br from-indigo-500/20 to-white/5 overflow-hidden">
-                    <Avatar className="h-full w-full rounded-[2.2rem] border border-white/10 relative z-10 shadow-2xl">
-                       <AvatarImage src={user.avatarUrl} className="object-cover" />
-                       <AvatarFallback className="bg-slate-900 text-6xl font-black text-indigo-500/20">{user.fullName?.[0]}</AvatarFallback>
-                    </Avatar>
-                    <div className="absolute inset-0 bg-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                 <div className="relative h-52 w-52 rounded-[2.5rem] p-1 bg-gradient-to-br from-indigo-500/20 to-white/5">
+                    <div className="absolute inset-0 rounded-[2.2rem] overflow-hidden">
+                       <Avatar className="h-full w-full border border-white/10 relative z-10 shadow-2xl">
+                          <AvatarImage src={user.avatarUrl} className="object-cover" />
+                          <AvatarFallback className="bg-slate-900 text-6xl font-black text-indigo-500/20">{user.fullName?.[0]}</AvatarFallback>
+                       </Avatar>
+                       <div className="absolute inset-0 bg-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    </div>
                  </div>
-                 <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-[0.2em] px-6 py-2 rounded-full shadow-[0_10px_20px_rgba(79,70,229,0.4)] whitespace-nowrap">
+                 <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-[0.2em] px-6 py-2 rounded-full shadow-[0_10px_20px_rgba(79,70,229,0.4)] whitespace-nowrap z-20">
                     Verified Mentor Node
                  </div>
               </div>
