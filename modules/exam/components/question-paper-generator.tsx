@@ -1,5 +1,6 @@
 import React from 'react';
 import { QRCodeSVG } from 'qrcode.react';
+import { MathRenderer } from '@/components/ui/math-renderer';
 
 interface QuestionPaperGeneratorProps {
   exam: any;
@@ -108,7 +109,9 @@ export const QuestionPaperGenerator = React.forwardRef<HTMLDivElement, QuestionP
                 >
                   <span style={{ fontWeight: 700, minWidth: '5mm', flexShrink: 0 }}>{i + 1}.</span>
                   <div style={{ flex: 1 }}>
-                    <p style={{ fontWeight: 600, margin: 0 }}>{q.questionText}</p>
+                    <div style={{ fontWeight: 600, margin: 0, display: 'inline' }}>
+                       <MathRenderer content={q.questionText} />
+                    </div>
                     {q.questionImage && (
                       <img 
                         src={q.questionImage} 
@@ -127,7 +130,7 @@ export const QuestionPaperGenerator = React.forwardRef<HTMLDivElement, QuestionP
                         {q.options.map((opt: string, optIdx: number) => (
                           <div key={optIdx} style={{ display: 'flex', gap: '1mm' }}>
                             <span style={{ fontWeight: 700 }}>({String.fromCharCode(65 + optIdx)})</span>
-                            <span>{opt}</span>
+                            <span style={{ display: 'inline' }}><MathRenderer content={opt} /></span>
                           </div>
                         ))}
                       </div>

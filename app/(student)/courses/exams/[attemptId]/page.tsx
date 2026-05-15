@@ -558,7 +558,7 @@ export default function ExamCockpitPage() {
                                {currentQuestion?.marks} Marks Point
                             </Badge>
                          </div>
-                         <h2 className="text-xl xs:text-2xl md:text-4xl font-black tracking-tight text-white leading-relaxed underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
+                         <h2 className="text-lg xs:text-xl md:text-2xl font-black tracking-tight text-white leading-relaxed underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
                             <MathRenderer content={currentQuestion?.questionText || ''} />
                             {currentQuestion?.questionImageUrl && (
                               <div className="mt-4 border border-white/10 rounded-xl overflow-hidden bg-black/50 p-2">
