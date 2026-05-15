@@ -32,7 +32,10 @@ import {
   SelectTrigger, 
   SelectValue 
 } from '@/components/ui/select';
-import { Loader2, Check, Zap, UserPlus, BookOpen } from 'lucide-react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Loader2, Check, Zap, UserPlus, BookOpen, Search, ChevronsUpDown } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import api from '@/lib/api-client';
 import { toast } from '@/hooks/use-toast';
@@ -79,6 +82,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
   const [isValidating, setIsValidating] = useState(false);
   const [discountInfo, setDiscountInfo] = useState<{ discount: number, final: number } | null>(null);
   const [isNewUserFormOpen, setIsNewUserFormOpen] = useState(false);
+  const [isStudentSelectOpen, setIsStudentSelectOpen] = useState(false);
+  const [studentSearch, setStudentSearch] = useState('');
 
   const handleValidateCoupon = async () => {
     if (!watchCoupon || !watchTotal) {
@@ -195,8 +200,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   control={form.control}
                   name="student"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="flex items-center justify-between">
+                    <FormItem className="flex flex-col">
+                      <FormLabel className="flex items-center justify-between mb-2">
                          <span>Student Node (Target)</span>
                          <Button 
                            type="button" 
@@ -207,20 +212,74 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                             <UserPlus className="h-3 w-3" /> Fly Mode Synthesis
                          </Button>
                       </FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
-                            <SelectValue placeholder={isStudentsLoading ? "Scanning..." : "Select personnel..."} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent className="bg-black border-white/10 max-h-64">
-                          {students?.map((student: any) => (
-                            <SelectItem key={student._id} className="text-xs" value={student._id}>
-                              {student.user?.fullName} ({student.user?.email})
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      
+                      <Popover open={isStudentSelectOpen} onOpenChange={setIsStudentSelectOpen}>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant="outline"
+                              role="combobox"
+                              className={cn(
+                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50 font-normal",
+                                !field.value && "text-muted-foreground"
+                              )}
+                            >
+                              {field.value
+                                ? students?.find((s: any) => s._id === field.value)?.user?.fullName || "Select personnel..."
+                                : "Select personnel..."}
+                              <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-[#0a0a0a] border-white/10 rounded-2xl shadow-2xl overflow-hidden" align="start">
+                          <div className="flex items-center border-b border-white/5 px-3 py-2 bg-white/5">
+                            <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
+                            <input
+                              className="flex h-8 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                              placeholder="Search by name or email..."
+                              value={studentSearch}
+                              onChange={(e) => setStudentSearch(e.target.value)}
+                            />
+                          </div>
+                          <ScrollArea className="h-72">
+                            <div className="p-1">
+                              {students?.filter((s: any) => 
+                                !studentSearch || 
+                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
+                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
+                              ).map((student: any) => (
+                                <div
+                                  key={student._id}
+                                  onClick={() => {
+                                    field.onChange(student._id);
+                                    setIsStudentSelectOpen(false);
+                                    setStudentSearch('');
+                                  }}
+                                  className={cn(
+                                    "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
+                                    field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                  )}
+                                >
+                                  <div className="flex-1 overflow-hidden">
+                                    <p className="truncate font-bold uppercase tracking-tight">{student.user?.fullName}</p>
+                                    <p className="truncate text-[10px] opacity-40 lowercase">{student.user?.email}</p>
+                                  </div>
+                                  {field.value === student._id && <Check className="h-4 w-4 shrink-0" />}
+                                </div>
+                              ))}
+                              {students?.filter((s: any) => 
+                                !studentSearch || 
+                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
+                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
+                              ).length === 0 && (
+                                <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
+                                  No personnel detected matching this query.
+                                </div>
+                              )}
+                            </div>
+                          </ScrollArea>
+                        </PopoverContent>
+                      </Popover>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
                   )}
