@@ -7,7 +7,7 @@ export const courseSchema = z.object({
   thumbnail: z.string().optional(),
   duration: z.string().optional(),
   category: z.string().optional(),
-  status: z.union([z.literal('DRAFT'), z.literal('PUBLISHED'), z.literal('ARCHIVED')]),
+  status: z.union([z.literal('draft'), z.literal('published'), z.literal('archived')]),
 });
 
 export type CourseFormData = z.infer<typeof courseSchema>;
@@ -48,7 +48,7 @@ export interface Course {
   thumbnail?: string;
   duration?: string;
   category?: string;
-  status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  status: 'draft' | 'published' | 'archived';
   modules: Module[];
   isDeleted: boolean;
   createdAt: string;

@@ -41,6 +41,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
       email: '',
       phoneNumber: '',
       studentId: '',
+      omrRoll: '',
       type: 'school',
       institutionName: '',
       guardianName: '',
@@ -67,6 +68,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
         email: initialData.user?.email || initialData.email,
         phoneNumber: initialData.user?.phoneNumber || initialData.phoneNumber,
         studentId: initialData.studentId,
+        omrRoll: initialData.omrRoll,
         type: initialData.type,
         institutionName: initialData.institutionName,
         guardianName: initialData.guardianName,
@@ -144,6 +146,19 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Contact Sequence</FormLabel>
                   <FormControl>
                     <Input placeholder="+880..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                  </FormControl>
+                  <FormMessage className="text-[10px] uppercase font-bold" />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="omrRoll"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">OMR Roll Number</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Auto-generates if empty..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>

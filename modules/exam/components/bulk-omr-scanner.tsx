@@ -83,30 +83,43 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
     setPhase('scanning');
     setProgress(0);
-    setProgressLabel('Uploading images...');
+    setProgressLabel('Preparing images for batch processing...');
 
-    const formData = new FormData();
-    selectedFiles.forEach(file => formData.append('files', file));
+    const chunkSize = 10;
+    const totalChunks = Math.ceil(selectedFiles.length / chunkSize);
+    
+    let allAutoSaved: any[] = [];
+    let allFlagged: any[] = [];
+    let allFailed: any[] = [];
 
     try {
-      setProgressLabel(`Processing ${selectedFiles.length} sheets...`);
-      setProgress(30);
+      for (let i = 0; i < selectedFiles.length; i += chunkSize) {
+        const currentChunkNumber = Math.floor(i / chunkSize) + 1;
+        setProgressLabel(`Processing batch ${currentChunkNumber} of ${totalChunks}...`);
+        
+        const chunkFiles = selectedFiles.slice(i, i + chunkSize);
+        const formData = new FormData();
+        chunkFiles.forEach(file => formData.append('files', file));
 
-      const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-        timeout: 600000, // 10 min timeout for large batches with AI vision
-      });
+        const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+          timeout: 600000,
+        });
 
-      setProgress(100);
-      const result = data.data;
+        const result = data.data;
+        allAutoSaved = [...allAutoSaved, ...(result.autoSaved || [])];
+        allFlagged = [...allFlagged, ...(result.flagged || [])];
+        allFailed = [...allFailed, ...(result.failed || [])];
 
-      // Validate exam mismatch for any auto-saved results
-      setAutoSaved(result.autoSaved || []);
-      setFlagged(result.flagged || []);
-      setFailed(result.failed || []);
+        const progressPercent = Math.min(100, Math.round(((i + chunkSize) / selectedFiles.length) * 100));
+        setProgress(progressPercent);
+      }
 
-      // Fetch students for manual assignment on flagged sheets
-      if ((result.flagged || []).length > 0) {
+      setAutoSaved(allAutoSaved);
+      setFlagged(allFlagged);
+      setFailed(allFailed);
+
+      if (allFlagged.length > 0) {
         await fetchStudents();
       }
 
@@ -114,15 +127,25 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
       toast({
         title: 'Bulk Scan Complete',
-        description: `✅ ${result.autoSavedCount} auto-saved, ⚠️ ${result.flaggedCount} flagged, ❌ ${result.failedCount} failed`,
+        description: `✅ ${allAutoSaved.length} auto-saved, ⚠️ ${allFlagged.length} flagged, ❌ ${allFailed.length} failed`,
       });
     } catch (err: any) {
       toast({
         title: 'Bulk Scan Failed',
-        description: err.response?.data?.message || 'An error occurred during bulk scanning.',
+        description: err.response?.data?.message || 'An error occurred during bulk scanning. Partially processed sheets are saved.',
         variant: 'destructive',
       });
-      setPhase('upload');
+      
+      // Even if failed, display what we managed to process so far
+      if (allAutoSaved.length > 0 || allFlagged.length > 0 || allFailed.length > 0) {
+        setAutoSaved(allAutoSaved);
+        setFlagged(allFlagged);
+        setFailed(allFailed);
+        if (allFlagged.length > 0) await fetchStudents();
+        setPhase('results');
+      } else {
+        setPhase('upload');
+      }
     }
   };
 

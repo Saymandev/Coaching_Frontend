@@ -42,7 +42,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
       description: '',
       price: 0,
       thumbnail: '',
-      status: 'DRAFT',
+      status: 'draft',
     },
   });
 
@@ -61,7 +61,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
         description: '',
         price: 0,
         thumbnail: '',
-        status: 'DRAFT',
+        status: 'draft',
       });
     }
   }, [initialData, form, open]);
@@ -130,9 +130,9 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-black border-white/10">
-                          <SelectItem value="DRAFT" className="uppercase text-[10px] font-bold">DRAFT</SelectItem>
-                          <SelectItem value="PUBLISHED" className="uppercase text-[10px] font-bold">PUBLISHED</SelectItem>
-                          <SelectItem value="ARCHIVED" className="uppercase text-[10px] font-bold">ARCHIVED</SelectItem>
+                          <SelectItem value="draft" className="uppercase text-[10px] font-bold">Draft</SelectItem>
+                          <SelectItem value="published" className="uppercase text-[10px] font-bold">Published</SelectItem>
+                          <SelectItem value="archived" className="uppercase text-[10px] font-bold">Archived</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />

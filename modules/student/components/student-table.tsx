@@ -76,8 +76,9 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                     </div>
                   </div>
                 </TableCell>
-                <TableCell className="py-4 md:py-5">
-                  <span className="text-[9px] md:text-[10px] font-black text-emerald-500 uppercase tracking-widest">{student.studentId}</span>
+                <TableCell className="py-4 md:py-5 space-y-1">
+                  <div className="text-[9px] md:text-[10px] font-black text-emerald-500 uppercase tracking-widest">{student.studentId}</div>
+                  <div className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">OMR: {student.omrRoll || 'N/A'}</div>
                 </TableCell>
                 <TableCell className="py-4 md:py-5 hidden sm:table-cell">
                   <Badge variant="outline" className="bg-emerald-500/5 text-emerald-500 border-emerald-500/20 text-[8px] font-black uppercase tracking-[0.2em] rounded-lg">

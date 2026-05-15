@@ -98,13 +98,24 @@ export default function StudentsPage() {
   };
 
   const handleFormSubmit = (data: StudentFormValues) => {
+    const payload = { ...data };
+    
+    if (payload.guardian === 'none' || payload.guardian === '') {
+      delete payload.guardian;
+    }
+    
+    if (!payload.createGuardianProfile) {
+      delete payload.guardianEmail;
+      delete payload.guardianPassword;
+    }
+
     if (selectedStudent) {
       updateStudent.mutate(
-        { id: selectedStudent._id, data },
+        { id: selectedStudent._id, data: payload },
         { onSuccess: () => setIsModalOpen(false) }
       );
     } else {
-      createStudent.mutate(data, {
+      createStudent.mutate(payload, {
         onSuccess: () => setIsModalOpen(false),
       });
     }
