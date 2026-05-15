@@ -109,6 +109,10 @@ export default function StudentsPage() {
       delete payload.guardianPassword;
     }
 
+    if (payload.password === '') {
+      delete payload.password;
+    }
+
     if (selectedStudent) {
       // Strip UI-only fields for updates to satisfy strict backend DTO
       delete payload.createGuardianProfile;
