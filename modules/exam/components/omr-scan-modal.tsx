@@ -94,9 +94,10 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
       setScanResult(result);
       
-      // Auto-select student by Registration Number
+      // Auto-select student by OMR Roll or Registration Number
       if (result.detectedRegNumber && students.length > 0) {
         const matchedStudent = students.find((s: any) => 
+          s.omrRoll === result.detectedRegNumber ||
           s.sscRegistration === result.detectedRegNumber || 
           s.hscRegistration === result.detectedRegNumber
         );
@@ -104,13 +105,13 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           setSelectedStudent(matchedStudent._id);
           toast({
             title: 'Student Auto-Detected',
-            description: `Matched Registration No: ${result.detectedRegNumber} (${matchedStudent.user?.fullName || 'Student'})`,
+            description: `Matched ID/Roll: ${result.detectedRegNumber} (${matchedStudent.user?.fullName || 'Student'})`,
           });
         } else {
           toast({
             variant: 'destructive',
             title: 'Student Not Found',
-            description: `No student matches Registration No: ${result.detectedRegNumber}. Please select manually.`,
+            description: `No student matches Roll/Reg No: ${result.detectedRegNumber}. Please select manually.`,
           });
         }
       } else {
