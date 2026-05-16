@@ -54,6 +54,8 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
       days: '',
       maxStudents: 50,
       status: 'upcoming',
+      isStudentSmsEnabled: true,
+      isGuardianSmsEnabled: true,
     },
   });
 
@@ -67,6 +69,8 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
         days: initialData.days?.join(', ') || '',
         maxStudents: initialData.maxStudents,
         status: initialData.status,
+        isStudentSmsEnabled: initialData.isStudentSmsEnabled ?? true,
+        isGuardianSmsEnabled: initialData.isGuardianSmsEnabled ?? true,
       });
     } else {
       form.reset({
@@ -77,6 +81,8 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
         days: '',
         maxStudents: 50,
         status: 'upcoming',
+        isStudentSmsEnabled: true,
+        isGuardianSmsEnabled: true,
       });
     }
   }, [initialData, form, open]);
@@ -240,6 +246,50 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                     )}
                   />
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+                <FormField
+                  control={form.control}
+                  name="isStudentSmsEnabled"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center justify-between p-2">
+                      <div className="space-y-0.5">
+                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-white/80 cursor-pointer">Student SMS</FormLabel>
+                        <p className="text-[8px] font-bold uppercase text-muted-foreground/60">Broadcast scores to students</p>
+                      </div>
+                      <FormControl>
+                        <input 
+                          type="checkbox" 
+                          checked={field.value} 
+                          onChange={(e) => field.onChange(e.target.checked)}
+                          className="w-5 h-5 accent-emerald-500 rounded border-white/10 bg-black cursor-pointer"
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="isGuardianSmsEnabled"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center justify-between p-2">
+                      <div className="space-y-0.5">
+                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-white/80 cursor-pointer">Guardian SMS</FormLabel>
+                        <p className="text-[8px] font-bold uppercase text-muted-foreground/60">Broadcast scores to guardians</p>
+                      </div>
+                      <FormControl>
+                        <input 
+                          type="checkbox" 
+                          checked={field.value} 
+                          onChange={(e) => field.onChange(e.target.checked)}
+                          className="w-5 h-5 accent-emerald-500 rounded border-white/10 bg-black cursor-pointer"
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
               </div>
 
               <div className="flex justify-end pt-4">

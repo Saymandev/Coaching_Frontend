@@ -8,6 +8,8 @@ export const batchSchema = z.object({
   days: z.string().optional(), // Comma separated, e.g., 'Mon, Wed, Fri'
   maxStudents: z.number().min(1, "Cohort capacity must be at least 1"),
   status: z.union([z.literal('upcoming'), z.literal('ongoing'), z.literal('completed'), z.literal('cancelled')]),
+  isStudentSmsEnabled: z.boolean(),
+  isGuardianSmsEnabled: z.boolean(),
 });
 
 export type BatchFormData = z.infer<typeof batchSchema>;
@@ -29,6 +31,8 @@ export interface Batch {
   maxStudents: number;
   studentCount?: number;
   status: 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
+  isStudentSmsEnabled: boolean;
+  isGuardianSmsEnabled: boolean;
   isDeleted: boolean;
   createdAt: string;
   updatedAt: string;
