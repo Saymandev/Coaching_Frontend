@@ -26,6 +26,7 @@ interface CourseBatchSelectorProps {
   batchFieldName?: string;
   className?: string;
   layout?: 'grid' | 'stack';
+  isMultiBatch?: boolean;
 }
 
 /**
@@ -38,7 +39,8 @@ export function CourseBatchSelector({
   courseFieldName = 'course', 
   batchFieldName = 'batch',
   className = '',
-  layout = 'grid'
+  layout = 'grid',
+  isMultiBatch = false
 }: CourseBatchSelectorProps) {
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const { batches, isLoading: isBatchesLoading } = useBatches();
@@ -60,14 +62,27 @@ export function CourseBatchSelector({
 
   // Auto-Reset: Clear batch selection if curriculum context shifts
   useEffect(() => {
-    const currentBatchId = control._formValues[batchFieldName];
-    if (currentBatchId && selectedCourseId) {
-      const isValid = filteredBatches.some((b: any) => b._id === currentBatchId);
-      if (!isValid) {
-        setValue(batchFieldName, '');
+    const currentBatchValue = control._formValues[batchFieldName];
+    if (selectedCourseId) {
+      if (isMultiBatch) {
+        // For multi-batch, filter out invalid batches from the array
+        if (Array.isArray(currentBatchValue)) {
+          const validBatches = currentBatchValue.filter(id => filteredBatches.some((b: any) => b._id === id));
+          if (validBatches.length !== currentBatchValue.length) {
+            setValue(batchFieldName, validBatches);
+          }
+        }
+      } else {
+        // Single batch
+        if (currentBatchValue) {
+          const isValid = filteredBatches.some((b: any) => b._id === currentBatchValue);
+          if (!isValid) {
+            setValue(batchFieldName, '');
+          }
+        }
       }
     }
-  }, [selectedCourseId, filteredBatches, setValue, batchFieldName, control]);
+  }, [selectedCourseId, filteredBatches, setValue, batchFieldName, control, isMultiBatch]);
 
   const gridClass = layout === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'space-y-4';
 
@@ -104,6 +119,37 @@ export function CourseBatchSelector({
         render={({ field }) => (
           <FormItem>
             <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Target Cohort</FormLabel>
+            {isMultiBatch ? (
+              <FormControl>
+                <div className="flex flex-wrap gap-2 p-3 bg-white/5 border border-white/10 rounded-xl min-h-12 max-h-48 overflow-y-auto">
+                  {!selectedCourseId ? (
+                    <span className="text-xs text-muted-foreground italic">Select Course First</span>
+                  ) : isBatchesLoading ? (
+                    <span className="text-xs text-muted-foreground italic">Scanning...</span>
+                  ) : filteredBatches.length === 0 ? (
+                    <span className="text-xs text-muted-foreground italic">No Batches Found</span>
+                  ) : (
+                    filteredBatches.map((batch: any) => {
+                      const isChecked = Array.isArray(field.value) && field.value.includes(batch._id);
+                      return (
+                        <div 
+                          key={batch._id} 
+                          className={`flex items-center gap-2 px-3 py-1.5 rounded-full border cursor-pointer text-xs font-bold transition-all ${isChecked ? 'bg-emerald-500/20 border-emerald-500 text-emerald-500' : 'bg-black/40 border-white/10 text-white/60 hover:border-white/30'}`}
+                          onClick={() => {
+                            const current = Array.isArray(field.value) ? field.value : [];
+                            const newValue = isChecked ? current.filter(id => id !== batch._id) : [...current, batch._id];
+                            field.onChange(newValue);
+                          }}
+                        >
+                          <div className={`h-2 w-2 rounded-full ${isChecked ? 'bg-emerald-500' : 'bg-white/20'}`} />
+                          {batch.name}
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </FormControl>
+            ) : (
             <Select 
                 onValueChange={field.onChange} 
                 defaultValue={field.value} 
@@ -127,6 +173,7 @@ export function CourseBatchSelector({
                 ))}
               </SelectContent>
             </Select>
+            )}
             <FormMessage className="text-[9px] uppercase font-bold text-red-500" />
           </FormItem>
         )}

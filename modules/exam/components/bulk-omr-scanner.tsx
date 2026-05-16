@@ -85,7 +85,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
     setProgress(0);
     setProgressLabel('Preparing images for batch processing...');
 
-    const chunkSize = 10;
+    const chunkSize = 3;
     const totalChunks = Math.ceil(selectedFiles.length / chunkSize);
     
     let allAutoSaved: any[] = [];
@@ -101,15 +101,26 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
         const formData = new FormData();
         chunkFiles.forEach(file => formData.append('files', file));
 
-        const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
-          headers: { 'Content-Type': 'multipart/form-data' },
-          timeout: 600000,
-        });
+        try {
+          const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+            timeout: 600000,
+          });
 
-        const result = data.data;
-        allAutoSaved = [...allAutoSaved, ...(result.autoSaved || [])];
-        allFlagged = [...allFlagged, ...(result.flagged || [])];
-        allFailed = [...allFailed, ...(result.failed || [])];
+          const result = data.data;
+          allAutoSaved = [...allAutoSaved, ...(result.autoSaved || [])];
+          allFlagged = [...allFlagged, ...(result.flagged || [])];
+          allFailed = [...allFailed, ...(result.failed || [])];
+        } catch (chunkErr: any) {
+          // If a chunk fails (e.g., network timeout), mark its files as failed and continue
+          chunkFiles.forEach((file, idx) => {
+            allFailed.push({
+              filename: file.name,
+              index: i + idx,
+              reason: chunkErr.response?.data?.message || 'Network error or timeout during upload.',
+            });
+          });
+        }
 
         const progressPercent = Math.min(100, Math.round(((i + chunkSize) / selectedFiles.length) * 100));
         setProgress(progressPercent);
@@ -132,20 +143,10 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
     } catch (err: any) {
       toast({
         title: 'Bulk Scan Failed',
-        description: err.response?.data?.message || 'An error occurred during bulk scanning. Partially processed sheets are saved.',
+        description: err.message || 'A critical error occurred.',
         variant: 'destructive',
       });
-      
-      // Even if failed, display what we managed to process so far
-      if (allAutoSaved.length > 0 || allFlagged.length > 0 || allFailed.length > 0) {
-        setAutoSaved(allAutoSaved);
-        setFlagged(allFlagged);
-        setFailed(allFailed);
-        if (allFlagged.length > 0) await fetchStudents();
-        setPhase('results');
-      } else {
-        setPhase('upload');
-      }
+      setPhase('upload');
     }
   };
 

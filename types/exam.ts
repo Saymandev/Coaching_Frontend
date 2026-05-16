@@ -15,7 +15,9 @@ export const questionSchema = z.object({
 export const examSchema = z.object({
   title: z.string().min(5, "Exam title must be at least 5 characters"),
   course: z.string().min(1, "Course framework must be selected"),
-  batch: z.string().min(1, "Batch cohort must be assigned"),
+  batch: z.string().optional(),
+  batches: z.array(z.string()).min(1, "At least one batch must be selected"),
+  examVisibility: z.union([z.literal('offline_only'), z.literal('online_and_offline')]).default('online_and_offline'),
   questions: z.array(questionSchema).min(1, "At least one question is required"),
   durationMinutes: z.number().min(1, "Duration must be at least 1 minute"),
   startTime: z.string().min(1, "Start time index required"),
@@ -50,10 +52,15 @@ export interface Exam {
     _id: string;
     title: string;
   };
-  batch: {
+  batch?: {
     _id: string;
     name: string;
   };
+  batches?: {
+    _id: string;
+    name: string;
+  }[];
+  examVisibility?: 'offline_only' | 'online_and_offline';
   questions: Question[];
   totalMarks: number;
   passingMarks?: number;

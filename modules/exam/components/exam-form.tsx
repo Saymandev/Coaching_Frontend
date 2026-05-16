@@ -145,7 +145,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
     defaultValues: {
       title: '',
       course: '',
-      batch: '',
+      batches: [],
+      examVisibility: 'online_and_offline',
       durationMinutes: 60,
       startTime: '',
       endTime: '',
@@ -176,7 +177,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       form.reset({
         title: initialData.title,
         course: initialData.course?._id || '',
-        batch: initialData.batch?._id || '',
+        batches: initialData.batches?.map(b => b._id) || (initialData.batch ? [initialData.batch._id] : []),
+        examVisibility: initialData.examVisibility || 'online_and_offline',
         durationMinutes: initialData.durationMinutes,
         startTime: new Date(initialData.startTime).toISOString().slice(0, 16),
         endTime: new Date(initialData.endTime).toISOString().slice(0, 16),
@@ -199,7 +201,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       form.reset({
         title: '',
         course: '',
-        batch: '',
+        batches: [],
+        examVisibility: 'online_and_offline',
         durationMinutes: 60,
         startTime: '',
         endTime: '',
@@ -270,6 +273,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                   <CourseBatchSelector 
                     control={form.control} 
                     setValue={form.setValue} 
+                    batchFieldName="batches"
+                    isMultiBatch={true}
                   />
                 </div>
 
@@ -335,7 +340,31 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         )}
                       />
                    </div>
-                </div>
+                 </div>
+
+                 <div className="pt-4 border-t border-white/5">
+                      <FormField
+                        control={form.control}
+                        name="examVisibility"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-emerald-500/80">Visibility Protocol</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="bg-black/40 border-emerald-500/20">
+                                  <SelectValue placeholder="Select visibility..." />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="bg-black border-white/10">
+                                <SelectItem value="online_and_offline">Fully Published (Online & Offline)</SelectItem>
+                                <SelectItem value="offline_only">Offline Only (Hidden from Students)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage className="text-[9px] uppercase font-bold text-red-500" />
+                          </FormItem>
+                        )}
+                      />
+                 </div>
               </div>
 
               {/* Configuration Sections — Full Width */}

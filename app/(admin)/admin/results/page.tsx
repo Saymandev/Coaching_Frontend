@@ -6,6 +6,7 @@ import { useResults } from '@/hooks/api/use-results';
 import { ResultTable } from '@/modules/result/components/result-table';
 import { Result } from '@/types/result';
 import { ResultService } from '@/services/result-service';
+import { MathRenderer } from '@/components/ui/math-renderer';
 import { 
   Plus, 
   Search, 
@@ -332,7 +333,7 @@ export default function ResultsPage() {
                   </div>
                   <div className="space-y-4">
                     <div className="text-sm font-bold text-white/80 leading-relaxed">
-                        {question?.questionText || `Question #${index + 1}`}
+                        <MathRenderer content={question?.questionText || `Question #${index + 1}`} />
                     </div>
                     {question?.questionImageUrl && (
                         <div className="mt-2 rounded-xl overflow-hidden border border-white/10 max-w-[200px] bg-black/50 p-2">
@@ -360,7 +361,7 @@ export default function ResultsPage() {
                                 isCorrectOption ? 'bg-emerald-500/20 text-emerald-500' : 
                                 'bg-white/5 text-white/30'
                               }`}>{optionLetter}</span>
-                              {opt}
+                              <MathRenderer content={opt} />
                               {isCorrectAndChosen && <CheckCircle2 className="h-4 w-4 ml-auto text-emerald-500" />}
                               {isCorrectOption && !isStudentChoice && <CheckCircle2 className="h-3 w-3 ml-auto text-emerald-500/50" />}
                               {isWrongChoice && <span className="ml-auto text-[9px] text-red-400 font-black">✗</span>}
