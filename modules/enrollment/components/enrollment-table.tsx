@@ -28,28 +28,10 @@ interface EnrollmentTableProps {
 }
 
 export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDeletingId, onTransfer, isTransferring = false }: EnrollmentTableProps) {
-  const [searchTerm, setSearchTerm] = useState('');
   const [transferEnrollment, setTransferEnrollment] = useState<Enrollment | null>(null);
-
-  const filteredEnrollments = enrollments.filter((e) => 
-    e.student?.user?.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    e.batch?.name?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 max-w-sm">
-        <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search cross-links by student or cohort..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-black rounded-xl border-white/10 focus-visible:border-emerald-500/50"
-          />
-        </div>
-      </div>
-
       <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-hidden">
         <Table>
           <TableHeader className="bg-black/40">
@@ -74,7 +56,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                   <TableCell><Skeleton className="h-8 w-16 ml-auto" /></TableCell>
                 </TableRow>
               ))
-            ) : filteredEnrollments.length === 0 ? (
+            ) : enrollments.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="h-32 text-center">
                   <div className="flex flex-col items-center justify-center space-y-1">
@@ -83,7 +65,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                 </TableCell>
               </TableRow>
             ) : (
-              filteredEnrollments.map((en) => (
+              enrollments.map((en) => (
                 <TableRow key={en._id} className="border-white/5 hover:bg-white/[0.02] transition-colors">
                   <TableCell>
                     <div className="flex flex-col">
