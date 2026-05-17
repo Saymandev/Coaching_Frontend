@@ -129,6 +129,11 @@ export default function ResultsPage() {
           day: 'numeric'
         }) : new Date().toLocaleDateString();
 
+        const examBatch = selectedExam?.batch?.name ||
+                          ((sortedResults[0]?.student as any)?.batch && typeof (sortedResults[0].student as any).batch === 'object' ? (sortedResults[0].student as any).batch.name : null) ||
+                          (sortedResults[0]?.student as any)?.batch ||
+                          "General Batch";
+
         const avgScore = (sortedResults.reduce((acc: number, r: any) => acc + (r.totalMarksObtained ?? 0), 0) / sortedResults.length).toFixed(2);
         const highestScore = sortedResults.length > 0
           ? Math.max(...sortedResults.map((r: any) => r.totalMarksObtained ?? 0))
@@ -358,6 +363,10 @@ export default function ResultsPage() {
                     <div class="meta-row">
                       <span class="meta-label">Curriculum / Class:</span>
                       <span class="meta-val">${selectedExam?.course?.title || "General Curriculum"}</span>
+                    </div>
+                    <div class="meta-row">
+                      <span class="meta-label">Batch:</span>
+                      <span class="meta-val">${examBatch}</span>
                     </div>
                     <div class="meta-row">
                       <span class="meta-label">Exam Date:</span>
