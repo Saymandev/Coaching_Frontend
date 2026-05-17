@@ -158,10 +158,10 @@ export default function StudentsPage() {
   ];
 
   const handleFilterChange = (newFilters: Record<string, any>) => {
-    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
-    if (newFilters.courseId !== undefined) setCourseId(newFilters.courseId);
-    if (newFilters.batchId !== undefined) setBatchId(newFilters.batchId);
-    if (newFilters.isRestricted !== undefined) setIsRestricted(newFilters.isRestricted);
+    setSearchTerm(newFilters.search !== undefined ? newFilters.search : '');
+    setCourseId(newFilters.courseId !== undefined ? newFilters.courseId : 'all');
+    setBatchId(newFilters.batchId !== undefined ? newFilters.batchId : 'all');
+    setIsRestricted(newFilters.isRestricted !== undefined ? newFilters.isRestricted : 'all');
     setPage(1);
   };
 

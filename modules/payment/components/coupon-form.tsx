@@ -30,8 +30,11 @@ import {
 import { useStudents } from '@/hooks/api/use-students';
 import { useCourses } from '@/hooks/api/use-courses';
 import { useBatches } from '@/hooks/api/use-batches';
-import { Loader2, Zap, Target } from 'lucide-react';
-import { useEffect } from 'react';
+import { Loader2, Zap, Target, Search, ChevronsUpDown, Check } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
 
 const couponSchema = z.object({
   code: z.string().min(3, 'Code must be at least 3 characters').toUpperCase(),
@@ -54,9 +57,11 @@ interface CouponFormProps {
 }
 
 export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFormProps) {
-  const { students, isLoading: isStudentsLoading } = useStudents();
+  const { students, isLoading: isStudentsLoading } = useStudents({ limit: 1000 });
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const { batches, isLoading: isBatchesLoading } = useBatches();
+  const [isStudentSelectOpen, setIsStudentSelectOpen] = useState(false);
+  const [studentSearch, setStudentSearch] = useState('');
 
   const form = useForm<CouponFormData>({
     resolver: zodResolver(couponSchema),
@@ -192,20 +197,89 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                   control={form.control}
                   name="student"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Target Dedicated Student (Scholarship)</FormLabel>
-                      <Select onValueChange={field.onChange} value={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl">
-                            <SelectValue placeholder="Public Campaign" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent className="bg-black border-white/10 max-h-60">
-                           {students?.map((s: any) => (
-                             <SelectItem key={s._id} value={s._id}>{s.user?.fullName} ({s.studentId})</SelectItem>
-                           ))}
-                        </SelectContent>
-                      </Select>
+                    <FormItem className="flex flex-col">
+                      <FormLabel className="mb-2">Target Dedicated Student (Scholarship)</FormLabel>
+                      <Popover open={isStudentSelectOpen} onOpenChange={setIsStudentSelectOpen}>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant="outline"
+                              role="combobox"
+                              className={cn(
+                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50 font-normal",
+                                !field.value && "text-muted-foreground"
+                              )}
+                            >
+                              {field.value
+                                ? students?.find((s: any) => s._id === field.value)?.user?.fullName || "Select dedicated student..."
+                                : "Public Campaign (All Students)"}
+                              <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-[#0a0a0a] border-white/10 rounded-2xl shadow-2xl overflow-hidden" align="start">
+                          <div className="flex items-center border-b border-white/5 px-3 py-2 bg-white/5">
+                            <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
+                            <input
+                              className="flex h-8 w-full rounded-md bg-transparent py-3 text-xs outline-none placeholder:text-muted-foreground"
+                              placeholder="Search by name or email..."
+                              value={studentSearch}
+                              onChange={(e) => setStudentSearch(e.target.value)}
+                            />
+                          </div>
+                          <ScrollArea className="h-72">
+                            <div className="p-1">
+                              <div
+                                onClick={() => {
+                                  field.onChange('');
+                                  setIsStudentSelectOpen(false);
+                                  setStudentSearch('');
+                                }}
+                                className={cn(
+                                  "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3 italic opacity-60",
+                                  !field.value && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                )}
+                              >
+                                Public Campaign (All Students)
+                              </div>
+                              {students?.filter((s: any) => 
+                                !studentSearch || 
+                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
+                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
+                              ).map((student: any) => (
+                                <div
+                                  key={student._id}
+                                  onClick={() => {
+                                    field.onChange(student._id);
+                                    setIsStudentSelectOpen(false);
+                                    setStudentSearch('');
+                                  }}
+                                  className={cn(
+                                    "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
+                                    field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                  )}
+                                >
+                                  <div className="flex-1 overflow-hidden">
+                                    <p className="truncate font-bold uppercase tracking-tight">{student.user?.fullName}</p>
+                                    <p className="truncate text-[10px] opacity-40 lowercase">{student.user?.email}</p>
+                                  </div>
+                                  {field.value === student._id && <Check className="h-4 w-4 shrink-0" />}
+                                </div>
+                              ))}
+                              {students?.filter((s: any) => 
+                                !studentSearch || 
+                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
+                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
+                              ).length === 0 && (
+                                <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
+                                  No personnel detected matching this query.
+                                </div>
+                              )}
+                            </div>
+                          </ScrollArea>
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
                     </FormItem>
                   )}
                 />

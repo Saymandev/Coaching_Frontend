@@ -44,12 +44,18 @@ import { useState } from 'react';
 import api from '@/lib/api-client';
 import { Badge } from '@/components/ui/badge';
 import { toast } from '@/hooks/use-toast';
-import { Check, XSquare } from 'lucide-react';
+import { Check, XSquare, Search, ChevronsUpDown } from 'lucide-react';
+import { useEnrollments } from '@/hooks/api/use-enrollments';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
 
 export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: PaymentFormProps) {
-  const { students, isLoading: isStudentsLoading } = useStudents();
+  const { students, isLoading: isStudentsLoading } = useStudents({ limit: 1000 });
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const { batches, isLoading: isBatchesLoading } = useBatches();
+  const [isStudentSelectOpen, setIsStudentSelectOpen] = useState(false);
+  const [studentSearch, setStudentSearch] = useState('');
 
   const form = useForm<PaymentFormData>({
     resolver: zodResolver(paymentSchema),
@@ -68,6 +74,10 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
   const watchCoupon = form.watch('couponCode');
   const watchStudent = form.watch('student');
   const watchItem = form.watch('item');
+
+  const { enrollments } = useEnrollments(
+    watchStudent ? { student: watchStudent, limit: 100 } : undefined
+  );
 
   const [isValidating, setIsValidating] = useState(false);
   const [discountInfo, setDiscountInfo] = useState<{ discount: number, final: number } | null>(null);
@@ -125,20 +135,75 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                   control={form.control}
                   name="student"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Payer Node (Student)</FormLabel>
-                      <Select onValueChange={field.onChange} value={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
-                            <SelectValue placeholder={isStudentsLoading ? "SCANNING..." : "SELECT STUDENT..."} />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent className="bg-black border-white/10 max-h-60">
-                          {students?.map((s: any) => (
-                            <SelectItem key={s._id} value={s._id} className="text-[10px] font-bold uppercase">{s.user?.fullName}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                    <FormItem className="flex flex-col">
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2">Payer Node (Student)</FormLabel>
+                      <Popover open={isStudentSelectOpen} onOpenChange={setIsStudentSelectOpen}>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant="outline"
+                              role="combobox"
+                              className={cn(
+                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold text-left px-3 hover:bg-white/10 hover:text-white transition-colors",
+                                !field.value && "text-muted-foreground"
+                              )}
+                            >
+                              {field.value
+                                ? students?.find((s: any) => s._id === field.value)?.user?.fullName || "Select student..."
+                                : "Select student..."}
+                              <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-[#0a0a0a] border-white/10 rounded-2xl shadow-2xl overflow-hidden" align="start">
+                          <div className="flex items-center border-b border-white/5 px-3 py-2 bg-white/5">
+                            <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
+                            <input
+                              className="flex h-8 w-full rounded-md bg-transparent py-3 text-xs outline-none placeholder:text-muted-foreground"
+                              placeholder="Search by name or email..."
+                              value={studentSearch}
+                              onChange={(e) => setStudentSearch(e.target.value)}
+                            />
+                          </div>
+                          <ScrollArea className="h-72">
+                            <div className="p-1">
+                              {students?.filter((s: any) => 
+                                !studentSearch || 
+                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
+                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
+                              ).map((student: any) => (
+                                <div
+                                  key={student._id}
+                                  onClick={() => {
+                                    field.onChange(student._id);
+                                    setIsStudentSelectOpen(false);
+                                    setStudentSearch('');
+                                  }}
+                                  className={cn(
+                                    "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
+                                    field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                  )}
+                                >
+                                  <div className="flex-1 overflow-hidden">
+                                    <p className="truncate font-bold uppercase tracking-tight">{student.user?.fullName}</p>
+                                    <p className="truncate text-[10px] opacity-40 lowercase">{student.user?.email}</p>
+                                  </div>
+                                  {field.value === student._id && <Check className="h-4 w-4 shrink-0" />}
+                                </div>
+                              ))}
+                              {students?.filter((s: any) => 
+                                !studentSearch || 
+                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
+                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
+                              ).length === 0 && (
+                                <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
+                                  No personnel detected matching this query.
+                                </div>
+                              )}
+                            </div>
+                          </ScrollArea>
+                        </PopoverContent>
+                      </Popover>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
                   )}
@@ -165,6 +230,46 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                   )}
                 />
               </div>
+
+              {watchStudent && enrollments && (
+                <div className="p-4 rounded-xl border border-white/5 bg-white/[0.01] space-y-3 animate-in fade-in duration-300">
+                  <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                    <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Selected Student Enrollment & Payment Matrix</h4>
+                    <span className="text-[8px] font-black text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Sync Active</span>
+                  </div>
+                  {enrollments.length === 0 ? (
+                    <p className="text-[9px] font-bold text-amber-500/70 uppercase tracking-widest italic py-1">No active enrollments detected for this personnel matrix.</p>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-32 overflow-y-auto no-scrollbar">
+                      {enrollments.map((env: any) => {
+                        const batchName = env.batch?.name || 'Cohort';
+                        const courseTitle = env.batch?.course?.title || 'Curriculum';
+                        const isFullyPaid = env.status === 'PAID_IN_FULL' || env.paidAmount >= env.totalAmount;
+                        return (
+                          <div 
+                            key={env._id} 
+                            className={cn(
+                              "text-[9px] font-bold uppercase tracking-wider py-2 px-3 rounded-lg border flex flex-col justify-center gap-1",
+                              isFullyPaid 
+                                ? "bg-emerald-500/5 border-emerald-500/10 text-emerald-400" 
+                                : "bg-amber-500/5 border-amber-500/10 text-amber-400"
+                            )}
+                          >
+                            <div className="flex items-center gap-1.5 font-black truncate">
+                              <span className={cn("h-1.5 w-1.5 rounded-full bg-current", isFullyPaid && "animate-pulse")} />
+                              <span className="truncate">{courseTitle}</span>
+                            </div>
+                            <div className="flex justify-between items-center text-[8px] opacity-80 mt-0.5">
+                              <span>Batch: {batchName}</span>
+                              <span className="font-extrabold">{isFullyPaid ? "FULLY PAID" : `DUE: ৳${env.totalAmount - env.paidAmount}`}</span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
 
               <FormField
                 control={form.control}

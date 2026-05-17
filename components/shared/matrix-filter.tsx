@@ -59,6 +59,13 @@ export const MatrixFilter = ({
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState(initialFilters.search || '');
 
+  useEffect(() => {
+    setFilters(initialFilters);
+    if (initialFilters.search !== undefined) {
+      setSearchTerm(initialFilters.search);
+    }
+  }, [initialFilters.courseId, initialFilters.batchId, initialFilters.isRestricted, initialFilters.search]);
+
   const activeFiltersCount = Object.entries(filters).filter(
     ([key, value]) => key !== 'search' && value !== undefined && value !== 'all' && value !== ''
   ).length;
