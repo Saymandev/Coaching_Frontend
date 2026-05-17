@@ -25,27 +25,8 @@ interface GuardianTableProps {
 }
 
 export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeletingId }: GuardianTableProps) {
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const filteredGuardians = guardians.filter((g) => 
-    g.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    g.email.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 max-w-sm">
-        <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search guardians by name or email..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-black rounded-xl border-white/10 focus-visible:border-emerald-500/50"
-          />
-        </div>
-      </div>
-
       <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-hidden">
         <Table>
           <TableHeader className="bg-black/40">
@@ -66,7 +47,7 @@ export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeleti
                   <TableCell><Skeleton className="h-8 w-16 ml-auto" /></TableCell>
                 </TableRow>
               ))
-            ) : filteredGuardians.length === 0 ? (
+            ) : guardians.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={4} className="h-32 text-center">
                   <div className="flex flex-col items-center justify-center space-y-1">
@@ -75,7 +56,7 @@ export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeleti
                 </TableCell>
               </TableRow>
             ) : (
-              filteredGuardians.map((guardian) => (
+              guardians.map((guardian) => (
                 <TableRow key={guardian._id} className="border-white/5 hover:bg-white/[0.02] transition-colors">
                   <TableCell>
                     <div className="flex flex-col">
