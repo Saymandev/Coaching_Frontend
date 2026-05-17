@@ -89,7 +89,19 @@ api.interceptors.response.use(
         return api(originalRequest);
       } catch (refreshError: any) {
         processQueue(refreshError, null);
-        localStorage.removeItem('auth_token');
+        
+        // Terminate the redirect loop by completely clearing authentication cookies and state
+        try {
+          const { useAuthStore } = await import('@/store/use-auth-store');
+          useAuthStore.getState().logout();
+        } catch (storeError) {
+          // Fallback manual clearance if auth store import is restricted or not initialized
+          localStorage.removeItem('auth_token');
+          if (typeof window !== 'undefined') {
+            document.cookie = 'auth_token=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+            document.cookie = 'user_role=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+          }
+        }
         
         if (typeof window !== 'undefined') {
           const isSecurityBreach = refreshError.response?.data?.message?.includes('Security Breach');
