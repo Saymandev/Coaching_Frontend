@@ -255,92 +255,91 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                               onChange={(e) => setStudentSearch(e.target.value)}
                             />
                           </div>
-                          <ScrollArea className="h-72">
-                            <div className="p-1">
-                              {students?.filter((s: any) => 
-                                !studentSearch || 
-                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
-                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
-                              ).map((student: any) => {
-                                const isAlreadyEnrolled = batchEnrollments?.some(
-                                  (env: any) => (env.student?._id || env.student) === student._id
-                                );
+                           <ScrollArea className="h-72">
+                             <div className="p-1">
+                               {students?.map((student: any) => {
+                                 const isAlreadyEnrolled = batchEnrollments?.some(
+                                   (env: any) => (env.student?._id || env.student) === student._id
+                                 );
 
-                                return (
-                                  <div
-                                    key={student._id}
-                                    onClick={() => {
-                                      field.onChange(student._id);
-                                      setIsStudentSelectOpen(false);
-                                      setStudentSearch('');
-                                    }}
-                                    className={cn(
-                                      "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
-                                      field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
-                                    )}
-                                  >
-                                    <div className="flex-1 overflow-hidden">
-                                      <div className="flex items-center gap-2">
-                                        <p className="truncate font-bold uppercase tracking-tight">{student.user?.fullName}</p>
-                                        {isAlreadyEnrolled && (
-                                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 text-[8px] font-black uppercase tracking-widest shrink-0">
-                                            Enrolled
-                                          </span>
-                                        )}
-                                      </div>
-                                      <p className="truncate text-[10px] opacity-40 lowercase">{student.user?.email}</p>
-                                    </div>
-                                    {field.value === student._id && <Check className="h-4 w-4 shrink-0" />}
-                                  </div>
-                                );
-                              })}
-                              {students?.filter((s: any) => 
-                                !studentSearch || 
-                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
-                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
-                              ).length === 0 && (
-                                <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
-                                  No personnel detected matching this query.
-                                </div>
-                              )}
-                            </div>
-                          </ScrollArea>
-                        </PopoverContent>
-                      </Popover>
-                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
-                      
-                      {watchStudent && enrollments && (
-                        <div className="mt-3 p-4 rounded-xl border border-white/5 bg-white/[0.01] space-y-3 animate-in fade-in duration-300">
-                          <div className="flex items-center justify-between border-b border-white/5 pb-2">
-                            <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Cohort Bonds (Enrollments)</h4>
-                            <span className="text-[8px] font-black text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Sync Active</span>
-                          </div>
-                          {enrollments.length === 0 ? (
-                            <p className="text-[9px] font-bold text-amber-500/70 uppercase tracking-widest italic py-1">No active batch/course bonds detected for this student.</p>
-                          ) : (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-32 overflow-y-auto no-scrollbar">
-                              {enrollments.map((env: any) => {
-                                const batchName = env.batch?.name || 'Cohort';
-                                const courseName = env.batch?.course?.title || env.course?.title || 'Curriculum';
-                                return (
-                                  <div key={env._id} className="p-2 rounded-lg border border-white/5 bg-white/5 flex flex-col justify-between gap-1">
-                                    <div className="flex flex-col">
-                                      <span className="text-[9px] font-black uppercase tracking-tight text-white/90 truncate">{courseName}</span>
-                                      <span className="text-[8px] font-bold text-muted-foreground uppercase">{batchName}</span>
-                                    </div>
-                                    <div className="flex items-center justify-between mt-1 pt-1 border-t border-white/5">
-                                      <span className="text-[8px] font-bold uppercase tracking-wider text-emerald-400">🟢 Enrolled</span>
-                                      <span className="text-[8px] font-black text-white/80 uppercase">
-                                        {env.status}
-                                      </span>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          )}
-                        </div>
-                      )}
+                                 return (
+                                   <div
+                                     key={student._id}
+                                     onClick={() => {
+                                       field.onChange(student._id);
+                                       setIsStudentSelectOpen(false);
+                                       setStudentSearch('');
+                                     }}
+                                     className={cn(
+                                       "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
+                                       field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                     )}
+                                   >
+                                     <div className="flex-1 overflow-hidden">
+                                       <div className="flex items-center gap-2">
+                                         <p className="truncate font-bold uppercase tracking-tight">{student.user?.fullName}</p>
+                                         {isAlreadyEnrolled && (
+                                           <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 text-[8px] font-black uppercase tracking-widest shrink-0">
+                                             Enrolled
+                                           </span>
+                                         )}
+                                       </div>
+                                       <p className="truncate text-[10px] opacity-40 lowercase">{student.user?.email}</p>
+                                     </div>
+                                     {field.value === student._id && <Check className="h-4 w-4 shrink-0" />}
+                                   </div>
+                                 );
+                               })}
+                               {(!students || students.length === 0) && (
+                                 <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
+                                   No personnel detected matching this query.
+                                 </div>
+                               )}
+                             </div>
+                           </ScrollArea>
+                         </PopoverContent>
+                       </Popover>
+                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                       
+                       {watchStudent && enrollments && (
+                         <div className="mt-3 p-4 rounded-xl border border-white/5 bg-white/[0.01] space-y-3 animate-in fade-in duration-300">
+                           <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                             <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Cohort Bonds (Enrollments)</h4>
+                             <span className="text-[8px] font-black text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Sync Active</span>
+                           </div>
+                           
+                           {enrollments.length > 0 && (
+                             <div className="flex items-center gap-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[10px] font-bold uppercase tracking-wider">
+                               <span>⚠️ NOTICE: This student is already enrolled in another batch!</span>
+                             </div>
+                           )}
+
+                           {enrollments.length === 0 ? (
+                             <p className="text-[9px] font-bold text-amber-500/70 uppercase tracking-widest italic py-1">No active batch/course bonds detected for this student.</p>
+                           ) : (
+                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-32 overflow-y-auto no-scrollbar">
+                               {enrollments.map((env: any) => {
+                                 const batchName = env.batch?.name || 'Cohort';
+                                 const courseName = env.batch?.course?.title || env.course?.title || 'Curriculum';
+                                 return (
+                                   <div key={env._id} className="p-2 rounded-lg border border-white/5 bg-white/5 flex flex-col justify-between gap-1">
+                                     <div className="flex flex-col">
+                                       <span className="text-[9px] font-black uppercase tracking-tight text-white/90 truncate">{courseName}</span>
+                                       <span className="text-[8px] font-bold text-muted-foreground uppercase">{batchName}</span>
+                                     </div>
+                                     <div className="flex items-center justify-between mt-1 pt-1 border-t border-white/5">
+                                       <span className="text-[8px] font-bold uppercase tracking-wider text-emerald-400">🟢 Enrolled</span>
+                                       <span className="text-[8px] font-black text-white/80 uppercase">
+                                         {env.status}
+                                       </span>
+                                     </div>
+                                   </div>
+                                 );
+                               })}
+                             </div>
+                           )}
+                         </div>
+                       )}
                     </FormItem>
                   )}
                 />
