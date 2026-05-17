@@ -443,7 +443,7 @@ export default function ExamResultPage() {
                            <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', color: '#dc2626', fontWeight: 'bold' }}>{result.totalWrong || 0}</td>
                            <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', color: '#ea580c', fontWeight: 'bold' }}>-{result.totalNegativeMarks || 0}</td>
                            <td style={{ padding: '12px', border: '1px solid black', fontSize: '12px', textAlign: 'center', fontWeight: '900', color: '#1e3a8a', background: '#dcfce7' }}>{result.totalMarksObtained}</td>
-                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold' }}>{result.totalMarks}</td>
+                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold' }}>{result.highestMarks ?? result.exam?.totalMarks}</td>
                            <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold', color: '#1e3a8a' }}>#{result.rank}</td>
                            <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold', color: '#1e3a8a' }}>#{result.rank} / {result.totalParticipants}</td>
                         </tr>
