@@ -100,9 +100,19 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                 <TableCell className="text-center">
                   <div className="inline-flex flex-col gap-1">
                     <span className="text-[10px] font-black uppercase tracking-widest text-white/80">{exam.course?.title}</span>
-                    <span className="text-[9px] font-bold uppercase text-emerald-500/60 bg-emerald-500/5 px-2 py-0.5 rounded-full border border-emerald-500/10">
-                      {exam.batch?.name}
-                    </span>
+                    <div className="flex flex-wrap items-center justify-center gap-1 mt-1 max-w-[150px]">
+                      {exam.batches && exam.batches.length > 0 ? (
+                        exam.batches.map(b => (
+                          <span key={b._id} className="text-[8px] font-bold uppercase text-emerald-500/80 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 whitespace-nowrap">
+                            {b.name}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="text-[9px] font-bold uppercase text-emerald-500/60 bg-emerald-500/5 px-2 py-0.5 rounded-full border border-emerald-500/10 whitespace-nowrap">
+                          {exam.batch?.name || 'No Batch'}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </TableCell>
                 <TableCell className="text-center">

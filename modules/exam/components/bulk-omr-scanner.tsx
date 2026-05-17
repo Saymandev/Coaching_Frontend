@@ -78,14 +78,60 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
     }
   };
 
+  // Compress image client-side before upload (resize + JPEG quality reduction)
+  const compressImage = (file: File, maxWidth = 2000, quality = 0.75): Promise<File> => {
+    return new Promise((resolve) => {
+      // If file is already small (< 500KB), skip compression
+      if (file.size < 500 * 1024) {
+        resolve(file);
+        return;
+      }
+
+      const img = new Image();
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      
+      img.onload = () => {
+        let { width, height } = img;
+        
+        // Scale down if wider than maxWidth
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        
+        canvas.width = width;
+        canvas.height = height;
+        ctx?.drawImage(img, 0, 0, width, height);
+        
+        canvas.toBlob(
+          (blob) => {
+            if (blob) {
+              const compressed = new File([blob], file.name, { type: 'image/jpeg' });
+              resolve(compressed);
+            } else {
+              resolve(file); // fallback to original
+            }
+          },
+          'image/jpeg',
+          quality
+        );
+      };
+
+      img.onerror = () => resolve(file); // fallback to original
+      img.src = URL.createObjectURL(file);
+    });
+  };
+
   const startBulkScan = async () => {
     if (selectedFiles.length === 0) return;
 
     setPhase('scanning');
     setProgress(0);
-    setProgressLabel('Preparing images for batch processing...');
+    setProgressLabel('Compressing images for faster upload...');
 
-    const chunkSize = 3;
+    // Larger chunks to saturate the backend's 4 parallel Python workers
+    const chunkSize = 8;
     const totalChunks = Math.ceil(selectedFiles.length / chunkSize);
     
     let allAutoSaved: any[] = [];
@@ -95,11 +141,17 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
     try {
       for (let i = 0; i < selectedFiles.length; i += chunkSize) {
         const currentChunkNumber = Math.floor(i / chunkSize) + 1;
-        setProgressLabel(`Processing batch ${currentChunkNumber} of ${totalChunks}...`);
+        setProgressLabel(`Batch ${currentChunkNumber}/${totalChunks} — Compressing & uploading...`);
         
         const chunkFiles = selectedFiles.slice(i, i + chunkSize);
+        
+        // Compress all images in this chunk in parallel
+        const compressedFiles = await Promise.all(
+          chunkFiles.map(file => compressImage(file))
+        );
+
         const formData = new FormData();
-        chunkFiles.forEach(file => formData.append('files', file));
+        compressedFiles.forEach(file => formData.append('files', file));
 
         try {
           const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {

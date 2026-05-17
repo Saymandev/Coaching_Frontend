@@ -63,12 +63,49 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     }
   };
 
+  // Compress image client-side before upload (resize + JPEG quality reduction)
+  const compressImage = (file: File | Blob, maxWidth = 2000, quality = 0.75): Promise<Blob> => {
+    return new Promise((resolve) => {
+      // If file is already small (< 500KB), skip compression
+      if (file.size < 500 * 1024) {
+        resolve(file);
+        return;
+      }
+
+      const img = new Image();
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        canvas.width = width;
+        canvas.height = height;
+        ctx?.drawImage(img, 0, 0, width, height);
+        
+        canvas.toBlob(
+          (blob) => resolve(blob || file),
+          'image/jpeg',
+          quality
+        );
+      };
+
+      img.onerror = () => resolve(file);
+      img.src = URL.createObjectURL(file);
+    });
+  };
+
   const processImageFile = async (file: File | Blob) => {
     setIsScanning(true);
     setScanResult(null);
 
+    // Compress before upload for faster transfer
+    const compressed = await compressImage(file);
     const formData = new FormData();
-    formData.append('file', file, 'scan.jpg');
+    formData.append('file', compressed, 'scan.jpg');
 
     try {
       const { data } = await api.post(`/omr/scan?examId=${examId}`, formData, {
