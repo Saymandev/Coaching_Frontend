@@ -145,25 +145,22 @@ export default function ResultsPage() {
           const rank = index + 1;
           const name = res.student?.user?.fullName || "N/A";
           const omrRoll = res.student?.omrRoll || "N/A";
-          const studentId = res.student?.studentId || "N/A";
           const correct = res.totalCorrect ?? 0;
           const wrong = res.totalWrong ?? 0;
+          const skipped = res.totalSkipped ?? 0;
           const penalty = res.totalNegativeMarks ?? 0;
           const score = res.totalMarksObtained ?? 0;
-          const status = res.isPassed ? "PASSED" : "FAILED";
-          const statusClass = res.isPassed ? "pass" : "fail";
 
           return `
             <tr>
               <td style="text-align: center; font-weight: 800;">${rank}</td>
               <td style="text-align: center; font-weight: 700; font-family: monospace; letter-spacing: 0.5px;">${omrRoll}</td>
-              <td style="text-align: center; font-family: monospace;">${studentId}</td>
               <td style="font-weight: 600; text-transform: uppercase;">${name}</td>
               <td style="text-align: center; color: #15803d; font-weight: bold;">${correct}</td>
               <td style="text-align: center; color: #b91c1c;">${wrong}</td>
+              <td style="text-align: center; color: #475569; font-weight: 500;">${skipped}</td>
               <td style="text-align: center; color: #b91c1c;">${penalty > 0 ? `-${penalty}` : '0'}</td>
               <td style="text-align: center; font-weight: 800; font-size: 1.1em; background-color: #f8fafc;">${score}</td>
-              <td style="text-align: center;"><span class="badge ${statusClass}">${status}</span></td>
             </tr>
           `;
         }).join('');
@@ -401,14 +398,13 @@ export default function ResultsPage() {
                   <thead>
                     <tr>
                       <th style="width: 60px;">Merit</th>
-                      <th style="width: 90px;">OMR Roll</th>
-                      <th style="width: 100px;">Student ID</th>
+                      <th style="width: 90px;">Roll</th>
                       <th>Student Name</th>
                       <th style="width: 60px;">Right</th>
                       <th style="width: 60px;">Wrong</th>
+                      <th style="width: 60px;">Skip</th>
                       <th style="width: 60px;">Penalty</th>
                       <th style="width: 80px;">Score</th>
-                      <th style="width: 100px;">Status</th>
                     </tr>
                   </thead>
                   <tbody>
