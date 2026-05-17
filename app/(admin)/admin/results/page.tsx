@@ -130,7 +130,9 @@ export default function ResultsPage() {
         }) : new Date().toLocaleDateString();
 
         const avgScore = (sortedResults.reduce((acc: number, r: any) => acc + (r.totalMarksObtained ?? 0), 0) / sortedResults.length).toFixed(2);
-        const highestScore = Math.max(0, ...sortedResults.map((r: any) => r.totalMarksObtained ?? 0));
+        const highestScore = sortedResults.length > 0
+          ? Math.max(...sortedResults.map((r: any) => r.totalMarksObtained ?? 0))
+          : 0;
         const passCount = sortedResults.filter((r: any) => r.isPassed).length;
         const passRate = ((passCount / sortedResults.length) * 100).toFixed(0);
 
