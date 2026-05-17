@@ -35,27 +35,8 @@ const roleColors = {
 };
 
 export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, isDeletingId }: UserTableProps) {
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const filteredUsers = users.filter((u) => 
-    u.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    u.email?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 max-w-sm">
-        <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search users by name or email..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-12 bg-black/40 rounded-xl border-white/10 focus-visible:border-blue-500/50 transition-all"
-          />
-        </div>
-      </div>
-
       <div className="rounded-[2rem] border border-white/5 bg-white/[0.01] overflow-hidden shadow-2xl backdrop-blur-xl">
         <Table>
           <TableHeader className="bg-white/[0.02]">
@@ -76,7 +57,7 @@ export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, is
                   <TableCell className="px-6"><Skeleton className="h-8 w-16 ml-auto bg-white/5" /></TableCell>
                 </TableRow>
               ))
-            ) : filteredUsers.length === 0 ? (
+            ) : users.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={4} className="h-48 text-center px-6">
                   <div className="flex flex-col items-center justify-center space-y-2 opacity-30">
@@ -86,7 +67,7 @@ export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, is
                 </TableCell>
               </TableRow>
             ) : (
-              filteredUsers.map((user) => (
+              users.map((user) => (
                 <TableRow key={user._id} className="border-white/5 hover:bg-white/[0.02] transition-all group">
                   <TableCell className="px-6 py-4">
                     <div className="flex flex-col">
