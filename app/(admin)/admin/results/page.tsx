@@ -106,11 +106,15 @@ export default function ResultsPage() {
       }
 
       const sortedResults = [...allResults].sort((a: any, b: any) => {
-        if (b.totalMarksObtained !== a.totalMarksObtained) {
-          return b.totalMarksObtained - a.totalMarksObtained;
+        const scoreA = a.totalMarksObtained ?? 0;
+        const scoreB = b.totalMarksObtained ?? 0;
+        if (scoreB !== scoreA) {
+          return scoreB - scoreA;
         }
-        if (b.totalCorrect !== a.totalCorrect) {
-          return b.totalCorrect - a.totalCorrect;
+        const correctA = a.totalCorrect ?? 0;
+        const correctB = b.totalCorrect ?? 0;
+        if (correctB !== correctA) {
+          return correctB - correctA;
         }
         return (a.student?.omrRoll || '').localeCompare(b.student?.omrRoll || '');
       });
@@ -125,8 +129,8 @@ export default function ResultsPage() {
           day: 'numeric'
         }) : new Date().toLocaleDateString();
 
-        const avgScore = (sortedResults.reduce((acc: number, r: any) => acc + r.totalMarksObtained, 0) / sortedResults.length).toFixed(2);
-        const highestScore = Math.max(...sortedResults.map((r: any) => r.totalMarksObtained));
+        const avgScore = (sortedResults.reduce((acc: number, r: any) => acc + (r.totalMarksObtained ?? 0), 0) / sortedResults.length).toFixed(2);
+        const highestScore = Math.max(0, ...sortedResults.map((r: any) => r.totalMarksObtained ?? 0));
         const passCount = sortedResults.filter((r: any) => r.isPassed).length;
         const passRate = ((passCount / sortedResults.length) * 100).toFixed(0);
 
