@@ -146,7 +146,6 @@ export default function ResultsPage() {
           const name = res.student?.user?.fullName || "N/A";
           const omrRoll = res.student?.omrRoll || "N/A";
           const studentId = res.student?.studentId || "N/A";
-          const batchName = selectedExam?.batch?.name || res.student?.batch?.name || "N/A";
           const correct = res.totalCorrect ?? 0;
           const wrong = res.totalWrong ?? 0;
           const penalty = res.totalNegativeMarks ?? 0;
@@ -160,7 +159,6 @@ export default function ResultsPage() {
               <td style="text-align: center; font-weight: 700; font-family: monospace; letter-spacing: 0.5px;">${omrRoll}</td>
               <td style="text-align: center; font-family: monospace;">${studentId}</td>
               <td style="font-weight: 600; text-transform: uppercase;">${name}</td>
-              <td style="text-align: center; font-weight: 500;">${batchName}</td>
               <td style="text-align: center; color: #15803d; font-weight: bold;">${correct}</td>
               <td style="text-align: center; color: #b91c1c;">${wrong}</td>
               <td style="text-align: center; color: #b91c1c;">${penalty > 0 ? `-${penalty}` : '0'}</td>
@@ -406,7 +404,6 @@ export default function ResultsPage() {
                       <th style="width: 90px;">OMR Roll</th>
                       <th style="width: 100px;">Student ID</th>
                       <th>Student Name</th>
-                      <th>Batch</th>
                       <th style="width: 60px;">Right</th>
                       <th style="width: 60px;">Wrong</th>
                       <th style="width: 60px;">Penalty</th>
