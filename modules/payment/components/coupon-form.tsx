@@ -249,11 +249,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                               >
                                 Public Campaign (All Students)
                               </div>
-                              {students?.filter((s: any) => 
-                                !studentSearch || 
-                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
-                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
-                              ).map((student: any) => (
+                              {students?.map((student: any) => (
                                 <div
                                   key={student._id}
                                   onClick={() => {
@@ -273,11 +269,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                                   {field.value === student._id && <Check className="h-4 w-4 shrink-0" />}
                                 </div>
                               ))}
-                              {students?.filter((s: any) => 
-                                !studentSearch || 
-                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
-                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
-                              ).length === 0 && (
+                              {(!students || students.length === 0) && (
                                 <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
                                   No personnel detected matching this query.
                                 </div>
