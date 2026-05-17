@@ -49,13 +49,20 @@ import { useEnrollments } from '@/hooks/api/use-enrollments';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
+import { useDebounce } from '@/hooks/use-debounce';
 
 export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: PaymentFormProps) {
-  const { students, isLoading: isStudentsLoading } = useStudents({ limit: 1000 });
-  const { courses, isLoading: isCoursesLoading } = useCourses();
-  const { batches, isLoading: isBatchesLoading } = useBatches();
   const [isStudentSelectOpen, setIsStudentSelectOpen] = useState(false);
   const [studentSearch, setStudentSearch] = useState('');
+  const debouncedStudentSearch = useDebounce(studentSearch, 300);
+
+  const { students, isLoading: isStudentsLoading } = useStudents({ 
+    limit: 100,
+    search: debouncedStudentSearch || undefined
+  });
+  
+  const { courses, isLoading: isCoursesLoading } = useCourses();
+  const { batches, isLoading: isBatchesLoading } = useBatches();
 
   const form = useForm<PaymentFormData>({
     resolver: zodResolver(paymentSchema),

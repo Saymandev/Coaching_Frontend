@@ -7,6 +7,8 @@ import { Enrollment, EnrollmentFormData, enrollmentSchema } from '@/types/enroll
 import { useBatches } from '@/hooks/api/use-batches';
 import { useStudents } from '@/hooks/api/use-students';
 import { useCourses } from '@/hooks/api/use-courses';
+import { useEnrollments } from '@/hooks/api/use-enrollments';
+import { useDebounce } from '@/hooks/use-debounce';
 import { StudentForm } from '@/modules/student/components/student-form';
 import { 
   Dialog, 
@@ -51,9 +53,14 @@ interface EnrollmentFormProps {
 export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLoading }: EnrollmentFormProps) {
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const { batches, isLoading: isBatchesLoading } = useBatches();
-  const { students, isLoading: isStudentsLoading, refetch: refetchStudents, createStudent } = useStudents({ limit: 1000 });
-
   const [selectedCourseId, setSelectedCourseId] = useState<string>('');
+  const [studentSearch, setStudentSearch] = useState('');
+  const debouncedStudentSearch = useDebounce(studentSearch, 300);
+
+  const { students, isLoading: isStudentsLoading, refetch: refetchStudents, createStudent } = useStudents({
+    limit: 100,
+    search: debouncedStudentSearch || undefined
+  });
 
   const form = useForm<EnrollmentFormData>({
     resolver: zodResolver(enrollmentSchema),
@@ -79,11 +86,14 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
   const watchCoupon = form.watch('couponCode');
   const watchStudent = form.watch('student');
 
+  const { enrollments } = useEnrollments(
+    watchStudent ? { student: watchStudent, limit: 100 } : undefined
+  );
+
   const [isValidating, setIsValidating] = useState(false);
   const [discountInfo, setDiscountInfo] = useState<{ discount: number, final: number } | null>(null);
   const [isNewUserFormOpen, setIsNewUserFormOpen] = useState(false);
   const [isStudentSelectOpen, setIsStudentSelectOpen] = useState(false);
-  const [studentSearch, setStudentSearch] = useState('');
 
   const handleValidateCoupon = async () => {
     if (!watchCoupon || !watchTotal) {
@@ -281,6 +291,39 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         </PopoverContent>
                       </Popover>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                      
+                      {watchStudent && enrollments && (
+                        <div className="mt-3 p-4 rounded-xl border border-white/5 bg-white/[0.01] space-y-3 animate-in fade-in duration-300">
+                          <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                            <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Cohort Bonds (Enrollments)</h4>
+                            <span className="text-[8px] font-black text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Sync Active</span>
+                          </div>
+                          {enrollments.length === 0 ? (
+                            <p className="text-[9px] font-bold text-amber-500/70 uppercase tracking-widest italic py-1">No active batch/course bonds detected for this student.</p>
+                          ) : (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-32 overflow-y-auto no-scrollbar">
+                              {enrollments.map((env: any) => {
+                                const batchName = env.batch?.name || 'Cohort';
+                                const courseName = env.batch?.course?.title || env.course?.title || 'Curriculum';
+                                return (
+                                  <div key={env._id} className="p-2 rounded-lg border border-white/5 bg-white/5 flex flex-col justify-between gap-1">
+                                    <div className="flex flex-col">
+                                      <span className="text-[9px] font-black uppercase tracking-tight text-white/90 truncate">{courseName}</span>
+                                      <span className="text-[8px] font-bold text-muted-foreground uppercase">{batchName}</span>
+                                    </div>
+                                    <div className="flex items-center justify-between mt-1 pt-1 border-t border-white/5">
+                                      <span className="text-[8px] font-bold uppercase tracking-wider text-emerald-400">🟢 Enrolled</span>
+                                      <span className="text-[8px] font-black text-white/80 uppercase">
+                                        {env.status}
+                                      </span>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </FormItem>
                   )}
                 />
