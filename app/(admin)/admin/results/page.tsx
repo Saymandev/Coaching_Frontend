@@ -41,6 +41,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useCourses } from '@/hooks/api/use-courses';
 import { useBatches } from '@/hooks/api/use-batches';
+import { useToast } from '@/hooks/use-toast';
 import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
 import { MatrixPagination } from '@/components/shared/matrix-pagination';
 import { useRef } from 'react';
@@ -57,6 +58,9 @@ export default function ResultsPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(searchTerm, 500);
+
+  const { toast } = useToast();
+  const [isPrintingNoticeBoard, setIsPrintingNoticeBoard] = useState(false);
 
   const [selectedResult, setSelectedResult] = useState<Result | null>(null);
   const [fullResult, setFullResult] = useState<any>(null);
@@ -83,6 +87,354 @@ export default function ResultsPage() {
   const { courses } = useCourses();
   const { batches } = useBatches();
   const { exams, isLoading: isExamsLoading } = useExams();
+
+  const selectedExam = exams?.find((e: any) => e._id === selectedExamId);
+
+  const handlePrintNoticeBoard = async () => {
+    if (!selectedExamId) return;
+    setIsPrintingNoticeBoard(true);
+    try {
+      const allResults = await ResultService.getByExamId(selectedExamId);
+      
+      if (!allResults || allResults.length === 0) {
+        toast({
+          title: "No Results Found",
+          description: "There are no student results recorded for this exam yet.",
+          variant: "destructive"
+        });
+        return;
+      }
+
+      const sortedResults = [...allResults].sort((a: any, b: any) => {
+        if (b.totalMarksObtained !== a.totalMarksObtained) {
+          return b.totalMarksObtained - a.totalMarksObtained;
+        }
+        if (b.totalCorrect !== a.totalCorrect) {
+          return b.totalCorrect - a.totalCorrect;
+        }
+        return (a.student?.omrRoll || '').localeCompare(b.student?.omrRoll || '');
+      });
+
+      const printWindow = window.open('', '_blank');
+      if (printWindow) {
+        const examTitle = selectedExam?.title || "Academic Examination";
+        const totalMarks = selectedExam?.totalMarks || 100;
+        const examDate = selectedExam?.createdAt ? new Date(selectedExam.createdAt).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        }) : new Date().toLocaleDateString();
+
+        const avgScore = (sortedResults.reduce((acc: number, r: any) => acc + r.totalMarksObtained, 0) / sortedResults.length).toFixed(2);
+        const highestScore = Math.max(...sortedResults.map((r: any) => r.totalMarksObtained));
+        const passCount = sortedResults.filter((r: any) => r.isPassed).length;
+        const passRate = ((passCount / sortedResults.length) * 100).toFixed(0);
+
+        const rowsHtml = sortedResults.map((res: any, index: number) => {
+          const rank = index + 1;
+          const name = res.student?.user?.fullName || "N/A";
+          const omrRoll = res.student?.omrRoll || "N/A";
+          const studentId = res.student?.studentId || "N/A";
+          const batchName = selectedExam?.batch?.name || res.student?.batch?.name || "N/A";
+          const correct = res.totalCorrect ?? 0;
+          const wrong = res.totalWrong ?? 0;
+          const penalty = res.totalNegativeMarks ?? 0;
+          const score = res.totalMarksObtained ?? 0;
+          const status = res.isPassed ? "PASSED" : "FAILED";
+          const statusClass = res.isPassed ? "pass" : "fail";
+
+          return `
+            <tr>
+              <td style="text-align: center; font-weight: 800;">${rank}</td>
+              <td style="text-align: center; font-weight: 700; font-family: monospace; letter-spacing: 0.5px;">${omrRoll}</td>
+              <td style="text-align: center; font-family: monospace;">${studentId}</td>
+              <td style="font-weight: 600; text-transform: uppercase;">${name}</td>
+              <td style="text-align: center; font-weight: 500;">${batchName}</td>
+              <td style="text-align: center; color: #15803d; font-weight: bold;">${correct}</td>
+              <td style="text-align: center; color: #b91c1c;">${wrong}</td>
+              <td style="text-align: center; color: #b91c1c;">${penalty > 0 ? `-${penalty}` : '0'}</td>
+              <td style="text-align: center; font-weight: 800; font-size: 1.1em; background-color: #f8fafc;">${score}</td>
+              <td style="text-align: center;"><span class="badge ${statusClass}">${status}</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        printWindow.document.write(`
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <title>Board_Result_${examTitle.replace(/\s+/g, '_')}</title>
+              <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+              <style>
+                @page {
+                  size: A4 portrait;
+                  margin: 15mm 15mm 20mm 15mm;
+                }
+                body {
+                  font-family: 'Outfit', sans-serif;
+                  color: #0f172a;
+                  margin: 0;
+                  padding: 0;
+                  -webkit-print-color-adjust: exact;
+                  print-color-adjust: exact;
+                  background-color: #ffffff;
+                }
+                .container {
+                  width: 100%;
+                }
+                .header-wrapper {
+                  border-bottom: 3px double #0284c7;
+                  padding-bottom: 15px;
+                  margin-bottom: 25px;
+                  text-align: center;
+                }
+                .institution-title {
+                  font-size: 26px;
+                  font-weight: 900;
+                  text-transform: uppercase;
+                  letter-spacing: 1.5px;
+                  margin: 0 0 5px 0;
+                  color: #0369a1;
+                }
+                .institution-subtitle {
+                  font-size: 11px;
+                  font-weight: 700;
+                  text-transform: uppercase;
+                  letter-spacing: 3px;
+                  color: #64748b;
+                  margin: 0 0 15px 0;
+                }
+                .board-title {
+                  display: inline-block;
+                  background-color: #0f172a;
+                  color: #ffffff;
+                  font-size: 14px;
+                  font-weight: 800;
+                  text-transform: uppercase;
+                  letter-spacing: 2px;
+                  padding: 6px 20px;
+                  border-radius: 4px;
+                  margin-top: 5px;
+                }
+                .metadata-grid {
+                  display: grid;
+                  grid-template-columns: 2fr 1fr;
+                  gap: 20px;
+                  margin-bottom: 25px;
+                }
+                .meta-box {
+                  border: 1px solid #e2e8f0;
+                  border-radius: 8px;
+                  padding: 15px;
+                  background-color: #f8fafc;
+                }
+                .meta-row {
+                  display: flex;
+                  justify-content: space-between;
+                  margin-bottom: 8px;
+                  font-size: 13px;
+                }
+                .meta-row:last-child {
+                  margin-bottom: 0;
+                }
+                .meta-label {
+                  font-weight: 500;
+                  color: #475569;
+                }
+                .meta-val {
+                  font-weight: 700;
+                  color: #0f172a;
+                }
+                .exam-title-display {
+                  font-size: 18px;
+                  font-weight: 800;
+                  text-transform: uppercase;
+                  color: #0369a1;
+                  margin: 0 0 10px 0;
+                }
+                .stat-grid {
+                  display: grid;
+                  grid-template-columns: repeat(3, 1fr);
+                  gap: 10px;
+                }
+                .stat-box {
+                  border: 1px solid #e2e8f0;
+                  border-radius: 8px;
+                  padding: 10px;
+                  text-align: center;
+                  background-color: #f8fafc;
+                }
+                .stat-label {
+                  font-size: 9px;
+                  font-weight: 800;
+                  text-transform: uppercase;
+                  color: #64748b;
+                  letter-spacing: 1px;
+                  margin-bottom: 4px;
+                }
+                .stat-val {
+                  font-size: 18px;
+                  font-weight: 900;
+                  color: #0369a1;
+                }
+                .result-table {
+                  width: 100%;
+                  border-collapse: collapse;
+                  margin-top: 10px;
+                  font-size: 12px;
+                }
+                .result-table th {
+                  background-color: #0f172a;
+                  color: #ffffff;
+                  font-weight: 800;
+                  text-transform: uppercase;
+                  letter-spacing: 0.5px;
+                  padding: 10px 8px;
+                  border: 1px solid #0f172a;
+                  font-size: 10px;
+                }
+                .result-table td {
+                  padding: 10px 8px;
+                  border: 1px solid #e2e8f0;
+                }
+                .result-table tr:nth-child(even) {
+                  background-color: #f8fafc;
+                }
+                .badge {
+                  display: inline-block;
+                  font-weight: 800;
+                  font-size: 9px;
+                  padding: 3px 8px;
+                  border-radius: 4px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.5px;
+                }
+                .badge.pass {
+                  background-color: #dcfce7;
+                  color: #166534;
+                  border: 1px solid #bbf7d0;
+                }
+                .badge.fail {
+                  background-color: #fee2e2;
+                  color: #991b1b;
+                  border: 1px solid #fecaca;
+                }
+                .footer {
+                  margin-top: 60px;
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 12px;
+                }
+                .signature-box {
+                  width: 200px;
+                  text-align: center;
+                  border-top: 1px solid #0f172a;
+                  padding-top: 8px;
+                  font-weight: 700;
+                  text-transform: uppercase;
+                  color: #475569;
+                  font-size: 10px;
+                  letter-spacing: 1px;
+                }
+              </style>
+            </head>
+            <body>
+              <div class="container">
+                <div class="header-wrapper">
+                  <h1 class="institution-title">Zahid Coaching Academy</h1>
+                  <p class="institution-subtitle">Pioneering Academic Excellence & Career Building</p>
+                  <div class="board-title">OFFICIAL PUBLICATION BOARD</div>
+                </div>
+
+                <div class="metadata-grid">
+                  <div class="meta-box">
+                    <h2 class="exam-title-display">${examTitle}</h2>
+                    <div class="meta-row">
+                      <span class="meta-label">Curriculum / Class:</span>
+                      <span class="meta-val">${selectedExam?.course?.title || "General Curriculum"}</span>
+                    </div>
+                    <div class="meta-row">
+                      <span class="meta-label">Exam Date:</span>
+                      <span class="meta-val">${examDate}</span>
+                    </div>
+                    <div class="meta-row">
+                      <span class="meta-label">Total Marks:</span>
+                      <span class="meta-val">${totalMarks} Points</span>
+                    </div>
+                  </div>
+                  
+                  <div class="meta-box" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div class="stat-grid">
+                      <div class="stat-box">
+                        <div class="stat-label">Highest</div>
+                        <div class="stat-val">${highestScore}</div>
+                      </div>
+                      <div class="stat-box">
+                        <div class="stat-label">Average</div>
+                        <div class="stat-val" style="font-size: 14px; padding-top: 3px;">${avgScore}</div>
+                      </div>
+                      <div class="stat-box">
+                        <div class="stat-label">Pass %</div>
+                        <div class="stat-val">${passRate}%</div>
+                      </div>
+                    </div>
+                    <div class="meta-row" style="margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 8px;">
+                      <span class="meta-label" style="font-size: 11px; font-weight: bold; text-transform: uppercase;">Total Examinees:</span>
+                      <span class="meta-val" style="font-size: 14px;">${sortedResults.length}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <table class="result-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 60px;">Merit</th>
+                      <th style="width: 90px;">OMR Roll</th>
+                      <th style="width: 100px;">Student ID</th>
+                      <th>Student Name</th>
+                      <th>Batch</th>
+                      <th style="width: 60px;">Right</th>
+                      <th style="width: 60px;">Wrong</th>
+                      <th style="width: 60px;">Penalty</th>
+                      <th style="width: 80px;">Score</th>
+                      <th style="width: 100px;">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rowsHtml}
+                  </tbody>
+                </table>
+
+                <div class="footer">
+                  <div class="signature-box" style="border-top: none;">
+                    Date of Publication: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  </div>
+                  <div class="signature-box">
+                    Academic Director
+                  </div>
+                </div>
+              </div>
+            </body>
+          </html>
+        `);
+        printWindow.document.close();
+        printWindow.focus();
+        setTimeout(() => {
+          printWindow.print();
+          printWindow.close();
+        }, 500);
+      }
+    } catch (err: any) {
+      console.error(err);
+      toast({
+        title: "Print Failed",
+        description: err.message || "An error occurred compiling the publication board sheet.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsPrintingNoticeBoard(false);
+    }
+  };
   const { results, pagination, isLoading: isResultsLoading, gradeResult } = useResults({
     page,
     limit: 10,
@@ -92,7 +444,7 @@ export default function ResultsPage() {
     search: debouncedSearch
   });
 
-  const selectedExam = exams?.find((e: any) => e._id === selectedExamId);
+
 
   const resultFilterFields: FilterField[] = [
     {
@@ -202,8 +554,20 @@ export default function ResultsPage() {
             Evaluation Hub <ChevronRight className="h-3 w-3" /> Performance Analytics
           </div>
         </div>
-
-
+        {selectedExamId && (
+          <Button
+            onClick={handlePrintNoticeBoard}
+            disabled={isPrintingNoticeBoard}
+            className="h-12 px-6 rounded-2xl bg-emerald-500 text-black hover:bg-emerald-400 font-black uppercase text-[10px] tracking-widest flex items-center gap-2 shadow-lg shadow-emerald-500/20"
+          >
+            {isPrintingNoticeBoard ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Printer className="w-4 h-4" />
+            )}
+            Board Publication Print
+          </Button>
+        )}
       </div>
 
       <MatrixFilter 
