@@ -172,43 +172,35 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                               onChange={(e) => setStudentSearch(e.target.value)}
                             />
                           </div>
-                          <ScrollArea className="h-72">
-                            <div className="p-1">
-                              {students?.filter((s: any) => 
-                                !studentSearch || 
-                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
-                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
-                              ).map((student: any) => (
-                                <div
-                                  key={student._id}
-                                  onClick={() => {
-                                    field.onChange(student._id);
-                                    setIsStudentSelectOpen(false);
-                                    setStudentSearch('');
-                                  }}
-                                  className={cn(
-                                    "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
-                                    field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
-                                  )}
-                                >
-                                  <div className="flex-1 overflow-hidden">
-                                    <p className="truncate font-bold uppercase tracking-tight">{student.user?.fullName}</p>
-                                    <p className="truncate text-[10px] opacity-40 lowercase">{student.user?.email}</p>
-                                  </div>
-                                  {field.value === student._id && <Check className="h-4 w-4 shrink-0" />}
-                                </div>
-                              ))}
-                              {students?.filter((s: any) => 
-                                !studentSearch || 
-                                s.user?.fullName?.toLowerCase().includes(studentSearch.toLowerCase()) || 
-                                s.user?.email?.toLowerCase().includes(studentSearch.toLowerCase())
-                              ).length === 0 && (
-                                <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
-                                  No personnel detected matching this query.
-                                </div>
-                              )}
-                            </div>
-                          </ScrollArea>
+                           <ScrollArea className="h-72">
+                             <div className="p-1">
+                               {students?.map((student: any) => (
+                                 <div
+                                   key={student._id}
+                                   onClick={() => {
+                                     field.onChange(student._id);
+                                     setIsStudentSelectOpen(false);
+                                     setStudentSearch('');
+                                   }}
+                                   className={cn(
+                                     "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
+                                     field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                   )}
+                                 >
+                                   <div className="flex-1 overflow-hidden">
+                                     <p className="truncate font-bold uppercase tracking-tight">{student.user?.fullName}</p>
+                                     <p className="truncate text-[10px] opacity-40 lowercase">{student.user?.email}</p>
+                                   </div>
+                                   {field.value === student._id && <Check className="h-4 w-4 shrink-0" />}
+                                 </div>
+                               ))}
+                               {(!students || students.length === 0) && (
+                                 <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
+                                   No personnel detected matching this query.
+                                 </div>
+                               )}
+                             </div>
+                           </ScrollArea>
                         </PopoverContent>
                       </Popover>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
