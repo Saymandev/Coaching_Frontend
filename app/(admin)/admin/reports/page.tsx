@@ -56,7 +56,7 @@ import {
 export default function ReportsPage() {
   const queryClient = useQueryClient();
   const { stats, revenueTrends, isLoading: isAnalyticsLoading } = useAnalytics();
-  const { students } = useStudents();
+  const { students } = useStudents({ limit: 1000 });
   const { createRecord } = useFinancialRecords();
   
   const [searchQuery, setSearchQuery] = useState('');

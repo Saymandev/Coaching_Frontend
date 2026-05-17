@@ -51,7 +51,7 @@ interface EnrollmentFormProps {
 export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLoading }: EnrollmentFormProps) {
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const { batches, isLoading: isBatchesLoading } = useBatches();
-  const { students, isLoading: isStudentsLoading, refetch: refetchStudents, createStudent } = useStudents();
+  const { students, isLoading: isStudentsLoading, refetch: refetchStudents, createStudent } = useStudents({ limit: 1000 });
 
   const [selectedCourseId, setSelectedCourseId] = useState<string>('');
 
