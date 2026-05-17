@@ -26,7 +26,6 @@ interface PaymentTableProps {
 }
 
 export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadInvoice }: PaymentTableProps) {
-  const [searchTerm, setSearchTerm] = useState('');
   const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [refundConfirmId, setRefundConfirmId] = useState<string | null>(null);
@@ -71,29 +70,8 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
     }
   };
 
-  const filteredPayments = payments.filter((payment) => {
-    const searchStr = searchTerm.toLowerCase();
-    return (
-      payment.invoiceId?.toLowerCase().includes(searchStr) ||
-      payment.student?.user?.fullName?.toLowerCase().includes(searchStr) ||
-      payment.transactionId?.toLowerCase().includes(searchStr)
-    );
-  });
-
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 w-full md:max-w-sm">
-        <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="SCAN LEDGER..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 bg-white/[0.03] border-white/10 focus:border-emerald-500/50 transition-all rounded-xl text-[10px] font-black tracking-widest uppercase h-11"
-          />
-        </div>
-      </div>
-
       <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-x-auto no-scrollbar">
         <Table className="min-w-[900px] md:min-w-full">
           <TableHeader className="bg-black/40">
@@ -118,14 +96,14 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                   <TableCell><Skeleton className="h-8 w-16 ml-auto" /></TableCell>
                 </TableRow>
               ))
-            ) : filteredPayments.length === 0 ? (
+            ) : payments.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="h-32 text-center">
                   <span className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">Ledger Empty</span>
                 </TableCell>
               </TableRow>
             ) : (
-              filteredPayments.map((payment) => (
+              payments.map((payment) => (
                 <TableRow 
                   key={payment._id} 
                   className={cn(

@@ -39,28 +39,8 @@ interface TeacherTableProps {
 }
 
 export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleChat, isDeletingId }: TeacherTableProps) {
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const filteredTeachers = teachers.filter((teacher) => 
-    teacher.user.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    teacher.user.email.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
   return (
     <div className="space-y-4">
-      {/* Search Header */}
-      <div className="flex items-center gap-2 w-full md:max-w-sm">
-        <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="SCAN PERSONNEL..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-white/5 rounded-xl border-white/10 focus-visible:border-emerald-500/50 uppercase text-[10px] font-black tracking-widest"
-          />
-        </div>
-      </div>
-
       <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-x-auto no-scrollbar">
         <Table className="min-w-[600px] md:min-w-full">
           <TableHeader className="bg-black/40">
@@ -84,7 +64,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
                   <TableCell><Skeleton className="h-8 w-16 ml-auto" /></TableCell>
                 </TableRow>
               ))
-            ) : filteredTeachers.length === 0 ? (
+            ) : teachers.length === 0 ? (
               // Empty State
               <TableRow>
                 <TableCell colSpan={5} className="h-32 text-center">
@@ -95,7 +75,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
               </TableRow>
             ) : (
               // Data Injection
-              filteredTeachers.map((teacher) => (
+              teachers.map((teacher) => (
                 <TableRow key={teacher._id} className="border-white/5 hover:bg-white/[0.02] transition-colors group">
                   <TableCell className="py-4 md:py-5">
                     <div className="flex items-center gap-4">
