@@ -352,8 +352,7 @@ export default function ResultsPage() {
             <body>
               <div class="container">
                 <div class="header-wrapper">
-                  <h1 class="institution-title">Zahid Coaching Academy</h1>
-                  <p class="institution-subtitle">Pioneering Academic Excellence & Career Building</p>
+                  <h1 class="institution-title">ZAHID COACHING</h1>
                   <div class="board-title">OFFICIAL PUBLICATION BOARD</div>
                 </div>
 
