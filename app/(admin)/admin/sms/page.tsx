@@ -250,7 +250,7 @@ export default function SmsOutboxPage() {
   const handleRegisterWebhook = async () => {
     setIsRegisteringWebhook(true);
     try {
-      const data = await SmsService.registerWebhook();
+      const data = await SmsService.registerWebhook(window.location.origin);
       if (data.success) {
         toast({
           title: 'Webhook Registered ✅',

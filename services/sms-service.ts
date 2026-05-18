@@ -60,8 +60,8 @@ export const SmsService = {
     return data;
   },
 
-  registerWebhook: async () => {
-    const { data } = await api.post<{ success: boolean; url: string; error?: string }>('/sms/register-webhook');
+  registerWebhook: async (originUrl?: string) => {
+    const { data } = await api.post<{ success: boolean; url: string; error?: string }>('/sms/register-webhook', { originUrl });
     return data;
   },
 };
