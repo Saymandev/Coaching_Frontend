@@ -42,6 +42,7 @@ import {
   Loader2,
   Trash2,
   ExternalLink,
+  Activity,
 } from 'lucide-react';
 
 export default function SmsOutboxPage() {
@@ -59,6 +60,35 @@ export default function SmsOutboxPage() {
   const [selectedBatchId, setSelectedBatchId] = useState('');
   const [rawNumbers, setRawNumbers] = useState('');
   const [isSending, setIsSending] = useState(false);
+  const [isRegisteringWebhook, setIsRegisteringWebhook] = useState(false);
+
+  const handleRegisterWebhook = async () => {
+    setIsRegisteringWebhook(true);
+    try {
+      const data = await SmsService.registerWebhook();
+      if (data.success) {
+        toast({
+          title: 'Webhook Registered ✅',
+          description: 'SMS Gate server successfully configured to send delivery reports to this application!',
+        });
+        refetchStats();
+      } else {
+        toast({
+          title: 'Registration Failed',
+          description: data.error || 'Gateway returned an error.',
+          variant: 'destructive',
+        });
+      }
+    } catch (e) {
+      toast({
+        title: 'Network Error',
+        description: 'Failed to contact backend to register the webhook.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsRegisteringWebhook(false);
+    }
+  };
 
   // --- Real-time Socket.io updates for Logs ---
   const [localLogs, setLocalLogs] = useState<SmsLog[]>([]);
@@ -375,12 +405,13 @@ export default function SmsOutboxPage() {
                       setPage(1);
                     }}
                   >
-                    <SelectTrigger className="w-[160px] bg-white/[0.02] border-white/5 rounded-xl text-xs">
+                    <SelectTrigger className="w-[170px] bg-white/[0.02] border-white/5 rounded-xl text-xs">
                       <SelectValue placeholder="Filter Status" />
                     </SelectTrigger>
                     <SelectContent className="bg-neutral-900 border-white/5 rounded-xl">
                       <SelectItem value="ALL" className="text-xs">All Statuses</SelectItem>
-                      <SelectItem value="SENT" className="text-xs text-emerald-400">Sent Success</SelectItem>
+                      <SelectItem value="SENT" className="text-xs text-blue-400">Sent to Gateway</SelectItem>
+                      <SelectItem value="DELIVERED" className="text-xs text-emerald-400">Delivered to Recipient</SelectItem>
                       <SelectItem value="PENDING" className="text-xs text-amber-400">Pending</SelectItem>
                       <SelectItem value="FAILED" className="text-xs text-red-400">Failed</SelectItem>
                     </SelectContent>
@@ -445,8 +476,13 @@ export default function SmsOutboxPage() {
                           {/* Status */}
                           <TableCell>
                             {log.status === 'SENT' && (
+                              <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest">
+                                Sent to Gateway
+                              </Badge>
+                            )}
+                            {log.status === 'DELIVERED' && (
                               <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest">
-                                Sent
+                                Delivered ✅
                               </Badge>
                             )}
                             {log.status === 'PENDING' && (
@@ -702,6 +738,41 @@ export default function SmsOutboxPage() {
                     <p>SMSGATE_PASSWORD=your_password</p>
                     <p>SMSGATE_DEVICE_ID=specific_device_id</p>
                   </div>
+                </div>
+              </div>
+
+              {/* Real-time Delivery Reports (Webhook Setup) */}
+              <div className="border-t border-white/5 pt-6 space-y-4">
+                <h3 className="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
+                  <Activity className="h-4 w-4 text-emerald-400" />
+                  Real-time Delivery Reports (Webhook Setup)
+                </h3>
+                <div className="bg-white/[0.01] border border-white/5 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="space-y-2 max-w-xl">
+                    <p className="text-xs font-bold text-white uppercase tracking-wider">
+                      Auto-Configure Phone status tracking
+                    </p>
+                    <p className="text-xs text-muted-foreground/80 leading-relaxed">
+                      Instead of typing URLs by hand in your phone, click register below to automatically link your SMS Gateway account with this server. When your phone goes online and sends a text, it will instantly report <span className="text-emerald-400 font-bold">Delivered ✅</span> back to your Outbox.
+                    </p>
+                  </div>
+                  <Button
+                    onClick={handleRegisterWebhook}
+                    disabled={isRegisteringWebhook || !localStats?.gatewayConfigured}
+                    className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 border border-emerald-500/20 rounded-xl px-6 py-5 font-black uppercase tracking-widest text-[10px] w-full md:w-auto h-fit shrink-0 gap-2 transition-all duration-300"
+                  >
+                    {isRegisteringWebhook ? (
+                      <>
+                        <Loader2 className="h-3 w-3 animate-spin" />
+                        Configuring...
+                      </>
+                    ) : (
+                      <>
+                        <Activity className="h-3.5 w-3.5" />
+                        Register Webhook Automatically
+                      </>
+                    )}
+                  </Button>
                 </div>
               </div>
             </CardContent>

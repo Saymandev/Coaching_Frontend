@@ -4,7 +4,7 @@ export interface SmsLog {
   _id: string;
   phone: string;
   message: string;
-  status: 'PENDING' | 'SENT' | 'FAILED';
+  status: 'PENDING' | 'SENT' | 'FAILED' | 'DELIVERED';
   error?: string;
   attempts: number;
   recipientName?: string;
@@ -52,6 +52,11 @@ export const SmsService = {
 
   sendBulk: async (payload: { message: string; batchId?: string; rawNumbers?: string }) => {
     const { data } = await api.post<{ success: boolean; recipientCount: number }>('/sms/send-bulk', payload);
+    return data;
+  },
+
+  registerWebhook: async () => {
+    const { data } = await api.post<{ success: boolean; url: string; error?: string }>('/sms/register-webhook');
     return data;
   },
 };
