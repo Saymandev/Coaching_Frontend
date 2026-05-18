@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const studentSchema = z.object({
   fullName: z.string().min(3, 'Identity name requires at least 3 characters'),
-  email: z.string().email('Invalid institutional email protocol'),
+  email: z.string().email('Invalid institutional email protocol').optional().or(z.literal('')),
   phoneNumber: z.string().min(10, 'Contact sequence too short'),
   studentId: z.string().min(2, 'Student ID must be explicit').optional().or(z.literal('')),
   type: z.enum(['school', 'college', 'university', 'online', 'offline', 'other']),
@@ -27,12 +27,13 @@ export const studentSchema = z.object({
 
 export type StudentFormValues = z.infer<typeof studentSchema>;
 
-export interface Student extends StudentFormValues {
+export interface Student extends Omit<StudentFormValues, 'email'> {
   _id: string;
+  email?: string;
   user: {
     _id: string;
     fullName: string;
-    email: string;
+    email?: string;
     phoneNumber: string;
     avatarUrl?: string;
     isChatRestricted?: boolean;

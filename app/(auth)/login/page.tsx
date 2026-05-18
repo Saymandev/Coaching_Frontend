@@ -22,7 +22,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Loader2, KeyRound } from 'lucide-react';
 
 const loginSchema = z.object({
-  email: z.string().email('Institutional identity protocol failed.'),
+  email: z.string().min(1, 'Identity email or phone number is required.'),
   password: z.string().min(6, 'Security phrase must be at least 6 characters.'),
 });
 
@@ -74,9 +74,9 @@ function LoginForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Identity Email</FormLabel>
+                  <FormLabel>Identity Email or Phone</FormLabel>
                   <FormControl>
-                    <Input placeholder="admin@academy.com" {...field} />
+                    <Input placeholder="admin@academy.com or 01XXXXXXXXX" {...field} />
                   </FormControl>
                   <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                 </FormItem>
