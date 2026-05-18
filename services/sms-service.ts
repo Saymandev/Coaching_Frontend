@@ -1,0 +1,57 @@
+import api from '@/lib/api-client';
+
+export interface SmsLog {
+  _id: string;
+  phone: string;
+  message: string;
+  status: 'PENDING' | 'SENT' | 'FAILED';
+  error?: string;
+  attempts: number;
+  recipientName?: string;
+  recipientRole?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SmsStats {
+  total: number;
+  sent: number;
+  failed: number;
+  pending: number;
+  todayCount: number;
+  successRate: number;
+  gatewayConfigured: boolean;
+  gatewayUrl: string;
+}
+
+export interface SmsLogResponse {
+  data: SmsLog[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export const SmsService = {
+  getLogs: async (page = 1, limit = 20, search = '', status = '') => {
+    const { data } = await api.get<SmsLogResponse>('/sms/logs', {
+      params: { page, limit, search, status },
+    });
+    return data;
+  },
+
+  getStats: async () => {
+    const { data } = await api.get<SmsStats>('/sms/stats');
+    return data;
+  },
+
+  resend: async (id: string) => {
+    const { data } = await api.post<{ success: boolean }>(`/sms/resend/${id}`);
+    return data;
+  },
+
+  sendBulk: async (payload: { message: string; batchId?: string; rawNumbers?: string }) => {
+    const { data } = await api.post<{ success: boolean; recipientCount: number }>('/sms/send-bulk', payload);
+    return data;
+  },
+};

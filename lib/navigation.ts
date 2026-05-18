@@ -68,6 +68,7 @@ export const navigationItems = [
       { name: 'Doubt Portal', href: '/admin/doubts', icon: Bell },
       { name: 'Gamification', href: '/admin/gamification', icon: Gamepad2 },
       { name: 'Broadcast', href: '/admin/notifications', icon: Bell },
+      { name: 'SMS Outbox', href: '/admin/sms', icon: MessageSquare },
     ],
   },
   {
