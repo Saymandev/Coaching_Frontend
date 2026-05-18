@@ -134,13 +134,6 @@ export default function ResultsPage() {
                           (sortedResults[0]?.student as any)?.batch ||
                           "General Batch";
 
-        const avgScore = (sortedResults.reduce((acc: number, r: any) => acc + (r.totalMarksObtained ?? 0), 0) / sortedResults.length).toFixed(2);
-        const highestScore = sortedResults.length > 0
-          ? Math.max(...sortedResults.map((r: any) => r.totalMarksObtained ?? 0))
-          : 0;
-        const passCount = sortedResults.filter((r: any) => r.isPassed).length;
-        const passRate = ((passCount / sortedResults.length) * 100).toFixed(0);
-
         const rowsHtml = sortedResults.map((res: any, index: number) => {
           const rank = index + 1;
           const name = res.student?.user?.fullName || "N/A";
@@ -153,14 +146,14 @@ export default function ResultsPage() {
 
           return `
             <tr>
-              <td style="text-align: center; font-weight: 800;">${rank}</td>
-              <td style="text-align: center; font-weight: 700; font-family: monospace; letter-spacing: 0.5px;">${omrRoll}</td>
-              <td style="font-weight: 600; text-transform: uppercase;">${name}</td>
-              <td style="text-align: center; color: #15803d; font-weight: bold;">${correct}</td>
-              <td style="text-align: center; color: #b91c1c;">${wrong}</td>
-              <td style="text-align: center; color: #475569; font-weight: 500;">${skipped}</td>
-              <td style="text-align: center; color: #b91c1c;">${penalty > 0 ? `-${penalty}` : '0'}</td>
-              <td style="text-align: center; font-weight: 800; font-size: 1.1em; background-color: #f8fafc;">${score}</td>
+              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${rank}</td>
+              <td style="text-align: center; font-weight: 700; font-family: monospace; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${omrRoll}</td>
+              <td style="font-weight: 600; text-transform: uppercase; border: 1px solid #000000; padding: 6px 8px; font-size: 12px; color: #000000;">${name}</td>
+              <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${correct}</td>
+              <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${wrong}</td>
+              <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${skipped}</td>
+              <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${penalty > 0 ? `-${penalty}` : '0'}</td>
+              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${score}</td>
             </tr>
           `;
         }).join('');
@@ -178,7 +171,7 @@ export default function ResultsPage() {
                 }
                 body {
                   font-family: 'Outfit', sans-serif;
-                  color: #0f172a;
+                  color: #000000;
                   margin: 0;
                   padding: 0;
                   -webkit-print-color-adjust: exact;
@@ -189,141 +182,45 @@ export default function ResultsPage() {
                   width: 100%;
                 }
                 .header-wrapper {
-                  border-bottom: 3px double #0284c7;
-                  padding-bottom: 15px;
-                  margin-bottom: 25px;
+                  border-bottom: 2px solid #000000;
+                  padding-bottom: 12px;
+                  margin-bottom: 20px;
                   text-align: center;
                 }
                 .institution-title {
-                  font-size: 26px;
-                  font-weight: 900;
-                  text-transform: uppercase;
-                  letter-spacing: 1.5px;
-                  margin: 0 0 5px 0;
-                  color: #0369a1;
-                }
-                .institution-subtitle {
-                  font-size: 11px;
-                  font-weight: 700;
-                  text-transform: uppercase;
-                  letter-spacing: 3px;
-                  color: #64748b;
-                  margin: 0 0 15px 0;
-                }
-                .board-title {
-                  display: inline-block;
-                  background-color: #0f172a;
-                  color: #ffffff;
-                  font-size: 14px;
+                  font-size: 28px;
                   font-weight: 800;
                   text-transform: uppercase;
-                  letter-spacing: 2px;
-                  padding: 6px 20px;
-                  border-radius: 4px;
-                  margin-top: 5px;
-                }
-                .metadata-grid {
-                  display: grid;
-                  grid-template-columns: 2fr 1fr;
-                  gap: 20px;
-                  margin-bottom: 25px;
-                }
-                .meta-box {
-                  border: 1px solid #e2e8f0;
-                  border-radius: 8px;
-                  padding: 15px;
-                  background-color: #f8fafc;
-                }
-                .meta-row {
-                  display: flex;
-                  justify-content: space-between;
-                  margin-bottom: 8px;
-                  font-size: 13px;
-                }
-                .meta-row:last-child {
-                  margin-bottom: 0;
-                }
-                .meta-label {
-                  font-weight: 500;
-                  color: #475569;
-                }
-                .meta-val {
-                  font-weight: 700;
-                  color: #0f172a;
-                }
-                .exam-title-display {
-                  font-size: 18px;
-                  font-weight: 800;
-                  text-transform: uppercase;
-                  color: #0369a1;
-                  margin: 0 0 10px 0;
-                }
-                .stat-grid {
-                  display: grid;
-                  grid-template-columns: repeat(3, 1fr);
-                  gap: 10px;
-                }
-                .stat-box {
-                  border: 1px solid #e2e8f0;
-                  border-radius: 8px;
-                  padding: 10px;
-                  text-align: center;
-                  background-color: #f8fafc;
-                }
-                .stat-label {
-                  font-size: 9px;
-                  font-weight: 800;
-                  text-transform: uppercase;
-                  color: #64748b;
                   letter-spacing: 1px;
-                  margin-bottom: 4px;
+                  margin: 0 0 5px 0;
+                  color: #000000;
                 }
-                .stat-val {
-                  font-size: 18px;
-                  font-weight: 900;
-                  color: #0369a1;
+                .exam-meta-inline {
+                  font-size: 14px;
+                  font-weight: 600;
+                  color: #000000;
+                  margin-top: 5px;
                 }
                 .result-table {
                   width: 100%;
                   border-collapse: collapse;
-                  margin-top: 10px;
+                  margin-top: 15px;
                   font-size: 12px;
+                  border: 1px solid #000000;
                 }
                 .result-table th {
-                  background-color: #0f172a;
-                  color: #ffffff;
-                  font-weight: 800;
+                  background-color: #ffffff;
+                  color: #000000;
+                  font-weight: bold;
                   text-transform: uppercase;
-                  letter-spacing: 0.5px;
-                  padding: 10px 8px;
-                  border: 1px solid #0f172a;
-                  font-size: 10px;
+                  padding: 8px 6px;
+                  border: 1px solid #000000;
+                  font-size: 11px;
                 }
                 .result-table td {
-                  padding: 10px 8px;
-                  border: 1px solid #e2e8f0;
-                }
-                .result-table tr:nth-child(even) {
-                  background-color: #f8fafc;
-                }
-                .badge {
-                  display: inline-block;
-                  font-weight: 800;
-                  font-size: 9px;
-                  padding: 3px 8px;
-                  border-radius: 4px;
-                  text-transform: uppercase;
-                  letter-spacing: 0.5px;
-                }
-                .badge.pass {
-                  background-color: #dcfce7;
-                  color: #166534;
-                  border: 1px solid #bbf7d0;
-                }
-                .badge.fail {
-                  background-color: #fee2e2;
-                  color: #991b1b;
-                  border: 1px solid #fecaca;
+                  padding: 6px 6px;
+                  border: 1px solid #000000;
+                  color: #000000;
                 }
                 .footer {
                   margin-top: 60px;
@@ -334,11 +231,11 @@ export default function ResultsPage() {
                 .signature-box {
                   width: 200px;
                   text-align: center;
-                  border-top: 1px solid #0f172a;
+                  border-top: 1px solid #000000;
                   padding-top: 8px;
                   font-weight: 700;
                   text-transform: uppercase;
-                  color: #475569;
+                  color: #000000;
                   font-size: 10px;
                   letter-spacing: 1px;
                 }
@@ -347,64 +244,23 @@ export default function ResultsPage() {
             <body>
               <div class="container">
                 <div class="header-wrapper">
-                  <h1 class="institution-title">ZAHID COACHING</h1>
-                  <div class="board-title">OFFICIAL PUBLICATION BOARD</div>
-                </div>
-
-                <div class="metadata-grid">
-                  <div class="meta-box">
-                    <h2 class="exam-title-display">${examTitle}</h2>
-                    <div class="meta-row">
-                      <span class="meta-label">Curriculum / Class:</span>
-                      <span class="meta-val">${selectedExam?.course?.title || "General Curriculum"}</span>
-                    </div>
-                    <div class="meta-row">
-                      <span class="meta-label">Batch:</span>
-                      <span class="meta-val">${examBatch}</span>
-                    </div>
-                    <div class="meta-row">
-                      <span class="meta-label">Exam Date:</span>
-                      <span class="meta-val">${examDate}</span>
-                    </div>
-                    <div class="meta-row">
-                      <span class="meta-label">Total Marks:</span>
-                      <span class="meta-val">${totalMarks} Points</span>
-                    </div>
-                  </div>
-                  
-                  <div class="meta-box" style="display: flex; flex-direction: column; justify-content: space-between;">
-                    <div class="stat-grid">
-                      <div class="stat-box">
-                        <div class="stat-label">Highest</div>
-                        <div class="stat-val">${highestScore}</div>
-                      </div>
-                      <div class="stat-box">
-                        <div class="stat-label">Average</div>
-                        <div class="stat-val" style="font-size: 14px; padding-top: 3px;">${avgScore}</div>
-                      </div>
-                      <div class="stat-box">
-                        <div class="stat-label">Pass %</div>
-                        <div class="stat-val">${passRate}%</div>
-                      </div>
-                    </div>
-                    <div class="meta-row" style="margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 8px;">
-                      <span class="meta-label" style="font-size: 11px; font-weight: bold; text-transform: uppercase;">Total Examinees:</span>
-                      <span class="meta-val" style="font-size: 14px;">${sortedResults.length}</span>
-                    </div>
+                  <h1 class="institution-title">Zahid Admission Center</h1>
+                  <div class="exam-meta-inline">
+                    <strong>Batch:</strong> ${examBatch} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Exam:</strong> ${examTitle}
                   </div>
                 </div>
 
                 <table class="result-table">
                   <thead>
                     <tr>
-                      <th style="width: 60px;">Merit</th>
-                      <th style="width: 90px;">Roll</th>
-                      <th>Student Name</th>
-                      <th style="width: 60px;">Right</th>
-                      <th style="width: 60px;">Wrong</th>
-                      <th style="width: 60px;">Skip</th>
-                      <th style="width: 60px;">Penalty</th>
-                      <th style="width: 80px;">Score</th>
+                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Merit</th>
+                      <th style="width: 80px; border: 1px solid #000000; text-align: center;">Roll</th>
+                      <th style="border: 1px solid #000000; text-align: left; padding-left: 8px;">Student Name</th>
+                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Right</th>
+                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Wrong</th>
+                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Skip</th>
+                      <th style="width: 70px; border: 1px solid #000000; text-align: center;">Penalty</th>
+                      <th style="width: 70px; border: 1px solid #000000; text-align: center;">Score</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -444,7 +300,7 @@ export default function ResultsPage() {
   };
   const { results, pagination, isLoading: isResultsLoading, gradeResult } = useResults({
     page,
-    limit: 10,
+    limit: 50,
     examId: selectedExamId || undefined,
     courseId: selectedCourseId || undefined,
     batchId: selectedBatchId || undefined,
