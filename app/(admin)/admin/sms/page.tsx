@@ -5,6 +5,8 @@ import { io } from 'socket.io-client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { SmsService, SmsLog, SmsStats } from '@/services/sms-service';
 import { BatchService } from '@/services/batch-service';
+import { StudentService } from '@/services/student-service';
+import api from '@/lib/api-client';
 import { useToast } from '@/hooks/use-toast';
 
 // Styling UI Elements
@@ -23,6 +25,14 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 
 // Icons
 import {
@@ -43,6 +53,12 @@ import {
   Trash2,
   ExternalLink,
   Activity,
+  Users,
+  Settings,
+  Eye,
+  EyeOff,
+  Globe,
+  Key,
 } from 'lucide-react';
 
 export default function SmsOutboxPage() {
@@ -61,6 +77,176 @@ export default function SmsOutboxPage() {
   const [rawNumbers, setRawNumbers] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [isRegisteringWebhook, setIsRegisteringWebhook] = useState(false);
+
+  // Dynamic Credentials State
+  const [smsGateUsername, setSmsGateUsername] = useState('');
+  const [smsGatePassword, setSmsGatePassword] = useState('');
+  const [smsGateDeviceId, setSmsGateDeviceId] = useState('');
+  const [isSavingCredentials, setIsSavingCredentials] = useState(false);
+
+  // Target batch/all recipients
+  interface BroadcasterRecipient {
+    id: string; // studentId + role
+    studentId: string;
+    name: string;
+    roll: string;
+    phone: string;
+    role: 'Student' | 'Guardian';
+  }
+
+  const [recipients, setRecipients] = useState<BroadcasterRecipient[]>([]);
+  const [isTargetingAll, setIsTargetingAll] = useState(false);
+  const [isFetchingStudents, setIsFetchingStudents] = useState(false);
+  const [isRecipientsModalOpen, setIsRecipientsModalOpen] = useState(false);
+  const [recipientSearchQuery, setRecipientSearchQuery] = useState('');
+
+  // Fetch SMS credentials on load
+  useEffect(() => {
+    const fetchCredentials = async () => {
+      try {
+        const { data } = await api.get('/settings');
+        const userSetting = data.find((s: any) => s.key === 'SMSGATE_USERNAME');
+        const passSetting = data.find((s: any) => s.key === 'SMSGATE_PASSWORD');
+        const deviceSetting = data.find((s: any) => s.key === 'SMSGATE_DEVICE_ID');
+
+        if (userSetting?.value) setSmsGateUsername(userSetting.value);
+        if (passSetting?.value) setSmsGatePassword(passSetting.value);
+        if (deviceSetting?.value) setSmsGateDeviceId(deviceSetting.value);
+      } catch (err) {
+        console.error('Failed to load settings:', err);
+      }
+    };
+    fetchCredentials();
+  }, []);
+
+  const handleSaveCredentials = async () => {
+    setIsSavingCredentials(true);
+    try {
+      await api.post('/settings/update-bulk', {
+        SMSGATE_USERNAME: smsGateUsername,
+        SMSGATE_PASSWORD: smsGatePassword,
+        SMSGATE_DEVICE_ID: smsGateDeviceId,
+      });
+      toast({
+        title: 'Credentials Saved ✅',
+        description: 'SMS Gateway configurations have been updated successfully!',
+      });
+      refetchStats();
+    } catch (err: any) {
+      toast({
+        title: 'Failed to Save',
+        description: err.response?.data?.message || 'Error occurred while saving credentials.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSavingCredentials(false);
+    }
+  };
+
+  const handleBatchSelect = async (batchId: string) => {
+    setSelectedBatchId(batchId);
+    if (!batchId) {
+      setRecipients([]);
+      setRawNumbers('');
+      return;
+    }
+    setIsFetchingStudents(true);
+    try {
+      const data = await StudentService.getAll({ batchId, limit: 1000 });
+      const list: BroadcasterRecipient[] = [];
+      data.data.forEach((student: any) => {
+        const studentName = student.user?.fullName || 'Student';
+        const roll = student.omrRoll || 'N/A';
+        if (student.user?.phoneNumber) {
+          list.push({
+            id: `${student._id}-student`,
+            studentId: student._id,
+            name: studentName,
+            roll,
+            phone: student.user.phoneNumber,
+            role: 'Student',
+          });
+        }
+        if (student.guardianPhone) {
+          list.push({
+            id: `${student._id}-guardian`,
+            studentId: student._id,
+            name: `${studentName}'s Guardian`,
+            roll,
+            phone: student.guardianPhone,
+            role: 'Guardian',
+          });
+        }
+      });
+      setRecipients(list);
+      setRawNumbers(list.map((r) => r.phone).join(', '));
+      toast({
+        title: 'Batch Recipients Loaded',
+        description: `Loaded ${list.length} student/guardian numbers from targeted batch.`,
+      });
+    } catch (err) {
+      toast({
+        title: 'Failed to Load Batch',
+        description: 'Failed to retrieve student numbers for this batch.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsFetchingStudents(false);
+    }
+  };
+
+  const handleTargetAllStudents = async () => {
+    setSelectedBatchId('');
+    setIsTargetingAll(true);
+    try {
+      const data = await StudentService.getAll({ limit: 10000 });
+      const list: BroadcasterRecipient[] = [];
+      data.data.forEach((student: any) => {
+        const studentName = student.user?.fullName || 'Student';
+        const roll = student.omrRoll || 'N/A';
+        if (student.user?.phoneNumber) {
+          list.push({
+            id: `${student._id}-student`,
+            studentId: student._id,
+            name: studentName,
+            roll,
+            phone: student.user.phoneNumber,
+            role: 'Student',
+          });
+        }
+        if (student.guardianPhone) {
+          list.push({
+            id: `${student._id}-guardian`,
+            studentId: student._id,
+            name: `${studentName}'s Guardian`,
+            roll,
+            phone: student.guardianPhone,
+            role: 'Guardian',
+          });
+        }
+      });
+      setRecipients(list);
+      setRawNumbers(list.map((r) => r.phone).join(', '));
+      toast({
+        title: 'All System Recipients Loaded',
+        description: `Successfully enqueued ${list.length} student/guardian numbers.`,
+      });
+    } catch (err) {
+      toast({
+        title: 'Failed to Load Students',
+        description: 'Could not fetch all students in the system.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsTargetingAll(false);
+    }
+  };
+
+  const handleRemoveRecipient = (id: string) => {
+    const updated = recipients.filter((r) => r.id !== id);
+    setRecipients(updated);
+    setRawNumbers(updated.map((r) => r.phone).join(', '));
+  };
 
   const handleRegisterWebhook = async () => {
     setIsRegisteringWebhook(true);
@@ -139,7 +325,6 @@ export default function SmsOutboxPage() {
     });
 
     nsSocket.on('sms-log-updated', (updatedLog: SmsLog) => {
-      // 1. Update the state item immediately
       setLocalLogs((prev) => {
         const index = prev.findIndex((log) => log._id === updatedLog._id);
         if (index > -1) {
@@ -150,7 +335,6 @@ export default function SmsOutboxPage() {
           return [updatedLog, ...prev];
         }
       });
-      // 2. Request a fresh stats update
       refetchStats();
     });
 
@@ -199,10 +383,10 @@ export default function SmsOutboxPage() {
       return;
     }
 
-    if (!selectedBatchId && !rawNumbers.trim()) {
+    if (recipients.length === 0 && !rawNumbers.trim()) {
       toast({
         title: 'Validation Failed',
-        description: 'Please select a batch or input custom contact numbers.',
+        description: 'Please select a batch, target all system students, or input custom contact numbers.',
         variant: 'destructive',
       });
       return;
@@ -210,11 +394,19 @@ export default function SmsOutboxPage() {
 
     setIsSending(true);
     try {
-      const response = await SmsService.sendBulk({
-        message,
-        batchId: selectedBatchId || undefined,
-        rawNumbers: rawNumbers || undefined,
-      });
+      const payload: any = { message };
+      if (recipients.length > 0) {
+        payload.recipients = recipients.map((r) => ({
+          phone: r.phone,
+          name: r.name,
+          role: r.role,
+        }));
+      } else {
+        if (selectedBatchId) payload.batchId = selectedBatchId;
+        if (rawNumbers) payload.rawNumbers = rawNumbers;
+      }
+
+      const response = await SmsService.sendBulk(payload);
 
       if (response.success) {
         toast({
@@ -223,6 +415,7 @@ export default function SmsOutboxPage() {
         });
         setMessage('');
         setSelectedBatchId('');
+        setRecipients([]);
         setRawNumbers('');
         refetchLogs();
         refetchStats();
@@ -246,6 +439,12 @@ export default function SmsOutboxPage() {
 
   // SMS character length segments helper
   const smsSegments = Math.ceil(message.length / 160) || 0;
+
+  const filteredRecipients = recipients.filter((r) =>
+    r.name.toLowerCase().includes(recipientSearchQuery.toLowerCase()) ||
+    r.roll.toLowerCase().includes(recipientSearchQuery.toLowerCase()) ||
+    r.phone.includes(recipientSearchQuery)
+  );
 
   return (
     <div className="space-y-8 pb-10">
@@ -587,37 +786,142 @@ export default function SmsOutboxPage() {
                 </CardHeader>
                 <CardContent>
                   <form onSubmit={handleBroadcast} className="space-y-6">
-                    {/* Target Selector */}
-                    <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Option 1: Target Specific Academic Batch</label>
-                      <Select value={selectedBatchId} onValueChange={setSelectedBatchId}>
-                        <SelectTrigger className="bg-white/[0.02] border-white/5 rounded-xl text-xs py-5">
-                          <SelectValue placeholder="Choose batch to target students & guardians..." />
-                        </SelectTrigger>
-                        <SelectContent className="bg-neutral-900 border-white/5 rounded-xl">
-                          {batches.map((batch: any) => (
-                            <SelectItem key={batch._id} value={batch._id} className="text-xs">
-                              {batch.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-wider">
-                        Sends a copy to BOTH the student phone number and guardian phone number.
-                      </p>
+                    {/* Target Selector options: Batch and All Students */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Option 1: Target Specific Academic Batch</label>
+                        <Select value={selectedBatchId} onValueChange={handleBatchSelect}>
+                          <SelectTrigger className="bg-white/[0.02] border-white/5 rounded-xl text-xs py-5">
+                            <SelectValue placeholder={isFetchingStudents ? "Fetching students..." : "Choose batch to target students & guardians..."} />
+                          </SelectTrigger>
+                          <SelectContent className="bg-neutral-900 border-white/5 rounded-xl">
+                            {batches.map((batch: any) => (
+                              <SelectItem key={batch._id} value={batch._id} className="text-xs">
+                                {batch.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2 flex flex-col justify-end">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Option 2: Target Entire System</label>
+                        <Button
+                          type="button"
+                          onClick={handleTargetAllStudents}
+                          disabled={isTargetingAll || isFetchingStudents}
+                          variant="outline"
+                          className="w-full border-white/5 bg-white/[0.02] hover:bg-white/[0.05] rounded-xl py-5 font-bold uppercase tracking-widest text-[10px] h-[42px] gap-1.5"
+                        >
+                          {isTargetingAll ? (
+                            <>
+                              <Loader2 className="h-4 w-4 animate-spin text-emerald-500" />
+                              Targeting all system students...
+                            </>
+                          ) : (
+                            <>
+                              <Activity className="h-4 w-4 text-emerald-500" />
+                              Target All System Students
+                            </>
+                          )}
+                        </Button>
+                      </div>
                     </div>
 
-                    {/* Option 2: Comma separated custom contacts */}
+                    {/* Recipient custom contacts and management modal button */}
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Option 2: Input Custom Contacts (Comma-Separated)</label>
-                      <Input
-                        placeholder="e.g. 01712345678, 01812345678"
-                        value={rawNumbers}
-                        onChange={(e) => setRawNumbers(e.target.value)}
-                        className="bg-white/[0.02] border-white/5 rounded-xl text-xs py-5"
-                      />
+                      <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Enqueued Recipient Numbers</label>
+                      <div className="flex gap-2">
+                        <Input
+                          placeholder="e.g. 01712345678, 01812345678"
+                          value={rawNumbers}
+                          onChange={(e) => setRawNumbers(e.target.value)}
+                          className="bg-white/[0.02] border-white/5 rounded-xl text-xs py-5 flex-1"
+                        />
+                        {recipients.length > 0 && (
+                          <Dialog open={isRecipientsModalOpen} onOpenChange={setIsRecipientsModalOpen}>
+                            <DialogTrigger asChild>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                className="border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-400 rounded-xl px-4 py-5 font-bold uppercase tracking-widest text-[9px] gap-1.5 shrink-0"
+                              >
+                                <Users className="h-4 w-4" />
+                                Manage ({recipients.length})
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent className="sm:max-w-[650px] max-h-[85vh] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden rounded-[2rem]">
+                              <DialogHeader className="p-8 pb-4 border-b border-white/5">
+                                <DialogTitle className="text-2xl font-black uppercase tracking-tight text-white flex items-center gap-2">
+                                  <Users className="h-6 w-6 text-emerald-500" />
+                                  Configure Broadcast Recipients
+                                </DialogTitle>
+                                <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+                                  Review and exclude individual students or guardians before enqueuing.
+                                </DialogDescription>
+                              </DialogHeader>
+                              <div className="p-6 space-y-4">
+                                <div className="relative">
+                                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50" />
+                                  <Input
+                                    placeholder="Search by name, roll, or phone..."
+                                    value={recipientSearchQuery}
+                                    onChange={(e) => setRecipientSearchQuery(e.target.value)}
+                                    className="pl-10 pr-4 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-emerald-500/30"
+                                  />
+                                </div>
+
+                                <div className="overflow-y-auto max-h-[40vh] space-y-2 pr-1">
+                                  {filteredRecipients.length === 0 ? (
+                                    <div className="text-center py-8 text-muted-foreground/40 text-xs font-semibold">
+                                      No matching recipients found in targeted queue.
+                                    </div>
+                                  ) : (
+                                    filteredRecipients.map((rec) => (
+                                      <div key={rec.id} className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-all duration-300">
+                                        <div>
+                                          <h4 className="text-xs font-black text-white">{rec.name}</h4>
+                                          <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/50">
+                                            Roll: {rec.roll} | Phone: <span className="font-mono text-muted-foreground/75">{rec.phone}</span>
+                                          </p>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                          <Badge className={rec.role === 'Student' ? "bg-blue-500/10 text-blue-400 border-blue-500/20 py-0.5 text-[8px]" : "bg-purple-500/10 text-purple-400 border-purple-500/20 py-0.5 text-[8px]"}>
+                                            {rec.role}
+                                          </Badge>
+                                          <Button
+                                            type="button"
+                                            onClick={() => handleRemoveRecipient(rec.id)}
+                                            variant="ghost"
+                                            size="icon"
+                                            className="h-8 w-8 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg"
+                                          >
+                                            <Trash2 className="h-4 w-4" />
+                                          </Button>
+                                        </div>
+                                      </div>
+                                    ))
+                                  )}
+                                </div>
+                              </div>
+                              <div className="p-6 border-t border-white/5 bg-white/[0.01] flex items-center justify-between">
+                                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                                  Targeting {recipients.length} enqueued ({filteredRecipients.length} filtered)
+                                </span>
+                                <Button
+                                  type="button"
+                                  onClick={() => setIsRecipientsModalOpen(false)}
+                                  className="bg-emerald-500 hover:bg-emerald-400 text-black rounded-xl font-black px-6 py-2 uppercase tracking-widest text-[10px]"
+                                >
+                                  Apply Changes
+                                </Button>
+                              </div>
+                            </DialogContent>
+                          </Dialog>
+                        )}
+                      </div>
                       <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-wider">
-                        Use this to test specific contact numbers or send alerts outside academic batches.
+                        Populates automatically when Option 1 or 2 is selected. Add custom contact numbers manually or click Manage to review and exclude students.
                       </p>
                     </div>
 
@@ -724,19 +1028,67 @@ export default function SmsOutboxPage() {
                   </div>
                 </div>
 
-                {/* Setup documentation */}
+                {/* Setup documentation & dynamic credentials updates */}
                 <div className="space-y-4">
                   <h3 className="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <AlertCircle className="h-4 w-4 text-emerald-400" />
-                    Modulation Protocol
+                    <Key className="h-4 w-4 text-emerald-400" />
+                    SMS Gateway Credentials
                   </h3>
-                  <p className="text-xs font-semibold text-muted-foreground/80 leading-relaxed">
-                    To modify the credentials of the physical Android SMS Gateway or switch to standard paid corporate SMS networks (e.g. BulkSMSBD), simply update your system’s `.env` configuration file.
-                  </p>
-                  <div className="bg-white/[0.02] border border-white/5 p-4 rounded-xl font-mono text-[10px] text-emerald-500/80 space-y-1">
-                    <p>SMSGATE_USERNAME=your_username</p>
-                    <p>SMSGATE_PASSWORD=your_password</p>
-                    <p>SMSGATE_DEVICE_ID=specific_device_id</p>
+                  <div className="bg-white/[0.02] border border-white/5 p-4 rounded-xl space-y-4">
+                    <div className="space-y-1">
+                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">SMSGATE_USERNAME</label>
+                      <div className="relative">
+                        <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <Input
+                          placeholder="your_username"
+                          value={smsGateUsername}
+                          onChange={(e) => setSmsGateUsername(e.target.value)}
+                          className="pl-9 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-emerald-500/30"
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">SMSGATE_PASSWORD</label>
+                      <div className="relative">
+                        <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <Input
+                          type="password"
+                          placeholder="your_password"
+                          value={smsGatePassword}
+                          onChange={(e) => setSmsGatePassword(e.target.value)}
+                          className="pl-9 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-emerald-500/30"
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">SMSGATE_DEVICE_ID</label>
+                      <div className="relative">
+                        <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <Input
+                          placeholder="specific_device_id"
+                          value={smsGateDeviceId}
+                          onChange={(e) => setSmsGateDeviceId(e.target.value)}
+                          className="pl-9 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-emerald-500/30"
+                        />
+                      </div>
+                    </div>
+                    <Button
+                      onClick={handleSaveCredentials}
+                      disabled={isSavingCredentials}
+                      className="w-full bg-emerald-500 hover:bg-emerald-400 text-black rounded-xl font-black py-4 uppercase tracking-widest text-[9px] h-9 gap-1.5 transition-all duration-300"
+                    >
+                      {isSavingCredentials ? (
+                        <>
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                          Saving...
+                        </>
+                      ) : (
+                        <>
+                          <Settings className="h-3.5 w-3.5" />
+                          Save & Apply Credentials
+                        </>
+                      )}
+                    </Button>
                   </div>
                 </div>
               </div>

@@ -50,7 +50,12 @@ export const SmsService = {
     return data;
   },
 
-  sendBulk: async (payload: { message: string; batchId?: string; rawNumbers?: string }) => {
+  sendBulk: async (payload: {
+    message: string;
+    batchId?: string;
+    rawNumbers?: string;
+    recipients?: { phone: string; name?: string; role?: string }[];
+  }) => {
     const { data } = await api.post<{ success: boolean; recipientCount: number }>('/sms/send-bulk', payload);
     return data;
   },
