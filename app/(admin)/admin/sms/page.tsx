@@ -77,6 +77,7 @@ export default function SmsOutboxPage() {
   const [rawNumbers, setRawNumbers] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [isRegisteringWebhook, setIsRegisteringWebhook] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
 
   // Dynamic Credentials State
   const [smsGateUsername, setSmsGateUsername] = useState('');
@@ -275,6 +276,27 @@ export default function SmsOutboxPage() {
     }
   };
 
+  const handleForceSync = async () => {
+    setIsSyncing(true);
+    try {
+      const data = await SmsService.syncStatus();
+      toast({
+        title: 'Status Synchronized 🔄',
+        description: `Successfully checked gateway status and updated ${data.syncedCount} message log(s).`,
+      });
+      refetchLogs();
+      refetchStats();
+    } catch (e) {
+      toast({
+        title: 'Sync Error',
+        description: 'Failed to contact backend to pull delivery reports.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSyncing(false);
+    }
+  };
+
   // --- Real-time Socket.io updates for Logs ---
   const [localLogs, setLocalLogs] = useState<SmsLog[]>([]);
   const [localStats, setLocalStats] = useState<SmsStats | null>(null);
@@ -458,15 +480,13 @@ export default function SmsOutboxPage() {
         </div>
         <div className="flex items-center gap-3">
           <Button
-            onClick={() => {
-              refetchLogs();
-              refetchStats();
-            }}
+            onClick={handleForceSync}
+            disabled={isSyncing}
             variant="outline"
             className="border-white/5 bg-white/[0.02] hover:bg-white/[0.05] rounded-xl font-bold uppercase tracking-widest text-[10px]"
           >
-            <RefreshCw className="h-4.5 w-4.5 mr-2 animate-spin" />
-            Force Re-Sync
+            <RefreshCw className={`h-4.5 w-4.5 mr-2 ${isSyncing ? 'animate-spin' : ''}`} />
+            {isSyncing ? 'Syncing...' : 'Force Re-Sync'}
           </Button>
         </div>
       </div>

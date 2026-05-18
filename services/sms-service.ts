@@ -64,4 +64,9 @@ export const SmsService = {
     const { data } = await api.post<{ success: boolean; url: string; error?: string }>('/sms/register-webhook', { originUrl });
     return data;
   },
+
+  syncStatus: async () => {
+    const { data } = await api.post<{ syncedCount: number }>('/sms/sync-status');
+    return data;
+  },
 };
