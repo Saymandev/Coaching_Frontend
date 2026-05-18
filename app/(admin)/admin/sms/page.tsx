@@ -98,7 +98,6 @@ export default function SmsOutboxPage() {
   const [isTargetingAll, setIsTargetingAll] = useState(false);
   const [isFetchingStudents, setIsFetchingStudents] = useState(false);
   const [isRecipientsModalOpen, setIsRecipientsModalOpen] = useState(false);
-  const [recipientSearchQuery, setRecipientSearchQuery] = useState('');
 
   // Fetch SMS credentials on load
   useEffect(() => {
@@ -440,11 +439,7 @@ export default function SmsOutboxPage() {
   // SMS character length segments helper
   const smsSegments = Math.ceil(message.length / 160) || 0;
 
-  const filteredRecipients = recipients.filter((r) =>
-    r.name.toLowerCase().includes(recipientSearchQuery.toLowerCase()) ||
-    r.roll.toLowerCase().includes(recipientSearchQuery.toLowerCase()) ||
-    r.phone.includes(recipientSearchQuery)
-  );
+
 
   return (
     <div className="space-y-8 pb-10">
@@ -861,23 +856,13 @@ export default function SmsOutboxPage() {
                                 </DialogDescription>
                               </DialogHeader>
                               <div className="p-6 space-y-4">
-                                <div className="relative">
-                                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50" />
-                                  <Input
-                                    placeholder="Search by name, roll, or phone..."
-                                    value={recipientSearchQuery}
-                                    onChange={(e) => setRecipientSearchQuery(e.target.value)}
-                                    className="pl-10 pr-4 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-emerald-500/30"
-                                  />
-                                </div>
-
                                 <div className="overflow-y-auto max-h-[40vh] space-y-2 pr-1">
-                                  {filteredRecipients.length === 0 ? (
+                                  {recipients.length === 0 ? (
                                     <div className="text-center py-8 text-muted-foreground/40 text-xs font-semibold">
-                                      No matching recipients found in targeted queue.
+                                      No recipients enqueued in targeted queue.
                                     </div>
                                   ) : (
-                                    filteredRecipients.map((rec) => (
+                                    recipients.map((rec) => (
                                       <div key={rec.id} className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-all duration-300">
                                         <div>
                                           <h4 className="text-xs font-black text-white">{rec.name}</h4>
@@ -906,7 +891,7 @@ export default function SmsOutboxPage() {
                               </div>
                               <div className="p-6 border-t border-white/5 bg-white/[0.01] flex items-center justify-between">
                                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
-                                  Targeting {recipients.length} enqueued ({filteredRecipients.length} filtered)
+                                  Targeting {recipients.length} enqueued
                                 </span>
                                 <Button
                                   type="button"
