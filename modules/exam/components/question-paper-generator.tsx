@@ -68,7 +68,7 @@ export const QuestionPaperGenerator = React.forwardRef<HTMLDivElement, QuestionP
             }}>
               <div style={{ maxWidth: '75%' }}>
                 <h1 style={{ fontSize: '16pt', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '-0.02em', margin: 0 }}>
-                  ZAHID COACHING
+                  Zahid Admission Care
                 </h1>
                 <h2 style={{ fontSize: '11pt', fontWeight: 700, textTransform: 'uppercase', margin: '1mm 0 0 0' }}>
                   {exam.title}
