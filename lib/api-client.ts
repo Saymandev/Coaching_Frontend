@@ -97,6 +97,7 @@ api.interceptors.response.use(
         } catch (storeError) {
           // Fallback manual clearance if auth store import is restricted or not initialized
           localStorage.removeItem('auth_token');
+          localStorage.removeItem('auth-storage'); // CRITICAL: Clear Zustand persist cache
           if (typeof window !== 'undefined') {
             document.cookie = 'auth_token=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
             document.cookie = 'user_role=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
