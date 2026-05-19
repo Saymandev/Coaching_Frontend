@@ -244,7 +244,7 @@ export default function ResultsPage() {
             <body>
               <div class="container">
                 <div class="header-wrapper">
-                  <h1 class="institution-title">Zahid Admission Center</h1>
+                  <h1 class="institution-title">Zahid Admission Care</h1>
                   <div class="exam-meta-inline">
                     <strong>Batch:</strong> ${examBatch} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Exam:</strong> ${examTitle}
                   </div>
