@@ -5,6 +5,7 @@ import { useForm, useFieldArray } from 'react-hook-form';
 import api from '@/lib/api-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Exam, ExamFormData, examSchema, Question } from '@/types/exam';
+import { useToast } from '@/hooks/use-toast';
 import { useBatches } from '@/hooks/api/use-batches';
 import { useCourses } from '@/hooks/api/use-courses';
 import { CourseBatchSelector } from '@/components/shared/course-batch-selector';
@@ -243,6 +244,26 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         <div className="px-8 pb-8 max-h-[75vh] overflow-y-auto no-scrollbar">
           <Form {...form}>
             <form onSubmit={form.handleSubmit((data) => {
+              // Validate each question for missing fields
+              const issues: string[] = [];
+              data.questions.forEach((q, i) => {
+                const qNum = i + 1;
+                if (['mcq', 'true_false'].includes(q.type) && !q.correctAnswer) {
+                  issues.push(`Q${qNum}: Missing correct answer`);
+                }
+                if (data.examMode !== 'pdf_omr' && !q.questionText?.trim()) {
+                  issues.push(`Q${qNum}: Missing question text`);
+                }
+              });
+              if (issues.length > 0) {
+                toast({
+                  variant: 'destructive',
+                  title: `⚠️ ${issues.length} Question${issues.length > 1 ? 's' : ''} Need Attention`,
+                  description: issues.slice(0, 5).join(' • ') + (issues.length > 5 ? ` ...and ${issues.length - 5} more` : ''),
+                  duration: 8000,
+                });
+                return;
+              }
               if (data.examMode === 'pdf_omr') {
                  data.questions = data.questions.map(q => ({
                     ...q,

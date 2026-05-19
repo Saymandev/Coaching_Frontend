@@ -335,7 +335,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="max-w-[95vw] sm:max-w-[700px] max-h-[95vh] overflow-y-auto custom-scrollbar border-white/5 bg-[#0a0a0a] shadow-2xl p-0 gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-emerald-500 mb-2">
             <ScanLine className="h-5 w-5" />
@@ -394,7 +394,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               </div>
             </div>
           ) : !scanResult ? (
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-4">
               <input 
                 type="file" 
                 accept="image/jpeg, image/png" 
@@ -435,18 +435,23 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           ) : (
             <div className="space-y-6">
               {/* Review Header */}
-              <div className="flex items-center justify-between p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
                 <div>
                   <h3 className="text-sm font-black uppercase tracking-widest text-emerald-500">Scan Complete</h3>
                   <p className="text-xs text-muted-foreground font-medium mt-1">Detected Score: <span className="text-white font-bold">{scanResult.totalScore} / {scanResult.maxScore}</span></p>
                 </div>
                 
-                <div className="w-64">
+                <div className="w-full sm:w-64">
                   <Select value={selectedStudent} onValueChange={setSelectedStudent}>
                     <SelectTrigger className="bg-black border-white/10 h-10">
                       <SelectValue placeholder="Select Student..." />
                     </SelectTrigger>
-                    <SelectContent className="bg-black border-white/10 max-h-60">
+                    <SelectContent className="bg-black border-white/10 max-h-60 overflow-y-auto custom-scrollbar">
+                      {scanResult?.detectedRegNumber && !students.some((s: any) => s.omrRoll === scanResult.detectedRegNumber || s.sscRegistration === scanResult.detectedRegNumber || s.hscRegistration === scanResult.detectedRegNumber) && (
+                        <div className="p-2 text-xs font-bold text-amber-500 bg-amber-500/10 mb-2 border-b border-amber-500/20 rounded-t-md">
+                          Scanned Roll: {scanResult.detectedRegNumber} (Not Found)
+                        </div>
+                      )}
                       {students.map((s) => (
                         <SelectItem key={s._id} value={s._id}>
                           <div className="flex items-center gap-2">
@@ -474,7 +479,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
               {/* Review Matrix */}
               <div className="h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {scanResult.results.map((r: any) => (
                     <div key={r.questionNumber} className={`p-3 rounded-xl border flex items-center justify-between ${
                       r.confidence === 'low' ? 'border-amber-500/50 bg-amber-500/5' : 
