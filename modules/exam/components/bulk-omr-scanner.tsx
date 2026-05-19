@@ -79,10 +79,10 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
   };
 
   // Compress image client-side before upload (resize + JPEG quality reduction)
-  const compressImage = (file: File, maxWidth = 2000, quality = 0.75): Promise<File> => {
+  const compressImage = (file: File, maxWidth = 3500, quality = 0.90): Promise<File> => {
     return new Promise((resolve) => {
-      // If file is already small (< 500KB), skip compression
-      if (file.size < 500 * 1024) {
+      // If file is already small (< 5MB), skip compression to preserve OMR clarity
+      if (file.size < 5 * 1024 * 1024) {
         resolve(file);
         return;
       }

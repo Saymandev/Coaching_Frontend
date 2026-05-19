@@ -65,10 +65,10 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
   };
 
   // Compress image client-side before upload (resize + JPEG quality reduction)
-  const compressImage = (file: File | Blob, maxWidth = 2000, quality = 0.75): Promise<Blob> => {
+  const compressImage = (file: File | Blob, maxWidth = 3500, quality = 0.90): Promise<Blob> => {
     return new Promise((resolve) => {
-      // If file is already small (< 500KB), skip compression
-      if (file.size < 500 * 1024) {
+      // If file is already small (< 5MB), skip compression to preserve OMR clarity
+      if (file.size < 5 * 1024 * 1024) {
         resolve(file);
         return;
       }
