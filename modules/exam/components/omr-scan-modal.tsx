@@ -21,6 +21,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
   const [students, setStudents] = useState<any[]>([]);
   const [selectedStudent, setSelectedStudent] = useState<string>('');
   const [isSaving, setIsSaving] = useState(false);
+  const [progressLabel, setProgressLabel] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   
@@ -101,22 +102,63 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
   const processImageFile = async (file: File | Blob) => {
     setIsScanning(true);
     setScanResult(null);
+    setProgressLabel('Processing image...');
 
-    // Compress before upload for faster transfer
     const compressed = await compressImage(file);
     const formData = new FormData();
     formData.append('file', compressed, 'scan.jpg');
 
     try {
-      const { data } = await api.post(`/omr/scan?examId=${examId}`, formData, {
+      const baseUrl = process.env.NEXT_PUBLIC_API_URL || '';
+      const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : '';
+      const response = await fetch(`${baseUrl}/api/v1/omr/scan/stream?examId=${examId}`, {
+        method: 'POST',
         headers: {
-          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${token}`,
         },
-        timeout: 60000, // 60s for AI vision processing
+        body: formData,
       });
-      
-      const result = data.data;
-      
+
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(text);
+      }
+
+      const reader = response.body?.getReader();
+      if (!reader) throw new Error('No response stream');
+
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let result: any = null;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n\n');
+        buffer = lines.pop() || '';
+
+        for (const block of lines) {
+          const eventMatch = block.match(/^event: (\w+)$/m);
+          const dataMatch = block.match(/^data: (.+)$/m);
+          if (!eventMatch || !dataMatch) continue;
+
+          const event = eventMatch[1];
+          const data = JSON.parse(dataMatch[1]);
+
+          if (event === 'progress') {
+            setProgressLabel(data.label);
+          } else if (event === 'result') {
+            result = data.data;
+          } else if (event === 'error') {
+            throw new Error(data.message);
+          }
+        }
+      }
+
+      if (!result) throw new Error('No scan result received');
+
       // --- CRITICAL SECURITY CHECK: Exam Mismatch Validation ---
       if (result.examId !== examId) {
         toast({
@@ -157,12 +199,13 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     } catch (error: any) {
       toast({ 
         title: 'Error', 
-        description: error.response?.data?.message || 'Failed to scan OMR sheet. Ensure the QR code is clearly visible.',
+        description: error.message || 'Failed to scan OMR sheet.',
         variant: 'destructive'
       });
       console.error('OMR Scan error:', error);
     } finally {
       setIsScanning(false);
+      setProgressLabel('');
       if (fileInputRef.current) fileInputRef.current.value = '';
     }
   };
@@ -365,7 +408,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 <div className="w-full border-2 border-dashed border-emerald-500/50 rounded-3xl p-12 flex flex-col items-center justify-center text-center bg-emerald-500/[0.02]">
                   <Loader2 className="w-12 h-12 text-emerald-500 animate-spin mb-4" />
                   <h3 className="text-sm font-black uppercase tracking-widest text-emerald-500">Scanning Document...</h3>
-                  <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">Analyzing QR and bubbles</p>
+                  <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">{progressLabel || 'Analyzing image...'}</p>
                 </div>
               ) : (
                 <>
