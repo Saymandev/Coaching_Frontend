@@ -301,13 +301,13 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[700px] max-h-[95vh] overflow-y-auto custom-scrollbar border-white/5 bg-[#0a0a0a] shadow-2xl p-0 gap-0 rounded-[2rem]">
-        <DialogHeader className="p-8 pb-4">
+      <DialogContent className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] overflow-y-auto custom-scrollbar border-white/5 bg-[#0a0a0a] shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
+        <DialogHeader className="p-4 sm:p-8 pb-2 sm:pb-4">
           <div className="flex items-center gap-3 text-emerald-500 mb-2">
             <ScanLine className="h-5 w-5" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Optical Mark Recognition</span>
           </div>
-          <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
+          <DialogTitle className="text-xl sm:text-3xl font-black uppercase italic tracking-tighter">
             OMR Auto <span className="text-emerald-500">Scanner</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
@@ -315,7 +315,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           </DialogDescription>
         </DialogHeader>
 
-        <div className="p-8 pt-4">
+        <div className="p-4 sm:p-8 pt-2 sm:pt-4">
           {isCameraActive ? (
             <div className="relative rounded-3xl overflow-hidden bg-black aspect-[3/4] max-h-[60vh] w-full flex flex-col items-center justify-center border-2 border-emerald-500/50 mx-auto">
               <video 
@@ -492,18 +492,18 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
+              <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-white/5 sticky bottom-0 bg-[#0a0a0a] pb-2 sm:pb-0 z-10">
                 <Button 
                   variant="ghost" 
                   onClick={() => setScanResult(null)}
-                  className="text-xs font-black uppercase tracking-widest text-muted-foreground"
+                  className="text-xs font-black uppercase tracking-widest text-muted-foreground w-full sm:w-auto"
                 >
                   Scan Another
                 </Button>
                 <Button 
                   onClick={handleSave}
                   disabled={isSaving || !selectedStudent}
-                  className="bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-black uppercase tracking-widest"
+                  className="bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-black uppercase tracking-widest w-full sm:w-auto"
                 >
                   {isSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                   Confirm & Save
