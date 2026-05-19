@@ -61,6 +61,7 @@ interface ExamFormProps {
 }
 
 export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading }: ExamFormProps) {
+  const { toast } = useToast();
   const { batches, isLoading: isBatchesLoading } = useBatches();
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const [isSynthesizing, setIsSynthesizing] = useState(false);
