@@ -78,50 +78,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
     }
   };
 
-  // Compress image client-side before upload (resize + JPEG quality reduction)
-  const compressImage = (file: File, maxWidth = 3500, quality = 0.90): Promise<File> => {
-    return new Promise((resolve) => {
-      // If file is already small (< 5MB), skip compression to preserve OMR clarity
-      if (file.size < 5 * 1024 * 1024) {
-        resolve(file);
-        return;
-      }
 
-      const img = new Image();
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      
-      img.onload = () => {
-        let { width, height } = img;
-        
-        // Scale down if wider than maxWidth
-        if (width > maxWidth) {
-          height = Math.round((height * maxWidth) / width);
-          width = maxWidth;
-        }
-        
-        canvas.width = width;
-        canvas.height = height;
-        ctx?.drawImage(img, 0, 0, width, height);
-        
-        canvas.toBlob(
-          (blob) => {
-            if (blob) {
-              const compressed = new File([blob], file.name, { type: 'image/jpeg' });
-              resolve(compressed);
-            } else {
-              resolve(file); // fallback to original
-            }
-          },
-          'image/jpeg',
-          quality
-        );
-      };
-
-      img.onerror = () => resolve(file); // fallback to original
-      img.src = URL.createObjectURL(file);
-    });
-  };
 
   const startBulkScan = async () => {
     if (selectedFiles.length === 0) return;
@@ -145,13 +102,8 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
         
         const chunkFiles = selectedFiles.slice(i, i + chunkSize);
         
-        // Compress all images in this chunk in parallel
-        const compressedFiles = await Promise.all(
-          chunkFiles.map(file => compressImage(file))
-        );
-
         const formData = new FormData();
-        compressedFiles.forEach(file => formData.append('files', file));
+        chunkFiles.forEach(file => formData.append('files', file));
 
         try {
           const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
