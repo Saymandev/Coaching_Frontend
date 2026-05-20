@@ -416,7 +416,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 <>
                   <div 
                     className="flex-1 border-2 border-dashed border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/[0.02] transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
-                    onClick={startCamera}
+                    onClick={() => startCamera()}
                   >
                     <Camera className="w-10 h-10 text-emerald-500 mb-4" />
                     <h3 className="text-sm font-black uppercase tracking-widest">Take Photo</h3>
