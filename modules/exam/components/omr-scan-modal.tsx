@@ -30,6 +30,12 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  
+  // Smart Auto-Capture State
+  const motionCanvasRef = useRef<HTMLCanvasElement>(null);
+  const lastImageDataRef = useRef<ImageData | null>(null);
+  const [autoCaptureProgress, setAutoCaptureProgress] = useState(0);
+  const [isAutoCaptureEnabled, setIsAutoCaptureEnabled] = useState(true);
 
   const { toast } = useToast();
 
@@ -247,6 +253,79 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     }, 'image/jpeg', 0.95);
   };
 
+  // Motion Detection loop for Auto-Capture
+  useEffect(() => {
+    if (!isCameraActive || !isAutoCaptureEnabled || isScanning || isFlash) {
+      setAutoCaptureProgress(0);
+      lastImageDataRef.current = null;
+      return;
+    }
+
+    let animationFrame: number;
+    let steadyFrames = 0;
+    const REQUIRED_STEADY_FRAMES = 12; // ~1.2 seconds at 10fps polling
+    let lastTime = 0;
+
+    const checkMotion = (timestamp: number) => {
+      if (timestamp - lastTime < 100) { 
+        animationFrame = requestAnimationFrame(checkMotion);
+        return;
+      }
+      lastTime = timestamp;
+
+      const video = videoRef.current;
+      const canvas = motionCanvasRef.current;
+      if (!video || !canvas || video.videoWidth === 0) {
+        animationFrame = requestAnimationFrame(checkMotion);
+        return;
+      }
+
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+
+      // Draw a 64x64 frame for motion check
+      ctx.drawImage(video, 0, 0, 64, 64);
+      const currentData = ctx.getImageData(0, 0, 64, 64);
+
+      if (lastImageDataRef.current) {
+        let diff = 0;
+        const prevData = lastImageDataRef.current.data;
+        const currData = currentData.data;
+        
+        for (let i = 0; i < currData.length; i += 16) {
+          diff += Math.abs(currData[i] - prevData[i]);
+        }
+
+        const motionThreshold = 9000;
+        
+        if (diff < motionThreshold) {
+          steadyFrames++;
+          const progress = Math.min((steadyFrames / REQUIRED_STEADY_FRAMES) * 100, 100);
+          setAutoCaptureProgress(progress);
+          
+          if (steadyFrames >= REQUIRED_STEADY_FRAMES) {
+            capturePhoto(); // Call capture
+            return; // Exit loop
+          }
+        } else {
+          steadyFrames = 0;
+          setAutoCaptureProgress(0);
+        }
+      }
+
+      lastImageDataRef.current = currentData;
+      animationFrame = requestAnimationFrame(checkMotion);
+    };
+
+    animationFrame = requestAnimationFrame(checkMotion);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      lastImageDataRef.current = null;
+      setAutoCaptureProgress(0);
+    };
+  }, [isCameraActive, isAutoCaptureEnabled, isScanning, isFlash]);
+
   const toggleOverride = (questionNumber: number, option: string) => {
     if (!scanResult) return;
     
@@ -354,6 +433,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <canvas ref={canvasRef} className="hidden" />
+              <canvas ref={motionCanvasRef} width={64} height={64} className="hidden" />
               
               {/* Alignment Guide Overlay */}
               <div className="absolute inset-0 pointer-events-none z-10 flex flex-col items-center justify-center">
@@ -364,10 +444,26 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                     <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-500 animate-pulse" />
                     <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-emerald-500 animate-pulse" />
                  </div>
-                 <div className="absolute top-8 text-center w-full flex justify-center">
+                 <div className="absolute top-8 text-center w-full flex justify-center flex-col items-center gap-2">
                     <p className="bg-black/60 px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest backdrop-blur-md border border-white/10">
                       Align OMR sheet within the frame
                     </p>
+                    <button 
+                      type="button"
+                      onClick={() => setIsAutoCaptureEnabled(!isAutoCaptureEnabled)}
+                      className={`px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest backdrop-blur-md border transition-colors ${
+                        isAutoCaptureEnabled 
+                          ? autoCaptureProgress > 50 
+                            ? 'bg-black/60 text-emerald-400 border-emerald-500/50' 
+                            : 'bg-black/60 text-emerald-500/50 border-white/10 hover:border-emerald-500/30'
+                          : 'bg-black/40 text-muted-foreground/50 border-white/5 hover:border-white/10'
+                      }`}
+                    >
+                      {isAutoCaptureEnabled 
+                        ? autoCaptureProgress > 0 ? 'Hold Steady...' : 'Smart Scan Active (Tap to Disable)'
+                        : 'Smart Scan Off (Tap to Enable)'
+                      }
+                    </button>
                  </div>
               </div>
 
@@ -385,9 +481,18 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                  <button 
                    type="button" 
                    onClick={capturePhoto}
-                   className="w-16 h-16 rounded-full bg-transparent hover:bg-white/10 border-4 border-emerald-500 p-1 flex items-center justify-center transition-colors focus:outline-none"
+                   className="relative w-16 h-16 rounded-full bg-transparent border-4 border-white/20 p-1 flex items-center justify-center focus:outline-none overflow-hidden group"
                  >
-                   <div className="w-12 h-12 bg-white rounded-full shadow-lg" />
+                   {/* Progress Ring for Auto-Capture */}
+                   {isAutoCaptureEnabled && autoCaptureProgress > 0 && (
+                     <div 
+                       className="absolute inset-0 border-4 border-emerald-500 rounded-full transition-all duration-100" 
+                       style={{ 
+                         clipPath: `polygon(50% 50%, 50% 0, ${autoCaptureProgress < 25 ? '100% 0' : autoCaptureProgress < 50 ? '100% 100%' : autoCaptureProgress < 75 ? '0 100%' : '0 0'}, 0 0, 50% 0)`
+                       }}
+                     />
+                   )}
+                   <div className="w-12 h-12 bg-white rounded-full shadow-lg group-hover:scale-95 transition-transform" />
                  </button>
                  
                  <Button type="button" variant="ghost" size="icon" className="w-[74px] h-[74px] rounded-full text-white hover:bg-white/10" onClick={flipCamera}>
