@@ -75,9 +75,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     formData.append('file', file, 'scan.jpg');
 
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL || '';
+      const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
       const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : '';
-      const response = await fetch(`${baseUrl}/api/v1/omr/scan/stream?examId=${examId}`, {
+      const response = await fetch(`${baseUrl}/omr/scan/stream?examId=${examId}`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
