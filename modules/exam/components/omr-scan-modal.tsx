@@ -184,12 +184,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
   const startCamera = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } } 
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } 
       });
       streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-      }
       setIsCameraActive(true);
     } catch (err) {
       console.error('Failed to access camera', err);
@@ -319,7 +316,12 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           {isCameraActive ? (
             <div className="relative rounded-3xl overflow-hidden bg-black aspect-[3/4] max-h-[60vh] w-full flex flex-col items-center justify-center border-2 border-emerald-500/50 mx-auto">
               <video 
-                ref={videoRef} 
+                ref={(el) => {
+                  videoRef.current = el;
+                  if (el && streamRef.current && !el.srcObject) {
+                    el.srcObject = streamRef.current;
+                  }
+                }}
                 autoPlay 
                 playsInline 
                 className="absolute inset-0 w-full h-full object-cover"
