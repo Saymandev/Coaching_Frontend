@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Camera, FileImage, Loader2, ScanLine, User, CheckCircle2, AlertCircle, UploadCloud, AlertTriangle } from 'lucide-react';
+import { Camera, FileImage, Loader2, ScanLine, User, CheckCircle2, AlertCircle, UploadCloud, AlertTriangle, RefreshCcw } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import api from '@/lib/api-client';
@@ -181,12 +181,17 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     if (file) await processImageFile(file);
   };
 
-  const startCamera = async () => {
+  const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment');
+  const [isFlash, setIsFlash] = useState(false);
+
+  const startCamera = async (mode = facingMode) => {
+    stopCamera(); // stop existing stream if any
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } 
+        video: { facingMode: { ideal: mode }, width: { ideal: 1920 }, height: { ideal: 1080 } } 
       });
       streamRef.current = stream;
+      setFacingMode(mode);
       setIsCameraActive(true);
     } catch (err) {
       console.error('Failed to access camera', err);
@@ -198,11 +203,25 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     }
   };
 
+  const flipCamera = () => {
+    startCamera(facingMode === 'environment' ? 'user' : 'environment');
+  };
+
   const capturePhoto = () => {
     if (!videoRef.current || !canvasRef.current) return;
     
     const video = videoRef.current;
     const canvas = canvasRef.current;
+    
+    // Prevent capturing if video hasn't loaded dimensions yet
+    if (video.videoWidth === 0 || video.videoHeight === 0) {
+      toast({ title: 'Camera starting...', description: 'Please wait a moment for the camera to initialize.', variant: 'default' });
+      return;
+    }
+
+    // Flash effect
+    setIsFlash(true);
+    setTimeout(() => setIsFlash(false), 150);
     
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
@@ -210,12 +229,20 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     
+    // Draw the current video frame
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    
+    // Pause the video visually to show what was captured
+    video.pause();
     
     canvas.toBlob(async (blob) => {
       if (blob) {
-        stopCamera();
+        // We delay stopping the camera slightly so the user sees the frozen frame
+        setTimeout(() => stopCamera(), 300);
         await processImageFile(blob);
+      } else {
+        toast({ title: 'Capture Failed', description: 'Could not process the camera frame.', variant: 'destructive' });
+        video.play();
       }
     }, 'image/jpeg', 0.95);
   };
@@ -344,6 +371,11 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                  </div>
               </div>
 
+              {/* Flash Effect */}
+              {isFlash && (
+                <div className="absolute inset-0 bg-white z-50 animate-in fade-in duration-75" />
+              )}
+
               {/* Camera Controls */}
               <div className="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-10 z-20">
                  <Button type="button" variant="outline" className="rounded-full bg-black/50 border-white/20 text-white backdrop-blur-md" onClick={stopCamera}>
@@ -358,7 +390,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                    <div className="w-12 h-12 bg-white rounded-full shadow-lg" />
                  </button>
                  
-                 <div className="w-[74px]" /> {/* Spacer for centering */}
+                 <Button type="button" variant="ghost" size="icon" className="w-[74px] h-[74px] rounded-full text-white hover:bg-white/10" onClick={flipCamera}>
+                   <RefreshCcw className="w-6 h-6" />
+                 </Button>
               </div>
             </div>
           ) : !scanResult ? (
