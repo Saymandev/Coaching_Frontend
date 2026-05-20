@@ -14,7 +14,7 @@ export const EnrollmentService = {
   },
 
   update: async (id: string, enrollmentData: Partial<EnrollmentFormData>) => {
-    const { data } = await api.patch<Enrollment>(`/enrollment/${id}`, enrollmentData);
+    const { data } = await api.patch<Enrollment>(`/enrollment/${id}/status`, enrollmentData);
     return data;
   },
 
