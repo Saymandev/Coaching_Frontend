@@ -170,7 +170,7 @@ export default function ExamResultsPage() {
                <Filter className="h-4 w-4" /> Filter Protocols
             </Button>
             
-            {(!exam?.batch || exam.batch.isStudentSmsEnabled !== false || exam.batch.isGuardianSmsEnabled !== false) && (
+            {(!exam?.batch || (exam.batch as any).isStudentSmsEnabled !== false || (exam.batch as any).isGuardianSmsEnabled !== false) && (
               <Button 
                 onClick={() => {
                   if (window.confirm('Are you sure you want to broadcast SMS to all students in this exam? This will send their scores and ranks.')) {
