@@ -54,5 +54,10 @@ export const ResultService = {
   submitBulkOfflineResults: async (examId: string, results: { studentId: string, marksObtained: number }[]) => {
     const { data } = await api.post('/result/bulk-offline', { examId, results });
     return data;
+  },
+
+  publishResultsAndSendSms: async (examId: string) => {
+    const { data } = await api.post(`/result/exam/${examId}/publish-results`);
+    return data;
   }
 };

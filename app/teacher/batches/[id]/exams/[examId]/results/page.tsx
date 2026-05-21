@@ -86,6 +86,25 @@ export default function ExamResultsPage() {
     r.student?.user?.email?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const queryClient = useQueryClient();
+  const publishMutation = useMutation({
+    mutationFn: () => ResultService.publishResultsAndSendSms(examId),
+    onSuccess: (data) => {
+      toast({
+        title: 'SMS Broadcast Complete',
+        description: data.message || 'Results published and SMS sent successfully.',
+      });
+      queryClient.invalidateQueries({ queryKey: ['exam', examId] });
+    },
+    onError: (error: any) => {
+      toast({
+        variant: 'destructive',
+        title: 'Broadcast Failed',
+        description: error.response?.data?.message || 'Failed to send SMS notifications.',
+      });
+    }
+  });
+
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Navigation HUD */}
@@ -149,6 +168,18 @@ export default function ExamResultsPage() {
          <div className="flex items-center gap-2">
             <Button variant="outline" className="h-14 rounded-2xl border-white/10 bg-white/5 text-[9px] font-black uppercase tracking-widest gap-3 px-6">
                <Filter className="h-4 w-4" /> Filter Protocols
+            </Button>
+            
+            <Button 
+              onClick={() => {
+                if (window.confirm('Are you sure you want to broadcast SMS to all students in this exam? This will send their scores and ranks.')) {
+                  publishMutation.mutate();
+                }
+              }}
+              disabled={publishMutation.isPending || results.length === 0}
+              className="h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] font-black uppercase tracking-widest gap-3 px-6"
+            >
+               <Activity className="h-4 w-4" /> {publishMutation.isPending ? 'Broadcasting...' : 'Publish & Send SMS'}
             </Button>
          </div>
       </div>
