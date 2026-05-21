@@ -585,7 +585,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               </div>
 
               {/* Review Matrix */}
-              <div className="h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
+              <div className="max-h-[35vh] sm:h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {scanResult.results.map((r: any) => (
                     <div key={r.questionNumber} className={`p-3 rounded-xl border flex items-center justify-between ${
@@ -633,7 +633,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-white/5 sticky bottom-0 bg-[#0a0a0a] pb-2 sm:pb-0 z-10">
+              <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-white/5 sticky bottom-0 bg-[#0a0a0a] pb-6 sm:pb-0 z-10">
                 <Button 
                   variant="ghost" 
                   onClick={() => setScanResult(null)}
