@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useExams } from '@/hooks/api/use-exams';
 import { useResults } from '@/hooks/api/use-results';
 import { ResultTable } from '@/modules/result/components/result-table';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Result } from '@/types/result';
 import { ResultService } from '@/services/result-service';
 import { MathRenderer } from '@/components/ui/math-renderer';
@@ -89,6 +90,27 @@ export default function ResultsPage() {
   const { exams, isLoading: isExamsLoading } = useExams();
 
   const selectedExam = exams?.find((e: any) => e._id === selectedExamId);
+
+  const queryClient = useQueryClient();
+  const publishMutation = useMutation({
+    mutationFn: () => ResultService.publishResultsAndSendSms(selectedExamId as string),
+    onSuccess: (data) => {
+      toast({
+        title: 'SMS Broadcast Complete',
+        description: data.message || 'Results published and SMS sent successfully.',
+      });
+      if (selectedExamId) {
+        queryClient.invalidateQueries({ queryKey: ['exam', selectedExamId] });
+      }
+    },
+    onError: (error: any) => {
+      toast({
+        variant: 'destructive',
+        title: 'Broadcast Failed',
+        description: error.response?.data?.message || 'Failed to send SMS notifications.',
+      });
+    }
+  });
 
   const handlePrintNoticeBoard = async () => {
     if (!selectedExamId) return;
@@ -418,18 +440,39 @@ export default function ResultsPage() {
           </div>
         </div>
         {selectedExamId && (
-          <Button
-            onClick={handlePrintNoticeBoard}
-            disabled={isPrintingNoticeBoard}
-            className="h-12 px-6 rounded-2xl bg-emerald-500 text-black hover:bg-emerald-400 font-black uppercase text-[10px] tracking-widest flex items-center gap-2 shadow-lg shadow-emerald-500/20"
-          >
-            {isPrintingNoticeBoard ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <Printer className="w-4 h-4" />
+          <div className="flex items-center gap-3">
+            <Button
+              onClick={handlePrintNoticeBoard}
+              disabled={isPrintingNoticeBoard}
+              className="h-12 px-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 font-black uppercase text-[10px] tracking-widest flex items-center gap-2"
+            >
+              {isPrintingNoticeBoard ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Printer className="w-4 h-4" />
+              )}
+              Board Publication Print
+            </Button>
+            
+            {(!selectedExam?.batch || (selectedExam.batch as any).isStudentSmsEnabled !== false || (selectedExam.batch as any).isGuardianSmsEnabled !== false) && (
+              <Button 
+                onClick={() => {
+                  if (window.confirm('Are you sure you want to broadcast SMS to all students in this exam? This will send their scores and ranks.')) {
+                    publishMutation.mutate();
+                  }
+                }}
+                disabled={publishMutation.isPending || !results || results.length === 0}
+                className="h-12 px-6 rounded-2xl bg-emerald-500 text-black hover:bg-emerald-400 font-black uppercase text-[10px] tracking-widest flex items-center gap-2 shadow-lg shadow-emerald-500/20"
+              >
+                {publishMutation.isPending ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Activity className="w-4 h-4" />
+                )}
+                {publishMutation.isPending ? 'Broadcasting...' : 'Publish & Send SMS'}
+              </Button>
             )}
-            Board Publication Print
-          </Button>
+          </div>
         )}
       </div>
 
