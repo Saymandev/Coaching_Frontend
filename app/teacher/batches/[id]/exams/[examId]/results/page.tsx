@@ -170,17 +170,19 @@ export default function ExamResultsPage() {
                <Filter className="h-4 w-4" /> Filter Protocols
             </Button>
             
-            <Button 
-              onClick={() => {
-                if (window.confirm('Are you sure you want to broadcast SMS to all students in this exam? This will send their scores and ranks.')) {
-                  publishMutation.mutate();
-                }
-              }}
-              disabled={publishMutation.isPending || results.length === 0}
-              className="h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] font-black uppercase tracking-widest gap-3 px-6"
-            >
-               <Activity className="h-4 w-4" /> {publishMutation.isPending ? 'Broadcasting...' : 'Publish & Send SMS'}
-            </Button>
+            {(!exam?.batch || exam.batch.isStudentSmsEnabled !== false || exam.batch.isGuardianSmsEnabled !== false) && (
+              <Button 
+                onClick={() => {
+                  if (window.confirm('Are you sure you want to broadcast SMS to all students in this exam? This will send their scores and ranks.')) {
+                    publishMutation.mutate();
+                  }
+                }}
+                disabled={publishMutation.isPending || results.length === 0}
+                className="h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] font-black uppercase tracking-widest gap-3 px-6"
+              >
+                 <Activity className="h-4 w-4" /> {publishMutation.isPending ? 'Broadcasting...' : 'Publish & Send SMS'}
+              </Button>
+            )}
          </div>
       </div>
 
