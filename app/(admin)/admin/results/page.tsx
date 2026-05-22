@@ -328,6 +328,7 @@ export default function ResultsPage() {
     limit: 50,
     examId: selectedExamId || undefined,
     courseId: selectedCourseId || undefined,
+    batchId: selectedBatchId || undefined,
     search: debouncedSearch
   });
 
