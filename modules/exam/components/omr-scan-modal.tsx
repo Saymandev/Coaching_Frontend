@@ -404,8 +404,8 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] overflow-y-auto custom-scrollbar border-white/5 bg-[#0a0a0a] shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
-        <DialogHeader className="p-4 sm:p-8 pb-2 sm:pb-4">
+      <DialogContent className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] flex flex-col overflow-hidden border-white/5 bg-[#0a0a0a] shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
+        <DialogHeader className="p-4 sm:p-8 pb-2 sm:pb-4 flex-shrink-0">
           <div className="flex items-center gap-3 text-emerald-500 mb-2">
             <ScanLine className="h-5 w-5" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Optical Mark Recognition</span>
@@ -418,9 +418,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           </DialogDescription>
         </DialogHeader>
 
-        <div className="p-4 sm:p-8 pt-2 sm:pt-4">
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-8 pt-2 sm:pt-4 flex flex-col">
           {isCameraActive ? (
-            <div className="relative rounded-3xl overflow-hidden bg-black aspect-[3/4] max-h-[60vh] w-full flex flex-col items-center justify-center border-2 border-emerald-500/50 mx-auto">
+            <div className="relative rounded-3xl overflow-hidden bg-black aspect-[3/4] max-h-[60vh] w-full flex-shrink-0 flex flex-col items-center justify-center border-2 border-emerald-500/50 mx-auto">
               <video 
                 ref={(el) => {
                   videoRef.current = el;
@@ -540,7 +540,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               )}
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="flex flex-col h-full space-y-4 sm:space-y-6">
               {/* Review Header */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
                 <div>
@@ -585,8 +585,8 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               </div>
 
               {/* Review Matrix */}
-              <div className="max-h-[35vh] sm:h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex-1 min-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4">
                   {scanResult.results.map((r: any) => (
                     <div key={r.questionNumber} className={`p-3 rounded-xl border flex items-center justify-between ${
                       r.confidence === 'low' ? 'border-amber-500/50 bg-amber-500/5' : 
@@ -633,7 +633,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-white/5 sticky bottom-0 bg-[#0a0a0a] pb-6 sm:pb-0 z-10">
+              <div className="flex-shrink-0 flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-white/5 bg-[#0a0a0a] pb-2 sm:pb-0">
                 <Button 
                   variant="ghost" 
                   onClick={() => setScanResult(null)}
