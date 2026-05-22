@@ -604,17 +604,25 @@ export default function ResultsPage() {
           
           <DialogHeader className="relative z-10 mb-8 pb-8 border-b border-white/5">
             <div className="flex justify-between items-start">
-              <div>
-                <div className="flex items-center gap-2 text-emerald-500 mb-2">
-                  <UserIcon className="h-4 w-4" />
-                  <span className="text-[9px] font-black uppercase tracking-[0.4em]">Sector Protocol: Personnel Evaluation</span>
+              <div className="flex items-center gap-6">
+                {selectedResult?.student?.user?.avatarUrl ? (
+                  <img src={selectedResult.student.user.avatarUrl} alt="Avatar" className="w-20 h-20 rounded-2xl object-cover border-2 border-emerald-500/30 shadow-2xl" />
+                ) : (
+                  <div className="w-20 h-20 rounded-2xl bg-emerald-500/10 border-2 border-emerald-500/30 flex items-center justify-center shadow-2xl">
+                    <UserIcon className="w-10 h-10 text-emerald-500/50" />
+                  </div>
+                )}
+                <div>
+                  <div className="flex items-center gap-2 text-emerald-500 mb-2">
+                    <span className="text-[9px] font-black uppercase tracking-[0.4em]">Sector Protocol: Personnel Evaluation</span>
+                  </div>
+                  <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter leading-none">
+                    {selectedResult?.student?.user?.fullName} <br/> <span className="text-emerald-500 not-italic">Scoreboard</span>
+                  </DialogTitle>
+                  <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-2">
+                    Analyzing performance vectors for {selectedResult?.exam?.title}
+                  </DialogDescription>
                 </div>
-                <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter leading-none">
-                  {selectedResult?.student?.user?.fullName} <br/> <span className="text-emerald-500 not-italic">Scoreboard</span>
-                </DialogTitle>
-                <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-2">
-                  Analyzing performance vectors for {selectedResult?.exam?.title}
-                </DialogDescription>
               </div>
               <div className="flex flex-col items-end gap-2 px-6 py-4 rounded-3xl bg-white/5 border border-white/5">
                  <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Aggregate Achievement</span>
@@ -633,7 +641,7 @@ export default function ResultsPage() {
               ) : (fullResult || selectedResult)?.answers.map((answer: any, index: number) => {
                 // Find the matching question from the exam's embedded questions
                 const examQuestions = (fullResult || selectedResult)?.exam?.questions || [];
-                const question = examQuestions.find((q: any) => q._id?.toString() === answer.questionId?.toString() || q._id === answer.questionId);
+                const question = examQuestions.find((q: any) => q._id?.toString() === answer.questionId?.toString() || q._id === answer.questionId) || examQuestions[index];
                 return (
                 <div key={index} className="p-6 rounded-3xl bg-white/[0.02] border border-white/5 space-y-4">
                   <div className="flex justify-between items-center">
