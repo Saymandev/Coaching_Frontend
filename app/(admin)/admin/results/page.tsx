@@ -323,7 +323,7 @@ export default function ResultsPage() {
       setIsPrintingNoticeBoard(false);
     }
   };
-  const { results, pagination, isLoading: isResultsLoading, gradeResult, deleteResult, bulkDeleteResults } = useResults({
+  const { results, pagination, isLoading: isResultsLoading, gradeResult, deleteResult, bulkDeleteResults, sendIndividualSms } = useResults({
     page,
     limit: 50,
     examId: selectedExamId || undefined,
@@ -581,6 +581,7 @@ export default function ResultsPage() {
                 isLoading={isResultsLoading} 
                 onViewDetails={handleViewDetails} 
                 onDelete={handleDeleteResult}
+                onSendSms={(id) => sendIndividualSms.mutate(id)}
                 selectedIds={selectedIds}
                 onSelect={handleSelectResult}
                 onSelectAll={handleSelectAllResults}

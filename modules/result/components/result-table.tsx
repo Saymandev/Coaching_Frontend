@@ -21,13 +21,14 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Trash2 } from 'lucide-react';
+import { Trash2, Send } from 'lucide-react';
 
 interface ResultTableProps {
   results: Result[];
   isLoading: boolean;
   onViewDetails: (result: Result) => void;
   onDelete?: (id: string) => void;
+  onSendSms?: (id: string) => void;
   selectedIds?: string[];
   onSelect?: (id: string) => void;
   onSelectAll?: (ids: string[]) => void;
@@ -38,6 +39,7 @@ export const ResultTable = ({
   isLoading, 
   onViewDetails, 
   onDelete,
+  onSendSms,
   selectedIds = [],
   onSelect,
   onSelectAll
@@ -153,6 +155,16 @@ export const ResultTable = ({
                     >
                       <Eye className="h-5 w-5" />
                     </Button>
+                    {onSendSms && (
+                      <Button 
+                        onClick={() => onSendSms(result._id)}
+                        variant="ghost" 
+                        className="h-10 w-10 p-0 hover:bg-blue-500 hover:text-black rounded-xl transition-all text-blue-500"
+                        title="Resend SMS"
+                      >
+                        <Send className="h-4 w-4" />
+                      </Button>
+                    )}
                     {onDelete && (
                       <Button 
                         onClick={() => onDelete(result._id)}

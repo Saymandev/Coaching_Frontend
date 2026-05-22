@@ -74,5 +74,10 @@ export const ResultService = {
   getStudentProgressReport: async (studentId: string) => {
     const { data } = await api.get(`/result/student/${studentId}/progress-report`);
     return data;
+  },
+
+  sendIndividualSms: async (id: string) => {
+    const { data } = await api.post(`/result/${id}/send-sms`);
+    return data;
   }
 };

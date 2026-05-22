@@ -86,6 +86,23 @@ export const useResults = (params?: {
     },
   });
 
+  const sendIndividualSms = useMutation({
+    mutationFn: ResultService.sendIndividualSms,
+    onSuccess: () => {
+      toast({
+        title: "SMS Dispatched",
+        description: "The result SMS has been queued for delivery.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Dispatch Failed",
+        description: error.response?.data?.message || "Failed to send SMS.",
+        variant: "destructive",
+      });
+    },
+  });
+
   return {
     results: resultsQuery.data?.data || [],
     pagination: resultsQuery.data ? {
@@ -101,5 +118,6 @@ export const useResults = (params?: {
     gradeResult,
     deleteResult,
     bulkDeleteResults,
+    sendIndividualSms,
   };
 };
