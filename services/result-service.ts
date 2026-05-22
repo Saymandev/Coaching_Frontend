@@ -59,5 +59,20 @@ export const ResultService = {
   publishResultsAndSendSms: async (examId: string) => {
     const { data } = await api.post(`/result/exam/${examId}/publish-results`);
     return data;
+  },
+
+  deleteResult: async (id: string) => {
+    const { data } = await api.delete(`/result/${id}`);
+    return data;
+  },
+
+  bulkDeleteResults: async (ids: string[]) => {
+    const { data } = await api.post('/result/bulk-delete', { ids });
+    return data;
+  },
+
+  getStudentProgressReport: async (studentId: string) => {
+    const { data } = await api.get(`/result/student/${studentId}/progress-report`);
+    return data;
   }
 };

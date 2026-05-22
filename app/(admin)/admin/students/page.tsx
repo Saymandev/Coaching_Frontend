@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { useStudents } from '@/hooks/api/use-students';
 import { useDebounce } from '@/hooks/use-debounce';
+import { ResultService } from '@/services/result-service';
 import { StudentTable } from '@/modules/student/components/student-table';
 import { StudentForm } from '@/modules/student/components/student-form';
 import { Student, StudentFormValues } from '@/types/student';
@@ -130,6 +131,197 @@ export default function StudentsPage() {
     }
   };
 
+  const handleDownloadReport = async (student: Student) => {
+    try {
+      const results = await ResultService.getStudentProgressReport(student._id);
+      
+      if (!results || results.length === 0) {
+        alert('No examination results found for this student.');
+        return;
+      }
+
+      const printWindow = window.open('', '_blank');
+      if (printWindow) {
+        const rowsHtml = results.map((res: any, index: number) => {
+          const date = new Date(res.submittedAt || res.createdAt).toLocaleDateString('en-US', {
+            year: 'numeric', month: 'short', day: 'numeric'
+          });
+          const examTitle = res.exam?.title || 'Unknown Exam';
+          const marksObtained = res.totalMarksObtained ?? 0;
+          const totalMarks = res.exam?.totalMarks || res.totalMarks || 0;
+          const correct = res.totalCorrect ?? 0;
+          const wrong = res.totalWrong ?? 0;
+          const skipped = res.totalSkipped ?? 0;
+          const penalty = res.totalNegativeMarks ?? 0;
+          const status = res.isPassed ? 'PASS' : 'FAIL';
+          const rank = res.rank ?? 'N/A';
+          const highest = res.highestMark ?? 'N/A';
+          
+          return `
+            <tr>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000;">${index + 1}</td>
+              <td style="border: 1px solid #000; padding: 6px 8px; font-size: 11px; color: #000;">${examTitle}</td>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000;">${date}</td>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000;">${correct}</td>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000;">${wrong}</td>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000;">${skipped}</td>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000;">${penalty > 0 ? `-${penalty}` : '0'}</td>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000; font-weight: bold;">${marksObtained} / ${totalMarks}</td>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000; font-weight: bold;">${highest}</td>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000; font-weight: bold;">${rank}</td>
+              <td style="text-align: center; border: 1px solid #000; padding: 6px; font-size: 11px; color: #000; font-weight: bold;">${status}</td>
+            </tr>
+          `;
+        }).join('');
+
+        printWindow.document.write(`
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <title>Progress_Report_${student.user?.fullName?.replace(/\\s+/g, '_') || 'Student'}</title>
+              <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+              <style>
+                @page {
+                  size: A4 portrait;
+                  margin: 15mm 15mm 20mm 15mm;
+                }
+                body {
+                  font-family: 'Outfit', sans-serif;
+                  color: #000000;
+                  margin: 0;
+                  padding: 0;
+                  -webkit-print-color-adjust: exact;
+                  print-color-adjust: exact;
+                  background-color: #ffffff;
+                }
+                .container { width: 100%; }
+                .header-wrapper {
+                  border-bottom: 2px solid #000000;
+                  padding-bottom: 12px;
+                  margin-bottom: 20px;
+                  text-align: center;
+                }
+                .institution-title {
+                  font-size: 28px;
+                  font-weight: 800;
+                  text-transform: uppercase;
+                  letter-spacing: 1px;
+                  margin: 0 0 5px 0;
+                  color: #000000;
+                }
+                .report-title {
+                  font-size: 16px;
+                  font-weight: 700;
+                  text-transform: uppercase;
+                  letter-spacing: 2px;
+                  margin-bottom: 15px;
+                  text-align: center;
+                }
+                .student-info {
+                  font-size: 13px;
+                  font-weight: 600;
+                  margin-bottom: 20px;
+                }
+                .student-info div { margin-bottom: 4px; }
+                .result-table {
+                  width: 100%;
+                  border-collapse: collapse;
+                  margin-top: 15px;
+                  font-size: 12px;
+                  border: 1px solid #000000;
+                }
+                .result-table th {
+                  background-color: #ffffff;
+                  color: #000000;
+                  font-weight: bold;
+                  text-transform: uppercase;
+                  padding: 8px 6px;
+                  border: 1px solid #000000;
+                  font-size: 11px;
+                }
+                .result-table td {
+                  padding: 6px 6px;
+                  border: 1px solid #000000;
+                  color: #000000;
+                }
+                .footer {
+                  margin-top: 60px;
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 12px;
+                }
+                .signature-box {
+                  width: 200px;
+                  text-align: center;
+                  border-top: 1px solid #000000;
+                  padding-top: 8px;
+                  font-weight: 700;
+                  text-transform: uppercase;
+                  color: #000000;
+                  font-size: 10px;
+                  letter-spacing: 1px;
+                }
+              </style>
+            </head>
+            <body>
+              <div class="container">
+                <div class="header-wrapper">
+                  <h1 class="institution-title">Zahid Admission Care</h1>
+                </div>
+                <div class="report-title">Academic Progress Report</div>
+                
+                <div class="student-info">
+                  <div><strong>Student Name:</strong> ${student.user?.fullName || 'N/A'}</div>
+                  <div><strong>Student ID:</strong> ${student.studentId || 'N/A'}</div>
+                  <div><strong>OMR Roll:</strong> ${student.omrRoll || 'N/A'}</div>
+                  <div><strong>Institution:</strong> ${(student as any).institution || student.institutionName || 'N/A'}</div>
+                  <div><strong>Phone:</strong> ${student.user?.phoneNumber || 'N/A'}</div>
+                </div>
+
+                <table class="result-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 30px; border: 1px solid #000; text-align: center;">SL</th>
+                      <th style="border: 1px solid #000; text-align: left; padding-left: 8px;">Examination Title</th>
+                      <th style="width: 80px; border: 1px solid #000; text-align: center;">Date</th>
+                      <th style="width: 45px; border: 1px solid #000; text-align: center;">Right</th>
+                      <th style="width: 45px; border: 1px solid #000; text-align: center;">Wrong</th>
+                      <th style="width: 45px; border: 1px solid #000; text-align: center;">Skip</th>
+                      <th style="width: 55px; border: 1px solid #000; text-align: center;">Penalty</th>
+                      <th style="width: 70px; border: 1px solid #000; text-align: center;">Score</th>
+                      <th style="width: 50px; border: 1px solid #000; text-align: center;">Highest</th>
+                      <th style="width: 50px; border: 1px solid #000; text-align: center;">Merit</th>
+                      <th style="width: 60px; border: 1px solid #000; text-align: center;">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rowsHtml}
+                  </tbody>
+                </table>
+
+                <div class="footer">
+                  <div class="signature-box" style="border-top: none;">
+                    Date of Issue: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  </div>
+                  <div class="signature-box">
+                    Academic Director
+                  </div>
+                </div>
+              </div>
+              <script>
+                window.onload = function() { window.print(); };
+              </script>
+            </body>
+          </html>
+        `);
+        printWindow.document.close();
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Failed to generate progress report.');
+    }
+  };
+
   const studentFilterFields: FilterField[] = [
     {
       id: 'courseId',
@@ -220,6 +412,7 @@ export default function StudentsPage() {
             onView={handleEdit}
             onToggleChat={handleToggleChat}
             onResolvePeerBlock={(id) => resolvePeerRestriction.mutate(id)}
+            onDownloadReport={handleDownloadReport}
           />
 
           <MatrixPagination 

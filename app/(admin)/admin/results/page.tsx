@@ -26,7 +26,8 @@ import {
   FileText,
   Printer,
   UploadCloud,
-  CheckCircle2
+  CheckCircle2,
+  Trash2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -74,6 +75,8 @@ export default function ResultsPage() {
   const [numberOfSets, setNumberOfSets] = useState(4);
   const printRef = useRef<HTMLDivElement>(null);
   const questionPaperPrintRef = useRef<HTMLDivElement>(null);
+
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   const handlePrintOMR = useReactToPrint({
     contentRef: printRef,
@@ -320,16 +323,36 @@ export default function ResultsPage() {
       setIsPrintingNoticeBoard(false);
     }
   };
-  const { results, pagination, isLoading: isResultsLoading, gradeResult } = useResults({
+  const { results, pagination, isLoading: isResultsLoading, gradeResult, deleteResult, bulkDeleteResults } = useResults({
     page,
     limit: 50,
     examId: selectedExamId || undefined,
     courseId: selectedCourseId || undefined,
-    batchId: selectedBatchId || undefined,
     search: debouncedSearch
   });
 
+  const handleSelectResult = (id: string) => {
+    setSelectedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
+  };
 
+  const handleSelectAllResults = (ids: string[]) => {
+    setSelectedIds(ids);
+  };
+
+  const handleDeleteResult = (id: string) => {
+    if (window.confirm('Are you sure you want to permanently delete this result?')) {
+      deleteResult.mutate(id);
+      setSelectedIds(prev => prev.filter(i => i !== id));
+    }
+  };
+
+  const handleBulkDelete = () => {
+    if (selectedIds.length === 0) return;
+    if (window.confirm(`Are you sure you want to permanently delete ${selectedIds.length} results?`)) {
+      bulkDeleteResults.mutate(selectedIds);
+      setSelectedIds([]);
+    }
+  };
 
   const resultFilterFields: FilterField[] = [
     {
@@ -361,6 +384,7 @@ export default function ResultsPage() {
     if (newFilters.batchId !== undefined) setSelectedBatchId(newFilters.batchId);
     if (newFilters.examId !== undefined) setSelectedExamId(newFilters.examId);
     setPage(1);
+    setSelectedIds([]); // Reset selection on filter change
   };
 
   const handleViewDetails = async (result: Result) => {
@@ -472,6 +496,17 @@ export default function ResultsPage() {
                 {publishMutation.isPending ? 'Broadcasting...' : 'Publish & Send SMS'}
               </Button>
             )}
+            
+            {selectedIds.length > 0 && (
+              <Button 
+                onClick={handleBulkDelete}
+                disabled={bulkDeleteResults.isPending}
+                className="h-12 px-6 rounded-2xl bg-red-500/10 text-red-500 border border-red-500/20 hover:bg-red-500 hover:text-black font-black uppercase text-[10px] tracking-widest flex items-center gap-2 transition-all"
+              >
+                {bulkDeleteResults.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                Delete Selected ({selectedIds.length})
+              </Button>
+            )}
           </div>
         )}
       </div>
@@ -544,6 +579,10 @@ export default function ResultsPage() {
                 results={results} 
                 isLoading={isResultsLoading} 
                 onViewDetails={handleViewDetails} 
+                onDelete={handleDeleteResult}
+                selectedIds={selectedIds}
+                onSelect={handleSelectResult}
+                onSelectAll={handleSelectAllResults}
               />
               
               <MatrixPagination 

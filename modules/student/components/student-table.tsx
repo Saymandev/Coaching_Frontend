@@ -35,9 +35,10 @@ interface StudentTableProps {
   onView: (student: any) => void;
   onToggleChat: (userId: string) => void;
   onResolvePeerBlock: (id: string) => void;
+  onDownloadReport: (student: any) => void;
 }
 
-export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onResolvePeerBlock }: StudentTableProps) => {
+export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onResolvePeerBlock, onDownloadReport }: StudentTableProps) => {
   return (
     <div className="rounded-2xl border border-white/5 bg-white/[0.02] overflow-x-auto no-scrollbar">
       <Table className="min-w-[600px] md:min-w-full">
@@ -98,6 +99,9 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                     <DropdownMenuContent align="end" className="bg-black border-white/10 rounded-xl w-40">
                       <DropdownMenuItem onClick={() => onView(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
                         <Eye className="h-4 w-4 text-emerald-500" /> View Protocol
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => onDownloadReport(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
+                        <GraduationCap className="h-4 w-4 text-emerald-500" /> Progress Report
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => onEdit(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
                         <Pencil className="h-4 w-4 text-emerald-500" /> Edit Metadata

@@ -150,6 +150,10 @@ export default function SmsOutboxPage() {
       setRawNumbers('');
       return;
     }
+    const targetBatch = batches.find((b: any) => b._id === batchId);
+    const isStudentEnabled = targetBatch?.isStudentSmsEnabled !== false;
+    const isGuardianEnabled = targetBatch?.isGuardianSmsEnabled !== false;
+
     setIsFetchingStudents(true);
     try {
       const data = await StudentService.getAll({ batchId, limit: 1000 });
@@ -157,25 +161,29 @@ export default function SmsOutboxPage() {
       data.data.forEach((student: any) => {
         const studentName = student.user?.fullName || 'Student';
         const roll = student.omrRoll || 'N/A';
-        if (student.user?.phoneNumber) {
+        if (isStudentEnabled && student.user?.phoneNumber) {
           list.push({
             id: `${student._id}-student`,
             studentId: student._id,
             name: studentName,
             roll,
             phone: student.user.phoneNumber,
-            role: 'Student',
+            role: `Student (Roll: ${roll})` as any,
           });
         }
-        if (student.guardianPhone) {
-          list.push({
-            id: `${student._id}-guardian`,
-            studentId: student._id,
-            name: `${studentName}'s Guardian`,
-            roll,
-            phone: student.guardianPhone,
-            role: 'Guardian',
-          });
+        // Avoid sending to guardian if phone is same and both are enabled, or just add both if we want explicit targets
+        if (isGuardianEnabled && student.guardianPhone) {
+          // Add to queue if different or student is not enabled
+          if (!isStudentEnabled || student.guardianPhone !== student.user?.phoneNumber) {
+            list.push({
+              id: `${student._id}-guardian`,
+              studentId: student._id,
+              name: `${studentName}'s Guardian`,
+              roll,
+              phone: student.guardianPhone,
+              role: `Guardian (Roll: ${roll})` as any,
+            });
+          }
         }
       });
       setRecipients(list);
@@ -211,17 +219,17 @@ export default function SmsOutboxPage() {
             name: studentName,
             roll,
             phone: student.user.phoneNumber,
-            role: 'Student',
+            role: `Student (Roll: ${roll})` as any,
           });
         }
-        if (student.guardianPhone) {
+        if (student.guardianPhone && student.guardianPhone !== student.user?.phoneNumber) {
           list.push({
             id: `${student._id}-guardian`,
             studentId: student._id,
             name: `${studentName}'s Guardian`,
             roll,
             phone: student.guardianPhone,
-            role: 'Guardian',
+            role: `Guardian (Roll: ${roll})` as any,
           });
         }
       });

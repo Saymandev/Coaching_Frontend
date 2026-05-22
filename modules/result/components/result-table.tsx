@@ -20,14 +20,28 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Trash2 } from 'lucide-react';
 
 interface ResultTableProps {
   results: Result[];
   isLoading: boolean;
   onViewDetails: (result: Result) => void;
+  onDelete?: (id: string) => void;
+  selectedIds?: string[];
+  onSelect?: (id: string) => void;
+  onSelectAll?: (ids: string[]) => void;
 }
 
-export const ResultTable = ({ results, isLoading, onViewDetails }: ResultTableProps) => {
+export const ResultTable = ({ 
+  results, 
+  isLoading, 
+  onViewDetails, 
+  onDelete,
+  selectedIds = [],
+  onSelect,
+  onSelectAll
+}: ResultTableProps) => {
   if (isLoading) {
     return (
       <div className="w-full h-64 flex flex-col items-center justify-center gap-4 border border-white/5 rounded-[2rem] bg-white/[0.02]">
@@ -42,7 +56,20 @@ export const ResultTable = ({ results, isLoading, onViewDetails }: ResultTablePr
       <Table>
         <TableHeader>
           <TableRow className="border-white/5 hover:bg-transparent px-6">
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pl-8 h-16">Academic Personnel (Student)</TableHead>
+            {onSelect && (
+              <TableHead className="w-12 text-center h-16 pl-6">
+                <Checkbox 
+                  checked={results.length > 0 && selectedIds.length === results.length}
+                  onCheckedChange={(checked) => {
+                    if (onSelectAll) {
+                      onSelectAll(checked ? results.map(r => r._id) : []);
+                    }
+                  }}
+                  className="border-white/20 data-[state=checked]:bg-emerald-500 data-[state=checked]:border-emerald-500"
+                />
+              </TableHead>
+            )}
+            <TableHead className={`text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 ${onSelect ? 'pl-4' : 'pl-8'}`}>Academic Personnel (Student)</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Score Vector</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Assessment Status</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Submission Index</TableHead>
@@ -62,7 +89,16 @@ export const ResultTable = ({ results, isLoading, onViewDetails }: ResultTablePr
           ) : (
             results.map((result) => (
               <TableRow key={result._id} className="border-white/5 hover:bg-white/[0.02] transition-colors h-20 group">
-                <TableCell className="pl-8">
+                {onSelect && (
+                  <TableCell className="pl-6 w-12 text-center">
+                    <Checkbox 
+                      checked={selectedIds.includes(result._id)}
+                      onCheckedChange={() => onSelect(result._id)}
+                      className="border-white/20 data-[state=checked]:bg-emerald-500 data-[state=checked]:border-emerald-500"
+                    />
+                  </TableCell>
+                )}
+                <TableCell className={`${onSelect ? 'pl-4' : 'pl-8'}`}>
                   <div className="flex items-center gap-4">
                     <div className="h-10 w-10 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
                        <User className="h-4 w-4 text-emerald-500" />
@@ -109,13 +145,24 @@ export const ResultTable = ({ results, isLoading, onViewDetails }: ResultTablePr
                    </div>
                 </TableCell>
                 <TableCell className="text-right pr-8">
-                  <Button 
-                    onClick={() => onViewDetails(result)}
-                    variant="ghost" 
-                    className="h-10 w-10 p-0 hover:bg-emerald-500 hover:text-black rounded-xl transition-all"
-                  >
-                    <Eye className="h-5 w-5" />
-                  </Button>
+                  <div className="flex items-center justify-end gap-2">
+                    <Button 
+                      onClick={() => onViewDetails(result)}
+                      variant="ghost" 
+                      className="h-10 w-10 p-0 hover:bg-emerald-500 hover:text-black rounded-xl transition-all"
+                    >
+                      <Eye className="h-5 w-5" />
+                    </Button>
+                    {onDelete && (
+                      <Button 
+                        onClick={() => onDelete(result._id)}
+                        variant="ghost" 
+                        className="h-10 w-10 p-0 hover:bg-red-500 hover:text-black rounded-xl transition-all text-red-500"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    )}
+                  </div>
                 </TableCell>
               </TableRow>
             ))

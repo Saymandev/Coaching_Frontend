@@ -50,6 +50,42 @@ export const useResults = (params?: {
     queryFn: ResultService.getMyCertificates,
   });
 
+  const deleteResult = useMutation({
+    mutationFn: ResultService.deleteResult,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['results'] });
+      toast({
+        title: "Record Deleted",
+        description: "Student result has been permanently removed.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Deletion Failed",
+        description: error.response?.data?.message || "Failed to remove result.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const bulkDeleteResults = useMutation({
+    mutationFn: ResultService.bulkDeleteResults,
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['results'] });
+      toast({
+        title: "Bulk Deletion Complete",
+        description: `Successfully removed ${data?.deletedCount || 0} result records.`,
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Deletion Failed",
+        description: error.response?.data?.message || "Failed to bulk delete results.",
+        variant: "destructive",
+      });
+    },
+  });
+
   return {
     results: resultsQuery.data?.data || [],
     pagination: resultsQuery.data ? {
@@ -63,5 +99,7 @@ export const useResults = (params?: {
     pendingGrading: pendingGradingQuery.data || [],
     isPendingLoading: pendingGradingQuery.isLoading,
     gradeResult,
+    deleteResult,
+    bulkDeleteResults,
   };
 };
