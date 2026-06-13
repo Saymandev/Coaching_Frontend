@@ -79,6 +79,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         headers: {
           'Content-Type': 'multipart/form-data',
         },
+        timeout: 300000, // 5 minute timeout for large PDFs on slow internet
       });
       if (data && Array.isArray(data)) {
         // Append all synthesized questions
