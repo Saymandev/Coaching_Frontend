@@ -82,8 +82,16 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         timeout: 300000, // 5 minute timeout for large PDFs on slow internet
       });
       if (data && Array.isArray(data)) {
-        // Append all synthesized questions
-        data.forEach(q => append(q));
+        // Detect the current marks being used in the form
+        const currentQuestions = form.getValues('questions') || [];
+        const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 1;
+
+        // Append all synthesized questions, applying the preferred marks
+        const mappedQuestions = data.map(q => ({
+          ...q,
+          marks: lastMarks
+        }));
+        mappedQuestions.forEach(q => append(q));
       }
     } catch (error) {
       console.error('Synthesis failed:', error);
