@@ -64,7 +64,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
   const fetchStudents = async () => {
     try {
-      const { data } = await api.get('/student');
+      const { data } = await api.get('/student?limit=10000');
       setStudents(Array.isArray(data) ? data : (data?.data || []));
     } catch (error) {
       console.error('Failed to fetch students', error);

@@ -72,7 +72,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
   const fetchStudents = async () => {
     try {
-      const { data } = await api.get('/student');
+      const { data } = await api.get('/student?limit=10000');
       setStudents(Array.isArray(data) ? data : (data?.data || []));
     } catch (err) {
       console.error('Failed to fetch students', err);
