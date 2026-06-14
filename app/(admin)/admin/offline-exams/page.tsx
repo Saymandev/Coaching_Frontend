@@ -31,7 +31,7 @@ import { QuestionPaperGenerator } from '@/modules/exam/components/question-paper
 import { BulkUploadModal } from '@/modules/result/components/bulk-upload-modal';
 import { OfflineEntryModal } from '@/modules/result/components/offline-entry-modal';
 import { OmrScanModal } from '@/modules/exam/components/omr-scan-modal';
-import { BulkScanModal } from '@/modules/exam/components/bulk-scan-modal';
+import { BulkOmrScanner } from '@/modules/exam/components/bulk-omr-scanner';
 import { 
   Table, 
   TableBody, 
@@ -395,7 +395,7 @@ export default function OfflineExamsPage() {
             examId={selectedExam._id}
             examTitle={selectedExam.title || 'Exam'}
           />
-          <BulkScanModal 
+          <BulkOmrScanner 
             open={isBulkScanModalOpen}
             onOpenChange={setIsBulkScanModalOpen}
             examId={selectedExam._id}
