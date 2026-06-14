@@ -4,6 +4,7 @@ import { useState, useRef, useCallback } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import api from '@/lib/api-client';
 import {
@@ -390,7 +391,11 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                         className="flex items-center justify-between p-3 rounded-xl bg-amber-500/5 border border-amber-500/10 cursor-pointer hover:bg-amber-500/10 transition-colors"
                         onClick={() => {
                           setReviewingIndex(i);
-                          if (item.detectedStudent?._id) setSelectedStudent(item.detectedStudent._id);
+                          if (item.flagType !== 'duplicate' && item.detectedStudent?._id) {
+                            setSelectedStudent(item.detectedStudent._id);
+                          } else {
+                            setSelectedStudent('');
+                          }
                         }}
                       >
                         <div className="flex items-center gap-3">
@@ -475,25 +480,42 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                 </div>
 
                 {/* Student Selection */}
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
                   <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">
-                    {item.detectedStudent ? `Detected: ${item.detectedStudent.name} (${item.detectedStudent.regNo})` : 'Select Student'}
+                    {item.flagType === 'duplicate'
+                      ? `⚠️ DUPLICATE ROLL: Detected as ${item.detectedStudent?.name} (${item.detectedStudent?.regNo}) who is already graded. Search & Select the correct student below:`
+                      : item.detectedStudent 
+                        ? `Detected: ${item.detectedStudent.name} (${item.detectedStudent.regNo})` 
+                        : 'Search by Roll / Select Student'}
                   </label>
-                  <Select value={selectedStudent} onValueChange={setSelectedStudent}>
-                    <SelectTrigger className="bg-black border-white/10 h-10">
-                      <SelectValue placeholder="Select Student..." />
-                    </SelectTrigger>
-                    <SelectContent className="bg-black border-white/10 max-h-60">
-                      {students.map((s: any) => (
-                        <SelectItem key={s._id} value={s._id}>
-                          <div className="flex items-center gap-2">
-                            <User className="h-3 w-3 text-emerald-500" />
-                            <span className="text-xs font-bold">{s.user?.fullName || 'Unknown'}</span>
-                          </div>
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <div className="flex gap-2">
+                    <Input 
+                      placeholder="Type Roll..." 
+                      className="bg-black border-white/10 w-32 h-10 text-xs"
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val.length >= 3) {
+                          const found = students.find(s => s.regNo === val);
+                          if (found) setSelectedStudent(found._id);
+                        }
+                      }}
+                    />
+                    <Select value={selectedStudent} onValueChange={setSelectedStudent}>
+                      <SelectTrigger className="bg-black border-white/10 h-10 flex-1">
+                        <SelectValue placeholder="Or select from list..." />
+                      </SelectTrigger>
+                      <SelectContent className="bg-black border-white/10 max-h-60">
+                        {students.map((s: any) => (
+                          <SelectItem key={s._id} value={s._id}>
+                            <div className="flex items-center gap-2">
+                              <User className="h-3 w-3 text-emerald-500" />
+                              <span className="text-xs font-bold">{s.user?.fullName || 'Unknown'} ({s.regNo})</span>
+                            </div>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
 
                 {/* Only show ambiguous questions */}
@@ -539,7 +561,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                 <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
                   <Button
                     onClick={() => handleConfirmFlagged(item)}
-                    disabled={isSaving || (!selectedStudent && !item.detectedStudent?._id)}
+                    disabled={isSaving || (!selectedStudent && (!item.detectedStudent?._id || item.flagType === 'duplicate'))}
                     className="bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-black uppercase tracking-widest"
                   >
                     {isSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}

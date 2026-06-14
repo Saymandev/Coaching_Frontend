@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from '@/components/ui/button';
 import { Camera, FileImage, Loader2, ScanLine, User, CheckCircle2, AlertCircle, UploadCloud, AlertTriangle, RefreshCcw } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import api from '@/lib/api-client';
 
@@ -548,9 +549,20 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                   <p className="text-xs text-muted-foreground font-medium mt-1">Detected Score: <span className="text-white font-bold">{scanResult.totalScore} / {scanResult.maxScore}</span></p>
                 </div>
                 
-                <div className="w-full sm:w-64">
+                <div className="w-full sm:w-[350px] flex gap-2">
+                  <Input 
+                    placeholder="Type Roll..." 
+                    className="bg-black border-white/10 w-28 h-10 text-xs"
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (val.length >= 3) {
+                        const found = students.find(s => s.regNo === val || s.omrRoll === val || s.sscRegistration === val);
+                        if (found) setSelectedStudent(found._id);
+                      }
+                    }}
+                  />
                   <Select value={selectedStudent} onValueChange={setSelectedStudent}>
-                    <SelectTrigger className="bg-black border-white/10 h-10">
+                    <SelectTrigger className="bg-black border-white/10 h-10 flex-1">
                       <SelectValue placeholder="Select Student..." />
                     </SelectTrigger>
                     <SelectContent className="bg-black border-white/10 max-h-60 overflow-y-auto custom-scrollbar">
@@ -563,7 +575,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                         <SelectItem key={s._id} value={s._id}>
                           <div className="flex items-center gap-2">
                             <User className="h-3 w-3 text-emerald-500" />
-                            <span className="text-xs font-bold">{s.user?.fullName || 'Unknown'} ({s.studentId || 'No Roll'})</span>
+                            <span className="text-xs font-bold">{s.user?.fullName || 'Unknown'} ({s.regNo || s.studentId})</span>
                           </div>
                         </SelectItem>
                       ))}
