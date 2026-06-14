@@ -495,8 +495,19 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                       onChange={(e) => {
                         const val = e.target.value;
                         if (val.length >= 3) {
-                          const found = students.find(s => s.regNo === val);
-                          if (found) setSelectedStudent(found._id);
+                          const found = students.find(s => 
+                            s.regNo === val || 
+                            s.omrRoll === val || 
+                            s.studentId === val || 
+                            s.sscRegistration === val
+                          );
+                          if (found) {
+                            setSelectedStudent(found._id);
+                          } else {
+                            setSelectedStudent('');
+                          }
+                        } else {
+                          setSelectedStudent('');
                         }
                       }}
                     />
@@ -509,7 +520,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                           <SelectItem key={s._id} value={s._id}>
                             <div className="flex items-center gap-2">
                               <User className="h-3 w-3 text-emerald-500" />
-                              <span className="text-xs font-bold">{s.user?.fullName || 'Unknown'} ({s.regNo})</span>
+                              <span className="text-xs font-bold">{s.user?.fullName || 'Unknown'} ({s.regNo || s.omrRoll || s.studentId})</span>
                             </div>
                           </SelectItem>
                         ))}
