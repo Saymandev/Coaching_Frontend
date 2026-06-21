@@ -50,15 +50,15 @@ export function CourseTable({
             placeholder="SCAN CURRICULUMS..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-white/5 rounded-xl border-white/10 focus-visible:border-brand-500/50 uppercase text-[10px] font-black tracking-widest"
+            className="pl-9 h-11 bg-muted/50 rounded-xl border-border focus-visible:border-brand-500/50 uppercase text-[10px] font-black tracking-widest"
           />
         </div>
       </div>
 
-      <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-x-auto no-scrollbar">
+      <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-x-auto no-scrollbar">
         <Table className="min-w-[600px] md:min-w-full">
           <TableHeader className="bg-black/40">
-            <TableRow className="border-white/5 hover:bg-transparent">
+            <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Framework Title</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Valuation</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Status</TableHead>
@@ -68,7 +68,7 @@ export function CourseTable({
           <TableBody>
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
-                <TableRow key={i} className="border-white/5">
+                <TableRow key={i} className="border-border/50">
                   <TableCell><Skeleton className="h-4 w-48" /></TableCell>
                   <TableCell className="hidden sm:table-cell"><Skeleton className="h-4 w-16" /></TableCell>
                   <TableCell className="hidden md:table-cell"><Skeleton className="h-4 w-16" /></TableCell>
@@ -85,10 +85,10 @@ export function CourseTable({
               </TableRow>
             ) : (
               filteredCourses.map((course) => (
-                <TableRow key={course._id} className="border-white/5 hover:bg-white/[0.02] transition-colors group">
+                <TableRow key={course._id} className="border-border/50 hover:bg-muted/50 transition-colors group">
                   <TableCell className="py-4 md:py-5">
                     <div className="flex items-center gap-4">
-                      <div className="h-10 w-16 md:h-12 md:w-20 rounded-lg overflow-hidden border border-white/5 bg-white/5 shrink-0 flex items-center justify-center">
+                      <div className="h-10 w-16 md:h-12 md:w-20 rounded-lg overflow-hidden border border-border/50 bg-muted/50 shrink-0 flex items-center justify-center">
                         {course.thumbnail ? (
                           <img src={course.thumbnail} alt={course.title} className="h-full w-full object-cover" />
                         ) : (
@@ -105,7 +105,7 @@ export function CourseTable({
                     <span className="font-mono text-[10px] md:text-sm tracking-tight text-brand-500 font-black">৳{course.price.toLocaleString()}</span>
                   </TableCell>
                   <TableCell className="hidden md:table-cell py-4 md:py-5">
-                    <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-wider border-white/10 px-1 py-0 ${
+                    <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-wider border-border px-1 py-0 ${
                       course.status === 'published' ? 'text-brand-400 bg-brand-400/10' : 
                       course.status === 'draft' ? 'text-amber-400 bg-amber-400/10' : 
                       'text-red-400 bg-red-400/10'
@@ -137,14 +137,14 @@ export function CourseTable({
                               <MoreVertical className="h-4 w-4" />
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="bg-black border-white/10 rounded-xl w-40">
-                            <DropdownMenuItem onClick={() => onEdit(course)} className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest focus:bg-white/5 cursor-pointer">
+                          <DropdownMenuContent align="end" className="bg-black border-border rounded-xl w-40">
+                            <DropdownMenuItem onClick={() => onEdit(course)} className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest focus:bg-muted/50 cursor-pointer">
                               <Edit2 className="h-4 w-4 text-brand-500" /> Edit Metadata
                             </DropdownMenuItem>
-                            <DropdownMenuItem onClick={() => onManageCurriculum(course)} className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest focus:bg-white/5 cursor-pointer">
+                            <DropdownMenuItem onClick={() => onManageCurriculum(course)} className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest focus:bg-muted/50 cursor-pointer">
                               <LibraryBig className="h-4 w-4 text-brand-500" /> Manage Syllabi
                             </DropdownMenuItem>
-                            <DropdownMenuItem asChild className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest focus:bg-white/5 cursor-pointer">
+                            <DropdownMenuItem asChild className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest focus:bg-muted/50 cursor-pointer">
                                <a href={`/courses/watch/${course._id}`} target="_blank"><Eye className="h-4 w-4 text-brand-500" /> Watch Mode</a>
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => onDelete(course._id)} className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest text-red-500 focus:bg-red-500/10 cursor-pointer">

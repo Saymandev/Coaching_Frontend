@@ -54,7 +54,7 @@ export function PendingRequests() {
                 size="icon"
                 onClick={() => handleHandshake({ id: request._id, action: 'rejected' })}
                 disabled={isHandling}
-                className="h-7 w-7 rounded-lg bg-white/5 hover:bg-red-500/10 text-muted-foreground hover:text-red-500 border border-white/10"
+                className="h-7 w-7 rounded-lg bg-muted/50 hover:bg-red-500/10 text-muted-foreground hover:text-red-500 border border-border"
               >
                 <X className="h-3.5 w-3.5" />
               </Button>

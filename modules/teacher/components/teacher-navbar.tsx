@@ -34,7 +34,7 @@ export function TeacherNavbar() {
   const { toggleSidebar } = useUIStore();
 
   return (
-    <nav className="h-20 border-b border-white/5 bg-black/40 backdrop-blur-3xl sticky top-0 z-40 px-4 md:px-8 flex items-center justify-between">
+    <nav className="h-20 border-b border-border/50 bg-black/40 backdrop-blur-3xl sticky top-0 z-40 px-4 md:px-8 flex items-center justify-between">
       {/* Context Branding */}
       <div className="flex items-center gap-4 md:gap-6">
          {/* Mobile Trigger */}
@@ -42,7 +42,7 @@ export function TeacherNavbar() {
            variant="ghost" 
            size="icon" 
            onClick={toggleSidebar}
-           className="h-10 w-10 rounded-xl hover:bg-white/5 lg:hidden shrink-0"
+           className="h-10 w-10 rounded-xl hover:bg-muted/50 lg:hidden shrink-0"
          >
             <Menu className="h-5 w-5" />
          </Button>
@@ -52,14 +52,14 @@ export function TeacherNavbar() {
             <h2 className="text-sm font-black uppercase italic tracking-tighter">Mentor <span className="text-muted-foreground opacity-50">Dashboard</span></h2>
          </div>
          
-         <div className="h-8 w-px bg-white/5 mx-2 hidden md:block" />
+         <div className="h-8 w-px bg-muted/50 mx-2 hidden md:block" />
          
          {/* Internal Search Hub */}
          <div className="relative group hidden lg:block">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <input 
               placeholder="SEARCH ACADEMY NODES..."
-              className="bg-white/5 border border-white/10 rounded-xl h-10 pl-12 pr-6 w-[300px] text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-brand-500/40 outline-none transition-all"
+              className="bg-muted/50 border border-border rounded-xl h-10 pl-12 pr-6 w-[300px] text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-brand-500/40 outline-none transition-all"
             />
          </div>
       </div>
@@ -79,8 +79,8 @@ export function TeacherNavbar() {
 
         {/* Identity Terminal */}
         <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center gap-3 p-1.5 pr-3 rounded-2xl hover:bg-white/5 border border-transparent hover:border-white/5 transition-all outline-none group">
-            <Avatar className="h-9 w-9 border border-white/10 ring-2 ring-brand-500/20 group-hover:ring-brand-500/40 transition-all">
+          <DropdownMenuTrigger className="flex items-center gap-3 p-1.5 pr-3 rounded-2xl hover:bg-muted/50 border border-transparent hover:border-border/50 transition-all outline-none group">
+            <Avatar className="h-9 w-9 border border-border ring-2 ring-brand-500/20 group-hover:ring-brand-500/40 transition-all">
               <AvatarImage src={user?.avatarUrl} />
               <AvatarFallback className="bg-brand-500/10 text-brand-500 font-black uppercase text-xs">
                 {user?.fullName?.charAt(0)}
@@ -92,21 +92,21 @@ export function TeacherNavbar() {
             </div>
             <ChevronDown className="h-3 w-3 text-muted-foreground" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 bg-[#0a0a0a] border-white/10 rounded-2xl p-2" align="end">
+          <DropdownMenuContent className="w-56 bg-card border-border rounded-2xl p-2" align="end">
             <Link href="/teacher/profile">
-              <DropdownMenuItem className="p-3 rounded-xl focus:bg-white/5 cursor-pointer">
+              <DropdownMenuItem className="p-3 rounded-xl focus:bg-muted/50 cursor-pointer">
                  <User className="mr-3 h-4 w-4" />
                  <span className="text-[10px] font-black uppercase tracking-widest">My Profile</span>
               </DropdownMenuItem>
             </Link>
-            <DropdownMenuItem className="p-3 rounded-xl focus:bg-white/5 cursor-pointer">
+            <DropdownMenuItem className="p-3 rounded-xl focus:bg-muted/50 cursor-pointer">
                <Settings className="mr-3 h-4 w-4" />
                <span className="text-[10px] font-black uppercase tracking-widest">Settings</span>
             </DropdownMenuItem>
             
             {user?.role === 'admin' && (
               <>
-                <DropdownMenuSeparator className="bg-white/5" />
+                <DropdownMenuSeparator className="bg-muted/50" />
                 <Link href="/admin">
                   <DropdownMenuItem className="p-3 rounded-xl focus:bg-brand-500/10 text-brand-500 cursor-pointer">
                      <ShieldCheck className="mr-3 h-4 w-4" />
@@ -116,7 +116,7 @@ export function TeacherNavbar() {
               </>
             )}
             
-            <DropdownMenuSeparator className="bg-white/5" />
+            <DropdownMenuSeparator className="bg-muted/50" />
             <DropdownMenuItem 
               onClick={logout}
               className="p-3 rounded-xl focus:bg-red-500/10 text-red-500 cursor-pointer"

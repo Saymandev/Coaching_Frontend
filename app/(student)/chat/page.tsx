@@ -74,7 +74,7 @@ export default function StudentChatPage() {
               </div>
               <div className="space-y-0.5 md:space-y-1">
                  <h3 className="text-xs md:text-lg font-black uppercase italic tracking-tighter text-red-500">Communications Lockdown</h3>
-                 <p className="text-[8px] md:text-[10px] font-bold text-white/40 md:text-white/60 uppercase tracking-[0.15em] md:tracking-[0.2em]">
+                 <p className="text-[8px] md:text-[10px] font-bold text-muted-foreground/50 md:text-muted-foreground uppercase tracking-[0.15em] md:tracking-[0.2em]">
                    Outgoing transmissions are currently suspended.
                  </p>
               </div>
@@ -83,10 +83,10 @@ export default function StudentChatPage() {
         </div>
       )}
 
-      <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-white/5 bg-black/20 backdrop-blur-3xl shadow-2xl">
+      <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-border/50 bg-black/20 backdrop-blur-3xl shadow-2xl">
         {/* Sidebar Sector */}
         <div className={cn(
-          "md:flex w-full md:w-80 border-r border-white/5",
+          "md:flex w-full md:w-80 border-r border-border/50",
           selectedId ? "hidden" : "flex"
         )}>
           <ChatSidebar 
@@ -104,7 +104,7 @@ export default function StudentChatPage() {
         )}>
           {selectedId && selectedConversation ? (
             <div className="flex-1 flex flex-col h-full relative">
-               <div className="md:hidden p-4 border-b border-white/5 flex items-center gap-3">
+               <div className="md:hidden p-4 border-b border-border/50 flex items-center gap-3">
                   <Button variant="ghost" size="icon" onClick={() => setSelectedId(null)} className="h-8 w-8 rounded-full">
                      <ChevronLeft className="h-4 w-4" />
                   </Button>
@@ -138,19 +138,19 @@ export default function StudentChatPage() {
 
               <div className="grid grid-cols-3 gap-8 pt-8 max-w-lg mx-auto">
                  <div className="flex flex-col items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/5">
+                    <div className="h-10 w-10 rounded-xl bg-muted/50 flex items-center justify-center border border-border/50">
                        <Activity className="h-4 w-4 text-brand-500/40" />
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Real-time Hook</span>
                  </div>
                  <div className="flex flex-col items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/5">
+                    <div className="h-10 w-10 rounded-xl bg-muted/50 flex items-center justify-center border border-border/50">
                        <Zap className="h-4 w-4 text-brand-500/40" />
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">100ms Latency</span>
                  </div>
                  <div className="flex flex-col items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/5">
+                    <div className="h-10 w-10 rounded-xl bg-muted/50 flex items-center justify-center border border-border/50">
                        <ShieldAlert className="h-4 w-4 text-brand-500/40" />
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Secure Tunnel</span>

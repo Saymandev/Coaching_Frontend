@@ -60,7 +60,7 @@ export default function TeacherCoursesPage() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Assigned <br/> <span className="text-blue-500 not-italic">Course Nodes</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Academic Roster <ChevronRight className="h-3 w-3" /> Mentor Verification
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function TeacherCoursesPage() {
             placeholder="PROBE CURRICULUM MATRIX..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 focus:border-blue-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+            className="w-full bg-muted/50 border border-border focus:border-blue-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
           />
         </div>
       </div>
@@ -79,17 +79,17 @@ export default function TeacherCoursesPage() {
       {/* Course Matrix */}
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-           {[1, 2, 3].map(i => <Skeleton key={i} className="h-[320px] rounded-[2.5rem] bg-white/5" />)}
+           {[1, 2, 3].map(i => <Skeleton key={i} className="h-[320px] rounded-[2.5rem] bg-muted/50" />)}
         </div>
       ) : filteredCourses?.length === 0 ? (
-        <div className="py-20 text-center border border-dashed border-white/10 rounded-[3rem]">
+        <div className="py-20 text-center border border-dashed border-border rounded-[3rem]">
            <Layout className="h-10 w-10 text-muted-foreground/20 mx-auto mb-4" />
            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No assigned curriculum nodes detected</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCourses?.map((course) => (
-            <Card key={course._id} className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] overflow-hidden group hover:border-blue-500/30 transition-all duration-500 shadow-2xl relative">
+            <Card key={course._id} className="bg-card border-border/50 rounded-[2.5rem] overflow-hidden group hover:border-blue-500/30 transition-all duration-500 shadow-2xl relative">
                <div className="aspect-video w-full relative overflow-hidden">
                   <img 
                     src={course.thumbnail || '/course-placeholder.jpg'} 
@@ -101,7 +101,7 @@ export default function TeacherCoursesPage() {
                      <div className="h-10 w-10 rounded-full bg-blue-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
                         <Play className="h-5 w-5 text-black fill-current" />
                      </div>
-                     <Badge className="bg-black/60 backdrop-blur-md text-[8px] font-black uppercase border-white/10">Mentor Review Mode</Badge>
+                     <Badge className="bg-black/60 backdrop-blur-md text-[8px] font-black uppercase border-border">Mentor Review Mode</Badge>
                   </div>
                </div>
 
@@ -116,7 +116,7 @@ export default function TeacherCoursesPage() {
                      </h3>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4 py-4 border-t border-b border-white/5">
+                  <div className="grid grid-cols-2 gap-4 py-4 border-t border-b border-border/50">
                      <div className="flex flex-col">
                         <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest mb-1">Content Depth</span>
                         <div className="flex items-center gap-2">
@@ -138,7 +138,7 @@ export default function TeacherCoursesPage() {
                   </div>
 
                   <Link href={`/teacher/courses/${course._id}`}>
-                    <Button className="w-full h-14 rounded-2xl bg-white/[0.03] hover:bg-blue-500 hover:text-black border border-white/10 group-hover:border-blue-500/40 text-[10px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
+                    <Button className="w-full h-14 rounded-2xl bg-white/[0.03] hover:bg-blue-500 hover:text-black border border-border group-hover:border-blue-500/40 text-[10px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
                        Enter Instruction Terminal <ArrowUpRight className="h-4 w-4" />
                     </Button>
                   </Link>

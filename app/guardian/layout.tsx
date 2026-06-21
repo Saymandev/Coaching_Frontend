@@ -31,7 +31,7 @@ export default function GuardianLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
-        <div className="min-h-screen bg-black text-white selection:bg-amber-500/30 font-sans">
+        <div className="min-h-screen bg-black text-foreground selection:bg-amber-500/30 font-sans">
           <GuardianSidebar />
           
           {/* Mobile Overlay for Sidebar */}
@@ -51,13 +51,13 @@ export default function GuardianLayout({
             )}
           >
             {/* Header placeholder - can add a specific GuardianNavbar later */}
-            <div className="h-20 border-b border-white/5 bg-black/50 backdrop-blur-xl flex items-center px-4 md:px-8 justify-between sticky top-0 z-40 gap-4">
+            <div className="h-20 border-b border-border/50 bg-black/50 backdrop-blur-xl flex items-center px-4 md:px-8 justify-between sticky top-0 z-40 gap-4">
                <div className="flex items-center gap-4">
                   <Button 
                     variant="ghost" 
                     size="icon" 
                     onClick={toggleSidebar}
-                    className="h-10 w-10 rounded-xl hover:bg-white/5 lg:hidden shrink-0"
+                    className="h-10 w-10 rounded-xl hover:bg-muted/50 lg:hidden shrink-0"
                   >
                      <Menu className="h-5 w-5" />
                   </Button>
@@ -69,7 +69,7 @@ export default function GuardianLayout({
                
                <div className="flex items-center gap-4">
                   <NotificationPanel />
-                  <div className="h-8 w-[1px] bg-white/10 mx-2 hidden sm:block" />
+                  <div className="h-8 w-[1px] bg-muted mx-2 hidden sm:block" />
                   <div className="flex flex-col items-end">
                      <span className="text-[10px] font-black uppercase tracking-widest truncate max-w-[120px]">{user?.fullName}</span>
                      <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest italic hidden xs:block">Institutional Guardian</span>

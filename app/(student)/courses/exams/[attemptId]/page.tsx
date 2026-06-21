@@ -240,16 +240,16 @@ export default function ExamCockpitPage() {
   if (isLoading) return (
      <div className="min-h-screen bg-black flex flex-col items-center justify-center space-y-4">
         <Binary className="h-12 w-12 text-red-500 animate-pulse" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Synchronizing War Room Matrix...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Synchronizing War Room Matrix...</p>
      </div>
   );
 
   if (!attempt || !attempt.exam) return (
     <div className="min-h-screen bg-black flex flex-col items-center justify-center space-y-4 text-center p-8">
         <ShieldAlert className="h-12 w-12 text-red-500" />
-        <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Signal Interrupted</h2>
-        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 max-w-xs">The evaluation node could not be retrieved from the central nexus. Verify your mission credentials.</p>
-        <Button onClick={() => router.push('/dashboard')} variant="outline" className="mt-4 border-white/10 text-white font-black uppercase tracking-widest text-[9px]">Return to Nexus</Button>
+        <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Signal Interrupted</h2>
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 max-w-xs">The evaluation node could not be retrieved from the central nexus. Verify your mission credentials.</p>
+        <Button onClick={() => router.push('/dashboard')} variant="outline" className="mt-4 border-border text-foreground font-black uppercase tracking-widest text-[9px]">Return to Nexus</Button>
     </div>
   );
 
@@ -271,14 +271,14 @@ export default function ExamCockpitPage() {
             <ShieldAlert className="h-10 w-10 text-red-500" />
           </div>
           <div className="space-y-3">
-            <h2 className="text-3xl font-black uppercase italic tracking-tighter text-white">Examination Protocol</h2>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 leading-relaxed">
+            <h2 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Examination Protocol</h2>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 leading-relaxed">
               This exam requires fullscreen mode for integrity monitoring.<br/>
               Copy, paste, and keyboard shortcuts will be disabled.<br/>
               Tab switching will trigger violation warnings.
             </p>
           </div>
-          <div className="space-y-3 text-left bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+          <div className="space-y-3 text-left bg-white/[0.03] border border-border rounded-2xl p-6">
             <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-red-400">
               <span className="w-2 h-2 rounded-full bg-red-500"></span> Fullscreen Mode Required
             </div>
@@ -309,7 +309,7 @@ export default function ExamCockpitPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-red-500/30 overflow-hidden flex flex-col font-sans select-none" style={{ userSelect: 'none', WebkitUserSelect: 'none' }}>
+    <div className="min-h-screen bg-black text-foreground selection:bg-red-500/30 overflow-hidden flex flex-col font-sans select-none" style={{ userSelect: 'none', WebkitUserSelect: 'none' }}>
       
       {/* Violation Warning Modal */}
       <AnimatePresence>
@@ -323,13 +323,13 @@ export default function ExamCockpitPage() {
             <motion.div 
               initial={{ scale: 0.8, y: 20 }}
               animate={{ scale: 1, y: 0 }}
-              className="max-w-md w-full p-10 rounded-[3rem] border-2 border-red-500/50 bg-[#0a0a0a] shadow-[0_0_60px_rgba(220,38,38,0.3)] text-center space-y-6"
+              className="max-w-md w-full p-10 rounded-[3rem] border-2 border-red-500/50 bg-card shadow-[0_0_60px_rgba(220,38,38,0.3)] text-center space-y-6"
             >
               <div className="h-16 w-16 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto">
                 <ShieldAlert className="h-8 w-8 text-red-500 animate-pulse" />
               </div>
               <h2 className="text-3xl font-black uppercase italic tracking-tighter text-red-500">Security Alert</h2>
-              <p className="text-sm font-bold text-white/60 leading-relaxed">
+              <p className="text-sm font-bold text-muted-foreground leading-relaxed">
                 Unauthorized tab switch or screen exit detected. This incident has been reported. 
                 Your exam will be <span className="text-red-500 font-black">automatically submitted</span> after {MAX_VIOLATIONS} violations.
               </p>
@@ -337,7 +337,7 @@ export default function ExamCockpitPage() {
                 <span className="text-[10px] font-black uppercase tracking-widest text-red-500/60">Violations:</span>
                 <div className="flex gap-1.5">
                   {Array.from({ length: MAX_VIOLATIONS }).map((_, i) => (
-                    <div key={i} className={`h-3 w-8 rounded-full transition-all ${i < violationCount ? 'bg-red-500 shadow-[0_0_10px_rgba(220,38,38,0.5)]' : 'bg-white/10'}`} />
+                    <div key={i} className={`h-3 w-8 rounded-full transition-all ${i < violationCount ? 'bg-red-500 shadow-[0_0_10px_rgba(220,38,38,0.5)]' : 'bg-muted'}`} />
                   ))}
                 </div>
                 <span className="text-xs font-black text-red-500">{violationCount}/{MAX_VIOLATIONS}</span>
@@ -354,7 +354,7 @@ export default function ExamCockpitPage() {
       </AnimatePresence>
 
       {/* 1. Tactical HUD (Top Bar) */}
-      <header className="h-20 border-b border-white/5 bg-black/40 backdrop-blur-xl px-8 flex items-center justify-between sticky top-0 z-50">
+      <header className="h-20 border-b border-border/50 bg-black/40 backdrop-blur-xl px-8 flex items-center justify-between sticky top-0 z-50">
           <div className="flex items-center gap-2 md:gap-6 min-w-0">
              <div className="flex items-center gap-2 md:gap-3">
                 <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
@@ -380,7 +380,7 @@ export default function ExamCockpitPage() {
                 <span className="hidden xs:block text-[7px] md:text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-0.5 md:mb-1">Time Remaining</span>
                 <div className={cn(
                   "flex items-center gap-1.5 md:gap-3 px-2 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl border transition-all",
-                  (timeLeft !== null && timeLeft < 300 && timeLeft > 0) ? "bg-red-500/10 border-red-500/40 text-red-500 animate-pulse" : "bg-white/5 border-white/10 text-white"
+                  (timeLeft !== null && timeLeft < 300 && timeLeft > 0) ? "bg-red-500/10 border-red-500/40 text-red-500 animate-pulse" : "bg-muted/50 border-border text-foreground"
                 )}>
                    <Timer className="h-3 w-3 md:h-4 md:w-4" />
                    <span className="text-sm md:text-xl font-black tabular-nums tracking-tighter">{formatTime(timeLeft || 0)}</span>
@@ -402,14 +402,14 @@ export default function ExamCockpitPage() {
          {attempt.exam.examMode === 'pdf_omr' ? (
             <>
                {/* Mobile Tab Switcher — only visible on small screens */}
-               <div className="md:hidden flex border-b border-white/5 bg-[#050505] shrink-0">
+               <div className="md:hidden flex border-b border-border/50 bg-[#050505] shrink-0">
                   <button
                      onClick={() => setMobileOmrTab('omr')}
                      className={cn(
                         "flex-1 py-3 text-[9px] font-black uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-2",
                         mobileOmrTab === 'omr'
                            ? "text-red-500 border-b-2 border-red-500 bg-red-500/5"
-                           : "text-white/40 border-b-2 border-transparent"
+                           : "text-muted-foreground/50 border-b-2 border-transparent"
                      )}
                   >
                      <Binary className="h-3 w-3" /> OMR Sheet
@@ -420,7 +420,7 @@ export default function ExamCockpitPage() {
                         "flex-1 py-3 text-[9px] font-black uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-2",
                         mobileOmrTab === 'pdf'
                            ? "text-red-500 border-b-2 border-red-500 bg-red-500/5"
-                           : "text-white/40 border-b-2 border-transparent"
+                           : "text-muted-foreground/50 border-b-2 border-transparent"
                      )}
                   >
                      <Target className="h-3 w-3" /> Question Paper
@@ -429,7 +429,7 @@ export default function ExamCockpitPage() {
 
                {/* PDF Viewer — always visible on desktop, toggle on mobile */}
                <div className={cn(
-                  "flex-1 overflow-y-auto relative border-r border-white/5 bg-white/5 flex flex-col custom-scrollbar",
+                  "flex-1 overflow-y-auto relative border-r border-border/50 bg-muted/50 flex flex-col custom-scrollbar",
                   mobileOmrTab !== 'pdf' ? "hidden md:flex" : "flex"
                )}>
                   {attempt.exam.pdfUrl ? (
@@ -451,21 +451,21 @@ export default function ExamCockpitPage() {
                      <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 md:gap-3">
                            <Binary className="h-3.5 w-3.5 md:h-4 md:w-4 text-red-500" />
-                           <h3 className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white/60">Digital OMR Matrix</h3>
+                           <h3 className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-muted-foreground">Digital OMR Matrix</h3>
                         </div>
-                        <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white/40">{Math.round(progress)}%</span>
+                        <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-muted-foreground/50">{Math.round(progress)}%</span>
                      </div>
 
                      {/* Progress bar for mobile */}
-                     <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden md:hidden">
+                     <div className="h-1 w-full bg-muted/50 rounded-full overflow-hidden md:hidden">
                         <div className="h-full bg-gradient-to-r from-red-600 to-red-400 transition-all duration-500" style={{ width: `${progress}%` }} />
                      </div>
 
                      <div className="space-y-2 md:space-y-4">
                         {attempt.exam.questions.map((q: any, idx: number) => (
-                           <div key={q._id} className={cn("p-2.5 md:p-4 rounded-xl md:rounded-2xl border transition-all", answers[q._id] ? "border-red-500/30 bg-red-500/5 shadow-[0_0_20px_rgba(220,38,38,0.05)]" : "border-white/5 bg-white/[0.02]")}>
+                           <div key={q._id} className={cn("p-2.5 md:p-4 rounded-xl md:rounded-2xl border transition-all", answers[q._id] ? "border-red-500/30 bg-red-500/5 shadow-[0_0_20px_rgba(220,38,38,0.05)]" : "border-border/50 bg-muted/50")}>
                               <div className="flex items-center justify-between gap-2 md:gap-4">
-                                 <span className="w-5 md:w-6 text-left text-[10px] md:text-[11px] font-black text-white/40 tracking-wider">{String(idx + 1).padStart(2, '0')}.</span>
+                                 <span className="w-5 md:w-6 text-left text-[10px] md:text-[11px] font-black text-muted-foreground/50 tracking-wider">{String(idx + 1).padStart(2, '0')}.</span>
                                  <div className="flex gap-2 md:gap-3">
                                     {q.options?.length > 0 ? q.options.map((option: string, optIdx: number) => {
                                        const label = String.fromCharCode(65 + optIdx);
@@ -477,7 +477,7 @@ export default function ExamCockpitPage() {
                                              onClick={() => handleSelectAnswer(q._id, actualOptionValue)}
                                              className={cn(
                                                 "h-9 w-9 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[11px] md:text-xs transition-all active:scale-95",
-                                                isSelected ? "bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)] scale-110" : "border-white/10 text-white/20 hover:border-white/30 hover:bg-white/5"
+                                                isSelected ? "bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)] scale-110" : "border-border text-white/20 hover:border-white/30 hover:bg-muted/50"
                                              )}
                                           >
                                              {label}
@@ -489,7 +489,7 @@ export default function ExamCockpitPage() {
                                           value={answers[q._id] || ''}
                                           onChange={(e) => handleSelectAnswer(q._id, e.target.value)}
                                           placeholder="Type answer..."
-                                          className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                          className="flex-1 bg-muted/50 border border-border rounded-lg px-3 py-2 text-xs text-foreground"
                                        />
                                     )}
                                  </div>
@@ -497,7 +497,7 @@ export default function ExamCockpitPage() {
                                     variant="ghost" 
                                     size="icon" 
                                     onClick={() => toggleFlag(q._id)}
-                                    className={cn("h-7 w-7 md:h-8 md:w-8 rounded-lg", flaggedQuestions.includes(q._id) ? "text-orange-500 bg-orange-500/10" : "text-white/20 hover:text-white")}
+                                    className={cn("h-7 w-7 md:h-8 md:w-8 rounded-lg", flaggedQuestions.includes(q._id) ? "text-orange-500 bg-orange-500/10" : "text-white/20 hover:text-foreground")}
                                  >
                                     <Flag className={cn("h-3 w-3", flaggedQuestions.includes(q._id) && "fill-current")} />
                                  </Button>
@@ -512,7 +512,7 @@ export default function ExamCockpitPage() {
                      <div className="md:hidden sticky bottom-0 pt-3 pb-1 bg-gradient-to-t from-[#050505] via-[#050505] to-transparent">
                         <button
                            onClick={() => setMobileOmrTab('pdf')}
-                           className="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-[9px] font-black uppercase tracking-[0.2em] text-white/60 flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
+                           className="w-full py-3 rounded-xl bg-muted/50 border border-border text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
                         >
                            <Target className="h-3.5 w-3.5" /> View Question Paper
                         </button>
@@ -528,10 +528,10 @@ export default function ExamCockpitPage() {
                {/* Progress Module */}
                <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-white/40">Engagement Matrix: Question {currentQuestionIndex + 1}/{attempt.exam.questions.length}</span>
-                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-white/40">{Math.round(progress)}% Optimized</span>
+                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Engagement Matrix: Question {currentQuestionIndex + 1}/{attempt.exam.questions.length}</span>
+                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">{Math.round(progress)}% Optimized</span>
                   </div>
-                  <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                  <div className="h-1.5 w-full bg-muted/50 rounded-full overflow-hidden">
                      <motion.div 
                         initial={{ width: 0 }}
                         animate={{ width: `${progress}%` }}
@@ -551,17 +551,17 @@ export default function ExamCockpitPage() {
                   >
                       <div className="space-y-4">
                          <div className="flex items-center gap-4">
-                            <div className="h-7 w-7 md:h-8 md:w-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[9px] md:text-[10px] font-black text-white/40">
+                            <div className="h-7 w-7 md:h-8 md:w-8 rounded-lg bg-muted/50 border border-border flex items-center justify-center text-[9px] md:text-[10px] font-black text-muted-foreground/50">
                                Q{currentQuestionIndex + 1}
                             </div>
                             <Badge className="bg-red-500/10 text-red-500 text-[7px] md:text-[8px] font-black uppercase tracking-widest border-none">
                                {currentQuestion?.marks} Marks Point
                             </Badge>
                          </div>
-                         <h2 className="text-lg xs:text-xl md:text-2xl font-black tracking-tight text-white leading-relaxed underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
+                         <h2 className="text-lg xs:text-xl md:text-2xl font-black tracking-tight text-foreground leading-relaxed underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
                             <MathRenderer content={currentQuestion?.questionText || ''} />
                             {currentQuestion?.questionImageUrl && (
-                              <div className="mt-4 border border-white/10 rounded-xl overflow-hidden bg-black/50 p-2">
+                              <div className="mt-4 border border-border rounded-xl overflow-hidden bg-black/50 p-2">
                                 <img 
                                   src={currentQuestion.questionImageUrl} 
                                   alt="Question Illustration" 
@@ -582,7 +582,7 @@ export default function ExamCockpitPage() {
                               "group relative p-6 rounded-[2rem] border transition-all cursor-pointer overflow-hidden",
                               answers[currentQuestion._id] === option
                                 ? "bg-red-600/10 border-red-600/50 shadow-2xl shadow-red-600/10" 
-                                : "bg-white/5 border-white/5 hover:bg-white/[0.08] hover:border-white/10"
+                                : "bg-muted/50 border-border/50 hover:bg-white/[0.08] hover:border-border"
                             )}
                           >
                              <div className="flex items-center gap-4 md:gap-6 relative z-10">
@@ -590,13 +590,13 @@ export default function ExamCockpitPage() {
                                    "h-8 w-8 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[10px] md:text-xs transition-all shrink-0",
                                    answers[currentQuestion._id] === option 
                                      ? "bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)]" 
-                                     : "border-white/10 text-white/20 group-hover:border-white/30"
+                                     : "border-border text-white/20 group-hover:border-white/30"
                                 )}>
                                    {String.fromCharCode(65 + idx)}
                                 </div>
                                 <span className={cn(
                                    "text-sm md:text-base font-semibold transition-all leading-relaxed",
-                                   answers[currentQuestion._id] === option ? "text-white" : "text-white/60 group-hover:text-white/80"
+                                   answers[currentQuestion._id] === option ? "text-foreground" : "text-muted-foreground group-hover:text-foreground/80"
                                 )}>
                                     <MathRenderer content={option} />
                                 </span>
@@ -617,7 +617,7 @@ export default function ExamCockpitPage() {
                                  value={answers[currentQuestion._id] || ''}
                                  onChange={(e) => handleSelectAnswer(currentQuestion._id, e.target.value)}
                                  placeholder="Initialize intellectual response..."
-                                 className="w-full min-h-[300px] bg-white/[0.02] border border-white/5 rounded-[2.5rem] p-8 text-white font-bold text-sm tracking-wide focus:outline-none focus:border-red-500/40 focus:bg-white/[0.04] transition-all custom-scrollbar placeholder:text-white/10"
+                                 className="w-full min-h-[300px] bg-muted/50 border border-border/50 rounded-[2.5rem] p-8 text-foreground font-bold text-sm tracking-wide focus:outline-none focus:border-red-500/40 focus:bg-white/[0.04] transition-all custom-scrollbar placeholder:text-white/10"
                               />
                               <div className="flex items-center gap-3 px-4">
                                  <Terminal className="h-3 w-3 text-red-500/40" />
@@ -630,12 +630,12 @@ export default function ExamCockpitPage() {
                </AnimatePresence>
 
                {/* Navigation Actions */}
-               <div className="flex items-center justify-between pt-8 md:pt-12 border-t border-white/5">
+               <div className="flex items-center justify-between pt-8 md:pt-12 border-t border-border/50">
                   <Button 
                      variant="ghost" 
                      onClick={() => setCurrentQuestionIndex(prev => Math.max(0, prev - 1))}
                      disabled={currentQuestionIndex === 0}
-                     className="h-12 md:h-14 px-4 md:px-8 rounded-xl md:rounded-2xl text-white/40 hover:text-white font-black uppercase tracking-widest text-[8px] md:text-[10px]"
+                     className="h-12 md:h-14 px-4 md:px-8 rounded-xl md:rounded-2xl text-muted-foreground/50 hover:text-foreground font-black uppercase tracking-widest text-[8px] md:text-[10px]"
                   >
                      <ChevronLeft className="mr-1 md:mr-2 h-3 w-3 md:h-4 md:w-4" /> <span className="hidden xs:inline">Back</span>
                   </Button>
@@ -645,8 +645,8 @@ export default function ExamCockpitPage() {
                         variant="outline" 
                         onClick={() => toggleFlag(currentQuestion?._id)}
                         className={cn(
-                           "h-12 w-12 md:h-14 md:w-14 rounded-xl md:rounded-2xl border-white/10 transition-all",
-                           currentQuestion && flaggedQuestions.includes(currentQuestion._id) ? "bg-orange-500/20 border-orange-500/50 text-orange-500 shadow-xl shadow-orange-500/10" : "bg-white/5 text-white/40 hover:text-white"
+                           "h-12 w-12 md:h-14 md:w-14 rounded-xl md:rounded-2xl border-border transition-all",
+                           currentQuestion && flaggedQuestions.includes(currentQuestion._id) ? "bg-orange-500/20 border-orange-500/50 text-orange-500 shadow-xl shadow-orange-500/10" : "bg-muted/50 text-muted-foreground/50 hover:text-foreground"
                         )}
                      >
                         <Flag className={cn("h-4 w-4 md:h-5 md:w-5", currentQuestion && flaggedQuestions.includes(currentQuestion._id) && "fill-current")} />
@@ -664,11 +664,11 @@ export default function ExamCockpitPage() {
          </div>
 
          {/* Right Side: Neural Minimap (Hidden on Mobile, Sticky on Desktop) */}
-         <aside className="hidden lg:flex w-96 border-l border-white/5 bg-[#050505] p-8 flex-col gap-8">
+         <aside className="hidden lg:flex w-96 border-l border-border/50 bg-[#050505] p-8 flex-col gap-8">
             <div className="space-y-6">
                <div className="flex items-center gap-3">
                   <Zap className="h-4 w-4 text-red-500" />
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/60">Neural Minimap</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Neural Minimap</h3>
                </div>
 
                <div className="grid grid-cols-5 gap-3">
@@ -678,14 +678,14 @@ export default function ExamCockpitPage() {
                       onClick={() => setCurrentQuestionIndex(idx)}
                       className={cn(
                         "h-12 w-full rounded-xl border flex items-center justify-center cursor-pointer transition-all relative overflow-hidden",
-                        currentQuestionIndex === idx ? "border-red-500 shadow-[0_0_15px_rgba(220,38,38,0.2)]" : "border-white/5",
-                        answers[q._id] ? "bg-red-500/10" : "bg-white/[0.02]",
+                        currentQuestionIndex === idx ? "border-red-500 shadow-[0_0_15px_rgba(220,38,38,0.2)]" : "border-border/50",
+                        answers[q._id] ? "bg-red-500/10" : "bg-muted/50",
                         flaggedQuestions.includes(q._id) && "border-orange-500/50 bg-orange-500/10"
                       )}
                     >
                        <span className={cn(
                           "text-[9px] font-black uppercase tracking-widest",
-                          currentQuestionIndex === idx ? "text-red-500" : (answers[q._id] ? "text-white/60" : "text-white/20")
+                          currentQuestionIndex === idx ? "text-red-500" : (answers[q._id] ? "text-muted-foreground" : "text-white/20")
                        )}>
                           {String(idx + 1).padStart(2, '0')}
                        </span>
@@ -701,25 +701,25 @@ export default function ExamCockpitPage() {
             </div>
 
             <div className="mt-auto space-y-4">
-               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 space-y-4">
+               <div className="p-6 rounded-2xl bg-muted/50 border border-border/50 space-y-4">
                   <div className="flex items-center gap-2">
                      <ShieldAlert className="h-4 w-4 text-red-500" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-white/60">Integrity Metrics</span>
+                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Integrity Metrics</span>
                   </div>
                   <div className="flex items-center justify-between">
                      <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground">Violations</span>
                      <span className="text-[10px] font-black text-red-500">{violationCount}/3</span>
                   </div>
-                  <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                  <div className="h-1 w-full bg-muted/50 rounded-full overflow-hidden">
                      <div className="h-full bg-red-500 transition-all duration-500" style={{ width: `${(violationCount / 3) * 100}%` }} />
                   </div>
                </div>
 
-               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center gap-4">
+               <div className="p-6 rounded-2xl bg-muted/50 border border-border/50 flex items-center gap-4">
                   <Activity className="h-5 w-5 text-blue-500" />
                   <div>
                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground block">Tactical Status</span>
-                     <span className="text-[10px] font-black uppercase tracking-widest text-white">Nominal Operations</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-foreground">Nominal Operations</span>
                   </div>
                </div>
             </div>

@@ -14,7 +14,7 @@ interface NexusResumeEngineProps {
 export function NexusResumeEngine({ enrollments, isLoading }: NexusResumeEngineProps) {
   if (isLoading) {
     return (
-      <div className="h-64 w-full bg-white/[0.02] border border-white/5 rounded-[3rem] animate-pulse" />
+      <div className="h-64 w-full bg-muted/50 border border-border/50 rounded-[3rem] animate-pulse" />
     );
   }
 
@@ -28,7 +28,7 @@ export function NexusResumeEngine({ enrollments, isLoading }: NexusResumeEngineP
       <motion.div 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="p-12 rounded-[3rem] border border-dashed border-white/10 bg-white/[0.01] flex flex-col items-center justify-center gap-6 text-center group"
+        className="p-12 rounded-[3rem] border border-dashed border-border bg-muted/30 flex flex-col items-center justify-center gap-6 text-center group"
       >
          <div className="relative">
             <div className="absolute inset-0 bg-brand-500/10 blur-3xl rounded-full" />
@@ -41,7 +41,7 @@ export function NexusResumeEngine({ enrollments, isLoading }: NexusResumeEngineP
             </p>
          </div>
          <Link href="/courses">
-            <Button variant="outline" className="h-11 px-8 rounded-xl border-white/5 bg-white/5 hover:bg-brand-500 hover:text-black hover:border-none transition-all text-[10px] font-black uppercase tracking-widest gap-2">
+            <Button variant="outline" className="h-11 px-8 rounded-xl border-border/50 bg-muted/50 hover:bg-brand-500 hover:text-black hover:border-none transition-all text-[10px] font-black uppercase tracking-widest gap-2">
                Access Study Matrix <BookOpen className="h-3.5 w-3.5" />
             </Button>
          </Link>
@@ -56,7 +56,7 @@ export function NexusResumeEngine({ enrollments, isLoading }: NexusResumeEngineP
      <motion.div 
        initial={{ opacity: 0, y: 20 }}
        animate={{ opacity: 1, y: 0 }}
-       className="relative group overflow-hidden rounded-[3rem] border border-white/5 bg-[#0a0a0a] p-6 md:p-8 lg:p-12 shadow-2xl shadow-brand-500/5 transition-all hover:border-brand-500/20"
+       className="relative group overflow-hidden rounded-[3rem] border border-border/50 bg-card p-6 md:p-8 lg:p-12 shadow-2xl shadow-brand-500/5 transition-all hover:border-brand-500/20"
      >
        <div className="absolute top-0 right-0 p-8 md:p-12 -m-4 bg-brand-500/5 blur-[100px] rounded-full opacity-50 group-hover:scale-150 transition-transform duration-700" />
 
@@ -79,12 +79,12 @@ export function NexusResumeEngine({ enrollments, isLoading }: NexusResumeEngineP
            <div className="space-y-3">
               <div className="flex items-center justify-center lg:justify-start gap-3">
                  <span className="text-base font-black tracking-tight text-white/90 uppercase">{course?.title}</span>
-                 <span className="h-1 w-1 rounded-full bg-white/20" />
+                 <span className="h-1 w-1 rounded-full bg-accent" />
                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/60">{lastActive.batch?.name || 'N/A'}</span>
               </div>
               <div className="flex items-center gap-6">
                  <div className="flex-1">
-                    <Progress value={progress} className="h-1.5 bg-white/5" />
+                    <Progress value={progress} className="h-1.5 bg-muted/50" />
                  </div>
                  <span className="text-[10px] font-black tracking-[0.2em] text-muted-foreground/40 whitespace-nowrap">{progress}% COMPLETE</span>
               </div>

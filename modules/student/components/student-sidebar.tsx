@@ -80,7 +80,7 @@ export const StudentSidebar = () => {
           : 0 
       }}
       className={cn(
-        "fixed left-0 top-0 h-screen bg-[#050505] border-r border-white/5 z-50 flex flex-col transition-all duration-500 ease-in-out shadow-[10px_0_30px_rgba(0,0,0,0.5)]",
+        "fixed left-0 top-0 h-screen bg-[#050505] border-r border-border/50 z-50 flex flex-col transition-all duration-500 ease-in-out shadow-[10px_0_30px_rgba(0,0,0,0.5)]",
         !isSidebarOpen && "items-center",
         "lg:translate-x-0",
         !isSidebarOpen ? "-translate-x-full lg:translate-x-0" : "translate-x-0"
@@ -114,7 +114,7 @@ export const StudentSidebar = () => {
           variant="ghost"
           size="icon"
           onClick={toggleSidebar}
-          className="h-8 w-8 hover:bg-white/5 border border-white/5 rounded-lg"
+          className="h-8 w-8 hover:bg-muted/50 border border-border/50 rounded-lg"
         >
           <ChevronLeft className={cn("h-4 w-4 transition-transform duration-500", !isSidebarOpen && "rotate-180")} />
         </Button>
@@ -129,14 +129,14 @@ export const StudentSidebar = () => {
             exit={{ opacity: 0, y: -10 }}
             className="px-6 mb-8"
           >
-            <div className="p-5 rounded-3xl bg-white/[0.03] border border-white/5 relative group overflow-hidden">
+            <div className="p-5 rounded-3xl bg-white/[0.03] border border-border/50 relative group overflow-hidden">
                <div className="absolute top-0 right-0 p-8 -m-4 bg-brand-500/5 blur-2xl rounded-full group-hover:scale-150 transition-all duration-700" />
                
                <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
                      <div className="flex flex-col">
                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mb-1">Intelligence</span>
-                        <span className="text-xl font-black italic text-white tracking-tighter">Level {currentLevel}</span>
+                        <span className="text-xl font-black italic text-foreground tracking-tighter">Level {currentLevel}</span>
                      </div>
                      <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
                         <Zap className="h-5 w-5 text-brand-500" />
@@ -148,7 +148,7 @@ export const StudentSidebar = () => {
                         <span className="text-muted-foreground/30">Cognitive XP</span>
                         <span className="text-brand-500">{currentXP} / {xpThreshold}</span>
                      </div>
-                     <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                     <div className="h-1 w-full bg-muted/50 rounded-full overflow-hidden">
                         <motion.div 
                           initial={{ width: 0 }}
                           animate={{ width: `${xpProgress}%` }}
@@ -187,7 +187,7 @@ export const StudentSidebar = () => {
       </div>
 
       {/* Footer Connectivity */}
-      <div className="p-4 border-t border-white/5 bg-white/[0.01]">
+      <div className="p-4 border-t border-border/50 bg-muted/30">
         <div className={cn("flex flex-col gap-2", !isSidebarOpen && "items-center")}>
           <Button 
             variant="ghost" 
@@ -205,7 +205,7 @@ export const StudentSidebar = () => {
           </Button>
 
           {isSidebarOpen && (
-             <div className="px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/5 mt-2">
+             <div className="px-4 py-3 rounded-2xl bg-muted/50 border border-border/50 mt-2">
                 <div className="flex items-center gap-2 mb-1">
                    <Zap className="h-3 w-3 text-brand-500 animate-pulse" />
                    <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/60">System Operational</span>
@@ -227,7 +227,7 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
         "flex items-center gap-4 px-4 h-11 rounded-[1.2rem] transition-all group relative overflow-hidden",
         isActive 
           ? "bg-brand-500 text-black font-bold shadow-[0_10px_20px_rgba(16,185,129,0.2)]" 
-          : "text-muted-foreground hover:bg-white/[0.03] hover:text-white",
+          : "text-muted-foreground hover:bg-white/[0.03] hover:text-foreground",
         !isOpen && "justify-center px-0 h-12 w-12"
       )}
     >
@@ -248,9 +248,9 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
 
       {/* Tooltip for collapsed state */}
       {!isOpen && (
-        <div className="absolute left-16 bg-black border border-white/10 px-3 py-2 rounded-xl text-[9px] uppercase font-black tracking-[0.2em] opacity-0 pointer-events-none group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50 whitespace-nowrap shadow-2xl">
+        <div className="absolute left-16 bg-black border border-border px-3 py-2 rounded-xl text-[9px] uppercase font-black tracking-[0.2em] opacity-0 pointer-events-none group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50 whitespace-nowrap shadow-2xl">
           {item.name}
-          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-black border-l border-b border-white/10 rotate-45" />
+          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-black border-l border-b border-border rotate-45" />
         </div>
       )}
     </Link>

@@ -40,15 +40,15 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
             placeholder="SCAN COHORTS..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-white/5 rounded-xl border-white/10 focus-visible:border-brand-500/50 uppercase text-[10px] font-black tracking-widest"
+            className="pl-9 h-11 bg-muted/50 rounded-xl border-border focus-visible:border-brand-500/50 uppercase text-[10px] font-black tracking-widest"
           />
         </div>
       </div>
 
-      <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-x-auto no-scrollbar">
+      <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-x-auto no-scrollbar">
         <Table className="min-w-[800px] md:min-w-full">
           <TableHeader className="bg-black/40">
-            <TableRow className="border-white/5 hover:bg-transparent">
+            <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Cohort Node</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Curriculum</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Instructor</TableHead>
@@ -60,7 +60,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
           <TableBody>
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
-                <TableRow key={i} className="border-white/5">
+                <TableRow key={i} className="border-border/50">
                   <TableCell><Skeleton className="h-4 w-32" /></TableCell>
                   <TableCell className="hidden sm:table-cell"><Skeleton className="h-4 w-32" /></TableCell>
                   <TableCell className="hidden md:table-cell"><Skeleton className="h-4 w-24" /></TableCell>
@@ -79,7 +79,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
               </TableRow>
             ) : (
               filteredBatches.map((batch) => (
-                <TableRow key={batch._id} className="border-white/5 hover:bg-white/[0.02] transition-colors group">
+                <TableRow key={batch._id} className="border-border/50 hover:bg-muted/50 transition-colors group">
                   <TableCell className="py-4 md:py-5">
                     <div className="flex flex-col">
                       <span className="font-black uppercase tracking-tight text-[11px] md:text-sm truncate">{batch.name}</span>
@@ -96,7 +96,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
                     <span className="font-mono text-[10px] md:text-xs font-black">{batch.maxStudents}</span>
                   </TableCell>
                   <TableCell className="hidden sm:table-cell py-4 md:py-5">
-                    <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-wider border-white/10 px-1 py-0 ${
+                    <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-wider border-border px-1 py-0 ${
                       batch.status === 'ongoing' ? 'text-brand-400 bg-brand-400/10' : 
                       batch.status === 'completed' ? 'text-blue-400 bg-blue-400/10' : 
                       'text-amber-400 bg-amber-400/10'

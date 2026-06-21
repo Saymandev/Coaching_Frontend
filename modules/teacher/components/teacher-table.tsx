@@ -41,10 +41,10 @@ interface TeacherTableProps {
 export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleChat, isDeletingId }: TeacherTableProps) {
   return (
     <div className="space-y-4">
-      <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-x-auto no-scrollbar">
+      <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-x-auto no-scrollbar">
         <Table className="min-w-[600px] md:min-w-full">
           <TableHeader className="bg-black/40">
-            <TableRow className="border-white/5 hover:bg-transparent">
+            <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Educator</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Protocol</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Specialization</TableHead>
@@ -56,7 +56,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
             {isLoading ? (
               // Loading State
               Array.from({ length: 5 }).map((_, i) => (
-                <TableRow key={i} className="border-white/5">
+                <TableRow key={i} className="border-border/50">
                   <TableCell><Skeleton className="h-4 w-32" /></TableCell>
                   <TableCell className="hidden sm:table-cell"><Skeleton className="h-4 w-24" /></TableCell>
                   <TableCell className="hidden md:table-cell"><Skeleton className="h-4 w-20" /></TableCell>
@@ -76,14 +76,14 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
             ) : (
               // Data Injection
               teachers.map((teacher) => (
-                <TableRow key={teacher._id} className="border-white/5 hover:bg-white/[0.02] transition-colors group">
+                <TableRow key={teacher._id} className="border-border/50 hover:bg-muted/50 transition-colors group">
                   <TableCell className="py-4 md:py-5">
                     <div className="flex items-center gap-4">
-                      <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl overflow-hidden border border-white/10 shrink-0">
+                      <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl overflow-hidden border border-border shrink-0">
                         {teacher.user?.avatarUrl ? (
                           <img src={teacher.user.avatarUrl} alt="" className="h-full w-full object-cover" />
                         ) : (
-                          <div className="h-full w-full bg-white/5 flex items-center justify-center text-white/20 font-black text-[10px]">
+                          <div className="h-full w-full bg-muted/50 flex items-center justify-center text-white/20 font-black text-[10px]">
                             {teacher.user.fullName.charAt(0)}
                           </div>
                         )}
@@ -115,7 +115,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
                     </div>
                   </TableCell>
                   <TableCell className="hidden xs:table-cell py-4 md:py-5">
-                    <Badge variant="outline" className={`text-[8px] uppercase tracking-wider border-white/10 px-1 py-0 ${teacher.user.isActive ? 'text-green-400 bg-green-400/10' : 'text-red-400 bg-red-400/10'}`}>
+                    <Badge variant="outline" className={`text-[8px] uppercase tracking-wider border-border px-1 py-0 ${teacher.user.isActive ? 'text-green-400 bg-green-400/10' : 'text-red-400 bg-red-400/10'}`}>
                       {teacher.user.isActive ? 'Active' : 'Offline'}
                     </Badge>
                   </TableCell>
@@ -123,19 +123,19 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
                     <div className="flex items-center justify-end gap-2">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-white/10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                          <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-muted opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                             <MoreVertical className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="bg-black border-white/10 rounded-xl w-40">
-                          <DropdownMenuItem onClick={() => onEdit(teacher)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
+                        <DropdownMenuContent align="end" className="bg-black border-border rounded-xl w-40">
+                          <DropdownMenuItem onClick={() => onEdit(teacher)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
                             <Edit2 className="h-4 w-4 text-brand-500" /> Edit Access
                           </DropdownMenuItem>
                           
                           {onToggleChat && (
                             <DropdownMenuItem 
                               onClick={() => onToggleChat(teacher.user?._id || (teacher.user as any))} 
-                              className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest"
+                              className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest"
                             >
                               {teacher.user?.isChatRestricted ? (
                                 <><MessageSquare className="h-4 w-4 text-brand-500" /> Unmute</>

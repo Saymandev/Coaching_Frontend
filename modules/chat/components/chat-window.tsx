@@ -364,14 +364,14 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       </div>
 
       {/* Channel Header */}
-      <div className="h-16 md:h-20 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-black/40 backdrop-blur-3xl z-10 shrink-0">
+      <div className="h-16 md:h-20 border-b border-border/50 flex items-center justify-between px-4 md:px-8 bg-black/40 backdrop-blur-3xl z-10 shrink-0">
         <div className="flex items-center gap-3 md:gap-4 min-w-0">
           {onBack && (
             <Button 
               variant="ghost" 
               size="icon" 
               onClick={onBack}
-              className="md:hidden h-8 w-8 text-white/40 hover:text-white"
+              className="md:hidden h-8 w-8 text-muted-foreground/50 hover:text-foreground"
             >
               <ChevronLeft className="h-5 w-5" />
             </Button>
@@ -393,12 +393,12 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         <div className="flex items-center gap-2 md:gap-4">
            <div className="hidden xs:flex -space-x-3">
               {[1,2,3].map(i => (
-                <div key={i} className="h-6 w-6 md:h-8 md:w-8 rounded-full bg-white/5 border-2 border-black flex items-center justify-center text-[8px] md:text-[10px] font-black">
+                <div key={i} className="h-6 w-6 md:h-8 md:w-8 rounded-full bg-muted/50 border-2 border-black flex items-center justify-center text-[8px] md:text-[10px] font-black">
                    {i}
                 </div>
               ))}
            </div>
-           <Button variant="ghost" size="icon" className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground hover:text-white">
+           <Button variant="ghost" size="icon" className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground hover:text-foreground">
               <MoreVertical className="h-4 w-4 md:h-5 md:w-5" />
            </Button>
         </div>
@@ -425,13 +425,13 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
               <div className="shrink-0 mt-0.5 md:mt-1">
                 <div className={cn(
                   "h-8 w-8 md:h-10 md:w-10 rounded-xl md:rounded-2xl overflow-hidden border-2 transition-all",
-                  isMe ? "border-brand-500/20 shadow-lg shadow-brand-500/5" : "border-white/5 bg-white/5"
+                  isMe ? "border-brand-500/20 shadow-lg shadow-brand-500/5" : "border-border/50 bg-muted/50"
                 )}>
                   {senderAvatar ? (
                     <img src={senderAvatar} alt="" className="h-full w-full object-cover" />
                   ) : (
                     <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-white/10 to-transparent">
-                       <span className="text-[8px] md:text-[10px] font-black uppercase text-white/40">{msg.sender?.fullName?.charAt(0)}</span>
+                       <span className="text-[8px] md:text-[10px] font-black uppercase text-muted-foreground/50">{msg.sender?.fullName?.charAt(0)}</span>
                     </div>
                   )}
                 </div>
@@ -451,7 +451,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                       {msg.sender?.fullName}
                     </DropdownMenuTrigger>
                     {((isAdminOrTeacher) || (user?.role === 'student' && conversation.type === 'DIRECT')) && !isMe && (
-                      <DropdownMenuContent className="bg-black border-white/10 rounded-2xl">
+                      <DropdownMenuContent className="bg-black border-border rounded-2xl">
                         {/* Security Protocol: Teachers only see modulation options for Students */}
                         {(user?.role === 'admin' || (user?.role === 'teacher' && msg.sender?.role === 'student')) ? (
                           <DropdownMenuItem 
@@ -494,7 +494,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                 "px-4 md:px-6 py-3 md:py-4 rounded-2xl md:rounded-[1.5rem] relative group",
                 isMe 
                   ? "bg-brand-500 text-black rounded-tr-none shadow-xl shadow-brand-500/10" 
-                  : "bg-white/5 border border-white/10 rounded-tl-none"
+                  : "bg-muted/50 border border-border rounded-tl-none"
               )}>
                  {msg.type === 'text' || !msg.type ? (
                     renderMessageContent(msg.content, isMe)
@@ -503,14 +503,14 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                      <img 
                        src={msg.fileUrl} 
                        alt={msg.content} 
-                       className="max-w-full rounded-xl border border-white/10 hover:opacity-90 transition-opacity cursor-pointer"
+                       className="max-w-full rounded-xl border border-border hover:opacity-90 transition-opacity cursor-pointer"
                        onClick={() => window.open(msg.fileUrl, '_blank')}
                      />
                      <p className="text-[10px] font-bold opacity-60 italic">{msg.content}</p>
                    </div>
                  ) : msg.type === 'voice' ? (
                     <div className="flex items-center gap-4 py-2 min-w-[200px]">
-                       <div className="h-10 w-10 rounded-full bg-black/20 flex items-center justify-center border border-white/10 shrink-0">
+                       <div className="h-10 w-10 rounded-full bg-black/20 flex items-center justify-center border border-border shrink-0">
                           <Mic className={cn("h-4 w-4", isMe ? "text-black" : "text-brand-500")} />
                        </div>
                        <audio 
@@ -521,7 +521,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                     </div>
                  ) : (
                     <div 
-                      className="flex items-center gap-3 p-3 bg-black/40 rounded-xl border border-white/5 hover:border-brand-500/30 transition-all cursor-pointer group/file"
+                      className="flex items-center gap-3 p-3 bg-black/40 rounded-xl border border-border/50 hover:border-brand-500/30 transition-all cursor-pointer group/file"
                       onClick={() => window.open(msg.fileUrl, '_blank')}
                     >
                       <div className="h-10 w-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
@@ -542,7 +542,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                    "absolute -bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity",
                    isMe ? "right-2" : "left-2"
                  )}>
-                    <div className="bg-black border border-white/10 rounded-full px-2 py-0.5 flex items-center gap-1">
+                    <div className="bg-black border border-border rounded-full px-2 py-0.5 flex items-center gap-1">
                        <Zap className="h-3 w-3 text-brand-500" />
                     </div>
                  </div>
@@ -572,9 +572,9 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         {mentionSearch !== null && filteredParticipants.length > 0 && (
           <div 
             ref={mentionDropdownRef}
-            className="absolute bottom-full left-8 mb-4 w-64 bg-black border border-white/10 backdrop-blur-3xl rounded-[1.5rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50 overflow-hidden"
+            className="absolute bottom-full left-8 mb-4 w-64 bg-black border border-border backdrop-blur-3xl rounded-[1.5rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50 overflow-hidden"
           >
-             <div className="p-3 border-b border-white/5 bg-white/[0.02]">
+             <div className="p-3 border-b border-border/50 bg-muted/50">
                 <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Mention Personnel</span>
              </div>
              <ScrollArea className="max-h-60">
@@ -585,17 +585,17 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                      onMouseEnter={() => setSelectedMentionIndex(i)}
                      className={cn(
                        "w-full flex items-center gap-3 px-4 py-3 transition-all text-left",
-                       selectedMentionIndex === i ? "bg-brand-500 text-black" : "hover:bg-white/5"
+                       selectedMentionIndex === i ? "bg-brand-500 text-black" : "hover:bg-muted/50"
                      )}
                    >
                       <div className={cn(
                         "h-8 w-8 rounded-xl overflow-hidden border",
-                        selectedMentionIndex === i ? "border-black/20" : "border-white/10"
+                        selectedMentionIndex === i ? "border-black/20" : "border-border"
                       )}>
                          {p.avatarUrl ? (
                             <img src={p.avatarUrl} alt="" className="h-full w-full object-cover" />
                          ) : (
-                            <div className="h-full w-full flex items-center justify-center bg-white/10">
+                            <div className="h-full w-full flex items-center justify-center bg-muted">
                                <span className="text-[10px] font-black uppercase">{p.fullName.charAt(0)}</span>
                             </div>
                          )}
@@ -614,12 +614,12 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         )}
 
         {showEmojis && (
-          <div className="absolute bottom-full left-8 mb-4 p-4 bg-black border border-white/10 backdrop-blur-3xl rounded-[2rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50">
+          <div className="absolute bottom-full left-8 mb-4 p-4 bg-black border border-border backdrop-blur-3xl rounded-[2rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50">
              <div className="flex justify-between items-center mb-3 px-2">
                 <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Select Reaction</span>
                 <button 
                   onClick={() => setShowEmojis(false)}
-                  className="h-5 w-5 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
+                  className="h-5 w-5 rounded-full hover:bg-muted flex items-center justify-center transition-colors"
                 >
                    <ShieldX className="h-3 w-3 text-red-500/60" />
                 </button>
@@ -629,7 +629,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                <button 
                 key={emoji}
                 onClick={() => addEmoji(emoji)}
-                className="h-10 w-10 flex items-center justify-center text-xl hover:bg-white/5 rounded-xl transition-all"
+                className="h-10 w-10 flex items-center justify-center text-xl hover:bg-muted/50 rounded-xl transition-all"
                >
                  {emoji}
                </button>
@@ -640,7 +640,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
         <div className={cn(
           "p-2 rounded-[2rem] bg-white/[0.03] border backdrop-blur-xl flex items-center gap-2 shadow-2xl transition-all",
-          isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-white/10",
+          isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-border",
           isRecording && "border-brand-500/50 bg-brand-500/5"
         )}>
           <input type="file" hidden ref={fileInputRef} onChange={handleFileUpload} />
@@ -652,7 +652,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                    variant="ghost" 
                    size="icon" 
                    disabled={isUploading || isRestricted}
-                   className="h-10 w-10 md:h-12 md:w-12 rounded-full text-muted-foreground hover:bg-white/5"
+                   className="h-10 w-10 md:h-12 md:w-12 rounded-full text-muted-foreground hover:bg-muted/50"
                    onClick={() => fileInputRef.current?.click()}
                  >
                    {isUploading ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin text-brand-500" /> : <Paperclip className="h-4 w-4 md:h-5 md:w-5" />}
@@ -663,7 +663,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                    size="icon" 
                    disabled={isRestricted}
                    onClick={() => setShowEmojis(!showEmojis)}
-                   className={cn("hidden xs:flex h-10 w-10 md:h-12 md:w-12 rounded-full transition-all", showEmojis ? "bg-brand-500/10 text-brand-500" : "text-muted-foreground hover:bg-white/5")}
+                   className={cn("hidden xs:flex h-10 w-10 md:h-12 md:w-12 rounded-full transition-all", showEmojis ? "bg-brand-500/10 text-brand-500" : "text-muted-foreground hover:bg-muted/50")}
                  >
                    <Smile className="h-4 w-4 md:h-5 md:w-5" />
                  </Button>
@@ -686,7 +686,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                       size="icon" 
                       disabled={isRestricted}
                       onClick={startRecording}
-                      className="h-10 w-10 md:h-12 md:w-12 rounded-full text-muted-foreground hover:bg-white/5 disabled:opacity-30"
+                      className="h-10 w-10 md:h-12 md:w-12 rounded-full text-muted-foreground hover:bg-muted/50 disabled:opacity-30"
                     >
                       <Mic className="h-4 w-4 md:h-5 md:w-5" />
                     </Button>
@@ -708,7 +708,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                   <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Recording Voice Protocol...</span>
                </div>
                <div className="flex items-center gap-4">
-                  <span className="text-sm font-mono font-bold text-white">{formatDuration(recordingDuration)}</span>
+                  <span className="text-sm font-mono font-bold text-foreground">{formatDuration(recordingDuration)}</span>
                   <Button 
                     onClick={stopRecording}
                     className="h-10 w-10 rounded-full bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/20"
@@ -732,7 +732,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                  <h3 className="text-xl font-black uppercase italic tracking-tighter text-red-500">
                    {isPeerRestricted ? 'Protocol Restricted' : 'Global Lockdown'}
                  </h3>
-                 <p className="text-[10px] font-bold text-white uppercase tracking-[0.2em] opacity-80">
+                 <p className="text-[10px] font-bold text-foreground uppercase tracking-[0.2em] opacity-80">
                    {isPeerRestricted 
                      ? 'This entity has been restricted from your matrix.' 
                      : 'Communication link suspended by administration'}
@@ -741,21 +741,21 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                
                {!isPeerRestricted && (
                  <div className="mt-8 grid grid-cols-2 gap-4 w-full max-w-xs">
-                    <div className="p-3 rounded-xl bg-white/5 border border-white/5">
+                    <div className="p-3 rounded-xl bg-muted/50 border border-border/50">
                        <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Time Remaining</span>
-                       <span className="text-xs font-black text-white uppercase">{restrictionInfo?.until === 'Permanent' ? 'PERMANENT' : restrictionInfo?.remaining || 'SYNCING...'}</span>
+                       <span className="text-xs font-black text-foreground uppercase">{restrictionInfo?.until === 'Permanent' ? 'PERMANENT' : restrictionInfo?.remaining || 'SYNCING...'}</span>
                     </div>
-                    <div className="p-3 rounded-xl bg-white/5 border border-white/5">
+                    <div className="p-3 rounded-xl bg-muted/50 border border-border/50">
                        <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Authorization</span>
-                       <span className="text-xs font-black text-white uppercase">Sector 7</span>
+                       <span className="text-xs font-black text-foreground uppercase">Sector 7</span>
                     </div>
                  </div>
                )}
 
-               <p className="mt-6 text-[9px] font-bold text-white/40 uppercase tracking-widest max-w-xs italic leading-relaxed">
+               <p className="mt-6 text-[9px] font-bold text-muted-foreground/50 uppercase tracking-widest max-w-xs italic leading-relaxed">
                  {isPeerRestricted 
                    ? 'Automated moderation is in effect for this link.'
-                   : <>Rationale: <span className="text-white/80">{restrictionInfo?.reason}</span></>}
+                   : <>Rationale: <span className="text-foreground/80">{restrictionInfo?.reason}</span></>}
                </p>
             </div>
           )}

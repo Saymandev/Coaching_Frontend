@@ -46,7 +46,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
   };
 
   return (
-    <div className="w-full border-r border-white/5 bg-black/40 backdrop-blur-3xl flex flex-col overflow-hidden">
+    <div className="w-full border-r border-border/50 bg-black/40 backdrop-blur-3xl flex flex-col overflow-hidden">
       {/* Search HUD */}
       <div className="p-4 md:p-6 pb-2 space-y-3">
         {(user?.role === 'student' || user?.role === 'teacher') && (
@@ -59,7 +59,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
             )}
             <Button 
               onClick={() => setIsRecruitOpen(true)}
-              className="w-full bg-white/5 hover:bg-white/10 text-white font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-white/5 italic text-[10px]"
+              className="w-full bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-border/50 italic text-[10px]"
             >
               <UserPlus className="h-4 w-4" /> 
               {user?.role === 'student' ? 'Recruit Personnel' : 'Initialize Handshake'}
@@ -76,7 +76,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
           <input 
             placeholder="FILTER COMMUNICATION..."
-            className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30"
+            className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30"
           />
         </div>
       </div>
@@ -98,7 +98,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
 
         {isLoading ? (
            Array(5).fill(0).map((_, i) => (
-             <div key={i} className="h-16 rounded-2xl bg-white/[0.02] border border-white/5 animate-pulse" />
+             <div key={i} className="h-16 rounded-2xl bg-muted/50 border border-border/50 animate-pulse" />
            ))
         ) : (
           conversations.map((conv) => (
@@ -109,12 +109,12 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
                 "w-full p-4 rounded-2xl border transition-all flex items-center gap-4 group text-left",
                 selectedId === conv.id 
                   ? "bg-brand-500 border-brand-500 text-black shadow-lg shadow-brand-500/20" 
-                  : "bg-white/[0.02] border-white/5 text-white/60 hover:bg-white/5 hover:border-white/10"
+                  : "bg-muted/50 border-border/50 text-muted-foreground hover:bg-muted/50 hover:border-border"
               )}
             >
               <div className={cn(
                 "h-10 w-10 rounded-xl flex items-center justify-center transition-colors",
-                selectedId === conv.id ? "bg-black/20" : "bg-white/5"
+                selectedId === conv.id ? "bg-black/20" : "bg-muted/50"
               )}>
                 {getIcon(conv.type)}
               </div>
@@ -123,7 +123,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
                 <div className="flex items-center justify-between">
                    <span className={cn(
                      "text-xs font-black uppercase tracking-widest truncate",
-                     selectedId === conv.id ? "text-black" : "text-white"
+                     selectedId === conv.id ? "text-black" : "text-foreground"
                    )}>
                      {conv.name}
                    </span>

@@ -39,7 +39,7 @@ export const BrandingSlider = () => {
 
   if (loading || slides.length === 0) {
     return (
-      <div className="w-full h-[400px] rounded-3xl bg-white/[0.02] border border-white/5 animate-pulse flex items-center justify-center">
+      <div className="w-full h-[400px] rounded-3xl bg-muted/50 border border-border/50 animate-pulse flex items-center justify-center">
         <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/20">Initializing Branding Terminal...</div>
       </div>
     );
@@ -89,7 +89,7 @@ export const BrandingSlider = () => {
           <div 
             key={i} 
             className={`h-1 transition-all duration-500 rounded-full ${
-              i === current ? 'w-8 bg-brand-500' : 'w-2 bg-white/20'
+              i === current ? 'w-8 bg-brand-500' : 'w-2 bg-accent'
             }`}
           />
         ))}

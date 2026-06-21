@@ -26,7 +26,7 @@ export function NexusUpcomingSessions({ sessions, isLoading }: NexusUpcomingSess
     return (
       <div className="space-y-3 sm:space-y-4">
         {[1, 2].map((i) => (
-          <div key={i} className="h-16 sm:h-20 w-full bg-white/[0.02] border border-white/5 rounded-xl sm:rounded-2xl animate-pulse" />
+          <div key={i} className="h-16 sm:h-20 w-full bg-muted/50 border border-border/50 rounded-xl sm:rounded-2xl animate-pulse" />
         ))}
       </div>
     );
@@ -53,8 +53,8 @@ export function NexusUpcomingSessions({ sessions, isLoading }: NexusUpcomingSess
 
       <div className="space-y-3 sm:space-y-4">
         {sessions.length === 0 ? (
-          <div className="py-6 sm:py-8 px-4 rounded-xl sm:rounded-[2rem] border border-dashed border-white/10 flex flex-col items-center justify-center text-center gap-3 sm:gap-4">
-             <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-white/5 flex items-center justify-center">
+          <div className="py-6 sm:py-8 px-4 rounded-xl sm:rounded-[2rem] border border-dashed border-border flex flex-col items-center justify-center text-center gap-3 sm:gap-4">
+             <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-muted/50 flex items-center justify-center">
                 <Bell className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground/20" />
              </div>
              <div className="space-y-1">
@@ -73,15 +73,15 @@ export function NexusUpcomingSessions({ sessions, isLoading }: NexusUpcomingSess
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: idx * 0.1 }}
-              className="group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-500/30 transition-all hover:bg-brand-500/[0.02]"
+              className="group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-muted/50 border border-border/50 hover:border-brand-500/30 transition-all hover:bg-brand-500/[0.02]"
             >
-              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 flex flex-col items-center justify-center group-hover:border-brand-500/20 transition-all flex-shrink-0">
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg sm:rounded-xl bg-muted/50 border border-border flex flex-col items-center justify-center group-hover:border-brand-500/20 transition-all flex-shrink-0">
                 <span className="text-[7px] sm:text-[8px] font-black uppercase tracking-tighter text-muted-foreground/40">{format(new Date(session.scheduledAt), 'MMM')}</span>
                 <span className="text-xs sm:text-sm font-black text-white/90 leading-none">{format(new Date(session.scheduledAt), 'dd')}</span>
               </div>
               
               <div className="flex-1 min-w-0">
-                <h4 className="text-[10px] sm:text-[11px] font-black uppercase tracking-tight text-white/80 line-clamp-1 group-hover:text-brand-400 transition-colors">
+                <h4 className="text-[10px] sm:text-[11px] font-black uppercase tracking-tight text-foreground/80 line-clamp-1 group-hover:text-brand-400 transition-colors">
                   {session.title}
                 </h4>
                 <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1">

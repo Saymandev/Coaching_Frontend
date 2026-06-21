@@ -102,7 +102,7 @@ export default function BatchAssignmentsPage() {
           variant="ghost" 
           size="sm" 
           onClick={() => router.back()}
-          className="hover:bg-white/5 text-muted-foreground hover:text-white transition-all gap-2 -ml-2"
+          className="hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-all gap-2 -ml-2"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Intelligence Matrix
         </Button>
@@ -121,7 +121,7 @@ export default function BatchAssignmentsPage() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             {batch?.name} <br/> <span className="text-brand-500 not-italic text-2xl md:text-4xl">Assignment Terminal</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Curriculum Node <ChevronRight className="h-3 w-3" /> Evaluation Suite
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function BatchAssignmentsPage() {
 
       {/* Analytics Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-6 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
+         <Card className="bg-card border-border/50 rounded-[2rem] p-6 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-10 w-10 rounded-xl bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
                   <Zap className="h-5 w-5 text-brand-500" />
@@ -151,7 +151,7 @@ export default function BatchAssignmentsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-6 space-y-4 group hover:border-blue-500/30 transition-all duration-500">
+         <Card className="bg-card border-border/50 rounded-[2rem] p-6 space-y-4 group hover:border-blue-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                   <Target className="h-5 w-5 text-blue-500" />
@@ -165,7 +165,7 @@ export default function BatchAssignmentsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-6 col-span-2 flex items-center justify-between bg-[radial-gradient(circle_at(100%_0%),#10b98110,transparent_50%)]">
+         <Card className="bg-card border-border/50 rounded-[2rem] p-6 col-span-2 flex items-center justify-between bg-[radial-gradient(circle_at(100%_0%),#10b98110,transparent_50%)]">
             <div className="space-y-1">
                <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Academic Status</span>
                <h3 className="text-xl font-black uppercase italic tracking-tighter text-brand-500">Synchronized With Global Curriculum</h3>

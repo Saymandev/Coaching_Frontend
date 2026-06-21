@@ -52,7 +52,7 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px] bg-[#0a0a0a] border-white/10 text-white shadow-2xl shadow-blue-500/10">
+      <DialogContent className="sm:max-w-[425px] bg-card border-border text-foreground shadow-2xl shadow-blue-500/10">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl font-black uppercase tracking-widest text-blue-400">
             <ArrowRightLeft className="h-5 w-5" /> Cohort Transfer
@@ -63,7 +63,7 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
         </DialogHeader>
         
         <div className="grid gap-6 py-4">
-          <div className="space-y-2 p-4 bg-white/5 rounded-xl border border-white/5">
+          <div className="space-y-2 p-4 bg-muted/50 rounded-xl border border-border/50">
             <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Current Status</h4>
             <div className="flex flex-col gap-1">
               <span className="font-bold">{enrollment.student?.user?.fullName}</span>
@@ -74,14 +74,14 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
           <div className="space-y-3">
             <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Target Cohort</label>
             <Select value={selectedBatchId} onValueChange={setSelectedBatchId} disabled={isLoadingBatches || isTransferring}>
-              <SelectTrigger className="bg-black/50 border-white/10 h-12 rounded-xl focus:ring-blue-500/50">
+              <SelectTrigger className="bg-black/50 border-border h-12 rounded-xl focus:ring-blue-500/50">
                 <SelectValue placeholder={isLoadingBatches ? "Scanning cohorts..." : "Select target cohort"} />
               </SelectTrigger>
-              <SelectContent className="bg-[#0f0f0f] border-white/10 text-white max-h-[200px]">
+              <SelectContent className="bg-[#0f0f0f] border-border text-foreground max-h-[200px]">
                 {batches
                   .filter(b => b._id !== (typeof enrollment.batch === 'object' ? enrollment.batch?._id : enrollment.batch))
                   .map((batch) => (
-                  <SelectItem key={batch._id} value={batch._id} className="focus:bg-white/10 focus:text-blue-400">
+                  <SelectItem key={batch._id} value={batch._id} className="focus:bg-muted focus:text-blue-400">
                     <div className="flex flex-col gap-1">
                        <span className="font-bold">{batch.name}</span>
                        <span className="text-[9px] text-muted-foreground uppercase">{batch.course?.title}</span>
@@ -107,7 +107,7 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
           <Button 
             variant="ghost" 
             onClick={() => onOpenChange(false)}
-            className="text-[10px] font-black uppercase tracking-widest hover:bg-white/5"
+            className="text-[10px] font-black uppercase tracking-widest hover:bg-muted/50"
             disabled={isTransferring}
           >
             Abort

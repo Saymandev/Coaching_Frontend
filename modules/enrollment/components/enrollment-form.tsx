@@ -194,7 +194,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
             {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-brand-500">Cross-Link</span>
@@ -234,7 +234,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                               variant="outline"
                               role="combobox"
                               className={cn(
-                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50 font-normal",
+                                "w-full justify-between bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50 font-normal",
                                 !field.value && "text-muted-foreground"
                               )}
                             >
@@ -245,8 +245,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
-                        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-[#0a0a0a] border-white/10 rounded-2xl shadow-2xl overflow-hidden" align="start">
-                          <div className="flex items-center border-b border-white/5 px-3 py-2 bg-white/5">
+                        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-card border-border rounded-2xl shadow-2xl overflow-hidden" align="start">
+                          <div className="flex items-center border-b border-border/50 px-3 py-2 bg-muted/50">
                             <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
                             <input
                               className="flex h-8 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
@@ -271,7 +271,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                                        setStudentSearch('');
                                      }}
                                      className={cn(
-                                       "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
+                                       "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-muted transition-colors gap-3",
                                        field.value === student._id && "bg-brand-500/10 text-brand-500 font-bold"
                                      )}
                                    >
@@ -302,8 +302,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                        <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                        
                        {watchStudent && enrollments && (
-                         <div className="mt-3 p-4 rounded-xl border border-white/5 bg-white/[0.01] space-y-3 animate-in fade-in duration-300">
-                           <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                         <div className="mt-3 p-4 rounded-xl border border-border/50 bg-muted/30 space-y-3 animate-in fade-in duration-300">
+                           <div className="flex items-center justify-between border-b border-border/50 pb-2">
                              <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Cohort Bonds (Enrollments)</h4>
                              <span className="text-[8px] font-black text-brand-500 uppercase tracking-widest bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">Sync Active</span>
                            </div>
@@ -322,14 +322,14 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                                  const batchName = env.batch?.name || 'Cohort';
                                  const courseName = env.batch?.course?.title || env.course?.title || 'Curriculum';
                                  return (
-                                   <div key={env._id} className="p-2 rounded-lg border border-white/5 bg-white/5 flex flex-col justify-between gap-1">
+                                   <div key={env._id} className="p-2 rounded-lg border border-border/50 bg-muted/50 flex flex-col justify-between gap-1">
                                      <div className="flex flex-col">
                                        <span className="text-[9px] font-black uppercase tracking-tight text-white/90 truncate">{courseName}</span>
                                        <span className="text-[8px] font-bold text-muted-foreground uppercase">{batchName}</span>
                                      </div>
-                                     <div className="flex items-center justify-between mt-1 pt-1 border-t border-white/5">
+                                     <div className="flex items-center justify-between mt-1 pt-1 border-t border-border/50">
                                        <span className="text-[8px] font-bold uppercase tracking-wider text-brand-400">🟢 Enrolled</span>
-                                       <span className="text-[8px] font-black text-white/80 uppercase">
+                                       <span className="text-[8px] font-black text-foreground/80 uppercase">
                                          {env.status}
                                        </span>
                                      </div>
@@ -349,10 +349,10 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                     <BookOpen className="h-3 w-3 text-brand-500" /> Curriculum Sector (Filter)
                   </FormLabel>
                   <Select onValueChange={setSelectedCourseId} value={selectedCourseId}>
-                    <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
+                    <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
                       <SelectValue placeholder={isCoursesLoading ? "Scanning..." : "Select curriculum..."} />
                     </SelectTrigger>
-                    <SelectContent className="bg-black border-white/10">
+                    <SelectContent className="bg-black border-border">
                       <SelectItem value="none" className="text-[10px] font-black uppercase tracking-widest opacity-40 italic">Universal Scan</SelectItem>
                       {courses?.map((course: any) => (
                         <SelectItem key={course._id} className="text-xs" value={course._id}>
@@ -371,11 +371,11 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                       <FormLabel>Cohort Nexus (Destination)</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
                             <SelectValue placeholder={isBatchesLoading ? "Scanning..." : "Select cohort..."} />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10 max-h-64">
+                        <SelectContent className="bg-black border-border max-h-64">
                           {filteredBatches.map((batch: any) => (
                             <SelectItem key={batch._id} className="text-xs" value={batch._id}>
                               {batch.name} ({batch.course?.title || 'No Course Link'})
@@ -394,8 +394,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                 />
               </div>
 
-              <div className="p-4 rounded-xl border border-white/5 bg-white/[0.02] space-y-4">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-white/5 pb-2">Financial Vectors</h4>
+              <div className="p-4 rounded-xl border border-border/50 bg-muted/50 space-y-4">
+                <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border/50 pb-2">Financial Vectors</h4>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormField
@@ -406,11 +406,11 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         <FormLabel>Operation Mode</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
+                            <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
                               <SelectValue placeholder="Mode..." />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-black border-white/10">
+                          <SelectContent className="bg-black border-border">
                             <SelectItem value="onlinePurchase">ONLINE PURCHASE</SelectItem>
                             <SelectItem value="manual">MANUAL</SelectItem>
                           </SelectContent>
@@ -427,11 +427,11 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         <FormLabel>Payment Mechanism</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
+                            <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
                               <SelectValue placeholder="Mechanism..." />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-black border-white/10">
+                          <SelectContent className="bg-black border-border">
                             <SelectItem value="full">ONE-TIME</SelectItem>
                             <SelectItem value="installments">INSTALLMENTS</SelectItem>
                           </SelectContent>
@@ -528,11 +528,11 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                       <FormLabel>Link Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
                             <SelectValue placeholder="Status..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10">
+                        <SelectContent className="bg-black border-border">
                           <SelectItem value="PENDING">PENDING</SelectItem>
                           <SelectItem value="ACTIVE">ACTIVE</SelectItem>
                           <SelectItem value="PAID_IN_FULL">PAID_IN_FULL</SelectItem>
@@ -573,7 +573,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
       </DialogContent>
 
       <Dialog open={isNewUserFormOpen} onOpenChange={setIsNewUserFormOpen}>
-        <DialogContent className="max-w-3xl bg-[#0a0a0a] border-white/10 rounded-[2rem] p-8 overflow-hidden">
+        <DialogContent className="max-w-3xl bg-card border-border rounded-[2rem] p-8 overflow-hidden">
           <DialogHeader className="mb-6">
             <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
               Fly Mode <span className="text-blue-500">Recruitment</span>

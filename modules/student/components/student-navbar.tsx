@@ -41,7 +41,7 @@ export const StudentNavbar = () => {
   const { toggleSidebar } = useUIStore();
 
   return (
-    <header className="sticky top-0 z-40 w-full h-20 bg-black/50 backdrop-blur-xl border-b border-white/5 px-4 md:px-8">
+    <header className="sticky top-0 z-40 w-full h-20 bg-black/50 backdrop-blur-xl border-b border-border/50 px-4 md:px-8">
       <div className="flex h-full items-center justify-between gap-4 md:gap-8">
         
         {/* Left: Mobile Toggle & Search */}
@@ -54,7 +54,7 @@ export const StudentNavbar = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input 
               placeholder="Search curriculum, lessons, or intelligence..." 
-              className="pl-10 h-11 bg-white/[0.03] border-white/5 rounded-xl text-xs focus:bg-white/[0.05] transition-all"
+              className="pl-10 h-11 bg-white/[0.03] border-border/50 rounded-xl text-xs focus:bg-muted transition-all"
             />
           </div>
         </div>
@@ -78,15 +78,15 @@ export const StudentNavbar = () => {
           {/* Notifications Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-11 w-11 rounded-xl bg-white/[0.03] border border-white/5 hover:border-white/10 relative group">
+              <Button variant="ghost" size="icon" className="h-11 w-11 rounded-xl bg-white/[0.03] border border-border/50 hover:border-border relative group">
                  <Bell className={cn("h-5 w-5 text-white/70 group-hover:text-brand-400 transition-colors", unreadCount > 0 && "animate-pulse")} />
                  {unreadCount > 0 && (
                    <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] border border-black" />
                  )}
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-80 bg-[#0a0a0a]/90 backdrop-blur-2xl border-white/10 rounded-[2rem] p-2 mt-2 shadow-2xl overflow-hidden">
-               <div className="px-4 py-4 border-b border-white/5 flex items-center justify-between">
+            <DropdownMenuContent align="end" className="w-80 bg-card/90 backdrop-blur-2xl border-border rounded-[2rem] p-2 mt-2 shadow-2xl overflow-hidden">
+               <div className="px-4 py-4 border-b border-border/50 flex items-center justify-between">
                   <div className="flex flex-col">
                      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-500">Transmission Center</span>
                      <span className="text-[9px] font-bold text-muted-foreground uppercase opacity-40">Intelligence Feeds</span>
@@ -113,11 +113,11 @@ export const StudentNavbar = () => {
                     </div>
                   ) : (
                     notifications.slice(0, 5).map((notif: any) => (
-                      <DropdownMenuItem key={notif._id} className="flex flex-col items-start gap-1 p-4 rounded-2xl focus:bg-white/5 cursor-pointer mb-1 border border-transparent focus:border-white/5 transition-all">
+                      <DropdownMenuItem key={notif._id} className="flex flex-col items-start gap-1 p-4 rounded-2xl focus:bg-muted/50 cursor-pointer mb-1 border border-transparent focus:border-border/50 transition-all">
                          <div className="flex items-center gap-2 w-full">
                             <div className={cn(
                               "h-1.5 w-1.5 rounded-full",
-                              notif.isRead ? "bg-white/10" : "bg-brand-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.4)]"
+                              notif.isRead ? "bg-muted" : "bg-brand-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.4)]"
                             )} />
                             <span className="text-[10px] font-black uppercase tracking-widest leading-none flex-1 truncate">{notif.title}</span>
                             <span className="text-[8px] font-bold text-muted-foreground/30 uppercase italic">
@@ -132,9 +132,9 @@ export const StudentNavbar = () => {
                   )}
                </div>
 
-               <DropdownMenuSeparator className="bg-white/5" />
+               <DropdownMenuSeparator className="bg-muted/50" />
                <DropdownMenuItem className="p-0">
-                  <Button variant="ghost" className="w-full h-12 text-[9px] font-black uppercase tracking-widest hover:bg-white/5 rounded-none border-t border-white/5">
+                  <Button variant="ghost" className="w-full h-12 text-[9px] font-black uppercase tracking-widest hover:bg-muted/50 rounded-none border-t border-border/50">
                      Access Archives Matrix
                   </Button>
                </DropdownMenuItem>
@@ -143,9 +143,9 @@ export const StudentNavbar = () => {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="p-1 h-auto rounded-xl hover:bg-white/5 transition-all">
+              <Button variant="ghost" className="p-1 h-auto rounded-xl hover:bg-muted/50 transition-all">
                 <div className="flex items-center gap-3 pr-2">
-                   <Avatar className="h-9 w-9 rounded-lg border border-white/10">
+                   <Avatar className="h-9 w-9 rounded-lg border border-border">
                       <AvatarImage src={(studentMe?.user as any)?.avatarUrl} />
                       <AvatarFallback className="bg-brand-500/10 text-brand-500 font-bold uppercase text-xs rounded-lg">
                          {(studentMe?.user as any)?.fullName?.charAt(0) || 'S'}
@@ -162,28 +162,28 @@ export const StudentNavbar = () => {
                 </div>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 bg-[#0a0a0a] border-white/10 rounded-2xl overflow-hidden p-2">
+            <DropdownMenuContent align="end" className="w-56 bg-card border-border rounded-2xl overflow-hidden p-2">
               <DropdownMenuLabel className="px-4 py-3">
                  <div className="flex flex-col">
                     <span className="text-xs font-black uppercase tracking-widest">Digital Identity</span>
                     <span className="text-[10px] text-muted-foreground truncate">{(studentMe?.user as any)?.email}</span>
                  </div>
               </DropdownMenuLabel>
-              <DropdownMenuSeparator className="bg-white/5" />
+              <DropdownMenuSeparator className="bg-muted/50" />
               
               <Link href="/profile">
-                <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-white/5 cursor-pointer">
+                <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-muted/50 cursor-pointer">
                   <User className="h-4 w-4 text-brand-500" />
                   <span className="text-[10px] font-black uppercase tracking-widest">Profile Matrix</span>
                 </DropdownMenuItem>
               </Link>
               
-              <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-white/5 cursor-pointer">
+              <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-muted/50 cursor-pointer">
                 <Settings className="h-4 w-4 text-blue-500" />
                 <span className="text-[10px] font-black uppercase tracking-widest">Preferences</span>
               </DropdownMenuItem>
 
-              <DropdownMenuSeparator className="bg-white/5" />
+              <DropdownMenuSeparator className="bg-muted/50" />
               
               <DropdownMenuItem 
                 className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-red-500/10 text-red-500/80 cursor-pointer"

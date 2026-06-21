@@ -22,7 +22,7 @@ interface DefaultersModalProps {
 export function DefaultersModal({ open, onOpenChange, defaulters, isLoading }: DefaultersModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl bg-black border-white/10 p-0 overflow-hidden">
+      <DialogContent className="max-w-4xl bg-black border-border p-0 overflow-hidden">
         <div className="p-6 sm:p-8 space-y-6">
           <DialogHeader>
             <div className="flex items-center gap-3 mb-2">
@@ -31,7 +31,7 @@ export function DefaultersModal({ open, onOpenChange, defaulters, isLoading }: D
                 CRITICAL ALERT
               </Badge>
             </div>
-            <DialogTitle className="text-2xl sm:text-3xl font-black uppercase tracking-tighter italic text-white flex items-center gap-3">
+            <DialogTitle className="text-2xl sm:text-3xl font-black uppercase tracking-tighter italic text-foreground flex items-center gap-3">
               Defaulter <span className="text-red-500 text-stroke">Matrix</span>
             </DialogTitle>
             <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-muted-foreground/60 leading-relaxed max-w-xl">
@@ -39,10 +39,10 @@ export function DefaultersModal({ open, onOpenChange, defaulters, isLoading }: D
             </p>
           </DialogHeader>
 
-          <ScrollArea className="h-[400px] w-full rounded-2xl border border-white/10 bg-white/[0.02]">
+          <ScrollArea className="h-[400px] w-full rounded-2xl border border-border bg-muted/50">
             <Table>
               <TableHeader className="bg-black/40 sticky top-0 backdrop-blur-md">
-                <TableRow className="border-white/5 hover:bg-transparent">
+                <TableRow className="border-border/50 hover:bg-transparent">
                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-red-500">Subject Identity</TableHead>
                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-red-500 hidden sm:table-cell">Contact Vector</TableHead>
                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-red-500">Unresolved Protocols</TableHead>
@@ -51,7 +51,7 @@ export function DefaultersModal({ open, onOpenChange, defaulters, isLoading }: D
               <TableBody>
                 {isLoading ? (
                   Array.from({ length: 5 }).map((_, i) => (
-                    <TableRow key={i} className="border-white/5">
+                    <TableRow key={i} className="border-border/50">
                       <TableCell><Skeleton className="h-10 w-[200px]" /></TableCell>
                       <TableCell className="hidden sm:table-cell"><Skeleton className="h-4 w-24" /></TableCell>
                       <TableCell><Skeleton className="h-6 w-full" /></TableCell>
@@ -68,7 +68,7 @@ export function DefaultersModal({ open, onOpenChange, defaulters, isLoading }: D
                   </TableRow>
                 ) : (
                   defaulters?.map((enrollment: any) => (
-                    <TableRow key={enrollment._id} className="border-white/5 hover:bg-white/[0.02] transition-colors group">
+                    <TableRow key={enrollment._id} className="border-border/50 hover:bg-muted/50 transition-colors group">
                       <TableCell>
                         <div className="flex flex-col">
                           <span className="font-black uppercase tracking-tight text-[11px] sm:text-sm">{enrollment.student?.user?.fullName || 'Unknown Student'}</span>

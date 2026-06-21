@@ -69,7 +69,7 @@ export function EnrollmentStats({ enrollments }: EnrollmentStatsProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
       {cards.map((card, i) => (
-        <div key={i} className="relative group overflow-hidden rounded-[2rem] border border-white/5 bg-[#0a0a0a] p-6 transition-all hover:border-white/10 shadow-2xl">
+        <div key={i} className="relative group overflow-hidden rounded-[2rem] border border-border/50 bg-card p-6 transition-all hover:border-border shadow-2xl">
           <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
             <card.icon className={cn("h-12 w-12", card.color)} />
           </div>

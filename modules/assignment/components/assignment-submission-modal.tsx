@@ -53,32 +53,32 @@ export function AssignmentSubmissionModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl bg-[#050505] border-white/5 p-0 overflow-hidden rounded-[2.5rem]">
+      <DialogContent className="max-w-4xl bg-[#050505] border-border/50 p-0 overflow-hidden rounded-[2.5rem]">
         <DialogHeader className="sr-only">
           <DialogTitle>{assignment.title}</DialogTitle>
           <DialogDescription>Submit your tactical artifacts for {assignment.title}</DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-1 md:grid-cols-5 h-[600px]">
           {/* Left Side: Mission Briefing */}
-          <div className="col-span-2 bg-white/[0.02] border-r border-white/5 p-8 flex flex-col gap-6">
+          <div className="col-span-2 bg-muted/50 border-r border-border/50 p-8 flex flex-col gap-6">
             <div className="space-y-4">
               <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3 py-1 uppercase text-[8px] font-black tracking-widest leading-none">Mission Parameters</Badge>
-              <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white leading-tight">{assignment.title}</h2>
+              <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground leading-tight">{assignment.title}</h2>
               <div className="h-1 w-12 bg-brand-500 rounded-full" />
             </div>
 
             <div className="flex-1 space-y-6 overflow-y-auto pr-4 custom-scrollbar-emerald">
               <div className="space-y-2">
-                <p className="text-[10px] font-black uppercase tracking-widest text-white/40">Tactical Description</p>
+                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Tactical Description</p>
                 <p className="text-xs text-muted-foreground leading-relaxed leading-snug">{assignment.description || "Deploy the specific artifacts as requested in the protocol briefing."}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+                <div className="p-4 rounded-2xl bg-white/[0.03] border border-border/50">
                   <p className="text-[8px] font-black uppercase tracking-widest text-white/30 mb-1">Max Marks</p>
                   <p className="text-xl font-black text-brand-500 italic">{assignment.maxMarks || 100}XP</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+                <div className="p-4 rounded-2xl bg-white/[0.03] border border-border/50">
                   <p className="text-[8px] font-black uppercase tracking-widest text-white/30 mb-1">Deadline</p>
                   <p className="text-[10px] font-black text-white/70 uppercase">{new Date(assignment.dueDate).toLocaleDateString()}</p>
                 </div>
@@ -106,18 +106,18 @@ export function AssignmentSubmissionModal({
                     placeholder="ENTER GITHUB, DRIVE, OR DEPLOYMENT LINK..." 
                     value={submissionUrl}
                     onChange={(e) => setSubmissionUrl(e.target.value)}
-                    className="h-14 pl-12 bg-white/[0.03] border-white/10 rounded-xl text-xs font-bold focus:border-brand-500/40 transition-all placeholder:text-white/10"
+                    className="h-14 pl-12 bg-white/[0.03] border-border rounded-xl text-xs font-bold focus:border-brand-500/40 transition-all placeholder:text-white/10"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 ml-1">Additional Commentary</label>
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 ml-1">Additional Commentary</label>
                 <Textarea 
                   placeholder="PROVIDE NOTES ON ARCHITECTURAL DECISIONS..." 
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  className="min-h-[120px] bg-white/[0.03] border-white/10 rounded-xl text-xs font-bold p-6 focus:border-brand-500/40 transition-all placeholder:text-white/10 resize-none"
+                  className="min-h-[120px] bg-white/[0.03] border-border rounded-xl text-xs font-bold p-6 focus:border-brand-500/40 transition-all placeholder:text-white/10 resize-none"
                 />
               </div>
 

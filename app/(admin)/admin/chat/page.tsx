@@ -25,10 +25,10 @@ export default function ChatPage() {
     (selectedId ? { id: selectedId, name: 'Active Terminal', type: 'DIRECT', unreadCount: 0 } as const : undefined);
 
   return (
-    <div className="h-[calc(100vh-160px)] flex rounded-[2.5rem] overflow-hidden border border-white/5 bg-black/20 backdrop-blur-3xl shadow-2xl">
+    <div className="h-[calc(100vh-160px)] flex rounded-[2.5rem] overflow-hidden border border-border/50 bg-black/20 backdrop-blur-3xl shadow-2xl">
       {/* Sidebar Sector */}
       <div className={cn(
-        "md:flex w-full md:w-80 border-r border-white/5",
+        "md:flex w-full md:w-80 border-r border-border/50",
         selectedId ? "hidden" : "flex"
       )}>
         <ChatSidebar 
@@ -46,7 +46,7 @@ export default function ChatPage() {
       )}>
         {selectedId && selectedConversation ? (
           <div className="flex-1 flex flex-col h-full relative">
-             <div className="md:hidden p-4 border-b border-white/5 flex items-center gap-3">
+             <div className="md:hidden p-4 border-b border-border/50 flex items-center gap-3">
                 <Button variant="ghost" size="icon" onClick={() => setSelectedId(undefined)} className="h-8 w-8 rounded-full">
                    <ChevronLeft className="h-4 w-4" />
                 </Button>

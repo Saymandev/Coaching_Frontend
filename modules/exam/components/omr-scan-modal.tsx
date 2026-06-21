@@ -405,7 +405,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] flex flex-col overflow-hidden border-white/5 bg-[#0a0a0a] shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
+      <DialogContent className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] flex flex-col overflow-hidden border-border/50 bg-card shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
         <DialogHeader className="p-4 sm:p-8 pb-2 sm:pb-4 flex-shrink-0">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <ScanLine className="h-5 w-5" />
@@ -446,7 +446,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                     <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-brand-500 animate-pulse" />
                  </div>
                  <div className="absolute top-8 text-center w-full flex justify-center flex-col items-center gap-2">
-                    <p className="bg-black/60 px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest backdrop-blur-md border border-white/10">
+                    <p className="bg-black/60 px-4 py-2 rounded-full text-[10px] font-bold text-foreground uppercase tracking-widest backdrop-blur-md border border-border">
                       Align OMR sheet within the frame
                     </p>
                     <button 
@@ -456,8 +456,8 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                         isAutoCaptureEnabled 
                           ? autoCaptureProgress > 50 
                             ? 'bg-black/60 text-brand-400 border-brand-500/50' 
-                            : 'bg-black/60 text-brand-500/50 border-white/10 hover:border-brand-500/30'
-                          : 'bg-black/40 text-muted-foreground/50 border-white/5 hover:border-white/10'
+                            : 'bg-black/60 text-brand-500/50 border-border hover:border-brand-500/30'
+                          : 'bg-black/40 text-muted-foreground/50 border-border/50 hover:border-border'
                       }`}
                     >
                       {isAutoCaptureEnabled 
@@ -475,14 +475,14 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
               {/* Camera Controls */}
               <div className="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-10 z-20">
-                 <Button type="button" variant="outline" className="rounded-full bg-black/50 border-white/20 text-white backdrop-blur-md" onClick={stopCamera}>
+                 <Button type="button" variant="outline" className="rounded-full bg-black/50 border-border text-foreground backdrop-blur-md" onClick={stopCamera}>
                    Cancel
                  </Button>
                  
                  <button 
                    type="button" 
                    onClick={capturePhoto}
-                   className="relative w-16 h-16 rounded-full bg-transparent border-4 border-white/20 p-1 flex items-center justify-center focus:outline-none overflow-hidden group"
+                   className="relative w-16 h-16 rounded-full bg-transparent border-4 border-border p-1 flex items-center justify-center focus:outline-none overflow-hidden group"
                  >
                    {/* Progress Ring for Auto-Capture */}
                    {isAutoCaptureEnabled && autoCaptureProgress > 0 && (
@@ -496,7 +496,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                    <div className="w-12 h-12 bg-white rounded-full shadow-lg group-hover:scale-95 transition-transform" />
                  </button>
                  
-                 <Button type="button" variant="ghost" size="icon" className="w-[74px] h-[74px] rounded-full text-white hover:bg-white/10" onClick={flipCamera}>
+                 <Button type="button" variant="ghost" size="icon" className="w-[74px] h-[74px] rounded-full text-foreground hover:bg-muted" onClick={flipCamera}>
                    <RefreshCcw className="w-6 h-6" />
                  </Button>
               </div>
@@ -521,7 +521,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               ) : (
                 <>
                   <div 
-                    className="flex-1 border-2 border-dashed border-white/10 hover:border-brand-500/50 hover:bg-brand-500/[0.02] transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
+                    className="flex-1 border-2 border-dashed border-border hover:border-brand-500/50 hover:bg-brand-500/[0.02] transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-muted/50"
                     onClick={() => startCamera()}
                   >
                     <Camera className="w-10 h-10 text-brand-500 mb-4" />
@@ -530,7 +530,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                   </div>
 
                   <div 
-                    className="flex-1 border-2 border-dashed border-white/10 hover:border-blue-500/50 hover:bg-blue-500/[0.02] transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
+                    className="flex-1 border-2 border-dashed border-border hover:border-blue-500/50 hover:bg-blue-500/[0.02] transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-muted/50"
                     onClick={() => fileInputRef.current?.click()}
                   >
                     <FileImage className="w-10 h-10 text-blue-500 mb-4" />
@@ -546,13 +546,13 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-brand-500/10 border border-brand-500/20">
                 <div>
                   <h3 className="text-sm font-black uppercase tracking-widest text-brand-500">Scan Complete</h3>
-                  <p className="text-xs text-muted-foreground font-medium mt-1">Detected Score: <span className="text-white font-bold">{scanResult.totalScore} / {scanResult.maxScore}</span></p>
+                  <p className="text-xs text-muted-foreground font-medium mt-1">Detected Score: <span className="text-foreground font-bold">{scanResult.totalScore} / {scanResult.maxScore}</span></p>
                 </div>
                 
                 <div className="w-full sm:w-[350px] flex gap-2">
                   <Input 
                     placeholder="Type Roll..." 
-                    className="bg-black border-white/10 w-28 h-10 text-xs"
+                    className="bg-black border-border w-28 h-10 text-xs"
                     onChange={(e) => {
                       const val = e.target.value;
                       if (val.length >= 3) {
@@ -562,10 +562,10 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                     }}
                   />
                   <Select value={selectedStudent} onValueChange={setSelectedStudent}>
-                    <SelectTrigger className="bg-black border-white/10 h-10 flex-1">
+                    <SelectTrigger className="bg-black border-border h-10 flex-1">
                       <SelectValue placeholder="Select Student..." />
                     </SelectTrigger>
-                    <SelectContent className="bg-black border-white/10 max-h-60 overflow-y-auto custom-scrollbar">
+                    <SelectContent className="bg-black border-border max-h-60 overflow-y-auto custom-scrollbar">
                       {scanResult?.detectedRegNumber && !students.some((s: any) => s.omrRoll === scanResult.detectedRegNumber || s.sscRegistration === scanResult.detectedRegNumber || s.hscRegistration === scanResult.detectedRegNumber) && (
                         <div className="p-2 text-xs font-bold text-amber-500 bg-amber-500/10 mb-2 border-b border-amber-500/20 rounded-t-md">
                           Scanned Roll: {scanResult.detectedRegNumber} (Not Found)
@@ -603,7 +603,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                     <div key={r.questionNumber} className={`p-3 rounded-xl border flex items-center justify-between ${
                       r.confidence === 'low' ? 'border-amber-500/50 bg-amber-500/5' : 
                       r.confidence === 'medium' ? 'border-yellow-500/30 bg-yellow-500/5' :
-                      'border-white/5 bg-white/[0.02]'
+                      'border-border/50 bg-muted/50'
                     }`}>
                       <div className="flex items-center gap-3">
                         <span className="text-xs font-black w-6 text-muted-foreground">{r.questionNumber}.</span>
@@ -616,7 +616,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                               className={`w-6 h-6 rounded-full text-[10px] font-bold transition-all ${
                                 r.detectedAnswer === opt 
                                   ? 'bg-brand-500 text-black border-brand-500' 
-                                  : 'border border-white/20 text-muted-foreground hover:border-brand-500/50'
+                                  : 'border border-border text-muted-foreground hover:border-brand-500/50'
                               }`}
                             >
                               {opt}
@@ -645,7 +645,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 </div>
               </div>
 
-              <div className="flex-shrink-0 flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-white/5 bg-[#0a0a0a] pb-2 sm:pb-0">
+              <div className="flex-shrink-0 flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-border/50 bg-card pb-2 sm:pb-0">
                 <Button 
                   variant="ghost" 
                   onClick={() => setScanResult(null)}

@@ -49,7 +49,7 @@ export default function SupportLinkPage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
          {/* Communication Channels Matrix */}
-         <Card className="xl:col-span-2 bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-10 relative overflow-hidden group">
+         <Card className="xl:col-span-2 bg-card border-border/50 rounded-[2.5rem] p-10 relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-40 -m-20 bg-amber-500/5 blur-[100px] rounded-full" />
             
             <div className="relative z-10 space-y-10">
@@ -94,7 +94,7 @@ export default function SupportLinkPage() {
                   />
                </div>
 
-               <div className="p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 space-y-4">
+               <div className="p-8 rounded-[2rem] bg-muted/50 border border-border/50 space-y-4">
                   <h4 className="text-sm font-black uppercase italic tracking-tighter flex items-center gap-2">
                      <ShieldCheck className="h-4 w-4 text-amber-500" />
                      Institutional Emergency Handshake
@@ -133,10 +133,10 @@ export default function SupportLinkPage() {
                </div>
             </Card>
 
-            <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 relative overflow-hidden group">
+            <Card className="bg-card border-border/50 rounded-[2.5rem] p-8 relative overflow-hidden group">
                <div className="relative z-10 space-y-4">
                   <span className="text-[9px] font-black uppercase tracking-widest text-amber-500">System Integrity</span>
-                  <div className="flex items-center justify-between border-b border-white/5 pb-3">
+                  <div className="flex items-center justify-between border-b border-border/50 pb-3">
                      <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">Support Latency</span>
                      <span className="text-[10px] font-black text-brand-500 tracking-tighter">&lt; 15 Min</span>
                   </div>
@@ -157,7 +157,7 @@ function SupportChannelCard({ title, value, icon: Icon, label, color, onClick }:
     <div 
       onClick={onClick}
       className={cn(
-        "p-6 rounded-3xl bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all group/item flex items-center gap-5",
+        "p-6 rounded-3xl bg-muted/50 border border-border/50 hover:border-amber-500/30 transition-all group/item flex items-center gap-5",
         onClick && "cursor-pointer active:scale-95"
       )}
     >

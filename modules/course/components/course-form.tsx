@@ -68,7 +68,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
+      <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
         <DialogHeader className="p-6 md:p-8 pb-4">
           <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
             {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-brand-500">Framework</span>
@@ -90,7 +90,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   <FormItem>
                     <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Framework Title</FormLabel>
                     <FormControl>
-                      <Input placeholder="E.g., Physics Masterclass..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
+                      <Input placeholder="E.g., Physics Masterclass..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                     </FormControl>
                     <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                   </FormItem>
@@ -109,7 +109,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                           type="number" 
                           {...field} 
                           onChange={(e) => field.onChange(Number(e.target.value))}
-                          className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold"
+                          className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold"
                         />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
@@ -125,11 +125,11 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Deployment Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
                             <SelectValue placeholder="Status..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10">
+                        <SelectContent className="bg-black border-border">
                           <SelectItem value="draft" className="uppercase text-[10px] font-bold">Draft</SelectItem>
                           <SelectItem value="published" className="uppercase text-[10px] font-bold">Published</SelectItem>
                           <SelectItem value="archived" className="uppercase text-[10px] font-bold">Archived</SelectItem>
@@ -165,7 +165,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                     <FormItem>
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Institutional Sector</FormLabel>
                       <FormControl>
-                        <Input placeholder="E.g., Mathematics, Science..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
+                        <Input placeholder="E.g., Mathematics, Science..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -181,7 +181,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                     <FormControl>
                       <Textarea 
                          placeholder="Short operational summary..." 
-                         className="resize-none min-h-[100px] border-white/10 bg-white/[0.03] focus-visible:border-brand-500/50 rounded-xl text-[10px] font-medium"
+                         className="resize-none min-h-[100px] border-border bg-white/[0.03] focus-visible:border-brand-500/50 rounded-xl text-[10px] font-medium"
                          {...field} 
                       />
                     </FormControl>

@@ -105,7 +105,7 @@ export default function BatchExamsPage() {
           variant="ghost" 
           size="sm" 
           onClick={() => router.back()}
-          className="hover:bg-white/5 text-muted-foreground hover:text-white transition-all gap-2 -ml-2"
+          className="hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-all gap-2 -ml-2"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Intelligence Matrix
         </Button>
@@ -124,7 +124,7 @@ export default function BatchExamsPage() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             {batch?.name} <br/> <span className="text-amber-500 not-italic text-2xl md:text-4xl">Assessment Hub</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Academic Threshold <ChevronRight className="h-3 w-3" /> Examination Matrix
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function BatchExamsPage() {
 
       {/* Analytics Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-amber-500/30 transition-all duration-500">
+         <Card className="bg-card border-border/50 rounded-[2rem] p-8 space-y-4 group hover:border-amber-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
                   <FileText className="h-6 w-6 text-amber-500" />
@@ -154,7 +154,7 @@ export default function BatchExamsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
+         <Card className="bg-card border-border/50 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
                   <Trophy className="h-6 w-6 text-brand-500" />
@@ -166,7 +166,7 @@ export default function BatchExamsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-blue-500/30 transition-all duration-500">
+         <Card className="bg-card border-border/50 rounded-[2rem] p-8 space-y-4 group hover:border-blue-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                   <Zap className="h-6 w-6 text-blue-500" />
@@ -191,8 +191,8 @@ export default function BatchExamsPage() {
 
         {/* Tactical Pagination HUD */}
         {pagination && pagination.totalPages > 1 && (
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-white/5">
-            <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-white/5 px-6 py-3 rounded-full border border-white/5">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-border/50">
+            <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-muted/50 px-6 py-3 rounded-full border border-border/50">
               Evaluation Sector <span className="text-amber-500">{pagination.page}</span> / {pagination.totalPages} 
               <span className="mx-3 opacity-20">|</span> 
               Total Arrays: <span className="text-amber-500">{pagination.total}</span>
@@ -206,7 +206,7 @@ export default function BatchExamsPage() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 disabled={pagination.page === 1}
-                className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-amber-500/10 hover:text-amber-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
+                className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-amber-500/10 hover:text-amber-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
               >
                 Previous Sector
               </Button>
@@ -227,7 +227,7 @@ export default function BatchExamsPage() {
                           "h-14 w-14 rounded-2xl text-[10px] font-black transition-all",
                           pagination.page === p 
                             ? "bg-amber-500 text-black shadow-2xl shadow-amber-500/20" 
-                            : "hover:bg-white/5 text-muted-foreground"
+                            : "hover:bg-muted/50 text-muted-foreground"
                         )}
                       >
                         {p}
@@ -248,7 +248,7 @@ export default function BatchExamsPage() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 disabled={pagination.page === pagination.totalPages}
-                className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-amber-500/10 hover:text-amber-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
+                className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-amber-500/10 hover:text-amber-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
               >
                 Next Sector
               </Button>

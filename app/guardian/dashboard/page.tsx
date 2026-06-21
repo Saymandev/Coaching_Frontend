@@ -42,11 +42,11 @@ export default function GuardianDashboardPage() {
   if (isWardsLoading) {
     return (
       <div className="space-y-8 animate-pulse">
-        <div className="h-40 bg-white/5 rounded-[3rem]" />
+        <div className="h-40 bg-muted/50 rounded-[3rem]" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="h-32 bg-white/5 rounded-3xl" />
-          <div className="h-32 bg-white/5 rounded-3xl" />
-          <div className="h-32 bg-white/5 rounded-3xl" />
+          <div className="h-32 bg-muted/50 rounded-3xl" />
+          <div className="h-32 bg-muted/50 rounded-3xl" />
+          <div className="h-32 bg-muted/50 rounded-3xl" />
         </div>
       </div>
     );
@@ -82,7 +82,7 @@ export default function GuardianDashboardPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Ward Selector & Identity HUD */}
-      <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-amber-500">
              <Target className="h-4 w-4" />
@@ -93,7 +93,7 @@ export default function GuardianDashboardPage() {
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 md:gap-4 bg-white/5 p-2 rounded-2xl md:rounded-3xl border border-white/10 w-full xl:w-auto">
+        <div className="flex flex-wrap items-center gap-3 md:gap-4 bg-muted/50 p-2 rounded-2xl md:rounded-3xl border border-border w-full xl:w-auto">
           {wards.map((ward: any) => (
             <button
               key={ward._id}
@@ -102,7 +102,7 @@ export default function GuardianDashboardPage() {
                 "flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 md:py-3 rounded-xl md:rounded-2xl transition-all border",
                 selectedWardId === ward._id 
                   ? "bg-amber-500 border-amber-500 text-black shadow-lg shadow-amber-500/20" 
-                  : "bg-transparent border-transparent text-muted-foreground hover:text-white"
+                  : "bg-transparent border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               <Avatar className="h-6 w-6 md:h-8 md:w-8 border border-black/10">
@@ -122,7 +122,7 @@ export default function GuardianDashboardPage() {
 
       {isSummaryLoading ? (
          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            {Array(4).fill(0).map((_, i) => <Skeleton key={i} className="h-32 rounded-3xl bg-white/5" />)}
+            {Array(4).fill(0).map((_, i) => <Skeleton key={i} className="h-32 rounded-3xl bg-muted/50" />)}
          </div>
       ) : summary && (
         <>
@@ -164,7 +164,7 @@ export default function GuardianDashboardPage() {
 
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 md:gap-8">
             {/* Academic Matrix Feed */}
-            <Card className="xl:col-span-2 bg-[#0a0a0a] border-white/5 rounded-[2rem] md:rounded-[2.5rem] p-5 md:p-8 overflow-hidden relative group">
+            <Card className="xl:col-span-2 bg-card border-border/50 rounded-[2rem] md:rounded-[2.5rem] p-5 md:p-8 overflow-hidden relative group">
                <div className="absolute top-0 right-0 p-20 -m-10 bg-amber-500/5 blur-[80px] rounded-full" />
                
                <div className="relative z-10 flex flex-col h-full">
@@ -173,20 +173,20 @@ export default function GuardianDashboardPage() {
                         <span className="text-[10px] font-black uppercase tracking-widest text-amber-500">Academic Feed</span>
                         <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter">Evaluation Streams</h3>
                      </div>
-                     <Button variant="outline" className="w-full sm:w-auto rounded-xl border-white/10 text-[8px] md:text-[9px] font-black uppercase tracking-widest h-10 hover:bg-amber-500 hover:text-black hover:border-amber-500 transition-all">
+                     <Button variant="outline" className="w-full sm:w-auto rounded-xl border-border text-[8px] md:text-[9px] font-black uppercase tracking-widest h-10 hover:bg-amber-500 hover:text-black hover:border-amber-500 transition-all">
                         Detailed Records
                      </Button>
                   </div>
 
                   <div className="space-y-3 md:space-y-4">
                      {summary.results.length === 0 ? (
-                        <div className="py-12 md:py-20 text-center opacity-30 border border-dashed border-white/10 rounded-2xl md:rounded-3xl">
+                        <div className="py-12 md:py-20 text-center opacity-30 border border-dashed border-border rounded-2xl md:rounded-3xl">
                            <BarChart3 className="h-6 w-6 md:h-8 md:w-8 mx-auto mb-2" />
                            <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest">No signals detected</p>
                         </div>
                      ) : (
                         summary.results.map((result: any) => (
-                           <div key={result.id} className="flex items-center justify-between p-4 md:p-6 rounded-2xl md:rounded-3xl bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all group/item">
+                           <div key={result.id} className="flex items-center justify-between p-4 md:p-6 rounded-2xl md:rounded-3xl bg-muted/50 border border-border/50 hover:border-amber-500/30 transition-all group/item">
                               <div className="flex items-center gap-3 md:gap-5">
                                  <div className={cn(
                                    "h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl flex items-center justify-center border transition-all",
@@ -218,7 +218,7 @@ export default function GuardianDashboardPage() {
             {/* Quick Handshake Matrix */}
             <div className="space-y-6">
                <Card className="bg-amber-500 text-black rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-8 shadow-2xl shadow-amber-500/10 relative overflow-hidden group">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-accent blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
                   <div className="relative z-10 space-y-4 md:space-y-6">
                      <div className="space-y-1 md:space-y-2">
                         <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-60">Strategic Action</span>
@@ -237,10 +237,10 @@ export default function GuardianDashboardPage() {
                   </div>
                </Card>
 
-               <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-8 relative group overflow-hidden">
+               <Card className="bg-card border-border/50 rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-8 relative group overflow-hidden">
                   <div className="relative z-10 space-y-5 md:space-y-6">
                      <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-white/5 flex items-center justify-center">
+                        <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-muted/50 flex items-center justify-center">
                            <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-amber-500" />
                         </div>
                         <div className="flex flex-col">
@@ -250,11 +250,11 @@ export default function GuardianDashboardPage() {
                      </div>
                      
                      <div className="space-y-2 md:space-y-3">
-                        <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-2 md:pb-3">
+                        <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-2 md:pb-3">
                            <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Linked Wards</span>
                            <span>{wards.length} Nodes</span>
                         </div>
-                        <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-2 md:pb-3">
+                        <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-2 md:pb-3">
                            <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Latency</span>
                            <span className="text-brand-500">Operational</span>
                         </div>
@@ -264,7 +264,7 @@ export default function GuardianDashboardPage() {
                         </div>
                      </div>
 
-                     <Button variant="ghost" className="w-full h-11 md:h-12 rounded-xl bg-white/5 hover:bg-white/10 text-[8px] md:text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-white transition-all">
+                     <Button variant="ghost" className="w-full h-11 md:h-12 rounded-xl bg-muted/50 hover:bg-muted text-[8px] md:text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-all">
                         Support Matrix
                      </Button>
                   </div>
@@ -287,13 +287,13 @@ function DiagnosticCard({ title, value, label, icon: Icon, trend, subValue, stat
 
   return (
     <Card className={cn(
-      "bg-[#0a0a0a] border-white/5 rounded-3xl p-6 relative overflow-hidden group hover:border-white/10 transition-all duration-500",
+      "bg-card border-border/50 rounded-3xl p-6 relative overflow-hidden group hover:border-border transition-all duration-500",
     )}>
        <div className={cn("absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-all duration-700", colorMap[color].split(' ')[0])} />
        
        <div className="relative z-10 space-y-4">
           <div className="flex items-center justify-between">
-             <div className={cn("h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center border transition-all duration-500 group-hover:scale-110", colorMap[color].split(' ').slice(1).join(' '))}>
+             <div className={cn("h-10 w-10 rounded-xl bg-muted/50 flex items-center justify-center border transition-all duration-500 group-hover:scale-110", colorMap[color].split(' ').slice(1).join(' '))}>
                 <Icon className="h-5 w-5" />
              </div>
              {trend && (
@@ -317,7 +317,7 @@ function DiagnosticCard({ title, value, label, icon: Icon, trend, subValue, stat
              <h4 className="text-2xl font-black italic tracking-tighter uppercase">{value}</h4>
              <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold text-muted-foreground/60">{label}</span>
-                {subValue && <span className="text-[9px] font-black text-white/40 uppercase tracking-widest">{subValue}</span>}
+                {subValue && <span className="text-[9px] font-black text-muted-foreground/50 uppercase tracking-widest">{subValue}</span>}
              </div>
           </div>
        </div>

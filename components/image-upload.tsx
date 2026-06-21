@@ -64,7 +64,7 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
       <div 
         onClick={() => !isUploading && fileInputRef.current?.click()}
         className={cn(
-          "relative group cursor-pointer border-2 border-dashed border-white/5 rounded-xl h-full flex flex-col items-center justify-center transition-all hover:border-brand-500/30 hover:bg-brand-500/[0.02] overflow-hidden bg-white/[0.01]",
+          "relative group cursor-pointer border-2 border-dashed border-border/50 rounded-xl h-full flex flex-col items-center justify-center transition-all hover:border-brand-500/30 hover:bg-brand-500/[0.02] overflow-hidden bg-muted/30",
           value && "border-none shadow-2xl shadow-brand-500/5"
         )}
       >
@@ -83,7 +83,7 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
                <div className="h-8 w-8 rounded-full bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/40">
                   <UploadCloud className="h-4 w-4 text-black" />
                </div>
-               <span className="text-[8px] font-black uppercase tracking-[0.2em] text-white drop-shadow-md">Replace</span>
+               <span className="text-[8px] font-black uppercase tracking-[0.2em] text-foreground drop-shadow-md">Replace</span>
             </div>
             <button 
               type="button"
@@ -91,7 +91,7 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
                 e.stopPropagation();
                 onChange('');
               }}
-              className="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white flex items-center justify-center hover:bg-red-500 hover:border-red-500 transition-all shadow-xl z-20"
+              className="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-black/60 backdrop-blur-md border border-border text-foreground flex items-center justify-center hover:bg-red-500 hover:border-red-500 transition-all shadow-xl z-20"
             >
               <X className="h-3 w-3" />
             </button>
@@ -104,7 +104,7 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
                  <Loader2 className="h-6 w-6 animate-spin text-brand-500 relative" />
               </div>
             ) : (
-              <div className="h-10 w-10 rounded-lg bg-white/[0.03] border border-white/5 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-500/20 transition-all duration-500 shadow-inner">
+              <div className="h-10 w-10 rounded-lg bg-white/[0.03] border border-border/50 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-500/20 transition-all duration-500 shadow-inner">
                  <ImageIcon className="h-5 w-5 opacity-40 group-hover:opacity-100 transition-opacity" />
               </div>
             )}

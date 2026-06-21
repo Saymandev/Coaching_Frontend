@@ -29,12 +29,12 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
 
   if (isLoading) {
     return (
-      <div className="h-48 w-full bg-white/[0.02] border border-white/5 rounded-[2.5rem] animate-pulse" />
+      <div className="h-48 w-full bg-muted/50 border border-border/50 rounded-[2.5rem] animate-pulse" />
     );
   }
 
   return (
-    <div className="relative group overflow-hidden rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-6 md:p-8 lg:p-12 shadow-2xl">
+    <div className="relative group overflow-hidden rounded-[2.5rem] border border-border/50 bg-card p-6 md:p-8 lg:p-12 shadow-2xl">
       {/* Abstract Background Elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
@@ -59,13 +59,13 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
               <span className="text-brand-500 leading-normal">{user?.fullName.split(' ')[0]}</span>
             </h1>
             <p className="text-muted-foreground/60 text-xs lg:text-sm font-bold uppercase tracking-[0.2em] max-w-xl italic">
-               Your cognitive trajectory is currently optimized for <span className="text-white">Strategic Evolution</span>. All academic matrix signals are nominal.
+               Your cognitive trajectory is currently optimized for <span className="text-foreground">Strategic Evolution</span>. All academic matrix signals are nominal.
             </p>
           </div>
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 md:gap-4 pt-4">
              {stats.map((stat, i) => (
-               <div key={i} className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 md:py-3 rounded-2xl bg-white/[0.03] border border-white/10 group-hover:border-white/20 transition-all min-w-0">
+               <div key={i} className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 md:py-3 rounded-2xl bg-white/[0.03] border border-border group-hover:border-border transition-all min-w-0">
                   <div className={`p-1.5 md:p-2 rounded-xl shrink-0 ${stat.bg}`}>
                      <stat.icon className={`h-3.5 w-3.5 md:h-4 md:w-4 ${stat.color}`} />
                   </div>
@@ -81,9 +81,9 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
         {/* Visual Rank Badge */}
         <div className="relative flex-shrink-0 lg:w-48 lg:h-48 flex items-center justify-center">
             <div className="absolute inset-0 bg-brand-500/10 blur-3xl rounded-full animate-pulse" />
-            <div className="relative w-32 h-32 rounded-[2.5rem] bg-gradient-to-br from-brand-500/20 to-blue-500/20 border border-white/10 flex flex-col items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform duration-500">
+            <div className="relative w-32 h-32 rounded-[2.5rem] bg-gradient-to-br from-brand-500/20 to-blue-500/20 border border-border flex flex-col items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform duration-500">
                <Rocket className="h-8 w-8 text-brand-500 mb-2" />
-               <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Status</span>
+               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Status</span>
                <span className="text-sm font-black uppercase tracking-tighter text-brand-400">Advanced</span>
             </div>
         </div>

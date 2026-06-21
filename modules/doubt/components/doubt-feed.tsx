@@ -41,7 +41,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
     return (
       <div className="space-y-4">
         {Array(4).fill(0).map((_, i) => (
-          <div key={i} className="h-32 rounded-3xl bg-white/[0.02] border border-white/5 animate-pulse" />
+          <div key={i} className="h-32 rounded-3xl bg-muted/50 border border-border/50 animate-pulse" />
         ))}
       </div>
     );
@@ -50,7 +50,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
   return (
     <div className="space-y-4">
       {doubts.length === 0 ? (
-        <div className="p-12 text-center border border-dashed border-white/5 rounded-[2rem] bg-white/[0.01]">
+        <div className="p-12 text-center border border-dashed border-border/50 rounded-[2rem] bg-muted/30">
           <HelpCircle className="h-12 w-12 text-muted-foreground/20 mx-auto mb-4" />
           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No Academic Queries Indexed</p>
         </div>
@@ -62,8 +62,8 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
             className={cn(
               "p-6 rounded-[2rem] border transition-all cursor-pointer group relative overflow-hidden",
               selectedId === doubt._id 
-                ? "bg-white/[0.05] border-brand-500/50 shadow-2xl shadow-brand-500/10" 
-                : "bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10"
+                ? "bg-muted border-brand-500/50 shadow-2xl shadow-brand-500/10" 
+                : "bg-muted/50 border-border/50 hover:bg-white/[0.04] hover:border-border"
             )}
           >
             {/* Design Decoration */}
@@ -76,7 +76,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
               <div className="space-y-3 flex-1">
                 <div className="flex items-center gap-3">
                    {getStatusBadge(doubt.status)}
-                   <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-white/5 px-2 py-0.5 rounded-full border border-white/5">
+                   <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 px-2 py-0.5 rounded-full border border-border/50">
                       {doubt.course?.title}
                    </span>
                 </div>
@@ -92,7 +92,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
                 <div className="flex items-center gap-6 pt-2">
                    <div className="flex items-center gap-2">
                       <User className="h-3.5 w-3.5 text-brand-500" />
-                      <span className="text-[10px] font-black uppercase text-white/60 tracking-tighter">{doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'Personnel'}</span>
+                      <span className="text-[10px] font-black uppercase text-muted-foreground tracking-tighter">{doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'Personnel'}</span>
                    </div>
                    {doubt.batch && (
                      <div className="flex items-center gap-2">

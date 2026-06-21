@@ -100,7 +100,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden rounded-[1.5rem] md:rounded-[2.5rem] backdrop-blur-2xl">
+      <DialogContent className="max-w-[95vw] sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden rounded-[1.5rem] md:rounded-[2.5rem] backdrop-blur-2xl">
         <DialogHeader className="p-6 md:p-10 pb-4 relative">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-50" />
           <DialogTitle className="text-2xl md:text-4xl font-black uppercase italic tracking-tighter flex items-center gap-3">
@@ -125,7 +125,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                     <FormItem>
                       <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Identity Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Full Name..." {...field} className="h-11 md:h-12 rounded-xl bg-white/5 border-white/10 focus:border-amber-500/50 uppercase text-[10px] font-bold" />
+                        <Input placeholder="Full Name..." {...field} className="h-11 md:h-12 rounded-xl bg-muted/50 border-border focus:border-amber-500/50 uppercase text-[10px] font-bold" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -139,7 +139,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                     <FormItem>
                       <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Contact Email</FormLabel>
                       <FormControl>
-                        <Input type="email" placeholder="email@domain.com" disabled={!!initialData} {...field} className="h-11 md:h-12 rounded-xl bg-white/5 border-white/10 focus:border-amber-500/50 text-[10px] font-bold" />
+                        <Input type="email" placeholder="email@domain.com" disabled={!!initialData} {...field} className="h-11 md:h-12 rounded-xl bg-muted/50 border-border focus:border-amber-500/50 text-[10px] font-bold" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -153,7 +153,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                     <FormItem>
                       <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Contact Sequence</FormLabel>
                       <FormControl>
-                        <Input placeholder="+880..." {...field} className="h-11 md:h-12 rounded-xl bg-white/5 border-white/10 focus:border-amber-500/50 text-[10px] font-bold" />
+                        <Input placeholder="+880..." {...field} className="h-11 md:h-12 rounded-xl bg-muted/50 border-border focus:border-amber-500/50 text-[10px] font-bold" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -169,7 +169,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                         {initialData ? 'Security Override' : 'Security Matrix Password'}
                       </FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="••••••••" {...field} className="h-11 md:h-12 rounded-xl bg-white/5 border-white/10 focus:border-amber-500/50 text-[10px] font-bold" />
+                        <Input type="password" placeholder="••••••••" {...field} className="h-11 md:h-12 rounded-xl bg-muted/50 border-border focus:border-amber-500/50 text-[10px] font-bold" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -197,11 +197,11 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                             placeholder="SEARCH PERSONNEL..." 
                             value={studentSearch}
                             onChange={(e) => setStudentSearch(e.target.value)}
-                            className="h-11 md:h-12 pl-12 rounded-xl bg-white/5 border-white/10 text-[9px] font-black uppercase tracking-widest focus:border-amber-500/50 transition-all placeholder:text-muted-foreground/20"
+                            className="h-11 md:h-12 pl-12 rounded-xl bg-muted/50 border-border text-[9px] font-black uppercase tracking-widest focus:border-amber-500/50 transition-all placeholder:text-muted-foreground/20"
                           />
                         </div>
 
-                        <ScrollArea className="h-[200px] md:h-[250px] w-full rounded-2xl border border-white/5 bg-white/[0.02] p-3 md:p-4">
+                        <ScrollArea className="h-[200px] md:h-[250px] w-full rounded-2xl border border-border/50 bg-muted/50 p-3 md:p-4">
                           <div className="grid grid-cols-1 gap-4">
                             {/* Discovery Results Matrix */}
                             {studentSearch.length >= 2 && (
@@ -210,7 +210,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                                    <Search className="h-3 w-3 text-amber-500" />
                                    <span className="text-[8px] font-black uppercase tracking-[0.2em] text-amber-500/60">Discovery Results</span>
                                 </div>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 pb-4 border-b border-white/5">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 pb-4 border-b border-border/50">
                                   {students.filter(s => !field.value?.includes(s._id)).length === 0 ? (
                                     <p className="text-[9px] font-bold text-muted-foreground/30 p-4 text-center uppercase tracking-widest italic">No new personnel</p>
                                   ) : (
@@ -238,7 +238,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                                </div>
                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3">
                                  {field.value?.length === 0 ? (
-                                   <p className="text-[9px] font-bold text-muted-foreground/30 p-6 md:p-8 text-center uppercase tracking-widest border-2 border-dashed border-white/5 rounded-2xl">No ward links</p>
+                                   <p className="text-[9px] font-bold text-muted-foreground/30 p-6 md:p-8 text-center uppercase tracking-widest border-2 border-dashed border-border/50 rounded-2xl">No ward links</p>
                                  ) : (
                                    field.value?.map((id: string) => {
                                      // Combine current search results with already linked students to find the metadata
@@ -298,13 +298,13 @@ function StudentSelectionItem({ student, isSelected, onToggle }: { student: any,
         "flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all active:scale-95",
         isSelected 
           ? "bg-amber-500/10 border-amber-500/40 text-amber-500 shadow-lg shadow-amber-500/5" 
-          : "bg-white/5 border-white/5 hover:bg-white/10 text-muted-foreground"
+          : "bg-muted/50 border-border/50 hover:bg-muted text-muted-foreground"
       )}
     >
        <Checkbox 
          checked={isSelected}
          className={cn(
-           "h-4 w-4 border-white/20",
+           "h-4 w-4 border-border",
            isSelected && "border-amber-500 data-[state=checked]:bg-amber-500 data-[state=checked]:text-black"
          )}
        />

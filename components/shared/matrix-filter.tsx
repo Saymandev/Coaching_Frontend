@@ -97,7 +97,7 @@ export const MatrixFilter = ({
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <input 
               placeholder={placeholder}
-              className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-xl md:rounded-2xl h-11 md:h-12 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+              className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-xl md:rounded-2xl h-11 md:h-12 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value);
@@ -113,8 +113,8 @@ export const MatrixFilter = ({
               <Button 
                 variant="outline" 
                 className={cn(
-                  "h-11 md:h-12 rounded-xl md:rounded-2xl border-white/10 bg-white/5 text-[9px] font-black uppercase tracking-widest px-6 gap-3 transition-all",
-                  activeFiltersCount > 0 ? "border-brand-500/50 text-brand-500 bg-brand-500/5" : "hover:bg-white/10"
+                  "h-11 md:h-12 rounded-xl md:rounded-2xl border-border bg-muted/50 text-[9px] font-black uppercase tracking-widest px-6 gap-3 transition-all",
+                  activeFiltersCount > 0 ? "border-brand-500/50 text-brand-500 bg-brand-500/5" : "hover:bg-muted"
                 )}
               >
                 <Filter className="h-4 w-4" />
@@ -126,9 +126,9 @@ export const MatrixFilter = ({
                 )}
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-[320px] bg-black border-white/10 p-6 rounded-2xl shadow-2xl z-50">
+            <PopoverContent className="w-[320px] bg-black border-border p-6 rounded-2xl shadow-2xl z-50">
               <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                <div className="flex items-center justify-between border-b border-border/50 pb-4">
                   <div className="flex items-center gap-2 text-brand-500">
                     <Zap className="h-4 w-4" />
                     <span className="text-[10px] font-black uppercase tracking-widest">Filter Matrix</span>
@@ -150,13 +150,13 @@ export const MatrixFilter = ({
                           value={filters[field.id] || 'all'} 
                           onValueChange={(val) => handleFilterChange(field.id, val)}
                         >
-                          <SelectTrigger className="h-10 bg-white/5 border-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest">
+                          <SelectTrigger className="h-10 bg-muted/50 border-border rounded-xl text-[9px] font-black uppercase tracking-widest">
                             <div className="flex items-center gap-2">
                               {field.icon && <field.icon className="h-3.5 w-3.5 text-brand-500" />}
                               <SelectValue placeholder={`Select ${field.label}`} />
                             </div>
                           </SelectTrigger>
-                          <SelectContent className="bg-black border-white/10">
+                          <SelectContent className="bg-black border-border">
                             <SelectItem value="all">Every {field.label}</SelectItem>
                             {field.options?.map((opt) => (
                               <SelectItem key={opt.value} value={opt.value}>
@@ -170,7 +170,7 @@ export const MatrixFilter = ({
                       {field.type === 'date' && (
                         <Input 
                           type="date"
-                          className="h-10 bg-white/5 border-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest outline-none"
+                          className="h-10 bg-muted/50 border-border rounded-xl text-[9px] font-black uppercase tracking-widest outline-none"
                           value={filters[field.id] || ''}
                           onChange={(e) => handleFilterChange(field.id, e.target.value)}
                         />
@@ -178,7 +178,7 @@ export const MatrixFilter = ({
 
                       {field.type === 'text' && (
                         <Input 
-                          className="h-10 bg-white/5 border-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest"
+                          className="h-10 bg-muted/50 border-border rounded-xl text-[9px] font-black uppercase tracking-widest"
                           placeholder={`Enter ${field.label}...`}
                           value={filters[field.id] || ''}
                           onChange={(e) => handleFilterChange(field.id, e.target.value)}

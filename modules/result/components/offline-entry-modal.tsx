@@ -100,7 +100,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[600px] bg-black border-white/10 p-0 overflow-hidden rounded-[2rem]">
+      <DialogContent className="sm:max-w-[600px] bg-black border-border p-0 overflow-hidden rounded-[2rem]">
         <div className="absolute top-0 right-0 p-40 -m-20 bg-brand-500/[0.03] blur-[100px] rounded-full pointer-events-none" />
         
         <div className="p-8 pb-6">
@@ -124,7 +124,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                      placeholder="Search personnel by name or ID..."
                      value={searchTerm}
                      onChange={(e) => setSearchTerm(e.target.value)}
-                     className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-xs font-bold uppercase tracking-widest focus:border-brand-500/50 transition-all"
+                     className="h-14 pl-12 bg-muted/50 border-border rounded-2xl text-xs font-bold uppercase tracking-widest focus:border-brand-500/50 transition-all"
                    />
                 </div>
                 
@@ -138,10 +138,10 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                        <button
                          key={student._id}
                          onClick={() => setSelectedStudent(student._id)}
-                         className="w-full flex items-center justify-between p-3 rounded-2xl bg-white/5 hover:bg-brand-500/10 border border-transparent hover:border-brand-500/20 transition-all text-left"
+                         className="w-full flex items-center justify-between p-3 rounded-2xl bg-muted/50 hover:bg-brand-500/10 border border-transparent hover:border-brand-500/20 transition-all text-left"
                        >
                          <div className="flex items-center gap-4">
-                           <Avatar className="h-10 w-10 border border-white/10">
+                           <Avatar className="h-10 w-10 border border-border">
                               <AvatarImage src={student.user?.avatarUrl} />
                               <AvatarFallback className="bg-black text-[10px]">{student.user?.fullName?.[0]}</AvatarFallback>
                            </Avatar>
@@ -150,7 +150,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                              <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{student.studentId}</p>
                            </div>
                          </div>
-                         <div className="h-6 w-6 rounded-full bg-white/5 flex items-center justify-center">
+                         <div className="h-6 w-6 rounded-full bg-muted/50 flex items-center justify-center">
                             <CheckCircle2 className="h-3 w-3 text-muted-foreground" />
                          </div>
                        </button>
@@ -160,9 +160,9 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
              </div>
           ) : (
              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-muted/50 border border-border flex items-center justify-between">
                    <div className="flex items-center gap-4">
-                     <Avatar className="h-12 w-12 border border-white/10">
+                     <Avatar className="h-12 w-12 border border-border">
                         <AvatarImage src={students.find((s:any) => s._id === selectedStudent)?.user?.avatarUrl} />
                         <AvatarFallback className="bg-black text-[10px]">{students.find((s:any) => s._id === selectedStudent)?.user?.fullName?.[0]}</AvatarFallback>
                      </Avatar>
@@ -176,7 +176,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                      variant="ghost" 
                      size="sm"
                      onClick={() => setSelectedStudent(null)}
-                     className="text-[9px] font-black uppercase hover:bg-white/10"
+                     className="text-[9px] font-black uppercase hover:bg-muted"
                    >
                       Change
                    </Button>
@@ -192,7 +192,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                      max={totalMarks}
                      value={marks}
                      onChange={(e) => setMarks(e.target.value)}
-                     className="h-16 text-center text-xl font-black bg-white/5 border-white/10 focus:border-brand-500/50 rounded-2xl"
+                     className="h-16 text-center text-xl font-black bg-muted/50 border-border focus:border-brand-500/50 rounded-2xl"
                      placeholder="0.0"
                    />
                 </div>

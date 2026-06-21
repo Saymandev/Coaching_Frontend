@@ -34,10 +34,10 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-black/95 border-white/10 p-0 overflow-hidden max-w-[90vw] lg:max-w-5xl rounded-[3rem] shadow-2xl">
+      <DialogContent className="bg-black/95 border-border p-0 overflow-hidden max-w-[90vw] lg:max-w-5xl rounded-[3rem] shadow-2xl">
         <div className="flex flex-col h-full bg-black">
           {/* Hardware Header */}
-          <div className="p-6 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
+          <div className="p-6 border-b border-border/50 bg-muted/50 flex justify-between items-center">
             <div className="flex items-center gap-4">
               <div className="h-10 w-10 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
                  <Play className="h-5 w-5 text-brand-500 fill-brand-500" />
@@ -54,7 +54,7 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
                variant="ghost" 
                size="icon" 
                onClick={() => onOpenChange(false)}
-               className="h-10 w-10 rounded-xl hover:bg-white/5 text-white/40"
+               className="h-10 w-10 rounded-xl hover:bg-muted/50 text-muted-foreground/50"
             >
                <X className="h-5 w-5" />
             </Button>
@@ -80,22 +80,22 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
 
              {/* HUD Overlays */}
              <div className="absolute top-4 left-4 pointer-events-none">
-                <div className="bg-black/40 backdrop-blur-xl border border-white/10 rounded-xl px-3 py-1.5 flex items-center gap-2">
+                <div className="bg-black/40 backdrop-blur-xl border border-border rounded-xl px-3 py-1.5 flex items-center gap-2">
                    <ShieldCheck className="h-3 w-3 text-brand-500" />
-                   <span className="text-[8px] font-black uppercase tracking-widest text-white/80">Secured Transmission</span>
+                   <span className="text-[8px] font-black uppercase tracking-widest text-foreground/80">Secured Transmission</span>
                 </div>
              </div>
           </div>
 
           {/* Metadata Footer */}
-          <div className="p-8 bg-white/[0.01] border-t border-white/5">
+          <div className="p-8 bg-muted/30 border-t border-border/50">
              <div className="flex justify-between items-center">
                 <div className="flex items-center gap-6">
                    <div className="flex flex-col">
                       <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Digital Bitrate</span>
-                      <span className="text-xs font-bold text-white uppercase italic">Optimal HD</span>
+                      <span className="text-xs font-bold text-foreground uppercase italic">Optimal HD</span>
                    </div>
-                   <div className="h-8 w-px bg-white/5" />
+                   <div className="h-8 w-px bg-muted/50" />
                    <div className="flex flex-col">
                       <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Encryption</span>
                       <span className="text-xs font-bold text-brand-500 uppercase">ACTIVE</span>
@@ -103,9 +103,9 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
                 </div>
 
                 <div className="flex gap-3">
-                   <div className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl flex items-center gap-2">
+                   <div className="px-4 py-2 bg-muted/50 border border-border rounded-xl flex items-center gap-2">
                       <Zap className="h-3 w-3 text-brand-500" />
-                      <span className="text-[8px] font-black uppercase text-white/60">Turbo Protocol</span>
+                      <span className="text-[8px] font-black uppercase text-muted-foreground">Turbo Protocol</span>
                    </div>
                 </div>
              </div>

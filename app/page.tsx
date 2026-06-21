@@ -23,7 +23,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-sm">
-              <GraduationCap className="h-6 w-6 text-white" />
+              <GraduationCap className="h-6 w-6 text-foreground" />
             </div>
             <span className="text-xl font-black uppercase tracking-tighter italic text-foreground">
               Zahid Vai <span className="text-brand-600 dark:text-brand-500">Coaching</span>

@@ -55,7 +55,7 @@ export default function BatchesPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div>
           <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic">
             Cohort <span className="text-brand-500">Matrix</span>
@@ -77,7 +77,7 @@ export default function BatchesPage() {
          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
          <input 
            placeholder="SCAN COHORT MATRIX..."
-           className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-xl md:rounded-2xl h-12 md:h-14 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+           className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-xl md:rounded-2xl h-12 md:h-14 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
            value={searchTerm}
            onChange={(e) => setSearchTerm(e.target.value)}
          />

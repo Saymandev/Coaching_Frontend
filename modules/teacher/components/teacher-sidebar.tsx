@@ -45,7 +45,7 @@ export function TeacherSidebar() {
   return (
     <aside 
       className={cn(
-        "fixed left-0 top-0 h-screen bg-[#050505] border-r border-white/5 transition-all duration-500 ease-in-out z-50 overflow-hidden group/sidebar",
+        "fixed left-0 top-0 h-screen bg-[#050505] border-r border-border/50 transition-all duration-500 ease-in-out z-50 overflow-hidden group/sidebar",
         isSidebarOpen ? "w-[280px]" : "w-[80px]",
         "lg:translate-x-0",
         !isSidebarOpen ? "-translate-x-full lg:translate-x-0" : "translate-x-0"
@@ -78,7 +78,7 @@ export function TeacherSidebar() {
               variant="ghost" 
               size="icon" 
               onClick={toggleSidebar}
-              className="h-10 w-10 rounded-xl hover:bg-white/5 lg:hidden shrink-0 text-muted-foreground hover:text-white"
+              className="h-10 w-10 rounded-xl hover:bg-muted/50 lg:hidden shrink-0 text-muted-foreground hover:text-foreground"
             >
               <X className="h-5 w-5" />
             </Button>
@@ -102,7 +102,7 @@ export function TeacherSidebar() {
                   "flex items-center gap-4 px-3 py-3 rounded-2xl transition-all duration-300 group/item relative",
                   isActive 
                     ? "bg-brand-500/10 text-brand-500" 
-                    : "text-muted-foreground hover:bg-white/[0.03] hover:text-white"
+                    : "text-muted-foreground hover:bg-white/[0.03] hover:text-foreground"
                 )}
               >
                 {isActive && (
@@ -124,7 +124,7 @@ export function TeacherSidebar() {
         </nav>
 
         {/* Footer Actions */}
-        <div className="space-y-4 pt-4 border-t border-white/5">
+        <div className="space-y-4 pt-4 border-t border-border/50">
           <button
             onClick={logout}
             className="flex items-center gap-4 px-3 py-3 w-full rounded-2xl text-muted-foreground hover:bg-red-500/5 hover:text-red-500 transition-all duration-300"
@@ -142,7 +142,7 @@ export function TeacherSidebar() {
             variant="ghost" 
             size="icon" 
             onClick={toggleSidebar}
-            className="h-10 w-full hover:bg-white/5 border border-white/5 rounded-xl hidden md:flex"
+            className="h-10 w-full hover:bg-muted/50 border border-border/50 rounded-xl hidden md:flex"
           >
             {isSidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           </Button>

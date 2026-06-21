@@ -51,19 +51,19 @@ export default function ChatPage() {
               </div>
               <div className="space-y-1">
                  <h3 className="text-lg font-black uppercase italic tracking-tighter text-red-500">Curriculum Signal Lockdown</h3>
-                 <p className="text-[10px] font-bold text-white/60 uppercase tracking-[0.2em]">
+                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">
                    Your communication link within the Course Matrix has been modulated. Outgoing transmissions are suspended.
                  </p>
               </div>
            </div>
            <div className="flex flex-col items-end gap-1">
               <span className="text-[10px] font-black uppercase tracking-widest text-red-500/60">Status: Restricted</span>
-              <span className="text-xs font-black text-white uppercase italic">Access Denied</span>
+              <span className="text-xs font-black text-foreground uppercase italic">Access Denied</span>
            </div>
         </div>
       )}
 
-      <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-white/5 bg-black/20 backdrop-blur-3xl shadow-2xl">
+      <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-border/50 bg-black/20 backdrop-blur-3xl shadow-2xl">
         {/* Sidebar Sector */}
         <div className={cn(
           "w-full md:w-80 flex shrink-0",
@@ -103,7 +103,7 @@ export default function ChatPage() {
               </div>
               
               <div className="space-y-4">
-                <h2 className="text-3xl font-black uppercase italic tracking-tighter text-white">Grid <span className="text-brand-500">Synchronization</span> Needed</h2>
+                <h2 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Grid <span className="text-brand-500">Synchronization</span> Needed</h2>
                 <p className="max-w-md text-[11px] font-bold text-muted-foreground uppercase tracking-[0.25em] leading-relaxed mx-auto opacity-60">
                   Select a Batch Channel or initialize a Quantum Signal to establish a specialized communication link with institutional faculty.
                 </p>

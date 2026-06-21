@@ -32,7 +32,7 @@ interface NexusAchievementVaultProps {
 export function NexusAchievementVault({ achievements = [], badges = [], isLoading }: NexusAchievementVaultProps) {
   if (isLoading) {
     return (
-      <div className="h-48 sm:h-64 w-full bg-white/[0.02] border border-white/5 rounded-2xl sm:rounded-[2.5rem] animate-pulse" />
+      <div className="h-48 sm:h-64 w-full bg-muted/50 border border-border/50 rounded-2xl sm:rounded-[2.5rem] animate-pulse" />
     );
   }
 
@@ -63,7 +63,7 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
               <motion.div 
                 key={badge._id}
                 whileHover={{ scale: 1.1, rotate: 5 }}
-                className="aspect-square rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col items-center justify-center p-2 group cursor-help relative"
+                className="aspect-square rounded-xl sm:rounded-2xl bg-white/[0.03] border border-border flex flex-col items-center justify-center p-2 group cursor-help relative"
               >
                  <div className="text-xl sm:text-2xl mb-1 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.5)] transition-all">
                     {badge.icon || '🏅'}
@@ -71,7 +71,7 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
                  <span className="text-[6px] sm:text-[7px] font-black uppercase tracking-tighter text-center line-clamp-1 opacity-40 group-hover:opacity-100">{badge.name}</span>
                  
                  {/* Tooltip Simulation */}
-                 <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-28 sm:w-32 p-2 bg-black border border-white/10 rounded-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-50 shadow-2xl hidden sm:block">
+                 <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-28 sm:w-32 p-2 bg-black border border-border rounded-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-50 shadow-2xl hidden sm:block">
                     <p className="text-[7px] sm:text-[8px] font-bold text-center leading-tight">{badge.description}</p>
                  </div>
               </motion.div>
@@ -80,8 +80,8 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
        )}
 
        {!hasItems ? (
-          <div className="p-10 sm:p-12 md:p-16 rounded-2xl sm:rounded-[2.5rem] border border-dashed border-white/5 bg-white/[0.01] flex flex-col items-center justify-center gap-3 sm:gap-4 text-center group">
-             <div className="p-4 sm:p-6 rounded-full bg-white/[0.02] border border-white/5 group-hover:bg-purple-500/5 transition-all">
+          <div className="p-10 sm:p-12 md:p-16 rounded-2xl sm:rounded-[2.5rem] border border-dashed border-border/50 bg-muted/30 flex flex-col items-center justify-center gap-3 sm:gap-4 text-center group">
+             <div className="p-4 sm:p-6 rounded-full bg-muted/50 border border-border/50 group-hover:bg-purple-500/5 transition-all">
                 <Award className="h-8 w-8 sm:h-10 md:h-12 sm:w-10 md:w-12 text-muted-foreground/20 group-hover:text-purple-500/40 transition-all" />
              </div>
              <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-muted-foreground/40 italic max-w-xs">No academic credentials archived in this session matrix.</p>
@@ -91,7 +91,7 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
              {achievements.map((cert) => (
                 <motion.div 
                   key={cert._id}
-                  className="relative group rounded-2xl sm:rounded-3xl border border-white/5 bg-[#0a0a0a] p-4 sm:p-5 hover:border-purple-500/30 transition-all overflow-hidden shadow-xl"
+                  className="relative group rounded-2xl sm:rounded-3xl border border-border/50 bg-card p-4 sm:p-5 hover:border-purple-500/30 transition-all overflow-hidden shadow-xl"
                 >
                    <div className="flex items-center justify-between relative z-10 gap-3">
                       <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
@@ -103,7 +103,7 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
                           <p className="text-[7px] sm:text-[8px] font-bold text-muted-foreground/40 uppercase tracking-widest truncate">{cert.certificateSerial}</p>
                         </div>
                       </div>
-                      <Button variant="ghost" size="icon" className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg bg-white/5 hover:bg-purple-500/10 hover:text-purple-400 flex-shrink-0">
+                      <Button variant="ghost" size="icon" className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg bg-muted/50 hover:bg-purple-500/10 hover:text-purple-400 flex-shrink-0">
                          <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                       </Button>
                    </div>

@@ -58,7 +58,7 @@ export const GuardianSidebar = () => {
           : 0 
       }}
       className={cn(
-        "fixed left-0 top-0 h-screen bg-[#050505] border-r border-white/5 z-50 flex flex-col transition-all duration-500 ease-in-out shadow-[10px_0_30px_rgba(0,0,0,0.5)]",
+        "fixed left-0 top-0 h-screen bg-[#050505] border-r border-border/50 z-50 flex flex-col transition-all duration-500 ease-in-out shadow-[10px_0_30px_rgba(0,0,0,0.5)]",
         !isSidebarOpen && "items-center",
         "lg:translate-x-0",
         !isSidebarOpen ? "-translate-x-full lg:translate-x-0" : "translate-x-0"
@@ -92,7 +92,7 @@ export const GuardianSidebar = () => {
           variant="ghost"
           size="icon"
           onClick={toggleSidebar}
-          className="h-8 w-8 hover:bg-white/5 border border-white/5 rounded-lg"
+          className="h-8 w-8 hover:bg-muted/50 border border-border/50 rounded-lg"
         >
           <ChevronLeft className={cn("h-4 w-4 transition-transform duration-500", !isSidebarOpen && "rotate-180")} />
         </Button>
@@ -123,7 +123,7 @@ export const GuardianSidebar = () => {
       </div>
 
       {/* Footer Connectivity */}
-      <div className="p-4 border-t border-white/5 bg-white/[0.01]">
+      <div className="p-4 border-t border-border/50 bg-muted/30">
         <div className={cn("flex flex-col gap-2", !isSidebarOpen && "items-center")}>
           <Button 
             variant="ghost" 
@@ -141,7 +141,7 @@ export const GuardianSidebar = () => {
           </Button>
 
           {isSidebarOpen && (
-             <div className="px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/5 mt-2">
+             <div className="px-4 py-3 rounded-2xl bg-muted/50 border border-border/50 mt-2">
                 <div className="flex items-center gap-2 mb-1">
                    <Zap className="h-3 w-3 text-amber-500 animate-pulse" />
                    <span className="text-[8px] font-black uppercase tracking-widest text-amber-500/60">Guardian Link Secure</span>
@@ -163,7 +163,7 @@ const GuardianSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: bo
         "flex items-center gap-4 px-4 h-11 rounded-[1.2rem] transition-all group relative overflow-hidden",
         isActive 
           ? "bg-amber-500 text-black font-bold shadow-[0_10px_20px_rgba(245,158,11,0.2)]" 
-          : "text-muted-foreground hover:bg-white/[0.03] hover:text-white",
+          : "text-muted-foreground hover:bg-white/[0.03] hover:text-foreground",
         !isOpen && "justify-center px-0 h-12 w-12"
       )}
     >
@@ -184,9 +184,9 @@ const GuardianSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: bo
 
       {/* Tooltip for collapsed state */}
       {!isOpen && (
-        <div className="absolute left-16 bg-black border border-white/10 px-3 py-2 rounded-xl text-[9px] uppercase font-black tracking-[0.2em] opacity-0 pointer-events-none group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50 whitespace-nowrap shadow-2xl">
+        <div className="absolute left-16 bg-black border border-border px-3 py-2 rounded-xl text-[9px] uppercase font-black tracking-[0.2em] opacity-0 pointer-events-none group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50 whitespace-nowrap shadow-2xl">
           {item.name}
-          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-black border-l border-b border-white/10 rotate-45" />
+          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-black border-l border-b border-border rotate-45" />
         </div>
       )}
     </Link>

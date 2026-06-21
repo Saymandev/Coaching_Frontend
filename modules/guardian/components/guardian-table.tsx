@@ -27,10 +27,10 @@ interface GuardianTableProps {
 export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeletingId }: GuardianTableProps) {
   return (
     <div className="space-y-4">
-      <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-hidden">
+      <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-hidden">
         <Table>
           <TableHeader className="bg-black/40">
-            <TableRow className="border-white/5 hover:bg-transparent">
+            <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Guardian Profile</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Contact Link</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Status</TableHead>
@@ -40,7 +40,7 @@ export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeleti
           <TableBody>
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
-                <TableRow key={i} className="border-white/5">
+                <TableRow key={i} className="border-border/50">
                   <TableCell><Skeleton className="h-4 w-32" /></TableCell>
                   <TableCell><Skeleton className="h-4 w-24" /></TableCell>
                   <TableCell><Skeleton className="h-4 w-16" /></TableCell>
@@ -57,7 +57,7 @@ export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeleti
               </TableRow>
             ) : (
               guardians.map((guardian) => (
-                <TableRow key={guardian._id} className="border-white/5 hover:bg-white/[0.02] transition-colors">
+                <TableRow key={guardian._id} className="border-border/50 hover:bg-muted/50 transition-colors">
                   <TableCell>
                     <div className="flex flex-col">
                       <span className="font-bold text-sm">{guardian.fullName}</span>
@@ -70,7 +70,7 @@ export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeleti
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" className={`text-[9px] uppercase tracking-wider border-white/10 ${guardian.isActive ? 'text-green-400 bg-green-400/10' : 'text-red-400 bg-red-400/10'}`}>
+                    <Badge variant="outline" className={`text-[9px] uppercase tracking-wider border-border ${guardian.isActive ? 'text-green-400 bg-green-400/10' : 'text-red-400 bg-red-400/10'}`}>
                       {guardian.isActive ? 'Active' : 'Offline'}
                     </Badge>
                   </TableCell>

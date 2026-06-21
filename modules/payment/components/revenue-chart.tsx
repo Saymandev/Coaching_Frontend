@@ -13,7 +13,7 @@ interface RevenueChartProps {
 export function RevenueChart({ data, isLoading }: RevenueChartProps) {
   if (isLoading) {
     return (
-      <Card className="bg-white/[0.02] border-white/5 p-6 rounded-2xl h-[300px]">
+      <Card className="bg-muted/50 border-border/50 p-6 rounded-2xl h-[300px]">
         <div className="flex items-center gap-2 mb-6">
           <Skeleton className="h-6 w-6 rounded-full" />
           <Skeleton className="h-6 w-32" />
@@ -25,7 +25,7 @@ export function RevenueChart({ data, isLoading }: RevenueChartProps) {
 
   if (!data || data.length === 0) {
     return (
-      <Card className="bg-white/[0.02] border-white/5 p-6 rounded-2xl h-[300px] flex flex-col items-center justify-center">
+      <Card className="bg-muted/50 border-border/50 p-6 rounded-2xl h-[300px] flex flex-col items-center justify-center">
         <TrendingUp className="h-10 w-10 text-muted-foreground/30 mb-4" />
         <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">Insufficient Data for Trend Analysis</p>
       </Card>
@@ -43,14 +43,14 @@ export function RevenueChart({ data, isLoading }: RevenueChartProps) {
   });
 
   return (
-    <Card className="bg-white/[0.02] border-white/5 p-4 sm:p-6 rounded-2xl">
+    <Card className="bg-muted/50 border-border/50 p-4 sm:p-6 rounded-2xl">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className="h-8 w-8 rounded-full bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
             <TrendingUp className="h-4 w-4 text-brand-500" />
           </div>
           <div>
-            <h3 className="text-sm font-black uppercase tracking-widest text-white">Revenue Trajectory</h3>
+            <h3 className="text-sm font-black uppercase tracking-widest text-foreground">Revenue Trajectory</h3>
             <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">30-Day Liquidity Flux</p>
           </div>
         </div>

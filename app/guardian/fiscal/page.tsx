@@ -37,7 +37,7 @@ export default function FinancialLedgerPage() {
   const router = useRouter();
 
   if (isWardsLoading) {
-    return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-white/5 rounded-[3rem]" /></div>;
+    return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-muted/50 rounded-[3rem]" /></div>;
   }
 
   if (wards.length === 0) {
@@ -53,7 +53,7 @@ export default function FinancialLedgerPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Ward Selection Matrix */}
-      <div className="flex flex-wrap items-center gap-4 bg-white/5 p-2 rounded-3xl border border-white/10 w-fit">
+      <div className="flex flex-wrap items-center gap-4 bg-muted/50 p-2 rounded-3xl border border-border w-fit">
         {wards.map((ward: any) => (
           <button
             key={ward._id}
@@ -62,7 +62,7 @@ export default function FinancialLedgerPage() {
               "flex items-center gap-3 px-4 py-2 rounded-2xl transition-all border",
               selectedWardId === ward._id 
                 ? "bg-amber-500 border-amber-500 text-black shadow-lg shadow-amber-500/20" 
-                : "bg-transparent border-transparent text-muted-foreground hover:text-white"
+                : "bg-transparent border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
             <Avatar className="h-6 w-6 border border-black/10">
@@ -86,13 +86,13 @@ export default function FinancialLedgerPage() {
 
       {(isSummaryLoading || isPaymentsLoading) ? (
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-           <Skeleton className="xl:col-span-2 h-[500px] rounded-[2.5rem] bg-white/5" />
-           <Skeleton className="h-[500px] rounded-[2.5rem] bg-white/5" />
+           <Skeleton className="xl:col-span-2 h-[500px] rounded-[2.5rem] bg-muted/50" />
+           <Skeleton className="h-[500px] rounded-[2.5rem] bg-muted/50" />
         </div>
       ) : summary && (
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
            {/* Settlement Matrix (Transactions) */}
-           <Card className="xl:col-span-2 bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-10 relative overflow-hidden group">
+           <Card className="xl:col-span-2 bg-card border-border/50 rounded-[2.5rem] p-10 relative overflow-hidden group">
               <div className="absolute top-0 right-0 p-40 -m-20 bg-amber-500/5 blur-[100px] rounded-full" />
               
               <div className="relative z-10 space-y-8">
@@ -101,20 +101,20 @@ export default function FinancialLedgerPage() {
                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Transaction History</span>
                        <h3 className="text-2xl font-black uppercase italic tracking-tighter">Settlement Matrix</h3>
                     </div>
-                    <Badge className="bg-white/5 text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-white/10 text-muted-foreground">
+                    <Badge className="bg-muted/50 text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-border text-muted-foreground">
                        Fiscal Year 2024
                     </Badge>
                  </div>
 
                  <div className="space-y-4">
                      {wardPayments.length === 0 ? (
-                        <div className="py-20 text-center opacity-30 border border-dashed border-white/10 rounded-3xl">
+                        <div className="py-20 text-center opacity-30 border border-dashed border-border rounded-3xl">
                            <Clock className="h-8 w-8 mx-auto mb-2" />
                            <p className="text-[10px] font-black uppercase tracking-widest">No transaction signals detected yet</p>
                         </div>
                      ) : (
                         wardPayments.map((tx: any) => (
-                           <div key={tx.id} className="flex items-center justify-between p-6 rounded-3xl bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all group/item">
+                           <div key={tx.id} className="flex items-center justify-between p-6 rounded-3xl bg-muted/50 border border-border/50 hover:border-amber-500/30 transition-all group/item">
                               <div className="flex items-center gap-5">
                                  <div className={cn(
                                    "h-12 w-12 rounded-2xl flex items-center justify-center border transition-all",
@@ -159,7 +159,7 @@ export default function FinancialLedgerPage() {
            {/* Fiscal Standing HUD */}
            <div className="space-y-8">
               <Card className="bg-amber-500 text-black rounded-[2.5rem] p-8 shadow-2xl shadow-amber-500/10 relative overflow-hidden group">
-                 <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
+                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
                  <div className="relative z-10 space-y-8">
                     <div className="space-y-2">
                        <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Outstanding Dues</span>
@@ -189,10 +189,10 @@ export default function FinancialLedgerPage() {
                  </div>
               </Card>
 
-              <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 relative group overflow-hidden">
+              <Card className="bg-card border-border/50 rounded-[2.5rem] p-8 relative group overflow-hidden">
                  <div className="relative z-10 space-y-6">
                     <div className="flex items-center gap-3">
-                       <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center">
+                       <div className="h-10 w-10 rounded-xl bg-muted/50 flex items-center justify-center">
                           <ShieldCheck className="h-5 w-5 text-amber-500" />
                        </div>
                        <div className="flex flex-col">
@@ -202,11 +202,11 @@ export default function FinancialLedgerPage() {
                     </div>
                     
                     <div className="space-y-3">
-                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-3">
+                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-3">
                           <span className="text-muted-foreground/40 text-[9px]">Enrolled Batches</span>
                           <span>{summary.metrics.enrollmentsCount} Active</span>
                        </div>
-                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-3">
+                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-3">
                           <span className="text-muted-foreground/40 text-[9px]">Auto-Pay Node</span>
                           <span className="text-red-500/60 uppercase italic">Deactivated</span>
                        </div>
@@ -216,7 +216,7 @@ export default function FinancialLedgerPage() {
                        </div>
                     </div>
 
-                    <Button onClick={() => window.print()} variant="ghost" className="w-full h-12 rounded-xl bg-white/5 hover:bg-white/10 text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-white transition-all">
+                    <Button onClick={() => window.print()} variant="ghost" className="w-full h-12 rounded-xl bg-muted/50 hover:bg-muted text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-all">
                        Download Statement
                     </Button>
                  </div>

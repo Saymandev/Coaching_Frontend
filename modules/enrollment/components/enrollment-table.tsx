@@ -32,10 +32,10 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-hidden">
+      <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-hidden">
         <Table>
           <TableHeader className="bg-black/40">
-            <TableRow className="border-white/5 hover:bg-transparent">
+            <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Personnel Node</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Cohort Target</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Liquidity Matrix</TableHead>
@@ -47,7 +47,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
           <TableBody>
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
-                <TableRow key={i} className="border-white/5">
+                <TableRow key={i} className="border-border/50">
                   <TableCell><Skeleton className="h-4 w-32" /></TableCell>
                   <TableCell><Skeleton className="h-4 w-24" /></TableCell>
                   <TableCell><Skeleton className="h-4 w-32" /></TableCell>
@@ -66,7 +66,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
               </TableRow>
             ) : (
               enrollments.map((en) => (
-                <TableRow key={en._id} className="border-white/5 hover:bg-white/[0.02] transition-colors">
+                <TableRow key={en._id} className="border-border/50 hover:bg-muted/50 transition-colors">
                   <TableCell>
                     <div className="flex flex-col">
                       <span className="font-bold text-sm tracking-tight">{en.student?.user?.fullName || 'Disconnected Node'}</span>
@@ -84,7 +84,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                   <TableCell>
                     <div className="flex flex-col space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[9px] uppercase text-muted-foreground w-12 border-b border-white/5 pb-0.5">Total</span>
+                        <span className="text-[9px] uppercase text-muted-foreground w-12 border-b border-border/50 pb-0.5">Total</span>
                         <span className="text-xs font-mono">৳{en.totalAmount.toLocaleString()}</span>
                       </div>
                       <div className="flex items-center gap-2">
@@ -93,7 +93,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                       </div>
                       {en.balanceAmount > 0 && (
                          <div className="flex items-center gap-2">
-                            <span className="text-[9px] uppercase text-red-400 w-12 border-t border-white/5 pt-0.5 mt-0.5">Due</span>
+                            <span className="text-[9px] uppercase text-red-400 w-12 border-t border-border/50 pt-0.5 mt-0.5">Due</span>
                             <span className="text-xs font-mono text-red-400 mt-0.5">৳{en.balanceAmount.toLocaleString()}</span>
                          </div>
                       )}
@@ -102,17 +102,17 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                   <TableCell>
                     <div className="flex flex-col">
                       <span className="font-mono text-xs font-bold">{en.progressPercentage}%</span>
-                      <div className="w-16 h-1 mt-1 bg-white/10 rounded-full overflow-hidden">
+                      <div className="w-16 h-1 mt-1 bg-muted rounded-full overflow-hidden">
                         <div className="h-full bg-brand-500" style={{ width: `${en.progressPercentage}%`}} />
                       </div>
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" className={`text-[9px] uppercase tracking-wider border-white/10 ${
+                    <Badge variant="outline" className={`text-[9px] uppercase tracking-wider border-border ${
                       en.status === 'ACTIVE' || en.status === 'PAID_IN_FULL' ? 'text-brand-400 bg-brand-400/10' : 
                       en.status === 'OVERDUE' ? 'text-red-400 bg-red-400/10' : 
                       en.status === 'PENDING' ? 'text-amber-400 bg-amber-400/10' : 
-                      'text-muted-foreground bg-white/5'
+                      'text-muted-foreground bg-muted/50'
                     }`}>
                       {en.status}
                     </Badge>

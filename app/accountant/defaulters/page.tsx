@@ -80,7 +80,7 @@ export default function AccountantDefaultersPage() {
               placeholder="AUDIT PERSONNEL..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-12 md:h-14 pl-12 bg-white/5 border-white/10 rounded-xl md:rounded-2xl text-[10px] md:text-[11px] font-bold uppercase tracking-widest focus:ring-amber-500/20 focus:border-amber-500/50 transition-all"
+              className="h-12 md:h-14 pl-12 bg-muted/50 border-border rounded-xl md:rounded-2xl text-[10px] md:text-[11px] font-bold uppercase tracking-widest focus:ring-amber-500/20 focus:border-amber-500/50 transition-all"
             />
          </div>
          <Button 
@@ -98,21 +98,21 @@ export default function AccountantDefaultersPage() {
       <div className="grid grid-cols-1 gap-4 md:gap-6">
         {isLoading ? (
           Array(4).fill(0).map((_, i) => (
-            <div key={i} className="h-24 md:h-32 bg-white/5 rounded-2xl md:rounded-3xl animate-pulse" />
+            <div key={i} className="h-24 md:h-32 bg-muted/50 rounded-2xl md:rounded-3xl animate-pulse" />
           ))
         ) : filteredDefaulters.length === 0 ? (
-          <div className="py-20 md:py-40 text-center border-2 border-dashed border-white/5 rounded-[2rem] md:rounded-[3rem] opacity-20">
+          <div className="py-20 md:py-40 text-center border-2 border-dashed border-border/50 rounded-[2rem] md:rounded-[3rem] opacity-20">
              <UserX className="h-12 w-12 md:h-16 md:w-16 mx-auto mb-6" />
              <p className="text-[12px] md:text-[14px] font-black uppercase tracking-widest">No outstanding deficit nodes detected</p>
           </div>
         ) : (
           filteredDefaulters.map((defaulter: any) => (
-            <Card key={defaulter._id} className="bg-[#0a0a0a] border-white/5 rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-8 hover:border-amber-500/30 transition-all group relative overflow-hidden">
+            <Card key={defaulter._id} className="bg-card border-border/50 rounded-[1.5rem] md:rounded-[2.5rem] p-5 md:p-8 hover:border-amber-500/30 transition-all group relative overflow-hidden">
                <div className="absolute top-0 right-0 p-40 -m-20 bg-amber-500/[0.02] blur-[100px] rounded-full pointer-events-none" />
                
                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 md:gap-8">
                   <div className="flex items-center gap-4 md:gap-6">
-                     <Avatar className="h-12 w-12 md:h-16 md:w-16 border-2 border-white/5 group-hover:scale-110 transition-transform">
+                     <Avatar className="h-12 w-12 md:h-16 md:w-16 border-2 border-border/50 group-hover:scale-110 transition-transform">
                         <AvatarImage src={defaulter.student?.user?.avatarUrl} />
                         <AvatarFallback className="bg-amber-500/10 text-amber-500 font-black">
                            {defaulter.student?.user?.fullName?.[0]}
@@ -128,14 +128,14 @@ export default function AccountantDefaultersPage() {
                            </Badge>
                         </div>
                         <div className="flex items-center gap-2 md:gap-4 text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">
-                           <span className="text-white/60 truncate">{defaulter.batch?.name}</span>
-                           <div className="h-1 w-1 rounded-full bg-white/10 shrink-0" />
+                           <span className="text-muted-foreground truncate">{defaulter.batch?.name}</span>
+                           <div className="h-1 w-1 rounded-full bg-muted shrink-0" />
                            <span className="shrink-0">{new Date(defaulter.createdAt).toLocaleDateString()}</span>
                         </div>
                      </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between lg:justify-end gap-4 md:gap-10 border-t lg:border-t-0 border-white/5 pt-5 md:pt-0">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between lg:justify-end gap-4 md:gap-10 border-t lg:border-t-0 border-border/50 pt-5 md:pt-0">
                      <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-start">
                         <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30 sm:hidden">Deficit</span>
                         <div className="flex flex-col items-end">
@@ -147,21 +147,21 @@ export default function AccountantDefaultersPage() {
                      <div className="flex items-center gap-2 md:gap-3">
                         <Button 
                           variant="ghost" 
-                          className="flex-1 sm:flex-none h-11 md:h-12 w-full sm:w-12 rounded-xl bg-white/5 text-white hover:bg-white/10 transition-all p-0"
+                          className="flex-1 sm:flex-none h-11 md:h-12 w-full sm:w-12 rounded-xl bg-muted/50 text-foreground hover:bg-muted transition-all p-0"
                           title="Email Reminder"
                         >
                            <Mail className="h-4 w-4" />
                         </Button>
                         <Button 
                           variant="ghost" 
-                          className="flex-1 sm:flex-none h-11 md:h-12 w-full sm:w-12 rounded-xl bg-white/5 text-white hover:bg-white/10 transition-all p-0"
+                          className="flex-1 sm:flex-none h-11 md:h-12 w-full sm:w-12 rounded-xl bg-muted/50 text-foreground hover:bg-muted transition-all p-0"
                           title="SMS Handshake"
                         >
                            <MessageSquare className="h-4 w-4" />
                         </Button>
                         <Button 
                           onClick={() => setIsFormOpen(true)}
-                          className="flex-[2] sm:flex-none h-11 md:h-12 px-6 rounded-xl bg-white/5 text-white font-black uppercase text-[10px] md:text-[11px] tracking-widest hover:bg-white/10 transition-all gap-2"
+                          className="flex-[2] sm:flex-none h-11 md:h-12 px-6 rounded-xl bg-muted/50 text-foreground font-black uppercase text-[10px] md:text-[11px] tracking-widest hover:bg-muted transition-all gap-2"
                         >
                            Settle <ChevronRight className="h-3 w-3" />
                         </Button>

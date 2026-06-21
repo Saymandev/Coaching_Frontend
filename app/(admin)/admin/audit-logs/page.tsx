@@ -130,23 +130,23 @@ export default function AuditLogsPage() {
 
       {/* Stats / Status Bar */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-         <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a]">
+         <Card className="rounded-[2rem] border-border/50 bg-card">
            <CardContent className="p-6 flex items-center gap-4">
               <div className="p-3 rounded-2xl bg-brand-500/10 text-brand-500"><Activity className="h-5 w-5" /></div>
               <div>
                  <p className="text-[10px] font-black uppercase text-muted-foreground/40">Total Records Found</p>
-                 <p className="text-xl font-black text-white">{meta.total}</p>
+                 <p className="text-xl font-black text-foreground">{meta.total}</p>
               </div>
            </CardContent>
          </Card>
       </div>
 
       {/* Logs Table */}
-      <Card className="rounded-[2.5rem] border-white/5 bg-[#0a0a0a] overflow-hidden shadow-2xl">
+      <Card className="rounded-[2.5rem] border-border/50 bg-card overflow-hidden shadow-2xl">
          <div className="overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-white/5">
             <table className="w-full text-left border-collapse min-w-[800px]">
                <thead>
-                  <tr className="border-b border-white/5 bg-white/[0.01]">
+                  <tr className="border-b border-border/50 bg-muted/30">
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Timestamp</th>
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Personnel</th>
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Action Matrix</th>
@@ -163,20 +163,20 @@ export default function AuditLogsPage() {
                       </td>
                     </tr>
                   ) : logs.map((log: any) => (
-                    <tr key={log._id} className="group hover:bg-white/[0.01] transition-colors">
+                    <tr key={log._id} className="group hover:bg-muted/30 transition-colors">
                        <td className="px-8 py-5 whitespace-nowrap">
                           <div className="flex flex-col">
-                             <span className="text-[11px] font-black text-white">{format(new Date(log.createdAt), 'MMM dd, yyyy')}</span>
+                             <span className="text-[11px] font-black text-foreground">{format(new Date(log.createdAt), 'MMM dd, yyyy')}</span>
                              <span className="text-[9px] font-bold text-muted-foreground/40">{format(new Date(log.createdAt), 'HH:mm:ss.SSS')}</span>
                           </div>
                        </td>
                        <td className="px-8 py-5">
                           <div className="flex items-center gap-3">
-                             <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center border border-white/10">
+                             <div className="w-8 h-8 rounded-lg bg-muted/50 flex items-center justify-center border border-border">
                                 <User className="h-4 w-4 text-muted-foreground/40" />
                              </div>
                              <div className="flex flex-col min-w-0">
-                                <span className="text-[11px] font-black text-white truncate">{log.userId?.fullName || 'SYSTEM'}</span>
+                                <span className="text-[11px] font-black text-foreground truncate">{log.userId?.fullName || 'SYSTEM'}</span>
                                 <span className="text-[9px] font-bold text-muted-foreground/30 uppercase truncate">{log.userId?.role || 'CORE'}</span>
                              </div>
                           </div>
@@ -212,7 +212,7 @@ export default function AuditLogsPage() {
          </div>
 
          {/* Pagination Controls */}
-         <div className="p-6 md:p-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+         <div className="p-6 md:p-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
               Page {meta.page} of {meta.totalPages}
             </p>
@@ -222,7 +222,7 @@ export default function AuditLogsPage() {
                 size="sm" 
                 disabled={meta.page <= 1}
                 onClick={() => handleFilterChange('page', meta.page - 1)}
-                className="flex-1 md:flex-none h-10 px-6 rounded-xl border-white/5 bg-white/[0.02] text-[10px] font-black uppercase tracking-widest hover:bg-brand-500 hover:text-black transition-all"
+                className="flex-1 md:flex-none h-10 px-6 rounded-xl border-border/50 bg-muted/50 text-[10px] font-black uppercase tracking-widest hover:bg-brand-500 hover:text-black transition-all"
                >
                  Previous
                </Button>
@@ -231,7 +231,7 @@ export default function AuditLogsPage() {
                 size="sm" 
                 disabled={meta.page >= meta.totalPages}
                 onClick={() => handleFilterChange('page', meta.page + 1)}
-                className="flex-1 md:flex-none h-10 px-6 rounded-xl border-white/5 bg-white/[0.02] text-[10px] font-black uppercase tracking-widest hover:bg-brand-500 hover:text-black transition-all"
+                className="flex-1 md:flex-none h-10 px-6 rounded-xl border-border/50 bg-muted/50 text-[10px] font-black uppercase tracking-widest hover:bg-brand-500 hover:text-black transition-all"
                >
                  Next
                </Button>
@@ -247,7 +247,7 @@ export default function AuditLogsPage() {
 
       {/* Log Details Modal */}
       <Dialog open={!!selectedLog} onOpenChange={() => setSelectedLog(null)}>
-        <DialogContent className="max-w-3xl w-[95vw] rounded-[2rem] md:rounded-[2.5rem] bg-[#0a0a0a] border-white/5 p-6 md:p-10">
+        <DialogContent className="max-w-3xl w-[95vw] rounded-[2rem] md:rounded-[2.5rem] bg-card border-border/50 p-6 md:p-10">
           <DialogHeader className="mb-6 md:mb-8 text-left">
              <div className="flex items-center gap-4 mb-2">
                 <div className="p-2 md:p-3 rounded-xl md:rounded-2xl bg-brand-500/10 text-brand-500 shrink-0">
@@ -265,31 +265,31 @@ export default function AuditLogsPage() {
                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                   <div className="space-y-1">
                      <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">Action</p>
-                     <p className="text-[10px] md:text-xs font-black uppercase text-white truncate">{selectedLog.action}</p>
+                     <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{selectedLog.action}</p>
                   </div>
                   <div className="space-y-1">
                      <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">Resource</p>
-                     <p className="text-[10px] md:text-xs font-black uppercase text-white truncate">{selectedLog.resource}</p>
+                     <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{selectedLog.resource}</p>
                   </div>
                   <div className="space-y-1">
                      <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">Personnel</p>
-                     <p className="text-[10px] md:text-xs font-black uppercase text-white truncate">{selectedLog.userId?.fullName || 'SYSTEM'}</p>
+                     <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{selectedLog.userId?.fullName || 'SYSTEM'}</p>
                   </div>
                   <div className="space-y-1">
                      <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">Timestamp</p>
-                     <p className="text-[10px] md:text-xs font-black uppercase text-white truncate">{format(new Date(selectedLog.createdAt), 'HH:mm:ss.SSS')}</p>
+                     <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{format(new Date(selectedLog.createdAt), 'HH:mm:ss.SSS')}</p>
                   </div>
                </div>
 
                <div className="space-y-3">
                   <Label className="text-[10px] font-black uppercase tracking-widest text-brand-500/60">Metadata Payload</Label>
-                  <div className="p-4 md:p-6 rounded-2xl md:rounded-3xl bg-black border border-white/5 font-mono text-[9px] md:text-[10px] leading-relaxed text-brand-500/80 overflow-auto max-h-[250px] md:max-h-[350px] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-brand-500/10">
+                  <div className="p-4 md:p-6 rounded-2xl md:rounded-3xl bg-black border border-border/50 font-mono text-[9px] md:text-[10px] leading-relaxed text-brand-500/80 overflow-auto max-h-[250px] md:max-h-[350px] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-brand-500/10">
                      <pre className="whitespace-pre-wrap break-words">{JSON.stringify(selectedLog.metadata, null, 2)}</pre>
                   </div>
                </div>
                
                <div className="flex justify-end pt-2 md:pt-4">
-                  <Button onClick={() => setSelectedLog(null)} className="w-full md:w-auto h-11 md:h-12 px-8 rounded-xl bg-white/5 hover:bg-white/10 text-white font-black uppercase tracking-widest transition-all">
+                  <Button onClick={() => setSelectedLog(null)} className="w-full md:w-auto h-11 md:h-12 px-8 rounded-xl bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-widest transition-all">
                      Close Record
                   </Button>
                </div>

@@ -118,7 +118,7 @@ export default function AccountantPaymentsPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-border/50 pb-8">
         <div>
           <div className="flex items-center gap-3 mb-2">
             <div className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
@@ -156,13 +156,13 @@ export default function AccountantPaymentsPage() {
           { label: 'Completed', value: stats?.completedCount, icon: CheckCircle2, color: 'text-brand-500' },
           { label: 'Unique Payers', value: stats?.uniqueStudents, icon: Users, color: 'text-purple-500' },
         ].map((stat, i) => (
-          <Card key={i} className="bg-white/[0.02] border-white/5 p-4 md:p-6 rounded-xl md:rounded-2xl relative overflow-hidden group">
+          <Card key={i} className="bg-muted/50 border-border/50 p-4 md:p-6 rounded-xl md:rounded-2xl relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-3 md:p-4 opacity-10 group-hover:opacity-20 transition-opacity">
               {stat.icon && <stat.icon className="h-10 w-10 md:h-12 md:w-12" />}
             </div>
             <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">{stat.label}</p>
             {isStatsLoading ? (
-              <Skeleton className="h-6 md:h-8 w-20 md:w-24 bg-white/5" />
+              <Skeleton className="h-6 md:h-8 w-20 md:w-24 bg-muted/50" />
             ) : (
               <h3 className={`text-xl md:text-2xl font-black tracking-tighter ${stat.color}`}>
                 {typeof stat.value === 'number' && stat.label.includes('Revenue') ? `৳${stat.value.toLocaleString()}` : stat.value || 0}

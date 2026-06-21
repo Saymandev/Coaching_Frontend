@@ -69,10 +69,10 @@ function IdentityProfileTab() {
         </Button>
       </div>
 
-      <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a]">
+      <Card className="rounded-[2rem] border-border/50 bg-card">
         <CardContent className="p-8 space-y-6">
            <div className="flex gap-8 items-start">
-              <div className="w-32 h-32 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden shrink-0 relative group">
+              <div className="w-32 h-32 rounded-2xl bg-muted/50 border border-border flex items-center justify-center overflow-hidden shrink-0 relative group">
                  {formData.avatarUrl ? (
                     <img src={formData.avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
                  ) : (
@@ -84,21 +84,21 @@ function IdentityProfileTab() {
               </div>
               <div className="space-y-6 flex-1">
                  <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Avatar URL</Label>
-                    <Input value={formData.avatarUrl} onChange={e => setFormData({...formData, avatarUrl: e.target.value})} placeholder="https://..." className="bg-white/[0.02] border-white/5" />
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Avatar URL</Label>
+                    <Input value={formData.avatarUrl} onChange={e => setFormData({...formData, avatarUrl: e.target.value})} placeholder="https://..." className="bg-muted/50 border-border/50" />
                  </div>
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Full Name</Label>
-                       <Input value={formData.fullName} onChange={e => setFormData({...formData, fullName: e.target.value})} className="bg-white/[0.02] border-white/5" />
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
+                       <Input value={formData.fullName} onChange={e => setFormData({...formData, fullName: e.target.value})} className="bg-muted/50 border-border/50" />
                     </div>
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Phone Number</Label>
-                       <Input value={formData.phoneNumber} onChange={e => setFormData({...formData, phoneNumber: e.target.value})} className="bg-white/[0.02] border-white/5" />
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Phone Number</Label>
+                       <Input value={formData.phoneNumber} onChange={e => setFormData({...formData, phoneNumber: e.target.value})} className="bg-muted/50 border-border/50" />
                     </div>
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Email (Immutable)</Label>
-                       <Input value={user?.email || ''} readOnly disabled className="bg-white/[0.02] border-white/5 opacity-50" />
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Email (Immutable)</Label>
+                       <Input value={user?.email || ''} readOnly disabled className="bg-muted/50 border-border/50 opacity-50" />
                     </div>
                  </div>
               </div>
@@ -152,7 +152,7 @@ function SecurityHubTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="space-y-8">
           {/* Maintenance Control */}
-          <Card className={`rounded-[2rem] border-2 transition-all duration-500 ${isMaintenance ? 'border-red-500 bg-red-500/5' : 'border-white/5 bg-[#0a0a0a]'}`}>
+          <Card className={`rounded-[2rem] border-2 transition-all duration-500 ${isMaintenance ? 'border-red-500 bg-red-500/5' : 'border-border/50 bg-card'}`}>
             <CardHeader className="p-8 pb-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -162,7 +162,7 @@ function SecurityHubTab() {
                 <button 
                   onClick={handleMaintenanceToggle}
                   disabled={updateBulkSettings.isPending}
-                  className={`w-14 h-7 rounded-full p-1 transition-colors duration-300 relative ${isMaintenance ? 'bg-red-500' : 'bg-white/10'}`}
+                  className={`w-14 h-7 rounded-full p-1 transition-colors duration-300 relative ${isMaintenance ? 'bg-red-500' : 'bg-muted'}`}
                 >
                   <motion.div 
                     animate={{ x: isMaintenance ? 28 : 0 }}
@@ -179,7 +179,7 @@ function SecurityHubTab() {
           </Card>
 
           {/* Cipher Update */}
-          <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a]">
+          <Card className="rounded-[2rem] border-border/50 bg-card">
             <CardHeader className="p-8 pb-4">
               <CardTitle className="text-lg font-black uppercase tracking-widest">Credential Encryption</CardTitle>
               <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Update your access cipher</CardDescription>
@@ -187,16 +187,16 @@ function SecurityHubTab() {
             <CardContent className="p-8 pt-0 space-y-6">
               <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Current Cipher</Label>
-                    <Input type="password" value={formData.oldPass} onChange={e => setFormData({...formData, oldPass: e.target.value})} className="bg-white/[0.02] border-white/5" placeholder="••••••••" />
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Current Cipher</Label>
+                    <Input type="password" value={formData.oldPass} onChange={e => setFormData({...formData, oldPass: e.target.value})} className="bg-muted/50 border-border/50" placeholder="••••••••" />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">New Cipher</Label>
-                    <Input type="password" value={formData.newPass} onChange={e => setFormData({...formData, newPass: e.target.value})} className="bg-white/[0.02] border-white/5" placeholder="••••••••" />
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">New Cipher</Label>
+                    <Input type="password" value={formData.newPass} onChange={e => setFormData({...formData, newPass: e.target.value})} className="bg-muted/50 border-border/50" placeholder="••••••••" />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">Verify Cipher</Label>
-                    <Input type="password" value={formData.confirmPass} onChange={e => setFormData({...formData, confirmPass: e.target.value})} className="bg-white/[0.02] border-white/5" placeholder="••••••••" />
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Verify Cipher</Label>
+                    <Input type="password" value={formData.confirmPass} onChange={e => setFormData({...formData, confirmPass: e.target.value})} className="bg-muted/50 border-border/50" placeholder="••••••••" />
                   </div>
               </div>
               <Button onClick={handleSave} disabled={loading || !formData.oldPass || !formData.newPass} className="w-full h-12 rounded-xl bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-widest gap-2">
@@ -209,7 +209,7 @@ function SecurityHubTab() {
         {/* Surveillance Matrix */}
         <div className="space-y-8 flex flex-col">
           {/* Active Sessions Mini-View */}
-          <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a] flex-1">
+          <Card className="rounded-[2rem] border-border/50 bg-card flex-1">
              <CardHeader className="p-8 pb-4 flex flex-row items-center justify-between">
                <div>
                  <CardTitle className="text-lg font-black uppercase tracking-widest">Live Surveillance</CardTitle>
@@ -222,7 +222,7 @@ function SecurityHubTab() {
                </Link>
              </CardHeader>
              <CardContent className="p-8 pt-0">
-                <div className="flex flex-col items-center justify-center py-10 border-2 border-dashed border-white/5 rounded-[2rem] gap-4">
+                <div className="flex flex-col items-center justify-center py-10 border-2 border-dashed border-border/50 rounded-[2rem] gap-4">
                    <Users className="h-10 w-10 text-muted-foreground/10" />
                    <div className="text-center">
                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Secure Session Monitoring</p>
@@ -233,7 +233,7 @@ function SecurityHubTab() {
           </Card>
 
           {/* Audit Matrix */}
-          <Card className="rounded-[2rem] border-white/5 bg-[#0a0a0a] flex-1">
+          <Card className="rounded-[2rem] border-border/50 bg-card flex-1">
              <CardHeader className="p-8 pb-4 flex flex-row items-center justify-between">
                <div>
                  <CardTitle className="text-lg font-black uppercase tracking-widest">Audit Matrix</CardTitle>
@@ -251,7 +251,7 @@ function SecurityHubTab() {
                ) : (
                  <div className="space-y-4">
                    {recentLogs.map((log: any) => (
-                     <div key={log._id} className="flex items-center gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5 group hover:border-brand-500/20 transition-all">
+                     <div key={log._id} className="flex items-center gap-4 p-3 rounded-xl bg-muted/50 border border-border/50 group hover:border-brand-500/20 transition-all">
                        <div className={`w-2 h-2 rounded-full ${log.status === 'SUCCESS' ? 'bg-brand-500' : 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]'}`} />
                        <div className="flex-1 min-w-0">
                          <div className="flex items-center justify-between gap-2">
@@ -263,7 +263,7 @@ function SecurityHubTab() {
                      </div>
                    ))}
                    {recentLogs.length === 0 && (
-                     <div className="h-40 flex items-center justify-center border-2 border-dashed border-white/5 rounded-2xl">
+                     <div className="h-40 flex items-center justify-center border-2 border-dashed border-border/50 rounded-2xl">
                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/20">No activity detected</p>
                      </div>
                    )}
@@ -296,7 +296,7 @@ function SystemParamsTab() {
 
   if (isLoading) {
     return (
-      <div className="h-64 w-full flex flex-col items-center justify-center bg-black gap-4 rounded-[2rem] border border-white/5">
+      <div className="h-64 w-full flex flex-col items-center justify-center bg-black gap-4 rounded-[2rem] border border-border/50">
         <Loader2 className="h-10 w-10 text-brand-500 animate-spin" />
         <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Accessing Institutional Registry...</p>
       </div>
@@ -331,10 +331,10 @@ function SystemParamsTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
          {sections.map((section, idx) => (
            <motion.div key={section.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.1 }}>
-             <Card className="rounded-[2.5rem] border-white/5 bg-[#0a0a0a] shadow-2xl overflow-hidden h-full">
-               <CardHeader className="p-8 border-b border-white/5 bg-white/[0.01]">
+             <Card className="rounded-[2.5rem] border-border/50 bg-card shadow-2xl overflow-hidden h-full">
+               <CardHeader className="p-8 border-b border-border/50 bg-muted/30">
                  <div className="flex items-center gap-4 mb-2">
-                    <div className="p-2.5 rounded-2xl bg-white/5 text-brand-500"><section.icon className="h-5 w-5" /></div>
+                    <div className="p-2.5 rounded-2xl bg-muted/50 text-brand-500"><section.icon className="h-5 w-5" /></div>
                     <CardTitle className="text-lg font-black uppercase italic tracking-tighter">{section.title}</CardTitle>
                  </div>
                  <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">{section.description}</CardDescription>
@@ -343,10 +343,10 @@ function SystemParamsTab() {
                   {section.keys.map(key => (
                     <div key={key} className="space-y-3">
                        <div className="flex items-center justify-between">
-                          <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">{section.labels[key as keyof typeof section.labels] || key}</Label>
+                          <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{section.labels[key as keyof typeof section.labels] || key}</Label>
                           <Badge variant="outline" className="text-[8px] font-bold text-brand-500/40 border-brand-500/10 uppercase tracking-tighter">System Logic: {key}</Badge>
                        </div>
-                       <Input value={formData[key] || ''} onChange={(e) => handleChange(key, e.target.value)} className="h-14 bg-white/[0.02] border-white/5 rounded-2xl px-6 text-xs font-bold tracking-wider" />
+                       <Input value={formData[key] || ''} onChange={(e) => handleChange(key, e.target.value)} className="h-14 bg-muted/50 border-border/50 rounded-2xl px-6 text-xs font-bold tracking-wider" />
                     </div>
                   ))}
                </CardContent>

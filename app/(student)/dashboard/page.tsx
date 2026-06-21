@@ -107,7 +107,7 @@ export default function StudentDashboard() {
       {/* ════════════════════════════════════════════════════════════════ */}
       {/* 1. HERO: Tactical Command Center */}
       {/* ════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.5rem] lg:rounded-[3.5rem] border border-white/5 bg-[#030303] shadow-2xl p-1 sm:p-1.5 group">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.5rem] lg:rounded-[3.5rem] border border-border/50 bg-[#030303] shadow-2xl p-1 sm:p-1.5 group">
          {/* Dynamic Grid Background with Glows */}
          <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-10 pointer-events-none" />
          <div className="absolute top-0 right-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-brand-500/10 blur-[100px] sm:blur-[140px] rounded-full animate-pulse transition-all duration-[3000ms]" />
@@ -126,7 +126,7 @@ export default function StudentDashboard() {
                      <div className="space-y-0.5 md:space-y-1">
                         <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-[0.9]">
                           <span className="text-white/20">Active</span> <br/>
-                          <span className="text-white">Commander</span> <br/>
+                          <span className="text-foreground">Commander</span> <br/>
                           <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent drop-shadow-2xl">{user?.fullName?.split(' ')[0]}</span>
                         </h1>
                      </div>
@@ -143,7 +143,7 @@ export default function StudentDashboard() {
                      </Link>
                      <div className="flex gap-2.5 sm:gap-3">
                        <Link href="/courses/live" className="flex-1 sm:flex-none">
-                          <Button variant="outline" className="h-11 sm:h-12 md:h-14 px-5 sm:px-6 md:px-10 rounded-xl md:rounded-2xl border-white/10 bg-white/5 hover:bg-white/10 text-white font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 w-full sm:w-auto">
+                          <Button variant="outline" className="h-11 sm:h-12 md:h-14 px-5 sm:px-6 md:px-10 rounded-xl md:rounded-2xl border-border bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 w-full sm:w-auto">
                              Live Academy
                           </Button>
                        </Link>
@@ -160,25 +160,25 @@ export default function StudentDashboard() {
                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 sm:gap-3 md:gap-4 relative">
                   <div className="absolute inset-0 bg-brand-500/5 blur-3xl rounded-full hidden lg:block" />
                   
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-brand-500/30 transition-all duration-500">
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/50 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-brand-500/30 transition-all duration-500">
                      <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-brand-500/20 uppercase tracking-widest">IQ Index</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]">{syndicate?.level || 1}</span>
                      <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/30">Intelligence</span>
                   </div>
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-amber-500/30 transition-all duration-500">
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/50 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-amber-500/30 transition-all duration-500">
                      <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-amber-500/20 uppercase tracking-widest">Cognitive</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]">{syndicate?.totalXP || syndicate?.xp || 0}</span>
                      <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/30">Neural XP</span>
                   </div>
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-blue-500/30 transition-all duration-500">
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/50 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-blue-500/30 transition-all duration-500">
                      <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-blue-500/20 uppercase tracking-widest">Position</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">#{syndicate?.globalRank || 'N/A'}</span>
                      <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/30">Academy Rank</span>
                   </div>
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-purple-500/30 transition-all duration-500">
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/50 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-purple-500/30 transition-all duration-500">
                      <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-purple-500/20 uppercase tracking-widest">Merit</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)]">{syndicate?.badges?.length || 0}</span>
                      <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/30">Badges</span>
@@ -227,7 +227,7 @@ export default function StudentDashboard() {
                     <Link 
                       key={enrollment._id}
                       href={`/courses/watch/${(enrollment.batch as any)?.course?._id}`}
-                      className="group relative min-h-[140px] sm:min-h-[160px] md:min-h-[180px] rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-5 sm:p-6 hover:border-brand-500/40 transition-all shadow-xl overflow-hidden flex flex-col justify-between"
+                      className="group relative min-h-[140px] sm:min-h-[160px] md:min-h-[180px] rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] border border-border/50 bg-card p-5 sm:p-6 hover:border-brand-500/40 transition-all shadow-xl overflow-hidden flex flex-col justify-between"
                     >
                        <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-5 transition-all scale-150 transform">
                           <Rocket className="h-24 w-24 text-brand-500" />
@@ -245,7 +245,7 @@ export default function StudentDashboard() {
                                 <span className="text-muted-foreground/30">Curriculum Sync</span>
                                 <span className="text-brand-500">{Math.min(100, enrollment.progressPercentage || 0)}%</span>
                              </div>
-                             <Progress value={Math.min(100, enrollment.progressPercentage || 0)} className="h-1 bg-white/5" />
+                             <Progress value={Math.min(100, enrollment.progressPercentage || 0)} className="h-1 bg-muted/50" />
                           </div>
                        </div>
                     </Link>
@@ -259,12 +259,12 @@ export default function StudentDashboard() {
            {/* Section 2: Upcoming Sessions + Mission Log (Assignments) */}
            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
               {/* Upcoming Segments */}
-              <div className="space-y-6 bg-white/[0.01] border border-white/5 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8">
+              <div className="space-y-6 bg-muted/30 border border-border/50 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8">
                  <NexusUpcomingSessions sessions={upcomingSessions} isLoading={isLoading} />
               </div>
 
               {/* Mission Archive (Assignments) */}
-              <div className="space-y-6 bg-white/[0.01] border border-white/5 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8">
+              <div className="space-y-6 bg-muted/30 border border-border/50 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8">
                  <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 sm:gap-3">
                        <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-blue-500/10 border border-blue-500/20">
@@ -276,7 +276,7 @@ export default function StudentDashboard() {
                  
                  <div className="space-y-2.5 sm:space-y-3">
                     {assignments.length > 0 ? assignments.slice(0, 3).map((a:any) => (
-                      <div key={a._id} className="flex items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5 hover:border-blue-500/30 transition-all gap-3">
+                      <div key={a._id} className="flex items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-muted/50 border border-border/50 hover:border-blue-500/30 transition-all gap-3">
                         <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0 flex-1">
                           <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-tight truncate">{a.title}</span>
                           <span className="text-[7px] sm:text-[8px] font-black text-muted-foreground/40 uppercase">DUE: {new Date(a.dueDate).toLocaleDateString()}</span>
@@ -313,7 +313,7 @@ export default function StudentDashboard() {
            </div>
 
            {/* Tactical Weekly Timeline */}
-           <div className="bg-[#050505] border border-white/5 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8 relative overflow-hidden">
+           <div className="bg-[#050505] border border-border/50 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8 relative overflow-hidden">
               <div className="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
                  <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-orange-500/10 border border-orange-500/20">
                     <History className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-orange-500" />

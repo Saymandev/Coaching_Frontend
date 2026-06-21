@@ -43,7 +43,7 @@ export default function AccountantHistoryPage() {
       case 'success': return 'border-brand-500/20 text-brand-500 bg-brand-500/5';
       case 'warning': return 'border-amber-500/20 text-amber-500 bg-amber-500/5';
       case 'error': return 'border-red-500/20 text-red-500 bg-red-500/5';
-      default: return 'border-white/5 text-muted-foreground bg-white/5';
+      default: return 'border-border/50 text-muted-foreground bg-muted/50';
     }
   };
 
@@ -65,7 +65,7 @@ export default function AccountantHistoryPage() {
         </div>
 
         <div className="flex items-center gap-3">
-           <Button className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-black uppercase tracking-widest hover:bg-white/10 transition-all gap-2">
+           <Button className="h-14 px-8 rounded-2xl bg-muted/50 border border-border text-foreground font-black uppercase tracking-widest hover:bg-muted transition-all gap-2">
               <Download className="h-4 w-4" /> Export Audit Log
            </Button>
         </div>
@@ -79,10 +79,10 @@ export default function AccountantHistoryPage() {
               placeholder="Filter by Operation ID, Message, or Personnel..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-[11px] font-bold uppercase tracking-widest focus:ring-indigo-500/20 focus:border-indigo-500/50 transition-all"
+              className="h-14 pl-12 bg-muted/50 border-border rounded-2xl text-[11px] font-bold uppercase tracking-widest focus:ring-indigo-500/20 focus:border-indigo-500/50 transition-all"
             />
          </div>
-         <Button className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-black uppercase tracking-widest hover:bg-white/10 transition-all gap-2">
+         <Button className="h-14 px-8 rounded-2xl bg-muted/50 border border-border text-foreground font-black uppercase tracking-widest hover:bg-muted transition-all gap-2">
             <Filter className="h-4 w-4 text-indigo-500" /> Filter Node
          </Button>
       </div>
@@ -91,16 +91,16 @@ export default function AccountantHistoryPage() {
       <div className="grid grid-cols-1 gap-4">
         {isLoading ? (
           Array(6).fill(0).map((_, i) => (
-            <div key={i} className="h-20 bg-white/5 rounded-2xl animate-pulse" />
+            <div key={i} className="h-20 bg-muted/50 rounded-2xl animate-pulse" />
           ))
         ) : auditLogs.length === 0 ? (
-          <div className="py-40 text-center border-2 border-dashed border-white/5 rounded-[3rem] opacity-20">
+          <div className="py-40 text-center border-2 border-dashed border-border/50 rounded-[3rem] opacity-20">
              <Database className="h-16 w-16 mx-auto mb-6" />
              <p className="text-[14px] font-black uppercase tracking-widest">No operation nodes detected in the chronological ledger</p>
           </div>
         ) : (
           auditLogs.map((log: any, idx: number) => (
-            <Card key={log.id} className="bg-[#0a0a0a] border-white/5 rounded-[1.5rem] p-6 hover:border-indigo-500/20 transition-all group relative overflow-hidden">
+            <Card key={log.id} className="bg-card border-border/50 rounded-[1.5rem] p-6 hover:border-indigo-500/20 transition-all group relative overflow-hidden">
                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="flex items-start gap-5">
                      <div className={cn(
@@ -112,7 +112,7 @@ export default function AccountantHistoryPage() {
                      <div className="space-y-1">
                         <div className="flex items-center gap-3">
                            <span className="text-[10px] font-black uppercase tracking-widest text-indigo-500">{log.type}</span>
-                           <div className="h-1 w-1 rounded-full bg-white/10" />
+                           <div className="h-1 w-1 rounded-full bg-muted" />
                            <span className="text-[9px] font-bold text-muted-foreground/40">{format(new Date(log.timestamp), 'HH:mm:ss:SSS')}</span>
                         </div>
                         <p className="text-[12px] font-bold text-white/70 tracking-tight leading-relaxed">
@@ -121,15 +121,15 @@ export default function AccountantHistoryPage() {
                      </div>
                   </div>
 
-                  <div className="flex items-center justify-between md:justify-end gap-6 pt-4 md:pt-0 border-t md:border-t-0 border-white/5">
+                  <div className="flex items-center justify-between md:justify-end gap-6 pt-4 md:pt-0 border-t md:border-t-0 border-border/50">
                      <div className="flex flex-col items-end">
                         <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/20">System Actor</span>
-                        <span className="text-[10px] font-black uppercase text-white/40 tracking-widest">{log.actor}</span>
+                        <span className="text-[10px] font-black uppercase text-muted-foreground/50 tracking-widest">{log.actor}</span>
                      </div>
-                     <Badge variant="outline" className="text-[8px] font-black uppercase tracking-widest border-white/5 bg-white/[0.02]">
+                     <Badge variant="outline" className="text-[8px] font-black uppercase tracking-widest border-border/50 bg-muted/50">
                         Audit Complete
                      </Badge>
-                     <Button variant="ghost" size="icon" className="h-10 w-10 rounded-lg hover:bg-white/5">
+                     <Button variant="ghost" size="icon" className="h-10 w-10 rounded-lg hover:bg-muted/50">
                         <ArrowRight className="h-4 w-4 opacity-20 group-hover:opacity-100 transition-opacity" />
                      </Button>
                   </div>
@@ -151,10 +151,10 @@ export default function AccountantHistoryPage() {
            { label: 'Audit Integrity', value: 'Absolute', icon: ShieldCheck, color: 'blue' },
            { label: 'Retention Flux', value: '30 Days', icon: Clock, color: 'amber' }
          ].map((hud, idx) => (
-           <Card key={idx} className="bg-white/[0.01] border-white/5 rounded-2xl p-6 flex items-center justify-between">
+           <Card key={idx} className="bg-muted/30 border-border/50 rounded-2xl p-6 flex items-center justify-between">
               <div className="space-y-1">
                  <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{hud.label}</span>
-                 <h4 className="text-xl font-black italic tracking-tighter text-white">{hud.value}</h4>
+                 <h4 className="text-xl font-black italic tracking-tighter text-foreground">{hud.value}</h4>
               </div>
               <hud.icon className={cn("h-8 w-8 opacity-10", `text-${hud.color}-500`)} />
            </Card>

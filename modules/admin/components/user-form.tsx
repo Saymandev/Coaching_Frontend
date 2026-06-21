@@ -81,7 +81,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[550px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden rounded-[2.5rem] backdrop-blur-2xl">
+      <DialogContent className="sm:max-w-[550px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden rounded-[2.5rem] backdrop-blur-2xl">
         <DialogHeader className="p-10 pb-4 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-50" />
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter flex items-center gap-3">
@@ -106,7 +106,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     <FormItem>
                       <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Full Legal Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Personnel Name..." {...field} className="h-12 rounded-xl bg-white/5 border-white/10 focus:border-blue-500/50" />
+                        <Input placeholder="Personnel Name..." {...field} className="h-12 rounded-xl bg-muted/50 border-border focus:border-blue-500/50" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -120,7 +120,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     <FormItem>
                       <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Institutional Email</FormLabel>
                       <FormControl>
-                        <Input type="email" placeholder="email@domain.com" disabled={!!initialData} {...field} className="h-12 rounded-xl bg-white/5 border-white/10 focus:border-blue-500/50" />
+                        <Input type="email" placeholder="email@domain.com" disabled={!!initialData} {...field} className="h-12 rounded-xl bg-muted/50 border-border focus:border-blue-500/50" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -134,7 +134,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     <FormItem>
                       <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Contact Sequence</FormLabel>
                       <FormControl>
-                        <Input placeholder="+880..." {...field} className="h-12 rounded-xl bg-white/5 border-white/10 focus:border-blue-500/50" />
+                        <Input placeholder="+880..." {...field} className="h-12 rounded-xl bg-muted/50 border-border focus:border-blue-500/50" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -149,11 +149,11 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Nexus Role</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="h-12 rounded-xl bg-white/5 border-white/10 focus:border-blue-500/50 uppercase text-[10px] font-black">
+                          <SelectTrigger className="h-12 rounded-xl bg-muted/50 border-border focus:border-blue-500/50 uppercase text-[10px] font-black">
                             <SelectValue placeholder="Select Role" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10 rounded-xl">
+                        <SelectContent className="bg-black border-border rounded-xl">
                           <SelectItem value="admin" className="text-[10px] font-black uppercase">Admin</SelectItem>
                           <SelectItem value="teacher" className="text-[10px] font-black uppercase">Teacher</SelectItem>
                           <SelectItem value="student" className="text-[10px] font-black uppercase">Student</SelectItem>
@@ -175,7 +175,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         {initialData ? 'Security Phrase Override (Optional)' : 'Security Matrix Password'}
                       </FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="••••••••" {...field} className="h-12 rounded-xl bg-white/5 border-white/10 focus:border-blue-500/50" />
+                        <Input type="password" placeholder="••••••••" {...field} className="h-12 rounded-xl bg-muted/50 border-border focus:border-blue-500/50" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>

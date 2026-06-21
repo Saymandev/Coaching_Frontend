@@ -83,7 +83,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
+      <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
         <DialogHeader className="p-6 md:p-8 pb-4 md:pb-4">
           <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
             {initialData ? 'Recalibrate' : 'Recruit'} <span className="text-brand-500">Personnel</span>
@@ -106,7 +106,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                     <FormItem>
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Identity Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Full Name..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
+                        <Input placeholder="Full Name..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -137,7 +137,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                     <FormItem>
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Operational Email</FormLabel>
                       <FormControl>
-                        <Input type="email" placeholder="email@academy.com" disabled={!!initialData} {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
+                        <Input type="email" placeholder="email@academy.com" disabled={!!initialData} {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -151,7 +151,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                     <FormItem>
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Contact Sequence</FormLabel>
                       <FormControl>
-                        <Input placeholder="+880..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
+                        <Input placeholder="+880..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -165,7 +165,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                     <FormItem>
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{initialData ? 'Security Override' : 'Security Matrix'}</FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="••••••••" {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50" />
+                        <Input type="password" placeholder="••••••••" {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -180,7 +180,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   <FormItem>
                     <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Specialization Variables</FormLabel>
                     <FormControl>
-                      <Input placeholder="Physics, Math..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold uppercase" />
+                      <Input placeholder="Physics, Math..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold uppercase" />
                     </FormControl>
                     <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                   </FormItem>
@@ -195,7 +195,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                     <FormItem>
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Origin Institution</FormLabel>
                       <FormControl>
-                        <Input placeholder="MSc in Physics..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
+                        <Input placeholder="MSc in Physics..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -213,7 +213,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                           type="number" 
                           {...field} 
                           onChange={(e) => field.onChange(Number(e.target.value))}
-                          className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold"
+                          className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold"
                         />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
@@ -231,7 +231,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                     <FormControl>
                       <Textarea 
                          placeholder="Short operational summary..." 
-                         className="resize-none min-h-[100px] border-white/10 bg-white/[0.03] focus-visible:border-brand-500/50 rounded-xl text-[10px] font-medium"
+                         className="resize-none min-h-[100px] border-border bg-white/[0.03] focus-visible:border-brand-500/50 rounded-xl text-[10px] font-medium"
                          {...field} 
                       />
                     </FormControl>

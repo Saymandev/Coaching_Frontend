@@ -30,7 +30,7 @@ export const Sidebar = () => {
           : 0 
       }}
       className={cn(
-        "fixed left-0 top-0 h-screen bg-black border-r border-white/5 z-50 flex flex-col transition-all duration-300 ease-in-out",
+        "fixed left-0 top-0 h-screen bg-black border-r border-border/50 z-50 flex flex-col transition-all duration-300 ease-in-out",
         !isSidebarOpen && "items-center",
         "lg:translate-x-0",
         !isSidebarOpen ? "-translate-x-full lg:translate-x-0" : "translate-x-0"
@@ -57,7 +57,7 @@ export const Sidebar = () => {
           variant="ghost"
           size="icon"
           onClick={toggleSidebar}
-          className="h-8 w-8 hover:bg-white/5"
+          className="h-8 w-8 hover:bg-muted/50"
         >
           <ChevronLeft className={cn("h-4 w-4 transition-transform", !isSidebarOpen && "rotate-180")} />
         </Button>
@@ -87,7 +87,7 @@ export const Sidebar = () => {
       </div>
 
       {/* Footer Actions */}
-      <div className="p-4 border-t border-white/5">
+      <div className="p-4 border-t border-border/50">
         <Button 
           variant="ghost" 
           onClick={() => logout()}
@@ -109,8 +109,8 @@ const SidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boolean, i
       className={cn(
         "flex items-center gap-4 px-4 h-11 rounded-xl transition-all group relative",
         isActive 
-          ? "bg-white/5 text-brand-500 font-bold" 
-          : "text-muted-foreground hover:bg-white/[0.02] hover:text-white",
+          ? "bg-muted/50 text-brand-500 font-bold" 
+          : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
         !isOpen && "justify-center px-0"
       )}
     >
@@ -121,7 +121,7 @@ const SidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boolean, i
         </span>
       )}
       {!isOpen && (
-        <div className="absolute left-14 bg-black border border-white/10 px-3 py-1.5 rounded-lg text-[10px] uppercase font-bold tracking-widest opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap shadow-2xl">
+        <div className="absolute left-14 bg-black border border-border px-3 py-1.5 rounded-lg text-[10px] uppercase font-bold tracking-widest opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap shadow-2xl">
           {item.name}
         </div>
       )}

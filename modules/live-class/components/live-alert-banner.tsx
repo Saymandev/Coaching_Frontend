@@ -49,7 +49,7 @@ export function LiveAlertBanner({ activeSessions: propSessions, onJoin }: LiveAl
            variant="ghost" 
            size="icon" 
            onClick={() => setIsVisible(false)}
-           className="h-6 w-6 rounded-full hover:bg-white/5 opacity-40 hover:opacity-100"
+           className="h-6 w-6 rounded-full hover:bg-muted/50 opacity-40 hover:opacity-100"
          >
             <X className="h-3 w-3" />
          </Button>
@@ -59,7 +59,7 @@ export function LiveAlertBanner({ activeSessions: propSessions, onJoin }: LiveAl
         <div className="relative flex-shrink-0">
           <div className="absolute inset-0 bg-red-500 rounded-2xl blur-xl opacity-20 animate-pulse" />
           <div className="relative w-16 h-16 rounded-[1.5rem] bg-red-500 flex items-center justify-center shadow-2xl shadow-red-500/40">
-            <Radio className="h-8 w-8 text-white animate-bounce" />
+            <Radio className="h-8 w-8 text-foreground animate-bounce" />
           </div>
         </div>
 
@@ -72,7 +72,7 @@ export function LiveAlertBanner({ activeSessions: propSessions, onJoin }: LiveAl
             {activeSession.title}
           </h2>
           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
-             Batch: <span className="text-white">{activeSession.batch?.name}</span> // Teacher: <span className="text-white">{activeSession.teacher?.user?.fullName}</span>
+             Batch: <span className="text-foreground">{activeSession.batch?.name}</span> // Teacher: <span className="text-foreground">{activeSession.teacher?.user?.fullName}</span>
           </p>
         </div>
 

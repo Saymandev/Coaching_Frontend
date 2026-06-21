@@ -85,7 +85,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2.5rem]">
+      <DialogContent className="sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2.5rem]">
         <DialogHeader className="p-10 pb-4">
           <div className="flex items-center gap-3 mb-2 text-brand-500">
              <Zap className="h-5 w-5 fill-brand-500" />
@@ -126,11 +126,11 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                         <FormLabel>Metric Type</FormLabel>
                         <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl">
+                            <SelectTrigger className="bg-muted/50 border-border rounded-xl">
                               <SelectValue placeholder="Type" />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-black border-white/10">
+                          <SelectContent className="bg-black border-border">
                             <SelectItem value="percentage">PERCENT (%)</SelectItem>
                             <SelectItem value="fixed">FIXED (৳)</SelectItem>
                           </SelectContent>
@@ -153,10 +153,10 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                 </div>
               </div>
 
-              <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/5 space-y-6">
+              <div className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-6">
                 <div className="flex items-center gap-2 mb-2">
                    <Target className="h-4 w-4 text-brand-500" />
-                   <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Targeting Constraints (Optional)</span>
+                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Targeting Constraints (Optional)</span>
                 </div>
 
                 <FormField
@@ -167,11 +167,11 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                       <FormLabel>Restrict to Course</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl group hover:border-brand-500/30">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl group hover:border-brand-500/30">
                             <SelectValue placeholder="Global (No restriction)" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10 max-h-60">
+                        <SelectContent className="bg-black border-border max-h-60">
                            <SelectItem value="all">Global (Apply to all)</SelectItem>
                            {courses?.map((c: any) => <SelectItem key={c._id} value={c._id}>{c.title}</SelectItem>)}
                         </SelectContent>
@@ -188,11 +188,11 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                       <FormLabel>Restrict to Batch</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl">
                             <SelectValue placeholder="Global (No restriction)" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10 max-h-60">
+                        <SelectContent className="bg-black border-border max-h-60">
                            {batches?.map((b: any) => <SelectItem key={b._id} value={b._id}>{b.name}</SelectItem>)}
                         </SelectContent>
                       </Select>
@@ -213,7 +213,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                               variant="outline"
                               role="combobox"
                               className={cn(
-                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50 font-normal",
+                                "w-full justify-between bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50 font-normal",
                                 !field.value && "text-muted-foreground"
                               )}
                             >
@@ -224,8 +224,8 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
-                        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-[#0a0a0a] border-white/10 rounded-2xl shadow-2xl overflow-hidden" align="start">
-                          <div className="flex items-center border-b border-white/5 px-3 py-2 bg-white/5">
+                        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-card border-border rounded-2xl shadow-2xl overflow-hidden" align="start">
+                          <div className="flex items-center border-b border-border/50 px-3 py-2 bg-muted/50">
                             <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
                             <input
                               className="flex h-8 w-full rounded-md bg-transparent py-3 text-xs outline-none placeholder:text-muted-foreground"
@@ -243,7 +243,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                                   setStudentSearch('');
                                 }}
                                 className={cn(
-                                  "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3 italic opacity-60",
+                                  "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-muted transition-colors gap-3 italic opacity-60",
                                   !field.value && "bg-brand-500/10 text-brand-500 font-bold"
                                 )}
                               >
@@ -258,7 +258,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                                     setStudentSearch('');
                                   }}
                                   className={cn(
-                                    "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
+                                    "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-muted transition-colors gap-3",
                                     field.value === student._id && "bg-brand-500/10 text-brand-500 font-bold"
                                   )}
                                 >

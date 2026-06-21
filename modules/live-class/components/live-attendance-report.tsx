@@ -50,7 +50,7 @@ export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveCl
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-4xl border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden rounded-[2rem]">
+      <DialogContent className="sm:max-w-4xl border-border/50 bg-card shadow-2xl p-0 overflow-hidden rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter flex items-center gap-3">
              <Activity className="h-6 w-6 text-brand-500" />
@@ -73,8 +73,8 @@ export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveCl
              </div>
            ) : (
              <Table>
-               <TableHeader className="bg-white/[0.02]">
-                 <TableRow className="border-white/5 hover:bg-transparent">
+               <TableHeader className="bg-muted/50">
+                 <TableRow className="border-border/50 hover:bg-transparent">
                    <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground h-12">Personnel Candidate</TableHead>
                    <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground h-12 text-center">Status</TableHead>
                    <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground h-12 text-center">Residency (Min)</TableHead>
@@ -83,7 +83,7 @@ export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveCl
                </TableHeader>
                <TableBody>
                   {attendance.map((record) => (
-                    <TableRow key={record._id} className="border-white/5 hover:bg-white/[0.02] transition-colors">
+                    <TableRow key={record._id} className="border-border/50 hover:bg-muted/50 transition-colors">
                       <TableCell>
                         <div className="flex flex-col">
                            <span className="font-black text-xs uppercase tracking-tight">{record.student?.user?.fullName}</span>

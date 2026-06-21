@@ -47,11 +47,11 @@ export default function AccountantDashboardPage() {
     return (
       <div className="space-y-8 animate-pulse">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          {Array(4).fill(0).map((_, i) => <div key={i} className="h-32 bg-white/5 rounded-3xl" />)}
+          {Array(4).fill(0).map((_, i) => <div key={i} className="h-32 bg-muted/50 rounded-3xl" />)}
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-           <div className="xl:col-span-2 h-[500px] bg-white/5 rounded-[3rem]" />
-           <div className="h-[500px] bg-white/5 rounded-[3rem]" />
+           <div className="xl:col-span-2 h-[500px] bg-muted/50 rounded-[3rem]" />
+           <div className="h-[500px] bg-muted/50 rounded-[3rem]" />
         </div>
       </div>
     );
@@ -83,7 +83,7 @@ export default function AccountantDashboardPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Header HUD */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-blue-500">
              <Zap className="h-4 w-4" />
@@ -94,7 +94,7 @@ export default function AccountantDashboardPage() {
           </h1>
         </div>
 
-        <div className="flex items-center gap-4 bg-white/5 p-3 md:p-4 rounded-2xl md:rounded-3xl border border-white/10 w-full md:w-auto">
+        <div className="flex items-center gap-4 bg-muted/50 p-3 md:p-4 rounded-2xl md:rounded-3xl border border-border w-full md:w-auto">
            <div className="flex flex-col items-end">
               <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Market Integrity</span>
               <span className="text-[11px] md:text-sm font-black text-brand-500 tracking-tighter uppercase italic">Operational</span>
@@ -114,7 +114,7 @@ export default function AccountantDashboardPage() {
           icon={DollarSign}
           color="blue"
         />
-        <Card className="bg-[#0a0a0a] border-white/5 rounded-3xl p-5 md:p-6 relative overflow-hidden group">
+        <Card className="bg-card border-border/50 rounded-3xl p-5 md:p-6 relative overflow-hidden group">
            <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 opacity-0 group-hover:opacity-100 transition-all duration-700" />
            <div className="relative z-10 space-y-4">
               <div className="h-10 w-10 rounded-xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20 text-amber-500 group-hover:scale-110 transition-transform">
@@ -149,7 +149,7 @@ export default function AccountantDashboardPage() {
       {/* Main Content Matrix */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 md:gap-8">
         {/* Revenue Visualization */}
-        <Card className="xl:col-span-2 bg-[#0a0a0a] border-white/5 rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 relative overflow-hidden group">
+        <Card className="xl:col-span-2 bg-card border-border/50 rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 relative overflow-hidden group">
            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-blue-500/[0.02] to-transparent pointer-events-none" />
            
            <div className="relative z-10 space-y-6 md:space-y-8">
@@ -206,13 +206,13 @@ export default function AccountantDashboardPage() {
         {/* Audit Tools Matrix */}
         <div className="space-y-6">
            <Card className="bg-blue-600 text-white rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-8 shadow-2xl shadow-blue-600/10 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-accent blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
               <div className="relative z-10 space-y-4 md:space-y-6">
                  <div className="space-y-1 md:space-y-2">
                     <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-60">Compliance Audit</span>
                     <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter leading-tight">Overdue <br className="hidden md:block" /> Balances</h3>
                  </div>
-                 <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-black/10 border border-white/10 backdrop-blur-sm">
+                 <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-black/10 border border-border backdrop-blur-sm">
                     <div className="flex items-center justify-between mb-1">
                        <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-60 text-blue-200">Defaulter Nodes</span>
                        <AlertCircle className="h-4 w-4 opacity-40 text-blue-200" />
@@ -225,10 +225,10 @@ export default function AccountantDashboardPage() {
               </div>
            </Card>
 
-           <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-8 relative group overflow-hidden">
+           <Card className="bg-card border-border/50 rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-8 relative group overflow-hidden">
               <div className="relative z-10 space-y-5 md:space-y-6 h-full flex flex-col">
                  <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-white/5 flex items-center justify-center">
+                    <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-muted/50 flex items-center justify-center">
                        <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-blue-500" />
                     </div>
                     <div className="flex flex-col">
@@ -238,11 +238,11 @@ export default function AccountantDashboardPage() {
                  </div>
                  
                  <div className="flex-1 space-y-2 md:space-y-3">
-                    <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-2 md:pb-3">
+                    <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-2 md:pb-3">
                        <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Verified Flux</span>
                        <span>Daily Audit OK</span>
                     </div>
-                    <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-2 md:pb-3">
+                    <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-2 md:pb-3">
                        <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Ledger Sync</span>
                        <span className="text-brand-500">Consistent</span>
                     </div>
@@ -252,7 +252,7 @@ export default function AccountantDashboardPage() {
                     </div>
                  </div>
 
-                 <Button variant="ghost" onClick={() => router.push("/accountant/trends")} className="w-full h-11 md:h-12 rounded-xl bg-white/5 hover:bg-white/10 text-[8px] md:text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-white transition-all">
+                 <Button variant="ghost" onClick={() => router.push("/accountant/trends")} className="w-full h-11 md:h-12 rounded-xl bg-muted/50 hover:bg-muted text-[8px] md:text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-all">
                     View Revenue Trends
                  </Button>
               </div>
@@ -261,7 +261,7 @@ export default function AccountantDashboardPage() {
       </div>
 
       {/* Verification Handshake Matrix */}
-      <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 relative overflow-hidden group">
+      <Card className="bg-card border-border/50 rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 relative overflow-hidden group">
          <div className="absolute top-0 right-0 p-40 -m-20 bg-brand-500/5 blur-[120px] rounded-full pointer-events-none" />
          
          <div className="relative z-10">
@@ -277,13 +277,13 @@ export default function AccountantDashboardPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                {pendingPayments.length === 0 ? (
-                  <div className="col-span-1 md:col-span-2 py-20 md:py-32 text-center border-2 border-dashed border-white/5 rounded-[2rem] md:rounded-[3rem] opacity-20">
+                  <div className="col-span-1 md:col-span-2 py-20 md:py-32 text-center border-2 border-dashed border-border/50 rounded-[2rem] md:rounded-[3rem] opacity-20">
                      <CheckCircle2 className="h-10 w-10 md:h-12 md:w-12 mx-auto mb-4" />
                      <p className="text-[11px] md:text-[12px] font-black uppercase tracking-widest text-center px-4">All fiscal signals are settled</p>
                   </div>
                ) : (
                   pendingPayments.map((payment: any) => (
-                     <div key={payment._id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 md:p-6 rounded-2xl md:rounded-3xl bg-white/[0.02] border border-white/5 hover:border-brand-500/30 transition-all group/item shadow-xl gap-6">
+                     <div key={payment._id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 md:p-6 rounded-2xl md:rounded-3xl bg-muted/50 border border-border/50 hover:border-brand-500/30 transition-all group/item shadow-xl gap-6">
                         <div className="flex items-center gap-4 md:gap-5 w-full">
                            <div className="h-12 w-12 md:h-14 md:w-14 rounded-2xl bg-brand-500/5 border border-brand-500/10 text-brand-500 flex items-center justify-center group-hover/item:scale-110 transition-transform shrink-0">
                               <DollarSign className="h-6 w-6 md:h-7 md:w-7" />
@@ -294,7 +294,7 @@ export default function AccountantDashboardPage() {
                               </span>
                               <div className="flex flex-wrap items-center gap-2 md:gap-3">
                                  <span className="text-[8px] md:text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">Method: {payment.method}</span>
-                                 <div className="hidden xs:block h-1 w-1 rounded-full bg-white/10" />
+                                 <div className="hidden xs:block h-1 w-1 rounded-full bg-muted" />
                                  <span className="text-[8px] md:text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest truncate">ID: {payment.transactionId || 'INTERNAL'}</span>
                               </div>
                            </div>
@@ -302,7 +302,7 @@ export default function AccountantDashboardPage() {
                         
                         <div className="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto">
                            <div className="flex flex-col items-start sm:items-end">
-                              <span className="text-xl md:text-2xl font-black italic tracking-tighter text-white">৳{payment.amount}</span>
+                              <span className="text-xl md:text-2xl font-black italic tracking-tighter text-foreground">৳{payment.amount}</span>
                               <Badge variant="outline" className="text-[7px] md:text-[8px] font-black uppercase tracking-widest text-brand-500 border-brand-500/20 bg-brand-500/5 px-1 py-0">Pending</Badge>
                            </div>
                            
@@ -316,7 +316,7 @@ export default function AccountantDashboardPage() {
                               </Button>
                               <Button 
                                 size="icon" 
-                                className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-white/5 text-red-500 hover:bg-red-500 hover:text-white border border-white/10"
+                                className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-muted/50 text-red-500 hover:bg-red-500 hover:text-white border border-border"
                                 onClick={() => handleVerify(payment._id, 'REJECTED')}
                               >
                                  <XCircle className="h-5 w-5" />
@@ -341,12 +341,12 @@ function FiscalCard({ title, value, label, icon: Icon, color, status }: any) {
   };
 
   return (
-    <Card className="bg-[#0a0a0a] border-white/5 rounded-3xl p-6 relative overflow-hidden group hover:border-white/10 transition-all duration-500">
+    <Card className="bg-card border-border/50 rounded-3xl p-6 relative overflow-hidden group hover:border-border transition-all duration-500">
        <div className={cn("absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-all duration-700", colorMap[color].split(' ')[0])} />
        
        <div className="relative z-10 space-y-4">
           <div className="flex items-center justify-between">
-             <div className={cn("h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center border transition-all duration-500 group-hover:scale-110", colorMap[color].split(' ').slice(1).join(' '))}>
+             <div className={cn("h-10 w-10 rounded-xl bg-muted/50 flex items-center justify-center border transition-all duration-500 group-hover:scale-110", colorMap[color].split(' ').slice(1).join(' '))}>
                 <Icon className="h-5 w-5" />
              </div>
              {status && (

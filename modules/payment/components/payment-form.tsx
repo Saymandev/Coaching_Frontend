@@ -124,7 +124,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
+      <DialogContent className="max-w-[95vw] sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
         <DialogHeader className="p-6 md:p-8 pb-4">
           <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
             Record <span className="text-brand-500">Manual Payment</span>
@@ -151,7 +151,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                               variant="outline"
                               role="combobox"
                               className={cn(
-                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold text-left px-3 hover:bg-white/10 hover:text-white transition-colors",
+                                "w-full justify-between bg-muted/50 border-border rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold text-left px-3 hover:bg-muted hover:text-foreground transition-colors",
                                 !field.value && "text-muted-foreground"
                               )}
                             >
@@ -162,8 +162,8 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
-                        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-[#0a0a0a] border-white/10 rounded-2xl shadow-2xl overflow-hidden" align="start">
-                          <div className="flex items-center border-b border-white/5 px-3 py-2 bg-white/5">
+                        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 bg-card border-border rounded-2xl shadow-2xl overflow-hidden" align="start">
+                          <div className="flex items-center border-b border-border/50 px-3 py-2 bg-muted/50">
                             <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
                             <input
                               className="flex h-8 w-full rounded-md bg-transparent py-3 text-xs outline-none placeholder:text-muted-foreground"
@@ -183,7 +183,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                                      setStudentSearch('');
                                    }}
                                    className={cn(
-                                     "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
+                                     "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-muted transition-colors gap-3",
                                      field.value === student._id && "bg-brand-500/10 text-brand-500 font-bold"
                                    )}
                                  >
@@ -216,11 +216,11 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Target Category</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
                             <SelectValue placeholder="CATEGORY..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10">
+                        <SelectContent className="bg-black border-border">
                           <SelectItem value="Course" className="text-[10px] font-bold uppercase">COURSE HUB</SelectItem>
                           <SelectItem value="Batch" className="text-[10px] font-bold uppercase">COHORT BATCH</SelectItem>
                         </SelectContent>
@@ -231,8 +231,8 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
               </div>
 
               {watchStudent && enrollments && (
-                <div className="p-4 rounded-xl border border-white/5 bg-white/[0.01] space-y-3 animate-in fade-in duration-300">
-                  <div className="flex items-center justify-between border-b border-white/5 pb-2">
+                <div className="p-4 rounded-xl border border-border/50 bg-muted/30 space-y-3 animate-in fade-in duration-300">
+                  <div className="flex items-center justify-between border-b border-border/50 pb-2">
                     <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Selected Student Enrollment & Payment Matrix</h4>
                     <span className="text-[8px] font-black text-brand-500 uppercase tracking-widest bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">Sync Active</span>
                   </div>
@@ -278,11 +278,11 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                     <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Target Identification ({watchItemModel})</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
-                        <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
+                        <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
                           <SelectValue placeholder={`SELECT ${watchItemModel.toUpperCase()}...`} />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent className="bg-black border-white/10 max-h-60">
+                      <SelectContent className="bg-black border-border max-h-60">
                         {watchItemModel === 'Course' 
                           ? courses?.map((c: any) => <SelectItem key={c._id} value={c._id} className="text-[10px] font-bold uppercase">{c.title}</SelectItem>)
                           : batches?.map((b: any) => <SelectItem key={b._id} value={b._id} className="text-[10px] font-bold uppercase">{b.name}</SelectItem>)
@@ -307,7 +307,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                           placeholder="ENTER AMOUNT..." 
                           {...field} 
                           onChange={(e) => field.onChange(Number(e.target.value))}
-                          className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 text-[10px] font-bold"
+                          className="bg-muted/50 border-border rounded-xl h-11 md:h-12 text-[10px] font-bold"
                         />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
@@ -323,11 +323,11 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Capture Method</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
                             <SelectValue placeholder="METHOD..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10">
+                        <SelectContent className="bg-black border-border">
                           <SelectItem value="cash" className="text-[10px] font-bold uppercase">OFFLINE: CASH</SelectItem>
                           <SelectItem value="bkash" className="text-[10px] font-bold uppercase">MFS: BKASH</SelectItem>
                           <SelectItem value="nagad" className="text-[10px] font-bold uppercase">MFS: NAGAD</SelectItem>
@@ -349,7 +349,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                     <FormItem>
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Transaction ID (Optional)</FormLabel>
                       <FormControl>
-                        <Input placeholder="MFS CORRELATION ID..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold" />
+                        <Input placeholder="MFS CORRELATION ID..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold" />
                       </FormControl>
                     </FormItem>
                   )}
@@ -363,7 +363,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Promotion Token</FormLabel>
                       <div className="flex gap-2">
                         <FormControl>
-                          <Input placeholder="ENTER CODE..." {...field} className="uppercase font-black tracking-widest border-brand-500/20 focus:border-brand-500 bg-white/5 h-11 md:h-12 text-[10px]" />
+                          <Input placeholder="ENTER CODE..." {...field} className="uppercase font-black tracking-widest border-brand-500/20 focus:border-brand-500 bg-muted/50 h-11 md:h-12 text-[10px]" />
                         </FormControl>
                         <Button 
                           type="button" 

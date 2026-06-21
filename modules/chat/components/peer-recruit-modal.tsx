@@ -63,7 +63,7 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="bg-black border-white/10 max-w-md rounded-[2rem] overflow-hidden">
+      <DialogContent className="bg-black border-border max-w-md rounded-[2rem] overflow-hidden">
         <div className="absolute inset-0 pointer-events-none opacity-20">
            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,#10b98120,transparent_50%)]" />
         </div>
@@ -85,7 +85,7 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
               placeholder="SEARCH IDENTITY MATRIX..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-white/5 border-white/10 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-brand-500/40"
+              className="bg-muted/50 border-border rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-brand-500/40"
             />
           </div>
 
@@ -104,7 +104,7 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
                    <Loader2 className="h-6 w-6 text-brand-500 animate-spin" />
                 </div>
               ) : filteredStudents?.length === 0 ? (
-                <div className="py-10 text-center border border-dashed border-white/5 rounded-2xl">
+                <div className="py-10 text-center border border-dashed border-border/50 rounded-2xl">
                    <ShieldAlert className="h-6 w-6 text-muted-foreground/20 mx-auto mb-2" />
                    <p className="text-[9px] font-black uppercase text-muted-foreground/40 tracking-widest">No matching identities detected</p>
                 </div>
@@ -112,10 +112,10 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
                 filteredStudents?.map((student: any) => (
                   <div 
                     key={student._id}
-                    className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between group hover:bg-white/5 hover:border-white/10 transition-all"
+                    className="p-4 rounded-2xl bg-muted/50 border border-border/50 flex items-center justify-between group hover:bg-muted/50 hover:border-border transition-all"
                   >
                     <div className="flex items-center gap-4">
-                      <Avatar className="h-10 w-10 border-2 border-white/5 group-hover:border-brand-500/20 transition-all">
+                      <Avatar className="h-10 w-10 border-2 border-border/50 group-hover:border-brand-500/20 transition-all">
                         <AvatarImage src={student.user?.avatarUrl} />
                         <AvatarFallback className="bg-brand-500/10 text-brand-500 font-black uppercase text-xs">
                           {student.user?.fullName?.charAt(0)}

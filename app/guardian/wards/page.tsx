@@ -22,7 +22,7 @@ export default function WardSelectionPage() {
   const { wards, isWardsLoading } = useGuardianNexus();
 
   if (isWardsLoading) {
-    return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-white/5 rounded-[3rem]" /></div>;
+    return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-muted/50 rounded-[3rem]" /></div>;
   }
 
   if (wards.length === 0) {
@@ -49,14 +49,14 @@ export default function WardSelectionPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {wards.map((ward: any) => (
-          <Card key={ward._id} className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 relative group overflow-hidden hover:border-amber-500/30 transition-all duration-500">
+          <Card key={ward._id} className="bg-card border-border/50 rounded-[2.5rem] p-8 relative group overflow-hidden hover:border-amber-500/30 transition-all duration-500">
              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 blur-[50px] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-amber-500/10 transition-all" />
              
              <div className="relative z-10 space-y-6">
                 <div className="flex items-center gap-5">
-                   <Avatar className="h-20 w-20 rounded-3xl border-2 border-white/5 group-hover:border-amber-500/30 transition-all">
+                   <Avatar className="h-20 w-20 rounded-3xl border-2 border-border/50 group-hover:border-amber-500/30 transition-all">
                       <AvatarImage src={(ward.user as any).avatarUrl} />
-                      <AvatarFallback className="bg-white/5 text-xl font-black uppercase tracking-tighter">{(ward.user as any).fullName?.[0]}</AvatarFallback>
+                      <AvatarFallback className="bg-muted/50 text-xl font-black uppercase tracking-tighter">{(ward.user as any).fullName?.[0]}</AvatarFallback>
                    </Avatar>
                    <div className="flex flex-col">
                       <Badge className="bg-amber-500/10 text-amber-500 text-[8px] font-black uppercase tracking-widest border-none w-fit mb-2">Institutional Ward</Badge>
@@ -65,9 +65,9 @@ export default function WardSelectionPage() {
                    </div>
                 </div>
 
-                <div className="space-y-4 py-6 border-y border-white/5">
+                <div className="space-y-4 py-6 border-y border-border/50">
                    <div className="flex items-center gap-3">
-                      <div className="h-8 w-8 rounded-lg bg-white/5 flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-lg bg-muted/50 flex items-center justify-center">
                          <GraduationCap className="h-4 w-4 text-muted-foreground/40" />
                       </div>
                       <div className="flex flex-col">
@@ -77,7 +77,7 @@ export default function WardSelectionPage() {
                    </div>
 
                    <div className="flex items-center gap-3">
-                      <div className="h-8 w-8 rounded-lg bg-white/5 flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-lg bg-muted/50 flex items-center justify-center">
                          <Target className="h-4 w-4 text-muted-foreground/40" />
                       </div>
                       <div className="flex flex-col">
@@ -87,7 +87,7 @@ export default function WardSelectionPage() {
                    </div>
 
                    <div className="flex items-center gap-3">
-                      <div className="h-8 w-8 rounded-lg bg-white/5 flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-lg bg-muted/50 flex items-center justify-center">
                          <Mail className="h-4 w-4 text-muted-foreground/40" />
                       </div>
                       <div className="flex flex-col">

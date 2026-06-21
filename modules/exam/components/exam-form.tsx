@@ -237,7 +237,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[900px] lg:max-w-[1100px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="sm:max-w-[900px] lg:max-w-[1100px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <FileQuestion className="h-5 w-5" />
@@ -285,7 +285,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               onSubmit({ ...data, totalMarks } as any);
             })} className="space-y-8 pt-4">
               {/* Metadata Cluster */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 rounded-3xl border border-white/5 bg-white/[0.02]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 rounded-3xl border border-border/50 bg-muted/50">
                 <div className="space-y-4">
                   <FormField
                     control={form.control}
@@ -360,7 +360,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                               <SelectTrigger className="bg-black/40">
                                 <SelectValue placeholder="Select..." />
                               </SelectTrigger>
-                              <SelectContent className="bg-black border-white/10">
+                              <SelectContent className="bg-black border-border">
                                 <SelectItem value="draft">DRAFT</SelectItem>
                                 <SelectItem value="scheduled">SCHEDULED</SelectItem>
                                 <SelectItem value="ongoing">ONGOING</SelectItem>
@@ -373,7 +373,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                    </div>
                  </div>
 
-                 <div className="pt-4 border-t border-white/5">
+                 <div className="pt-4 border-t border-border/50">
                       <FormField
                         control={form.control}
                         name="examVisibility"
@@ -386,7 +386,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                   <SelectValue placeholder="Select visibility..." />
                                 </SelectTrigger>
                               </FormControl>
-                              <SelectContent className="bg-black border-white/10">
+                              <SelectContent className="bg-black border-border">
                                 <SelectItem value="online_and_offline">Fully Published (Online & Offline)</SelectItem>
                                 <SelectItem value="offline_only">Offline Only (Hidden from Students)</SelectItem>
                               </SelectContent>
@@ -399,7 +399,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               </div>
 
               {/* Configuration Sections — Full Width */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-black/20 border border-white/5">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-black/20 border border-border/50">
                       <FormField
                         control={form.control}
                         name="examMode"
@@ -410,7 +410,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                               <SelectTrigger className="bg-black/40 h-10 border-brand-500/20">
                                 <SelectValue />
                               </SelectTrigger>
-                              <SelectContent className="bg-black border-white/10">
+                              <SelectContent className="bg-black border-border">
                                 <SelectItem value="traditional" className="text-[10px] font-black uppercase">Traditional (Text/UI)</SelectItem>
                                 <SelectItem value="pdf_omr" className="text-[10px] font-black uppercase text-brand-500">PDF + Digital OMR</SelectItem>
                               </SelectContent>
@@ -428,7 +428,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                               <SelectTrigger className="bg-black/40 h-10">
                                 <SelectValue />
                               </SelectTrigger>
-                              <SelectContent className="bg-black border-white/10">
+                              <SelectContent className="bg-black border-border">
                                 <SelectItem value="false" className="text-[10px] font-black uppercase text-red-500">Competitive (Ranked)</SelectItem>
                                 <SelectItem value="true" className="text-[10px] font-black uppercase text-brand-500">Practice (No Ranking)</SelectItem>
                               </SelectContent>
@@ -446,7 +446,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                               <SelectTrigger className="bg-black/40 h-10">
                                 <SelectValue />
                               </SelectTrigger>
-                              <SelectContent className="bg-black border-white/10">
+                              <SelectContent className="bg-black border-border">
                                 <SelectItem value="false" className="text-[10px] font-black uppercase">Disabled</SelectItem>
                                 <SelectItem value="true" className="text-[10px] font-black uppercase text-red-500">Enabled</SelectItem>
                               </SelectContent>
@@ -481,7 +481,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                               <SelectTrigger className="bg-black/40 h-10 border-amber-500/20">
                                 <SelectValue />
                               </SelectTrigger>
-                              <SelectContent className="bg-black border-white/10">
+                              <SelectContent className="bg-black border-border">
                                 <SelectItem value="true" className="text-[10px] font-black uppercase text-amber-500">Enabled (Randomized)</SelectItem>
                                 <SelectItem value="false" className="text-[10px] font-black uppercase">Disabled (Sequential)</SelectItem>
                               </SelectContent>
@@ -499,7 +499,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                               <SelectTrigger className="bg-black/40 h-10 border-amber-500/20">
                                 <SelectValue />
                               </SelectTrigger>
-                              <SelectContent className="bg-black border-white/10">
+                              <SelectContent className="bg-black border-border">
                                 <SelectItem value="true" className="text-[10px] font-black uppercase text-amber-500">Enabled (Anti-Cheat)</SelectItem>
                                 <SelectItem value="false" className="text-[10px] font-black uppercase">Disabled (Fixed Order)</SelectItem>
                               </SelectContent>
@@ -633,7 +633,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
 
               {/* Question Matrix Sector */}
               <div className="space-y-6">
-                <div className="flex justify-between items-end border-b border-white/5 pb-4">
+                <div className="flex justify-between items-end border-b border-border/50 pb-4">
                   <div>
                     <h3 className="text-xl font-black uppercase italic tracking-tight">Question <span className="text-brand-500">Matrix</span></h3>
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Defined evaluation vectors for student assessment.</p>
@@ -705,7 +705,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
 
                 <div className="space-y-6">
                   {fields.map((field, index) => (
-                    <div key={field.id} className="p-6 rounded-3xl border border-white/5 bg-white/[0.01] relative group animate-in slide-in-from-right-4 duration-500">
+                    <div key={field.id} className="p-6 rounded-3xl border border-border/50 bg-muted/30 relative group animate-in slide-in-from-right-4 duration-500">
                       <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
                         <Button 
                           type="button" 
@@ -729,10 +729,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                               name={`questions.${index}.type`}
                               render={({ field }) => (
                                 <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                                  <SelectTrigger className="h-8 w-32 text-[9px] font-black uppercase tracking-widest bg-black border-white/5">
+                                  <SelectTrigger className="h-8 w-32 text-[9px] font-black uppercase tracking-widest bg-black border-border/50">
                                     <SelectValue />
                                   </SelectTrigger>
-                                  <SelectContent className="bg-black border-white/10">
+                                  <SelectContent className="bg-black border-border">
                                     <SelectItem value="mcq" className="text-[9px] font-black uppercase">MCQ</SelectItem>
                                     <SelectItem value="short_answer" className="text-[9px] font-black uppercase">Short Answer</SelectItem>
                                     <SelectItem value="essay" className="text-[9px] font-black uppercase">Essay</SelectItem>
@@ -751,7 +751,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                     type="number" 
                                     {...field} 
                                     onChange={e => field.onChange(Number(e.target.value))}
-                                    className="h-8 w-16 bg-black border-white/5 text-[10px] text-center"
+                                    className="h-8 w-16 bg-black border-border/50 text-[10px] text-center"
                                   />
                                 </div>
                               )}
@@ -765,10 +765,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                   <div className="flex items-center gap-2 ml-auto">
                                     <span className="text-[9px] font-black uppercase tracking-tighter text-brand-500/60">Key:</span>
                                     <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                                      <SelectTrigger className="bg-black/60 border-white/10 h-8 w-20 text-[9px] font-black">
+                                      <SelectTrigger className="bg-black/60 border-border h-8 w-20 text-[9px] font-black">
                                         <SelectValue placeholder="..." />
                                       </SelectTrigger>
-                                      <SelectContent className="bg-black border-white/10">
+                                      <SelectContent className="bg-black border-border">
                                         <SelectItem value="A" className="text-xs">A</SelectItem>
                                         <SelectItem value="B" className="text-xs">B</SelectItem>
                                         <SelectItem value="C" className="text-xs">C</SelectItem>
@@ -829,7 +829,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                            <Input 
                                              {...field} 
                                              placeholder={`Option ${optIndex + 1}...`}
-                                             className="pl-8 bg-black/40 h-10 text-sm border-white/5" 
+                                             className="pl-8 bg-black/40 h-10 text-sm border-border/50" 
                                            />
                                          </div>
                                        )}
@@ -852,10 +852,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                  <FormItem>
                                    <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-500/60">Correct Key</FormLabel>
                                    <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                                     <SelectTrigger className="bg-black/60 border-white/10 h-10">
+                                     <SelectTrigger className="bg-black/60 border-border h-10">
                                        <SelectValue placeholder="Solution..." />
                                      </SelectTrigger>
-                                     <SelectContent className="bg-black border-white/10">
+                                     <SelectContent className="bg-black border-border">
                                        <SelectItem value="A" className="text-xs">OPTION A</SelectItem>
                                        <SelectItem value="B" className="text-xs">OPTION B</SelectItem>
                                        <SelectItem value="C" className="text-xs">OPTION C</SelectItem>
@@ -866,7 +866,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                )}
                              />
                            ) : (
-                             <div className="h-full flex items-center justify-center p-6 border border-dashed border-white/5 rounded-2xl bg-white/[0.01]">
+                             <div className="h-full flex items-center justify-center p-6 border border-dashed border-border/50 rounded-2xl bg-muted/30">
                                <div className="text-center">
                                  <HelpCircle className="h-8 w-8 text-muted-foreground/20 mx-auto mb-2" />
                                  <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Long Form Response</span>
@@ -883,7 +883,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                  <FormControl>
                                    <Textarea 
                                       placeholder="Provide step-by-step mathematical or logical solution for post-exam review..." 
-                                      className="bg-black border-white/5 text-sm min-h-[80px] focus:border-blue-500/50" 
+                                      className="bg-black border-border/50 text-sm min-h-[80px] focus:border-blue-500/50" 
                                       {...field} 
                                    />
                                  </FormControl>
@@ -910,7 +910,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
 
                         {/* Collapsible explanation section for PDF OMR mode */}
                         {form.watch('examMode') === 'pdf_omr' && (
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2 pt-3 border-t border-white/5">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2 pt-3 border-t border-border/50">
                             <FormField
                               control={form.control}
                               name={`questions.${index}.explanation`}
@@ -920,7 +920,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                   <FormControl>
                                     <Textarea 
                                        placeholder="Solution logic..." 
-                                       className="bg-black border-white/5 text-sm min-h-[50px] focus:border-blue-500/50" 
+                                       className="bg-black border-border/50 text-sm min-h-[50px] focus:border-blue-500/50" 
                                        {...field} 
                                     />
                                   </FormControl>
@@ -993,7 +993,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                   type="button" 
                   variant="ghost" 
                   onClick={() => onOpenChange(false)}
-                  className="h-12 px-8 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:bg-white/5"
+                  className="h-12 px-8 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:bg-muted/50"
                 >
                   Discard
                 </Button>

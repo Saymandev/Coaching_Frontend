@@ -127,7 +127,7 @@ export default function PaymentsPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div>
           <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic">
             Financial <span className="text-brand-500">Ledger</span>
@@ -145,7 +145,7 @@ export default function PaymentsPage() {
                 <Zap className="h-4 w-4 fill-current" /> Tactical Operations <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-64 bg-[#0a0a0a] border-white/10 rounded-2xl p-2 shadow-2xl animate-in slide-in-from-top-2 duration-300">
+            <DropdownMenuContent align="end" className="w-64 bg-card border-border rounded-2xl p-2 shadow-2xl animate-in slide-in-from-top-2 duration-300">
               <DropdownMenuItem 
                 onClick={() => setIsFormOpen(true)}
                 className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-brand-500/10 focus:bg-brand-500/10 transition-colors group"
@@ -172,18 +172,18 @@ export default function PaymentsPage() {
                 </div>
               </DropdownMenuItem>
 
-              <DropdownMenuSeparator className="bg-white/5 mx-2 my-1" />
+              <DropdownMenuSeparator className="bg-muted/50 mx-2 my-1" />
 
               <DropdownMenuItem asChild>
                 <Link 
                   href="/admin/payments/coupons"
-                  className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-white/5 focus:bg-white/5 transition-colors group"
+                  className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-muted/50 focus:bg-muted/50 transition-colors group"
                 >
-                  <div className="h-10 w-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-all text-white/40 group-hover:text-white">
+                  <div className="h-10 w-10 rounded-lg bg-muted/50 flex items-center justify-center group-hover:bg-muted transition-all text-muted-foreground/50 group-hover:text-foreground">
                     <Ticket className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-white/80">Coupon Matrix</p>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-foreground/80">Coupon Matrix</p>
                     <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Manage discount codes</p>
                   </div>
                 </Link>
@@ -201,13 +201,13 @@ export default function PaymentsPage() {
           { label: 'Completed', value: stats?.completedCount, icon: CheckCircle2, color: 'text-blue-500' },
           { label: 'Unique Payers', value: stats?.uniqueStudents, icon: Users, color: 'text-purple-500' },
         ].map((stat, i) => (
-          <Card key={i} className="bg-white/[0.02] border-white/5 p-4 md:p-6 rounded-xl md:rounded-2xl relative overflow-hidden group">
+          <Card key={i} className="bg-muted/50 border-border/50 p-4 md:p-6 rounded-xl md:rounded-2xl relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-3 md:p-4 opacity-10 group-hover:opacity-20 transition-opacity">
               {stat.icon && <stat.icon className="h-10 w-10 md:h-12 md:w-12" />}
             </div>
             <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">{stat.label}</p>
             {isStatsLoading ? (
-              <Skeleton className="h-6 md:h-8 w-20 md:w-24 bg-white/5" />
+              <Skeleton className="h-6 md:h-8 w-20 md:w-24 bg-muted/50" />
             ) : (
               <h3 className={`text-xl md:text-2xl font-black tracking-tighter ${stat.color}`}>
                 {typeof stat.value === 'number' && stat.label.includes('Revenue') ? `৳${stat.value.toLocaleString()}` : stat.value || 0}

@@ -360,7 +360,7 @@ export default function StudentsPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Sector Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
@@ -369,7 +369,7 @@ export default function StudentsPage() {
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Student <br className="hidden md:block" /> <span className="text-brand-500 not-italic">Roster Hub</span>
           </h1>
-          <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Identity Control <ChevronRight className="h-3 w-3" /> Personnel Hub
           </div>
         </div>
@@ -400,8 +400,8 @@ export default function StudentsPage() {
       {/* Main Table HUD */}
       {isLoading ? (
         <div className="space-y-4">
-          <Skeleton className="h-16 w-full rounded-xl bg-white/5" />
-          <Skeleton className="h-64 w-full rounded-2xl bg-white/5" />
+          <Skeleton className="h-16 w-full rounded-xl bg-muted/50" />
+          <Skeleton className="h-64 w-full rounded-2xl bg-muted/50" />
         </div>
       ) : (
         <>
@@ -427,7 +427,7 @@ export default function StudentsPage() {
 
       {/* Identity Configuration Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-3xl bg-black border-white/10 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 overflow-hidden">
+        <DialogContent className="max-w-3xl bg-black border-border rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 overflow-hidden">
           <div className="absolute top-0 right-0 p-20 -m-10 bg-brand-500/5 rounded-full blur-[80px] pointer-events-none" />
           
           <DialogHeader className="relative z-10 space-y-3 md:space-y-4 mb-6 md:mb-8">

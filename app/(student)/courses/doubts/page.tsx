@@ -170,9 +170,9 @@ export default function DoubtsPage() {
   if (isLoading) {
     return (
       <div className="space-y-8 p-4">
-        <div className="h-20 w-1/3 bg-white/5 rounded-2xl animate-pulse" />
+        <div className="h-20 w-1/3 bg-muted/50 rounded-2xl animate-pulse" />
         <div className="space-y-4">
-           {[1,2,3].map(i => <Skeleton key={i} className="h-32 rounded-3xl bg-white/5 w-full" />)}
+           {[1,2,3].map(i => <Skeleton key={i} className="h-32 rounded-3xl bg-muted/50 w-full" />)}
         </div>
       </div>
     );
@@ -186,7 +186,7 @@ export default function DoubtsPage() {
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
                   <HelpCircle className="h-5 w-5 text-blue-500" />
                </div>
-               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-white">Query <span className="text-blue-500 text-3xl sm:text-4xl">Matrix</span></h1>
+               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Query <span className="text-blue-500 text-3xl sm:text-4xl">Matrix</span></h1>
             </div>
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60">Academic Support & Neural Hub</p>
          </div>
@@ -199,11 +199,11 @@ export default function DoubtsPage() {
                   <span className="sm:hidden">New Query</span>
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[500px] bg-black/90 backdrop-blur-2xl border-white/10 p-0 overflow-hidden rounded-[2rem]">
+            <DialogContent className="sm:max-w-[500px] bg-black/90 backdrop-blur-2xl border-border p-0 overflow-hidden rounded-[2rem]">
               <div className="h-2 w-full bg-blue-600 animate-pulse" />
               <div className="p-8 space-y-6">
                 <DialogHeader>
-                  <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter text-white">New <span className="text-blue-500">Query Signal</span></DialogTitle>
+                  <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter text-foreground">New <span className="text-blue-500">Query Signal</span></DialogTitle>
                   <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">
                     Broadcast your academic blocker to the institutional collective for tactical resolution.
                   </DialogDescription>
@@ -223,10 +223,10 @@ export default function DoubtsPage() {
                         course: courseId 
                       });
                     }}>
-                      <SelectTrigger className="h-12 bg-white/5 border-white/5 rounded-xl text-white font-bold uppercase tracking-widest text-[10px]">
+                      <SelectTrigger className="h-12 bg-muted/50 border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]">
                         <SelectValue placeholder="SELECT SECTOR" />
                       </SelectTrigger>
-                      <SelectContent className="bg-black border-white/10">
+                      <SelectContent className="bg-black border-border">
                         {enrollments?.map((e: any) => (
                           <SelectItem key={e.batch?._id} value={e.batch?._id} className="text-[9px] font-black uppercase tracking-widest py-3">
                             {e.batch?.course?.title} - {e.batch?.name}
@@ -240,7 +240,7 @@ export default function DoubtsPage() {
                     <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Query Designation</label>
                     <Input 
                       placeholder="SHORT, TACTICAL TITLE"
-                      className="h-12 bg-white/5 border-white/5 rounded-xl text-white font-bold uppercase tracking-widest text-[10px]"
+                      className="h-12 bg-muted/50 border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]"
                       value={newDoubt.title}
                       onChange={(e) => setNewDoubt({ ...newDoubt, title: e.target.value })}
                       required
@@ -251,7 +251,7 @@ export default function DoubtsPage() {
                     <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Substantive Intelligence</label>
                     <Textarea 
                       placeholder="PROVIDE FULL BLOCKER CONTEXT..."
-                      className="min-h-[120px] bg-white/5 border-white/5 rounded-2xl text-white font-bold uppercase tracking-widest text-[10px] p-4"
+                      className="min-h-[120px] bg-muted/50 border-border/50 rounded-2xl text-foreground font-bold uppercase tracking-widest text-[10px] p-4"
                       value={newDoubt.description}
                       onChange={(e) => setNewDoubt({ ...newDoubt, description: e.target.value })}
                       required
@@ -263,7 +263,7 @@ export default function DoubtsPage() {
                      {attachedFile ? (
                         <div className="flex items-center gap-3 p-3 rounded-xl bg-blue-500/5 border border-blue-500/10">
                            <FileIcon className="h-5 w-5 text-blue-500" />
-                           <span className="text-[10px] font-black text-white truncate uppercase flex-1">{attachedFile.name}</span>
+                           <span className="text-[10px] font-black text-foreground truncate uppercase flex-1">{attachedFile.name}</span>
                            <Button variant="ghost" size="icon" onClick={() => setAttachedFile(null)} className="h-8 w-8 text-white/20 hover:text-red-500">
                               <X className="h-4 w-4" />
                            </Button>
@@ -273,7 +273,7 @@ export default function DoubtsPage() {
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           variant="outline" 
-                          className="w-full h-12 border-dashed border-white/10 bg-white/[0.02] hover:bg-white/[0.05] rounded-xl text-[9px] font-black uppercase tracking-widest text-muted-foreground"
+                          className="w-full h-12 border-dashed border-border bg-muted/50 hover:bg-muted rounded-xl text-[9px] font-black uppercase tracking-widest text-muted-foreground"
                         >
                            <Paperclip className="h-4 w-4 mr-2" /> Upload Visual Artifact
                         </Button>
@@ -308,17 +308,17 @@ export default function DoubtsPage() {
             placeholder="SEARCH DOUBTS BY TITLE OR CONTENT..."
             value={searchTerm}
             onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
-            className="w-full bg-white/5 border border-white/10 focus:border-blue-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+            className="w-full bg-muted/50 border border-border focus:border-blue-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
           />
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
           {/* Status Tabs */}
-          <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
+          <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border">
             {(['all', 'open', 'resolved'] as const).map((s) => (
               <Button key={s} variant="ghost" onClick={() => { setFilterStatus(s); setCurrentPage(1); }}
                 className={cn("h-8 px-4 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all",
-                  filterStatus === s ? "bg-blue-600 text-white shadow-lg" : "text-muted-foreground hover:text-white"
+                  filterStatus === s ? "bg-blue-600 text-white shadow-lg" : "text-muted-foreground hover:text-foreground"
                 )}>{s}</Button>
             ))}
           </div>
@@ -327,17 +327,17 @@ export default function DoubtsPage() {
             {/* My Doubts Toggle */}
             <Button variant="ghost" onClick={() => { setShowMyDoubts(!showMyDoubts); setCurrentPage(1); }}
               className={cn("h-8 px-4 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-all",
-                showMyDoubts ? "bg-blue-500/20 text-blue-400 border-blue-500/30" : "border-white/10 text-muted-foreground"
+                showMyDoubts ? "bg-blue-500/20 text-blue-400 border-blue-500/30" : "border-border text-muted-foreground"
               )}>
               <User className="h-3 w-3 mr-1.5" /> My Doubts
             </Button>
 
             {/* Sort */}
             <Select value={sortBy} onValueChange={(v: any) => { setSortBy(v); setCurrentPage(1); }}>
-              <SelectTrigger className="h-8 w-[140px] bg-white/5 border-white/10 rounded-lg text-[9px] font-black uppercase tracking-widest">
+              <SelectTrigger className="h-8 w-[140px] bg-muted/50 border-border rounded-lg text-[9px] font-black uppercase tracking-widest">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-black border-white/10">
+              <SelectContent className="bg-black border-border">
                 <SelectItem value="newest" className="text-[9px] font-black uppercase">Newest</SelectItem>
                 <SelectItem value="upvotes" className="text-[9px] font-black uppercase">Most Upvoted</SelectItem>
                 <SelectItem value="unanswered" className="text-[9px] font-black uppercase">Unanswered</SelectItem>
@@ -354,7 +354,7 @@ export default function DoubtsPage() {
           <div 
             key={doubt._id}
             onClick={() => setSelectedDoubt(doubt)}
-            className="group relative bg-black/20 backdrop-blur-3xl border border-white/5 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-blue-500/30 transition-all cursor-pointer overflow-hidden flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8"
+            className="group relative bg-black/20 backdrop-blur-3xl border border-border/50 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-blue-500/30 transition-all cursor-pointer overflow-hidden flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8"
           >
             {/* Status Vector */}
             <div className={cn(
@@ -369,10 +369,10 @@ export default function DoubtsPage() {
 
             <div className="flex-1 flex flex-col items-start gap-2 min-w-0">
                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-lg font-black uppercase italic tracking-tighter text-white truncate">
+                  <h3 className="text-lg font-black uppercase italic tracking-tighter text-foreground truncate">
                     {doubt.title}
                   </h3>
-                  <Badge variant="outline" className="bg-white/5 border-white/5 text-[8px] font-black uppercase tracking-[0.2em] px-2 py-0.5 shrink-0">
+                  <Badge variant="outline" className="bg-muted/50 border-border/50 text-[8px] font-black uppercase tracking-[0.2em] px-2 py-0.5 shrink-0">
                     {doubt.course?.title || 'General Query'}
                   </Badge>
                   {doubt.bountyXP > 0 && (
@@ -392,7 +392,7 @@ export default function DoubtsPage() {
                </p>
 
                 {doubt.attachmentUrl && (
-                  <div className="mt-2 relative h-12 w-20 rounded-lg overflow-hidden border border-white/5 opacity-40 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-2 relative h-12 w-20 rounded-lg overflow-hidden border border-border/50 opacity-40 group-hover:opacity-100 transition-opacity">
                      <img src={doubt.attachmentUrl} className="w-full h-full object-cover" />
                   </div>
                 )}
@@ -424,7 +424,7 @@ export default function DoubtsPage() {
 
         {/* Thread Dialog */}
         <Dialog open={!!selectedDoubt} onOpenChange={(open) => !open && setSelectedDoubt(null)}>
-          <DialogContent className="sm:max-w-[700px] bg-black/90 backdrop-blur-3xl border-white/10 p-0 overflow-hidden rounded-[2.5rem] max-h-[85vh] flex flex-col">
+          <DialogContent className="sm:max-w-[700px] bg-black/90 backdrop-blur-3xl border-border p-0 overflow-hidden rounded-[2.5rem] max-h-[85vh] flex flex-col">
             <div className="p-8 space-y-6 overflow-y-auto flex-1 custom-scrollbar">
                <DialogHeader className="space-y-4 text-left">
                   <div className="flex items-center justify-between">
@@ -435,13 +435,13 @@ export default function DoubtsPage() {
                      </Badge>
                      <span className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">Signal Hash: {currentDoubt?._id.slice(-8)}</span>
                   </div>
-                  <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-white leading-none underline decoration-blue-500/30 underline-offset-8 decoration-4">
+                  <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground leading-none underline decoration-blue-500/30 underline-offset-8 decoration-4">
                      {currentDoubt?.title}
                   </DialogTitle>
                   <DialogDescription className="sr-only">
                     Tactical discussion and resolution matrix for query thread: {currentDoubt?.title}
                   </DialogDescription>
-                  <div className="p-5 bg-white/5 rounded-2xl border border-white/5 mt-4">
+                  <div className="p-5 bg-muted/50 rounded-2xl border border-border/50 mt-4">
                      <p className="text-[11px] font-bold text-muted-foreground uppercase leading-relaxed tracking-wider opacity-80 whitespace-pre-wrap">
                         {currentDoubt?.description}
                      </p>
@@ -450,7 +450,7 @@ export default function DoubtsPage() {
                            <img 
                               src={currentDoubt.attachmentUrl} 
                               onClick={() => window.open(currentDoubt.attachmentUrl, '_blank')}
-                              className="h-32 w-auto rounded-xl border border-white/10 cursor-pointer hover:scale-105 transition-transform" 
+                              className="h-32 w-auto rounded-xl border border-border cursor-pointer hover:scale-105 transition-transform" 
                            />
                         </div>
                      )}
@@ -460,7 +460,7 @@ export default function DoubtsPage() {
                <div className="space-y-6">
                   <div className="flex items-center gap-3">
                      <Zap className="h-4 w-4 text-blue-500" />
-                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/40 italic">Response Matrix</h4>
+                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 italic">Response Matrix</h4>
                      <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                   </div>
 
@@ -472,7 +472,7 @@ export default function DoubtsPage() {
                           "p-5 rounded-2xl border transition-all",
                           reply.isAcceptedSolution 
                             ? "bg-brand-500/5 border-brand-500/20 ring-1 ring-brand-500/20" 
-                            : "bg-white/5 border-white/5"
+                            : "bg-muted/50 border-border/50"
                         )}
                       >
                         <div className="flex items-center justify-between mb-3">
@@ -481,7 +481,7 @@ export default function DoubtsPage() {
                                  {reply.user?.fullName?.[0]}
                               </div>
                               <div className="flex flex-col">
-                                 <span className="text-[10px] font-black text-white uppercase tracking-wider">{reply.user?.fullName}</span>
+                                 <span className="text-[10px] font-black text-foreground uppercase tracking-wider">{reply.user?.fullName}</span>
                                  <span className="text-[8px] font-bold text-muted-foreground/40 uppercase tracking-widest">{reply.user?.role}</span>
                               </div>
                            </div>
@@ -507,7 +507,7 @@ export default function DoubtsPage() {
                               <img 
                                  src={reply.attachmentUrl} 
                                  onClick={() => window.open(reply.attachmentUrl, '_blank')}
-                                 className="h-20 w-auto rounded-lg border border-white/5 cursor-pointer hover:opacity-80 transition-opacity" 
+                                 className="h-20 w-auto rounded-lg border border-border/50 cursor-pointer hover:opacity-80 transition-opacity" 
                               />
                            </div>
                         )}
@@ -534,11 +534,11 @@ export default function DoubtsPage() {
             </div>
 
             {currentDoubt?.status !== 'resolved' ? (
-              <footer className="p-6 bg-black border-t border-white/5 space-y-4">
+              <footer className="p-6 bg-black border-t border-border/50 space-y-4">
                 {replyFile && (
                    <div className="flex items-center gap-3 p-2 rounded-xl bg-blue-500/5 border border-blue-500/10">
                       <FileIcon className="h-4 w-4 text-blue-500" />
-                      <span className="text-[8px] font-black text-white/60 truncate uppercase flex-1">{replyFile.name}</span>
+                      <span className="text-[8px] font-black text-muted-foreground truncate uppercase flex-1">{replyFile.name}</span>
                       <button onClick={() => setReplyFile(null)} className="text-white/20 hover:text-red-500">
                          <X className="h-3 w-3" />
                       </button>
@@ -565,7 +565,7 @@ export default function DoubtsPage() {
                   </div>
                   <Input 
                      placeholder="DECODE QUERY & PROVIDE INTELLIGENCE..."
-                     className="h-14 bg-white/5 border-white/5 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-white placeholder:text-muted-foreground/20"
+                     className="h-14 bg-muted/50 border-border/50 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-foreground placeholder:text-muted-foreground/20"
                      value={replyContent}
                      onChange={(e) => setReplyContent(e.target.value)}
                   />
@@ -594,8 +594,8 @@ export default function DoubtsPage() {
         </Dialog>
 
         {(!doubts || doubts.length === 0) && (
-          <div className="py-32 flex flex-col items-center justify-center text-center space-y-6 border-2 border-dashed border-white/5 rounded-[3rem]">
-             <div className="h-20 w-20 rounded-[2rem] bg-white/5 flex items-center justify-center">
+          <div className="py-32 flex flex-col items-center justify-center text-center space-y-6 border-2 border-dashed border-border/50 rounded-[3rem]">
+             <div className="h-20 w-20 rounded-[2rem] bg-muted/50 flex items-center justify-center">
                 <Activity className="h-10 w-10 text-white/10" />
              </div>
              <div className="space-y-2">

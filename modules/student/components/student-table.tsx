@@ -40,10 +40,10 @@ interface StudentTableProps {
 
 export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onResolvePeerBlock, onDownloadReport }: StudentTableProps) => {
   return (
-    <div className="rounded-2xl border border-white/5 bg-white/[0.02] overflow-x-auto no-scrollbar">
+    <div className="rounded-2xl border border-border/50 bg-muted/50 overflow-x-auto no-scrollbar">
       <Table className="min-w-[600px] md:min-w-full">
-        <TableHeader className="bg-white/5">
-          <TableRow className="border-white/5 hover:bg-transparent">
+        <TableHeader className="bg-muted/50">
+          <TableRow className="border-border/50 hover:bg-transparent">
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">Personnel</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">Academic ID</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 hidden sm:table-cell">Sector</TableHead>
@@ -60,7 +60,7 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
             </TableRow>
           ) : (
             data.map((student) => (
-              <TableRow key={student._id} className="border-white/5 hover:bg-white/[0.02] transition-colors group">
+              <TableRow key={student._id} className="border-border/50 hover:bg-muted/50 transition-colors group">
                 <TableCell className="py-4 md:py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
@@ -92,23 +92,23 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                 <TableCell className="text-right py-4 md:py-5">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-white/10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                      <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-muted opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                         <MoreVertical className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="bg-black border-white/10 rounded-xl w-40">
-                      <DropdownMenuItem onClick={() => onView(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
+                    <DropdownMenuContent align="end" className="bg-black border-border rounded-xl w-40">
+                      <DropdownMenuItem onClick={() => onView(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
                         <Eye className="h-4 w-4 text-brand-500" /> View Protocol
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => onDownloadReport(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
+                      <DropdownMenuItem onClick={() => onDownloadReport(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
                         <GraduationCap className="h-4 w-4 text-brand-500" /> Progress Report
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => onEdit(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
+                      <DropdownMenuItem onClick={() => onEdit(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
                         <Pencil className="h-4 w-4 text-brand-500" /> Edit Metadata
                       </DropdownMenuItem>
                       <DropdownMenuItem 
                         onClick={() => onToggleChat(student.user?._id || student.user)} 
-                        className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest"
+                        className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest"
                       >
                         {student.user?.isChatRestricted ? (
                            <><MessageSquare className="h-4 w-4 text-brand-500" /> Unmute Chat</>

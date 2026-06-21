@@ -85,7 +85,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] overflow-hidden">
+    <Card className="border-border/50 bg-muted/30 shadow-2xl rounded-[2rem] overflow-hidden">
       <CardHeader className="space-y-4 pb-8">
         <div className="flex items-center gap-2 text-brand-500">
            <UserPlus className="h-4 w-4" />
@@ -150,11 +150,11 @@ export default function RegisterPage() {
                   <FormLabel>Academic Sector</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 focus:border-brand-500/50">
+                      <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 focus:border-brand-500/50">
                         <SelectValue placeholder="Select sector..." />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="bg-black border-white/10">
+                    <SelectContent className="bg-black border-border">
                       <SelectItem value="student">STATION: STUDENT</SelectItem>
                       <SelectItem value="guardian">STATION: GUARDIAN</SelectItem>
                     </SelectContent>
@@ -174,11 +174,11 @@ export default function RegisterPage() {
                       <FormLabel>Operation Mode</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 focus:border-brand-500/50">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 focus:border-brand-500/50">
                             <SelectValue placeholder="Mode..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10">
+                        <SelectContent className="bg-black border-border">
                           <SelectItem value="online">MODE: ONLINE</SelectItem>
                           <SelectItem value="offline">MODE: OFFLINE</SelectItem>
                         </SelectContent>

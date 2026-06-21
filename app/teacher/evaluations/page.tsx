@@ -78,7 +78,7 @@ export default function GlobalEvaluationsPage() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Academic <br/> <span className="text-blue-500 not-italic">Evaluation Hub</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Assessment Matrix <ChevronRight className="h-3 w-3" /> All Evaluative Tasks
           </div>
         </div>
@@ -89,14 +89,14 @@ export default function GlobalEvaluationsPage() {
             placeholder="PROBE EVALUATIVE NODES..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 focus:border-blue-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+            className="w-full bg-muted/50 border border-border focus:border-blue-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
           />
         </div>
       </div>
 
       {/* Analytics Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-amber-500/30 transition-all duration-500">
+         <Card className="bg-card border-border/50 rounded-[2rem] p-8 space-y-4 group hover:border-amber-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
                   <GraduationCap className="h-6 w-6 text-amber-500" />
@@ -109,7 +109,7 @@ export default function GlobalEvaluationsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
+         <Card className="bg-card border-border/50 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
                   <ClipboardList className="h-6 w-6 text-brand-500" />
@@ -122,7 +122,7 @@ export default function GlobalEvaluationsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-blue-500/30 transition-all duration-500">
+         <Card className="bg-card border-border/50 rounded-[2rem] p-8 space-y-4 group hover:border-blue-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                   <Target className="h-6 w-6 text-blue-500" />
@@ -137,7 +137,7 @@ export default function GlobalEvaluationsPage() {
 
       {/* Main Terminal Grid */}
       <Tabs defaultValue="exams" className="w-full">
-        <TabsList className="bg-white/5 border border-white/10 p-1 rounded-2xl h-16 w-full md:w-auto grid grid-cols-2">
+        <TabsList className="bg-muted/50 border border-border p-1 rounded-2xl h-16 w-full md:w-auto grid grid-cols-2">
           <TabsTrigger value="exams" className="rounded-xl data-[state=active]:bg-blue-500 data-[state=active]:text-black text-[10px] font-black uppercase tracking-widest gap-2">
             <GraduationCap className="h-4 w-4" /> Examinations
           </TabsTrigger>

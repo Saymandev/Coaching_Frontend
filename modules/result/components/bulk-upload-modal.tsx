@@ -107,7 +107,7 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="sm:max-w-[500px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <FileSpreadsheet className="h-5 w-5" />
@@ -126,7 +126,7 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
         <div className="p-8 pt-4 space-y-6">
           {!results ? (
             <div 
-              className="border-2 border-dashed border-white/10 hover:border-brand-500/50 transition-colors rounded-3xl p-12 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
+              className="border-2 border-dashed border-border hover:border-brand-500/50 transition-colors rounded-3xl p-12 flex flex-col items-center justify-center text-center cursor-pointer bg-muted/50"
               onClick={() => fileInputRef.current?.click()}
             >
               <input 
@@ -154,7 +154,7 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="p-6 rounded-3xl border border-white/5 bg-white/[0.02] flex items-center justify-between">
+              <div className="p-6 rounded-3xl border border-border/50 bg-muted/50 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="w-6 h-6 text-brand-500" />
                   <span className="text-xs font-black uppercase tracking-widest">Successfully Processed</span>
@@ -175,7 +175,7 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
                     <div className="max-h-32 overflow-y-auto space-y-1 pr-2 custom-scrollbar">
                       {results.skippedDetails.map((s: any, i: number) => (
                         <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-red-500/5 border border-red-500/10 text-xs">
-                          <span className="font-bold text-white/80">{s.studentId}</span>
+                          <span className="font-bold text-foreground/80">{s.studentId}</span>
                           <span className="font-bold text-red-400 text-[10px] uppercase">{s.reason}</span>
                         </div>
                       ))}
@@ -186,7 +186,7 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
               
               <Button 
                 onClick={() => setResults(null)}
-                className="w-full h-12 rounded-xl bg-white/5 text-white font-black uppercase tracking-widest hover:bg-white/10"
+                className="w-full h-12 rounded-xl bg-muted/50 text-foreground font-black uppercase tracking-widest hover:bg-muted"
               >
                 Upload Another File
               </Button>

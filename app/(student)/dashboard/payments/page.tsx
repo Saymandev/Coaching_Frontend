@@ -51,7 +51,7 @@ export default function StudentPaymentsPage() {
   return (
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Header HUD */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-10">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-10">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
@@ -65,11 +65,11 @@ export default function StudentPaymentsPage() {
           </p>
         </div>
 
-        <div className="px-6 py-4 rounded-3xl bg-white/5 border border-white/10 flex items-center gap-4">
+        <div className="px-6 py-4 rounded-3xl bg-muted/50 border border-border flex items-center gap-4">
            <Receipt className="h-6 w-6 text-brand-500" />
            <div className="flex flex-col">
               <span className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1">Active Ledger</span>
-              <span className="text-xl font-black text-white italic">SYNCHRONIZED</span>
+              <span className="text-xl font-black text-foreground italic">SYNCHRONIZED</span>
            </div>
         </div>
       </div>
@@ -80,25 +80,25 @@ export default function StudentPaymentsPage() {
          
          <div className="grid gap-4">
             {isLoading ? (
-               [1, 2].map(i => <Skeleton key={i} className="h-32 w-full bg-white/5 rounded-[2rem]" />)
+               [1, 2].map(i => <Skeleton key={i} className="h-32 w-full bg-muted/50 rounded-[2rem]" />)
             ) : payments?.length === 0 ? (
-               <div className="py-20 flex flex-col items-center justify-center bg-white/[0.01] border-2 border-dashed border-white/5 rounded-[3rem] text-center">
+               <div className="py-20 flex flex-col items-center justify-center bg-muted/30 border-2 border-dashed border-border/50 rounded-[3rem] text-center">
                   <CreditCard className="h-12 w-12 text-muted-foreground/20 mb-6" />
                   <p className="text-xs font-bold text-muted-foreground/40 uppercase tracking-widest">No transaction signals detected in the ledger.</p>
                </div>
                         ) : payments?.map((payment: any) => {
                const hasBalance = payment.enrollment?.balanceAmount > 0;
                return (
-               <Card key={payment._id} className="p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-brand-500/20 transition-all flex flex-col md:flex-row justify-between items-center gap-6 group relative overflow-hidden">
+               <Card key={payment._id} className="p-8 rounded-[2rem] bg-muted/50 border border-border/50 hover:border-brand-500/20 transition-all flex flex-col md:flex-row justify-between items-center gap-6 group relative overflow-hidden">
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-500 scale-y-0 group-hover:scale-y-100 transition-transform origin-top" />
                   
                   <div className="flex items-center gap-6 w-full md:w-auto">
-                     <div className="h-16 w-16 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10">
+                     <div className="h-16 w-16 rounded-2xl bg-muted/50 flex items-center justify-center border border-border">
                         <CreditCard className="h-8 w-8 text-brand-500" />
                      </div>
                      <div className="space-y-1">
                         <div className="flex items-center gap-3">
-                           <h4 className="text-xl font-black italic tracking-tighter text-white">{payment.invoiceId}</h4>
+                           <h4 className="text-xl font-black italic tracking-tighter text-foreground">{payment.invoiceId}</h4>
                            <Badge className={payment.status === 'completed' ? "bg-brand-500/10 text-brand-500" : "bg-amber-500/10 text-amber-500"}>
                               {payment.status.toUpperCase()}
                            </Badge>
@@ -123,7 +123,7 @@ export default function StudentPaymentsPage() {
                         )}
                      </div>
                      
-                     <div className="h-12 w-px bg-white/5 hidden md:block" />
+                     <div className="h-12 w-px bg-muted/50 hidden md:block" />
 
                      <div className="flex items-center gap-2">
                         {hasBalance && payment.status === 'completed' && (
@@ -162,7 +162,7 @@ export default function StudentPaymentsPage() {
                                  console.error('Invoice Download Failure:', error);
                               }
                            }}
-                           className="h-14 px-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-brand-500 hover:text-black transition-all group/btn"
+                           className="h-14 px-6 rounded-2xl border border-border/50 bg-muted/50 hover:bg-brand-500 hover:text-black transition-all group/btn"
                         >
                            <Download className="mr-2 h-4 w-4 group-hover/btn:animate-bounce" />
                            <span className="text-[10px] font-black uppercase tracking-widest">Archive Receipt</span>
@@ -186,7 +186,7 @@ export default function StudentPaymentsPage() {
 
       {/* Info Card */}
       <div className="p-10 rounded-[3rem] bg-brand-500 text-black shadow-2xl flex flex-col md:flex-row justify-between items-center relative overflow-hidden group">
-         <div className="absolute top-0 right-0 p-32 bg-white/10 rounded-full -m-16 group-hover:scale-110 transition-transform blur-2xl pointer-events-none" />
+         <div className="absolute top-0 right-0 p-32 bg-muted rounded-full -m-16 group-hover:scale-110 transition-transform blur-2xl pointer-events-none" />
          
          <div className="space-y-4 relative z-10 max-w-xl">
             <h3 className="text-3xl font-black uppercase italic tracking-tighter leading-tight">Financial <br/> Transparency</h3>
@@ -203,7 +203,7 @@ export default function StudentPaymentsPage() {
                      window.open(`https://wa.me/${contactInfo.whatsapp.replace(/\D/g, '')}`, '_blank');
                   }
                }}
-               className="h-12 px-6 rounded-2xl bg-black text-white text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all"
+               className="h-12 px-6 rounded-2xl bg-black text-foreground text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all"
             >
                Contact Accountant <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

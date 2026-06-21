@@ -113,7 +113,7 @@ export default function ExamResultsPage() {
           variant="ghost" 
           size="sm" 
           onClick={() => router.back()}
-          className="hover:bg-white/5 text-muted-foreground hover:text-white transition-all gap-2 -ml-2"
+          className="hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-all gap-2 -ml-2"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Assessment Hub
         </Button>
@@ -130,20 +130,20 @@ export default function ExamResultsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Analytics: Exam Performance</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-             {isExamLoading ? <Skeleton className="h-16 w-64 bg-white/5" /> : exam?.title} <br/> 
+             {isExamLoading ? <Skeleton className="h-16 w-64 bg-muted/50" /> : exam?.title} <br/> 
              <span className="text-brand-500 not-italic text-2xl md:text-4xl uppercase">Submission Ledger</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Academic Roster <ChevronRight className="h-3 w-3" /> Result Synchronization
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-           <Card className="bg-[#0a0a0a] border-white/5 px-6 py-4 rounded-2xl flex flex-col items-center">
+           <Card className="bg-card border-border/50 px-6 py-4 rounded-2xl flex flex-col items-center">
               <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Avg. Performance</span>
               <span className="text-2xl font-black italic text-brand-500">{averageScore} XP</span>
            </Card>
-           <Card className="bg-[#0a0a0a] border-white/5 px-6 py-4 rounded-2xl flex flex-col items-center">
+           <Card className="bg-card border-border/50 px-6 py-4 rounded-2xl flex flex-col items-center">
               <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Pass Rate</span>
               <span className="text-2xl font-black italic text-blue-500">
                 {totalSubmissions > 0 ? Math.round((passedSubmissions / totalSubmissions) * 100) : 0}%
@@ -162,11 +162,11 @@ export default function ExamResultsPage() {
               placeholder="SEARCH PERSONNEL BY NAME OR IDENTITY..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+              className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
             />
          </div>
          <div className="flex items-center gap-2">
-            <Button variant="outline" className="h-14 rounded-2xl border-white/10 bg-white/5 text-[9px] font-black uppercase tracking-widest gap-3 px-6">
+            <Button variant="outline" className="h-14 rounded-2xl border-border bg-muted/50 text-[9px] font-black uppercase tracking-widest gap-3 px-6">
                <Filter className="h-4 w-4" /> Filter Protocols
             </Button>
             
@@ -200,7 +200,7 @@ export default function ExamResultsPage() {
 
       {/* Empty State */}
       {!isLoading && filteredResults.length === 0 && (
-         <div className="py-20 text-center border border-dashed border-white/10 rounded-[3rem]">
+         <div className="py-20 text-center border border-dashed border-border rounded-[3rem]">
             <Zap className="h-10 w-10 text-muted-foreground/20 mx-auto mb-4" />
             <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No submission artifacts detected in this assessment node</p>
          </div>

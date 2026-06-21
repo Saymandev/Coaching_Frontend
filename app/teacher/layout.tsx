@@ -29,7 +29,7 @@ export default function TeacherLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
-        <div className="min-h-screen bg-black text-white selection:bg-brand-500/30 font-sans">
+        <div className="min-h-screen bg-black text-foreground selection:bg-brand-500/30 font-sans">
           <TeacherSidebar />
           
           {/* Mobile Overlay for Sidebar */}

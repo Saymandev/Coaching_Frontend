@@ -96,11 +96,11 @@ export function CourseBatchSelector({
             <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Curriculum Framework</FormLabel>
             <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
               <FormControl>
-                <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-brand-500/50">
+                <SelectTrigger className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50">
                   <SelectValue placeholder={isCoursesLoading ? "Scanning..." : "Select Course"} />
                 </SelectTrigger>
               </FormControl>
-              <SelectContent className="bg-black border-white/10 max-h-64">
+              <SelectContent className="bg-black border-border max-h-64">
                 {courses.map((course: any) => (
                   <SelectItem key={course._id} value={course._id} className="text-xs">
                     {course.title}
@@ -121,7 +121,7 @@ export function CourseBatchSelector({
             <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Target Cohort</FormLabel>
             {isMultiBatch ? (
               <FormControl>
-                <div className="flex flex-wrap gap-2 p-3 bg-white/5 border border-white/10 rounded-xl min-h-12 max-h-48 overflow-y-auto">
+                <div className="flex flex-wrap gap-2 p-3 bg-muted/50 border border-border rounded-xl min-h-12 max-h-48 overflow-y-auto">
                   {!selectedCourseId ? (
                     <span className="text-xs text-muted-foreground italic">Select Course First</span>
                   ) : isBatchesLoading ? (
@@ -134,14 +134,14 @@ export function CourseBatchSelector({
                       return (
                         <div 
                           key={batch._id} 
-                          className={`flex items-center gap-2 px-3 py-1.5 rounded-full border cursor-pointer text-xs font-bold transition-all ${isChecked ? 'bg-brand-500/20 border-brand-500 text-brand-500' : 'bg-black/40 border-white/10 text-white/60 hover:border-white/30'}`}
+                          className={`flex items-center gap-2 px-3 py-1.5 rounded-full border cursor-pointer text-xs font-bold transition-all ${isChecked ? 'bg-brand-500/20 border-brand-500 text-brand-500' : 'bg-black/40 border-border text-muted-foreground hover:border-white/30'}`}
                           onClick={() => {
                             const current = Array.isArray(field.value) ? field.value : [];
                             const newValue = isChecked ? current.filter(id => id !== batch._id) : [...current, batch._id];
                             field.onChange(newValue);
                           }}
                         >
-                          <div className={`h-2 w-2 rounded-full ${isChecked ? 'bg-brand-500' : 'bg-white/20'}`} />
+                          <div className={`h-2 w-2 rounded-full ${isChecked ? 'bg-brand-500' : 'bg-accent'}`} />
                           {batch.name}
                         </div>
                       );
@@ -157,7 +157,7 @@ export function CourseBatchSelector({
                 disabled={!selectedCourseId || filteredBatches.length === 0}
             >
               <FormControl>
-                <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-brand-500/50">
+                <SelectTrigger className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50">
                   <SelectValue placeholder={
                     !selectedCourseId ? "Select Course First" :
                     isBatchesLoading ? "Scanning..." : 
@@ -165,7 +165,7 @@ export function CourseBatchSelector({
                   } />
                 </SelectTrigger>
               </FormControl>
-              <SelectContent className="bg-black border-white/10 max-h-64">
+              <SelectContent className="bg-black border-border max-h-64">
                 {filteredBatches.map((batch: any) => (
                   <SelectItem key={batch._id} value={batch._id} className="text-xs">
                     {batch.name}

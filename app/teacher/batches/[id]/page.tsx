@@ -70,9 +70,9 @@ export default function BatchControlCenter() {
   if (isLoading) {
     return (
       <div className="space-y-8 animate-pulse">
-        <div className="h-32 bg-white/5 rounded-3xl" />
+        <div className="h-32 bg-muted/50 rounded-3xl" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5].map(i => <div key={i} className="h-48 bg-white/5 rounded-3xl" />)}
+          {[1, 2, 3, 4, 5].map(i => <div key={i} className="h-48 bg-muted/50 rounded-3xl" />)}
         </div>
       </div>
     );
@@ -89,7 +89,7 @@ export default function BatchControlCenter() {
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
           Batch <br/> <span className="text-brand-500 not-italic">{batch?.name || 'Institutional Sector'}</span>
         </h1>
-        <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+        <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
           Sector Control <ChevronRight className="h-3 w-3" /> {batch?.course?.title || 'Advanced Curriculum'}
         </div>
       </div>
@@ -117,10 +117,10 @@ export default function BatchControlCenter() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {commandNodes.map((node, i) => (
           <Link key={i} href={node.href}>
-            <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 h-full hover:border-brand-500/30 group transition-all duration-500 flex flex-col justify-between overflow-hidden relative">
-               <div className="absolute top-0 right-0 p-12 -m-8 bg-white/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-all duration-700" />
+            <Card className="bg-card border-border/50 rounded-[2.5rem] p-8 h-full hover:border-brand-500/30 group transition-all duration-500 flex flex-col justify-between overflow-hidden relative">
+               <div className="absolute top-0 right-0 p-12 -m-8 bg-muted/50 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-all duration-700" />
                <div className="relative z-10 space-y-6">
-                  <div className={`h-16 w-16 rounded-2xl ${node.bg} flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform duration-500`}>
+                  <div className={`h-16 w-16 rounded-2xl ${node.bg} flex items-center justify-center border border-border group-hover:scale-110 transition-transform duration-500`}>
                      <node.icon className={`h-8 w-8 ${node.color}`} />
                   </div>
                   <div className="space-y-2">

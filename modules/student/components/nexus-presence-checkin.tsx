@@ -15,7 +15,7 @@ interface NexusPresenceCheckinProps {
 
 export function NexusPresenceCheckin({ summary, onScan }: NexusPresenceCheckinProps) {
   return (
-    <div className="rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-8 space-y-8 shadow-2xl relative overflow-hidden">
+    <div className="rounded-[2.5rem] border border-border/50 bg-card p-8 space-y-8 shadow-2xl relative overflow-hidden">
        <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
        
        <div className="flex items-center justify-between">
@@ -36,11 +36,11 @@ export function NexusPresenceCheckin({ summary, onScan }: NexusPresenceCheckinPr
        </div>
 
        <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+          <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Sessions</span>
              <p className="text-xl font-black tracking-tight">{summary?.total || 0}</p>
           </div>
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+          <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Verified</span>
              <p className="text-xl font-black tracking-tight text-brand-500">{summary?.present || 0}</p>
           </div>
@@ -50,7 +50,7 @@ export function NexusPresenceCheckin({ summary, onScan }: NexusPresenceCheckinPr
          onClick={onScan}
          className="w-full h-20 rounded-[1.5rem] bg-blue-600 hover:bg-blue-500 text-white shadow-xl shadow-blue-600/20 group relative overflow-hidden"
        >
-          <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
+          <div className="absolute inset-x-0 bottom-0 h-1 bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
           <div className="flex items-center justify-center gap-4">
              <QrCode className="h-6 w-6" />
              <span className="text-xs font-black uppercase tracking-[0.4em]">Initialize Check-in</span>

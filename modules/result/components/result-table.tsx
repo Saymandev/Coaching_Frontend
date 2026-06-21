@@ -46,7 +46,7 @@ export const ResultTable = ({
 }: ResultTableProps) => {
   if (isLoading) {
     return (
-      <div className="w-full h-64 flex flex-col items-center justify-center gap-4 border border-white/5 rounded-[2rem] bg-white/[0.02]">
+      <div className="w-full h-64 flex flex-col items-center justify-center gap-4 border border-border/50 rounded-[2rem] bg-muted/50">
         <Activity className="h-8 w-8 text-brand-500 animate-spin" />
         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Synchronizing Performance Data...</span>
       </div>
@@ -54,10 +54,10 @@ export const ResultTable = ({
   }
 
   return (
-    <div className="rounded-[2rem] border border-white/5 bg-black/40 backdrop-blur-xl overflow-hidden animate-in fade-in duration-500">
+    <div className="rounded-[2rem] border border-border/50 bg-black/40 backdrop-blur-xl overflow-hidden animate-in fade-in duration-500">
       <Table>
         <TableHeader>
-          <TableRow className="border-white/5 hover:bg-transparent px-6">
+          <TableRow className="border-border/50 hover:bg-transparent px-6">
             {onSelect && (
               <TableHead className="w-12 text-center h-16 pl-6">
                 <Checkbox 
@@ -67,7 +67,7 @@ export const ResultTable = ({
                       onSelectAll(checked ? results.map(r => r._id) : []);
                     }
                   }}
-                  className="border-white/20 data-[state=checked]:bg-brand-500 data-[state=checked]:border-brand-500"
+                  className="border-border data-[state=checked]:bg-brand-500 data-[state=checked]:border-brand-500"
                 />
               </TableHead>
             )}
@@ -81,7 +81,7 @@ export const ResultTable = ({
         <TableBody>
           {results.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={5} className="h-48 text-center border-white/5">
+              <TableCell colSpan={5} className="h-48 text-center border-border/50">
                 <div className="flex flex-col items-center justify-center gap-2 opacity-20">
                   <GraduationCap className="h-10 w-10" />
                   <span className="text-xs font-black uppercase tracking-widest">No Submissions Recorded for this Matrix</span>
@@ -90,13 +90,13 @@ export const ResultTable = ({
             </TableRow>
           ) : (
             results.map((result) => (
-              <TableRow key={result._id} className="border-white/5 hover:bg-white/[0.02] transition-colors h-20 group">
+              <TableRow key={result._id} className="border-border/50 hover:bg-muted/50 transition-colors h-20 group">
                 {onSelect && (
                   <TableCell className="pl-6 w-12 text-center">
                     <Checkbox 
                       checked={selectedIds.includes(result._id)}
                       onCheckedChange={() => onSelect(result._id)}
-                      className="border-white/20 data-[state=checked]:bg-brand-500 data-[state=checked]:border-brand-500"
+                      className="border-border data-[state=checked]:bg-brand-500 data-[state=checked]:border-brand-500"
                     />
                   </TableCell>
                 )}
@@ -116,9 +116,9 @@ export const ResultTable = ({
                   </div>
                 </TableCell>
                 <TableCell className="text-center">
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white/5 border border-white/5 font-black italic">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-muted/50 border border-border/50 font-black italic">
                     <Award className="h-4 w-4 text-brand-500" />
-                    <span className="text-sm text-white">{result.totalMarksObtained}</span>
+                    <span className="text-sm text-foreground">{result.totalMarksObtained}</span>
                     <span className="text-[10px] text-muted-foreground uppercase opacity-40">Pts</span>
                   </div>
                 </TableCell>
@@ -139,7 +139,7 @@ export const ResultTable = ({
                   )}
                 </TableCell>
                 <TableCell className="text-center">
-                   <div className="text-[10px] font-bold text-white/60">
+                   <div className="text-[10px] font-bold text-muted-foreground">
                       {new Date(result.submittedAt).toLocaleDateString()}
                    </div>
                    <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest mt-1">

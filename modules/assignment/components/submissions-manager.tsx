@@ -54,13 +54,13 @@ export function SubmissionsManager({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl bg-[#050505] border-white/5 p-0 overflow-hidden rounded-[2.5rem]">
+      <DialogContent className="max-w-4xl bg-[#050505] border-border/50 p-0 overflow-hidden rounded-[2.5rem]">
         <div className="h-[700px] flex flex-col">
           {/* Header Section */}
-          <div className="p-8 border-b border-white/5 bg-white/[0.02]">
+          <div className="p-8 border-b border-border/50 bg-muted/50">
             <DialogHeader className="space-y-4">
               <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3 py-1 uppercase text-[8px] font-black tracking-widest w-fit">Evaluation Terminal</Badge>
-              <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-white">
+              <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">
                 {assignment?.title}
               </DialogTitle>
               <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
@@ -77,7 +77,7 @@ export function SubmissionsManager({
               </div>
             ) : (
               submissions.map((sub: any) => (
-                <div key={sub._id} className="p-6 rounded-[2rem] bg-white/[0.03] border border-white/10 hover:border-brand-500/30 transition-all space-y-4 group">
+                <div key={sub._id} className="p-6 rounded-[2rem] bg-white/[0.03] border border-border hover:border-brand-500/30 transition-all space-y-4 group">
                   <div className="flex justify-between items-start">
                     <div className="flex items-center gap-4">
                       <div className="h-10 w-10 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-500 font-black text-xs uppercase border border-brand-500/20 shadow-[0_0_15px_-3px_rgba(16,185,129,0.3)]">
@@ -99,7 +99,7 @@ export function SubmissionsManager({
                   </div>
 
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 rounded-xl bg-black/40 border border-white/5">
+                    <div className="flex items-center gap-3 p-3 rounded-xl bg-black/40 border border-border/50">
                         <ExternalLink className="h-3 w-3 text-brand-500" />
                         <a href={sub.submissionUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold text-brand-400 hover:underline break-all uppercase tracking-widest truncate">
                             Open Student Artifact
@@ -111,7 +111,7 @@ export function SubmissionsManager({
                   </div>
 
                   {editingId === sub._id ? (
-                    <div className="pt-4 border-t border-white/5 space-y-4 animate-in slide-in-from-top-2 duration-300">
+                    <div className="pt-4 border-t border-border/50 space-y-4 animate-in slide-in-from-top-2 duration-300">
                         <div className="flex items-center gap-4">
                             <div className="w-24 space-y-1">
                                 <label className="text-[8px] font-black uppercase text-brand-500/80 ml-1">Marks</label>
@@ -119,16 +119,16 @@ export function SubmissionsManager({
                                     type="number"
                                     value={marks}
                                     onChange={(e) => setMarks(Number(e.target.value))}
-                                    className="h-10 bg-white/5 border-white/10 text-xs font-black"
+                                    className="h-10 bg-muted/50 border-border text-xs font-black"
                                 />
                             </div>
                             <div className="flex-1 space-y-1">
-                                <label className="text-[8px] font-black uppercase text-white/40 ml-1">Feedback</label>
+                                <label className="text-[8px] font-black uppercase text-muted-foreground/50 ml-1">Feedback</label>
                                 <Input 
                                     value={feedback}
                                     onChange={(e) => setFeedback(e.target.value)}
                                     placeholder="Enter tactical feedback..."
-                                    className="h-10 bg-white/5 border-white/10 text-xs font-bold"
+                                    className="h-10 bg-muted/50 border-border text-xs font-bold"
                                 />
                             </div>
                         </div>
@@ -143,23 +143,23 @@ export function SubmissionsManager({
                              <Button 
                                 variant="outline" 
                                 onClick={() => setEditingId(null)}
-                                className="h-10 border-white/10 bg-white/5 hover:bg-white/10 text-[9px] font-black uppercase tracking-[0.2em]"
+                                className="h-10 border-border bg-muted/50 hover:bg-muted text-[9px] font-black uppercase tracking-[0.2em]"
                              >
                                 Cancel
                              </Button>
                         </div>
                     </div>
                   ) : (
-                    <div className="pt-4 border-t border-white/5 flex justify-between items-center">
+                    <div className="pt-4 border-t border-border/50 flex justify-between items-center">
                         <div className="flex gap-4">
                             <div className="text-center">
                                 <p className="text-[8px] font-black text-white/30 uppercase tracking-widest">Achieved</p>
                                 <p className="text-xs font-black text-brand-500">{sub.marksObtained || 0}XP</p>
                             </div>
-                            <div className="border-r border-white/5 mx-2" />
+                            <div className="border-r border-border/50 mx-2" />
                             <div className="text-center">
                                 <p className="text-[8px] font-black text-white/30 uppercase tracking-widest">Hash ID</p>
-                                <p className="text-[10px] font-mono text-white/40">{sub.verificationHash || 'PENDING'}</p>
+                                <p className="text-[10px] font-mono text-muted-foreground/50">{sub.verificationHash || 'PENDING'}</p>
                             </div>
                         </div>
                         <Button 
@@ -168,7 +168,7 @@ export function SubmissionsManager({
                                 setMarks(sub.marksObtained || 0);
                                 setFeedback(sub.teacherFeedback || '');
                             }}
-                            className="h-8 px-4 rounded-full bg-white/5 hover:bg-brand-500 hover:text-black text-[8px] font-black uppercase tracking-[0.2em] transition-all"
+                            className="h-8 px-4 rounded-full bg-muted/50 hover:bg-brand-500 hover:text-black text-[8px] font-black uppercase tracking-[0.2em] transition-all"
                         >
                             <GraduationCap className="h-3 w-3 mr-2" /> Evaluate
                         </Button>

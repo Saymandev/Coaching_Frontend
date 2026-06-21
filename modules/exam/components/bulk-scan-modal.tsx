@@ -136,7 +136,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v) resetState(); onOpenChange(v); }}>
-      <DialogContent className="sm:max-w-[800px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="sm:max-w-[800px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <Zap className="h-5 w-5" />
@@ -163,7 +163,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
                   relative border-2 border-dashed rounded-3xl p-12 text-center cursor-pointer transition-all duration-300
                   ${isDragOver 
                     ? 'border-brand-500 bg-brand-500/5 scale-[1.02]' 
-                    : 'border-white/10 bg-white/[0.02] hover:border-brand-500/50 hover:bg-white/[0.04]'
+                    : 'border-border bg-muted/50 hover:border-brand-500/50 hover:bg-white/[0.04]'
                   }
                 `}
               >
@@ -203,7 +203,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
 
                   <div className="max-h-40 overflow-y-auto space-y-1 pr-2 custom-scrollbar">
                     {selectedFiles.map((file, i) => (
-                      <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-white/[0.03] border border-white/5">
+                      <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-white/[0.03] border border-border/50">
                         <div className="flex items-center gap-2">
                           <FileImage className="h-3 w-3 text-brand-500/50" />
                           <span className="text-[11px] font-medium truncate max-w-[300px]">{file.name}</span>
@@ -240,7 +240,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
               </div>
               {/* Progress Bar */}
               <div className="w-full max-w-md">
-                <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
                   <div 
                     className="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full transition-all duration-500"
                     style={{ width: `${Math.min(progress, 100)}%` }}
@@ -255,7 +255,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
             <div className="space-y-6">
               {/* Summary Dashboard */}
               <div className="grid grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 text-center">
+                <div className="p-4 rounded-2xl bg-white/[0.03] border border-border/50 text-center">
                   <BarChart3 className="h-5 w-5 text-blue-400 mx-auto mb-2" />
                   <p className="text-2xl font-black">{successResults.length + failedResults.length}</p>
                   <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Total Processed</p>
@@ -329,7 +329,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
               )}
 
               {/* Actions */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
+              <div className="flex justify-end gap-3 pt-4 border-t border-border/50">
                 <Button 
                   variant="ghost" 
                   onClick={resetState}

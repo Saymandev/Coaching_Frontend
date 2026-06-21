@@ -79,7 +79,7 @@ export function CommandMenu() {
   return (
     <>
       <Dialog open={isSearchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent className="max-w-2xl bg-[#0a0a0a]/95 backdrop-blur-2xl border-white/5 p-0 overflow-hidden rounded-[2.5rem] shadow-[0_0_100px_rgba(16,185,129,0.1)]">
+        <DialogContent className="max-w-2xl bg-card/95 backdrop-blur-2xl border-border/50 p-0 overflow-hidden rounded-[2.5rem] shadow-[0_0_100px_rgba(16,185,129,0.1)]">
           <div className="sr-only">
             <DialogHeader>
               <DialogTitle>Institutional Command Terminal</DialogTitle>
@@ -87,7 +87,7 @@ export function CommandMenu() {
             </DialogHeader>
           </div>
           <div className="relative">
-            <div className="flex items-center px-6 h-20 border-b border-white/5">
+            <div className="flex items-center px-6 h-20 border-b border-border/50">
               <Search className="h-5 w-5 text-brand-500 mr-4 shrink-0" />
               <input 
                 autoFocus
@@ -96,7 +96,7 @@ export function CommandMenu() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
-              <div className="flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[9px] font-black text-muted-foreground uppercase tracking-widest">
+              <div className="flex items-center gap-2 px-3 py-1 bg-muted/50 border border-border rounded-lg text-[9px] font-black text-muted-foreground uppercase tracking-widest">
                 <span>ESC</span> TO ABORT
               </div>
             </div>
@@ -112,9 +112,9 @@ export function CommandMenu() {
                         <button 
                           key={s._id}
                           onClick={() => navigate(`/admin/students`)}
-                          className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-white/5 transition-all text-left group border border-transparent hover:border-white/5"
+                          className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-muted/50 transition-all text-left group border border-transparent hover:border-border/50"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-white/5 text-brand-500">
+                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-border/50 text-brand-500">
                              <User className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
@@ -135,9 +135,9 @@ export function CommandMenu() {
                         <button 
                           key={t._id}
                           onClick={() => navigate(`/admin/teachers`)}
-                          className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-white/5 transition-all text-left group border border-transparent hover:border-white/5"
+                          className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-muted/50 transition-all text-left group border border-transparent hover:border-border/50"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-white/5 text-blue-500">
+                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-border/50 text-blue-500">
                              <ShieldCheck className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
@@ -158,9 +158,9 @@ export function CommandMenu() {
                         <button 
                           key={c._id}
                           onClick={() => navigate(`/admin/courses`)}
-                          className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-white/5 transition-all text-left group border border-transparent hover:border-white/5"
+                          className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-muted/50 transition-all text-left group border border-transparent hover:border-border/50"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-white/5 text-amber-500">
+                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-border/50 text-amber-500">
                              <BookOpen className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
@@ -181,9 +181,9 @@ export function CommandMenu() {
                         <button 
                           key={b._id}
                           onClick={() => navigate(`/admin/batches`)}
-                          className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-white/5 transition-all text-left group border border-transparent hover:border-white/5"
+                          className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-muted/50 transition-all text-left group border border-transparent hover:border-border/50"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-white/5 text-purple-500">
+                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-border/50 text-purple-500">
                              <Layers className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
@@ -206,19 +206,19 @@ export function CommandMenu() {
                     <button 
                       key={item.path}
                       onClick={() => navigate(item.path)}
-                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all text-left group border border-transparent hover:border-white/5"
+                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-muted/50 transition-all text-left group border border-transparent hover:border-border/50"
                     >
-                      <div className="h-8 w-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:text-brand-500 transition-colors">
+                      <div className="h-8 w-8 rounded-lg bg-muted/50 flex items-center justify-center group-hover:text-brand-500 transition-colors">
                          <item.icon className="h-4 w-4" />
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-white transition-colors">{item.name}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors">{item.name}</span>
                     </button>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="p-4 border-t border-white/5 flex items-center justify-between text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">
+            <div className="p-4 border-t border-border/50 flex items-center justify-between text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">
                <div className="flex gap-4">
                   <span>ENTER TO SELECT</span>
                   <span>↑↓ TO NAVIGATE</span>

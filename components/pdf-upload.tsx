@@ -63,7 +63,7 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
       <div 
         onClick={() => !isUploading && fileInputRef.current?.click()}
         className={cn(
-          "relative group cursor-pointer border-2 border-dashed border-white/5 rounded-[2rem] h-40 flex flex-col items-center justify-center transition-all hover:border-brand-500/30 hover:bg-brand-500/[0.02] overflow-hidden bg-white/[0.01]",
+          "relative group cursor-pointer border-2 border-dashed border-border/50 rounded-[2rem] h-40 flex flex-col items-center justify-center transition-all hover:border-brand-500/30 hover:bg-brand-500/[0.02] overflow-hidden bg-muted/30",
           value && "border-none border-brand-500/50 bg-brand-500/5 shadow-2xl shadow-brand-500/5"
         )}
       >
@@ -88,7 +88,7 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
                <div className="h-12 w-12 rounded-full bg-red-500 flex items-center justify-center shadow-2xl shadow-red-500/40 cursor-pointer" onClick={(e) => { e.stopPropagation(); onChange(''); }}>
                   <Trash2 className="h-5 w-5 text-black" />
                </div>
-               <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white">Remove PDF</span>
+               <span className="text-[9px] font-black uppercase tracking-[0.2em] text-foreground">Remove PDF</span>
              </div>
           </div>
         ) : (
@@ -99,7 +99,7 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
                  <Loader2 className="h-12 w-12 animate-spin text-brand-500 relative" />
               </div>
             ) : (
-              <div className="h-16 w-16 rounded-[1.2rem] bg-white/[0.03] border border-white/5 flex items-center justify-center mb-1 group-hover:scale-110 group-hover:border-brand-500/20 transition-all duration-500 shadow-inner">
+              <div className="h-16 w-16 rounded-[1.2rem] bg-white/[0.03] border border-border/50 flex items-center justify-center mb-1 group-hover:scale-110 group-hover:border-brand-500/20 transition-all duration-500 shadow-inner">
                  <FileText className="h-8 w-8 opacity-40 group-hover:opacity-100 transition-opacity" />
               </div>
             )}

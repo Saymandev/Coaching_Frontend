@@ -451,7 +451,7 @@ export default function ResultsPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
@@ -460,7 +460,7 @@ export default function ResultsPage() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Result <br/> <span className="text-brand-500 not-italic">Matrix</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Evaluation Hub <ChevronRight className="h-3 w-3" /> Performance Analytics
           </div>
         </div>
@@ -469,7 +469,7 @@ export default function ResultsPage() {
             <Button
               onClick={handlePrintNoticeBoard}
               disabled={isPrintingNoticeBoard}
-              className="h-12 px-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 font-black uppercase text-[10px] tracking-widest flex items-center gap-2"
+              className="h-12 px-6 rounded-2xl bg-muted/50 border border-border hover:bg-muted font-black uppercase text-[10px] tracking-widest flex items-center gap-2"
             >
               {isPrintingNoticeBoard ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -525,7 +525,7 @@ export default function ResultsPage() {
       />
 
       {results.length === 0 && !isResultsLoading ? (
-        <div className="h-96 flex flex-col items-center justify-center border border-dashed border-white/5 rounded-[3rem] bg-white/[0.01] gap-6 text-center px-8">
+        <div className="h-96 flex flex-col items-center justify-center border border-dashed border-border/50 rounded-[3rem] bg-muted/30 gap-6 text-center px-8">
            <div className="h-20 w-20 rounded-full bg-brand-500/5 flex items-center justify-center border border-brand-500/10">
               <BarChart3 className="h-8 w-8 text-brand-500/40" />
            </div>
@@ -540,7 +540,7 @@ export default function ResultsPage() {
         <div className="space-y-8 animate-in slide-in-from-right-8 duration-500">
            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="p-8 rounded-[2.5rem] bg-brand-500 text-black shadow-2xl shadow-brand-500/20 flex flex-col justify-between h-48 group overflow-hidden relative">
-                 <div className="absolute top-0 right-0 p-12 bg-white/10 rounded-full -m-12 group-hover:scale-110 transition-transform" />
+                 <div className="absolute top-0 right-0 p-12 bg-muted rounded-full -m-12 group-hover:scale-110 transition-transform" />
                  <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-60">Avg Collective Score</span>
                  <div className="flex items-end gap-2">
                     <span className="text-6xl font-black tracking-tighter italic leading-none">
@@ -550,7 +550,7 @@ export default function ResultsPage() {
                  </div>
               </div>
 
-              <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-white/5 flex flex-col justify-between h-48">
+              <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 flex flex-col justify-between h-48">
                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Highest Peak</span>
                  <div className="flex items-end gap-2">
                     <span className="text-6xl font-black tracking-tighter italic leading-none text-brand-500">
@@ -560,10 +560,10 @@ export default function ResultsPage() {
                  </div>
               </div>
 
-              <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-white/5 flex flex-col justify-between h-48">
+              <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 flex flex-col justify-between h-48">
                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Qualification Rate</span>
                  <div className="flex items-end gap-2">
-                    <span className="text-6xl font-black tracking-tighter italic leading-none text-white">
+                    <span className="text-6xl font-black tracking-tighter italic leading-none text-foreground">
                       {results.length > 0 ? ((results.filter((r: any) => r.isPassed).length / results.length) * 100).toFixed(0) : '0'}%
                     </span>
                     <span className="text-xs font-black uppercase text-muted-foreground/40 mb-1 ml-2">Success Index</span>
@@ -599,10 +599,10 @@ export default function ResultsPage() {
       )}
 
       <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
-        <DialogContent className="max-w-4xl bg-black border-white/10 rounded-[2.5rem] p-8 overflow-hidden h-[85vh] flex flex-col">
+        <DialogContent className="max-w-4xl bg-black border-border rounded-[2.5rem] p-8 overflow-hidden h-[85vh] flex flex-col">
           <div className="absolute top-0 right-0 p-24 -m-12 bg-brand-500/5 rounded-full blur-[100px] pointer-events-none" />
           
-          <DialogHeader className="relative z-10 mb-8 pb-8 border-b border-white/5">
+          <DialogHeader className="relative z-10 mb-8 pb-8 border-b border-border/50">
             <div className="flex justify-between items-start">
               <div>
                 <div className="flex items-center gap-2 text-brand-500 mb-2">
@@ -616,7 +616,7 @@ export default function ResultsPage() {
                   Analyzing performance vectors for {selectedResult?.exam?.title}
                 </DialogDescription>
               </div>
-              <div className="flex flex-col items-end gap-2 px-6 py-4 rounded-3xl bg-white/5 border border-white/5">
+              <div className="flex flex-col items-end gap-2 px-6 py-4 rounded-3xl bg-muted/50 border border-border/50">
                  <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Aggregate Achievement</span>
                  <span className="text-4xl font-black italic text-brand-500 leading-none">{selectedResult?.totalMarksObtained} <span className="text-xs opacity-40 uppercase not-italic">Pts</span></span>
               </div>
@@ -635,7 +635,7 @@ export default function ResultsPage() {
                 const examQuestions = (fullResult || selectedResult)?.exam?.questions || [];
                 const question = examQuestions.find((q: any) => q._id?.toString() === answer.questionId?.toString() || q._id === answer.questionId) || examQuestions[index];
                 return (
-                <div key={index} className="p-6 rounded-3xl bg-white/[0.02] border border-white/5 space-y-4">
+                <div key={index} className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-4">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Vector {(index+1).toString().padStart(2, '0')}</span>
                     <Badge className={answer.isCorrect ? "bg-brand-500/10 text-brand-500 border-brand-500/10" : "bg-red-500/10 text-red-500 border-red-500/10"}>
@@ -643,11 +643,11 @@ export default function ResultsPage() {
                     </Badge>
                   </div>
                   <div className="space-y-4">
-                    <div className="text-sm font-bold text-white/80 leading-relaxed">
+                    <div className="text-sm font-bold text-foreground/80 leading-relaxed">
                         <MathRenderer content={question?.questionText || `Question #${index + 1}`} />
                     </div>
                     {question?.questionImageUrl && (
-                        <div className="mt-2 rounded-xl overflow-hidden border border-white/10 max-w-[200px] bg-black/50 p-2">
+                        <div className="mt-2 rounded-xl overflow-hidden border border-border max-w-[200px] bg-black/50 p-2">
                            <img src={question.questionImageUrl} alt="Question" className="w-full h-auto object-contain" />
                         </div>
                     )}
@@ -664,13 +664,13 @@ export default function ResultsPage() {
                               isCorrectAndChosen ? 'border-brand-500 bg-brand-500/10 text-brand-400 ring-2 ring-brand-500/40' :
                               isWrongChoice ? 'border-red-500/30 bg-red-500/5 text-red-400' : 
                               isCorrectOption ? 'border-brand-500/30 bg-brand-500/5 text-brand-400' : 
-                              'border-white/5 bg-black text-white/60'
+                              'border-border/50 bg-black text-muted-foreground'
                             }`}>
                               <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-black ${
                                 isCorrectAndChosen ? 'bg-brand-500 text-black' :
                                 isWrongChoice ? 'bg-red-500/20 text-red-500' :
                                 isCorrectOption ? 'bg-brand-500/20 text-brand-500' : 
-                                'bg-white/5 text-white/30'
+                                'bg-muted/50 text-white/30'
                               }`}>{optionLetter}</span>
                               <MathRenderer content={opt} />
                               {isCorrectAndChosen && <CheckCircle2 className="h-4 w-4 ml-auto text-brand-500" />}
@@ -682,11 +682,11 @@ export default function ResultsPage() {
                       </div>
                     )}
                     <div className="grid grid-cols-2 gap-4">
-                       <div className="p-4 rounded-2xl bg-black border border-white/5">
+                       <div className="p-4 rounded-2xl bg-black border border-border/50">
                           <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Personnel Response</span>
-                          <span className="text-xs font-bold text-white line-clamp-4">{answer.studentAnswer || <span className="text-muted-foreground italic">No response</span>}</span>
+                          <span className="text-xs font-bold text-foreground line-clamp-4">{answer.studentAnswer || <span className="text-muted-foreground italic">No response</span>}</span>
                        </div>
-                       <div className="p-4 rounded-2xl bg-black border border-white/5">
+                       <div className="p-4 rounded-2xl bg-black border border-border/50">
                           <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Assigned Marks ({question?.marks || 0} max)</span>
                           <Input 
                             type="number"
@@ -696,13 +696,13 @@ export default function ResultsPage() {
                           />
                        </div>
                     </div>
-                    <div className="p-4 rounded-2xl bg-white/[0.01] border border-white/5">
+                    <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
                         <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Evaluator Feedback</span>
                         <Textarea 
                           placeholder="Initialize feedback vector..."
                           value={editMarks[answer.questionId]?.feedback || ''}
                           onChange={(e) => handleUpdateFeedback(answer.questionId, e.target.value)}
-                          className="bg-transparent border-white/10 text-xs font-medium italic min-h-[80px]"
+                          className="bg-transparent border-border text-xs font-medium italic min-h-[80px]"
                         />
                     </div>
                   </div>
@@ -712,11 +712,11 @@ export default function ResultsPage() {
              </div>
           </div>
 
-          <div className="mt-6 pt-6 flex justify-end gap-4 relative z-10 border-t border-white/5">
+          <div className="mt-6 pt-6 flex justify-end gap-4 relative z-10 border-t border-border/50">
              <Button 
                variant="ghost"
                onClick={() => setIsDetailOpen(false)}
-               className="h-12 px-10 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] hover:bg-white/5 text-white/40"
+               className="h-12 px-10 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] hover:bg-muted/50 text-muted-foreground/50"
              >
                 Cancel Evaluation
              </Button>

@@ -41,7 +41,7 @@ export function NotificationPanel() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-white/5 relative group">
+        <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-muted/50 relative group">
           <Bell className={cn(
             "h-4 w-4 transition-transform group-hover:rotate-12",
             unreadCount > 0 && "text-brand-500"
@@ -53,8 +53,8 @@ export function NotificationPanel() {
           )}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-80 bg-black/95 border-white/10 rounded-2xl backdrop-blur-xl p-0 overflow-hidden shadow-2xl">
-        <div className="p-4 flex items-center justify-between bg-white/[0.02] border-b border-white/5">
+      <DropdownMenuContent align="end" className="w-80 bg-black/95 border-border rounded-2xl backdrop-blur-xl p-0 overflow-hidden shadow-2xl">
+        <div className="p-4 flex items-center justify-between bg-muted/50 border-b border-border/50">
           <div>
             <DropdownMenuLabel className="text-[10px] uppercase font-black tracking-[0.2em] p-0">Institutional Intelligence</DropdownMenuLabel>
             <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Real-time Situational Awareness</p>
@@ -74,7 +74,7 @@ export function NotificationPanel() {
         <div className="max-h-[400px] overflow-y-auto custom-scrollbar">
           {notifications.length === 0 ? (
             <div className="p-12 flex flex-col items-center justify-center text-center space-y-4">
-              <div className="h-12 w-12 rounded-2xl bg-white/5 flex items-center justify-center">
+              <div className="h-12 w-12 rounded-2xl bg-muted/50 flex items-center justify-center">
                 <Bell className="h-6 w-6 text-muted-foreground/40" />
               </div>
               <div>
@@ -87,7 +87,7 @@ export function NotificationPanel() {
               <DropdownMenuItem 
                 key={notif._id} 
                 className={cn(
-                  "p-4 flex flex-col items-start gap-2 border-b border-white/5 last:border-0 focus:bg-white/5 cursor-pointer relative group",
+                  "p-4 flex flex-col items-start gap-2 border-b border-border/50 last:border-0 focus:bg-muted/50 cursor-pointer relative group",
                   !notif.isRead && "bg-brand-500/[0.02]"
                 )}
               >
@@ -118,7 +118,7 @@ export function NotificationPanel() {
                 
                 <p className={cn(
                   "text-[10px] font-bold leading-relaxed tracking-wide transition-colors",
-                  !notif.isRead ? "text-white" : "text-muted-foreground/60"
+                  !notif.isRead ? "text-foreground" : "text-muted-foreground/60"
                 )}>
                   {notif.message}
                 </p>
@@ -127,10 +127,10 @@ export function NotificationPanel() {
           )}
         </div>
 
-        <DropdownMenuSeparator className="bg-white/5" />
+        <DropdownMenuSeparator className="bg-muted/50" />
         <Button 
           variant="ghost" 
-          className="w-full h-10 text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-white hover:bg-white/5 rounded-none"
+          className="w-full h-10 text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-none"
         >
           View Full Archive
         </Button>

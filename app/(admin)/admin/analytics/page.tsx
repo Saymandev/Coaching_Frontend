@@ -71,7 +71,7 @@ export default function AnalyticsPage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-1000 pb-20">
       {/* Sector Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <LayoutGrid className="h-4 w-4" />
@@ -80,13 +80,13 @@ export default function AnalyticsPage() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Intelligence <br/> <span className="text-brand-500 not-italic">Diagnostic</span>
           </h1>
-          <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] bg-white/5 py-1.5 px-4 rounded-full border border-white/10 w-fit">
+          <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] bg-muted/50 py-1.5 px-4 rounded-full border border-border w-fit">
             System Telemetry <ChevronRight className="h-3 w-3" /> Real-time Audit
           </div>
         </div>
 
         <div className="flex gap-4">
-           <button className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-[0.3em] hover:bg-white/10 transition-all">
+           <button className="h-14 px-8 rounded-2xl bg-muted/50 border border-border text-[10px] font-black uppercase tracking-[0.3em] hover:bg-muted transition-all">
               Export Dataset
            </button>
            <button className="h-14 px-8 rounded-2xl bg-brand-500 text-black text-[10px] font-black uppercase tracking-[0.3em] shadow-xl shadow-brand-500/20 active:scale-95 transition-transform">
@@ -97,7 +97,7 @@ export default function AnalyticsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
          {/* Financial Growth Pulse */}
-         <div className="lg:col-span-2 p-10 rounded-[3rem] bg-[#0a0a0a] border border-white/5 space-y-8 shadow-2xl relative overflow-hidden">
+         <div className="lg:col-span-2 p-10 rounded-[3rem] bg-card border border-border/50 space-y-8 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 p-32 bg-brand-500/5 blur-[100px] rounded-full" />
             
             <div className="flex justify-between items-center relative z-10">
@@ -110,7 +110,7 @@ export default function AnalyticsPage() {
                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/30">Total Revenue</span>
                      <p className="text-xl font-black italic tracking-tighter">৳{stats?.revenue?.toLocaleString() || '0'}</p>
                   </div>
-                  <div className="text-right border-l border-white/10 pl-6">
+                  <div className="text-right border-l border-border pl-6">
                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/30">Target Projection</span>
                      <p className="text-xl font-black italic tracking-tighter text-brand-500/60">৳{stats?.projectedRevenue?.toLocaleString() || '0'}</p>
                   </div>
@@ -163,7 +163,7 @@ export default function AnalyticsPage() {
          {/* Metric Matrix */}
          <div className="space-y-6">
             {/* Success Index */}
-            <div className="p-8 rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex items-center gap-6 group hover:border-brand-500/40 transition-all cursor-default relative overflow-hidden">
+            <div className="p-8 rounded-[2.5rem] bg-muted/50 border border-border/50 flex items-center gap-6 group hover:border-brand-500/40 transition-all cursor-default relative overflow-hidden">
                <div className="h-14 w-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
                   <Target className="h-7 w-7 text-brand-500 shrink-0" />
                </div>
@@ -180,14 +180,14 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Attendance Matrix */}
-            <div className="p-8 rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex items-center gap-6 group hover:border-blue-500/40 transition-all cursor-default relative overflow-hidden">
+            <div className="p-8 rounded-[2.5rem] bg-muted/50 border border-border/50 flex items-center gap-6 group hover:border-blue-500/40 transition-all cursor-default relative overflow-hidden">
                <div className="h-14 w-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                   <UserCheck className="h-7 w-7 text-blue-400 shrink-0" />
                </div>
                <div className="flex-1">
                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Attendance Matrix</span>
                   <div className="flex items-baseline gap-2">
-                     <h4 className="text-4xl font-black italic tracking-tighter leading-none mt-1 text-white">{stats?.attendanceRate || '0'}%</h4>
+                     <h4 className="text-4xl font-black italic tracking-tighter leading-none mt-1 text-foreground">{stats?.attendanceRate || '0'}%</h4>
                      <Activity className="h-3 w-3 text-blue-400" />
                   </div>
                </div>
@@ -197,7 +197,7 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Risk Assessment */}
-            <div className="p-8 rounded-[2.5rem] bg-white/[0.02] border border-white/5 space-y-4 group hover:border-rose-500/40 transition-all relative overflow-hidden">
+            <div className="p-8 rounded-[2.5rem] bg-muted/50 border border-border/50 space-y-4 group hover:border-rose-500/40 transition-all relative overflow-hidden">
                <div className="flex items-center gap-6">
                   <div className="h-14 w-14 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center">
                      <AlertTriangle className="h-7 w-7 text-rose-500 shrink-0" />
@@ -205,7 +205,7 @@ export default function AnalyticsPage() {
                   <div className="flex-1">
                      <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Risk Assessment</span>
                      <div className="flex items-baseline gap-2">
-                        <h4 className="text-4xl font-black italic tracking-tighter leading-none mt-1 text-white">{stats?.dropoutRiskCount || '0'}</h4>
+                        <h4 className="text-4xl font-black italic tracking-tighter leading-none mt-1 text-foreground">{stats?.dropoutRiskCount || '0'}</h4>
                         <span className="text-[10px] font-black uppercase text-rose-500/60 tracking-widest">In-Active</span>
                      </div>
                   </div>
@@ -214,7 +214,7 @@ export default function AnalyticsPage() {
                <Button 
                   variant="outline" 
                   size="sm" 
-                  className="w-full bg-white/5 border-white/10 text-[10px] font-black uppercase tracking-widest hover:bg-rose-500 hover:text-white transition-all h-10 rounded-xl relative z-10"
+                  className="w-full bg-muted/50 border-border text-[10px] font-black uppercase tracking-widest hover:bg-rose-500 hover:text-white transition-all h-10 rounded-xl relative z-10"
                   onClick={fetchRiskStudents}
                   disabled={isFetchingRisk || !stats?.dropoutRiskCount}
                >
@@ -228,7 +228,7 @@ export default function AnalyticsPage() {
 
             {/* Engagement Feed */}
             <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between h-[280px] shadow-2xl shadow-brand-500/20 group relative overflow-hidden">
-               <div className="absolute top-0 right-0 p-24 bg-white/20 rounded-full blur-[60px]" />
+               <div className="absolute top-0 right-0 p-24 bg-accent rounded-full blur-[60px]" />
                
                <div className="relative z-10">
                   <div className="flex items-center gap-2 mb-4">
@@ -252,8 +252,8 @@ export default function AnalyticsPage() {
 
       {/* Risk Discovery Dialog */}
       <Dialog open={isRiskModalOpen} onOpenChange={setIsRiskModalOpen}>
-        <DialogContent className="max-w-4xl bg-[#0a0a0a] border-white/10 text-white rounded-[2rem] p-0 overflow-hidden shadow-2xl">
-          <div className="p-8 border-b border-white/5 bg-white/[0.02]">
+        <DialogContent className="max-w-4xl bg-card border-border text-foreground rounded-[2rem] p-0 overflow-hidden shadow-2xl">
+          <div className="p-8 border-b border-border/50 bg-muted/50">
             <DialogHeader>
                <div className="flex items-center gap-3 text-rose-500 mb-2">
                   <AlertTriangle className="h-5 w-5" />
@@ -269,7 +269,7 @@ export default function AnalyticsPage() {
           <div className="p-8 max-h-[60vh] overflow-y-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-white/5 hover:bg-transparent">
+                <TableRow className="border-border/50 hover:bg-transparent">
                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Student Identity</TableHead>
                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Contact Channel</TableHead>
                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Last Presence</TableHead>
@@ -288,10 +288,10 @@ export default function AnalyticsPage() {
                   </TableRow>
                 ) : (
                   atRiskStudents.map((student) => (
-                    <TableRow key={student._id} className="border-white/5 hover:bg-white/[0.02] group transition-colors">
+                    <TableRow key={student._id} className="border-border/50 hover:bg-muted/50 group transition-colors">
                       <TableCell>
                         <div className="flex items-center gap-3">
-                           <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xs font-black">
+                           <div className="h-10 w-10 rounded-xl bg-muted/50 border border-border flex items-center justify-center text-xs font-black">
                               {student.fullName.charAt(0)}
                            </div>
                            <div className="space-y-0.5">
@@ -302,11 +302,11 @@ export default function AnalyticsPage() {
                       </TableCell>
                       <TableCell>
                         <div className="space-y-1">
-                           <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground group-hover:text-white transition-colors uppercase tracking-tight">
+                           <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground group-hover:text-foreground transition-colors uppercase tracking-tight">
                               <Mail className="h-3 w-3 text-rose-500/40" />
                               {student.email}
                            </div>
-                           <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground group-hover:text-white transition-colors uppercase tracking-tight">
+                           <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground group-hover:text-foreground transition-colors uppercase tracking-tight">
                               <Phone className="h-3 w-3 text-rose-500/40" />
                               {student.phoneNumber}
                            </div>
@@ -334,7 +334,7 @@ export default function AnalyticsPage() {
             </Table>
           </div>
 
-          <div className="p-8 border-t border-white/5 bg-white/[0.01] flex justify-between items-center">
+          <div className="p-8 border-t border-border/50 bg-muted/30 flex justify-between items-center">
              <div className="flex items-center gap-2 text-rose-500">
                 <AlertTriangle className="h-4 w-4" />
                 <span className="text-[10px] font-black uppercase tracking-widest">Proactive Intervention Recommended</span>

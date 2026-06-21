@@ -89,11 +89,11 @@ export default function ActiveSessionsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredSessions.map((session: any) => (
-            <Card key={session._id} className="rounded-[2rem] border-white/5 bg-[#0a0a0a] overflow-hidden group hover:border-brand-500/20 transition-all duration-500">
+            <Card key={session._id} className="rounded-[2rem] border-border/50 bg-card overflow-hidden group hover:border-brand-500/20 transition-all duration-500">
               <CardContent className="p-8 space-y-6">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 relative">
+                    <div className="w-12 h-12 rounded-2xl bg-muted/50 flex items-center justify-center border border-border relative">
                        {session.avatarUrl ? (
                          <img src={session.avatarUrl} alt="" className="w-full h-full object-cover rounded-2xl" />
                        ) : (
@@ -102,7 +102,7 @@ export default function ActiveSessionsPage() {
                        <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-brand-500 border-4 border-[#0a0a0a]" />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-sm font-black text-white">{session.fullName}</span>
+                      <span className="text-sm font-black text-foreground">{session.fullName}</span>
                       <Badge className="w-fit mt-1 bg-brand-500/10 text-brand-500 border-brand-500/20 text-[8px] font-black uppercase tracking-widest h-5">
                         {session.role}
                       </Badge>
@@ -119,23 +119,23 @@ export default function ActiveSessionsPage() {
                   </Button>
                 </div>
 
-                <div className="space-y-4 pt-4 border-t border-white/5">
+                <div className="space-y-4 pt-4 border-t border-border/50">
                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest">
                       <div className="flex items-center gap-2 text-muted-foreground/40">
                          <Clock className="h-3 w-3" /> Last Activity
                       </div>
-                      <span className="text-white">{formatDistanceToNow(new Date(session.lastActivity))} ago</span>
+                      <span className="text-foreground">{formatDistanceToNow(new Date(session.lastActivity))} ago</span>
                    </div>
                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest">
                       <div className="flex items-center gap-2 text-muted-foreground/40">
                          <Globe className="h-3 w-3" /> Identity Matrix
                       </div>
-                      <span className="text-white truncate max-w-[150px]">{session.email}</span>
+                      <span className="text-foreground truncate max-w-[150px]">{session.email}</span>
                    </div>
                 </div>
 
                 <div className="pt-2">
-                   <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                   <div className="h-1 w-full bg-muted/50 rounded-full overflow-hidden">
                       <div className="h-full bg-brand-500 w-full animate-pulse opacity-20" />
                    </div>
                 </div>
@@ -144,7 +144,7 @@ export default function ActiveSessionsPage() {
           ))}
 
           {filteredSessions.length === 0 && (
-            <div className="col-span-full p-20 text-center border border-dashed border-white/5 rounded-[3rem]">
+            <div className="col-span-full p-20 text-center border border-dashed border-border/50 rounded-[3rem]">
                <ShieldAlert className="h-12 w-12 text-muted-foreground/10 mx-auto mb-4" />
                <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/20">No active sessions detected in this sector.</p>
             </div>

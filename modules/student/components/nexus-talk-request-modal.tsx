@@ -83,7 +83,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
            Initialize Talk Protocol
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[500px] bg-[#0a0a0a] border-white/10 rounded-[2.5rem] overflow-hidden p-0 shadow-2xl">
+      <DialogContent className="sm:max-w-[500px] bg-card border-border rounded-[2.5rem] overflow-hidden p-0 shadow-2xl">
         <div className="relative p-8">
            {/* HUD Background */}
            <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
@@ -113,10 +113,10 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
                     "flex items-center gap-4 p-4 rounded-2xl border transition-all cursor-pointer group",
                     selectedTeacherId === teacher.id 
                       ? "bg-brand-500/10 border-brand-500 shadow-xl shadow-brand-500/5" 
-                      : "bg-white/[0.03] border-white/5 hover:border-white/10"
+                      : "bg-white/[0.03] border-border/50 hover:border-border"
                   )}
                 >
-                  <Avatar className="h-12 w-12 rounded-xl border border-white/10">
+                  <Avatar className="h-12 w-12 rounded-xl border border-border">
                      <AvatarImage src={teacher.image} />
                      <AvatarFallback className="bg-brand-500/10 text-brand-500 font-bold uppercase">
                         {teacher.fullName.charAt(0)}
@@ -138,7 +138,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
            </div>
 
            <div className="pt-8 flex flex-col gap-4">
-              <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.02] border border-white/5">
+              <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-muted/50 border border-border/50">
                  <div className="flex items-center gap-3">
                     <Zap className="h-4 w-4 text-brand-500" />
                     <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Protocol Cost</span>

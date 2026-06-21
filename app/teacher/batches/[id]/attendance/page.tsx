@@ -122,7 +122,7 @@ export default function BatchAttendancePage() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Attendance <br/> <span className="text-brand-500 not-italic">Sync Terminal</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Cohort: {batch?.name || 'Loading...'} <ChevronRight className="h-3 w-3" /> {format(selectedDate, 'MMMM dd, yyyy')}
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function BatchAttendancePage() {
               placeholder="SEARCH PERSONNEL..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full md:w-[300px] bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+              className="w-full md:w-[300px] bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
             />
           </div>
           <Button 
@@ -147,8 +147,8 @@ export default function BatchAttendancePage() {
         </div>
       </div>
 
-      <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] overflow-hidden shadow-2xl">
-         <div className="p-8 border-b border-white/5 bg-white/[0.02] flex items-center justify-between">
+      <Card className="bg-card border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl">
+         <div className="p-8 border-b border-border/50 bg-muted/50 flex items-center justify-between">
             <div className="flex items-center gap-4">
                <Calendar className="h-5 w-5 text-brand-500" />
                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Session Roster - {filteredStudents.length} personnel</span>
@@ -162,7 +162,7 @@ export default function BatchAttendancePage() {
          <div className="p-0">
             {isLoading ? (
                <div className="p-8 space-y-4">
-                  {Array(5).fill(0).map((_, i) => <Skeleton key={i} className="h-16 rounded-2xl bg-white/5" />)}
+                  {Array(5).fill(0).map((_, i) => <Skeleton key={i} className="h-16 rounded-2xl bg-muted/50" />)}
                </div>
             ) : filteredStudents.length === 0 ? (
                <div className="p-20 text-center">
@@ -173,11 +173,11 @@ export default function BatchAttendancePage() {
                   {filteredStudents.map((student: any) => {
                      const isPresent = attendanceRecords[student._id] === 'present';
                      return (
-                        <div key={student._id} className="flex items-center justify-between p-6 hover:bg-white/[0.01] transition-all group">
+                        <div key={student._id} className="flex items-center justify-between p-6 hover:bg-muted/30 transition-all group">
                            <div className="flex items-center gap-4">
-                              <Avatar className="h-12 w-12 border border-white/10">
+                              <Avatar className="h-12 w-12 border border-border">
                                  <AvatarImage src={student.user?.avatarUrl} />
-                                 <AvatarFallback className="bg-white/5 text-xs font-black text-white/20">
+                                 <AvatarFallback className="bg-muted/50 text-xs font-black text-white/20">
                                    {(student.fullName || student.user?.fullName || '?')[0]}
                                  </AvatarFallback>
                               </Avatar>
@@ -195,7 +195,7 @@ export default function BatchAttendancePage() {
                                  "h-12 px-6 rounded-xl border transition-all text-[9px] font-black uppercase tracking-widest gap-2",
                                  isPresent 
                                     ? "bg-brand-500/10 border-brand-500/20 text-brand-500" 
-                                    : "bg-white/5 border-white/10 text-muted-foreground hover:bg-red-500/10 hover:border-red-500/20 hover:text-red-500"
+                                    : "bg-muted/50 border-border text-muted-foreground hover:bg-red-500/10 hover:border-red-500/20 hover:text-red-500"
                               )}
                            >
                               {isPresent ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}

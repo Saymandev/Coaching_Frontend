@@ -72,7 +72,7 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md bg-black border-white/10 rounded-[2.5rem] p-10 shadow-2xl overflow-hidden">
+      <DialogContent className="max-w-md bg-black border-border rounded-[2.5rem] p-10 shadow-2xl overflow-hidden">
         {/* HUD Background Decoration */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
            <div className="absolute top-0 right-0 w-64 h-64 bg-red-500 rounded-full blur-[100px]" />
@@ -87,7 +87,7 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
               Communication <span className="text-red-500">Restriction</span>
             </DialogTitle>
             <DialogDescription className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-              Personnel: <span className="text-white">{userName}</span>
+              Personnel: <span className="text-foreground">{userName}</span>
             </DialogDescription>
           </div>
         </DialogHeader>
@@ -107,7 +107,7 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
                      className={`h-12 rounded-xl border text-[9px] font-black uppercase tracking-widest transition-all ${
                        duration === preset.value 
                        ? "bg-red-500 border-red-500 text-black shadow-lg shadow-red-500/20" 
-                       : "bg-white/5 border-white/10 text-white/40 hover:bg-white/10 hover:border-white/20"
+                       : "bg-muted/50 border-border text-muted-foreground/50 hover:bg-muted hover:border-border"
                      }`}
                    >
                      {preset.label}
@@ -126,14 +126,14 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
                value={reason}
                onChange={(e) => setReason(e.target.value)}
                placeholder="Enter reason for restriction..."
-               className="w-full h-24 p-4 rounded-2xl bg-white/5 border border-white/10 focus:border-red-500/40 outline-none resize-none text-xs font-bold transition-all"
+               className="w-full h-24 p-4 rounded-2xl bg-muted/50 border border-border focus:border-red-500/40 outline-none resize-none text-xs font-bold transition-all"
              />
           </div>
 
           <div className="flex gap-4 pt-4">
              <Button 
                variant="ghost" 
-               className="flex-1 h-14 rounded-2xl text-[10px] font-black uppercase tracking-widest border border-white/5 hover:bg-white/10"
+               className="flex-1 h-14 rounded-2xl text-[10px] font-black uppercase tracking-widest border border-border/50 hover:bg-muted"
                onClick={onClose}
              >
                Cancel

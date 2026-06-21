@@ -26,8 +26,8 @@ export default function InvoicePrintPage() {
   if (isLoading || !invoice) {
     return (
       <div className="space-y-6 animate-in fade-in duration-500">
-        <div className="h-8 w-48 bg-white/5 rounded-xl animate-pulse" />
-        <div className="h-[600px] bg-white/5 rounded-[2.5rem] animate-pulse" />
+        <div className="h-8 w-48 bg-muted/50 rounded-xl animate-pulse" />
+        <div className="h-[600px] bg-muted/50 rounded-[2.5rem] animate-pulse" />
       </div>
     );
   }
@@ -44,17 +44,17 @@ export default function InvoicePrintPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden">
         <div className="flex items-center gap-4">
-          <Button variant="ghost" onClick={() => router.back()} className="h-10 px-4 rounded-xl hover:bg-white/5 gap-2 text-white/60 hover:text-white">
+          <Button variant="ghost" onClick={() => router.back()} className="h-10 px-4 rounded-xl hover:bg-muted/50 gap-2 text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" /> Back
           </Button>
-          <div className="h-6 w-px bg-white/10" />
+          <div className="h-6 w-px bg-muted" />
           <div>
             <span className="text-[9px] font-black uppercase tracking-[0.3em] text-indigo-500/60">Invoice Audit</span>
             <h1 className="text-sm font-black uppercase tracking-widest">#{invoice.invoiceId}</h1>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" onClick={handleDownload} className="h-10 px-5 rounded-xl border-white/10 hover:bg-white/5 gap-2 text-[10px] font-black uppercase tracking-widest">
+          <Button variant="outline" onClick={handleDownload} className="h-10 px-5 rounded-xl border-border hover:bg-muted/50 gap-2 text-[10px] font-black uppercase tracking-widest">
             <Download className="h-3.5 w-3.5" /> PDF
           </Button>
           <Button onClick={() => window.print()} className="h-10 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white gap-2 text-[10px] font-black uppercase tracking-widest">
@@ -65,7 +65,7 @@ export default function InvoicePrintPage() {
 
       {/* Status & Quick Info Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print:hidden">
-        <Card className="bg-[#0a0a0a] border-white/5 rounded-2xl p-5 space-y-3">
+        <Card className="bg-card border-border/50 rounded-2xl p-5 space-y-3">
           <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Status</span>
           <div className="flex items-center gap-3">
             <StatusIcon className={cn("h-5 w-5", statusColor)} />
@@ -74,19 +74,19 @@ export default function InvoicePrintPage() {
             </Badge>
           </div>
         </Card>
-        <Card className="bg-[#0a0a0a] border-white/5 rounded-2xl p-5 space-y-3">
+        <Card className="bg-card border-border/50 rounded-2xl p-5 space-y-3">
           <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Method</span>
           <div className="flex items-center gap-3">
             <CreditCard className="h-5 w-5 text-blue-500" />
             <span className="text-sm font-black uppercase tracking-widest">{invoice.method || 'CASH'}</span>
           </div>
         </Card>
-        <Card className="bg-[#0a0a0a] border-white/5 rounded-2xl p-5 space-y-3">
+        <Card className="bg-card border-border/50 rounded-2xl p-5 space-y-3">
           <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Settlement</span>
           <span className="text-2xl font-black italic tracking-tighter">৳{invoice.finalAmount || invoice.amount}</span>
         </Card>
         {invoice.discountAmount > 0 && (
-          <Card className="bg-[#0a0a0a] border-amber-500/10 rounded-2xl p-5 space-y-3">
+          <Card className="bg-card border-amber-500/10 rounded-2xl p-5 space-y-3">
             <span className="text-[9px] font-black uppercase tracking-widest text-amber-500/50">Scholarship</span>
             <div className="flex items-center gap-2">
               <Tag className="h-4 w-4 text-amber-500" />
@@ -102,7 +102,7 @@ export default function InvoicePrintPage() {
       </div>
 
       {/* Main Invoice Detail Card - Dark Theme View */}
-      <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] overflow-hidden print:hidden">
+      <Card className="bg-card border-border/50 rounded-[2.5rem] overflow-hidden print:hidden">
         <div className="p-8 md:p-10 space-y-8">
           {/* Billed To + Payment Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -149,8 +149,8 @@ export default function InvoicePrintPage() {
           </div>
 
           {/* Line Items */}
-          <div className="border-t border-white/5 pt-8">
-            <div className="grid grid-cols-[1fr_auto] gap-4 text-[9px] font-black uppercase tracking-widest text-muted-foreground/30 pb-4 border-b border-white/5">
+          <div className="border-t border-border/50 pt-8">
+            <div className="grid grid-cols-[1fr_auto] gap-4 text-[9px] font-black uppercase tracking-widest text-muted-foreground/30 pb-4 border-b border-border/50">
               <span>Description</span>
               <span>Amount</span>
             </div>
@@ -186,7 +186,7 @@ export default function InvoicePrintPage() {
             </div>
 
             {/* Total */}
-            <div className="grid grid-cols-[1fr_auto] gap-4 pt-6 mt-2 border-t-2 border-white/10 items-center">
+            <div className="grid grid-cols-[1fr_auto] gap-4 pt-6 mt-2 border-t-2 border-border items-center">
               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Total Settlement</span>
               <span className="text-3xl font-black italic tracking-tighter">৳{invoice.finalAmount || invoice.amount}</span>
             </div>

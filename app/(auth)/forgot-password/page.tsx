@@ -89,7 +89,7 @@ export default function ForgotPasswordPage() {
 
   if (step === 'success') {
     return (
-      <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] text-center p-8">
+      <Card className="border-border/50 bg-muted/30 shadow-2xl rounded-[2rem] text-center p-8">
         <div className="flex justify-center mb-6">
            <div className="w-20 h-20 rounded-full bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
               <CheckCircle2 className="h-10 w-10 text-brand-500" />
@@ -109,7 +109,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] overflow-hidden">
+    <Card className="border-border/50 bg-muted/30 shadow-2xl rounded-[2rem] overflow-hidden">
       <CardHeader className="space-y-4 pb-8">
         <div className="flex items-center gap-2 text-brand-500">
            <ShieldAlert className="h-4 w-4" />
@@ -184,7 +184,7 @@ export default function ForgotPasswordPage() {
         )}
 
         <div className="mt-8 text-center">
-           <Link href="/login" className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-white transition-colors">
+           <Link href="/login" className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors">
               <ArrowLeft className="h-3 w-3" /> Abort Protocol: Back to Verification
            </Link>
         </div>

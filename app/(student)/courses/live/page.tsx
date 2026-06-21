@@ -51,7 +51,7 @@ export default function LiveAcademyPage() {
            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Real-time academic transmission hub</p>
         </div>
 
-        <div className="px-4 py-2 rounded-full border border-white/5 bg-white/[0.02] flex items-center gap-3">
+        <div className="px-4 py-2 rounded-full border border-border/50 bg-muted/50 flex items-center gap-3">
            <div className="h-2 w-2 rounded-full bg-brand-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
            <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/80">Synchronized with Node</span>
         </div>
@@ -67,9 +67,9 @@ export default function LiveAcademyPage() {
            </div>
 
            {isStudentSessionsLoading ? (
-             <div className="h-64 rounded-[2.5rem] bg-white/[0.02] border border-white/5 animate-pulse" />
+             <div className="h-64 rounded-[2.5rem] bg-muted/50 border border-border/50 animate-pulse" />
            ) : currentSessions.length === 0 ? (
-             <div className="p-20 rounded-[2.5rem] border border-dashed border-white/10 bg-white/[0.01] flex flex-col items-center justify-center text-center gap-4">
+             <div className="p-20 rounded-[2.5rem] border border-dashed border-border bg-muted/30 flex flex-col items-center justify-center text-center gap-4">
                 <div className="relative">
                    <Wifi className="h-12 w-12 text-muted-foreground/20" />
                    <div className="absolute inset-0 bg-red-500/5 blur-2xl rounded-full" />
@@ -90,7 +90,7 @@ export default function LiveAcademyPage() {
                   >
                      <div className="absolute top-0 right-0 p-12 -m-4 bg-red-500/10 blur-3xl rounded-full opacity-50 group-hover:scale-150 transition-transform duration-700" />
                      
-                     <div className="relative rounded-[2.8rem] bg-[#0a0a0a] p-8 lg:p-10 flex flex-col md:flex-row items-center gap-10">
+                     <div className="relative rounded-[2.8rem] bg-card p-8 lg:p-10 flex flex-col md:flex-row items-center gap-10">
                         <div className="relative shrink-0">
                            <div className="absolute inset-0 bg-red-500/20 blur-2xl rounded-full animate-pulse" />
                            <div className="relative h-24 w-24 rounded-[1.5rem] border border-red-500/30 bg-red-500/10 flex items-center justify-center">
@@ -136,14 +136,14 @@ export default function LiveAcademyPage() {
 
            <div className="space-y-4">
               {upcomingSessions.length === 0 ? (
-                 <div className="h-64 flex flex-col items-center justify-center text-muted-foreground/20 italic rounded-[2.5rem] border border-white/5 bg-white/[0.01]">
+                 <div className="h-64 flex flex-col items-center justify-center text-muted-foreground/20 italic rounded-[2.5rem] border border-border/50 bg-muted/30">
                     <span className="text-[10px] font-black uppercase tracking-widest">Schedule Clear</span>
                  </div>
               ) : (
                  upcomingSessions.map((session: any) => (
-                    <div key={session._id} className="group p-6 rounded-[2.5rem] bg-white/[0.02] border border-white/5 hover:border-blue-500/30 hover:bg-blue-500/[0.02] transition-all relative overflow-hidden">
+                    <div key={session._id} className="group p-6 rounded-[2.5rem] bg-muted/50 border border-border/50 hover:border-blue-500/30 hover:bg-blue-500/[0.02] transition-all relative overflow-hidden">
                        <div className="flex items-center gap-6 relative z-10">
-                          <div className="flex flex-col items-center justify-center px-4 py-3 rounded-2xl bg-white/5 border border-white/10 group-hover:border-blue-500/20 transition-all">
+                          <div className="flex flex-col items-center justify-center px-4 py-3 rounded-2xl bg-muted/50 border border-border group-hover:border-blue-500/20 transition-all">
                              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50">{format(new Date(session.scheduledAt), 'MMM')}</span>
                              <span className="text-xl font-black tracking-tighter text-blue-400">{format(new Date(session.scheduledAt), 'dd')}</span>
                           </div>

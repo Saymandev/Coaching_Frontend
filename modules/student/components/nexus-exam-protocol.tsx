@@ -19,7 +19,7 @@ interface NexusExamProtocolProps {
 
 export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamProtocolProps) {
   return (
-    <div className="rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 md:space-y-8 shadow-2xl relative overflow-hidden group">
+    <div className="rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] border border-border/50 bg-card p-5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 md:space-y-8 shadow-2xl relative overflow-hidden group">
        <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-red-500/5 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
        
        <div className="flex items-center justify-between gap-3">
@@ -41,7 +41,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
 
        <div className="space-y-3 sm:space-y-4">
           {activeExams.length === 0 ? (
-             <div className="p-8 sm:p-12 rounded-2xl sm:rounded-[2rem] border border-white/5 bg-white/[0.01] flex flex-col items-center justify-center gap-2 sm:gap-3 text-center">
+             <div className="p-8 sm:p-12 rounded-2xl sm:rounded-[2rem] border border-border/50 bg-muted/30 flex flex-col items-center justify-center gap-2 sm:gap-3 text-center">
                 <Binary className="h-6 w-6 sm:h-8 sm:w-8 text-muted-foreground/10" />
                 <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground/20">No active evaluation nodes detected.</p>
              </div>
@@ -52,8 +52,8 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
 
                return (
                  <div key={exam._id} className={cn(
-                   "p-4 sm:p-5 rounded-2xl sm:rounded-[1.8rem] bg-white/[0.02] border transition-all space-y-3 sm:space-y-4 group/item relative overflow-hidden",
-                   result ? "border-white/5 hover:border-brand-500/30" : "border-red-500/30 hover:border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.1)] animate-pulse hover:animate-none"
+                   "p-4 sm:p-5 rounded-2xl sm:rounded-[1.8rem] bg-muted/50 border transition-all space-y-3 sm:space-y-4 group/item relative overflow-hidden",
+                   result ? "border-border/50 hover:border-brand-500/30" : "border-red-500/30 hover:border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.1)] animate-pulse hover:animate-none"
                  )}>
                     {!result && (
                        <div className="absolute top-0 right-0 w-12 sm:w-16 h-12 sm:h-16 bg-red-500/10 blur-xl rounded-full pointer-events-none" />
@@ -62,7 +62,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                        <div className="space-y-1 min-w-0 flex-1">
                           <h4 className={cn(
                             "text-xs sm:text-sm font-black uppercase tracking-tight line-clamp-2",
-                            result && "text-white/40"
+                            result && "text-muted-foreground/50"
                           )}>
                             {exam.title}
                           </h4>
@@ -83,7 +83,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
 
                     {result ? (
                       <div className="flex flex-col gap-2 sm:gap-3">
-                         <div className="flex items-baseline justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.01] border border-white/5">
+                         <div className="flex items-baseline justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-muted/30 border border-border/50">
                             <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Achieved Matrix</span>
                             <div className="flex items-baseline gap-1">
                                <span className="text-xl sm:text-2xl font-black italic text-brand-500">{result.totalMarksObtained}</span>
@@ -113,7 +113,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
           )}
        </div>
 
-       <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5">
+       <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3 rounded-xl sm:rounded-2xl bg-muted/50 border border-border/50">
           <FileCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-brand-500/60 flex-shrink-0" />
           <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/50 italic">Last Scan: Result Matrix Synchronized</span>
        </div>

@@ -27,7 +27,7 @@ export default function AuthLayout({
       </div>
 
       {/* Strategic Branding Section */}
-      <div className="w-full md:w-1/2 lg:w-2/5 p-6 md:p-12 flex flex-col justify-between bg-white/[0.02] border-b md:border-b-0 md:border-r border-white/5 relative z-10">
+      <div className="w-full md:w-1/2 lg:w-2/5 p-6 md:p-12 flex flex-col justify-between bg-muted/50 border-b md:border-b-0 md:border-r border-border/50 relative z-10">
         <div className="space-y-6 md:space-y-8">
            <div className="flex items-center gap-3">
               <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/20">

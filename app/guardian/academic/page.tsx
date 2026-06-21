@@ -34,7 +34,7 @@ export default function AcademicMatrixPage() {
   const { summary, isSummaryLoading, wardResults, isResultsLoading } = useGuardianNexus(selectedWardId || undefined);
 
   if (isWardsLoading) {
-    return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-white/5 rounded-[3rem]" /></div>;
+    return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-muted/50 rounded-[3rem]" /></div>;
   }
 
   if (wards.length === 0) {
@@ -50,7 +50,7 @@ export default function AcademicMatrixPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Ward Selection Matrix */}
-      <div className="flex flex-wrap items-center gap-4 bg-white/5 p-2 rounded-3xl border border-white/10 w-fit">
+      <div className="flex flex-wrap items-center gap-4 bg-muted/50 p-2 rounded-3xl border border-border w-fit">
         {wards.map((ward: any) => (
           <button
             key={ward._id}
@@ -59,7 +59,7 @@ export default function AcademicMatrixPage() {
               "flex items-center gap-3 px-4 py-2 rounded-2xl transition-all border",
               selectedWardId === ward._id 
                 ? "bg-amber-500 border-amber-500 text-black shadow-lg shadow-amber-500/20" 
-                : "bg-transparent border-transparent text-muted-foreground hover:text-white"
+                : "bg-transparent border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
             <Avatar className="h-6 w-6 border border-black/10">
@@ -83,15 +83,15 @@ export default function AcademicMatrixPage() {
 
       {(isSummaryLoading || isResultsLoading) ? (
         <div className="space-y-6">
-           <Skeleton className="h-64 rounded-[2.5rem] bg-white/5" />
+           <Skeleton className="h-64 rounded-[2.5rem] bg-muted/50" />
            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {Array(3).fill(0).map((_, i) => <Skeleton key={i} className="h-40 rounded-3xl bg-white/5" />)}
+              {Array(3).fill(0).map((_, i) => <Skeleton key={i} className="h-40 rounded-3xl bg-muted/50" />)}
            </div>
         </div>
       ) : summary && (
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
            {/* Detailed Performance Feed */}
-           <Card className="xl:col-span-2 bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-10 relative overflow-hidden group">
+           <Card className="xl:col-span-2 bg-card border-border/50 rounded-[2.5rem] p-10 relative overflow-hidden group">
               <div className="absolute top-0 right-0 p-40 -m-20 bg-amber-500/5 blur-[100px] rounded-full" />
               
               <div className="relative z-10 space-y-8">
@@ -100,19 +100,19 @@ export default function AcademicMatrixPage() {
                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Mastery History</span>
                        <h3 className="text-2xl font-black uppercase italic tracking-tighter">Evaluation Streams</h3>
                     </div>
-                    <Badge className="bg-white/5 text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-white/10 text-muted-foreground">
+                    <Badge className="bg-muted/50 text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-border text-muted-foreground">
                        Last 10 Diagnostic Cycles
                     </Badge>
                  </div>
 
                  <div className="space-y-4">
                      {wardResults.length === 0 ? (
-                        <div className="py-16 text-center opacity-30 border border-dashed border-white/10 rounded-3xl">
+                        <div className="py-16 text-center opacity-30 border border-dashed border-border rounded-3xl">
                            <BarChart3 className="h-8 w-8 mx-auto mb-2" />
                            <p className="text-[10px] font-black uppercase tracking-widest">No evaluation data recorded</p>
                         </div>
                      ) : wardResults.map((result: any) => (
-                        <div key={result.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-6 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all gap-4">
+                        <div key={result.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-6 rounded-[2rem] bg-muted/50 border border-border/50 hover:border-amber-500/30 transition-all gap-4">
                            <div className="flex items-center gap-5">
                               <div className={cn(
                                 "h-14 w-14 rounded-2xl flex items-center justify-center border",
@@ -141,7 +141,7 @@ export default function AcademicMatrixPage() {
                                  <span className="text-2xl font-black italic tracking-tighter leading-none">{result.marksObtained}</span>
                                  <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 mt-1">Obtained</span>
                               </div>
-                              <div className="h-10 w-[1px] bg-white/5 hidden sm:block" />
+                              <div className="h-10 w-[1px] bg-muted/50 hidden sm:block" />
                               <div className="flex flex-col items-end">
                                  <span className="text-2xl font-black italic tracking-tighter leading-none opacity-20">{result.totalMarks}</span>
                                  <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 mt-1">Standard</span>
@@ -163,7 +163,7 @@ export default function AcademicMatrixPage() {
 
            {/* Merit Vault & Credentials */}
            <div className="space-y-8">
-              <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 relative group overflow-hidden">
+              <Card className="bg-card border-border/50 rounded-[2.5rem] p-8 relative group overflow-hidden">
                  <div className="relative z-10 space-y-6">
                     <div className="flex items-center justify-between">
                        <div className="h-12 w-12 rounded-2xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20 text-amber-500">
@@ -176,12 +176,12 @@ export default function AcademicMatrixPage() {
                     </div>
 
                     <div className="space-y-4">
-                       <h4 className="text-sm font-black uppercase italic tracking-tighter border-b border-white/5 pb-4">Merit Vault</h4>
+                       <h4 className="text-sm font-black uppercase italic tracking-tighter border-b border-border/50 pb-4">Merit Vault</h4>
                        {summary.certificates.length === 0 ? (
                           <p className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest py-8 text-center italic">No credentials synthesized yet</p>
                        ) : (
                           summary.certificates.map((cert: any) => (
-                             <div key={cert.id} className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 group/cert hover:border-amber-500/30 transition-all">
+                             <div key={cert.id} className="p-4 rounded-2xl bg-muted/50 border border-border/50 group/cert hover:border-amber-500/30 transition-all">
                                 <div className="flex justify-between items-start mb-2">
                                    <span className="text-[10px] font-black uppercase tracking-tight group-hover/cert:text-amber-500 transition-colors">{cert.examTitle}</span>
                                    <Zap className="h-3 w-3 text-amber-500 opacity-20 group-hover/cert:opacity-100 transition-all" />

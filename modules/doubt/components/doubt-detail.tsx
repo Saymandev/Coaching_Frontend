@@ -66,9 +66,9 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-black/20 backdrop-blur-3xl rounded-[2.5rem] border border-white/5 overflow-hidden animate-in slide-in-from-right-8 duration-500">
+    <div className="flex-1 flex flex-col bg-black/20 backdrop-blur-3xl rounded-[2.5rem] border border-border/50 overflow-hidden animate-in slide-in-from-right-8 duration-500">
       {/* Detail Header HUD */}
-      <div className="p-4 border-b border-white/5 bg-white/[0.01]">
+      <div className="p-4 border-b border-border/50 bg-muted/30">
          <div className="flex justify-between items-start gap-4">
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-brand-500">
@@ -79,11 +79,11 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                 {doubt.title}
               </h2>
               <div className="flex items-center gap-6">
-                 <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/40">
+                 <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
                     <User className="h-3.5 w-3.5 text-brand-500" />
                     {doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'Personnel'}
                  </div>
-                 <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/40">
+                 <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
                     <Calendar className="h-3.5 w-3.5" />
                     {new Date(doubt.createdAt).toLocaleDateString()}
                  </div>
@@ -104,22 +104,22 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                     variant="outline" 
                     size="sm" 
                     onClick={onClose}
-                    className="h-9 px-4 rounded-xl border-white/10 hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/20 text-[9px] font-black uppercase tracking-widest transition-all gap-2"
+                    className="h-9 px-4 rounded-xl border-border hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/20 text-[9px] font-black uppercase tracking-widest transition-all gap-2"
                  >
                     <Lock className="h-3 w-3" /> Terminate Stream
                  </Button>
                )}
 
                {doubt.status === 'CLOSED' && (
-                 <div className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[9px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                 <div className="px-4 py-2 rounded-xl bg-muted/50 border border-border text-[9px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                     <Lock className="h-3 w-3" /> Stream Terminated
                  </div>
                )}
             </div>
          </div>
 
-         <div className="mt-4 p-5 rounded-2xl bg-white/5 border border-white/10 relative group">
-            <p className="text-sm font-bold text-white/80 leading-relaxed uppercase tracking-widest whitespace-pre-wrap">
+         <div className="mt-4 p-5 rounded-2xl bg-muted/50 border border-border relative group">
+            <p className="text-sm font-bold text-foreground/80 leading-relaxed uppercase tracking-widest whitespace-pre-wrap">
               {doubt.description}
             </p>
             {doubt.attachmentUrl && (
@@ -127,7 +127,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                  <img 
                     src={doubt.attachmentUrl} 
                     onClick={() => window.open(doubt.attachmentUrl, '_blank')}
-                    className="h-32 w-auto rounded-xl border border-white/10 cursor-pointer hover:scale-105 transition-transform" 
+                    className="h-32 w-auto rounded-xl border border-border cursor-pointer hover:scale-105 transition-transform" 
                  />
               </div>
             )}
@@ -141,7 +141,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
       <div className="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
          <div className="flex items-center gap-3 mb-2">
             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500">Response Spectrum</span>
-            <div className="h-px flex-1 bg-white/5" />
+            <div className="h-px flex-1 bg-muted/50" />
             <span className="text-[9px] font-bold text-muted-foreground uppercase">{doubt.replies?.length || 0} Signals Detected</span>
          </div>
 
@@ -156,18 +156,18 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                "relative p-6 rounded-3xl border transition-all",
                reply.isSolution 
                  ? "bg-brand-500 border-brand-500 shadow-xl shadow-brand-500/20" 
-                 : "bg-white/[0.02] border-white/5"
+                 : "bg-muted/50 border-border/50"
              )}>
                 <div className="flex justify-between items-start mb-4">
                    <div className="flex items-center gap-3">
                       <div className={cn(
                         "h-8 w-8 rounded-xl flex items-center justify-center",
-                        reply.isSolution ? "bg-black/20" : "bg-white/5"
+                        reply.isSolution ? "bg-black/20" : "bg-muted/50"
                       )}>
                          <User className={cn("h-4 w-4", reply.isSolution ? "text-black" : "text-brand-500")} />
                       </div>
                       <div className="flex flex-col">
-                        <span className={cn("text-[10px] font-black uppercase tracking-widest", reply.isSolution ? "text-black" : "text-white")}>
+                        <span className={cn("text-[10px] font-black uppercase tracking-widest", reply.isSolution ? "text-black" : "text-foreground")}>
                           {reply.user?.fullName}
                         </span>
                         <span className={cn("text-[8px] font-bold uppercase", reply.isSolution ? "text-black/40" : "text-muted-foreground")}>
@@ -197,7 +197,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
 
                 <p className={cn(
                   "text-xs font-bold leading-relaxed tracking-wider",
-                  reply.isSolution ? "text-black" : "text-white/80"
+                  reply.isSolution ? "text-black" : "text-foreground/80"
                 )}>
                   {reply.content}
                 </p>
@@ -209,7 +209,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                          onClick={() => window.open(reply.attachmentUrl, '_blank')}
                          className={cn(
                            "h-20 w-auto rounded-lg border cursor-pointer hover:opacity-80 transition-opacity",
-                           reply.isSolution ? "border-black/20" : "border-white/5"
+                           reply.isSolution ? "border-black/20" : "border-border/50"
                          )} 
                       />
                    </div>
@@ -233,7 +233,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
       </div>
 
       {/* Resolution Input / Lockdown Interface */}
-      <div className="p-4 border-t border-white/5 bg-white/[0.01]">
+      <div className="p-4 border-t border-border/50 bg-muted/30">
          {doubt.status === 'RESOLVED' ? (
             <div className="flex flex-col items-center justify-center p-6 bg-brand-500/5 border border-brand-500/10 rounded-2xl gap-3 animate-in fade-in zoom-in duration-500">
                <div className="h-10 w-10 rounded-full bg-brand-500/10 flex items-center justify-center">
@@ -249,7 +249,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                {attachedFile && (
                   <div className="flex items-center gap-3 p-2 rounded-xl bg-brand-500/5 border border-brand-500/10">
                      <FileIcon className="h-4 w-4 text-brand-500" />
-                     <span className="text-[8px] font-black text-white/60 truncate uppercase flex-1">{attachedFile.name}</span>
+                     <span className="text-[8px] font-black text-muted-foreground truncate uppercase flex-1">{attachedFile.name}</span>
                      <button onClick={() => setAttachedFile(null)} className="text-white/20 hover:text-red-500">
                         <X className="h-3 w-3" />
                      </button>
@@ -276,7 +276,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                   </div>
                   <Textarea 
                     placeholder="SYNTHESIZE ACADEMIC RESOLUTION..."
-                    className="w-full bg-black/40 border border-white/10 focus:border-brand-500/50 rounded-xl min-h-[80px] py-4 pl-12 pr-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
+                    className="w-full bg-black/40 border border-border focus:border-brand-500/50 rounded-xl min-h-[80px] py-4 pl-12 pr-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                   />

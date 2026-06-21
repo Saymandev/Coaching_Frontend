@@ -66,16 +66,16 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
       case 'refunded': return 'text-orange-400 bg-orange-400/10 border-orange-400/20';
       case 'rejected':
       case 'failed': return 'text-red-400 bg-red-400/10 border-red-400/20';
-      default: return 'text-muted-foreground bg-white/5 border-white/10';
+      default: return 'text-muted-foreground bg-muted/50 border-border';
     }
   };
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[var(--radius-xl)] border border-white/5 bg-white/[0.01] overflow-x-auto no-scrollbar">
+      <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-x-auto no-scrollbar">
         <Table className="min-w-[900px] md:min-w-full">
           <TableHeader className="bg-black/40">
-            <TableRow className="border-white/5 hover:bg-transparent">
+            <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Identification</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Personnel Node</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Valuation</TableHead>
@@ -87,7 +87,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
           <TableBody>
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
-                <TableRow key={i} className="border-white/5">
+                <TableRow key={i} className="border-border/50">
                   <TableCell><Skeleton className="h-4 w-32" /></TableCell>
                   <TableCell className="hidden sm:table-cell"><Skeleton className="h-4 w-40" /></TableCell>
                   <TableCell className="hidden md:table-cell"><Skeleton className="h-4 w-20" /></TableCell>
@@ -107,7 +107,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                 <TableRow 
                   key={payment._id} 
                   className={cn(
-                    "border-white/5 hover:bg-white/[0.02] transition-colors group cursor-pointer relative",
+                    "border-border/50 hover:bg-muted/50 transition-colors group cursor-pointer relative",
                     payment.status === 'pending' && "bg-amber-500/[0.02] border-l-2 border-l-amber-500/50 shadow-[inset_4px_0_12px_-4px_rgba(245,158,11,0.1)]"
                   )}
                   onClick={() => handleShowDetails(payment)}
@@ -146,7 +146,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                     </div>
                   </TableCell>
                   <TableCell className="hidden xs:table-cell py-4 md:py-5">
-                    <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-widest px-1 py-0 border-white/10 ${getStatusStyles(payment.status)}`}>
+                    <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-widest px-1 py-0 border-border ${getStatusStyles(payment.status)}`}>
                       <span className="flex items-center">
                         {getStatusIcon(payment.status)}
                         {payment.status}
@@ -201,7 +201,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                                variant="ghost"
                                size="sm"
                                onClick={() => setRefundConfirmId(null)}
-                               className="h-7 px-2 text-[8px] font-black uppercase tracking-widest text-muted-foreground hover:bg-white/5"
+                               className="h-7 px-2 text-[8px] font-black uppercase tracking-widest text-muted-foreground hover:bg-muted/50"
                              >
                                Cancel
                              </Button>

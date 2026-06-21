@@ -15,14 +15,14 @@ export default function TeacherChatPage() {
   const selectedConversation = conversations.find(c => c.id === selectedConversationId);
 
   return (
-    <div className="h-[calc(100vh-160px)] flex bg-black border border-white/5 rounded-[2.5rem] overflow-hidden shadow-2xl relative">
+    <div className="h-[calc(100vh-160px)] flex bg-black border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl relative">
       {/* Background Ambience */}
       <div className="absolute inset-0 pointer-events-none opacity-20">
          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
       </div>
 
       <div className={cn(
-        "md:flex w-full md:w-80 border-r border-white/5 relative z-10",
+        "md:flex w-full md:w-80 border-r border-border/50 relative z-10",
         selectedConversationId ? "hidden" : "flex"
       )}>
         <ChatSidebar 
@@ -39,7 +39,7 @@ export default function TeacherChatPage() {
       )}>
         {selectedConversationId && selectedConversation ? (
           <div className="flex-1 flex flex-col h-full relative">
-             <div className="md:hidden p-4 border-b border-white/5 flex items-center gap-3">
+             <div className="md:hidden p-4 border-b border-border/50 flex items-center gap-3">
                 <Button variant="ghost" size="icon" onClick={() => setSelectedConversationId(undefined)} className="h-8 w-8 rounded-full">
                    <ChevronLeft className="h-4 w-4" />
                 </Button>
@@ -60,11 +60,11 @@ export default function TeacherChatPage() {
             </div>
             
             <div className="grid grid-cols-2 gap-4 w-full max-w-md">
-               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center gap-2">
+               <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 flex flex-col items-center gap-2">
                   <Zap className="h-4 w-4 text-brand-500" />
                   <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 text-center">Real-time Synchronization</span>
                </div>
-               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col items-center gap-2">
+               <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 flex flex-col items-center gap-2">
                   <ShieldAlert className="h-4 w-4 text-brand-500" />
                   <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 text-center">Institutional Encryption</span>
                </div>

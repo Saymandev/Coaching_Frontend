@@ -42,22 +42,22 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
     const s = status.toLowerCase();
     switch (s) {
       case 'draft':
-        return <Badge variant="outline" className="bg-white/5 border-white/10 text-muted-foreground font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Draft</Badge>;
+        return <Badge variant="outline" className="bg-muted/50 border-border text-muted-foreground font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Draft</Badge>;
       case 'published':
       case 'scheduled':
         return <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Scheduled</Badge>;
       case 'ongoing':
         return <Badge className="bg-brand-500/10 text-brand-400 border-brand-500/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase animate-pulse">Ongoing</Badge>;
       case 'completed':
-        return <Badge className="bg-white/10 text-white border-white/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Completed</Badge>;
+        return <Badge className="bg-muted text-foreground border-border font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Completed</Badge>;
       default:
-        return <Badge className="bg-white/5 text-muted-foreground uppercase">{status}</Badge>;
+        return <Badge className="bg-muted/50 text-muted-foreground uppercase">{status}</Badge>;
     }
   };
 
   if (isLoading) {
     return (
-      <div className="w-full h-96 flex flex-col items-center justify-center gap-4 border border-white/5 rounded-[2rem] bg-white/[0.02]">
+      <div className="w-full h-96 flex flex-col items-center justify-center gap-4 border border-border/50 rounded-[2rem] bg-muted/50">
         <Activity className="h-8 w-8 text-brand-500 animate-spin" />
         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Synchronizing Assessment Ledger...</span>
       </div>
@@ -65,10 +65,10 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
   }
 
   return (
-    <div className="rounded-[2rem] border border-white/5 bg-black/40 backdrop-blur-xl overflow-hidden">
+    <div className="rounded-[2rem] border border-border/50 bg-black/40 backdrop-blur-xl overflow-hidden">
       <Table>
         <TableHeader>
-          <TableRow className="border-white/5 hover:bg-transparent px-6">
+          <TableRow className="border-border/50 hover:bg-transparent px-6">
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pl-8 h-16">Assessment Designation</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Context (Course/Batch)</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Temporal Index</TableHead>
@@ -79,7 +79,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
         <TableBody>
           {exams.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={5} className="h-64 text-center border-white/5">
+              <TableCell colSpan={5} className="h-64 text-center border-border/50">
                 <div className="flex flex-col items-center justify-center gap-2 opacity-20">
                   <Layout className="h-12 w-12" />
                   <span className="text-xs font-black uppercase tracking-widest">No Examinations Indexed</span>
@@ -88,7 +88,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
             </TableRow>
           ) : (
             exams.map((exam) => (
-              <TableRow key={exam._id} className="border-white/5 hover:bg-white/[0.02] transition-colors h-20 group">
+              <TableRow key={exam._id} className="border-border/50 hover:bg-muted/50 transition-colors h-20 group">
                 <TableCell className="pl-8">
                   <div className="flex flex-col">
                     <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">{exam.title}</span>
@@ -99,7 +99,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                 </TableCell>
                 <TableCell className="text-center">
                   <div className="inline-flex flex-col gap-1">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-white/80">{exam.course?.title}</span>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-foreground/80">{exam.course?.title}</span>
                     <div className="flex flex-wrap items-center justify-center gap-1 mt-1 max-w-[150px]">
                       {exam.batches && exam.batches.length > 0 ? (
                         exam.batches.map(b => (
@@ -117,7 +117,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                 </TableCell>
                 <TableCell className="text-center">
                    <div className="inline-flex flex-col items-center">
-                      <div className="flex items-center gap-2 text-xs font-bold text-white/60">
+                      <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground">
                          <Calendar className="h-3 w-3 text-brand-500" />
                          {new Date(exam.startTime).toLocaleDateString()}
                       </div>
@@ -132,11 +132,11 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                 <TableCell className="text-right pr-8">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="h-10 w-10 p-0 hover:bg-white/10 rounded-xl">
+                      <Button variant="ghost" className="h-10 w-10 p-0 hover:bg-muted rounded-xl">
                         <MoreHorizontal className="h-5 w-5" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="bg-black border-white/10 text-white rounded-2xl p-2 shadow-2xl">
+                    <DropdownMenuContent align="end" className="bg-black border-border text-foreground rounded-2xl p-2 shadow-2xl">
                       <DropdownMenuItem 
                         onClick={() => onViewResults?.(exam._id)}
                         className="rounded-xl focus:bg-brand-500/10 focus:text-brand-500 gap-3 cursor-pointer py-3 h-10 px-4"
@@ -145,7 +145,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                         <span className="text-[10px] font-black uppercase tracking-widest">Mark Results</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem 
-                        className="rounded-xl focus:bg-white/10 gap-3 cursor-pointer py-3 h-10 px-4 mt-1"
+                        className="rounded-xl focus:bg-muted gap-3 cursor-pointer py-3 h-10 px-4 mt-1"
                       >
                         <Activity className="h-4 w-4 text-brand-500" />
                         <span className="text-[10px] font-black uppercase tracking-widest">View Details</span>

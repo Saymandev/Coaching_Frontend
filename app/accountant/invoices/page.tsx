@@ -135,21 +135,21 @@ export default function AccountantInvoicesPage() {
       <div className="grid grid-cols-1 gap-6">
         {isLoading ? (
           Array(5).fill(0).map((_, i) => (
-            <div key={i} className="h-28 bg-white/5 rounded-3xl animate-pulse" />
+            <div key={i} className="h-28 bg-muted/50 rounded-3xl animate-pulse" />
           ))
         ) : payments.length === 0 ? (
-          <div className="py-40 text-center border-2 border-dashed border-white/5 rounded-[3rem] opacity-20">
+          <div className="py-40 text-center border-2 border-dashed border-border/50 rounded-[3rem] opacity-20">
              <FileText className="h-16 w-16 mx-auto mb-6" />
              <p className="text-[14px] font-black uppercase tracking-widest">No situational invoice nodes detected</p>
           </div>
         ) : (
           payments.map((invoice: any) => (
-            <Card key={invoice._id} className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 hover:border-indigo-500/30 transition-all group relative overflow-hidden">
+            <Card key={invoice._id} className="bg-card border-border/50 rounded-[2.5rem] p-8 hover:border-indigo-500/30 transition-all group relative overflow-hidden">
                <div className="absolute top-0 right-0 p-40 -m-20 bg-indigo-500/[0.02] blur-[100px] rounded-full pointer-events-none" />
                
                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                   <div className="flex items-center gap-6">
-                     <div className="h-14 w-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                     <div className="h-14 w-14 rounded-2xl bg-muted/50 border border-border flex items-center justify-center group-hover:scale-110 transition-transform">
                         <FileText className="h-6 w-6 text-indigo-500" />
                      </div>
                      <div className="space-y-2">
@@ -173,16 +173,16 @@ export default function AccountantInvoicesPage() {
                   <div className="flex flex-wrap items-center gap-10">
                      <div className="flex flex-col items-start lg:items-end">
                         <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Issued Date</span>
-                        <span className="text-[11px] font-bold text-white/60">
+                        <span className="text-[11px] font-bold text-muted-foreground">
                            {invoice.createdAt ? format(new Date(invoice.createdAt), 'MMM dd, yyyy') : 'Unknown'}
                         </span>
                      </div>
                      
-                     <div className="h-8 w-px bg-white/5 hidden lg:block" />
+                     <div className="h-8 w-px bg-muted/50 hidden lg:block" />
 
                      <div className="flex flex-col items-start lg:items-end">
                         <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Final Settlement</span>
-                        <span className="text-2xl font-black italic tracking-tighter text-white">৳{invoice.finalAmount || invoice.amount}</span>
+                        <span className="text-2xl font-black italic tracking-tighter text-foreground">৳{invoice.finalAmount || invoice.amount}</span>
                         {invoice.discountAmount > 0 && (
                            <span className="text-[9px] font-bold text-amber-500/80">
                               Discount: ৳{invoice.discountAmount}
@@ -196,7 +196,7 @@ export default function AccountantInvoicesPage() {
                           variant="ghost" 
                           size="icon" 
                           onClick={() => handlePrint(invoice._id)}
-                          className="h-12 w-12 rounded-xl bg-white/5 hover:bg-indigo-500 hover:text-black transition-all"
+                          className="h-12 w-12 rounded-xl bg-muted/50 hover:bg-indigo-500 hover:text-black transition-all"
                           title="Print Web Invoice"
                         >
                            <Printer className="h-4 w-4" />
@@ -205,14 +205,14 @@ export default function AccountantInvoicesPage() {
                           variant="ghost" 
                           size="icon" 
                           onClick={() => handleDownloadInvoice(invoice._id)}
-                          className="h-12 w-12 rounded-xl bg-white/5 hover:bg-white/10 transition-all"
+                          className="h-12 w-12 rounded-xl bg-muted/50 hover:bg-muted transition-all"
                           title="Download PDF"
                         >
                            <Download className="h-4 w-4" />
                         </Button>
                         <Button 
                           onClick={() => handlePrint(invoice._id)}
-                          className="h-12 px-6 rounded-xl bg-white/5 text-white font-black uppercase tracking-widest hover:bg-white/10 transition-all gap-2"
+                          className="h-12 px-6 rounded-xl bg-muted/50 text-foreground font-black uppercase tracking-widest hover:bg-muted transition-all gap-2"
                         >
                            Audit <ChevronRight className="h-3 w-3" />
                         </Button>

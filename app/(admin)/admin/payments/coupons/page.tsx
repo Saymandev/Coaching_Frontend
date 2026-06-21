@@ -88,7 +88,7 @@ export default function CouponsPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2 mb-2">
-             <Link href="/admin/payments" className="p-2 rounded-xl bg-white/5 border border-white/5 hover:bg-brand-500/10 hover:border-brand-500/20 transition-all">
+             <Link href="/admin/payments" className="p-2 rounded-xl bg-muted/50 border border-border/50 hover:bg-brand-500/10 hover:border-brand-500/20 transition-all">
                 <ArrowLeft className="h-4 w-4" />
              </Link>
              <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3">Financial Sector</Badge>
@@ -118,9 +118,9 @@ export default function CouponsPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {isLoading ? (
-          [1, 2, 3].map(i => <div key={i} className="h-64 bg-white/5 rounded-[2.5rem] animate-pulse" />)
+          [1, 2, 3].map(i => <div key={i} className="h-64 bg-muted/50 rounded-[2.5rem] animate-pulse" />)
         ) : coupons?.map((coupon: any) => (
-          <Card key={coupon._id} className="p-8 rounded-[2.5rem] bg-white/[0.02] border-white/5 relative overflow-hidden group hover:border-brand-500/30 transition-all">
+          <Card key={coupon._id} className="p-8 rounded-[2.5rem] bg-muted/50 border-border/50 relative overflow-hidden group hover:border-brand-500/30 transition-all">
              <div className="absolute top-0 right-0 p-12 bg-brand-500/5 rounded-full -m-12 group-hover:scale-110 transition-transform blur-2xl" />
              
              <div className="flex justify-between items-start mb-8 relative z-10">
@@ -137,7 +137,7 @@ export default function CouponsPage() {
 
              <div className="space-y-6 relative z-10">
                 <div>
-                   <h3 className="text-3xl font-black italic tracking-tighter text-white tracking-widest">{coupon.code}</h3>
+                   <h3 className="text-3xl font-black italic tracking-tighter text-foreground tracking-widest">{coupon.code}</h3>
                    <div className="flex items-center gap-2 text-brand-500 mt-1">
                       <Zap className="h-4 w-4 fill-brand-500" />
                       <span className="text-sm font-black uppercase tracking-tighter">
@@ -155,7 +155,7 @@ export default function CouponsPage() {
                    </div>
                 )}
 
-                <div className="pt-6 border-t border-white/5 grid grid-cols-2 gap-4">
+                <div className="pt-6 border-t border-border/50 grid grid-cols-2 gap-4">
                    <div className="space-y-1">
                       <span className="text-[9px] font-bold uppercase text-muted-foreground tracking-widest">Global Usage</span>
                       <div className="flex items-center gap-2">
@@ -176,7 +176,7 @@ export default function CouponsPage() {
                    onClick={() => deleteMutation.mutate(coupon._id)}
                    disabled={deleteMutation.isPending}
                    variant="ghost" 
-                   className="w-full h-12 rounded-xl border border-white/5 hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/20 text-[10px] font-black uppercase tracking-widest"
+                   className="w-full h-12 rounded-xl border border-border/50 hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/20 text-[10px] font-black uppercase tracking-widest"
                 >
                    <Trash2 className="mr-2 h-4 w-4" /> {deleteMutation.isPending ? 'Deactivating...' : 'Deactivate Code'}
                 </Button>
@@ -185,8 +185,8 @@ export default function CouponsPage() {
         ))}
 
         {!isLoading && (!coupons || coupons.length === 0) && (
-          <div className="col-span-full py-20 flex flex-col items-center justify-center bg-white/[0.01] border-2 border-dashed border-white/5 rounded-[3rem] text-center">
-             <div className="p-6 rounded-full bg-white/5 mb-6">
+          <div className="col-span-full py-20 flex flex-col items-center justify-center bg-muted/30 border-2 border-dashed border-border/50 rounded-[3rem] text-center">
+             <div className="p-6 rounded-full bg-muted/50 mb-6">
                 <Ticket className="h-12 w-12 text-muted-foreground" />
              </div>
              <h3 className="text-xl font-black uppercase italic tracking-tighter">No Active Campaigns</h3>

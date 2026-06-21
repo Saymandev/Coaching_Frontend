@@ -61,7 +61,7 @@ export default function AccountantTrendsPage() {
         </div>
 
         <div className="flex items-center gap-3">
-           <Button className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-white font-black uppercase tracking-widest hover:bg-white/10 transition-all gap-2">
+           <Button className="h-14 px-8 rounded-2xl bg-muted/50 border border-border text-foreground font-black uppercase tracking-widest hover:bg-muted transition-all gap-2">
               <Filter className="h-4 w-4 text-blue-500" /> Situational Filter
            </Button>
         </div>
@@ -70,7 +70,7 @@ export default function AccountantTrendsPage() {
       {/* Intelligence Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Area Chart */}
-        <Card className="lg:col-span-2 bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 relative overflow-hidden shadow-2xl">
+        <Card className="lg:col-span-2 bg-card border-border/50 rounded-[2.5rem] p-8 relative overflow-hidden shadow-2xl">
            <div className="absolute top-0 right-0 p-40 -m-20 bg-blue-500/[0.02] blur-[100px] rounded-full pointer-events-none" />
            
            <div className="flex items-center justify-between mb-10">
@@ -131,7 +131,7 @@ export default function AccountantTrendsPage() {
         </Card>
 
         {/* Distribution Card */}
-        <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 relative overflow-hidden flex flex-col justify-between">
+        <Card className="bg-card border-border/50 rounded-[2.5rem] p-8 relative overflow-hidden flex flex-col justify-between">
            <div className="absolute top-0 right-0 p-40 -m-20 bg-brand-500/[0.02] blur-[100px] rounded-full pointer-events-none" />
            
            <div>
@@ -149,9 +149,9 @@ export default function AccountantTrendsPage() {
                      <div key={idx} className="space-y-2 group cursor-pointer">
                         <div className="flex justify-between items-end">
                            <span className="text-[10px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-opacity">{item.method}</span>
-                           <span className="text-xs font-black italic tracking-tighter text-white">{percentage}%</span>
+                           <span className="text-xs font-black italic tracking-tighter text-foreground">{percentage}%</span>
                         </div>
-                        <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div className="h-1.5 w-full bg-muted/50 rounded-full overflow-hidden">
                            <div 
                              className={cn("h-full rounded-full transition-all duration-1000", colors[idx % colors.length])} 
                              style={{ width: `${percentage}%` }} 
@@ -163,7 +163,7 @@ export default function AccountantTrendsPage() {
               </div>
            </div>
 
-           <Button variant="ghost" className="w-full mt-10 h-14 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all gap-2">
+           <Button variant="ghost" className="w-full mt-10 h-14 rounded-2xl bg-muted/50 border border-border hover:bg-muted transition-all gap-2">
               <BarChart3 className="h-4 w-4 opacity-40" /> Expand Audit <ChevronRight className="h-3 w-3 opacity-30" />
            </Button>
         </Card>
@@ -177,7 +177,7 @@ export default function AccountantTrendsPage() {
            { title: 'Projected Deficit', value: `৳${stats?.totalBalance || 0}`, trend: 'Deficit', color: 'amber' },
            { title: 'Unique Payers', value: stats?.uniquePayers || 0, trend: 'Identity', color: 'indigo' }
          ].map((stat, idx) => (
-           <Card key={idx} className="bg-[#0a0a0a] border-white/5 rounded-3xl p-6 hover:border-white/10 transition-all group">
+           <Card key={idx} className="bg-card border-border/50 rounded-3xl p-6 hover:border-border transition-all group">
               <div className="flex flex-col h-full justify-between gap-4">
                  <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{stat.title}</span>
                  <div className="flex items-end justify-between">

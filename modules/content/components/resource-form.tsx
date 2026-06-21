@@ -144,7 +144,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden rounded-[2.5rem]">
+      <DialogContent className="sm:max-w-[500px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden rounded-[2.5rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-2 text-brand-500 mb-2">
              <ShieldCheck className="h-4 w-4" />
@@ -192,11 +192,11 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                       <FormLabel>Asset Protocol</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
                             <SelectValue placeholder="Select type..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10">
+                        <SelectContent className="bg-black border-border">
                           <SelectItem value="video">VIDEO TERMINAL</SelectItem>
                           <SelectItem value="pdf">DOCUMENT (PDF)</SelectItem>
                           <SelectItem value="link">EXTERNAL LINK</SelectItem>
@@ -220,7 +220,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                     <Button 
                       type="button"
                       variant="outline"
-                      className={`w-full h-10 rounded-xl border-dashed border-white/20 hover:border-brand-500/40 hover:bg-brand-500/5 transition-all ${selectedFile ? 'border-brand-500/50 bg-brand-500/5' : ''}`}
+                      className={`w-full h-10 rounded-xl border-dashed border-border hover:border-brand-500/40 hover:bg-brand-500/5 transition-all ${selectedFile ? 'border-brand-500/50 bg-brand-500/5' : ''}`}
                       onClick={() => fileInputRef.current?.click()}
                     >
                       {selectedFile ? (
@@ -263,7 +263,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                     <FormControl>
                       <Textarea 
                          placeholder="Describe the educational value of this asset..." 
-                         className="resize-none min-h-[80px] border-white/10 bg-white/[0.03] focus-visible:border-brand-500/50 rounded-xl"
+                         className="resize-none min-h-[80px] border-border bg-white/[0.03] focus-visible:border-brand-500/50 rounded-xl"
                          {...field} 
                       />
                     </FormControl>

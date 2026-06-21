@@ -185,8 +185,8 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl h-[90vh] bg-[#050505] border-white/5 rounded-[3rem] p-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
-        <DialogHeader className="p-10 pb-6 border-b border-white/5 relative bg-black/40 backdrop-blur-3xl z-20">
+      <DialogContent className="max-w-5xl h-[90vh] bg-[#050505] border-border/50 rounded-[3rem] p-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
+        <DialogHeader className="p-10 pb-6 border-b border-border/50 relative bg-black/40 backdrop-blur-3xl z-20">
           <div className="flex justify-between items-center">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-brand-500/80 animate-pulse">
@@ -217,14 +217,14 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
             {isFetchingCurriculum ? (
                <div className="space-y-6">
                   {Array.from({ length: 3 }).map((_, i) => (
-                    <div key={i} className="h-24 rounded-[2.5rem] bg-white/[0.02] border border-white/5 animate-pulse" />
+                    <div key={i} className="h-24 rounded-[2.5rem] bg-muted/50 border border-border/50 animate-pulse" />
                   ))}
                </div>
             ) : localModules.length === 0 ? (
               <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="h-64 rounded-[2rem] border-2 border-dashed border-white/5 flex flex-col items-center justify-center space-y-4 bg-white/[0.01]"
+                className="h-64 rounded-[2rem] border-2 border-dashed border-border/50 flex flex-col items-center justify-center space-y-4 bg-muted/30"
               >
                 <Layout className="h-12 w-12 text-muted-foreground/20" />
                 <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40 italic">Framework Matrix is Current Empty</p>
@@ -248,7 +248,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                     exit={{ opacity: 0, scale: 0.95 }}
                     className={cn(
                       "rounded-[2.5rem] border transition-all overflow-hidden",
-                      isExpanded ? "bg-white/[0.04] border-brand-500/30 shadow-2xl shadow-brand-500/5" : "bg-white/[0.01] border-white/10"
+                      isExpanded ? "bg-white/[0.04] border-brand-500/30 shadow-2xl shadow-brand-500/5" : "bg-muted/30 border-border"
                     )}
                   >
                     {/* Module Header */}
@@ -304,17 +304,17 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                 key={lesson._id || `lesson-${mIndex}-${lIndex}`}
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
-                                className="p-5 rounded-2xl bg-black border border-white/10 flex flex-col gap-4 group hover:border-brand-500/20 transition-all shadow-lg hover:shadow-brand-500/5"
+                                className="p-5 rounded-2xl bg-black border border-border flex flex-col gap-4 group hover:border-brand-500/20 transition-all shadow-lg hover:shadow-brand-500/5"
                               >
                                 <div className="flex items-center justify-between gap-4">
                                   <div className="flex items-center gap-4 flex-1">
-                                     <div className="h-8 w-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
+                                     <div className="h-8 w-8 rounded-lg bg-muted/50 flex items-center justify-center shrink-0">
                                         <span className="text-[10px] font-black">{lIndex + 1}</span>
                                      </div>
                                      <input 
                                         value={lesson.title}
                                         onChange={(e) => updateLesson(mIndex, lIndex, { title: e.target.value })}
-                                        className="bg-transparent border-none text-xs font-bold uppercase tracking-widest p-0 h-auto focus-visible:outline-none w-full text-white"
+                                        className="bg-transparent border-none text-xs font-bold uppercase tracking-widest p-0 h-auto focus-visible:outline-none w-full text-foreground"
                                      />
                                   </div>
                                     <Button 
@@ -332,7 +332,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                         placeholder="LESSON BRIEFING / OVERVIEW PROTOCOL..."
                                         value={lesson.description || ''}
                                         onChange={(e) => updateLesson(mIndex, lIndex, { description: e.target.value })}
-                                        className="bg-white/[0.05] border-white/10 text-[9px] font-bold uppercase tracking-widest min-h-[80px] rounded-xl focus-visible:ring-brand-500/30 placeholder:text-white/10"
+                                        className="bg-muted border-border text-[9px] font-bold uppercase tracking-widest min-h-[80px] rounded-xl focus-visible:ring-brand-500/30 placeholder:text-white/10"
                                      />
                                   </div>
                                 
@@ -343,7 +343,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                       placeholder="PASTE ASSET URL OR CLICK UPLOAD..."
                                       value={primaryContent.url || ''}
                                       onChange={(e) => updateLessonContent(mIndex, lIndex, { url: e.target.value })}
-                                      className="w-full bg-white/[0.08] border border-white/15 rounded-xl h-11 pl-10 pr-12 text-[10px] font-black tracking-widest outline-none focus:border-brand-500/50 transition-all text-white placeholder:text-white/20"
+                                      className="w-full bg-white/[0.08] border border-white/15 rounded-xl h-11 pl-10 pr-12 text-[10px] font-black tracking-widest outline-none focus:border-brand-500/50 transition-all text-foreground placeholder:text-white/20"
                                     />
                                     <div className="absolute right-2 top-1/2 -translate-y-1/2">
                                        <label className="cursor-pointer">
@@ -371,7 +371,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                       placeholder="DURATION (SEC)..."
                                       value={primaryContent.duration || ''}
                                       onChange={(e) => updateLessonContent(mIndex, lIndex, { duration: Number(e.target.value) })}
-                                      className="w-full bg-white/[0.08] border border-white/15 rounded-xl h-11 px-6 text-[10px] font-black tracking-widest focus:border-brand-500/50 transition-all outline-none text-white placeholder:text-white/20"
+                                      className="w-full bg-white/[0.08] border border-white/15 rounded-xl h-11 px-6 text-[10px] font-black tracking-widest focus:border-brand-500/50 transition-all outline-none text-foreground placeholder:text-white/20"
                                     />
                                   </div>
                                 </div>
@@ -383,7 +383,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                         <Button 
                           onClick={() => addLesson(mIndex)}
                           variant="ghost"
-                          className="w-full h-12 rounded-2xl border-2 border-dashed border-white/10 hover:border-brand-500/30 hover:bg-brand-500/5 text-[9px] font-black uppercase tracking-[0.3em] gap-3"
+                          className="w-full h-12 rounded-2xl border-2 border-dashed border-border hover:border-brand-500/30 hover:bg-brand-500/5 text-[9px] font-black uppercase tracking-[0.3em] gap-3"
                         >
                           <Plus className="h-3 w-3 text-brand-500" /> Integrate Lesson Protocol
                         </Button>
@@ -396,11 +396,11 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
           </AnimatePresence>
         </div>
 
-        <DialogFooter className="p-10 border-t border-white/10 bg-black/50 backdrop-blur-xl relative z-20">
+        <DialogFooter className="p-10 border-t border-border bg-black/50 backdrop-blur-xl relative z-20">
           <Button 
             onClick={() => onOpenChange(false)}
             variant="ghost"
-            className="h-14 px-8 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white/5"
+            className="h-14 px-8 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-muted/50"
           >
             Abort Synch
           </Button>

@@ -25,7 +25,7 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
   const isDefaulter = summary.balanceAmount > 0 && summary.overdueDate && new Date(summary.overdueDate) < new Date();
 
   return (
-    <div className="rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-8 space-y-8 shadow-2xl relative overflow-hidden">
+    <div className="rounded-[2.5rem] border border-border/50 bg-card p-8 space-y-8 shadow-2xl relative overflow-hidden">
        <div className={cn(
          "absolute top-0 right-0 w-32 h-32 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2",
          isDefaulter ? "bg-red-500/10" : "bg-blue-500/10"
@@ -56,19 +56,19 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
        <div className="space-y-4">
           <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-widest">
              <span className="text-muted-foreground/40 italic">Tuition Realization</span>
-             <span className="text-white/60">{paidPercentage}%</span>
+             <span className="text-muted-foreground">{paidPercentage}%</span>
           </div>
-          <Progress value={paidPercentage} className="h-1.5 bg-white/5" />
+          <Progress value={paidPercentage} className="h-1.5 bg-muted/50" />
        </div>
 
        <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+          <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Realized</span>
              <p className="text-lg font-black tracking-tight text-brand-500">${summary.paidAmount}</p>
           </div>
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+          <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Total Pipeline</span>
-             <p className="text-lg font-black tracking-tight text-white/80">${summary.totalAmount}</p>
+             <p className="text-lg font-black tracking-tight text-foreground/80">${summary.totalAmount}</p>
           </div>
        </div>
 
@@ -90,7 +90,7 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
           </div>
        )}
 
-       <Button className="w-full h-14 rounded-2xl bg-white/[0.03] hover:bg-white/10 text-white border border-white/10 group transition-all">
+       <Button className="w-full h-14 rounded-2xl bg-white/[0.03] hover:bg-muted text-foreground border border-border group transition-all">
           <div className="flex items-center justify-center gap-3">
              <History className="h-4 w-4 text-muted-foreground/60 transition-transform group-hover:rotate-[-45deg]" />
              <span className="text-[10px] font-black uppercase tracking-[0.4em]">Audit Full History</span>

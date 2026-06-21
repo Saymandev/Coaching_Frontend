@@ -37,10 +37,10 @@ const roleColors = {
 export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, isDeletingId }: UserTableProps) {
   return (
     <div className="space-y-6">
-      <div className="rounded-[2rem] border border-white/5 bg-white/[0.01] overflow-hidden shadow-2xl backdrop-blur-xl">
+      <div className="rounded-[2rem] border border-border/50 bg-muted/30 overflow-hidden shadow-2xl backdrop-blur-xl">
         <Table>
-          <TableHeader className="bg-white/[0.02]">
-            <TableRow className="border-white/5 hover:bg-transparent h-14">
+          <TableHeader className="bg-muted/50">
+            <TableRow className="border-border/50 hover:bg-transparent h-14">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-6">Personnel Profile</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-6">Role / Nexus</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-6">Status</TableHead>
@@ -50,11 +50,11 @@ export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, is
           <TableBody>
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
-                <TableRow key={i} className="border-white/5">
-                  <TableCell className="px-6"><Skeleton className="h-4 w-32 bg-white/5" /></TableCell>
-                  <TableCell className="px-6"><Skeleton className="h-4 w-24 bg-white/5" /></TableCell>
-                  <TableCell className="px-6"><Skeleton className="h-4 w-16 bg-white/5" /></TableCell>
-                  <TableCell className="px-6"><Skeleton className="h-8 w-16 ml-auto bg-white/5" /></TableCell>
+                <TableRow key={i} className="border-border/50">
+                  <TableCell className="px-6"><Skeleton className="h-4 w-32 bg-muted/50" /></TableCell>
+                  <TableCell className="px-6"><Skeleton className="h-4 w-24 bg-muted/50" /></TableCell>
+                  <TableCell className="px-6"><Skeleton className="h-4 w-16 bg-muted/50" /></TableCell>
+                  <TableCell className="px-6"><Skeleton className="h-8 w-16 ml-auto bg-muted/50" /></TableCell>
                 </TableRow>
               ))
             ) : users.length === 0 ? (
@@ -68,7 +68,7 @@ export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, is
               </TableRow>
             ) : (
               users.map((user) => (
-                <TableRow key={user._id} className="border-white/5 hover:bg-white/[0.02] transition-all group">
+                <TableRow key={user._id} className="border-border/50 hover:bg-muted/50 transition-all group">
                   <TableCell className="px-6 py-4">
                     <div className="flex flex-col">
                       <span className="font-bold text-sm tracking-tight group-hover:text-blue-400 transition-colors">{user.fullName}</span>
@@ -76,7 +76,7 @@ export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, is
                     </div>
                   </TableCell>
                   <TableCell className="px-6 py-4">
-                    <Badge variant="outline" className={cn("text-[9px] font-black uppercase tracking-widest border px-3 py-1 rounded-lg", roleColors[user.role as keyof typeof roleColors] || 'text-white bg-white/10')}>
+                    <Badge variant="outline" className={cn("text-[9px] font-black uppercase tracking-widest border px-3 py-1 rounded-lg", roleColors[user.role as keyof typeof roleColors] || 'text-foreground bg-muted')}>
                       {user.role}
                     </Badge>
                   </TableCell>

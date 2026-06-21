@@ -63,7 +63,7 @@ export default function BatchStudentsPage() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Personnel <br/> <span className="text-brand-500 not-italic">Matrix Roster</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Academic Population <ChevronRight className="h-3 w-3" /> Batch ID: {id?.toString().substring(0, 8)}...
           </div>
         </div>
@@ -74,7 +74,7 @@ export default function BatchStudentsPage() {
             placeholder="PROBE PERSONNEL IDENTITY..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+            className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
           />
         </div>
       </div>
@@ -82,22 +82,22 @@ export default function BatchStudentsPage() {
       {/* Students Matrix */}
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Array(6).fill(0).map((_, i) => <Skeleton key={i} className="h-48 rounded-[2.5rem] bg-white/5" />)}
+          {Array(6).fill(0).map((_, i) => <Skeleton key={i} className="h-48 rounded-[2.5rem] bg-muted/50" />)}
         </div>
       ) : filteredStudents.length === 0 ? (
-        <div className="py-20 text-center border border-dashed border-white/10 rounded-[3rem]">
+        <div className="py-20 text-center border border-dashed border-border rounded-[3rem]">
            <UserCircle className="h-10 w-10 text-muted-foreground/20 mx-auto mb-4" />
            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No matching personnel signatures detected in this sector</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredStudents.map((student: any) => (
-            <Card key={student._id} className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] overflow-hidden group hover:border-brand-500/30 transition-all duration-500 p-8 space-y-6 relative">
+            <Card key={student._id} className="bg-card border-border/50 rounded-[2.5rem] overflow-hidden group hover:border-brand-500/30 transition-all duration-500 p-8 space-y-6 relative">
                <div className="flex justify-between items-start">
                   <div className="flex items-center gap-4">
-                     <Avatar className="h-16 w-16 border-2 border-white/10 group-hover:border-brand-500/40 transition-all duration-500">
+                     <Avatar className="h-16 w-16 border-2 border-border group-hover:border-brand-500/40 transition-all duration-500">
                         <AvatarImage src={student.user?.avatarUrl} />
-                        <AvatarFallback className="bg-white/5 text-xl font-black text-white/40">
+                        <AvatarFallback className="bg-muted/50 text-xl font-black text-muted-foreground/50">
                           {(student.fullName || student.user?.fullName || '?')[0]}
                         </AvatarFallback>
                      </Avatar>
@@ -113,25 +113,25 @@ export default function BatchStudentsPage() {
                   </div>
                   <DropdownMenu>
                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-white/5">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-muted/50">
                            <MoreVertical className="h-4 w-4 text-muted-foreground" />
                         </Button>
                      </DropdownMenuTrigger>
-                     <DropdownMenuContent className="bg-black border-white/10 rounded-xl w-48">
-                        <DropdownMenuItem className="p-3 text-[10px] font-black uppercase tracking-widest focus:bg-white/5 cursor-pointer">
+                     <DropdownMenuContent className="bg-black border-border rounded-xl w-48">
+                        <DropdownMenuItem className="p-3 text-[10px] font-black uppercase tracking-widest focus:bg-muted/50 cursor-pointer">
                            <ShieldCheck className="mr-3 h-4 w-4" /> Student Profile
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="p-3 text-[10px] font-black uppercase tracking-widest focus:bg-white/5 cursor-pointer">
+                        <DropdownMenuItem className="p-3 text-[10px] font-black uppercase tracking-widest focus:bg-muted/50 cursor-pointer">
                            <MessageSquare className="mr-3 h-4 w-4" /> Initialize Chat
                         </DropdownMenuItem>
                      </DropdownMenuContent>
                   </DropdownMenu>
                </div>
 
-               <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/5">
+               <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border/50">
                   <div className="space-y-1">
                      <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Contact Signal</span>
-                     <div className="flex items-center gap-2 text-[10px] font-bold text-white/80">
+                     <div className="flex items-center gap-2 text-[10px] font-bold text-foreground/80">
                         <Phone className="h-3 w-3 text-brand-500" />
                         {student.user?.phoneNumber || 'N/A'}
                      </div>
@@ -144,7 +144,7 @@ export default function BatchStudentsPage() {
                   </div>
                </div>
 
-               <Button className="w-full h-12 rounded-xl bg-white/[0.03] hover:bg-brand-500 hover:text-black border border-white/10 text-[9px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
+               <Button className="w-full h-12 rounded-xl bg-white/[0.03] hover:bg-brand-500 hover:text-black border border-border text-[9px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
                   Personnel Intel <ArrowUpRight className="h-3 w-3" />
                </Button>
             </Card>

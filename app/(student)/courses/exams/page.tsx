@@ -89,9 +89,9 @@ export default function StudentExamsPage() {
   if (isLoading) {
     return (
       <div className="space-y-8 p-4">
-        <div className="h-20 w-1/3 bg-white/5 rounded-2xl animate-pulse" />
+        <div className="h-20 w-1/3 bg-muted/50 rounded-2xl animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-           {[1,2,3].map(i => <Skeleton key={i} className="h-48 rounded-3xl bg-white/5 w-full" />)}
+           {[1,2,3].map(i => <Skeleton key={i} className="h-48 rounded-3xl bg-muted/50 w-full" />)}
         </div>
       </div>
     );
@@ -107,18 +107,18 @@ export default function StudentExamsPage() {
                <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
                   <ShieldCheck className="h-5 w-5 text-brand-500" />
                </div>
-               <h1 className="text-3xl font-black uppercase italic tracking-tighter text-white">Evaluation <span className="text-brand-500 text-4xl">Matrix</span></h1>
+               <h1 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Evaluation <span className="text-brand-500 text-4xl">Matrix</span></h1>
             </div>
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60 italic">Scholarly Verification & Tactical Assessments</p>
          </div>
 
          <div className="flex flex-col md:flex-row items-end md:items-center gap-4">
-            <div className="flex items-center gap-4 bg-white/[0.02] border border-white/5 p-4 rounded-2xl">
+            <div className="flex items-center gap-4 bg-muted/50 border border-border/50 p-4 rounded-2xl">
                <div className="flex flex-col">
                   <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Engagement Rate</span>
-                  <span className="text-lg font-black text-white italic">{(pastExams.length / (exams.length || 1) * 100).toFixed(0)}%</span>
+                  <span className="text-lg font-black text-foreground italic">{(pastExams.length / (exams.length || 1) * 100).toFixed(0)}%</span>
                </div>
-               <div className="h-8 w-px bg-white/5" />
+               <div className="h-8 w-px bg-muted/50" />
                <div className="flex flex-col">
                   <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Active Cycles</span>
                   <span className="text-lg font-black text-brand-500 italic">{activeExams.length}</span>
@@ -166,7 +166,7 @@ export default function StudentExamsPage() {
                    <div className="relative z-10 space-y-6">
                       <div className="flex items-start justify-between">
                          <div className="space-y-1">
-                            <h3 className="text-xl font-black uppercase italic tracking-tighter text-white group-hover:text-brand-400 transition-colors leading-tight">
+                            <h3 className="text-xl font-black uppercase italic tracking-tighter text-foreground group-hover:text-brand-400 transition-colors leading-tight">
                                {exam.title}
                             </h3>
                              <div className="flex gap-2">
@@ -188,11 +188,11 @@ export default function StudentExamsPage() {
                       <div className="grid grid-cols-2 gap-4">
                          <div className="flex flex-col">
                             <span className="text-[8px] font-black text-muted-foreground/40 uppercase tracking-widest uppercase">Duration</span>
-                            <span className="text-[11px] font-bold text-white uppercase italic">{exam.duration} Minutes</span>
+                            <span className="text-[11px] font-bold text-foreground uppercase italic">{exam.duration} Minutes</span>
                          </div>
                          <div className="flex flex-col">
                             <span className="text-[8px] font-black text-muted-foreground/40 uppercase tracking-widest uppercase">Total Marks</span>
-                            <span className="text-[11px] font-bold text-white uppercase italic">{exam.totalMarks} Points</span>
+                            <span className="text-[11px] font-bold text-foreground uppercase italic">{exam.totalMarks} Points</span>
                          </div>
                       </div>
 
@@ -222,20 +222,20 @@ export default function StudentExamsPage() {
             
             <div className="space-y-4">
                {upcomingExams.length > 0 ? upcomingExams.map((exam: any) => (
-                 <div key={exam._id} className="p-6 bg-white/[0.02] border border-white/5 rounded-3xl flex items-center justify-between group hover:border-blue-500/30 transition-all">
+                 <div key={exam._id} className="p-6 bg-muted/50 border border-border/50 rounded-3xl flex items-center justify-between group hover:border-blue-500/30 transition-all">
                     <div className="flex items-center gap-4">
                        <div className="h-12 w-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
                           <Clock className="h-5 w-5" />
                        </div>
                        <div className="flex flex-col gap-1">
-                          <span className="text-sm font-black uppercase italic tracking-tighter text-white leading-none">{exam.title}</span>
+                          <span className="text-sm font-black uppercase italic tracking-tighter text-foreground leading-none">{exam.title}</span>
                           <span className="text-[9px] font-black text-muted-foreground/30 uppercase tracking-widest">{new Date(exam.startTime).toLocaleString()}</span>
                        </div>
                     </div>
                     <Badge className="bg-blue-500/10 text-blue-500 border-none text-[8px] font-black uppercase tracking-widest">SCHEDULED</Badge>
                  </div>
                )) : (
-                 <div className="p-12 text-center border-2 border-dashed border-white/5 rounded-[2.5rem] opacity-20">
+                 <div className="p-12 text-center border-2 border-dashed border-border/50 rounded-[2.5rem] opacity-20">
                     <AlertCircle className="h-8 w-8 mx-auto mb-3" />
                     <p className="text-[9px] font-black uppercase tracking-[0.25em]">No future evaluations indexed.</p>
                  </div>
@@ -259,7 +259,7 @@ export default function StudentExamsPage() {
                     <div 
                       key={exam._id} 
                       className={cn(
-                        "p-6 bg-white/[0.02] border border-white/5 rounded-3xl flex items-center justify-between group transition-all",
+                        "p-6 bg-muted/50 border border-border/50 rounded-3xl flex items-center justify-between group transition-all",
                         result && isGraded ? "hover:border-brand-500/30 cursor-pointer" : "hover:border-purple-500/20"
                       )}
                       onClick={() => {
@@ -290,7 +290,7 @@ export default function StudentExamsPage() {
 
                       {result && isGraded && (
                         <div className="flex items-center gap-3">
-                           <div className="flex items-baseline gap-1 bg-white/[0.02] px-4 py-2 rounded-xl border border-white/5 group-hover:border-brand-500/20 transition-all">
+                           <div className="flex items-baseline gap-1 bg-muted/50 px-4 py-2 rounded-xl border border-border/50 group-hover:border-brand-500/20 transition-all">
                               <span className="text-xl font-black italic text-purple-400 group-hover:text-brand-400 transition-colors">{result.totalMarksObtained}</span>
                               <span className="text-[9px] font-black uppercase text-purple-500/30">/ {exam.totalMarks}</span>
                            </div>
@@ -299,14 +299,14 @@ export default function StudentExamsPage() {
                       )}
 
                       {!result && (
-                        <Button variant="ghost" className="h-10 w-10 p-0 rounded-xl hover:bg-white/5">
+                        <Button variant="ghost" className="h-10 w-10 p-0 rounded-xl hover:bg-muted/50">
                            <ChevronRight className="h-5 w-5 opacity-20" />
                         </Button>
                       )}
                    </div>
                  );
                }) : (
-                 <div className="p-12 text-center border-2 border-dashed border-white/5 rounded-[2.5rem] opacity-10">
+                 <div className="p-12 text-center border-2 border-dashed border-border/50 rounded-[2.5rem] opacity-10">
                     <History className="h-8 w-8 mx-auto mb-3" />
                     <p className="text-[9px] font-black uppercase tracking-[0.25em]">Identity timeline clear.</p>
                  </div>
@@ -315,8 +315,8 @@ export default function StudentExamsPage() {
          </section>
         {/* Tactical Pagination HUD */}
       {pagination && pagination.totalPages > 1 && (
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-white/5">
-          <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-white/5 px-6 py-3 rounded-full border border-white/5">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-border/50">
+          <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-muted/50 px-6 py-3 rounded-full border border-border/50">
             Evaluation Sector <span className="text-brand-500">{pagination.page}</span> / {pagination.totalPages} 
             <span className="mx-3 opacity-20">|</span> 
             Total Cycles: <span className="text-brand-500">{pagination.total}</span>
@@ -330,7 +330,7 @@ export default function StudentExamsPage() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               disabled={pagination.page === 1}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
+              className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
             >
               Previous Sector
             </Button>
@@ -351,7 +351,7 @@ export default function StudentExamsPage() {
                         "h-14 w-14 rounded-2xl text-[10px] font-black transition-all",
                         pagination.page === p 
                           ? "bg-brand-500 text-black shadow-2xl shadow-brand-500/20" 
-                          : "hover:bg-white/5 text-muted-foreground"
+                          : "hover:bg-muted/50 text-muted-foreground"
                       )}
                     >
                       {p}
@@ -372,7 +372,7 @@ export default function StudentExamsPage() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               disabled={pagination.page === pagination.totalPages}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
+              className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
             >
               Next Sector
             </Button>

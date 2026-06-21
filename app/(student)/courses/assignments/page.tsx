@@ -77,9 +77,9 @@ export default function AssignmentsPage() {
   if (isLoading) {
     return (
       <div className="space-y-8 p-4">
-        <div className="h-20 w-1/3 bg-white/5 rounded-2xl animate-pulse" />
+        <div className="h-20 w-1/3 bg-muted/50 rounded-2xl animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-           {[1,2,3].map(i => <Skeleton key={i} className="h-64 rounded-3xl bg-white/5" />)}
+           {[1,2,3].map(i => <Skeleton key={i} className="h-64 rounded-3xl bg-muted/50" />)}
         </div>
       </div>
     );
@@ -101,7 +101,7 @@ export default function AssignmentsPage() {
         {assignments?.map((assignment: Assignment) => (
           <div 
             key={assignment._id}
-            className="group relative bg-black/20 backdrop-blur-3xl border border-white/5 rounded-[2.5rem] p-8 hover:border-brand-500/30 transition-all cursor-pointer overflow-hidden"
+            className="group relative bg-black/20 backdrop-blur-3xl border border-border/50 rounded-[2.5rem] p-8 hover:border-brand-500/30 transition-all cursor-pointer overflow-hidden"
             onClick={() => handleOpenDetails(assignment)}
           >
             {/* Visual HUD Decoration */}
@@ -116,7 +116,7 @@ export default function AssignmentsPage() {
 
             <div className="relative z-10 flex flex-col h-full">
                <div className="flex items-center justify-between mb-6">
-                  <Badge className="bg-white/5 border-white/10 text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-lg">
+                  <Badge className="bg-muted/50 border-border text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-lg">
                     {assignment.batch?.name || 'Global Batch'}
                   </Badge>
                   <div className="flex items-center gap-2">
@@ -155,7 +155,7 @@ export default function AssignmentsPage() {
                         value={assignment.submission?.status === 'graded' 
                            ? (assignment.submission.marksObtained / assignment.maxMarks) * 100 
                            : (assignment.submission ? 100 : 0)} 
-                        className="h-1 bg-white/5" 
+                        className="h-1 bg-muted/50" 
                      />
                   </div>
 
@@ -192,8 +192,8 @@ export default function AssignmentsPage() {
 
         {/* Empty State */}
         {(!assignments || assignments.length === 0) && (
-          <div className="col-span-full py-32 flex flex-col items-center justify-center text-center space-y-6 border-2 border-dashed border-white/5 rounded-[3rem]">
-             <div className="h-20 w-20 rounded-[2rem] bg-white/5 flex items-center justify-center">
+          <div className="col-span-full py-32 flex flex-col items-center justify-center text-center space-y-6 border-2 border-dashed border-border/50 rounded-[3rem]">
+             <div className="h-20 w-20 rounded-[2rem] bg-muted/50 flex items-center justify-center">
                 <Zap className="h-10 w-10 text-white/10" />
              </div>
              <div className="space-y-2">
@@ -208,11 +208,11 @@ export default function AssignmentsPage() {
       {/* Assignment Details Modal */}
       {/* ═══════════════════════════════════════════════════════════════ */}
       <Dialog open={!!detailAssignment} onOpenChange={(open) => !open && setDetailAssignment(null)}>
-        <DialogContent className="bg-[#0a0a0a] border-white/10 text-white rounded-[2rem] max-w-lg p-0 overflow-hidden">
+        <DialogContent className="bg-card border-border text-foreground rounded-[2rem] max-w-lg p-0 overflow-hidden">
           {detailAssignment && (
             <>
               {/* Header Band */}
-              <div className="relative px-8 pt-8 pb-6 border-b border-white/5">
+              <div className="relative px-8 pt-8 pb-6 border-b border-border/50">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-500 via-brand-400 to-transparent" />
                 <DialogHeader className="space-y-3">
                   <div className="flex items-center gap-2 text-brand-500">
@@ -230,11 +230,11 @@ export default function AssignmentsPage() {
               <div className="px-8 py-6 space-y-6 max-h-[60vh] overflow-y-auto">
                 {/* Meta Grid */}
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-4 space-y-1">
+                  <div className="bg-white/[0.03] border border-border/50 rounded-2xl p-4 space-y-1">
                     <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">Due Date</span>
                     <p className={cn(
                       "text-sm font-black uppercase tracking-tight flex items-center gap-2",
-                      !detailAssignment.submission && isOverdue(detailAssignment.dueDate) ? "text-red-400" : "text-white"
+                      !detailAssignment.submission && isOverdue(detailAssignment.dueDate) ? "text-red-400" : "text-foreground"
                     )}>
                       <Calendar className="h-3.5 w-3.5" />
                       {new Date(detailAssignment.dueDate).toLocaleDateString('en-US', { 
@@ -245,20 +245,20 @@ export default function AssignmentsPage() {
                       <span className="text-[8px] font-black uppercase tracking-widest text-red-400/70">Deadline Passed</span>
                     )}
                   </div>
-                  <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-4 space-y-1">
+                  <div className="bg-white/[0.03] border border-border/50 rounded-2xl p-4 space-y-1">
                     <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">Max Marks</span>
                     <p className="text-sm font-black text-brand-500 flex items-center gap-2">
                       <Award className="h-3.5 w-3.5" />
                       {detailAssignment.maxMarks} XP
                     </p>
                   </div>
-                  <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-4 space-y-1">
+                  <div className="bg-white/[0.03] border border-border/50 rounded-2xl p-4 space-y-1">
                     <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">Cohort</span>
                     <p className="text-sm font-black uppercase tracking-tight">
                       {detailAssignment.batch?.name || 'Global'}
                     </p>
                   </div>
-                  <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-4 space-y-1">
+                  <div className="bg-white/[0.03] border border-border/50 rounded-2xl p-4 space-y-1">
                     <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">Curriculum</span>
                     <p className="text-sm font-black uppercase tracking-tight truncate">
                       {(detailAssignment.course as any)?.title || 'N/A'}
@@ -269,7 +269,7 @@ export default function AssignmentsPage() {
                 {/* Description */}
                 <div className="space-y-2">
                   <span className="text-[9px] font-black uppercase tracking-[0.3em] text-brand-500">Mission Brief</span>
-                  <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-5">
+                  <div className="bg-muted/50 border border-border/50 rounded-2xl p-5">
                     <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-wrap">
                       {detailAssignment.description || 'No additional instructions provided.'}
                     </p>
@@ -317,12 +317,12 @@ export default function AssignmentsPage() {
                             </div>
                             <Progress 
                               value={(detailAssignment.submission.marksObtained / detailAssignment.maxMarks) * 100} 
-                              className="h-1.5 bg-white/5" 
+                              className="h-1.5 bg-muted/50" 
                             />
                           </div>
 
                           {detailAssignment.submission.teacherFeedback && (
-                            <div className="space-y-2 pt-2 border-t border-white/5">
+                            <div className="space-y-2 pt-2 border-t border-border/50">
                               <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
                                 <MessageSquare className="h-3 w-3" />
                                 Instructor Feedback
@@ -340,7 +340,7 @@ export default function AssignmentsPage() {
               </div>
 
               {/* Footer Action */}
-              <div className="px-8 py-6 border-t border-white/5">
+              <div className="px-8 py-6 border-t border-border/50">
                 {!detailAssignment.submission ? (
                   <Button 
                     onClick={() => handleOpenSubmission(detailAssignment)}
@@ -371,7 +371,7 @@ export default function AssignmentsPage() {
       {/* Submission Modal */}
       {/* ═══════════════════════════════════════════════════════════════ */}
       <Dialog open={!!submitTarget} onOpenChange={(open) => !open && setSubmitTarget(null)}>
-        <DialogContent className="bg-[#0a0a0a] border-white/10 text-white rounded-[2rem] max-w-md">
+        <DialogContent className="bg-card border-border text-foreground rounded-[2rem] max-w-md">
           <DialogHeader className="space-y-3">
              <div className="flex items-center gap-3">
                 <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
@@ -391,7 +391,7 @@ export default function AssignmentsPage() {
                    value={submissionUrl}
                    onChange={(e) => setSubmissionUrl(e.target.value)}
                    placeholder="https://..." 
-                   className="bg-white/5 border-white/10 rounded-xl text-[10px] h-11 focus:border-brand-500/50 transition-all font-mono"
+                   className="bg-muted/50 border-border rounded-xl text-[10px] h-11 focus:border-brand-500/50 transition-all font-mono"
                 />
              </div>
              <div className="space-y-2">
@@ -400,7 +400,7 @@ export default function AssignmentsPage() {
                    value={studentComment}
                    onChange={(e) => setStudentComment(e.target.value)}
                    placeholder="Add context to your deployment..." 
-                   className="bg-white/5 border-white/10 rounded-xl text-[10px] min-h-[100px] focus:border-brand-500/50 transition-all "
+                   className="bg-muted/50 border-border rounded-xl text-[10px] min-h-[100px] focus:border-brand-500/50 transition-all "
                 />
              </div>
           </div>

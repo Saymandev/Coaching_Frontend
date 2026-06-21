@@ -56,7 +56,7 @@ export function LiveClassManagement({
       case 'completed':
         return <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20">COMPLETED</Badge>;
       case 'cancelled':
-        return <Badge className="bg-white/5 text-muted-foreground border-white/10">CANCELLED</Badge>;
+        return <Badge className="bg-muted/50 text-muted-foreground border-border">CANCELLED</Badge>;
       default:
         return <Badge className="bg-blue-500/10 text-blue-500 border-blue-500/20">SCHEDULED</Badge>;
     }
@@ -71,15 +71,15 @@ export function LiveClassManagement({
             placeholder="Search sessions or cohorts..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-black rounded-xl border-white/10 focus-visible:border-brand-500/50"
+            className="pl-9 h-11 bg-black rounded-xl border-border focus-visible:border-brand-500/50"
           />
         </div>
       </div>
 
-      <div className="rounded-[2rem] border border-white/5 bg-[#0a0a0a] overflow-hidden shadow-2xl">
+      <div className="rounded-[2rem] border border-border/50 bg-card overflow-hidden shadow-2xl">
         <Table>
-          <TableHeader className="bg-white/[0.02]">
-            <TableRow className="border-white/5 hover:bg-transparent">
+          <TableHeader className="bg-muted/50">
+            <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Session Identifier</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Temporal Metrics</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Status Sync</TableHead>
@@ -89,7 +89,7 @@ export function LiveClassManagement({
           <TableBody>
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
-                <TableRow key={i} className="border-white/5">
+                <TableRow key={i} className="border-border/50">
                   <TableCell><Skeleton className="h-4 w-32" /></TableCell>
                   <TableCell><Skeleton className="h-4 w-24" /></TableCell>
                   <TableCell><Skeleton className="h-6 w-20" /></TableCell>
@@ -104,10 +104,10 @@ export function LiveClassManagement({
               </TableRow>
             ) : (
               filtered.map((s) => (
-                <TableRow key={s._id} className="border-white/5 hover:bg-white/[0.02] transition-colors">
+                <TableRow key={s._id} className="border-border/50 hover:bg-muted/50 transition-colors">
                   <TableCell>
                     <div className="flex items-center gap-3">
-                       <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
+                       <div className="w-10 h-10 rounded-xl bg-muted/50 flex items-center justify-center">
                           <Video className="h-5 w-5 text-brand-500" />
                        </div>
                        <div className="flex flex-col">

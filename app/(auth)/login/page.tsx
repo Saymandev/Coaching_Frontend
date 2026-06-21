@@ -55,7 +55,7 @@ function LoginForm() {
   };
 
   return (
-    <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] overflow-hidden">
+    <Card className="border-border/50 bg-muted/30 shadow-2xl rounded-[2rem] overflow-hidden">
       <CardHeader className="space-y-4 pb-8">
         <div className="flex items-center gap-2 text-brand-500">
            <KeyRound className="h-4 w-4" />
@@ -125,7 +125,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] overflow-hidden animate-pulse">
+      <Card className="border-border/50 bg-muted/30 shadow-2xl rounded-[2rem] overflow-hidden animate-pulse">
         <div className="h-[400px] flex items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
         </div>

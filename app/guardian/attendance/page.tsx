@@ -30,7 +30,7 @@ export default function AttendanceRegistryPage() {
   const { summary, isSummaryLoading, wardAttendance, isAttendanceLoading } = useGuardianNexus(selectedWardId || undefined);
 
   if (isWardsLoading) {
-    return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-white/5 rounded-[3rem]" /></div>;
+    return <div className="p-8 space-y-8 animate-pulse"><div className="h-40 bg-muted/50 rounded-[3rem]" /></div>;
   }
 
   const liveClasses = wardAttendance?.liveClasses || [];
@@ -39,7 +39,7 @@ export default function AttendanceRegistryPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Ward Selection Matrix */}
-      <div className="flex flex-wrap items-center gap-4 bg-white/5 p-2 rounded-3xl border border-white/10 w-fit">
+      <div className="flex flex-wrap items-center gap-4 bg-muted/50 p-2 rounded-3xl border border-border w-fit">
         {wards.map((ward: any) => (
           <button
             key={ward._id}
@@ -48,7 +48,7 @@ export default function AttendanceRegistryPage() {
               "flex items-center gap-3 px-4 py-2 rounded-2xl transition-all border",
               selectedWardId === ward._id 
                 ? "bg-amber-500 border-amber-500 text-black shadow-lg shadow-amber-500/20" 
-                : "bg-transparent border-transparent text-muted-foreground hover:text-white"
+                : "bg-transparent border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
             <Avatar className="h-6 w-6 border border-black/10">
@@ -71,11 +71,11 @@ export default function AttendanceRegistryPage() {
       </div>
 
       {(isSummaryLoading || isAttendanceLoading) ? (
-        <Skeleton className="h-[500px] rounded-[2.5rem] bg-white/5" />
+        <Skeleton className="h-[500px] rounded-[2.5rem] bg-muted/50" />
       ) : summary && (
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
            {/* Live Class Attendance Logs */}
-           <Card className="xl:col-span-2 bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-10 relative overflow-hidden group">
+           <Card className="xl:col-span-2 bg-card border-border/50 rounded-[2.5rem] p-10 relative overflow-hidden group">
               <div className="absolute top-0 right-0 p-40 -m-20 bg-amber-500/5 blur-[100px] rounded-full" />
               
               <div className="relative z-10 space-y-8">
@@ -84,20 +84,20 @@ export default function AttendanceRegistryPage() {
                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Residency Logs</span>
                        <h3 className="text-2xl font-black uppercase italic tracking-tighter">Live Session Feed</h3>
                     </div>
-                    <Badge className="bg-white/5 text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-white/10 text-muted-foreground">
+                    <Badge className="bg-muted/50 text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-border text-muted-foreground">
                        {liveClasses.length} Sessions
                     </Badge>
                  </div>
 
                  <div className="space-y-4">
                     {liveClasses.length === 0 ? (
-                       <div className="py-20 text-center border border-dashed border-white/10 rounded-[2.5rem] opacity-30 italic">
+                       <div className="py-20 text-center border border-dashed border-border rounded-[2.5rem] opacity-30 italic">
                           <Clock className="h-8 w-8 mx-auto mb-2 text-muted-foreground/30" />
                           <p className="text-[10px] font-black uppercase tracking-widest">No live session attendance records yet</p>
                        </div>
                     ) : (
                        liveClasses.map((record: any) => (
-                          <div key={record.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-6 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-all gap-4">
+                          <div key={record.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-6 rounded-[2rem] bg-muted/50 border border-border/50 hover:border-amber-500/30 transition-all gap-4">
                              <div className="flex items-center gap-5">
                                 <div className={cn(
                                    "h-12 w-12 rounded-2xl flex items-center justify-center border",
@@ -149,10 +149,10 @@ export default function AttendanceRegistryPage() {
                  {/* General Attendance Summary */}
                  {generalRecords.length > 0 && (
                     <div className="space-y-4">
-                       <h4 className="text-sm font-black uppercase italic tracking-tighter text-amber-500 border-t border-white/5 pt-6">General Attendance</h4>
+                       <h4 className="text-sm font-black uppercase italic tracking-tighter text-amber-500 border-t border-border/50 pt-6">General Attendance</h4>
                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           {generalRecords.slice(0, 10).map((record: any, idx: number) => (
-                             <div key={idx} className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between">
+                             <div key={idx} className="p-4 rounded-2xl bg-muted/50 border border-border/50 flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                    {record.status === 'present' ? (
                                       <CheckCircle2 className="h-4 w-4 text-brand-500" />
@@ -179,7 +179,7 @@ export default function AttendanceRegistryPage() {
 
            {/* Attendance Fidelity HUD */}
            <div className="space-y-8">
-              <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 relative group overflow-hidden">
+              <Card className="bg-card border-border/50 rounded-[2.5rem] p-8 relative group overflow-hidden">
                  <div className="relative z-10 space-y-6">
                     <div className="flex items-center gap-3">
                        <div className="h-10 w-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
@@ -191,12 +191,12 @@ export default function AttendanceRegistryPage() {
                        </div>
                     </div>
                     
-                    <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/5">
+                    <div className="p-6 rounded-3xl bg-muted/50 border border-border/50">
                        <div className="flex items-center justify-between mb-4">
                           <span className="text-[10px] font-black uppercase tracking-widest opacity-40 text-muted-foreground">Overall Fidelity</span>
                           <span className="text-2xl font-black italic tracking-tighter text-amber-500">{summary.metrics.attendance.liveTheater.fidelityScore}%</span>
                        </div>
-                       <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                       <div className="w-full h-1.5 bg-muted/50 rounded-full overflow-hidden">
                           <div 
                              className="h-full bg-amber-500 transition-all duration-1000" 
                              style={{ width: `${summary.metrics.attendance.liveTheater.fidelityScore}%` }}
@@ -205,11 +205,11 @@ export default function AttendanceRegistryPage() {
                     </div>
 
                     <div className="space-y-3">
-                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-3">
+                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-3">
                           <span className="text-muted-foreground/40 text-[9px]">Total Residency</span>
                           <span>{summary.metrics.attendance.liveTheater.residency} Min</span>
                        </div>
-                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-3">
+                       <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-3">
                           <span className="text-muted-foreground/40 text-[9px]">Live Sessions Attended</span>
                           <span className="text-brand-500">{liveClasses.filter((r: any) => r.status === 'present').length} / {liveClasses.length}</span>
                        </div>

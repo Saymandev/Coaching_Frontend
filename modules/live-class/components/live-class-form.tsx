@@ -96,7 +96,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
             {initialData ? 'Recalibrate' : 'Schedule'} <span className="text-brand-500">Live Session</span>
@@ -134,7 +134,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                     <FormControl>
                       <Textarea 
                          placeholder="Abstract of the session..." 
-                         className="bg-white/5 border-white/10 rounded-xl min-h-[100px]" 
+                         className="bg-muted/50 border-border rounded-xl min-h-[100px]" 
                          {...field} 
                       />
                     </FormControl>
@@ -159,11 +159,11 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                         <FormLabel>Presiding Teacher</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10">
+                            <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10">
                               <SelectValue placeholder={isTeachersLoading ? "Scanning..." : "Select teacher..."} />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-black border-white/10 max-h-64">
+                          <SelectContent className="bg-black border-border max-h-64">
                             {teachers?.map((teacher: any) => (
                               <SelectItem key={teacher._id} className="text-xs" value={teacher._id}>
                                 {teacher.user?.fullName}
@@ -217,11 +217,11 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                       <FormLabel>Session Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10">
+                          <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10">
                             <SelectValue placeholder="Status" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10">
+                        <SelectContent className="bg-black border-border">
                           <SelectItem value="scheduled">SCHEDULED</SelectItem>
                           <SelectItem value="live">LIVE</SelectItem>
                           <SelectItem value="completed">COMPLETED</SelectItem>
@@ -233,7 +233,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                 />
               </div>
 
-              <div className="p-4 rounded-xl border border-white/5 bg-brand-500/5 space-y-4">
+              <div className="p-4 rounded-xl border border-border/50 bg-brand-500/5 space-y-4">
                  <FormField
                   control={form.control}
                   name="joinUrl"
@@ -253,7 +253,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                     <FormItem>
                       <FormLabel className="text-muted-foreground font-black tracking-widest">Archive Link (Recording)</FormLabel>
                       <FormControl>
-                        <Input placeholder="Optional recording URL..." className="bg-black/20 border-white/10" {...field} />
+                        <Input placeholder="Optional recording URL..." className="bg-black/20 border-border" {...field} />
                       </FormControl>
                     </FormItem>
                   )}

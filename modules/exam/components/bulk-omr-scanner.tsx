@@ -229,7 +229,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[850px] max-h-[90vh] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="sm:max-w-[850px] max-h-[90vh] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <ScanLine className="h-5 w-5" />
@@ -257,7 +257,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
               />
 
               <div
-                className="border-2 border-dashed border-white/10 hover:border-brand-500/50 transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
+                className="border-2 border-dashed border-border hover:border-brand-500/50 transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-muted/50"
                 onClick={() => fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={e => e.preventDefault()}
@@ -273,7 +273,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
               {selectedFiles.length > 0 && (
                 <>
-                  <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50 border border-border">
                     <div className="flex items-center gap-3">
                       <ImagePlus className="h-5 w-5 text-brand-500" />
                       <span className="text-sm font-black uppercase tracking-widest">
@@ -301,7 +301,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                   {/* File list preview */}
                   <div className="grid grid-cols-3 gap-2 max-h-40 overflow-y-auto pr-2">
                     {selectedFiles.map((f, i) => (
-                      <div key={i} className="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/5">
+                      <div key={i} className="flex items-center gap-2 p-2 rounded-xl bg-muted/50 border border-border/50">
                         <FileImage className="h-3 w-3 text-brand-500/50 shrink-0" />
                         <span className="text-[10px] font-bold truncate text-muted-foreground">{f.name}</span>
                       </div>
@@ -320,7 +320,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                 Processing Sheets...
               </h3>
               <p className="text-[10px] text-muted-foreground uppercase font-bold">{progressLabel}</p>
-              <div className="w-64 h-2 bg-white/10 rounded-full overflow-hidden">
+              <div className="w-64 h-2 bg-muted rounded-full overflow-hidden">
                 <div
                   className="h-full bg-brand-500 rounded-full transition-all duration-500"
                   style={{ width: `${progress}%` }}
@@ -434,7 +434,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                 </div>
               )}
 
-              <div className="flex justify-end pt-4 border-t border-white/5">
+              <div className="flex justify-end pt-4 border-t border-border/50">
                 <Button
                   variant="ghost"
                   onClick={reset}
@@ -473,14 +473,14 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-2xl font-black text-white">{sr.totalScore}</span>
+                      <span className="text-2xl font-black text-foreground">{sr.totalScore}</span>
                       <span className="text-sm text-muted-foreground">/{sr.maxScore}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Student Selection */}
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                <div className="p-4 rounded-2xl bg-muted/50 border border-border space-y-3">
                   <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">
                     {item.flagType === 'duplicate'
                       ? `⚠️ DUPLICATE ROLL: Detected as ${item.detectedStudent?.name} (${item.detectedStudent?.regNo}) who is already graded. Search & Select the correct student below:`
@@ -491,7 +491,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                   <div className="flex gap-2">
                     <Input 
                       placeholder="Type Roll..." 
-                      className="bg-black border-white/10 w-32 h-10 text-xs"
+                      className="bg-black border-border w-32 h-10 text-xs"
                       onChange={(e) => {
                         const val = e.target.value;
                         if (val.length >= 3) {
@@ -512,10 +512,10 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                       }}
                     />
                     <Select value={selectedStudent} onValueChange={setSelectedStudent}>
-                      <SelectTrigger className="bg-black border-white/10 h-10 flex-1">
+                      <SelectTrigger className="bg-black border-border h-10 flex-1">
                         <SelectValue placeholder="Or select from list..." />
                       </SelectTrigger>
-                      <SelectContent className="bg-black border-white/10 max-h-60">
+                      <SelectContent className="bg-black border-border max-h-60">
                         {students.map((s: any) => (
                           <SelectItem key={s._id} value={s._id}>
                             <div className="flex items-center gap-2">
@@ -552,7 +552,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                                   className={`w-7 h-7 rounded-full text-[10px] font-bold transition-all ${
                                     r.detectedAnswer === opt
                                       ? 'bg-brand-500 text-black border-brand-500'
-                                      : 'border border-white/20 text-muted-foreground hover:border-brand-500/50'
+                                      : 'border border-border text-muted-foreground hover:border-brand-500/50'
                                   }`}
                                 >
                                   {opt}
@@ -569,7 +569,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                   </div>
                 )}
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
+                <div className="flex justify-end gap-3 pt-4 border-t border-border/50">
                   <Button
                     onClick={() => handleConfirmFlagged(item)}
                     disabled={isSaving || (!selectedStudent && (!item.detectedStudent?._id || item.flagType === 'duplicate'))}

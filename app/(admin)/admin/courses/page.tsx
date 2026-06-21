@@ -65,7 +65,7 @@ export default function CoursesPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div>
           <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic">
             Curriculum <span className="text-brand-500">Sector</span>
@@ -87,7 +87,7 @@ export default function CoursesPage() {
          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
          <input 
            placeholder="SCAN CURRICULUM SECTOR..."
-           className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-xl md:rounded-2xl h-12 md:h-14 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+           className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-xl md:rounded-2xl h-12 md:h-14 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
            value={searchTerm}
            onChange={(e) => setSearchTerm(e.target.value)}
          />
@@ -104,8 +104,8 @@ export default function CoursesPage() {
 
       {/* Tactical Pagination HUD */}
       {pagination && pagination.totalPages > 1 && (
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-white/5">
-          <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-white/5 px-6 py-3 rounded-full border border-white/5">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-border/50">
+          <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-muted/50 px-6 py-3 rounded-full border border-border/50">
             Framework Sector <span className="text-brand-500">{pagination.page}</span> / {pagination.totalPages} 
             <span className="mx-3 opacity-20">|</span> 
             Total Nodes: <span className="text-brand-500">{pagination.total}</span>
@@ -119,7 +119,7 @@ export default function CoursesPage() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               disabled={pagination.page === 1}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
+              className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
             >
               Previous Sector
             </Button>
@@ -140,7 +140,7 @@ export default function CoursesPage() {
                         "h-14 w-14 rounded-2xl text-[10px] font-black transition-all",
                         pagination.page === p 
                           ? "bg-brand-500 text-black shadow-2xl shadow-brand-500/20" 
-                          : "hover:bg-white/5 text-muted-foreground"
+                          : "hover:bg-muted/50 text-muted-foreground"
                       )}
                     >
                       {p}
@@ -161,7 +161,7 @@ export default function CoursesPage() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               disabled={pagination.page === pagination.totalPages}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
+              className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
             >
               Next Sector
             </Button>

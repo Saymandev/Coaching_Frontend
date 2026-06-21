@@ -88,7 +88,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <BookOpen className="h-5 w-5" />
@@ -112,7 +112,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   <FormItem>
                     <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Task Designation</FormLabel>
                     <FormControl>
-                      <Input placeholder="E.g., Quantum Mechanics Application Paper..." {...field} className="h-12 bg-white/5 border-white/10 rounded-xl" />
+                      <Input placeholder="E.g., Quantum Mechanics Application Paper..." {...field} className="h-12 bg-muted/50 border-border rounded-xl" />
                     </FormControl>
                     <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                   </FormItem>
@@ -128,7 +128,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                     <FormControl>
                       <Textarea 
                         placeholder="Provide detailed submission parameters..." 
-                        className="bg-white/5 border-white/10 rounded-xl min-h-[120px]" 
+                        className="bg-muted/50 border-border rounded-xl min-h-[120px]" 
                         {...field} 
                       />
                     </FormControl>
@@ -142,7 +142,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   setValue={form.setValue} 
                 />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-3xl border border-white/5 bg-white/[0.02]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-3xl border border-border/50 bg-muted/50">
                 <FormField
                   control={form.control}
                   name="publishDate"
@@ -152,7 +152,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         <Calendar className="h-3 w-3" /> Activation Date
                       </FormLabel>
                       <FormControl>
-                        <Input type="date" className="h-12 bg-black/40 border-white/5 rounded-xl" {...field} />
+                        <Input type="date" className="h-12 bg-black/40 border-border/50 rounded-xl" {...field} />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -168,7 +168,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         <Calendar className="h-3 w-3" /> Termination Date
                       </FormLabel>
                       <FormControl>
-                        <Input type="date" className="h-12 bg-black/40 border-white/5 rounded-xl" {...field} />
+                        <Input type="date" className="h-12 bg-black/40 border-border/50 rounded-xl" {...field} />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -176,7 +176,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-3xl border border-white/5 bg-white/[0.02]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-3xl border border-border/50 bg-muted/50">
                 <FormField
                   control={form.control}
                   name="status"
@@ -185,11 +185,11 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                       <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-500/60">Lifecycle State</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-black/40 border-white/5 rounded-xl h-12">
+                          <SelectTrigger className="bg-black/40 border-border/50 rounded-xl h-12">
                             <SelectValue placeholder="Select state..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-white/10">
+                        <SelectContent className="bg-black border-border">
                           <SelectItem value="draft" className="text-xs">DRAFT (Hidden)</SelectItem>
                           <SelectItem value="published" className="text-xs">PUBLISHED (Active)</SelectItem>
                           <SelectItem value="expired" className="text-xs">EXPIRED (ReadOnly)</SelectItem>
@@ -211,7 +211,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                       <FormControl>
                         <Input 
                           type="number" 
-                          className="h-12 bg-black/40 border-white/5 rounded-xl text-center font-black" 
+                          className="h-12 bg-black/40 border-border/50 rounded-xl text-center font-black" 
                           {...field} 
                           onChange={(e) => field.onChange(Number(e.target.value))}
                         />

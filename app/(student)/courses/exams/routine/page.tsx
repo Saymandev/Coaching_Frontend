@@ -50,8 +50,8 @@ export default function RoutinePage() {
   if (isLoading) {
     return (
       <div className="space-y-8 p-4">
-        <div className="h-20 w-1/3 bg-white/5 rounded-2xl animate-pulse" />
-        <Skeleton className="h-64 rounded-3xl bg-white/5 w-full" />
+        <div className="h-20 w-1/3 bg-muted/50 rounded-2xl animate-pulse" />
+        <Skeleton className="h-64 rounded-3xl bg-muted/50 w-full" />
       </div>
     );
   }
@@ -64,12 +64,12 @@ export default function RoutinePage() {
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                   <Calendar className="h-5 w-5 text-blue-500" />
                </div>
-               <h1 className="text-3xl font-black uppercase italic tracking-tighter text-white">Exam <span className="text-blue-500 text-4xl">Routine</span></h1>
+               <h1 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Exam <span className="text-blue-500 text-4xl">Routine</span></h1>
             </div>
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60 italic">Hybrid Assessments & Admit Card Protocol</p>
          </div>
 
-         <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center gap-4">
+         <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 flex items-center gap-4">
             <div className="h-8 w-8 rounded-full bg-brand-500/10 flex items-center justify-center">
                <AlertCircle className="h-4 w-4 text-brand-500" />
             </div>
@@ -81,15 +81,15 @@ export default function RoutinePage() {
 
       <section className="space-y-6">
          {upcomingExams.length === 0 ? (
-            <div className="p-12 text-center rounded-[2.5rem] bg-white/[0.02] border border-white/5">
+            <div className="p-12 text-center rounded-[2.5rem] bg-muted/50 border border-border/50">
                 <Target className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
                 <h3 className="text-lg font-black uppercase text-muted-foreground">No Upcoming Exams</h3>
                 <p className="text-xs font-bold text-muted-foreground/50 tracking-widest mt-2 uppercase">Your routine is clear. Stand by for new directives.</p>
             </div>
          ) : (
-            <div className="bg-white/[0.02] border border-white/5 rounded-[2.5rem] overflow-hidden shadow-2xl">
+            <div className="bg-muted/50 border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl">
               <table className="w-full text-left text-sm">
-                <thead className="bg-white/5 uppercase text-[10px] tracking-widest font-black text-muted-foreground">
+                <thead className="bg-muted/50 uppercase text-[10px] tracking-widest font-black text-muted-foreground">
                   <tr>
                     <th className="px-8 py-5">Date & Time</th>
                     <th className="px-8 py-5">Assessment Specification</th>
@@ -99,7 +99,7 @@ export default function RoutinePage() {
                 </thead>
                 <tbody className="divide-y divide-white/5">
                   {upcomingExams.map((exam: any) => (
-                    <tr key={exam._id} className="hover:bg-white/[0.02] transition-colors group">
+                    <tr key={exam._id} className="hover:bg-muted/50 transition-colors group">
                       <td className="px-8 py-6 whitespace-nowrap">
                         <div className="font-bold text-blue-400 text-lg">{format(new Date(exam.startTime), 'dd MMM yyyy')}</div>
                         <div className="text-[10px] text-muted-foreground font-black tracking-widest uppercase mt-1">
@@ -107,9 +107,9 @@ export default function RoutinePage() {
                         </div>
                       </td>
                       <td className="px-8 py-6">
-                        <div className="font-black uppercase tracking-tight text-white group-hover:text-blue-400 transition-colors">{exam.title}</div>
+                        <div className="font-black uppercase tracking-tight text-foreground group-hover:text-blue-400 transition-colors">{exam.title}</div>
                         <div className="text-[10px] text-muted-foreground font-bold tracking-widest uppercase mt-1 flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-white/5 border border-white/5">
+                          <span className="px-2 py-0.5 rounded bg-muted/50 border border-border/50">
                             {exam.course?.title || 'General'}
                           </span>
                           {exam.subject && <span>{exam.subject}</span>}
@@ -135,7 +135,7 @@ export default function RoutinePage() {
                             size="sm"
                             disabled={downloadingId === exam._id}
                             onClick={() => handleDownloadAdmitCard(exam._id, exam.title)}
-                            className="h-9 px-4 rounded-xl border-white/10 bg-white/5 hover:bg-white/10 text-[10px] font-black uppercase tracking-widest gap-2"
+                            className="h-9 px-4 rounded-xl border-border bg-muted/50 hover:bg-muted text-[10px] font-black uppercase tracking-widest gap-2"
                           >
                              {downloadingId === exam._id ? (
                                <Loader2 className="h-3 w-3 animate-spin" />
@@ -154,9 +154,9 @@ export default function RoutinePage() {
          )}
       </section>
 
-      <div className="p-8 rounded-[2rem] border border-white/5 bg-gradient-to-br from-blue-500/5 to-transparent flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="p-8 rounded-[2rem] border border-border/50 bg-gradient-to-br from-blue-500/5 to-transparent flex flex-col md:flex-row items-center justify-between gap-6">
          <div className="space-y-1">
-            <h4 className="text-sm font-black uppercase tracking-widest text-white">Need Technical Support?</h4>
+            <h4 className="text-sm font-black uppercase tracking-widest text-foreground">Need Technical Support?</h4>
             <p className="text-xs text-muted-foreground">If you cannot find your exam or have issues with the admit card, contact the administration portal.</p>
          </div>
          <Button variant="link" className="text-blue-500 font-black uppercase tracking-widest text-[10px]">Open Support Ticket</Button>

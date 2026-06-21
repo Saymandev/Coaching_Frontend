@@ -39,7 +39,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
       case 'pending': return 'text-amber-400 bg-amber-400/10 border-amber-400/20';
       case 'rejected':
       case 'failed': return 'text-red-400 bg-red-400/10 border-red-400/20';
-      default: return 'text-muted-foreground bg-white/5 border-white/10';
+      default: return 'text-muted-foreground bg-muted/50 border-border';
     }
   };
 
@@ -54,7 +54,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[550px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent className="sm:max-w-[550px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex justify-between items-start">
             <div className="space-y-1">
@@ -65,7 +65,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
                 Invoice Reference: {payment.invoiceId}
               </DialogDescription>
             </div>
-            <Badge variant="outline" className={`text-[10px] uppercase tracking-widest px-3 py-1 border-white/10 ${getStatusStyles(payment.status)}`}>
+            <Badge variant="outline" className={`text-[10px] uppercase tracking-widest px-3 py-1 border-border ${getStatusStyles(payment.status)}`}>
               <span className="flex items-center gap-1.5">
                 {getStatusIcon(payment.status)}
                 {payment.status}
@@ -76,11 +76,11 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
 
         <div className="px-8 pb-8 space-y-6">
           {/* Financial Breakdown Matrix */}
-          <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/5 space-y-4">
+          <div className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-4">
              <div className="grid grid-cols-2 gap-8">
                 <div className="space-y-1">
                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 block">Base Valuation</span>
-                   <span className="text-xl font-black italic text-white/80 tracking-tighter">৳ {payment.amount.toLocaleString()}</span>
+                   <span className="text-xl font-black italic text-foreground/80 tracking-tighter">৳ {payment.amount.toLocaleString()}</span>
                 </div>
                 {payment.discountAmount > 0 && (
                    <div className="space-y-1 text-right">
@@ -90,7 +90,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
                 )}
              </div>
 
-             <div className="pt-4 border-t border-white/5 flex justify-between items-end">
+             <div className="pt-4 border-t border-border/50 flex justify-between items-end">
                 <div className="space-y-1">
                    <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/60 block leading-none">Net Settlement</span>
                    <span className="text-4xl font-black italic text-brand-400 tracking-tighter leading-none">
@@ -108,7 +108,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
 
           {/* Audit Protocol Data */}
           <div className="grid grid-cols-2 gap-4">
-             <div className="p-4 rounded-2xl bg-white/[0.01] border border-white/5 space-y-3">
+             <div className="p-4 rounded-2xl bg-muted/30 border border-border/50 space-y-3">
                 <div className="flex items-center gap-2 opacity-40">
                    <User className="h-3.5 w-3.5" />
                    <span className="text-[9px] font-black uppercase tracking-widest">Personnel Node</span>
@@ -119,7 +119,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
                 </div>
              </div>
 
-             <div className="p-4 rounded-2xl bg-white/[0.01] border border-white/5 space-y-3">
+             <div className="p-4 rounded-2xl bg-muted/30 border border-border/50 space-y-3">
                 <div className="flex items-center gap-2 opacity-40">
                    <BookOpen className="h-3.5 w-3.5" />
                    <span className="text-[9px] font-black uppercase tracking-widest">Academic Context</span>
@@ -130,7 +130,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
                 </div>
              </div>
 
-             <div className="p-4 rounded-2xl bg-white/[0.01] border border-white/5 space-y-3">
+             <div className="p-4 rounded-2xl bg-muted/30 border border-border/50 space-y-3">
                 <div className="flex items-center gap-2 opacity-40">
                    <Hash className="h-3.5 w-3.5" />
                    <span className="text-[9px] font-black uppercase tracking-widest">Correlation Hash</span>
@@ -141,7 +141,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
                 </div>
              </div>
 
-             <div className="p-4 rounded-2xl bg-white/[0.01] border border-white/5 space-y-3">
+             <div className="p-4 rounded-2xl bg-muted/30 border border-border/50 space-y-3">
                 <div className="flex items-center gap-2 opacity-40">
                    <UserCheck className="h-3.5 w-3.5" />
                    <span className="text-[9px] font-black uppercase tracking-widest">Sender ID</span>
@@ -152,7 +152,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
                 </div>
              </div>
 
-             <div className="p-4 rounded-2xl bg-white/[0.01] border border-white/5 space-y-3">
+             <div className="p-4 rounded-2xl bg-muted/30 border border-border/50 space-y-3">
                 <div className="flex items-center gap-2 opacity-40">
                    <Wallet className="h-3.5 w-3.5" />
                    <span className="text-[9px] font-black uppercase tracking-widest">Transfer Channel</span>
@@ -183,7 +183,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
              <Button 
                variant="outline" 
                onClick={() => onOpenChange(false)}
-               className="rounded-xl border-white/10 hover:bg-white/5 text-[10px] font-black uppercase tracking-widest h-10 px-6"
+               className="rounded-xl border-border hover:bg-muted/50 text-[10px] font-black uppercase tracking-widest h-10 px-6"
              >
                 Close Protocol
              </Button>

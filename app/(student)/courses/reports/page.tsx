@@ -44,11 +44,11 @@ export default function ReportsPage() {
   if (isLoading) {
     return (
       <div className="space-y-12 p-4">
-        <div className="h-48 w-full bg-white/5 rounded-[2.5rem] animate-pulse" />
+        <div className="h-48 w-full bg-muted/50 rounded-[2.5rem] animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-           {[1,2,3].map(i => <Skeleton key={i} className="h-32 rounded-3xl bg-white/5" />)}
+           {[1,2,3].map(i => <Skeleton key={i} className="h-32 rounded-3xl bg-muted/50" />)}
         </div>
-        <div className="h-80 w-full bg-white/5 rounded-[3rem] animate-pulse" />
+        <div className="h-80 w-full bg-muted/50 rounded-[3rem] animate-pulse" />
       </div>
     );
   }
@@ -67,7 +67,7 @@ export default function ReportsPage() {
 
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-brand-500/20 transition-all shadow-xl">
+         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-border/50 space-y-4 relative overflow-hidden group hover:border-brand-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-brand-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
@@ -77,13 +77,13 @@ export default function ReportsPage() {
             </div>
             <div className="space-y-1 relative z-10">
                <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Attendance Status</span>
-               <p className="text-3xl font-black italic text-white flex items-baseline gap-2">
+               <p className="text-3xl font-black italic text-foreground flex items-baseline gap-2">
                   {summary?.percentage || 0}<span className="text-xs font-bold text-brand-500">%</span>
                </p>
             </div>
          </div>
 
-         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-blue-500/20 transition-all shadow-xl">
+         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-border/50 space-y-4 relative overflow-hidden group hover:border-blue-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-blue-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
@@ -93,13 +93,13 @@ export default function ReportsPage() {
             </div>
             <div className="space-y-1 relative z-10">
                <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Missions Completed</span>
-               <p className="text-3xl font-black italic text-white">
+               <p className="text-3xl font-black italic text-foreground">
                   {pulse?.totalAssessments || 0}<span className="text-xs font-bold text-blue-400"> Cycles</span>
                </p>
             </div>
          </div>
 
-         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-purple-500/20 transition-all shadow-xl">
+         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-border/50 space-y-4 relative overflow-hidden group hover:border-purple-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-purple-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
@@ -109,11 +109,11 @@ export default function ReportsPage() {
             </div>
             <div className="space-y-1 relative z-10">
                <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Certifications</span>
-               <p className="text-3xl font-black italic text-white">{(allResults || []).length || 0}</p>
+               <p className="text-3xl font-black italic text-foreground">{(allResults || []).length || 0}</p>
             </div>
          </div>
 
-         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-orange-500/20 transition-all shadow-xl">
+         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-border/50 space-y-4 relative overflow-hidden group hover:border-orange-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-orange-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
@@ -123,18 +123,18 @@ export default function ReportsPage() {
             </div>
             <div className="space-y-1 relative z-10">
                <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Mastery Index</span>
-               <p className="text-3xl font-black italic text-white">{pulse?.mastery || '0.0'}<span className="text-xs font-bold text-orange-400">%</span></p>
+               <p className="text-3xl font-black italic text-foreground">{pulse?.mastery || '0.0'}<span className="text-xs font-bold text-orange-400">%</span></p>
             </div>
          </div>
       </div>
 
       {/* Visualization Matrix */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-         <div className="lg:col-span-8 p-10 lg:p-12 rounded-[3.5rem] bg-[#050505] border border-white/5 relative overflow-hidden group shadow-2xl">
+         <div className="lg:col-span-8 p-10 lg:p-12 rounded-[3.5rem] bg-[#050505] border border-border/50 relative overflow-hidden group shadow-2xl">
             <div className="relative z-10 space-y-8 h-full flex flex-col">
                <div className="flex items-center justify-between">
                   <div className="space-y-1">
-                     <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Mark <span className="text-blue-500">Telemetry</span></h2>
+                     <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Mark <span className="text-blue-500">Telemetry</span></h2>
                      <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Chronological Performance Mapping</p>
                   </div>
                   <Calendar className="h-6 w-6 text-white/5" />
@@ -163,10 +163,10 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="lg:col-span-4 p-10 lg:p-12 rounded-[3.5rem] bg-[#050505] border border-white/5 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
+         <div className="lg:col-span-4 p-10 lg:p-12 rounded-[3.5rem] bg-[#050505] border border-border/50 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
             <div className="relative z-10 w-full space-y-8">
                <div className="space-y-1">
-                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Engagement <span className="text-brand-500">Pulse</span></h2>
+                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Engagement <span className="text-brand-500">Pulse</span></h2>
                   <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Present vs Absent Logic</p>
                </div>
 
@@ -181,19 +181,19 @@ export default function ReportsPage() {
                      </PieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                     <span className="text-3xl font-black text-white italic leading-none">{summary?.percentage || 100}%</span>
+                     <span className="text-3xl font-black text-foreground italic leading-none">{summary?.percentage || 100}%</span>
                      <span className="text-[8px] font-black uppercase tracking-widest text-brand-500 mt-1">OPERATIONAL</span>
                   </div>
                </div>
 
                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+                  <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
                      <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/60">Sessions Present</span>
-                     <p className="text-xl font-black text-white">{summary?.present || 0}</p>
+                     <p className="text-xl font-black text-foreground">{summary?.present || 0}</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
+                  <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
                      <span className="text-[8px] font-black uppercase tracking-widest text-red-500/60">Sessions Absent</span>
-                     <p className="text-xl font-black text-white">{(summary?.total || 0) - (summary?.present || 0)}</p>
+                     <p className="text-xl font-black text-foreground">{(summary?.total || 0) - (summary?.present || 0)}</p>
                   </div>
                </div>
             </div>
@@ -206,13 +206,13 @@ export default function ReportsPage() {
             <div className="h-10 w-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
                <FileText className="h-5 w-5 text-orange-500" />
             </div>
-            <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Operational <span className="text-orange-500">History</span></h2>
+            <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Operational <span className="text-orange-500">History</span></h2>
          </div>
 
-         <div className="overflow-hidden rounded-[2.5rem] border border-white/5 bg-black/20 shadow-2xl">
+         <div className="overflow-hidden rounded-[2.5rem] border border-border/50 bg-black/20 shadow-2xl">
             <table className="w-full text-left border-collapse">
                <thead>
-                  <tr className="bg-white/5">
+                  <tr className="bg-muted/50">
                      <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40">Identification</th>
                      <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40">Status</th>
                      <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Score</th>
@@ -224,10 +224,10 @@ export default function ReportsPage() {
                     <tr 
                       key={idx} 
                       onClick={() => router.push(`/courses/exams/result/${result._id}`)}
-                      className="group hover:bg-white/[0.02] transition-colors cursor-pointer"
+                      className="group hover:bg-muted/50 transition-colors cursor-pointer"
                     >
                        <td className="p-6">
-                          <span className="text-sm font-black uppercase italic tracking-tight text-white group-hover:text-blue-400 transition-colors">
+                          <span className="text-sm font-black uppercase italic tracking-tight text-foreground group-hover:text-blue-400 transition-colors">
                              {result.exam?.title || 'External Assessment'}
                           </span>
                        </td>
@@ -240,7 +240,7 @@ export default function ReportsPage() {
                           </Badge>
                        </td>
                        <td className="p-6 text-center">
-                          <span className="text-lg font-black italic text-white/80">{result.totalMarksObtained}</span>
+                          <span className="text-lg font-black italic text-foreground/80">{result.totalMarksObtained}</span>
                        </td>
                        <td className="p-6 text-center">
                           <span className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest">

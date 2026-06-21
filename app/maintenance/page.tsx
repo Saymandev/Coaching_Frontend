@@ -22,7 +22,7 @@ export default function MaintenancePage() {
         </div>
 
         <div className="space-y-4">
-          <h1 className="text-5xl font-black uppercase italic tracking-tighter text-white">
+          <h1 className="text-5xl font-black uppercase italic tracking-tighter text-foreground">
             Institutional <span className="text-red-500">Lockdown</span>
           </h1>
           <div className="flex items-center justify-center gap-3">

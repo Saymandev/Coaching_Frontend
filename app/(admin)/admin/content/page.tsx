@@ -111,7 +111,7 @@ export default function ContentPage() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Sector Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
@@ -120,7 +120,7 @@ export default function ContentPage() {
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Content <br/> <span className="text-brand-500 not-italic">Library</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Curriculum Core <ChevronRight className="h-3 w-3" /> Digital Repository
           </div>
         </div>
@@ -140,13 +140,13 @@ export default function ContentPage() {
       />
 
       {!selectedBatchId ? (
-        <div className="h-96 flex flex-col items-center justify-center border border-dashed border-white/5 rounded-[3rem] bg-white/[0.01] gap-6 text-center px-8 relative overflow-hidden">
+        <div className="h-96 flex flex-col items-center justify-center border border-dashed border-border/50 rounded-[3rem] bg-muted/30 gap-6 text-center px-8 relative overflow-hidden">
            {/* HUD Background Decoration */}
            <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-500 rounded-full blur-[100px]" />
            </div>
 
-           <div className="h-20 w-20 rounded-[1.5rem] bg-white/5 border border-white/10 flex items-center justify-center group hover:rotate-12 transition-transform">
+           <div className="h-20 w-20 rounded-[1.5rem] bg-muted/50 border border-border flex items-center justify-center group hover:rotate-12 transition-transform">
               <Layers className="h-8 w-8 text-brand-500/40 group-hover:text-brand-500 transition-colors" />
            </div>
            <div className="space-y-2 relative z-10">
@@ -176,15 +176,15 @@ export default function ContentPage() {
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {isContentLoading ? (
                       Array(4).fill(0).map((_, i) => (
-                        <div key={i} className="h-40 rounded-3xl bg-white/[0.02] border border-white/5 animate-pulse" />
+                        <div key={i} className="h-40 rounded-3xl bg-muted/50 border border-border/50 animate-pulse" />
                       ))
                     ) : resources.length === 0 ? (
-                      <div className="col-span-full p-12 text-center border border-dashed border-white/5 rounded-[2.5rem] bg-white/[0.01]">
+                      <div className="col-span-full p-12 text-center border border-dashed border-border/50 rounded-[2.5rem] bg-muted/30">
                          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center">No Digital Resources Synced</p>
                       </div>
                     ) : (
                       resources.map((res: any) => (
-                        <div key={res._id} className="p-6 rounded-[2rem] bg-white/[0.03] border border-white/10 hover:border-brand-500/30 transition-all group relative overflow-hidden">
+                        <div key={res._id} className="p-6 rounded-[2rem] bg-white/[0.03] border border-border hover:border-brand-500/30 transition-all group relative overflow-hidden">
                            <div className="flex justify-between items-start mb-4 relative z-10">
                               <div className="h-12 w-12 rounded-2xl bg-black/40 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-black transition-all">
                                  {getIcon(res.type)}
@@ -200,7 +200,7 @@ export default function ContentPage() {
                                       <Play className="h-4 w-4" />
                                    </Button>
                                  )}
-                                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-muted-foreground hover:bg-white/5">
+                                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-muted-foreground hover:bg-muted/50">
                                     <Download className="h-4 w-4" />
                                  </Button>
                                  <Button 
@@ -234,7 +234,7 @@ export default function ContentPage() {
               {/* Engagement Sector Overview */}
               <div className="space-y-6">
                  <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between h-[350px] relative overflow-hidden group shadow-2xl shadow-brand-500/20">
-                    <div className="absolute top-0 right-0 p-32 bg-white/10 rounded-full blur-2xl group-hover:scale-110 transition-transform" />
+                    <div className="absolute top-0 right-0 p-32 bg-muted rounded-full blur-2xl group-hover:scale-110 transition-transform" />
                     <div className="space-y-4 relative z-10">
                        <div className="h-12 w-12 rounded-2xl bg-black/20 flex items-center justify-center">
                           <Zap className="h-6 w-6" />
