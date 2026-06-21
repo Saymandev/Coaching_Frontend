@@ -109,8 +109,14 @@ export const ResultTable = ({
                       <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">
                         {result.student?.user?.fullName}
                       </span>
-                      <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest mt-1">
-                        {result.student?.user?.email}
+                      <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest mt-1 flex gap-2">
+                        <span>{result.student?.user?.email}</span>
+                        {result.student?.omrRoll && (
+                          <>
+                            <span className="opacity-50">|</span>
+                            <span className="text-brand-500">Roll: {result.student.omrRoll}</span>
+                          </>
+                        )}
                       </span>
                     </div>
                   </div>

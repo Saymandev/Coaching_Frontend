@@ -17,6 +17,7 @@ export interface Result {
   };
   student: {
     _id: string;
+    omrRoll?: string;
     user: { fullName: string; email: string };
   };
   answers: Answer[];
