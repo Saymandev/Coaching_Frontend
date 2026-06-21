@@ -118,19 +118,19 @@ export default function StudentDashboard() {
                
                {/* Left: Tactical Identity */}
                <div className="space-y-5 sm:space-y-6 md:space-y-8 relative z-10">
-                  <div className="space-y-3 md:space-y-4">
+                   <div className="space-y-3 md:space-y-4">
                      <div className="flex items-center gap-2 md:gap-3">
                         <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-ping" />
                         <span className="text-[8px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] md:tracking-[0.6em] text-brand-500/80 italic">Neural Link: Synchronized</span>
                      </div>
                      <div className="space-y-0.5 md:space-y-1">
                         <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-[0.9]">
-                          <span className="text-white/20">Active</span> <br/>
-                          <span className="text-foreground">Commander</span> <br/>
+                          <span className="text-white/40">Active</span> <br/>
+                          <span className="text-white">Commander</span> <br/>
                           <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent drop-shadow-2xl">{user?.fullName?.split(' ')[0]}</span>
                         </h1>
                      </div>
-                      <p className="text-[8px] sm:text-[9px] md:text-[11px] font-bold text-muted-foreground/40 leading-relaxed max-w-sm uppercase tracking-wider italic decoration-brand-500/20 underline underline-offset-8 hidden sm:block">
+                      <p className="text-[8px] sm:text-[9px] md:text-[11px] font-bold text-white/40 leading-relaxed max-w-sm uppercase tracking-wider italic decoration-brand-500/20 underline underline-offset-8 hidden sm:block">
                         {getTacticalSubtitle()}
                       </p>
                   </div>
@@ -160,28 +160,28 @@ export default function StudentDashboard() {
                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 sm:gap-3 md:gap-4 relative">
                   <div className="absolute inset-0 bg-brand-500/5 blur-3xl rounded-full hidden lg:block" />
                   
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/50 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-brand-500/30 transition-all duration-500">
-                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-brand-500/20 uppercase tracking-widest">IQ Index</div>
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/5 border border-white/10 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-brand-500/30 transition-all duration-500">
+                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-brand-500/40 uppercase tracking-widest">IQ Index</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]">{syndicate?.level || 1}</span>
-                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/30">Intelligence</span>
+                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Intelligence</span>
                   </div>
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/50 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-amber-500/30 transition-all duration-500">
-                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-amber-500/20 uppercase tracking-widest">Cognitive</div>
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/5 border border-white/10 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-amber-500/30 transition-all duration-500">
+                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-amber-500/40 uppercase tracking-widest">Cognitive</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]">{syndicate?.totalXP || syndicate?.xp || 0}</span>
-                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/30">Neural XP</span>
+                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Neural XP</span>
                   </div>
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/50 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-blue-500/30 transition-all duration-500">
-                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-blue-500/20 uppercase tracking-widest">Position</div>
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/5 border border-white/10 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-blue-500/30 transition-all duration-500">
+                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-blue-500/40 uppercase tracking-widest">Position</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">#{syndicate?.globalRank || 'N/A'}</span>
-                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/30">Academy Rank</span>
+                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Academy Rank</span>
                   </div>
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/50 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-purple-500/30 transition-all duration-500">
-                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-purple-500/20 uppercase tracking-widest">Merit</div>
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/5 border border-white/10 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-purple-500/30 transition-all duration-500">
+                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-purple-500/40 uppercase tracking-widest">Merit</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)]">{syndicate?.badges?.length || 0}</span>
-                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/30">Badges</span>
+                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Badges</span>
                   </div>
                </div>
 
