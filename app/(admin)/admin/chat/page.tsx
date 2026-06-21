@@ -58,16 +58,16 @@ export default function ChatPage() {
           <div className="flex-1 flex flex-col items-center justify-center p-12 text-center relative overflow-hidden">
             {/* HUD Background Decoration */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500 rounded-full blur-[120px]" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-500 rounded-full blur-[120px]" />
             </div>
 
             <div className="relative z-10 space-y-6">
-              <div className="h-24 w-24 rounded-[2rem] bg-emerald-500/5 border border-emerald-500/10 flex items-center justify-center mx-auto group hover:scale-110 transition-transform cursor-pointer">
-                <MessageSquare className="h-10 w-10 text-emerald-500 opacity-20 group-hover:opacity-100 transition-opacity" />
+              <div className="h-24 w-24 rounded-[2rem] bg-brand-500/5 border border-brand-500/10 flex items-center justify-center mx-auto group hover:scale-110 transition-transform cursor-pointer">
+                <MessageSquare className="h-10 w-10 text-brand-500 opacity-20 group-hover:opacity-100 transition-opacity" />
               </div>
               
               <div className="space-y-2">
-                <h2 className="text-2xl font-black uppercase italic tracking-tighter italic">Messaging <span className="text-emerald-500">Idle</span></h2>
+                <h2 className="text-2xl font-black uppercase italic tracking-tighter italic">Messaging <span className="text-brand-500">Idle</span></h2>
                 <p className="max-w-md text-xs font-bold text-muted-foreground uppercase tracking-[0.2em] leading-relaxed mx-auto">
                   Initialize a communication link by selecting a target cohort or curriculum channel from the personnel roster.
                 </p>
@@ -75,15 +75,15 @@ export default function ChatPage() {
 
               <div className="flex items-center justify-center gap-8 pt-8">
                  <div className="flex flex-col items-center gap-2">
-                    <Activity className="h-4 w-4 text-emerald-500/40" />
+                    <Activity className="h-4 w-4 text-brand-500/40" />
                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Real-time Sync</span>
                  </div>
                  <div className="flex flex-col items-center gap-2">
-                    <Zap className="h-4 w-4 text-emerald-500/40" />
+                    <Zap className="h-4 w-4 text-brand-500/40" />
                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Latency Optimized</span>
                  </div>
                  <div className="flex flex-col items-center gap-2">
-                    <ShieldAlert className="h-4 w-4 text-emerald-500/40" />
+                    <ShieldAlert className="h-4 w-4 text-brand-500/40" />
                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Encrypted Tunnel</span>
                  </div>
               </div>

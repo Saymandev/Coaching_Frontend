@@ -31,10 +31,10 @@ export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeleti
         <Table>
           <TableHeader className="bg-black/40">
             <TableRow className="border-white/5 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Guardian Profile</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Contact Link</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Status</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 text-right">Actions</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Guardian Profile</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Contact Link</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Status</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -80,7 +80,7 @@ export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeleti
                         variant="ghost" 
                         size="icon" 
                         onClick={() => onEdit(guardian)}
-                        className="h-8 w-8 hover:bg-emerald-500/10 hover:text-emerald-500"
+                        className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500"
                       >
                         <Edit2 className="h-4 w-4" />
                       </Button>

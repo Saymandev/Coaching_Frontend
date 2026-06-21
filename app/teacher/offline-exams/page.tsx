@@ -174,12 +174,12 @@ export default function OfflineExamsPage() {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Sector: Evaluations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Offline <br/> <span className="text-emerald-500 not-italic">Assessments</span>
+            Offline <br/> <span className="text-brand-500 not-italic">Assessments</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Evaluation Hub <ChevronRight className="h-3 w-3" /> Offline Operations
@@ -194,7 +194,7 @@ export default function OfflineExamsPage() {
              max={8} 
              value={numberOfSets}
              onChange={(e) => setNumberOfSets(Number(e.target.value))}
-             className="w-16 h-8 bg-black text-white text-center text-sm font-black rounded-xl border border-white/10 outline-none focus:border-emerald-500/50"
+             className="w-16 h-8 bg-black text-white text-center text-sm font-black rounded-xl border border-white/10 outline-none focus:border-brand-500/50"
            />
         </div>
       </div>
@@ -213,7 +213,7 @@ export default function OfflineExamsPage() {
       <div className="rounded-[2rem] border border-white/5 bg-black/40 backdrop-blur-xl overflow-hidden">
         {isLoading ? (
           <div className="w-full h-96 flex flex-col items-center justify-center gap-4 border border-white/5 rounded-[2rem] bg-white/[0.02]">
-            <Activity className="h-8 w-8 text-emerald-500 animate-spin" />
+            <Activity className="h-8 w-8 text-brand-500 animate-spin" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Synchronizing Ledger...</span>
           </div>
         ) : (
@@ -241,14 +241,14 @@ export default function OfflineExamsPage() {
                     <TableCell className="pl-8">
                       <div className="flex flex-col">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">{exam.title}</span>
+                          <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">{exam.title}</span>
                           {exam.status === 'draft' && (
                             <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
                               Draft
                             </span>
                           )}
                           {exam.status === 'ongoing' && (
-                            <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                            <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-500 border border-brand-500/20">
                               Live
                             </span>
                           )}
@@ -261,7 +261,7 @@ export default function OfflineExamsPage() {
                     <TableCell className="text-center">
                       <div className="inline-flex flex-col gap-1">
                         <span className="text-[10px] font-black uppercase tracking-widest text-white/80">{exam.course?.title}</span>
-                        <span className="text-[9px] font-bold uppercase text-emerald-500/60 bg-emerald-500/5 px-2 py-0.5 rounded-full border border-emerald-500/10">
+                        <span className="text-[9px] font-bold uppercase text-brand-500/60 bg-brand-500/5 px-2 py-0.5 rounded-full border border-brand-500/10">
                           {exam.batch?.name}
                         </span>
                       </div>
@@ -271,20 +271,20 @@ export default function OfflineExamsPage() {
                         {/* Print Actions */}
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button variant="outline" className="h-10 rounded-xl bg-white/5 border-white/10 hover:bg-white/10 hover:border-emerald-500/30 font-black uppercase text-[9px] tracking-widest">
-                              <Printer className="w-3 h-3 mr-2 text-emerald-500" />
+                            <Button variant="outline" className="h-10 rounded-xl bg-white/5 border-white/10 hover:bg-white/10 hover:border-brand-500/30 font-black uppercase text-[9px] tracking-widest">
+                              <Printer className="w-3 h-3 mr-2 text-brand-500" />
                               Generate Printables
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-56 bg-black border-white/10 rounded-2xl p-2 shadow-2xl">
                             <DropdownMenuLabel className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground">Print Options</DropdownMenuLabel>
                             <DropdownMenuSeparator className="bg-white/5" />
-                            <DropdownMenuItem onClick={() => triggerPrintQuestionPaper(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 focus:bg-emerald-500/10 focus:text-emerald-500">
+                            <DropdownMenuItem onClick={() => triggerPrintQuestionPaper(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 focus:bg-brand-500/10 focus:text-brand-500">
                               <FileText className="mr-2 h-4 w-4" />
                               Question Paper ({numberOfSets} Sets)
                             </DropdownMenuItem>
                             {(!exam.questions || exam.questions.length === 0 || exam.questions.some((q: any) => q.type === 'mcq')) && (
-                              <DropdownMenuItem onClick={() => triggerPrintOMR(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-emerald-500/10 focus:text-emerald-500">
+                              <DropdownMenuItem onClick={() => triggerPrintOMR(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-brand-500/10 focus:text-brand-500">
                                 <Printer className="mr-2 h-4 w-4" />
                                 OMR Sheets
                               </DropdownMenuItem>
@@ -295,25 +295,25 @@ export default function OfflineExamsPage() {
                         {/* Upload Actions */}
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button variant="outline" className="h-10 rounded-xl bg-white/5 border-white/10 hover:bg-white/10 hover:border-emerald-500/30 font-black uppercase text-[9px] tracking-widest">
-                              <UploadCloud className="w-3 h-3 mr-2 text-emerald-500" />
+                            <Button variant="outline" className="h-10 rounded-xl bg-white/5 border-white/10 hover:bg-white/10 hover:border-brand-500/30 font-black uppercase text-[9px] tracking-widest">
+                              <UploadCloud className="w-3 h-3 mr-2 text-brand-500" />
                               Score Entry
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-56 bg-black border-white/10 rounded-2xl p-2 shadow-2xl">
                             <DropdownMenuLabel className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground">Entry Mode</DropdownMenuLabel>
                             <DropdownMenuSeparator className="bg-white/5" />
-                            <DropdownMenuItem onClick={() => openSingleEntry(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 focus:bg-emerald-500/10 focus:text-emerald-500">
+                            <DropdownMenuItem onClick={() => openSingleEntry(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 focus:bg-brand-500/10 focus:text-brand-500">
                               <CheckCircle2 className="mr-2 h-4 w-4" />
                               Manual Single Entry
                             </DropdownMenuItem>
-                            <DropdownMenuItem onClick={() => openBulkUpload(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-emerald-500/10 focus:text-emerald-500">
+                            <DropdownMenuItem onClick={() => openBulkUpload(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-brand-500/10 focus:text-brand-500">
                               <UploadCloud className="mr-2 h-4 w-4" />
                               Bulk CSV Upload
                             </DropdownMenuItem>
                             {(!exam.questions || exam.questions.length === 0 || exam.questions.some((q: any) => q.type === 'mcq')) && (
                               <>
-                               <DropdownMenuItem onClick={() => openBulkOmrScan(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-emerald-500/10 focus:text-emerald-500">
+                               <DropdownMenuItem onClick={() => openBulkOmrScan(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-brand-500/10 focus:text-brand-500">
                                  <Activity className="mr-2 h-4 w-4" />
                                  Bulk OMR Scan (Batch)
                                </DropdownMenuItem>

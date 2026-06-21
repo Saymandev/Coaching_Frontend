@@ -94,10 +94,10 @@ export const MatrixFilter = ({
       <div className="flex flex-col md:flex-row gap-3">
         {showSearch && (
           <div className="relative flex-1 group">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <input 
               placeholder={placeholder}
-              className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-xl md:rounded-2xl h-11 md:h-12 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+              className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-xl md:rounded-2xl h-11 md:h-12 pl-12 pr-6 outline-none transition-all text-[9px] md:text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value);
@@ -114,13 +114,13 @@ export const MatrixFilter = ({
                 variant="outline" 
                 className={cn(
                   "h-11 md:h-12 rounded-xl md:rounded-2xl border-white/10 bg-white/5 text-[9px] font-black uppercase tracking-widest px-6 gap-3 transition-all",
-                  activeFiltersCount > 0 ? "border-emerald-500/50 text-emerald-500 bg-emerald-500/5" : "hover:bg-white/10"
+                  activeFiltersCount > 0 ? "border-brand-500/50 text-brand-500 bg-brand-500/5" : "hover:bg-white/10"
                 )}
               >
                 <Filter className="h-4 w-4" />
                 Advanced Matrix
                 {activeFiltersCount > 0 && (
-                  <Badge className="bg-emerald-500 text-black ml-1 h-5 w-5 flex items-center justify-center p-0 rounded-full">
+                  <Badge className="bg-brand-500 text-black ml-1 h-5 w-5 flex items-center justify-center p-0 rounded-full">
                     {activeFiltersCount}
                   </Badge>
                 )}
@@ -129,7 +129,7 @@ export const MatrixFilter = ({
             <PopoverContent className="w-[320px] bg-black border-white/10 p-6 rounded-2xl shadow-2xl z-50">
               <div className="space-y-6">
                 <div className="flex items-center justify-between border-b border-white/5 pb-4">
-                  <div className="flex items-center gap-2 text-emerald-500">
+                  <div className="flex items-center gap-2 text-brand-500">
                     <Zap className="h-4 w-4" />
                     <span className="text-[10px] font-black uppercase tracking-widest">Filter Matrix</span>
                   </div>
@@ -152,7 +152,7 @@ export const MatrixFilter = ({
                         >
                           <SelectTrigger className="h-10 bg-white/5 border-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest">
                             <div className="flex items-center gap-2">
-                              {field.icon && <field.icon className="h-3.5 w-3.5 text-emerald-500" />}
+                              {field.icon && <field.icon className="h-3.5 w-3.5 text-brand-500" />}
                               <SelectValue placeholder={`Select ${field.label}`} />
                             </div>
                           </SelectTrigger>
@@ -189,7 +189,7 @@ export const MatrixFilter = ({
                 </div>
 
                 <Button 
-                  className="w-full bg-emerald-500 hover:bg-emerald-600 text-black rounded-xl h-12 text-[10px] font-black uppercase tracking-widest shadow-lg shadow-emerald-500/20"
+                  className="w-full bg-brand-500 hover:bg-brand-600 text-black rounded-xl h-12 text-[10px] font-black uppercase tracking-widest shadow-lg shadow-brand-500/20"
                   onClick={() => setIsAdvancedOpen(false)}
                 >
                   Synchronize Matrix
@@ -228,7 +228,7 @@ export const MatrixFilter = ({
               <Badge 
                 key={key}
                 variant="outline"
-                className="bg-emerald-500/5 border-emerald-500/20 text-emerald-500 rounded-lg py-1 px-3 flex items-center gap-2 group transition-all hover:border-emerald-500/40"
+                className="bg-brand-500/5 border-brand-500/20 text-brand-500 rounded-lg py-1 px-3 flex items-center gap-2 group transition-all hover:border-brand-500/40"
               >
                 <span className="text-[8px] font-black uppercase tracking-widest opacity-40">{field.label}:</span>
                 <span className="text-[9px] font-black uppercase tracking-widest">{displayValue}</span>

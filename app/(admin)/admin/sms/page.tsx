@@ -477,7 +477,7 @@ export default function SmsOutboxPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-black uppercase tracking-tight text-white flex items-center gap-3">
-            <span className="h-10 w-10 rounded-xl bg-emerald-500 flex items-center justify-center">
+            <span className="h-10 w-10 rounded-xl bg-brand-500 flex items-center justify-center">
               <MessageSquare className="text-black h-5 w-5" />
             </span>
             SMS Outbox & Diagnostics
@@ -501,20 +501,20 @@ export default function SmsOutboxPage() {
 
       {/* Dynamic Statistics Display Panel */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-white/[0.01] border-white/5 backdrop-blur-md rounded-2xl overflow-hidden relative group hover:border-emerald-500/20 transition-all duration-300">
-          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-emerald-500/0 via-emerald-500/30 to-emerald-500/0" />
+        <Card className="bg-white/[0.01] border-white/5 backdrop-blur-md rounded-2xl overflow-hidden relative group hover:border-brand-500/20 transition-all duration-300">
+          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-500/0 via-brand-500/30 to-brand-500/0" />
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Successful Delivery</span>
-              <span className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                <CheckCircle2 className="text-emerald-500 h-4.5 w-4.5" />
+              <span className="h-8 w-8 rounded-lg bg-brand-500/10 flex items-center justify-center">
+                <CheckCircle2 className="text-brand-500 h-4.5 w-4.5" />
               </span>
             </div>
             <div className="mt-4 flex items-baseline gap-2">
               <span className="text-3xl font-black">{localStats?.sent ?? 0}</span>
               <span className="text-[10px] font-bold text-muted-foreground/50">SMS</span>
             </div>
-            <p className="text-[10px] font-bold text-emerald-500 mt-2 flex items-center gap-1">
+            <p className="text-[10px] font-bold text-brand-500 mt-2 flex items-center gap-1">
               <TrendingUp className="h-3 w-3" />
               {localStats?.successRate ?? 100}% delivery success rate
             </p>
@@ -569,7 +569,7 @@ export default function SmsOutboxPage() {
               </span>
             </div>
             <div className="mt-4 flex items-center gap-2">
-              <Badge className={localStats?.gatewayConfigured ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 py-1" : "bg-red-500/10 text-red-400 border-red-500/20 py-1"}>
+              <Badge className={localStats?.gatewayConfigured ? "bg-brand-500/10 text-brand-400 border-brand-500/20 py-1" : "bg-red-500/10 text-red-400 border-red-500/20 py-1"}>
                 {localStats?.gatewayConfigured ? 'Android SIM Online' : 'Simulation Only'}
               </Badge>
             </div>
@@ -617,7 +617,7 @@ export default function SmsOutboxPage() {
                         setSearch(e.target.value);
                         setPage(1);
                       }}
-                      className="pl-10 pr-4 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-emerald-500/30"
+                      className="pl-10 pr-4 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
                     />
                   </div>
                   <Select
@@ -633,7 +633,7 @@ export default function SmsOutboxPage() {
                     <SelectContent className="bg-neutral-900 border-white/5 rounded-xl">
                       <SelectItem value="ALL" className="text-xs">All Statuses</SelectItem>
                       <SelectItem value="SENT" className="text-xs text-blue-400">Sent to Gateway</SelectItem>
-                      <SelectItem value="DELIVERED" className="text-xs text-emerald-400">Delivered to Recipient</SelectItem>
+                      <SelectItem value="DELIVERED" className="text-xs text-brand-400">Delivered to Recipient</SelectItem>
                       <SelectItem value="PENDING" className="text-xs text-amber-400">Pending</SelectItem>
                       <SelectItem value="FAILED" className="text-xs text-red-400">Failed</SelectItem>
                     </SelectContent>
@@ -660,7 +660,7 @@ export default function SmsOutboxPage() {
                       <TableRow className="border-white/5 hover:bg-transparent">
                         <TableCell colSpan={7} className="h-32 text-center text-muted-foreground/50">
                           <div className="flex flex-col items-center justify-center gap-2">
-                            <Loader2 className="h-6 w-6 animate-spin text-emerald-500" />
+                            <Loader2 className="h-6 w-6 animate-spin text-brand-500" />
                             <span className="text-[10px] font-black uppercase tracking-widest">Querying Outbox...</span>
                           </div>
                         </TableCell>
@@ -703,7 +703,7 @@ export default function SmsOutboxPage() {
                               </Badge>
                             )}
                             {log.status === 'DELIVERED' && (
-                              <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest">
+                              <Badge className="bg-brand-500/10 text-brand-400 border-brand-500/20 rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest">
                                 Delivered ✅
                               </Badge>
                             )}
@@ -838,12 +838,12 @@ export default function SmsOutboxPage() {
                         >
                           {isTargetingAll ? (
                             <>
-                              <Loader2 className="h-4 w-4 animate-spin text-emerald-500" />
+                              <Loader2 className="h-4 w-4 animate-spin text-brand-500" />
                               Targeting all system students...
                             </>
                           ) : (
                             <>
-                              <Activity className="h-4 w-4 text-emerald-500" />
+                              <Activity className="h-4 w-4 text-brand-500" />
                               Target All System Students
                             </>
                           )}
@@ -867,7 +867,7 @@ export default function SmsOutboxPage() {
                               <Button
                                 type="button"
                                 variant="outline"
-                                className="border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-400 rounded-xl px-4 py-5 font-bold uppercase tracking-widest text-[9px] gap-1.5 shrink-0"
+                                className="border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-400 rounded-xl px-4 py-5 font-bold uppercase tracking-widest text-[9px] gap-1.5 shrink-0"
                               >
                                 <Users className="h-4 w-4" />
                                 Manage ({recipients.length})
@@ -876,7 +876,7 @@ export default function SmsOutboxPage() {
                             <DialogContent className="sm:max-w-[650px] max-h-[85vh] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden rounded-[2rem]">
                               <DialogHeader className="p-8 pb-4 border-b border-white/5">
                                 <DialogTitle className="text-2xl font-black uppercase tracking-tight text-white flex items-center gap-2">
-                                  <Users className="h-6 w-6 text-emerald-500" />
+                                  <Users className="h-6 w-6 text-brand-500" />
                                   Configure Broadcast Recipients
                                 </DialogTitle>
                                 <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
@@ -924,7 +924,7 @@ export default function SmsOutboxPage() {
                                 <Button
                                   type="button"
                                   onClick={() => setIsRecipientsModalOpen(false)}
-                                  className="bg-emerald-500 hover:bg-emerald-400 text-black rounded-xl font-black px-6 py-2 uppercase tracking-widest text-[10px]"
+                                  className="bg-brand-500 hover:bg-brand-400 text-black rounded-xl font-black px-6 py-2 uppercase tracking-widest text-[10px]"
                                 >
                                   Apply Changes
                                 </Button>
@@ -951,7 +951,7 @@ export default function SmsOutboxPage() {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         rows={5}
-                        className="bg-white/[0.02] border-white/5 rounded-xl text-xs focus:border-emerald-500/30"
+                        className="bg-white/[0.02] border-white/5 rounded-xl text-xs focus:border-brand-500/30"
                       />
                       <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-wider">
                         Standard Bangla/Unicode characters will consume character allocations differently than Latin characters.
@@ -962,7 +962,7 @@ export default function SmsOutboxPage() {
                     <Button
                       type="submit"
                       disabled={isSending}
-                      className="w-full bg-emerald-500 hover:bg-emerald-400 text-black rounded-xl font-bold py-6 uppercase tracking-widest text-[10px] shadow-lg shadow-emerald-500/10"
+                      className="w-full bg-brand-500 hover:bg-brand-400 text-black rounded-xl font-bold py-6 uppercase tracking-widest text-[10px] shadow-lg shadow-brand-500/10"
                     >
                       {isSending ? (
                         <>
@@ -984,9 +984,9 @@ export default function SmsOutboxPage() {
             {/* Quick tips panel */}
             <div className="space-y-6">
               <Card className="bg-white/[0.01] border-white/5 backdrop-blur-md rounded-2xl relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-[2px] bg-emerald-500/30" />
+                <div className="absolute top-0 left-0 w-full h-[2px] bg-brand-500/30" />
                 <CardHeader>
-                  <CardTitle className="text-sm font-black uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                  <CardTitle className="text-sm font-black uppercase tracking-wider text-brand-400 flex items-center gap-2">
                     <Smartphone className="h-4.5 w-4.5" />
                     SIM Carrier Best Practices
                   </CardTitle>
@@ -1020,7 +1020,7 @@ export default function SmsOutboxPage() {
                 {/* Connection details */}
                 <div className="space-y-4">
                   <h3 className="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <Server className="h-4 w-4 text-emerald-400" />
+                    <Server className="h-4 w-4 text-brand-400" />
                     Infrastructure Mapping
                   </h3>
                   <div className="bg-white/[0.02] border border-white/5 p-4 rounded-xl space-y-3 font-mono text-xs">
@@ -1034,7 +1034,7 @@ export default function SmsOutboxPage() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground/50">Cloud Sync Status:</span>
-                      <span className={localStats?.gatewayConfigured ? "text-emerald-400 font-bold" : "text-amber-400 font-bold"}>
+                      <span className={localStats?.gatewayConfigured ? "text-brand-400 font-bold" : "text-amber-400 font-bold"}>
                         {localStats?.gatewayConfigured ? 'CONNECTED' : 'STANDBY'}
                       </span>
                     </div>
@@ -1044,7 +1044,7 @@ export default function SmsOutboxPage() {
                 {/* Setup documentation & dynamic credentials updates */}
                 <div className="space-y-4">
                   <h3 className="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                    <Key className="h-4 w-4 text-emerald-400" />
+                    <Key className="h-4 w-4 text-brand-400" />
                     SMS Gateway Credentials
                   </h3>
                   <div className="bg-white/[0.02] border border-white/5 p-4 rounded-xl space-y-4">
@@ -1056,7 +1056,7 @@ export default function SmsOutboxPage() {
                           placeholder="your_username"
                           value={smsGateUsername}
                           onChange={(e) => setSmsGateUsername(e.target.value)}
-                          className="pl-9 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-emerald-500/30"
+                          className="pl-9 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
                         />
                       </div>
                     </div>
@@ -1069,7 +1069,7 @@ export default function SmsOutboxPage() {
                           placeholder="your_password"
                           value={smsGatePassword}
                           onChange={(e) => setSmsGatePassword(e.target.value)}
-                          className="pl-9 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-emerald-500/30"
+                          className="pl-9 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
                         />
                       </div>
                     </div>
@@ -1081,14 +1081,14 @@ export default function SmsOutboxPage() {
                           placeholder="specific_device_id"
                           value={smsGateDeviceId}
                           onChange={(e) => setSmsGateDeviceId(e.target.value)}
-                          className="pl-9 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-emerald-500/30"
+                          className="pl-9 bg-white/[0.02] border-white/5 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
                         />
                       </div>
                     </div>
                     <Button
                       onClick={handleSaveCredentials}
                       disabled={isSavingCredentials}
-                      className="w-full bg-emerald-500 hover:bg-emerald-400 text-black rounded-xl font-black py-4 uppercase tracking-widest text-[9px] h-9 gap-1.5 transition-all duration-300"
+                      className="w-full bg-brand-500 hover:bg-brand-400 text-black rounded-xl font-black py-4 uppercase tracking-widest text-[9px] h-9 gap-1.5 transition-all duration-300"
                     >
                       {isSavingCredentials ? (
                         <>
@@ -1109,7 +1109,7 @@ export default function SmsOutboxPage() {
               {/* Real-time Delivery Reports (Webhook Setup) */}
               <div className="border-t border-white/5 pt-6 space-y-4">
                 <h3 className="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-emerald-400" />
+                  <Activity className="h-4 w-4 text-brand-400" />
                   Real-time Delivery Reports (Webhook Setup)
                 </h3>
                 <div className="bg-white/[0.01] border border-white/5 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -1118,13 +1118,13 @@ export default function SmsOutboxPage() {
                       Auto-Configure Phone status tracking
                     </p>
                     <p className="text-xs text-muted-foreground/80 leading-relaxed">
-                      Instead of typing URLs by hand in your phone, click register below to automatically link your SMS Gateway account with this server. When your phone goes online and sends a text, it will instantly report <span className="text-emerald-400 font-bold">Delivered ✅</span> back to your Outbox.
+                      Instead of typing URLs by hand in your phone, click register below to automatically link your SMS Gateway account with this server. When your phone goes online and sends a text, it will instantly report <span className="text-brand-400 font-bold">Delivered ✅</span> back to your Outbox.
                     </p>
                   </div>
                   <Button
                     onClick={handleRegisterWebhook}
                     disabled={isRegisteringWebhook || !localStats?.gatewayConfigured}
-                    className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 border border-emerald-500/20 rounded-xl px-6 py-5 font-black uppercase tracking-widest text-[10px] w-full md:w-auto h-fit shrink-0 gap-2 transition-all duration-300"
+                    className="bg-brand-500/10 hover:bg-brand-500/20 text-brand-400 hover:text-brand-300 border border-brand-500/20 rounded-xl px-6 py-5 font-black uppercase tracking-widest text-[10px] w-full md:w-auto h-fit shrink-0 gap-2 transition-all duration-300"
                   >
                     {isRegisteringWebhook ? (
                       <>

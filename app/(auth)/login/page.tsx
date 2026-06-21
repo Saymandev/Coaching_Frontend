@@ -57,11 +57,11 @@ function LoginForm() {
   return (
     <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] overflow-hidden">
       <CardHeader className="space-y-4 pb-8">
-        <div className="flex items-center gap-2 text-emerald-500">
+        <div className="flex items-center gap-2 text-brand-500">
            <KeyRound className="h-4 w-4" />
            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Access Protocol: Verify</span>
         </div>
-        <CardTitle className="text-4xl">Gains <span className="text-emerald-500">Access</span></CardTitle>
+        <CardTitle className="text-4xl">Gains <span className="text-brand-500">Access</span></CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
            Enter your institutional credentials to initialize the academy session.
         </CardDescription>
@@ -89,7 +89,7 @@ function LoginForm() {
                 <FormItem>
                   <div className="flex justify-between items-center">
                     <FormLabel>Security Phrase</FormLabel>
-                    <Link href="/forgot-password" className="text-[9px] font-black uppercase text-emerald-500 hover:text-emerald-400 underline underline-offset-4 tracking-widest">
+                    <Link href="/forgot-password" className="text-[9px] font-black uppercase text-brand-500 hover:text-brand-400 underline underline-offset-4 tracking-widest">
                       Recovery Protocol?
                     </Link>
                   </div>
@@ -104,14 +104,14 @@ function LoginForm() {
             <Button 
               type="submit" 
               disabled={isLoggingIn}
-              className="w-full h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20"
+              className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
             >
               {isLoggingIn ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Execute Sequence'}
             </Button>
 
             <p className="text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               New identity enrollment? 
-              <Link href="/register" className="ml-2 text-emerald-500 hover:text-emerald-400 underline underline-offset-4 font-black">
+              <Link href="/register" className="ml-2 text-brand-500 hover:text-brand-400 underline underline-offset-4 font-black">
                 Enroll Academy
               </Link>
             </p>
@@ -127,7 +127,7 @@ export default function LoginPage() {
     <Suspense fallback={
       <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] overflow-hidden animate-pulse">
         <div className="h-[400px] flex items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+          <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
         </div>
       </Card>
     }>

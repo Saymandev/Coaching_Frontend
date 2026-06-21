@@ -138,7 +138,7 @@ export default function SupportLinkPage() {
                   <span className="text-[9px] font-black uppercase tracking-widest text-amber-500">System Integrity</span>
                   <div className="flex items-center justify-between border-b border-white/5 pb-3">
                      <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">Support Latency</span>
-                     <span className="text-[10px] font-black text-emerald-500 tracking-tighter">&lt; 15 Min</span>
+                     <span className="text-[10px] font-black text-brand-500 tracking-tighter">&lt; 15 Min</span>
                   </div>
                   <div className="flex items-center justify-between">
                      <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">Global Status</span>
@@ -164,7 +164,7 @@ function SupportChannelCard({ title, value, icon: Icon, label, color, onClick }:
        <div className={cn(
          "h-12 w-12 rounded-2xl flex items-center justify-center border transition-all",
          color === 'amber' && "bg-amber-500/10 border-amber-500/20 text-amber-500",
-         color === 'emerald' && "bg-emerald-500/10 border-emerald-500/20 text-emerald-500",
+         color === 'emerald' && "bg-brand-500/10 border-brand-500/20 text-brand-500",
          color === 'blue' && "bg-blue-500/10 border-blue-500/20 text-blue-500",
          color === 'purple' && "bg-purple-500/10 border-purple-500/20 text-purple-500",
        )}>

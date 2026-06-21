@@ -23,7 +23,7 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
   const stats = [
     { label: 'Intelligence Level', value: profile?.level || 1, icon: Cpu, color: 'text-blue-500', bg: 'bg-blue-500/10' },
     { label: 'Cognitive XP', value: profile?.xp || 0, icon: Zap, color: 'text-amber-500', bg: 'bg-amber-500/10' },
-    { label: 'Academy Rank', value: `#${profile?.globalRank || 'N/A'}`, icon: Trophy, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
+    { label: 'Academy Rank', value: `#${profile?.globalRank || 'N/A'}`, icon: Trophy, color: 'text-brand-500', bg: 'bg-brand-500/10' },
     { label: 'Badges earned', value: profile?.badges?.length || 0, icon: Award, color: 'text-purple-500', bg: 'bg-purple-500/10' },
   ];
 
@@ -36,27 +36,27 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
   return (
     <div className="relative group overflow-hidden rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-6 md:p-8 lg:p-12 shadow-2xl">
       {/* Abstract Background Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
       <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-12">
         <div className="space-y-6 flex-1">
           <div className="flex items-center gap-3">
-             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-500">
                 <Terminal className="h-3 w-3" />
                 <span className="text-[10px] font-black uppercase tracking-[0.4em]">Nexus Profile Authenticated</span>
              </div>
              <motion.div 
                animate={{ scale: [1, 1.2, 1] }} 
                transition={{ repeat: Infinity, duration: 2 }}
-               className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" 
+               className="h-2 w-2 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" 
              />
           </div>
 
           <div className="space-y-2">
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-none">
               Welcome Back, <br />
-              <span className="text-emerald-500 leading-normal">{user?.fullName.split(' ')[0]}</span>
+              <span className="text-brand-500 leading-normal">{user?.fullName.split(' ')[0]}</span>
             </h1>
             <p className="text-muted-foreground/60 text-xs lg:text-sm font-bold uppercase tracking-[0.2em] max-w-xl italic">
                Your cognitive trajectory is currently optimized for <span className="text-white">Strategic Evolution</span>. All academic matrix signals are nominal.
@@ -80,11 +80,11 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
 
         {/* Visual Rank Badge */}
         <div className="relative flex-shrink-0 lg:w-48 lg:h-48 flex items-center justify-center">
-            <div className="absolute inset-0 bg-emerald-500/10 blur-3xl rounded-full animate-pulse" />
-            <div className="relative w-32 h-32 rounded-[2.5rem] bg-gradient-to-br from-emerald-500/20 to-blue-500/20 border border-white/10 flex flex-col items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform duration-500">
-               <Rocket className="h-8 w-8 text-emerald-500 mb-2" />
+            <div className="absolute inset-0 bg-brand-500/10 blur-3xl rounded-full animate-pulse" />
+            <div className="relative w-32 h-32 rounded-[2.5rem] bg-gradient-to-br from-brand-500/20 to-blue-500/20 border border-white/10 flex flex-col items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform duration-500">
+               <Rocket className="h-8 w-8 text-brand-500 mb-2" />
                <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Status</span>
-               <span className="text-sm font-black uppercase tracking-tighter text-emerald-400">Advanced</span>
+               <span className="text-sm font-black uppercase tracking-tighter text-brand-400">Advanced</span>
             </div>
         </div>
       </div>

@@ -30,8 +30,8 @@ export default function BatchControlCenter() {
       desc: 'Monitor learner population and activity', 
       icon: Users, 
       href: `/teacher/batches/${id}/students`,
-      color: 'text-emerald-500',
-      bg: 'bg-emerald-500/10'
+      color: 'text-brand-500',
+      bg: 'bg-brand-500/10'
     },
     { 
       label: 'Exam Synthesis', 
@@ -62,8 +62,8 @@ export default function BatchControlCenter() {
       desc: 'High-fidelity performance evaluations', 
       icon: BarChart3, 
       href: `/teacher/batches/${id}/analytics`,
-      color: 'text-emerald-500',
-      bg: 'bg-emerald-500/10'
+      color: 'text-brand-500',
+      bg: 'bg-brand-500/10'
     }
   ];
 
@@ -82,12 +82,12 @@ export default function BatchControlCenter() {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Header HUD */}
       <div className="space-y-4">
-        <div className="flex items-center gap-2 text-emerald-500">
+        <div className="flex items-center gap-2 text-brand-500">
            <Zap className="h-4 w-4" />
            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Command Room: Sector Oversight</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-          Batch <br/> <span className="text-emerald-500 not-italic">{batch?.name || 'Institutional Sector'}</span>
+          Batch <br/> <span className="text-brand-500 not-italic">{batch?.name || 'Institutional Sector'}</span>
         </h1>
         <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
           Sector Control <ChevronRight className="h-3 w-3" /> {batch?.course?.title || 'Advanced Curriculum'}
@@ -117,14 +117,14 @@ export default function BatchControlCenter() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {commandNodes.map((node, i) => (
           <Link key={i} href={node.href}>
-            <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 h-full hover:border-emerald-500/30 group transition-all duration-500 flex flex-col justify-between overflow-hidden relative">
+            <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 h-full hover:border-brand-500/30 group transition-all duration-500 flex flex-col justify-between overflow-hidden relative">
                <div className="absolute top-0 right-0 p-12 -m-8 bg-white/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-all duration-700" />
                <div className="relative z-10 space-y-6">
                   <div className={`h-16 w-16 rounded-2xl ${node.bg} flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform duration-500`}>
                      <node.icon className={`h-8 w-8 ${node.color}`} />
                   </div>
                   <div className="space-y-2">
-                     <h3 className="text-xl font-black uppercase italic tracking-tighter leading-tight group-hover:text-emerald-500 transition-colors">
+                     <h3 className="text-xl font-black uppercase italic tracking-tighter leading-tight group-hover:text-brand-500 transition-colors">
                         {node.label}
                      </h3>
                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">
@@ -132,7 +132,7 @@ export default function BatchControlCenter() {
                      </p>
                   </div>
                </div>
-               <div className="relative z-10 pt-8 flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-emerald-500 opacity-0 group-hover:opacity-100 transition-all">
+               <div className="relative z-10 pt-8 flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-brand-500 opacity-0 group-hover:opacity-100 transition-all">
                   Initialize Protocol <ArrowUpRight className="h-3 w-3" />
                </div>
             </Card>
@@ -141,7 +141,7 @@ export default function BatchControlCenter() {
 
         {/* Course Syllabus node */}
         <Link href={`/teacher/courses/${batch?.course?._id}`}>
-          <Card className="bg-emerald-500 border-none rounded-[2.5rem] p-8 h-full hover:bg-emerald-600 group transition-all duration-500 flex flex-col justify-between text-black">
+          <Card className="bg-brand-500 border-none rounded-[2.5rem] p-8 h-full hover:bg-brand-600 group transition-all duration-500 flex flex-col justify-between text-black">
              <div className="space-y-6">
                 <div className="h-16 w-16 rounded-2xl bg-black/10 flex items-center justify-center border border-black/5">
                    <BookOpen className="h-8 w-8 text-black" />

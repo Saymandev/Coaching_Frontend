@@ -56,12 +56,12 @@ export default function BatchStudentsPage() {
       {/* Header HUD */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <Users className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Roster: Batch Population</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Personnel <br/> <span className="text-emerald-500 not-italic">Matrix Roster</span>
+            Personnel <br/> <span className="text-brand-500 not-italic">Matrix Roster</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Academic Population <ChevronRight className="h-3 w-3" /> Batch ID: {id?.toString().substring(0, 8)}...
@@ -69,12 +69,12 @@ export default function BatchStudentsPage() {
         </div>
 
         <div className="relative group w-full md:w-[350px]">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
           <input 
             placeholder="PROBE PERSONNEL IDENTITY..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+            className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
           />
         </div>
       </div>
@@ -92,18 +92,18 @@ export default function BatchStudentsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredStudents.map((student: any) => (
-            <Card key={student._id} className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] overflow-hidden group hover:border-emerald-500/30 transition-all duration-500 p-8 space-y-6 relative">
+            <Card key={student._id} className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] overflow-hidden group hover:border-brand-500/30 transition-all duration-500 p-8 space-y-6 relative">
                <div className="flex justify-between items-start">
                   <div className="flex items-center gap-4">
-                     <Avatar className="h-16 w-16 border-2 border-white/10 group-hover:border-emerald-500/40 transition-all duration-500">
+                     <Avatar className="h-16 w-16 border-2 border-white/10 group-hover:border-brand-500/40 transition-all duration-500">
                         <AvatarImage src={student.user?.avatarUrl} />
                         <AvatarFallback className="bg-white/5 text-xl font-black text-white/40">
                           {(student.fullName || student.user?.fullName || '?')[0]}
                         </AvatarFallback>
                      </Avatar>
                      <div className="space-y-1">
-                        <Badge className="bg-emerald-500/10 text-emerald-500 text-[8px] font-black uppercase px-2 py-0 h-4 border-none italic">Active Student</Badge>
-                        <h3 className="text-lg font-black uppercase italic tracking-tighter leading-none group-hover:text-emerald-500 transition-colors">
+                        <Badge className="bg-brand-500/10 text-brand-500 text-[8px] font-black uppercase px-2 py-0 h-4 border-none italic">Active Student</Badge>
+                        <h3 className="text-lg font-black uppercase italic tracking-tighter leading-none group-hover:text-brand-500 transition-colors">
                            {student.fullName || student.user?.fullName || 'Personnel Node'}
                         </h3>
                         <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest truncate max-w-[150px]">
@@ -132,19 +132,19 @@ export default function BatchStudentsPage() {
                   <div className="space-y-1">
                      <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Contact Signal</span>
                      <div className="flex items-center gap-2 text-[10px] font-bold text-white/80">
-                        <Phone className="h-3 w-3 text-emerald-500" />
+                        <Phone className="h-3 w-3 text-brand-500" />
                         {student.user?.phoneNumber || 'N/A'}
                      </div>
                   </div>
                   <div className="space-y-1">
                      <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Enrolled Status</span>
-                     <div className="flex items-center gap-2 text-[10px] font-bold text-emerald-500 italic">
+                     <div className="flex items-center gap-2 text-[10px] font-bold text-brand-500 italic">
                         <ShieldCheck className="h-3 w-3" /> VERIFIED
                      </div>
                   </div>
                </div>
 
-               <Button className="w-full h-12 rounded-xl bg-white/[0.03] hover:bg-emerald-500 hover:text-black border border-white/10 text-[9px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
+               <Button className="w-full h-12 rounded-xl bg-white/[0.03] hover:bg-brand-500 hover:text-black border border-white/10 text-[9px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
                   Personnel Intel <ArrowUpRight className="h-3 w-3" />
                </Button>
             </Card>

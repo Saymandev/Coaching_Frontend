@@ -117,12 +117,12 @@ export default function AssignmentsPage() {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Sector: Evaluations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Assignment <br/> <span className="text-emerald-500 not-italic">Hub</span>
+            Assignment <br/> <span className="text-brand-500 not-italic">Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Evaluation Hub <ChevronRight className="h-3 w-3" /> Task Index
@@ -134,7 +134,7 @@ export default function AssignmentsPage() {
             setSelectedAssignment(null);
             setIsModalOpen(true);
           }}
-          className="h-16 px-10 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-emerald-500/20 gap-4"
+          className="h-16 px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-brand-500/20 gap-4"
         >
           <Plus className="h-5 w-5" /> Deploy Protocol
         </Button>

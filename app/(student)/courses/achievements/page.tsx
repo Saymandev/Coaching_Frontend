@@ -42,40 +42,40 @@ export default function AchievementsPage() {
       {/* Prime Prestige Header */}
       <section className="relative p-10 lg:p-14 rounded-[4rem] bg-[#030303] border border-white/5 overflow-hidden shadow-2xl group">
          <div className="absolute inset-0 pointer-events-none opacity-20">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500 rounded-full blur-[140px] translate-x-1/4 -translate-y-1/4" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500 rounded-full blur-[140px] translate-x-1/4 -translate-y-1/4" />
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-600 rounded-full blur-[120px] -translate-x-1/4 translate-y-1/4" />
          </div>
 
          <div className="relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             <div className="relative">
-               <div className="h-44 w-44 rounded-[3.5rem] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center p-3">
-                  <div className="h-full w-full rounded-[3.1rem] bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-[0_0_60px_rgba(16,185,129,0.3)]">
+               <div className="h-44 w-44 rounded-[3.5rem] bg-brand-500/10 border border-brand-500/20 flex items-center justify-center p-3">
+                  <div className="h-full w-full rounded-[3.1rem] bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-[0_0_60px_rgba(16,185,129,0.3)]">
                      <span className="text-6xl font-black text-black italic tracking-tighter">
                         {level}
                      </span>
                   </div>
                </div>
-               <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-black border border-emerald-500/30 px-6 py-2 rounded-full flex items-center gap-3 shadow-2xl ring-1 ring-emerald-500/20">
-                  <Crown className="h-4 w-4 text-emerald-400" />
-                  <span className="text-[11px] font-black uppercase tracking-[0.3em] text-emerald-400">{syndicate?.tier || 'Novice'}</span>
+               <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-black border border-brand-500/30 px-6 py-2 rounded-full flex items-center gap-3 shadow-2xl ring-1 ring-brand-500/20">
+                  <Crown className="h-4 w-4 text-brand-400" />
+                  <span className="text-[11px] font-black uppercase tracking-[0.3em] text-brand-400">{syndicate?.tier || 'Novice'}</span>
                </div>
             </div>
 
             <div className="flex-1 space-y-8 text-center lg:text-left">
                <div className="space-y-2">
                   <div className="flex items-center justify-center lg:justify-start gap-3">
-                     <div className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-                     <span className="text-[10px] font-black uppercase tracking-[0.6em] text-emerald-500/60 italic">Profile Sync: Elite Status</span>
+                     <div className="h-2 w-2 rounded-full bg-brand-500 animate-ping" />
+                     <span className="text-[10px] font-black uppercase tracking-[0.6em] text-brand-500/60 italic">Profile Sync: Elite Status</span>
                   </div>
                   <h1 className="text-6xl lg:text-8xl font-black uppercase italic tracking-tighter text-white leading-[0.85]">
-                    Prestige <br/><span className="bg-gradient-to-r from-emerald-400 to-blue-500 bg-clip-text text-transparent">Vault</span>
+                    Prestige <br/><span className="bg-gradient-to-r from-brand-400 to-blue-500 bg-clip-text text-transparent">Vault</span>
                   </h1>
                </div>
 
                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-4">
                   <div className="space-y-1">
                      <span className="text-[10px] font-black uppercase tracking-widest text-white/20">Cognitive XP</span>
-                     <p className="text-3xl font-black italic tracking-tighter text-emerald-400">{xp} <span className="text-[10px] font-black uppercase">pts</span></p>
+                     <p className="text-3xl font-black italic tracking-tighter text-brand-400">{xp} <span className="text-[10px] font-black uppercase">pts</span></p>
                   </div>
                   <div className="space-y-1">
                      <span className="text-[10px] font-black uppercase tracking-widest text-white/20">Global Rank</span>

@@ -67,18 +67,18 @@ export default function ReportsPage() {
 
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-emerald-500/20 transition-all shadow-xl">
-            <div className="absolute top-0 right-0 p-8 -m-4 bg-emerald-500/5 blur-2xl rounded-full" />
+         <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 space-y-4 relative overflow-hidden group hover:border-brand-500/20 transition-all shadow-xl">
+            <div className="absolute top-0 right-0 p-8 -m-4 bg-brand-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
-               <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                  <Activity className="h-6 w-6 text-emerald-500" />
+               <div className="h-12 w-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+                  <Activity className="h-6 w-6 text-brand-500" />
                </div>
-               <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">VITAL</Badge>
+               <Badge className="bg-brand-500/10 text-brand-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">VITAL</Badge>
             </div>
             <div className="space-y-1 relative z-10">
                <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Attendance Status</span>
                <p className="text-3xl font-black italic text-white flex items-baseline gap-2">
-                  {summary?.percentage || 0}<span className="text-xs font-bold text-emerald-500">%</span>
+                  {summary?.percentage || 0}<span className="text-xs font-bold text-brand-500">%</span>
                </p>
             </div>
          </div>
@@ -166,7 +166,7 @@ export default function ReportsPage() {
          <div className="lg:col-span-4 p-10 lg:p-12 rounded-[3.5rem] bg-[#050505] border border-white/5 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
             <div className="relative z-10 w-full space-y-8">
                <div className="space-y-1">
-                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Engagement <span className="text-emerald-500">Pulse</span></h2>
+                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white">Engagement <span className="text-brand-500">Pulse</span></h2>
                   <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Present vs Absent Logic</p>
                </div>
 
@@ -182,13 +182,13 @@ export default function ReportsPage() {
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
                      <span className="text-3xl font-black text-white italic leading-none">{summary?.percentage || 100}%</span>
-                     <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500 mt-1">OPERATIONAL</span>
+                     <span className="text-[8px] font-black uppercase tracking-widest text-brand-500 mt-1">OPERATIONAL</span>
                   </div>
                </div>
 
                <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
-                     <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500/60">Sessions Present</span>
+                     <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/60">Sessions Present</span>
                      <p className="text-xl font-black text-white">{summary?.present || 0}</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
@@ -234,7 +234,7 @@ export default function ReportsPage() {
                        <td className="p-6">
                           <Badge className={cn(
                              "border-none text-[8px] font-black uppercase tracking-widest px-3 py-1",
-                             result.isPassed ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                             result.isPassed ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"
                           )}>
                              {result.isPassed ? 'OPTIMAL' : 'BELOW THRESHOLD'}
                           </Badge>

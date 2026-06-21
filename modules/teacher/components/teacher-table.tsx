@@ -45,11 +45,11 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
         <Table className="min-w-[600px] md:min-w-full">
           <TableHeader className="bg-black/40">
             <TableRow className="border-white/5 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Educator</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden sm:table-cell">Protocol</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden md:table-cell">Specialization</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden xs:table-cell">Status</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 text-right">Actions</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Educator</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Protocol</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Specialization</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden xs:table-cell">Status</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -108,7 +108,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
                   <TableCell className="hidden md:table-cell py-4 md:py-5">
                     <div className="flex gap-1 flex-wrap">
                        {teacher.specialization?.slice(0, 2).map((spec, i) => (
-                         <Badge key={i} variant="outline" className="text-[8px] uppercase tracking-wider border-emerald-500/20 text-emerald-500 bg-emerald-500/10 px-1 py-0">
+                         <Badge key={i} variant="outline" className="text-[8px] uppercase tracking-wider border-brand-500/20 text-brand-500 bg-brand-500/10 px-1 py-0">
                            {spec}
                          </Badge>
                        ))}
@@ -129,7 +129,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="bg-black border-white/10 rounded-xl w-40">
                           <DropdownMenuItem onClick={() => onEdit(teacher)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
-                            <Edit2 className="h-4 w-4 text-emerald-500" /> Edit Access
+                            <Edit2 className="h-4 w-4 text-brand-500" /> Edit Access
                           </DropdownMenuItem>
                           
                           {onToggleChat && (
@@ -138,7 +138,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
                               className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest"
                             >
                               {teacher.user?.isChatRestricted ? (
-                                <><MessageSquare className="h-4 w-4 text-emerald-500" /> Unmute</>
+                                <><MessageSquare className="h-4 w-4 text-brand-500" /> Unmute</>
                               ) : (
                                 <><MessageSquareOff className="h-4 w-4 text-amber-500" /> Mute</>
                               )}

@@ -153,7 +153,7 @@ export default function AccountantPaymentsPage() {
         {[
           { label: 'Total Revenue', value: stats?.totalRevenue, icon: TrendingUp, color: 'text-blue-500' },
           { label: 'Pending', value: stats?.pendingCount, icon: AlertCircle, color: 'text-amber-500' },
-          { label: 'Completed', value: stats?.completedCount, icon: CheckCircle2, color: 'text-emerald-500' },
+          { label: 'Completed', value: stats?.completedCount, icon: CheckCircle2, color: 'text-brand-500' },
           { label: 'Unique Payers', value: stats?.uniqueStudents, icon: Users, color: 'text-purple-500' },
         ].map((stat, i) => (
           <Card key={i} className="bg-white/[0.02] border-white/5 p-4 md:p-6 rounded-xl md:rounded-2xl relative overflow-hidden group">

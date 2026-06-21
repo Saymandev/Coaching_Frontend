@@ -60,14 +60,14 @@ export function TeacherSidebar() {
         {/* Logo Section */}
         <div className="flex items-center justify-between px-2 mb-10 h-12">
           <div className="flex items-center gap-4">
-            <div className="h-10 w-10 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+            <div className="h-10 w-10 bg-brand-500 rounded-2xl flex items-center justify-center shadow-lg shadow-brand-500/20 shrink-0">
                <Briefcase className="text-black h-5 w-5" />
             </div>
             <div className={cn(
               "flex flex-col transition-all duration-300",
               !isSidebarOpen && "opacity-0 invisible translate-x-[-10px]"
             )}>
-              <span className="text-sm font-black uppercase italic tracking-tighter leading-none">Mentor <span className="text-emerald-500">Node</span></span>
+              <span className="text-sm font-black uppercase italic tracking-tighter leading-none">Mentor <span className="text-brand-500">Node</span></span>
               <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-[0.3em] mt-1">Institutional Expert</span>
             </div>
           </div>
@@ -101,12 +101,12 @@ export function TeacherSidebar() {
                 className={cn(
                   "flex items-center gap-4 px-3 py-3 rounded-2xl transition-all duration-300 group/item relative",
                   isActive 
-                    ? "bg-emerald-500/10 text-emerald-500" 
+                    ? "bg-brand-500/10 text-brand-500" 
                     : "text-muted-foreground hover:bg-white/[0.03] hover:text-white"
                 )}
               >
                 {isActive && (
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-emerald-500 rounded-full" />
+                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-brand-500 rounded-full" />
                 )}
                 <item.icon className={cn(
                   "h-5 w-5 shrink-0 transition-transform duration-300 group-hover/item:scale-110",

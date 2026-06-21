@@ -61,7 +61,7 @@ export function DefaultersModal({ open, onOpenChange, defaulters, isLoading }: D
                   <TableRow>
                     <TableCell colSpan={3} className="h-40 text-center">
                       <div className="flex flex-col items-center justify-center space-y-3 opacity-50">
-                        <CheckCircle2 className="h-8 w-8 text-emerald-500" />
+                        <CheckCircle2 className="h-8 w-8 text-brand-500" />
                         <span className="text-xs font-black uppercase tracking-widest text-muted-foreground">Zero Defaulters Detected</span>
                       </div>
                     </TableCell>

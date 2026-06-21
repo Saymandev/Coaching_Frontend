@@ -154,10 +154,10 @@ export default function BatchExamsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-emerald-500/30 transition-all duration-500">
+         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
-               <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                  <Trophy className="h-6 w-6 text-emerald-500" />
+               <div className="h-12 w-12 rounded-2xl bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
+                  <Trophy className="h-6 w-6 text-brand-500" />
                </div>
             </div>
             <div className="space-y-1">

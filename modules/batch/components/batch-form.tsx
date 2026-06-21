@@ -92,7 +92,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
       <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
         <DialogHeader className="p-6 md:p-8 pb-4">
           <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-emerald-500">Cohort</span>
+            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-brand-500">Cohort</span>
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
@@ -111,7 +111,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                   <FormItem>
                     <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Cohort Designation</FormLabel>
                     <FormControl>
-                      <Input placeholder="E.g., Quantum Batch 01..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold" />
+                      <Input placeholder="E.g., Quantum Batch 01..." {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                     </FormControl>
                     <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                   </FormItem>
@@ -127,7 +127,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Curriculum Hub</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold">
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
                             <SelectValue placeholder={isCoursesLoading ? "SCANNING..." : "SELECT FRAMEWORK..."} />
                           </SelectTrigger>
                         </FormControl>
@@ -152,7 +152,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Instructor Matrix</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold">
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
                             <SelectValue placeholder={isTeachersLoading ? "SCANNING..." : "SELECT PERSONNEL..."} />
                           </SelectTrigger>
                         </FormControl>
@@ -182,7 +182,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                           type="number" 
                           {...field} 
                           onChange={(e) => field.onChange(Number(e.target.value))} 
-                          className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 text-[10px] font-bold"
+                          className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold"
                         />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
@@ -198,7 +198,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Cohort Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold">
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
                             <SelectValue placeholder="Status..." />
                           </SelectTrigger>
                         </FormControl>
@@ -224,7 +224,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                       <FormItem>
                         <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Operational Days</FormLabel>
                         <FormControl>
-                          <Input placeholder="Mon, Wed, Fri" {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold" />
+                          <Input placeholder="Mon, Wed, Fri" {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                         </FormControl>
                         <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                       </FormItem>
@@ -239,7 +239,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                       <FormItem>
                         <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Time Index</FormLabel>
                         <FormControl>
-                          <Input placeholder="10:00 AM" {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-emerald-500/50 uppercase text-[10px] font-bold" />
+                          <Input placeholder="10:00 AM" {...field} className="bg-white/5 border-white/10 rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                         </FormControl>
                         <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                       </FormItem>
@@ -263,7 +263,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                           type="checkbox" 
                           checked={field.value} 
                           onChange={(e) => field.onChange(e.target.checked)}
-                          className="w-5 h-5 accent-emerald-500 rounded border-white/10 bg-black cursor-pointer"
+                          className="w-5 h-5 accent-brand-500 rounded border-white/10 bg-black cursor-pointer"
                         />
                       </FormControl>
                     </FormItem>
@@ -284,7 +284,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                           type="checkbox" 
                           checked={field.value} 
                           onChange={(e) => field.onChange(e.target.checked)}
-                          className="w-5 h-5 accent-emerald-500 rounded border-white/10 bg-black cursor-pointer"
+                          className="w-5 h-5 accent-brand-500 rounded border-white/10 bg-black cursor-pointer"
                         />
                       </FormControl>
                     </FormItem>
@@ -296,7 +296,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                  <Button 
                    type="submit" 
                    disabled={isLoading || isCoursesLoading || isTeachersLoading}
-                   className="h-12 md:h-14 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20 w-full md:w-auto"
+                   className="h-12 md:h-14 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto"
                  >
                    {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Matrix' : 'Synthesize')}
                  </Button>

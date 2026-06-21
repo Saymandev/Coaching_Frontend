@@ -53,8 +53,8 @@ export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveCl
       <DialogContent className="sm:max-w-4xl border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter flex items-center gap-3">
-             <Activity className="h-6 w-6 text-emerald-500" />
-             Academy <span className="text-emerald-500">Theater Attendance</span>
+             <Activity className="h-6 w-6 text-brand-500" />
+             Academy <span className="text-brand-500">Theater Attendance</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
              Analyzing residency minutes and engagement metrics for this specific broadcast session.
@@ -64,7 +64,7 @@ export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveCl
         <div className="px-8 pb-8 max-h-[70vh] overflow-y-auto no-scrollbar">
            {isLoading ? (
              <div className="h-64 flex items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-emerald-500/20" />
+                <Loader2 className="h-8 w-8 animate-spin text-brand-500/20" />
              </div>
            ) : attendance.length === 0 ? (
              <div className="h-64 flex flex-col items-center justify-center text-muted-foreground/40 gap-4">
@@ -92,7 +92,7 @@ export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveCl
                       </TableCell>
                       <TableCell className="text-center">
                          {record.status === 'present' ? (
-                           <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20">
+                           <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20">
                               <UserCheck className="mr-1 h-3 w-3" /> PRESENT
                            </Badge>
                          ) : (

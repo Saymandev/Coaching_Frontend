@@ -115,12 +115,12 @@ export default function BatchAttendancePage() {
       {/* Header HUD */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <Clock className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Log: Participation Matrix</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Attendance <br/> <span className="text-emerald-500 not-italic">Sync Terminal</span>
+            Attendance <br/> <span className="text-brand-500 not-italic">Sync Terminal</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Cohort: {batch?.name || 'Loading...'} <ChevronRight className="h-3 w-3" /> {format(selectedDate, 'MMMM dd, yyyy')}
@@ -129,18 +129,18 @@ export default function BatchAttendancePage() {
 
         <div className="flex flex-col gap-3 w-full md:w-auto">
           <div className="relative group">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <input 
               placeholder="SEARCH PERSONNEL..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full md:w-[300px] bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+              className="w-full md:w-[300px] bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
             />
           </div>
           <Button 
             onClick={() => markAttendance.mutate()}
             disabled={markAttendance.isPending || students.length === 0}
-            className="h-14 px-8 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-emerald-500/20"
+            className="h-14 px-8 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-brand-500/20"
           >
             {markAttendance.isPending ? "Synchronizing..." : "Synchronize Attendance"} <Save className="h-4 w-4" />
           </Button>
@@ -150,11 +150,11 @@ export default function BatchAttendancePage() {
       <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] overflow-hidden shadow-2xl">
          <div className="p-8 border-b border-white/5 bg-white/[0.02] flex items-center justify-between">
             <div className="flex items-center gap-4">
-               <Calendar className="h-5 w-5 text-emerald-500" />
+               <Calendar className="h-5 w-5 text-brand-500" />
                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Session Roster - {filteredStudents.length} personnel</span>
             </div>
             <div className="flex items-center gap-2">
-               <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-black uppercase">Present: {Object.values(attendanceRecords).filter(v => v === 'present').length}</Badge>
+               <Badge className="bg-brand-500/10 text-brand-500 border-none text-[8px] font-black uppercase">Present: {Object.values(attendanceRecords).filter(v => v === 'present').length}</Badge>
                <Badge className="bg-red-500/10 text-red-500 border-none text-[8px] font-black uppercase">Absent: {students.length - Object.values(attendanceRecords).filter(v => v === 'present').length}</Badge>
             </div>
          </div>
@@ -182,7 +182,7 @@ export default function BatchAttendancePage() {
                                  </AvatarFallback>
                               </Avatar>
                               <div>
-                                 <h4 className="text-[11px] font-black uppercase italic group-hover:text-emerald-500 transition-colors">
+                                 <h4 className="text-[11px] font-black uppercase italic group-hover:text-brand-500 transition-colors">
                                    {student.fullName || student.user?.fullName || 'Personnel Node'}
                                  </h4>
                                  <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{student.user?.email}</p>
@@ -194,7 +194,7 @@ export default function BatchAttendancePage() {
                               className={cn(
                                  "h-12 px-6 rounded-xl border transition-all text-[9px] font-black uppercase tracking-widest gap-2",
                                  isPresent 
-                                    ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" 
+                                    ? "bg-brand-500/10 border-brand-500/20 text-brand-500" 
                                     : "bg-white/5 border-white/10 text-muted-foreground hover:bg-red-500/10 hover:border-red-500/20 hover:text-red-500"
                               )}
                            >

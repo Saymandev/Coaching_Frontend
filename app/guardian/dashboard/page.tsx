@@ -190,7 +190,7 @@ export default function GuardianDashboardPage() {
                               <div className="flex items-center gap-3 md:gap-5">
                                  <div className={cn(
                                    "h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl flex items-center justify-center border transition-all",
-                                   result.isPassed ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-red-500/10 border-red-500/20 text-red-500"
+                                   result.isPassed ? "bg-brand-500/10 border-brand-500/20 text-brand-500" : "bg-red-500/10 border-red-500/20 text-red-500"
                                  )}>
                                     <TrendingUp className="h-5 w-5 md:h-6 md:w-6" />
                                  </div>
@@ -203,7 +203,7 @@ export default function GuardianDashboardPage() {
                                  <span className="text-lg md:text-xl font-black italic tracking-tighter">{result.score}<span className="text-[10px] md:text-xs text-muted-foreground opacity-30"> / {result.maxMarks}</span></span>
                                  <Badge className={cn(
                                     "text-[7px] md:text-[8px] font-black uppercase border-none px-1.5 py-0",
-                                    result.isPassed ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                                    result.isPassed ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"
                                  )}>
                                     {result.isPassed ? 'Achieved' : 'Retry'}
                                  </Badge>
@@ -256,7 +256,7 @@ export default function GuardianDashboardPage() {
                         </div>
                         <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-2 md:pb-3">
                            <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Latency</span>
-                           <span className="text-emerald-500">Operational</span>
+                           <span className="text-brand-500">Operational</span>
                         </div>
                         <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest">
                            <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Last Sync</span>
@@ -280,7 +280,7 @@ export default function GuardianDashboardPage() {
 function DiagnosticCard({ title, value, label, icon: Icon, trend, subValue, status, color }: any) {
   const colorMap: any = {
     amber: 'from-amber-500/20 text-amber-500 border-amber-500/30',
-    emerald: 'from-emerald-500/20 text-emerald-500 border-emerald-500/30',
+    emerald: 'from-brand-500/20 text-brand-500 border-brand-500/30',
     blue: 'from-blue-500/20 text-blue-500 border-blue-500/30',
     purple: 'from-purple-500/20 text-purple-500 border-purple-500/30',
   };
@@ -297,7 +297,7 @@ function DiagnosticCard({ title, value, label, icon: Icon, trend, subValue, stat
                 <Icon className="h-5 w-5" />
              </div>
              {trend && (
-                <div className={cn("flex items-center gap-1 text-[8px] font-black uppercase tracking-widest", trend === 'up' ? 'text-emerald-500' : 'text-red-500')}>
+                <div className={cn("flex items-center gap-1 text-[8px] font-black uppercase tracking-widest", trend === 'up' ? 'text-brand-500' : 'text-red-500')}>
                    {trend === 'up' ? <TrendingUp className="h-3 w-3" /> : <TrendingUp className="h-3 w-3 rotate-180" />}
                    {trend === 'up' ? 'Gaining' : 'Declining'}
                 </div>
@@ -305,7 +305,7 @@ function DiagnosticCard({ title, value, label, icon: Icon, trend, subValue, stat
              {status && (
                 <Badge className={cn(
                    "text-[8px] font-black uppercase border-none",
-                   status === 'success' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-amber-500/10 text-amber-500'
+                   status === 'success' ? 'bg-brand-500/10 text-brand-500' : 'bg-amber-500/10 text-amber-500'
                 )}>
                    {status === 'success' ? 'Synchronized' : 'Action Required'}
                 </Badge>

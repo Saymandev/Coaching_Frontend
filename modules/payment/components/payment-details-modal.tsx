@@ -35,7 +35,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
 
   const getStatusStyles = (status: string) => {
     switch (status) {
-      case 'completed': return 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20';
+      case 'completed': return 'text-brand-400 bg-brand-400/10 border-brand-400/20';
       case 'pending': return 'text-amber-400 bg-amber-400/10 border-amber-400/20';
       case 'rejected':
       case 'failed': return 'text-red-400 bg-red-400/10 border-red-400/20';
@@ -45,7 +45,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'completed': return <CheckCircle2 className="h-4 w-4 text-emerald-500" />;
+      case 'completed': return <CheckCircle2 className="h-4 w-4 text-brand-500" />;
       case 'pending': return <Clock className="h-4 w-4 text-amber-500" />;
       case 'failed': return <XCircle className="h-4 w-4 text-red-500" />;
       default: return null;
@@ -59,7 +59,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
           <div className="flex justify-between items-start">
             <div className="space-y-1">
               <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-                Payment <span className="text-emerald-500">Dossier</span>
+                Payment <span className="text-brand-500">Dossier</span>
               </DialogTitle>
               <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
                 Invoice Reference: {payment.invoiceId}
@@ -92,15 +92,15 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
 
              <div className="pt-4 border-t border-white/5 flex justify-between items-end">
                 <div className="space-y-1">
-                   <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500/60 block leading-none">Net Settlement</span>
-                   <span className="text-4xl font-black italic text-emerald-400 tracking-tighter leading-none">
+                   <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/60 block leading-none">Net Settlement</span>
+                   <span className="text-4xl font-black italic text-brand-400 tracking-tighter leading-none">
                       ৳ {payment.finalAmount.toLocaleString()}
                    </span>
                 </div>
                 {payment.coupon && (
-                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                      <Ticket className="h-3 w-3 text-emerald-500" />
-                      <span className="text-[10px] font-black uppercase text-emerald-500 tracking-widest">{payment.coupon.code}</span>
+                   <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-brand-500/10 border border-brand-500/20">
+                      <Ticket className="h-3 w-3 text-brand-500" />
+                      <span className="text-[10px] font-black uppercase text-brand-500 tracking-widest">{payment.coupon.code}</span>
                    </div>
                 )}
              </div>
@@ -136,7 +136,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
                    <span className="text-[9px] font-black uppercase tracking-widest">Correlation Hash</span>
                 </div>
                 <div className="space-y-1">
-                   <p className="font-mono text-xs font-black tracking-tighter text-emerald-500/80 uppercase">{payment.transactionId || 'NOT RECORDED'}</p>
+                   <p className="font-mono text-xs font-black tracking-tighter text-brand-500/80 uppercase">{payment.transactionId || 'NOT RECORDED'}</p>
                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest opacity-60">TXID Reference</p>
                 </div>
              </div>
@@ -147,7 +147,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
                    <span className="text-[9px] font-black uppercase tracking-widest">Sender ID</span>
                 </div>
                 <div className="space-y-1">
-                   <p className="font-mono text-xs font-black tracking-tighter text-emerald-500/80 uppercase">{payment.senderNumber || 'NOT RECORDED'}</p>
+                   <p className="font-mono text-xs font-black tracking-tighter text-brand-500/80 uppercase">{payment.senderNumber || 'NOT RECORDED'}</p>
                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest opacity-60">Phone Number</p>
                 </div>
              </div>

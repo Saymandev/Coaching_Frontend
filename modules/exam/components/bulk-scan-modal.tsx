@@ -138,12 +138,12 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
     <Dialog open={open} onOpenChange={(v) => { if (!v) resetState(); onOpenChange(v); }}>
       <DialogContent className="sm:max-w-[800px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
-          <div className="flex items-center gap-3 text-emerald-500 mb-2">
+          <div className="flex items-center gap-3 text-brand-500 mb-2">
             <Zap className="h-5 w-5" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">High-Speed Batch Processing</span>
           </div>
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            Bulk OMR <span className="text-emerald-500">Scanner</span>
+            Bulk OMR <span className="text-brand-500">Scanner</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {examTitle} • Canon DR-C240 Optimized
@@ -162,8 +162,8 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
                 className={`
                   relative border-2 border-dashed rounded-3xl p-12 text-center cursor-pointer transition-all duration-300
                   ${isDragOver 
-                    ? 'border-emerald-500 bg-emerald-500/5 scale-[1.02]' 
-                    : 'border-white/10 bg-white/[0.02] hover:border-emerald-500/50 hover:bg-white/[0.04]'
+                    ? 'border-brand-500 bg-brand-500/5 scale-[1.02]' 
+                    : 'border-white/10 bg-white/[0.02] hover:border-brand-500/50 hover:bg-white/[0.04]'
                   }
                 `}
               >
@@ -175,7 +175,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
                   className="hidden"
                   onChange={(e) => e.target.files && handleFiles(e.target.files)}
                 />
-                <FolderOpen className={`w-12 h-12 mx-auto mb-4 transition-colors ${isDragOver ? 'text-emerald-500' : 'text-muted-foreground'}`} />
+                <FolderOpen className={`w-12 h-12 mx-auto mb-4 transition-colors ${isDragOver ? 'text-brand-500' : 'text-muted-foreground'}`} />
                 <h3 className="text-sm font-black uppercase tracking-widest mb-2">
                   {isDragOver ? 'Drop Files Here' : 'Select Scanned Images'}
                 </h3>
@@ -205,7 +205,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
                     {selectedFiles.map((file, i) => (
                       <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-white/[0.03] border border-white/5">
                         <div className="flex items-center gap-2">
-                          <FileImage className="h-3 w-3 text-emerald-500/50" />
+                          <FileImage className="h-3 w-3 text-brand-500/50" />
                           <span className="text-[11px] font-medium truncate max-w-[300px]">{file.name}</span>
                           <span className="text-[9px] text-muted-foreground">{(file.size / 1024).toFixed(0)} KB</span>
                         </div>
@@ -218,7 +218,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
 
                   <Button 
                     onClick={startBulkScan}
-                    className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest h-12 rounded-2xl text-sm"
+                    className="w-full bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-widest h-12 rounded-2xl text-sm"
                   >
                     <ScanLine className="mr-2 h-4 w-4" />
                     Start Bulk Scan ({selectedFiles.length} {selectedFiles.length === 1 ? 'Sheet' : 'Sheets'})
@@ -231,8 +231,8 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
           {state === 'processing' && (
             <div className="flex flex-col items-center justify-center py-16 space-y-8">
               <div className="relative">
-                <div className="w-24 h-24 border-4 border-emerald-500/20 rounded-full animate-pulse" />
-                <Loader2 className="absolute inset-0 m-auto w-10 h-10 text-emerald-500 animate-spin" />
+                <div className="w-24 h-24 border-4 border-brand-500/20 rounded-full animate-pulse" />
+                <Loader2 className="absolute inset-0 m-auto w-10 h-10 text-brand-500 animate-spin" />
               </div>
               <div className="text-center space-y-2">
                 <h3 className="text-lg font-black uppercase tracking-widest">Processing {selectedFiles.length} Sheets...</h3>
@@ -242,7 +242,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
               <div className="w-full max-w-md">
                 <div className="h-2 bg-white/5 rounded-full overflow-hidden">
                   <div 
-                    className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-brand-500 to-brand-400 rounded-full transition-all duration-500"
                     style={{ width: `${Math.min(progress, 100)}%` }}
                   />
                 </div>
@@ -260,9 +260,9 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
                   <p className="text-2xl font-black">{successResults.length + failedResults.length}</p>
                   <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Total Processed</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 text-center">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-500 mx-auto mb-2" />
-                  <p className="text-2xl font-black text-emerald-500">{successResults.length}</p>
+                <div className="p-4 rounded-2xl bg-brand-500/5 border border-brand-500/20 text-center">
+                  <CheckCircle2 className="h-5 w-5 text-brand-500 mx-auto mb-2" />
+                  <p className="text-2xl font-black text-brand-500">{successResults.length}</p>
                   <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Auto-Saved</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 text-center">
@@ -275,22 +275,22 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
               {/* Success Results */}
               {successResults.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-emerald-500 flex items-center gap-2">
+                  <h4 className="text-[10px] font-black uppercase tracking-widest text-brand-500 flex items-center gap-2">
                     <CheckCircle2 className="h-3 w-3" />
                     Successfully Saved Results
                   </h4>
                   <div className="max-h-40 overflow-y-auto pr-2 custom-scrollbar space-y-1">
                     {successResults.map((r, i) => (
-                      <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
+                      <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-brand-500/5 border border-brand-500/10">
                         <div className="flex items-center gap-3">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-brand-500" />
                           <div>
                             <p className="text-xs font-bold">{r.studentName}</p>
                             <p className="text-[9px] text-muted-foreground">Reg: {r.regNo} • Set {r.setCode}</p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-sm font-black text-emerald-500">{r.score}/{r.maxScore}</p>
+                          <p className="text-sm font-black text-brand-500">{r.score}/{r.maxScore}</p>
                           <p className="text-[9px] text-muted-foreground">{r.filename}</p>
                         </div>
                       </div>
@@ -339,7 +339,7 @@ export function BulkScanModal({ open, onOpenChange, examId, examTitle }: BulkSca
                 </Button>
                 <Button 
                   onClick={() => { resetState(); onOpenChange(false); }}
-                  className="bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-black uppercase tracking-widest rounded-xl px-6"
+                  className="bg-brand-500 hover:bg-brand-600 text-black text-xs font-black uppercase tracking-widest rounded-xl px-6"
                 >
                   Done
                 </Button>

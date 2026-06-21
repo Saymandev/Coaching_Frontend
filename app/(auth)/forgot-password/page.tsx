@@ -91,17 +91,17 @@ export default function ForgotPasswordPage() {
     return (
       <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] text-center p-8">
         <div className="flex justify-center mb-6">
-           <div className="w-20 h-20 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-              <CheckCircle2 className="h-10 w-10 text-emerald-500" />
+           <div className="w-20 h-20 rounded-full bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
+              <CheckCircle2 className="h-10 w-10 text-brand-500" />
            </div>
         </div>
         <CardHeader className="p-0 mb-8">
           <CardTitle className="text-3xl uppercase tracking-tighter italic">Identity Restored</CardTitle>
-          <CardDescription className="text-xs font-bold uppercase tracking-widest text-emerald-500">
+          <CardDescription className="text-xs font-bold uppercase tracking-widest text-brand-500">
              Security credentials have been successfully updated.
           </CardDescription>
         </CardHeader>
-        <Button asChild className="w-full h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20">
+        <Button asChild className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20">
           <Link href="/login">Verify New Access</Link>
         </Button>
       </Card>
@@ -111,13 +111,13 @@ export default function ForgotPasswordPage() {
   return (
     <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] overflow-hidden">
       <CardHeader className="space-y-4 pb-8">
-        <div className="flex items-center gap-2 text-emerald-500">
+        <div className="flex items-center gap-2 text-brand-500">
            <ShieldAlert className="h-4 w-4" />
            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Sector Protocol: Recovery</span>
         </div>
         <CardTitle className="text-4xl">
           {step === 'request' ? 'Request ' : 'Reset '} 
-          <span className="text-emerald-500">Access</span>
+          <span className="text-brand-500">Access</span>
         </CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
            {step === 'request' 
@@ -142,7 +142,7 @@ export default function ForgotPasswordPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isLoading} className="w-full h-14 rounded-2xl bg-emerald-500 text-black text-[11px] font-black uppercase tracking-[0.3em]">
+              <Button type="submit" disabled={isLoading} className="w-full h-14 rounded-2xl bg-brand-500 text-black text-[11px] font-black uppercase tracking-[0.3em]">
                 {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Dispatch Code'}
               </Button>
             </form>
@@ -176,7 +176,7 @@ export default function ForgotPasswordPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isLoading} className="w-full h-14 rounded-2xl bg-emerald-500 text-black text-[11px] font-black uppercase tracking-[0.3em]">
+              <Button type="submit" disabled={isLoading} className="w-full h-14 rounded-2xl bg-brand-500 text-black text-[11px] font-black uppercase tracking-[0.3em]">
                 {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Execute Recall'}
               </Button>
             </form>

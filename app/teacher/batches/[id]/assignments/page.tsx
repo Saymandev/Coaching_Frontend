@@ -106,7 +106,7 @@ export default function BatchAssignmentsPage() {
         >
           <ArrowLeft className="h-4 w-4" /> Back to Intelligence Matrix
         </Button>
-        <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20 font-black text-[8px] tracking-[0.2em] px-4 py-1 rounded-full uppercase italic">
+        <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20 font-black text-[8px] tracking-[0.2em] px-4 py-1 rounded-full uppercase italic">
            Sector Lockdown: Verified Personnel Only
         </Badge>
       </div>
@@ -114,12 +114,12 @@ export default function BatchAssignmentsPage() {
       {/* Header HUD */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <ClipboardList className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Batch Evaluation Sector</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            {batch?.name} <br/> <span className="text-emerald-500 not-italic text-2xl md:text-4xl">Assignment Terminal</span>
+            {batch?.name} <br/> <span className="text-brand-500 not-italic text-2xl md:text-4xl">Assignment Terminal</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Curriculum Node <ChevronRight className="h-3 w-3" /> Evaluation Suite
@@ -131,7 +131,7 @@ export default function BatchAssignmentsPage() {
             setEditingAssignment(undefined);
             setIsFormOpen(true);
           }}
-          className="h-14 px-8 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-emerald-500/20"
+          className="h-14 px-8 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-brand-500/20"
         >
            Deploy New Task <Plus className="h-4 w-4" />
         </Button>
@@ -139,10 +139,10 @@ export default function BatchAssignmentsPage() {
 
       {/* Analytics Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-6 space-y-4 group hover:border-emerald-500/30 transition-all duration-500">
+         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-6 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
-               <div className="h-10 w-10 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                  <Zap className="h-5 w-5 text-emerald-500" />
+               <div className="h-10 w-10 rounded-xl bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
+                  <Zap className="h-5 w-5 text-brand-500" />
                </div>
             </div>
             <div className="space-y-1">
@@ -168,9 +168,9 @@ export default function BatchAssignmentsPage() {
          <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-6 col-span-2 flex items-center justify-between bg-[radial-gradient(circle_at(100%_0%),#10b98110,transparent_50%)]">
             <div className="space-y-1">
                <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Academic Status</span>
-               <h3 className="text-xl font-black uppercase italic tracking-tighter text-emerald-500">Synchronized With Global Curriculum</h3>
+               <h3 className="text-xl font-black uppercase italic tracking-tighter text-brand-500">Synchronized With Global Curriculum</h3>
             </div>
-            <Award className="h-10 w-10 text-emerald-500 opacity-20" />
+            <Award className="h-10 w-10 text-brand-500 opacity-20" />
          </Card>
       </div>
 

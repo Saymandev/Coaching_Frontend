@@ -24,9 +24,9 @@ export function MatrixPagination({
   return (
     <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/5 animate-in fade-in slide-in-from-bottom-2 duration-500">
       <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-white/5 px-4 py-2 rounded-full border border-white/5 shadow-inner">
-        Sector <span className="text-emerald-500">{page}</span> / {totalPages} 
+        Sector <span className="text-brand-500">{page}</span> / {totalPages} 
         <span className="mx-2 opacity-20">|</span> 
-        Total {label}: <span className="text-emerald-500">{total}</span>
+        Total {label}: <span className="text-brand-500">{total}</span>
       </div>
       
       <div className="flex items-center gap-2">
@@ -34,7 +34,7 @@ export function MatrixPagination({
           variant="ghost"
           onClick={() => onPageChange(Math.max(1, page - 1))}
           disabled={page === 1}
-          className="h-10 px-6 rounded-xl border border-white/10 hover:bg-emerald-500/10 hover:text-emerald-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95"
+          className="h-10 px-6 rounded-xl border border-white/10 hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95"
         >
           <ChevronLeft className="mr-2 h-3 w-3" /> Previous
         </Button>
@@ -52,7 +52,7 @@ export function MatrixPagination({
                   className={cn(
                     "h-10 w-10 rounded-xl text-[10px] font-black transition-all active:scale-90",
                     page === p 
-                      ? "bg-emerald-500 text-black shadow-lg shadow-emerald-500/20" 
+                      ? "bg-brand-500 text-black shadow-lg shadow-brand-500/20" 
                       : "hover:bg-white/5 text-muted-foreground"
                   )}
                 >
@@ -71,7 +71,7 @@ export function MatrixPagination({
           variant="ghost"
           onClick={() => onPageChange(Math.min(totalPages, page + 1))}
           disabled={page === totalPages}
-          className="h-10 px-6 rounded-xl border border-white/10 hover:bg-emerald-500/10 hover:text-emerald-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95"
+          className="h-10 px-6 rounded-xl border border-white/10 hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95"
         >
           Next <ChevronRight className="ml-2 h-3 w-3" />
         </Button>

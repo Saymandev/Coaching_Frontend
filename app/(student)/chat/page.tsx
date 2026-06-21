@@ -54,9 +54,9 @@ export default function StudentChatPage() {
       {/* Top Protocol Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between px-2 gap-4">
          <div className="flex flex-col">
-            <h1 className="text-xl xs:text-2xl md:text-3xl font-black uppercase italic tracking-tighter">Communication <span className="text-emerald-500">Matrix</span></h1>
+            <h1 className="text-xl xs:text-2xl md:text-3xl font-black uppercase italic tracking-tighter">Communication <span className="text-brand-500">Matrix</span></h1>
             <p className="text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] mt-1 space-x-2 flex items-center">
-               <Activity className="h-2.5 w-2.5 md:h-3 md:w-3 text-emerald-500" />
+               <Activity className="h-2.5 w-2.5 md:h-3 md:w-3 text-brand-500" />
                <span>Grid Operational</span>
             </p>
          </div>
@@ -116,21 +116,21 @@ export default function StudentChatPage() {
             <div className="flex-1 flex flex-col items-center justify-center p-6 md:p-12 text-center relative overflow-hidden bg-[#050505]">
             {/* HUD Background Decoration */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-500 rounded-full blur-[150px]" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-500 rounded-full blur-[150px]" />
             </div>
 
             <div className="relative z-10 space-y-8 animate-in fade-in zoom-in duration-700">
-              <div className="h-32 w-32 rounded-[2.5rem] bg-emerald-500/5 border border-emerald-500/10 flex items-center justify-center mx-auto group hover:scale-110 transition-all cursor-pointer">
+              <div className="h-32 w-32 rounded-[2.5rem] bg-brand-500/5 border border-brand-500/10 flex items-center justify-center mx-auto group hover:scale-110 transition-all cursor-pointer">
                 <div className="relative">
-                   <MessageSquare className="h-14 w-14 text-emerald-500/20 group-hover:text-emerald-500 transition-all" />
-                   <div className="absolute -top-2 -right-2 h-6 w-6 rounded-full bg-emerald-500 flex items-center justify-center animate-bounce">
+                   <MessageSquare className="h-14 w-14 text-brand-500/20 group-hover:text-brand-500 transition-all" />
+                   <div className="absolute -top-2 -right-2 h-6 w-6 rounded-full bg-brand-500 flex items-center justify-center animate-bounce">
                       <Zap className="h-3 w-3 text-black" />
                    </div>
                 </div>
               </div>
               
               <div className="space-y-4">
-                <h2 className="text-3xl font-black uppercase italic tracking-tighter">Grid <span className="text-emerald-500">Synchronization</span> Needed</h2>
+                <h2 className="text-3xl font-black uppercase italic tracking-tighter">Grid <span className="text-brand-500">Synchronization</span> Needed</h2>
                 <p className="max-w-md text-[11px] font-bold text-muted-foreground uppercase tracking-[0.25em] leading-relaxed mx-auto opacity-60">
                   Select a Batch Channel or initialize a Quantum Signal to establish a specialized communication link with institutional faculty.
                 </p>
@@ -139,19 +139,19 @@ export default function StudentChatPage() {
               <div className="grid grid-cols-3 gap-8 pt-8 max-w-lg mx-auto">
                  <div className="flex flex-col items-center gap-3">
                     <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/5">
-                       <Activity className="h-4 w-4 text-emerald-500/40" />
+                       <Activity className="h-4 w-4 text-brand-500/40" />
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Real-time Hook</span>
                  </div>
                  <div className="flex flex-col items-center gap-3">
                     <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/5">
-                       <Zap className="h-4 w-4 text-emerald-500/40" />
+                       <Zap className="h-4 w-4 text-brand-500/40" />
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">100ms Latency</span>
                  </div>
                  <div className="flex flex-col items-center gap-3">
                     <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/5">
-                       <ShieldAlert className="h-4 w-4 text-emerald-500/40" />
+                       <ShieldAlert className="h-4 w-4 text-brand-500/40" />
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Secure Tunnel</span>
                  </div>

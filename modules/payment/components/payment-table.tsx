@@ -42,7 +42,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'completed': return <CheckCircle2 className="h-3 w-3 mr-1 text-emerald-500" />;
+      case 'completed': return <CheckCircle2 className="h-3 w-3 mr-1 text-brand-500" />;
       case 'pending': return (
         <div className="flex items-center">
           <Clock className="h-3 w-3 mr-1 text-amber-500" />
@@ -61,7 +61,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
 
   const getStatusStyles = (status: string) => {
     switch (status) {
-      case 'completed': return 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20';
+      case 'completed': return 'text-brand-400 bg-brand-400/10 border-brand-400/20';
       case 'pending': return 'text-amber-400 bg-amber-400/10 border-amber-400/20';
       case 'refunded': return 'text-orange-400 bg-orange-400/10 border-orange-400/20';
       case 'rejected':
@@ -76,12 +76,12 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
         <Table className="min-w-[900px] md:min-w-full">
           <TableHeader className="bg-black/40">
             <TableRow className="border-white/5 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Identification</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden sm:table-cell">Personnel Node</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden md:table-cell">Valuation</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden lg:table-cell">Protocol</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden xs:table-cell">Status</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 text-right">Actions</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Identification</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Personnel Node</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Valuation</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden lg:table-cell">Protocol</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden xs:table-cell">Status</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -114,7 +114,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                 >
                   <TableCell className="py-4 md:py-5">
                     <div className="flex flex-col">
-                      <span className="font-mono text-[10px] md:text-xs font-black tracking-tighter text-emerald-500">{payment.invoiceId}</span>
+                      <span className="font-mono text-[10px] md:text-xs font-black tracking-tighter text-brand-500">{payment.invoiceId}</span>
                       <span className="text-[8px] md:text-[9px] text-muted-foreground uppercase font-bold">{new Date(payment.createdAt).toLocaleDateString()}</span>
                     </div>
                   </TableCell>
@@ -129,7 +129,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-xs md:text-sm font-black">৳{payment.finalAmount.toLocaleString()}</span>
                         {payment.coupon && (
-                          <Badge variant="outline" className="text-[7px] font-black uppercase tracking-widest border-emerald-500/30 text-emerald-400 bg-emerald-500/10 px-1 py-0 h-4">
+                          <Badge variant="outline" className="text-[7px] font-black uppercase tracking-widest border-brand-500/30 text-brand-400 bg-brand-500/10 px-1 py-0 h-4">
                             {payment.coupon.code}
                           </Badge>
                         )}
@@ -159,7 +159,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                          variant="ghost" 
                          size="icon" 
                          onClick={() => handleShowDetails(payment)}
-                         className="h-8 w-8 hover:bg-emerald-500/10 hover:text-emerald-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                         className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
                          title="View Dossier"
                        >
                           <Eye className="h-4 w-4" />
@@ -170,7 +170,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                               variant="ghost" 
                               size="icon" 
                               onClick={() => onUpdateStatus(payment._id, 'completed')}
-                              className="h-8 w-8 hover:bg-emerald-500/10 hover:text-emerald-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                              className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
                               title="Verify"
                             >
                               <CheckCircle2 className="h-4 w-4" />

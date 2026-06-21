@@ -118,7 +118,7 @@ export default function FinancialLedgerPage() {
                               <div className="flex items-center gap-5">
                                  <div className={cn(
                                    "h-12 w-12 rounded-2xl flex items-center justify-center border transition-all",
-                                   tx.status === 'PAID' ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" :
+                                   tx.status === 'PAID' ? "bg-brand-500/10 border-brand-500/20 text-brand-500" :
                                    tx.status === 'REJECTED' ? "bg-red-500/10 border-red-500/20 text-red-500" :
                                    "bg-amber-500/10 border-amber-500/20 text-amber-500"
                                  )}>
@@ -139,10 +139,10 @@ export default function FinancialLedgerPage() {
                               </div>
                               <div className="flex flex-col items-end">
                                  <span className="text-xl font-black italic tracking-tighter">৳{tx.finalAmount}</span>
-                                 {tx.discount > 0 && <span className="text-[8px] font-bold text-emerald-500/60 uppercase">-৳{tx.discount} Discount</span>}
+                                 {tx.discount > 0 && <span className="text-[8px] font-bold text-brand-500/60 uppercase">-৳{tx.discount} Discount</span>}
                                  <Badge className={cn(
                                     "text-[8px] font-black uppercase border-none mt-1",
-                                    tx.status === 'PAID' ? "bg-emerald-500/10 text-emerald-500" :
+                                    tx.status === 'PAID' ? "bg-brand-500/10 text-brand-500" :
                                     tx.status === 'REJECTED' ? "bg-red-500/10 text-red-500" :
                                     "bg-amber-500/10 text-amber-500"
                                  )}>

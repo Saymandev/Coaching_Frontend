@@ -48,7 +48,7 @@ export const MatrixFilter = ({
     <div className="flex flex-col md:flex-row items-center gap-4 w-full bg-white/[0.02] border border-white/5 p-2 rounded-2xl md:rounded-[2rem] shadow-2xl">
       {/* Search Input */}
       <div className="relative flex-1 w-full group">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/30 group-focus-within:text-emerald-500 transition-colors" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/30 group-focus-within:text-brand-500 transition-colors" />
         <Input
           value={searchValue}
           onChange={(e) => onSearch(e.target.value)}
@@ -65,7 +65,7 @@ export const MatrixFilter = ({
               variant="ghost" 
               className={cn(
                 "h-12 px-6 rounded-xl border border-white/5 transition-all gap-3",
-                activeFilterCount > 0 ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "hover:bg-white/5 text-muted-foreground"
+                activeFilterCount > 0 ? "bg-brand-500/10 border-brand-500/20 text-brand-500" : "hover:bg-white/5 text-muted-foreground"
               )}
             >
               <SlidersHorizontal className="h-4 w-4" />
@@ -78,7 +78,7 @@ export const MatrixFilter = ({
           <PopoverContent className="w-80 p-6 bg-[#0a0a0a] border-white/5 rounded-[2rem] shadow-3xl" align="end">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500">Filter Matrix</h4>
+                <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500">Filter Matrix</h4>
                 {activeFilterCount > 0 && (
                   <Button 
                     variant="ghost" 
@@ -100,7 +100,7 @@ export const MatrixFilter = ({
                         <select
                           value={currentValues[field.key] || ''}
                           onChange={(e) => onFilterChange(field.key, e.target.value)}
-                          className="w-full h-10 bg-white/[0.03] border border-white/5 rounded-xl px-4 text-[10px] font-black uppercase tracking-widest text-white outline-none focus:border-emerald-500/50 transition-all appearance-none pr-10"
+                          className="w-full h-10 bg-white/[0.03] border border-white/5 rounded-xl px-4 text-[10px] font-black uppercase tracking-widest text-white outline-none focus:border-brand-500/50 transition-all appearance-none pr-10"
                         >
                           <option value="">All</option>
                           {field.options?.map((opt) => (
@@ -116,7 +116,7 @@ export const MatrixFilter = ({
                         type="date"
                         value={currentValues[field.key] || ''}
                         onChange={(e) => onFilterChange(field.key, e.target.value)}
-                        className="h-10 bg-white/[0.03] border-white/5 rounded-xl px-4 text-[10px] font-black uppercase tracking-widest text-white focus:border-emerald-500/50 transition-all [color-scheme:dark]"
+                        className="h-10 bg-white/[0.03] border-white/5 rounded-xl px-4 text-[10px] font-black uppercase tracking-widest text-white focus:border-brand-500/50 transition-all [color-scheme:dark]"
                       />
                     )}
                   </div>

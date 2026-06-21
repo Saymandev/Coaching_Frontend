@@ -40,7 +40,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
             placeholder="SCAN COHORTS..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-white/5 rounded-xl border-white/10 focus-visible:border-emerald-500/50 uppercase text-[10px] font-black tracking-widest"
+            className="pl-9 h-11 bg-white/5 rounded-xl border-white/10 focus-visible:border-brand-500/50 uppercase text-[10px] font-black tracking-widest"
           />
         </div>
       </div>
@@ -49,12 +49,12 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
         <Table className="min-w-[800px] md:min-w-full">
           <TableHeader className="bg-black/40">
             <TableRow className="border-white/5 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Cohort Node</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden sm:table-cell">Curriculum</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden md:table-cell">Instructor</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden lg:table-cell">Cap</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden sm:table-cell">Status</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 text-right">Actions</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Cohort Node</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Curriculum</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Instructor</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden lg:table-cell">Cap</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Status</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -97,7 +97,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
                   </TableCell>
                   <TableCell className="hidden sm:table-cell py-4 md:py-5">
                     <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-wider border-white/10 px-1 py-0 ${
-                      batch.status === 'ongoing' ? 'text-emerald-400 bg-emerald-400/10' : 
+                      batch.status === 'ongoing' ? 'text-brand-400 bg-brand-400/10' : 
                       batch.status === 'completed' ? 'text-blue-400 bg-blue-400/10' : 
                       'text-amber-400 bg-amber-400/10'
                     }`}>
@@ -110,7 +110,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
                         variant="ghost" 
                         size="icon" 
                         onClick={() => onEdit(batch)}
-                        className="h-8 w-8 hover:bg-emerald-500/10 hover:text-emerald-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                        className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
                       >
                         <Edit2 className="h-4 w-4" />
                       </Button>

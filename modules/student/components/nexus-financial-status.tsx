@@ -46,7 +46,7 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
           </div>
 
           <div className="text-right">
-             <span className={cn("text-2xl font-black tracking-tighter", isDefaulter ? "text-red-400" : "text-emerald-400")}>
+             <span className={cn("text-2xl font-black tracking-tighter", isDefaulter ? "text-red-400" : "text-brand-400")}>
                 ${summary.balanceAmount}
              </span>
              <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Outstanding Balance</p>
@@ -64,7 +64,7 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
        <div className="grid grid-cols-2 gap-4">
           <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Realized</span>
-             <p className="text-lg font-black tracking-tight text-emerald-500">${summary.paidAmount}</p>
+             <p className="text-lg font-black tracking-tight text-brand-500">${summary.paidAmount}</p>
           </div>
           <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Total Pipeline</span>
@@ -81,7 +81,7 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
              </div>
           </div>
        ) : (
-          <div className="flex items-center gap-3 px-4 py-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 text-emerald-400">
+          <div className="flex items-center gap-3 px-4 py-4 rounded-2xl bg-brand-500/5 border border-brand-500/20 text-brand-400">
              <CheckCircle2 className="h-5 w-5 shrink-0" />
              <div>
                 <p className="text-[10px] font-black uppercase tracking-widest leading-none">Subscription Active</p>

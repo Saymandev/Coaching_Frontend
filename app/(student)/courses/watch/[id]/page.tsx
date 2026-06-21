@@ -20,9 +20,9 @@ function WatchCourseContent() {
 
   if (isLoading && !course) {
     return (
-      <div className="h-screen w-full flex flex-col items-center justify-center bg-black gap-4 border-2 border-emerald-500/10">
-        <Loader2 className="h-8 w-8 text-emerald-500 animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500/40 italic">Decrypting Nexus Course Data...</p>
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-black gap-4 border-2 border-brand-500/10">
+        <Loader2 className="h-8 w-8 text-brand-500 animate-spin" />
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40 italic">Decrypting Nexus Course Data...</p>
       </div>
     );
   }
@@ -44,8 +44,8 @@ export default function WatchCoursePage() {
   return (
     <Suspense fallback={
       <div className="h-screen w-full flex flex-col items-center justify-center bg-black gap-4">
-        <Loader2 className="h-8 w-8 text-emerald-500 animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500/40 italic">Initializing Secure Player...</p>
+        <Loader2 className="h-8 w-8 text-brand-500 animate-spin" />
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40 italic">Initializing Secure Player...</p>
       </div>
     }>
       <WatchCourseContent />

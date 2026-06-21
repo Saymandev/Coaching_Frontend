@@ -88,7 +88,7 @@ export function CommandMenu() {
           </div>
           <div className="relative">
             <div className="flex items-center px-6 h-20 border-b border-white/5">
-              <Search className="h-5 w-5 text-emerald-500 mr-4 shrink-0" />
+              <Search className="h-5 w-5 text-brand-500 mr-4 shrink-0" />
               <input 
                 autoFocus
                 placeholder="EXECUTE SCAN: Student, Teacher, Course, or Protocol..."
@@ -107,14 +107,14 @@ export function CommandMenu() {
                   {/* Results: Students */}
                   {filteredStudents.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/60">Personnel: Students</h4>
+                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Personnel: Students</h4>
                       {filteredStudents.map((s: any) => (
                         <button 
                           key={s._id}
                           onClick={() => navigate(`/admin/students`)}
                           className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-white/5 transition-all text-left group border border-transparent hover:border-white/5"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-white/5 text-emerald-500">
+                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-white/5 text-brand-500">
                              <User className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
@@ -130,7 +130,7 @@ export function CommandMenu() {
                   {/* Results: Teachers */}
                   {filteredTeachers.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/60">Personnel: Teachers</h4>
+                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Personnel: Teachers</h4>
                       {filteredTeachers.map((t: any) => (
                         <button 
                           key={t._id}
@@ -153,7 +153,7 @@ export function CommandMenu() {
                   {/* Results: Courses */}
                   {filteredCourses.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/60">Curriculum Frameworks</h4>
+                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Curriculum Frameworks</h4>
                       {filteredCourses.map((c: any) => (
                         <button 
                           key={c._id}
@@ -176,7 +176,7 @@ export function CommandMenu() {
                   {/* Results: Batches */}
                   {filteredBatches.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-emerald-500/60">Active Cohort Arrays</h4>
+                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Active Cohort Arrays</h4>
                       {filteredBatches.map((b: any) => (
                         <button 
                           key={b._id}
@@ -208,7 +208,7 @@ export function CommandMenu() {
                       onClick={() => navigate(item.path)}
                       className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all text-left group border border-transparent hover:border-white/5"
                     >
-                      <div className="h-8 w-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:text-emerald-500 transition-colors">
+                      <div className="h-8 w-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:text-brand-500 transition-colors">
                          <item.icon className="h-4 w-4" />
                       </div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-white transition-colors">{item.name}</span>

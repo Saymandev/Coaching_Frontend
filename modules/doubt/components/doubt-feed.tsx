@@ -31,7 +31,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
       case 'PENDING':
         return <Badge className="bg-orange-500/10 text-orange-400 border-orange-500/20 text-[8px] font-black uppercase tracking-widest px-2 py-0.5">Pending</Badge>;
       case 'RESOLVED':
-        return <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[8px] font-black uppercase tracking-widest px-2 py-0.5">Resolved</Badge>;
+        return <Badge className="bg-brand-500/10 text-brand-400 border-brand-500/20 text-[8px] font-black uppercase tracking-widest px-2 py-0.5">Resolved</Badge>;
       default:
         return <Badge variant="outline" className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 text-muted-foreground">{status}</Badge>;
     }
@@ -62,13 +62,13 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
             className={cn(
               "p-6 rounded-[2rem] border transition-all cursor-pointer group relative overflow-hidden",
               selectedId === doubt._id 
-                ? "bg-white/[0.05] border-emerald-500/50 shadow-2xl shadow-emerald-500/10" 
+                ? "bg-white/[0.05] border-brand-500/50 shadow-2xl shadow-brand-500/10" 
                 : "bg-white/[0.02] border-white/5 hover:bg-white/[0.04] hover:border-white/10"
             )}
           >
             {/* Design Decoration */}
             <div className={cn(
-              "absolute top-0 right-0 p-12 bg-emerald-500/10 rounded-full -m-6 blur-2xl transition-opacity",
+              "absolute top-0 right-0 p-12 bg-brand-500/10 rounded-full -m-6 blur-2xl transition-opacity",
               selectedId === doubt._id ? "opacity-100" : "opacity-0"
             )} />
 
@@ -81,7 +81,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
                    </span>
                 </div>
                 
-                <h3 className="text-lg font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">
+                <h3 className="text-lg font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">
                   {doubt.title}
                 </h3>
                 
@@ -91,7 +91,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
 
                 <div className="flex items-center gap-6 pt-2">
                    <div className="flex items-center gap-2">
-                      <User className="h-3.5 w-3.5 text-emerald-500" />
+                      <User className="h-3.5 w-3.5 text-brand-500" />
                       <span className="text-[10px] font-black uppercase text-white/60 tracking-tighter">{doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'Personnel'}</span>
                    </div>
                    {doubt.batch && (
@@ -115,7 +115,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
                     </div>
                   )}
                   {doubt.upvotes > 0 && (
-                    <div className="h-7 px-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-1.5 text-emerald-500">
+                    <div className="h-7 px-2 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center gap-1.5 text-brand-500">
                        <ArrowUpCircle className="h-3.5 w-3.5" />
                        <span className="text-[10px] font-black">{doubt.upvotes}</span>
                     </div>
@@ -131,7 +131,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
                     <MessageCircle className="h-4 w-4" />
                     <span className="text-xs font-black">{doubt.replies?.length || 0}</span>
                  </div>
-                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-emerald-500 hover:text-black">
+                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-brand-500 hover:text-black">
                     <ChevronRight className="h-4 w-4" />
                  </Button>
               </div>

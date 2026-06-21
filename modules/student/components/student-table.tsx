@@ -63,8 +63,8 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
               <TableRow key={student._id} className="border-white/5 hover:bg-white/[0.02] transition-colors group">
                 <TableCell className="py-4 md:py-5">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                      <GraduationCap className="h-4 w-4 md:h-5 md:w-5 text-emerald-500" />
+                    <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
+                      <GraduationCap className="h-4 w-4 md:h-5 md:w-5 text-brand-500" />
                     </div>
                     <div className="flex flex-col overflow-hidden">
                       <div className="flex items-center gap-2">
@@ -78,11 +78,11 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                   </div>
                 </TableCell>
                 <TableCell className="py-4 md:py-5 space-y-1">
-                  <div className="text-[9px] md:text-[10px] font-black text-emerald-500 uppercase tracking-widest">{student.studentId}</div>
+                  <div className="text-[9px] md:text-[10px] font-black text-brand-500 uppercase tracking-widest">{student.studentId}</div>
                   <div className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">OMR: {student.omrRoll || 'N/A'}</div>
                 </TableCell>
                 <TableCell className="py-4 md:py-5 hidden sm:table-cell">
-                  <Badge variant="outline" className="bg-emerald-500/5 text-emerald-500 border-emerald-500/20 text-[8px] font-black uppercase tracking-[0.2em] rounded-lg">
+                  <Badge variant="outline" className="bg-brand-500/5 text-brand-500 border-brand-500/20 text-[8px] font-black uppercase tracking-[0.2em] rounded-lg">
                     {student.type}
                   </Badge>
                 </TableCell>
@@ -98,20 +98,20 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="bg-black border-white/10 rounded-xl w-40">
                       <DropdownMenuItem onClick={() => onView(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
-                        <Eye className="h-4 w-4 text-emerald-500" /> View Protocol
+                        <Eye className="h-4 w-4 text-brand-500" /> View Protocol
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => onDownloadReport(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
-                        <GraduationCap className="h-4 w-4 text-emerald-500" /> Progress Report
+                        <GraduationCap className="h-4 w-4 text-brand-500" /> Progress Report
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => onEdit(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest">
-                        <Pencil className="h-4 w-4 text-emerald-500" /> Edit Metadata
+                        <Pencil className="h-4 w-4 text-brand-500" /> Edit Metadata
                       </DropdownMenuItem>
                       <DropdownMenuItem 
                         onClick={() => onToggleChat(student.user?._id || student.user)} 
                         className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-white/5 cursor-pointer uppercase tracking-widest"
                       >
                         {student.user?.isChatRestricted ? (
-                           <><MessageSquare className="h-4 w-4 text-emerald-500" /> Unmute Chat</>
+                           <><MessageSquare className="h-4 w-4 text-brand-500" /> Unmute Chat</>
                         ) : (
                            <><MessageSquareOff className="h-4 w-4 text-amber-500" /> Mute Chat</>
                         )}
@@ -119,7 +119,7 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                       {student.isPeerChatBlocked && (
                         <DropdownMenuItem 
                           onClick={() => onResolvePeerBlock(student._id)} 
-                          className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-emerald-500/10 text-emerald-500 cursor-pointer uppercase tracking-widest"
+                          className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-brand-500/10 text-brand-500 cursor-pointer uppercase tracking-widest"
                         >
                           <ShieldCheck className="h-4 w-4" /> Resolve Block
                         </DropdownMenuItem>

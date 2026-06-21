@@ -29,7 +29,7 @@ interface UserTableProps {
 const roleColors = {
   admin: 'text-purple-400 bg-purple-400/10 border-purple-400/20',
   teacher: 'text-blue-400 bg-blue-400/10 border-blue-400/20',
-  student: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20',
+  student: 'text-brand-400 bg-brand-400/10 border-brand-400/20',
   guardian: 'text-amber-400 bg-amber-400/10 border-amber-400/20',
   accountant: 'text-cyan-400 bg-cyan-400/10 border-cyan-400/20',
 };
@@ -82,8 +82,8 @@ export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, is
                   </TableCell>
                   <TableCell className="px-6 py-4">
                     <div className="flex items-center gap-2">
-                      <div className={cn("h-1.5 w-1.5 rounded-full", user.isActive ? 'bg-emerald-500 animate-pulse' : 'bg-red-500')} />
-                      <span className={cn("text-[10px] font-bold uppercase tracking-wider", user.isActive ? 'text-emerald-500' : 'text-red-500')}>
+                      <div className={cn("h-1.5 w-1.5 rounded-full", user.isActive ? 'bg-brand-500 animate-pulse' : 'bg-red-500')} />
+                      <span className={cn("text-[10px] font-bold uppercase tracking-wider", user.isActive ? 'text-brand-500' : 'text-red-500')}>
                         {user.isActive ? 'Secure' : 'Offline'}
                       </span>
                     </div>
@@ -103,7 +103,7 @@ export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, is
                           variant="ghost" 
                           size="icon" 
                           onClick={() => onReactivate(user._id)}
-                          className="h-9 w-9 rounded-xl hover:bg-emerald-500/10 hover:text-emerald-400 border border-transparent hover:border-emerald-500/20"
+                          className="h-9 w-9 rounded-xl hover:bg-brand-500/10 hover:text-brand-400 border border-transparent hover:border-brand-500/20"
                           title="Reactivate Account"
                         >
                           <CheckCircle className="h-4 w-4" />

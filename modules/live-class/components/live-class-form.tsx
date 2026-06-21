@@ -99,7 +99,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
       <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Schedule'} <span className="text-emerald-500">Live Session</span>
+            {initialData ? 'Recalibrate' : 'Schedule'} <span className="text-brand-500">Live Session</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
@@ -233,15 +233,15 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                 />
               </div>
 
-              <div className="p-4 rounded-xl border border-white/5 bg-emerald-500/5 space-y-4">
+              <div className="p-4 rounded-xl border border-white/5 bg-brand-500/5 space-y-4">
                  <FormField
                   control={form.control}
                   name="joinUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-emerald-500 font-black tracking-widest">Broadcast Link (Zoom/Meet)</FormLabel>
+                      <FormLabel className="text-brand-500 font-black tracking-widest">Broadcast Link (Zoom/Meet)</FormLabel>
                       <FormControl>
-                        <Input placeholder="https://zoom.us/j/..." className="bg-black/50 border-emerald-500/20" {...field} />
+                        <Input placeholder="https://zoom.us/j/..." className="bg-black/50 border-brand-500/20" {...field} />
                       </FormControl>
                     </FormItem>
                   )}
@@ -264,7 +264,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                  <Button 
                    type="submit" 
                    disabled={isLoading}
-                   className="h-12 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20"
+                   className="h-12 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                  >
                    {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Broadcast' : 'Deploy Session')}
                  </Button>

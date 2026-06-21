@@ -46,7 +46,7 @@ export function PendingRequests() {
                 size="icon"
                 onClick={() => handleHandshake({ id: request._id, action: 'accepted' })}
                 disabled={isHandling}
-                className="h-7 w-7 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black shadow-lg shadow-emerald-500/20"
+                className="h-7 w-7 rounded-lg bg-brand-500 hover:bg-brand-600 text-black shadow-lg shadow-brand-500/20"
               >
                 {isHandling ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
               </Button>

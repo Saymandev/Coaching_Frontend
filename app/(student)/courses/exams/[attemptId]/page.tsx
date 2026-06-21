@@ -285,8 +285,8 @@ export default function ExamCockpitPage() {
             <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-amber-400">
               <span className="w-2 h-2 rounded-full bg-amber-500"></span> 3-Strike Policy Active
             </div>
-            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Auto-Save Every 60s
+            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-brand-400">
+              <span className="w-2 h-2 rounded-full bg-brand-500"></span> Auto-Save Every 60s
             </div>
           </div>
           <button
@@ -366,8 +366,8 @@ export default function ExamCockpitPage() {
                       <Badge variant="outline" className="text-[6px] md:text-[7px] font-black tracking-widest border-red-500/20 text-red-500 uppercase h-3.5 md:h-4 px-1">Active</Badge>
                       {isSyncing && (
                          <div className="flex items-center gap-1 animate-pulse">
-                            <Network className="h-2 w-2 md:h-3 md:w-3 text-emerald-500" />
-                            <span className="hidden xs:inline text-[6px] md:text-[7px] font-black uppercase tracking-widest text-emerald-500">Link</span>
+                            <Network className="h-2 w-2 md:h-3 md:w-3 text-brand-500" />
+                            <span className="hidden xs:inline text-[6px] md:text-[7px] font-black uppercase tracking-widest text-brand-500">Link</span>
                          </div>
                       )}
                    </div>

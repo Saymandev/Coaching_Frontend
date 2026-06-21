@@ -127,7 +127,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
       <DialogContent className="max-w-[95vw] sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
         <DialogHeader className="p-6 md:p-8 pb-4">
           <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-            Record <span className="text-emerald-500">Manual Payment</span>
+            Record <span className="text-brand-500">Manual Payment</span>
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             Log an offline or manual financial transaction into the academic ledger.
@@ -184,7 +184,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                                    }}
                                    className={cn(
                                      "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
-                                     field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                     field.value === student._id && "bg-brand-500/10 text-brand-500 font-bold"
                                    )}
                                  >
                                    <div className="flex-1 overflow-hidden">
@@ -234,7 +234,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                 <div className="p-4 rounded-xl border border-white/5 bg-white/[0.01] space-y-3 animate-in fade-in duration-300">
                   <div className="flex items-center justify-between border-b border-white/5 pb-2">
                     <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Selected Student Enrollment & Payment Matrix</h4>
-                    <span className="text-[8px] font-black text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Sync Active</span>
+                    <span className="text-[8px] font-black text-brand-500 uppercase tracking-widest bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">Sync Active</span>
                   </div>
                   {enrollments.length === 0 ? (
                     <p className="text-[9px] font-bold text-amber-500/70 uppercase tracking-widest italic py-1">No active enrollments detected for this personnel matrix.</p>
@@ -250,7 +250,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                             className={cn(
                               "text-[9px] font-bold uppercase tracking-wider py-2 px-3 rounded-lg border flex flex-col justify-center gap-1",
                               isFullyPaid 
-                                ? "bg-emerald-500/5 border-emerald-500/10 text-emerald-400" 
+                                ? "bg-brand-500/5 border-brand-500/10 text-brand-400" 
                                 : "bg-amber-500/5 border-amber-500/10 text-amber-400"
                             )}
                           >
@@ -363,7 +363,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Promotion Token</FormLabel>
                       <div className="flex gap-2">
                         <FormControl>
-                          <Input placeholder="ENTER CODE..." {...field} className="uppercase font-black tracking-widest border-emerald-500/20 focus:border-emerald-500 bg-white/5 h-11 md:h-12 text-[10px]" />
+                          <Input placeholder="ENTER CODE..." {...field} className="uppercase font-black tracking-widest border-brand-500/20 focus:border-brand-500 bg-white/5 h-11 md:h-12 text-[10px]" />
                         </FormControl>
                         <Button 
                           type="button" 
@@ -382,11 +382,11 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
               </div>
 
               {discountInfo && (
-                <div className="p-4 md:p-6 rounded-xl md:rounded-[1.5rem] bg-emerald-500/5 border border-emerald-500/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-in zoom-in-95 duration-300">
+                <div className="p-4 md:p-6 rounded-xl md:rounded-[1.5rem] bg-brand-500/5 border border-brand-500/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-in zoom-in-95 duration-300">
                    <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                         <Check className="h-4 w-4 text-emerald-500" />
-                         <span className="text-[10px] font-black uppercase text-emerald-500 tracking-widest">Pricing Adjusted</span>
+                         <Check className="h-4 w-4 text-brand-500" />
+                         <span className="text-[10px] font-black uppercase text-brand-500 tracking-widest">Pricing Adjusted</span>
                       </div>
                       <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-widest">Discount Factor Applied to base liquidity</p>
                    </div>
@@ -396,8 +396,8 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                          <span className="text-[10px] md:text-xs font-black line-through opacity-40">৳ {watchAmount.toLocaleString()}</span>
                       </div>
                       <div className="text-right">
-                         <span className="text-[8px] md:text-[9px] uppercase font-black text-emerald-500/60 block">Settlement</span>
-                         <span className="text-lg md:text-xl font-black italic tracking-tighter text-emerald-400">৳ {discountInfo.final.toLocaleString()}</span>
+                         <span className="text-[8px] md:text-[9px] uppercase font-black text-brand-500/60 block">Settlement</span>
+                         <span className="text-lg md:text-xl font-black italic tracking-tighter text-brand-400">৳ {discountInfo.final.toLocaleString()}</span>
                       </div>
                    </div>
                 </div>
@@ -407,7 +407,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                  <Button 
                    type="submit" 
                    disabled={isLoading}
-                   className="h-12 md:h-14 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20 w-full md:w-auto"
+                   className="h-12 md:h-14 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto"
                  >
                    {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Synchronize Ledger'}
                  </Button>

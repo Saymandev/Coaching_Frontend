@@ -110,7 +110,7 @@ export default function StudentDashboard() {
       <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.5rem] lg:rounded-[3.5rem] border border-white/5 bg-[#030303] shadow-2xl p-1 sm:p-1.5 group">
          {/* Dynamic Grid Background with Glows */}
          <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-10 pointer-events-none" />
-         <div className="absolute top-0 right-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-emerald-500/10 blur-[100px] sm:blur-[140px] rounded-full animate-pulse transition-all duration-[3000ms]" />
+         <div className="absolute top-0 right-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-brand-500/10 blur-[100px] sm:blur-[140px] rounded-full animate-pulse transition-all duration-[3000ms]" />
          <div className="absolute bottom-0 left-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-blue-500/5 blur-[80px] sm:blur-[120px] rounded-full" />
          
          <div className="relative rounded-2xl sm:rounded-[2rem] lg:rounded-[3.4rem] bg-[#080808]/50 backdrop-blur-xl md:backdrop-blur-3xl p-5 sm:p-8 md:p-10 lg:p-14 border border-white/[0.02]">
@@ -120,24 +120,24 @@ export default function StudentDashboard() {
                <div className="space-y-5 sm:space-y-6 md:space-y-8 relative z-10">
                   <div className="space-y-3 md:space-y-4">
                      <div className="flex items-center gap-2 md:gap-3">
-                        <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-ping" />
-                        <span className="text-[8px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] md:tracking-[0.6em] text-emerald-500/80 italic">Neural Link: Synchronized</span>
+                        <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-ping" />
+                        <span className="text-[8px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] md:tracking-[0.6em] text-brand-500/80 italic">Neural Link: Synchronized</span>
                      </div>
                      <div className="space-y-0.5 md:space-y-1">
                         <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-[0.9]">
                           <span className="text-white/20">Active</span> <br/>
                           <span className="text-white">Commander</span> <br/>
-                          <span className="bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent drop-shadow-2xl">{user?.fullName?.split(' ')[0]}</span>
+                          <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent drop-shadow-2xl">{user?.fullName?.split(' ')[0]}</span>
                         </h1>
                      </div>
-                      <p className="text-[8px] sm:text-[9px] md:text-[11px] font-bold text-muted-foreground/40 leading-relaxed max-w-sm uppercase tracking-wider italic decoration-emerald-500/20 underline underline-offset-8 hidden sm:block">
+                      <p className="text-[8px] sm:text-[9px] md:text-[11px] font-bold text-muted-foreground/40 leading-relaxed max-w-sm uppercase tracking-wider italic decoration-brand-500/20 underline underline-offset-8 hidden sm:block">
                         {getTacticalSubtitle()}
                       </p>
                   </div>
 
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 md:gap-4 pt-2 md:pt-4">
                      <Link href="/courses" className="w-full sm:w-auto">
-                        <Button className="h-11 sm:h-12 md:h-14 px-5 sm:px-6 md:px-10 rounded-xl md:rounded-2xl bg-white text-black hover:bg-emerald-500 hover:text-black transition-all duration-500 font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 group shadow-xl shadow-white/5 w-full sm:w-auto">
+                        <Button className="h-11 sm:h-12 md:h-14 px-5 sm:px-6 md:px-10 rounded-xl md:rounded-2xl bg-white text-black hover:bg-brand-500 hover:text-black transition-all duration-500 font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 group shadow-xl shadow-white/5 w-full sm:w-auto">
                            Enter Study Matrix <Rocket className="h-3 w-3 md:h-4 md:w-4 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
                         </Button>
                      </Link>
@@ -158,11 +158,11 @@ export default function StudentDashboard() {
 
                {/* Right: Integrated Sync Modules (Stats Grid) */}
                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 sm:gap-3 md:gap-4 relative">
-                  <div className="absolute inset-0 bg-emerald-500/5 blur-3xl rounded-full hidden lg:block" />
+                  <div className="absolute inset-0 bg-brand-500/5 blur-3xl rounded-full hidden lg:block" />
                   
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-emerald-500/30 transition-all duration-500">
-                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-emerald-500/20 uppercase tracking-widest">IQ Index</div>
-                     <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-emerald-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]">{syndicate?.level || 1}</span>
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-brand-500/30 transition-all duration-500">
+                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-brand-500/20 uppercase tracking-widest">IQ Index</div>
+                     <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]">{syndicate?.level || 1}</span>
                      <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/30">Intelligence</span>
                   </div>
 
@@ -215,10 +215,10 @@ export default function StudentDashboard() {
            <div className="space-y-4 sm:space-y-6">
               <div className="flex items-center justify-between px-1 sm:px-2">
                  <div className="flex items-center gap-2 sm:gap-3">
-                    <Target className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-500" />
-                    <h2 className="text-base sm:text-lg font-black uppercase italic tracking-tighter">Current <span className="text-emerald-500">Operation Pulse</span></h2>
+                    <Target className="h-4 w-4 sm:h-5 sm:w-5 text-brand-500" />
+                    <h2 className="text-base sm:text-lg font-black uppercase italic tracking-tighter">Current <span className="text-brand-500">Operation Pulse</span></h2>
                  </div>
-                 <Link href="/courses" className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 hover:text-emerald-500 transition-colors">Tactical Overview</Link>
+                 <Link href="/courses" className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 hover:text-brand-500 transition-colors">Tactical Overview</Link>
               </div>
 
               {!isLoading && enrollments.length > 0 ? (
@@ -227,23 +227,23 @@ export default function StudentDashboard() {
                     <Link 
                       key={enrollment._id}
                       href={`/courses/watch/${(enrollment.batch as any)?.course?._id}`}
-                      className="group relative min-h-[140px] sm:min-h-[160px] md:min-h-[180px] rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-5 sm:p-6 hover:border-emerald-500/40 transition-all shadow-xl overflow-hidden flex flex-col justify-between"
+                      className="group relative min-h-[140px] sm:min-h-[160px] md:min-h-[180px] rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-5 sm:p-6 hover:border-brand-500/40 transition-all shadow-xl overflow-hidden flex flex-col justify-between"
                     >
                        <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-5 transition-all scale-150 transform">
-                          <Rocket className="h-24 w-24 text-emerald-500" />
+                          <Rocket className="h-24 w-24 text-brand-500" />
                        </div>
                        <div className="space-y-3 sm:space-y-4 relative z-10">
                           <div className="flex items-start justify-between">
                              <div className="space-y-1 min-w-0 flex-1 mr-2">
-                                <h4 className="text-xs sm:text-sm font-black tracking-tight leading-tight uppercase group-hover:text-emerald-400 transition-colors line-clamp-2">{(enrollment.batch as any)?.course?.title}</h4>
+                                <h4 className="text-xs sm:text-sm font-black tracking-tight leading-tight uppercase group-hover:text-brand-400 transition-colors line-clamp-2">{(enrollment.batch as any)?.course?.title}</h4>
                                 <p className="text-[8px] sm:text-[9px] font-black text-muted-foreground/20 uppercase tracking-widest italic">{(enrollment.batch as any)?.name}</p>
                              </div>
-                             <ChevronRight className="h-4 w-4 text-white/10 group-hover:text-emerald-500 flex-shrink-0 mt-0.5" />
+                             <ChevronRight className="h-4 w-4 text-white/10 group-hover:text-brand-500 flex-shrink-0 mt-0.5" />
                           </div>
                           <div className="space-y-1.5 sm:space-y-2">
                              <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-black tracking-widest uppercase">
                                 <span className="text-muted-foreground/30">Curriculum Sync</span>
-                                <span className="text-emerald-500">{Math.min(100, enrollment.progressPercentage || 0)}%</span>
+                                <span className="text-brand-500">{Math.min(100, enrollment.progressPercentage || 0)}%</span>
                              </div>
                              <Progress value={Math.min(100, enrollment.progressPercentage || 0)} className="h-1 bg-white/5" />
                           </div>

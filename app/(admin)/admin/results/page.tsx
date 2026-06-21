@@ -453,12 +453,12 @@ export default function ResultsPage() {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Sector: Evaluations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Result <br/> <span className="text-emerald-500 not-italic">Matrix</span>
+            Result <br/> <span className="text-brand-500 not-italic">Matrix</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Evaluation Hub <ChevronRight className="h-3 w-3" /> Performance Analytics
@@ -487,7 +487,7 @@ export default function ResultsPage() {
                   }
                 }}
                 disabled={publishMutation.isPending || !results || results.length === 0}
-                className="h-12 px-6 rounded-2xl bg-emerald-500 text-black hover:bg-emerald-400 font-black uppercase text-[10px] tracking-widest flex items-center gap-2 shadow-lg shadow-emerald-500/20"
+                className="h-12 px-6 rounded-2xl bg-brand-500 text-black hover:bg-brand-400 font-black uppercase text-[10px] tracking-widest flex items-center gap-2 shadow-lg shadow-brand-500/20"
               >
                 {publishMutation.isPending ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -526,8 +526,8 @@ export default function ResultsPage() {
 
       {results.length === 0 && !isResultsLoading ? (
         <div className="h-96 flex flex-col items-center justify-center border border-dashed border-white/5 rounded-[3rem] bg-white/[0.01] gap-6 text-center px-8">
-           <div className="h-20 w-20 rounded-full bg-emerald-500/5 flex items-center justify-center border border-emerald-500/10">
-              <BarChart3 className="h-8 w-8 text-emerald-500/40" />
+           <div className="h-20 w-20 rounded-full bg-brand-500/5 flex items-center justify-center border border-brand-500/10">
+              <BarChart3 className="h-8 w-8 text-brand-500/40" />
            </div>
            <div className="space-y-2">
               <h3 className="text-xl font-black uppercase italic tracking-tight">Analytical Idle Mode</h3>
@@ -539,7 +539,7 @@ export default function ResultsPage() {
       ) : (
         <div className="space-y-8 animate-in slide-in-from-right-8 duration-500">
            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-8 rounded-[2.5rem] bg-emerald-500 text-black shadow-2xl shadow-emerald-500/20 flex flex-col justify-between h-48 group overflow-hidden relative">
+              <div className="p-8 rounded-[2.5rem] bg-brand-500 text-black shadow-2xl shadow-brand-500/20 flex flex-col justify-between h-48 group overflow-hidden relative">
                  <div className="absolute top-0 right-0 p-12 bg-white/10 rounded-full -m-12 group-hover:scale-110 transition-transform" />
                  <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-60">Avg Collective Score</span>
                  <div className="flex items-end gap-2">
@@ -553,7 +553,7 @@ export default function ResultsPage() {
               <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-white/5 flex flex-col justify-between h-48">
                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Highest Peak</span>
                  <div className="flex items-end gap-2">
-                    <span className="text-6xl font-black tracking-tighter italic leading-none text-emerald-500">
+                    <span className="text-6xl font-black tracking-tighter italic leading-none text-brand-500">
                       {results.length > 0 ? Math.max(...results.map((r: any) => r.totalMarksObtained)) : '0'}
                     </span>
                     <span className="text-xl font-black uppercase text-muted-foreground/40 mb-1">Pts</span>
@@ -573,7 +573,7 @@ export default function ResultsPage() {
 
            <div className="space-y-4">
               <div className="flex items-center justify-between px-4">
-                 <h3 className="text-xs font-black uppercase tracking-[0.3em] text-emerald-500">Participation Ledger</h3>
+                 <h3 className="text-xs font-black uppercase tracking-[0.3em] text-brand-500">Participation Ledger</h3>
                  <span className="text-[10px] font-bold text-muted-foreground uppercase">{results.length} Identity Signals Detected</span>
               </div>
               <ResultTable 
@@ -600,17 +600,17 @@ export default function ResultsPage() {
 
       <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
         <DialogContent className="max-w-4xl bg-black border-white/10 rounded-[2.5rem] p-8 overflow-hidden h-[85vh] flex flex-col">
-          <div className="absolute top-0 right-0 p-24 -m-12 bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-0 right-0 p-24 -m-12 bg-brand-500/5 rounded-full blur-[100px] pointer-events-none" />
           
           <DialogHeader className="relative z-10 mb-8 pb-8 border-b border-white/5">
             <div className="flex justify-between items-start">
               <div>
-                <div className="flex items-center gap-2 text-emerald-500 mb-2">
+                <div className="flex items-center gap-2 text-brand-500 mb-2">
                   <UserIcon className="h-4 w-4" />
                   <span className="text-[9px] font-black uppercase tracking-[0.4em]">Sector Protocol: Personnel Evaluation</span>
                 </div>
                 <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter leading-none">
-                  {selectedResult?.student?.user?.fullName} <br/> <span className="text-emerald-500 not-italic">Scoreboard</span>
+                  {selectedResult?.student?.user?.fullName} <br/> <span className="text-brand-500 not-italic">Scoreboard</span>
                 </DialogTitle>
                 <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-2">
                   Analyzing performance vectors for {selectedResult?.exam?.title}
@@ -618,7 +618,7 @@ export default function ResultsPage() {
               </div>
               <div className="flex flex-col items-end gap-2 px-6 py-4 rounded-3xl bg-white/5 border border-white/5">
                  <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Aggregate Achievement</span>
-                 <span className="text-4xl font-black italic text-emerald-500 leading-none">{selectedResult?.totalMarksObtained} <span className="text-xs opacity-40 uppercase not-italic">Pts</span></span>
+                 <span className="text-4xl font-black italic text-brand-500 leading-none">{selectedResult?.totalMarksObtained} <span className="text-xs opacity-40 uppercase not-italic">Pts</span></span>
               </div>
             </div>
           </DialogHeader>
@@ -627,7 +627,7 @@ export default function ResultsPage() {
              <div className="relative z-10 space-y-6">
               {isLoadingDetail ? (
                 <div className="flex flex-col items-center justify-center py-20 gap-4">
-                  <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+                  <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
                   <span className="text-xs font-black uppercase tracking-widest text-muted-foreground">Loading Question Data...</span>
                 </div>
               ) : (fullResult || selectedResult)?.answers.map((answer: any, index: number) => {
@@ -637,8 +637,8 @@ export default function ResultsPage() {
                 return (
                 <div key={index} className="p-6 rounded-3xl bg-white/[0.02] border border-white/5 space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Vector {(index+1).toString().padStart(2, '0')}</span>
-                    <Badge className={answer.isCorrect ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/10" : "bg-red-500/10 text-red-500 border-red-500/10"}>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Vector {(index+1).toString().padStart(2, '0')}</span>
+                    <Badge className={answer.isCorrect ? "bg-brand-500/10 text-brand-500 border-brand-500/10" : "bg-red-500/10 text-red-500 border-red-500/10"}>
                        {answer.isCorrect ? 'VALID SIGNAL' : 'SIGNAL ERROR'}
                     </Badge>
                   </div>
@@ -661,20 +661,20 @@ export default function ResultsPage() {
                           const isWrongChoice = isStudentChoice && !isCorrectOption;
                           return (
                             <div key={oi} className={`p-3 rounded-xl border text-xs font-bold flex items-center gap-2 ${
-                              isCorrectAndChosen ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400 ring-2 ring-emerald-500/40' :
+                              isCorrectAndChosen ? 'border-brand-500 bg-brand-500/10 text-brand-400 ring-2 ring-brand-500/40' :
                               isWrongChoice ? 'border-red-500/30 bg-red-500/5 text-red-400' : 
-                              isCorrectOption ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-400' : 
+                              isCorrectOption ? 'border-brand-500/30 bg-brand-500/5 text-brand-400' : 
                               'border-white/5 bg-black text-white/60'
                             }`}>
                               <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-black ${
-                                isCorrectAndChosen ? 'bg-emerald-500 text-black' :
+                                isCorrectAndChosen ? 'bg-brand-500 text-black' :
                                 isWrongChoice ? 'bg-red-500/20 text-red-500' :
-                                isCorrectOption ? 'bg-emerald-500/20 text-emerald-500' : 
+                                isCorrectOption ? 'bg-brand-500/20 text-brand-500' : 
                                 'bg-white/5 text-white/30'
                               }`}>{optionLetter}</span>
                               <MathRenderer content={opt} />
-                              {isCorrectAndChosen && <CheckCircle2 className="h-4 w-4 ml-auto text-emerald-500" />}
-                              {isCorrectOption && !isStudentChoice && <CheckCircle2 className="h-3 w-3 ml-auto text-emerald-500/50" />}
+                              {isCorrectAndChosen && <CheckCircle2 className="h-4 w-4 ml-auto text-brand-500" />}
+                              {isCorrectOption && !isStudentChoice && <CheckCircle2 className="h-3 w-3 ml-auto text-brand-500/50" />}
                               {isWrongChoice && <span className="ml-auto text-[9px] text-red-400 font-black">✗</span>}
                             </div>
                           );
@@ -692,7 +692,7 @@ export default function ResultsPage() {
                             type="number"
                             value={editMarks[answer.questionId]?.marks || 0}
                             onChange={(e) => handleUpdateMark(answer.questionId, parseFloat(e.target.value))}
-                            className="bg-emerald-500/5 border-emerald-500/20 text-emerald-500 font-black h-10 rounded-xl"
+                            className="bg-brand-500/5 border-brand-500/20 text-brand-500 font-black h-10 rounded-xl"
                           />
                        </div>
                     </div>
@@ -723,7 +723,7 @@ export default function ResultsPage() {
              <Button 
                onClick={handleSubmitAssessment}
                disabled={gradeResult.isPending}
-               className="h-12 px-10 rounded-2xl bg-emerald-500 text-black text-[10px] font-black uppercase tracking-[0.3em] hover:bg-emerald-400 transition-all shadow-xl"
+               className="h-12 px-10 rounded-2xl bg-brand-500 text-black text-[10px] font-black uppercase tracking-[0.3em] hover:bg-brand-400 transition-all shadow-xl"
              >
                 {gradeResult.isPending ? (
                   <div className="flex items-center gap-2">

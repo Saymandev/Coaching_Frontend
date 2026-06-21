@@ -88,12 +88,12 @@ export default function TeacherLiveSessionsPage() {
       {/* Header HUD */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <Video className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Broadcast: Live Operations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Temporal <br/> <span className="text-emerald-500 not-italic">Session Matrix</span>
+            Temporal <br/> <span className="text-brand-500 not-italic">Session Matrix</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Command Center <ChevronRight className="h-3 w-3" /> Synchronous Instruction
@@ -105,7 +105,7 @@ export default function TeacherLiveSessionsPage() {
             setEditingSession(undefined);
             setIsFormOpen(true);
           }}
-          className="h-14 px-8 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-emerald-500/20"
+          className="h-14 px-8 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-brand-500/20"
         >
            Schedule Live Node <Plus className="h-4 w-4" />
         </Button>
@@ -113,12 +113,12 @@ export default function TeacherLiveSessionsPage() {
 
       {/* Analytics Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-emerald-500/30 transition-all duration-500">
+         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
-               <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                  <Zap className="h-6 w-6 text-emerald-500" />
+               <div className="h-12 w-12 rounded-2xl bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
+                  <Zap className="h-6 w-6 text-brand-500" />
                </div>
-               <Badge className="bg-emerald-500 text-black text-[8px] font-black uppercase">Active</Badge>
+               <Badge className="bg-brand-500 text-black text-[8px] font-black uppercase">Active</Badge>
             </div>
             <div className="space-y-1">
                <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Active Transmissions</span>
@@ -128,7 +128,7 @@ export default function TeacherLiveSessionsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-emerald-500/30 transition-all duration-500">
+         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                   <Calendar className="h-6 w-6 text-blue-500" />
@@ -143,7 +143,7 @@ export default function TeacherLiveSessionsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-emerald-500/30 transition-all duration-500">
+         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
                   <Target className="h-6 w-6 text-amber-500" />

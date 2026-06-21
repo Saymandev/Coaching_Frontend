@@ -107,7 +107,7 @@ export default function ExamResultPage() {
   return (
     <div className="min-h-screen bg-black text-white p-8 lg:p-20 overflow-hidden relative">
       {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2" />
 
       <div className="max-w-5xl mx-auto space-y-12 relative z-10" id="result-content">
@@ -117,10 +117,10 @@ export default function ExamResultPage() {
             <motion.div 
                initial={{ scale: 0, rotate: -20 }}
                animate={{ scale: 1, rotate: 0 }}
-               className="h-24 w-24 rounded-3xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 border border-white/10 flex items-center justify-center shadow-2xl relative"
+               className="h-24 w-24 rounded-3xl bg-gradient-to-br from-brand-500/20 to-blue-500/20 border border-white/10 flex items-center justify-center shadow-2xl relative"
             >
                {result.isPassed ? (
-                  <Trophy className="h-12 w-12 text-emerald-500" />
+                  <Trophy className="h-12 w-12 text-brand-500" />
                ) : (
                   <ShieldCheck className="h-12 w-12 text-red-500" />
                )}
@@ -137,7 +137,7 @@ export default function ExamResultPage() {
 
             <div className="space-y-2">
                <h1 className="text-4xl lg:text-6xl font-black uppercase italic tracking-tighter">
-                  Protocol <span className={result.isPassed ? "text-emerald-500" : "text-red-500"}>
+                  Protocol <span className={result.isPassed ? "text-brand-500" : "text-red-500"}>
                     {result.isPassed ? "Successful" : "Failed"}
                   </span>
                </h1>
@@ -147,10 +147,10 @@ export default function ExamResultPage() {
 
           {/* 2. Primary Metrics HUD */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-             <div className="p-8 rounded-[2.5rem] bg-emerald-500/5 border border-emerald-500/10 flex flex-col items-center justify-center gap-2 group hover:border-emerald-500/20 transition-all">
-                <CheckCircle2 className="h-5 w-5 text-emerald-500 mb-2" />
-                <span className="text-3xl font-black italic text-emerald-500">{result.totalCorrect || 0}</span>
-                <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500/40">Correct Answers</span>
+             <div className="p-8 rounded-[2.5rem] bg-brand-500/5 border border-brand-500/10 flex flex-col items-center justify-center gap-2 group hover:border-brand-500/20 transition-all">
+                <CheckCircle2 className="h-5 w-5 text-brand-500 mb-2" />
+                <span className="text-3xl font-black italic text-brand-500">{result.totalCorrect || 0}</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/40">Correct Answers</span>
              </div>
 
              <div className="p-8 rounded-[2.5rem] bg-red-500/5 border border-red-500/10 flex flex-col items-center justify-center gap-2 group hover:border-red-500/20 transition-all">
@@ -179,9 +179,9 @@ export default function ExamResultPage() {
              <div className="p-8 rounded-[2.5rem] bg-white/[0.05] border border-white/10 flex flex-col items-center justify-center gap-2 group hover:border-white/20 transition-all relative overflow-hidden">
                 <div className={cn(
                   "absolute inset-0 bg-gradient-to-br opacity-[0.03]",
-                  result.isPassed ? "from-emerald-500" : "from-red-500"
+                  result.isPassed ? "from-brand-500" : "from-red-500"
                 )} />
-                <Target className={cn("h-5 w-5 mb-2", result.isPassed ? "text-emerald-500" : "text-red-500")} />
+                <Target className={cn("h-5 w-5 mb-2", result.isPassed ? "text-brand-500" : "text-red-500")} />
                 <div className="flex items-baseline gap-1">
                    <span className="text-3xl font-black italic text-white">{result.totalMarksObtained}</span>
                    <span className="text-xs font-bold text-white/20">/ {result.totalMarks}</span>
@@ -222,8 +222,8 @@ export default function ExamResultPage() {
                  
                  if (!isUnattempted) {
                      if (answer.isCorrect) {
-                         statusColor = "border-emerald-500/20 bg-emerald-500/[0.03]";
-                         statusBadge = "bg-emerald-500/10 text-emerald-500";
+                         statusColor = "border-brand-500/20 bg-brand-500/[0.03]";
+                         statusBadge = "bg-brand-500/10 text-brand-500";
                          statusText = "Correct";
                          StatusIcon = CheckCircle2;
                      } else {
@@ -274,7 +274,7 @@ export default function ExamResultPage() {
                           </div>
                        </div>
                        <div className="text-left sm:text-right shrink-0 pl-10 sm:pl-0 mt-2 sm:mt-0">
-                          <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-500" : answer.marksObtained > 0 ? "text-emerald-500" : "text-white/30")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
+                          <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-500" : answer.marksObtained > 0 ? "text-brand-500" : "text-white/30")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
                        </div>
                     </div>
 
@@ -293,9 +293,9 @@ export default function ExamResultPage() {
                              let iconEl = null;
                              
                              if (isCorrectOption) {
-                                optionStyle = "border-emerald-500/30 bg-emerald-500/[0.06] text-emerald-400";
-                                labelStyle = "border-emerald-500/40 text-emerald-500 bg-emerald-500/10";
-                                iconEl = <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />;
+                                optionStyle = "border-brand-500/30 bg-brand-500/[0.06] text-brand-400";
+                                labelStyle = "border-brand-500/40 text-brand-500 bg-brand-500/10";
+                                iconEl = <CheckCircle2 className="h-4 w-4 text-brand-500 shrink-0" />;
                              }
                              if (isWrongPick) {
                                 optionStyle = "border-red-500/30 bg-red-500/[0.06] text-red-400";
@@ -304,9 +304,9 @@ export default function ExamResultPage() {
                              }
                              // If student picked the correct one
                              if (isStudentPick && answer.isCorrect) {
-                                optionStyle = "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.05)]";
-                                labelStyle = "border-emerald-500 text-white bg-emerald-600";
-                                iconEl = <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />;
+                                optionStyle = "border-brand-500/40 bg-brand-500/10 text-brand-300 shadow-[0_0_20px_rgba(16,185,129,0.05)]";
+                                labelStyle = "border-brand-500 text-white bg-brand-600";
+                                iconEl = <CheckCircle2 className="h-4 w-4 text-brand-400 shrink-0" />;
                              }
                              
                              return (
@@ -331,15 +331,15 @@ export default function ExamResultPage() {
                     {!isMcqType && (
                        <div className="ml-0 md:ml-[3.5rem] space-y-3">
                           {!isUnattempted && (
-                             <div className={cn("p-4 rounded-2xl border", answer.isCorrect ? "border-emerald-500/20 bg-emerald-500/5" : "border-red-500/20 bg-red-500/5")}>
+                             <div className={cn("p-4 rounded-2xl border", answer.isCorrect ? "border-brand-500/20 bg-brand-500/5" : "border-red-500/20 bg-red-500/5")}>
                                 <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-1">Your Answer</span>
-                                <p className={cn("text-sm font-semibold leading-relaxed", answer.isCorrect ? "text-emerald-400" : "text-red-400")}>{answer.studentAnswer}</p>
+                                <p className={cn("text-sm font-semibold leading-relaxed", answer.isCorrect ? "text-brand-400" : "text-red-400")}>{answer.studentAnswer}</p>
                              </div>
                           )}
                           {(!answer.isCorrect || isUnattempted) && correctAnswerText && (
-                             <div className="p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
-                                <span className="text-[9px] font-black uppercase tracking-widest text-emerald-500/60 block mb-1">Correct Answer</span>
-                                <p className="text-sm font-semibold text-emerald-400 leading-relaxed">{correctAnswerText}</p>
+                             <div className="p-4 rounded-2xl border border-brand-500/20 bg-brand-500/5">
+                                <span className="text-[9px] font-black uppercase tracking-widest text-brand-500/60 block mb-1">Correct Answer</span>
+                                <p className="text-sm font-semibold text-brand-400 leading-relaxed">{correctAnswerText}</p>
                              </div>
                           )}
                        </div>
@@ -374,7 +374,7 @@ export default function ExamResultPage() {
          <div className="flex items-center justify-center gap-6 pt-10 no-print" data-html2canvas-ignore="true">
             <Button 
                onClick={() => router.push('/dashboard')}
-               className="h-16 px-12 rounded-[2rem] bg-white text-black hover:bg-emerald-500 transition-all font-black uppercase tracking-[0.2em] text-[10px] group shadow-2xl shadow-emerald-500/10"
+               className="h-16 px-12 rounded-[2rem] bg-white text-black hover:bg-brand-500 transition-all font-black uppercase tracking-[0.2em] text-[10px] group shadow-2xl shadow-brand-500/10"
             >
                Return to Nexus <ArrowRight className="ml-3 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Button>

@@ -26,7 +26,7 @@ export default function SyndicateLeaderboardPage() {
       <section className="relative p-10 lg:p-14 rounded-[4rem] bg-[#030303] border border-white/5 overflow-hidden shadow-2xl group">
          <div className="absolute inset-0 pointer-events-none opacity-20">
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[140px] translate-x-1/4 -translate-y-1/4" />
-            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-500 rounded-full blur-[120px] -translate-x-1/4 translate-y-1/4" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-500 rounded-full blur-[120px] -translate-x-1/4 translate-y-1/4" />
          </div>
 
          <div className="relative z-10 flex flex-col items-center gap-6 text-center">
@@ -35,12 +35,12 @@ export default function SyndicateLeaderboardPage() {
                <span className="text-[10px] font-black uppercase tracking-[0.6em] text-blue-500/60 italic">Global Sync Active</span>
             </div>
             
-            <div className="h-24 w-24 rounded-[2rem] bg-gradient-to-br from-blue-500/20 to-emerald-500/20 border border-white/10 flex items-center justify-center mb-2 shadow-[0_0_60px_rgba(59,130,246,0.2)]">
+            <div className="h-24 w-24 rounded-[2rem] bg-gradient-to-br from-blue-500/20 to-brand-500/20 border border-white/10 flex items-center justify-center mb-2 shadow-[0_0_60px_rgba(59,130,246,0.2)]">
                <Crown className="h-10 w-10 text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
             </div>
 
             <h1 className="text-5xl lg:text-7xl font-black uppercase italic tracking-tighter text-white leading-none">
-              The <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Syndicate</span>
+              The <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-brand-400">Syndicate</span>
             </h1>
             <p className="max-w-xl text-xs font-bold text-muted-foreground uppercase leading-relaxed tracking-[0.2em]">
               The official institutional roster. Synchronize your cognitive signature and climb the ranks. Only the elite survive the matrix.
@@ -53,7 +53,7 @@ export default function SyndicateLeaderboardPage() {
          <div className="lg:col-span-8 space-y-6">
             <div className="flex items-center justify-between px-4">
                <h3 className="text-xs font-black uppercase tracking-[0.4em] text-white/50">High-Performance Roster</h3>
-               <span className="text-[10px] font-bold text-emerald-400 uppercase">{leaderboard.length} Personnel</span>
+               <span className="text-[10px] font-bold text-brand-400 uppercase">{leaderboard.length} Personnel</span>
             </div>
 
             <div className="space-y-4">
@@ -74,7 +74,7 @@ export default function SyndicateLeaderboardPage() {
                               isMe 
                                  ? "bg-blue-600/10 border-blue-500/30 hover:border-blue-500/50" 
                                  : isTop3
-                                    ? "bg-emerald-500/5 border-emerald-500/20 hover:bg-emerald-500/10"
+                                    ? "bg-brand-500/5 border-brand-500/20 hover:bg-brand-500/10"
                                     : "bg-white/[0.02] border-white/5 hover:bg-white/[0.05]"
                            )}
                         >
@@ -82,7 +82,7 @@ export default function SyndicateLeaderboardPage() {
                            <div className={cn(
                               "h-14 w-14 rounded-2xl flex items-center justify-center font-black italic text-2xl transition-colors shrink-0 shadow-inner",
                               isTop3 
-                                 ? "bg-gradient-to-br from-emerald-400 to-emerald-600 text-black shadow-emerald-500/50" 
+                                 ? "bg-gradient-to-br from-brand-400 to-brand-600 text-black shadow-brand-500/50" 
                                  : "bg-white/5 text-white/40"
                            )}>
                               #{entry.rank}
@@ -100,7 +100,7 @@ export default function SyndicateLeaderboardPage() {
                               <div className="flex items-center gap-4 mt-1.5 text-muted-foreground">
                                  <span className={cn(
                                     "text-[10px] font-black flex items-center gap-1.5 uppercase tracking-widest",
-                                    isTop3 && "text-emerald-400/80"
+                                    isTop3 && "text-brand-400/80"
                                  )}>
                                     <Activity className="h-3.5 w-3.5" /> {entry.xp || 0} PTS
                                  </span>
@@ -124,15 +124,15 @@ export default function SyndicateLeaderboardPage() {
                                  </div>
                               )}
                               {isTop3 && (
-                                 <div className="h-12 w-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-                                    <Crown className="h-6 w-6 text-emerald-400" />
+                                 <div className="h-12 w-12 rounded-xl bg-brand-500/20 flex items-center justify-center">
+                                    <Crown className="h-6 w-6 text-brand-400" />
                                  </div>
                               )}
                            </div>
 
                            {/* Background Glow for Top Ranks */}
                            {isTop3 && (
-                              <div className="absolute right-0 top-1/2 -translate-y-1/2 p-24 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+                              <div className="absolute right-0 top-1/2 -translate-y-1/2 p-24 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
                            )}
                            {isMe && (
                               <div className="absolute right-0 top-1/2 -translate-y-1/2 p-24 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -208,11 +208,11 @@ export default function SyndicateLeaderboardPage() {
                <div className="space-y-2">
                   <span className="text-[10px] font-black uppercase tracking-widest text-white/60">XP Mechanisms</span>
                   <ul className="space-y-1.5 text-[9px] font-bold text-muted-foreground uppercase tracking-widest">
-                     <li className="flex justify-between"><span>Daily Login</span><span className="text-emerald-400">+5 XP</span></li>
-                     <li className="flex justify-between"><span>Lesson Completion</span><span className="text-emerald-400">+10 XP</span></li>
-                     <li className="flex justify-between"><span>Doubt Resolution</span><span className="text-emerald-400">+15 XP</span></li>
-                     <li className="flex justify-between"><span>Assignment Submission</span><span className="text-emerald-400">+20 XP</span></li>
-                     <li className="flex justify-between"><span>Exam Passed</span><span className="text-emerald-400">+50 XP</span></li>
+                     <li className="flex justify-between"><span>Daily Login</span><span className="text-brand-400">+5 XP</span></li>
+                     <li className="flex justify-between"><span>Lesson Completion</span><span className="text-brand-400">+10 XP</span></li>
+                     <li className="flex justify-between"><span>Doubt Resolution</span><span className="text-brand-400">+15 XP</span></li>
+                     <li className="flex justify-between"><span>Assignment Submission</span><span className="text-brand-400">+20 XP</span></li>
+                     <li className="flex justify-between"><span>Exam Passed</span><span className="text-brand-400">+50 XP</span></li>
                   </ul>
                </div>
             </div>

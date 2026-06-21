@@ -95,7 +95,7 @@ export default function GuardiansPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-4xl font-black uppercase tracking-tighter italic">
-            Guardian <span className="text-emerald-500">Node</span>
+            Guardian <span className="text-brand-500">Node</span>
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
             Oversee and recalibrate student connectivity protocols.
@@ -103,7 +103,7 @@ export default function GuardiansPage() {
         </div>
         <Button 
           onClick={handleOpenCreate}
-          className="h-12 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20"
+          className="h-12 px-6 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
         >
           <Users className="mr-2 h-4 w-4" /> Synthesize Guardian
         </Button>

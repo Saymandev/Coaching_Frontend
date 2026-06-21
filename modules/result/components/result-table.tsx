@@ -47,7 +47,7 @@ export const ResultTable = ({
   if (isLoading) {
     return (
       <div className="w-full h-64 flex flex-col items-center justify-center gap-4 border border-white/5 rounded-[2rem] bg-white/[0.02]">
-        <Activity className="h-8 w-8 text-emerald-500 animate-spin" />
+        <Activity className="h-8 w-8 text-brand-500 animate-spin" />
         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Synchronizing Performance Data...</span>
       </div>
     );
@@ -67,7 +67,7 @@ export const ResultTable = ({
                       onSelectAll(checked ? results.map(r => r._id) : []);
                     }
                   }}
-                  className="border-white/20 data-[state=checked]:bg-emerald-500 data-[state=checked]:border-emerald-500"
+                  className="border-white/20 data-[state=checked]:bg-brand-500 data-[state=checked]:border-brand-500"
                 />
               </TableHead>
             )}
@@ -96,17 +96,17 @@ export const ResultTable = ({
                     <Checkbox 
                       checked={selectedIds.includes(result._id)}
                       onCheckedChange={() => onSelect(result._id)}
-                      className="border-white/20 data-[state=checked]:bg-emerald-500 data-[state=checked]:border-emerald-500"
+                      className="border-white/20 data-[state=checked]:bg-brand-500 data-[state=checked]:border-brand-500"
                     />
                   </TableCell>
                 )}
                 <TableCell className={`${onSelect ? 'pl-4' : 'pl-8'}`}>
                   <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                       <User className="h-4 w-4 text-emerald-500" />
+                    <div className="h-10 w-10 rounded-full bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+                       <User className="h-4 w-4 text-brand-500" />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">
+                      <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">
                         {result.student?.user?.fullName}
                       </span>
                       <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest mt-1">
@@ -117,19 +117,19 @@ export const ResultTable = ({
                 </TableCell>
                 <TableCell className="text-center">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white/5 border border-white/5 font-black italic">
-                    <Award className="h-4 w-4 text-emerald-500" />
+                    <Award className="h-4 w-4 text-brand-500" />
                     <span className="text-sm text-white">{result.totalMarksObtained}</span>
                     <span className="text-[10px] text-muted-foreground uppercase opacity-40">Pts</span>
                   </div>
                 </TableCell>
                 <TableCell className="text-center">
                   {result.isPassed ? (
-                    <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 font-black text-[9px] tracking-[0.2em] px-3 py-1 uppercase">Qualified</Badge>
+                    <Badge className="bg-brand-500/10 text-brand-400 border-brand-500/20 font-black text-[9px] tracking-[0.2em] px-3 py-1 uppercase">Qualified</Badge>
                   ) : (
                     <Badge className="bg-red-500/10 text-red-400 border-red-500/20 font-black text-[9px] tracking-[0.2em] px-3 py-1 uppercase">Below Par</Badge>
                   )}
                   {result.isGraded ? (
-                    <div className="flex items-center justify-center gap-1 mt-2 text-[8px] font-black uppercase text-emerald-500/60 tracking-wider">
+                    <div className="flex items-center justify-center gap-1 mt-2 text-[8px] font-black uppercase text-brand-500/60 tracking-wider">
                        <CheckCircle2 className="h-3 w-3" /> Graded
                     </div>
                   ) : (
@@ -151,7 +151,7 @@ export const ResultTable = ({
                     <Button 
                       onClick={() => onViewDetails(result)}
                       variant="ghost" 
-                      className="h-10 w-10 p-0 hover:bg-emerald-500 hover:text-black rounded-xl transition-all"
+                      className="h-10 w-10 p-0 hover:bg-brand-500 hover:text-black rounded-xl transition-all"
                     >
                       <Eye className="h-5 w-5" />
                     </Button>

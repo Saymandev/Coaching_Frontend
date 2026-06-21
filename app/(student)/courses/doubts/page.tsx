@@ -360,7 +360,7 @@ export default function DoubtsPage() {
             <div className={cn(
               "h-16 w-16 rounded-2xl flex flex-col items-center justify-center border transition-all",
               doubt.status === 'resolved' 
-                ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" 
+                ? "bg-brand-500/10 border-brand-500/20 text-brand-500" 
                 : "bg-blue-500/10 border-blue-500/20 text-blue-500 shadow-xl shadow-blue-500/5 group-hover:scale-110"
             )}>
                {doubt.status === 'resolved' ? <CheckCircle2 className="h-6 w-6" /> : <Clock className="h-6 w-6 animate-pulse" />}
@@ -406,8 +406,8 @@ export default function DoubtsPage() {
                     onClick={(e) => { e.stopPropagation(); upvoteDoubt.mutate(doubt._id); }}
                     className="flex items-center gap-2 group/upvote"
                   >
-                     <ArrowUpCircle className="h-3 w-3 text-muted-foreground/40 group-hover/upvote:text-emerald-500 transition-colors" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 group-hover/upvote:text-emerald-500">{doubt.upvotes || 0} Consensus</span>
+                     <ArrowUpCircle className="h-3 w-3 text-muted-foreground/40 group-hover/upvote:text-brand-500 transition-colors" />
+                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 group-hover/upvote:text-brand-500">{doubt.upvotes || 0} Consensus</span>
                   </button>
                   <div className="flex items-center gap-2">
                      <Calendar className="h-3 w-3 text-muted-foreground/40" />
@@ -429,7 +429,7 @@ export default function DoubtsPage() {
                <DialogHeader className="space-y-4 text-left">
                   <div className="flex items-center justify-between">
                      <Badge className={cn("text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-lg", 
-                       currentDoubt?.status === 'resolved' ? "bg-emerald-500/20 text-emerald-500" : "bg-blue-500/20 text-blue-500"
+                       currentDoubt?.status === 'resolved' ? "bg-brand-500/20 text-brand-500" : "bg-blue-500/20 text-blue-500"
                      )}>
                         {currentDoubt?.status} SIGNAL
                      </Badge>
@@ -471,7 +471,7 @@ export default function DoubtsPage() {
                         className={cn(
                           "p-5 rounded-2xl border transition-all",
                           reply.isAcceptedSolution 
-                            ? "bg-emerald-500/5 border-emerald-500/20 ring-1 ring-emerald-500/20" 
+                            ? "bg-brand-500/5 border-brand-500/20 ring-1 ring-brand-500/20" 
                             : "bg-white/5 border-white/5"
                         )}
                       >
@@ -486,14 +486,14 @@ export default function DoubtsPage() {
                               </div>
                            </div>
                            {reply.isAcceptedSolution && (
-                             <Badge className="bg-emerald-500 text-black text-[7px] font-black uppercase tracking-widest border-none">Accepted Solution</Badge>
+                             <Badge className="bg-brand-500 text-black text-[7px] font-black uppercase tracking-widest border-none">Accepted Solution</Badge>
                            )}
                            {currentDoubt?.status !== 'resolved' && (user?.id === currentDoubt?.student?._id || user?.id === currentDoubt?.student) && (
                              <Button 
                               onClick={() => resolveDoubt.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
                               size="sm" 
                               variant="outline" 
-                              className="h-7 text-[7px] font-black uppercase tracking-widest border-emerald-500/30 text-emerald-500 hover:bg-emerald-500 hover:text-black"
+                              className="h-7 text-[7px] font-black uppercase tracking-widest border-brand-500/30 text-brand-500 hover:bg-brand-500 hover:text-black"
                              >
                                Mark as Solution
                              </Button>
@@ -514,7 +514,7 @@ export default function DoubtsPage() {
                         <div className="mt-3">
                            <button 
                               onClick={() => upvoteReply.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
-                              className="flex items-center gap-1.5 text-[8px] font-black uppercase text-muted-foreground/40 hover:text-emerald-500 transition-colors"
+                              className="flex items-center gap-1.5 text-[8px] font-black uppercase text-muted-foreground/40 hover:text-brand-500 transition-colors"
                            >
                               <ArrowUpCircle className="h-3 w-3" />
                               {reply.upvotes || 0} Upvotes
@@ -580,12 +580,12 @@ export default function DoubtsPage() {
                 </form>
               </footer>
             ) : (
-              <footer className="p-8 bg-emerald-500/5 border-t border-emerald-500/10 flex items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
-                <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                   <ShieldCheck className="h-5 w-5 text-emerald-500" />
+              <footer className="p-8 bg-brand-500/5 border-t border-brand-500/10 flex items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                <div className="h-10 w-10 rounded-full bg-brand-500/10 flex items-center justify-center">
+                   <ShieldCheck className="h-5 w-5 text-brand-500" />
                 </div>
                 <div className="flex flex-col">
-                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500">Resolution Lockdown Active</span>
+                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-500">Resolution Lockdown Active</span>
                    <span className="text-[8px] font-bold text-muted-foreground/60 uppercase tracking-widest">This architectural query has been successfully synchronized and archived.</span>
                 </div>
               </footer>

@@ -56,7 +56,7 @@ export function AdminInitChatModal({ onSelectUser }: AdminInitChatModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="w-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-emerald-500/20 italic text-[10px]">
+        <Button className="w-full bg-brand-500/10 hover:bg-brand-500/20 text-brand-500 font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-brand-500/20 italic text-[10px]">
           <MessageSquare className="h-4 w-4" /> 
           Initialize Override Link
         </Button>
@@ -68,7 +68,7 @@ export function AdminInitChatModal({ onSelectUser }: AdminInitChatModalProps) {
 
         <DialogHeader className="relative z-10">
           <DialogTitle className="text-xl font-black uppercase italic tracking-tighter flex items-center gap-3">
-             <ShieldAlert className="h-5 w-5 text-emerald-500" />
+             <ShieldAlert className="h-5 w-5 text-brand-500" />
              Admin Override Chat
           </DialogTitle>
           <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">
@@ -78,19 +78,19 @@ export function AdminInitChatModal({ onSelectUser }: AdminInitChatModalProps) {
 
         <div className="space-y-6 mt-4 relative z-10">
           <div className="relative group">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <Input 
               placeholder="SEARCH USER IDENTITY (MIN 3 CHARS)..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-white/5 border-white/10 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-emerald-500/40"
+              className="bg-white/5 border-white/10 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-brand-500/40"
             />
           </div>
 
           <div className="space-y-2 max-h-[300px] overflow-y-auto no-scrollbar">
             {isLoading ? (
               <div className="flex items-center justify-center py-10">
-                 <Loader2 className="h-6 w-6 text-emerald-500 animate-spin" />
+                 <Loader2 className="h-6 w-6 text-brand-500 animate-spin" />
               </div>
             ) : users?.length === 0 && searchTerm.length > 2 ? (
               <div className="py-10 text-center border border-dashed border-white/5 rounded-2xl">
@@ -105,18 +105,18 @@ export function AdminInitChatModal({ onSelectUser }: AdminInitChatModalProps) {
                   onClick={() => handleStartChat(u._id)}
                 >
                   <div className="flex items-center gap-4">
-                    <Avatar className="h-10 w-10 border-2 border-white/5 group-hover:border-emerald-500/20 transition-all">
+                    <Avatar className="h-10 w-10 border-2 border-white/5 group-hover:border-brand-500/20 transition-all">
                       <AvatarImage src={u.avatarUrl} />
-                      <AvatarFallback className="bg-emerald-500/10 text-emerald-500 font-black uppercase text-xs">
+                      <AvatarFallback className="bg-brand-500/10 text-brand-500 font-black uppercase text-xs">
                         {u.fullName?.charAt(0)}
                       </AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col">
                       <span className="text-[11px] font-black uppercase tracking-tight">{u.fullName}</span>
-                      <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">{u.role}</span>
+                      <span className="text-[9px] font-bold text-brand-500 uppercase tracking-widest">{u.role}</span>
                     </div>
                   </div>
-                  <UserPlus className="h-4 w-4 text-white/20 group-hover:text-emerald-500 transition-colors" />
+                  <UserPlus className="h-4 w-4 text-white/20 group-hover:text-brand-500 transition-colors" />
                 </div>
               ))
             )}

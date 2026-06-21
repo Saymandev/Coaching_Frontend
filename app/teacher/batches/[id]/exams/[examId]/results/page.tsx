@@ -117,7 +117,7 @@ export default function ExamResultsPage() {
         >
           <ArrowLeft className="h-4 w-4" /> Back to Assessment Hub
         </Button>
-        <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20 font-black text-[8px] tracking-[0.2em] px-4 py-1 rounded-full uppercase italic">
+        <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20 font-black text-[8px] tracking-[0.2em] px-4 py-1 rounded-full uppercase italic">
            Performance Analytics Mode
         </Badge>
       </div>
@@ -125,13 +125,13 @@ export default function ExamResultsPage() {
       {/* Header HUD */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <BarChart3 className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Analytics: Exam Performance</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
              {isExamLoading ? <Skeleton className="h-16 w-64 bg-white/5" /> : exam?.title} <br/> 
-             <span className="text-emerald-500 not-italic text-2xl md:text-4xl uppercase">Submission Ledger</span>
+             <span className="text-brand-500 not-italic text-2xl md:text-4xl uppercase">Submission Ledger</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Academic Roster <ChevronRight className="h-3 w-3" /> Result Synchronization
@@ -141,7 +141,7 @@ export default function ExamResultsPage() {
         <div className="flex items-center gap-3">
            <Card className="bg-[#0a0a0a] border-white/5 px-6 py-4 rounded-2xl flex flex-col items-center">
               <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Avg. Performance</span>
-              <span className="text-2xl font-black italic text-emerald-500">{averageScore} XP</span>
+              <span className="text-2xl font-black italic text-brand-500">{averageScore} XP</span>
            </Card>
            <Card className="bg-[#0a0a0a] border-white/5 px-6 py-4 rounded-2xl flex flex-col items-center">
               <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Pass Rate</span>
@@ -157,12 +157,12 @@ export default function ExamResultsPage() {
       {/* Tactical Filters */}
       <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
          <div className="relative group w-full md:w-[400px]">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <input 
               placeholder="SEARCH PERSONNEL BY NAME OR IDENTITY..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+              className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
             />
          </div>
          <div className="flex items-center gap-2">
@@ -178,7 +178,7 @@ export default function ExamResultsPage() {
                   }
                 }}
                 disabled={publishMutation.isPending || results.length === 0}
-                className="h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] font-black uppercase tracking-widest gap-3 px-6"
+                className="h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[9px] font-black uppercase tracking-widest gap-3 px-6"
               >
                  <Activity className="h-4 w-4" /> {publishMutation.isPending ? 'Broadcasting...' : 'Publish & Send SMS'}
               </Button>

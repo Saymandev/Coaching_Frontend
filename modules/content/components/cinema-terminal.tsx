@@ -39,14 +39,14 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
           {/* Hardware Header */}
           <div className="p-6 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
             <div className="flex items-center gap-4">
-              <div className="h-10 w-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                 <Play className="h-5 w-5 text-emerald-500 fill-emerald-500" />
+              <div className="h-10 w-10 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+                 <Play className="h-5 w-5 text-brand-500 fill-brand-500" />
               </div>
               <div>
                 <h3 className="text-sm font-black uppercase tracking-widest text-white/90">{title}</h3>
                 <div className="flex items-center gap-2 mt-0.5">
-                   <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                   <span className="text-[8px] font-black uppercase tracking-[0.2em] text-emerald-500/60">Cinema Terminal Active</span>
+                   <div className="h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse" />
+                   <span className="text-[8px] font-black uppercase tracking-[0.2em] text-brand-500/60">Cinema Terminal Active</span>
                 </div>
               </div>
             </div>
@@ -81,7 +81,7 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
              {/* HUD Overlays */}
              <div className="absolute top-4 left-4 pointer-events-none">
                 <div className="bg-black/40 backdrop-blur-xl border border-white/10 rounded-xl px-3 py-1.5 flex items-center gap-2">
-                   <ShieldCheck className="h-3 w-3 text-emerald-500" />
+                   <ShieldCheck className="h-3 w-3 text-brand-500" />
                    <span className="text-[8px] font-black uppercase tracking-widest text-white/80">Secured Transmission</span>
                 </div>
              </div>
@@ -98,13 +98,13 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
                    <div className="h-8 w-px bg-white/5" />
                    <div className="flex flex-col">
                       <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Encryption</span>
-                      <span className="text-xs font-bold text-emerald-500 uppercase">ACTIVE</span>
+                      <span className="text-xs font-bold text-brand-500 uppercase">ACTIVE</span>
                    </div>
                 </div>
 
                 <div className="flex gap-3">
                    <div className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl flex items-center gap-2">
-                      <Zap className="h-3 w-3 text-emerald-500" />
+                      <Zap className="h-3 w-3 text-brand-500" />
                       <span className="text-[8px] font-black uppercase text-white/60">Turbo Protocol</span>
                    </div>
                 </div>

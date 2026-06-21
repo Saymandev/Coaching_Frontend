@@ -52,16 +52,16 @@ export default function ActiveSessionsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
            <Link href="/admin/settings?tab=security">
-             <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-emerald-500 gap-2 p-0 h-auto mb-4 font-bold uppercase tracking-widest text-[9px]">
+             <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-brand-500 gap-2 p-0 h-auto mb-4 font-bold uppercase tracking-widest text-[9px]">
                <ArrowLeft className="h-3 w-3" /> Back to Security Hub
              </Button>
            </Link>
            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                 <Activity className="h-5 w-5 text-emerald-400 animate-pulse" />
+              <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
+                 <Activity className="h-5 w-5 text-brand-400 animate-pulse" />
               </div>
               <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Live <span className="text-emerald-500">Surveillance</span>
+                Live <span className="text-brand-500">Surveillance</span>
               </h1>
            </div>
            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Real-time Institutional Session Matrix</p>
@@ -83,13 +83,13 @@ export default function ActiveSessionsPage() {
       {/* Grid of Sessions */}
       {isLoading ? (
         <div className="p-20 text-center">
-          <Loader2 className="h-12 w-12 animate-spin text-emerald-500 mx-auto mb-4 opacity-20" />
-          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500/40">Synchronizing Live Feed...</p>
+          <Loader2 className="h-12 w-12 animate-spin text-brand-500 mx-auto mb-4 opacity-20" />
+          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Synchronizing Live Feed...</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredSessions.map((session: any) => (
-            <Card key={session._id} className="rounded-[2rem] border-white/5 bg-[#0a0a0a] overflow-hidden group hover:border-emerald-500/20 transition-all duration-500">
+            <Card key={session._id} className="rounded-[2rem] border-white/5 bg-[#0a0a0a] overflow-hidden group hover:border-brand-500/20 transition-all duration-500">
               <CardContent className="p-8 space-y-6">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-4">
@@ -99,11 +99,11 @@ export default function ActiveSessionsPage() {
                        ) : (
                          <UserIcon className="h-6 w-6 text-muted-foreground/20" />
                        )}
-                       <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-4 border-[#0a0a0a]" />
+                       <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-brand-500 border-4 border-[#0a0a0a]" />
                     </div>
                     <div className="flex flex-col">
                       <span className="text-sm font-black text-white">{session.fullName}</span>
-                      <Badge className="w-fit mt-1 bg-emerald-500/10 text-emerald-500 border-emerald-500/20 text-[8px] font-black uppercase tracking-widest h-5">
+                      <Badge className="w-fit mt-1 bg-brand-500/10 text-brand-500 border-brand-500/20 text-[8px] font-black uppercase tracking-widest h-5">
                         {session.role}
                       </Badge>
                     </div>
@@ -136,7 +136,7 @@ export default function ActiveSessionsPage() {
 
                 <div className="pt-2">
                    <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
-                      <div className="h-full bg-emerald-500 w-full animate-pulse opacity-20" />
+                      <div className="h-full bg-brand-500 w-full animate-pulse opacity-20" />
                    </div>
                 </div>
               </CardContent>

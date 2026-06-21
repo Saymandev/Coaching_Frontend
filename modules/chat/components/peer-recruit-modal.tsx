@@ -70,7 +70,7 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
 
         <DialogHeader className="relative z-10">
           <DialogTitle className="text-xl font-black uppercase italic tracking-tighter flex items-center gap-3">
-             <UserPlus className="h-5 w-5 text-emerald-500" />
+             <UserPlus className="h-5 w-5 text-brand-500" />
              Recruit Personnel
           </DialogTitle>
           <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">
@@ -80,12 +80,12 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
 
         <div className="space-y-6 mt-4 relative z-10">
           <div className="relative group">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <Input 
               placeholder="SEARCH IDENTITY MATRIX..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-white/5 border-white/10 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-emerald-500/40"
+              className="bg-white/5 border-white/10 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-brand-500/40"
             />
           </div>
 
@@ -101,7 +101,7 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
             <div className="space-y-2 max-h-[300px] overflow-y-auto no-scrollbar">
               {isLoading ? (
                 <div className="flex items-center justify-center py-10">
-                   <Loader2 className="h-6 w-6 text-emerald-500 animate-spin" />
+                   <Loader2 className="h-6 w-6 text-brand-500 animate-spin" />
                 </div>
               ) : filteredStudents?.length === 0 ? (
                 <div className="py-10 text-center border border-dashed border-white/5 rounded-2xl">
@@ -115,15 +115,15 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
                     className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between group hover:bg-white/5 hover:border-white/10 transition-all"
                   >
                     <div className="flex items-center gap-4">
-                      <Avatar className="h-10 w-10 border-2 border-white/5 group-hover:border-emerald-500/20 transition-all">
+                      <Avatar className="h-10 w-10 border-2 border-white/5 group-hover:border-brand-500/20 transition-all">
                         <AvatarImage src={student.user?.avatarUrl} />
-                        <AvatarFallback className="bg-emerald-500/10 text-emerald-500 font-black uppercase text-xs">
+                        <AvatarFallback className="bg-brand-500/10 text-brand-500 font-black uppercase text-xs">
                           {student.user?.fullName?.charAt(0)}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex flex-col">
                         <span className="text-[11px] font-black uppercase tracking-tight">{student.user?.fullName}</span>
-                        <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest">{student.studentId}</span>
+                        <span className="text-[9px] font-bold text-brand-500 uppercase tracking-widest">{student.studentId}</span>
                       </div>
                     </div>
 
@@ -131,7 +131,7 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
                       size="sm"
                       onClick={() => handleSendRequest(student.user?._id)}
                       disabled={!!isSending}
-                      className="h-9 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] font-black uppercase tracking-widest gap-2 shadow-lg shadow-emerald-500/10"
+                      className="h-9 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[9px] font-black uppercase tracking-widest gap-2 shadow-lg shadow-brand-500/10"
                     >
                       {isSending === student.user?._id ? (
                         <Loader2 className="h-3 w-3 animate-spin" />

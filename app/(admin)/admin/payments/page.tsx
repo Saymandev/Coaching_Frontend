@@ -130,7 +130,7 @@ export default function PaymentsPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
         <div>
           <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic">
-            Financial <span className="text-emerald-500">Ledger</span>
+            Financial <span className="text-brand-500">Ledger</span>
           </h1>
           <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
             Monitor institutional liquidity and verify global transactions.
@@ -140,7 +140,7 @@ export default function PaymentsPage() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button 
-                className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20 w-full md:w-auto flex items-center justify-center gap-2"
+                className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto flex items-center justify-center gap-2"
               >
                 <Zap className="h-4 w-4 fill-current" /> Tactical Operations <ChevronDown className="h-4 w-4" />
               </Button>
@@ -148,13 +148,13 @@ export default function PaymentsPage() {
             <DropdownMenuContent align="end" className="w-64 bg-[#0a0a0a] border-white/10 rounded-2xl p-2 shadow-2xl animate-in slide-in-from-top-2 duration-300">
               <DropdownMenuItem 
                 onClick={() => setIsFormOpen(true)}
-                className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-emerald-500/10 focus:bg-emerald-500/10 transition-colors group"
+                className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-brand-500/10 focus:bg-brand-500/10 transition-colors group"
               >
-                <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-black transition-all">
+                <div className="h-10 w-10 rounded-lg bg-brand-500/10 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-black transition-all">
                   <CreditCard className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Record Entry</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-brand-500">Record Entry</p>
                   <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Inject manual transaction</p>
                 </div>
               </DropdownMenuItem>
@@ -196,7 +196,7 @@ export default function PaymentsPage() {
       {/* Financial Health Matrix */}
       <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Total Revenue', value: stats?.totalRevenue, icon: TrendingUp, color: 'text-emerald-500' },
+          { label: 'Total Revenue', value: stats?.totalRevenue, icon: TrendingUp, color: 'text-brand-500' },
           { label: 'Pending', value: stats?.pendingCount, icon: AlertCircle, color: 'text-amber-500' },
           { label: 'Completed', value: stats?.completedCount, icon: CheckCircle2, color: 'text-blue-500' },
           { label: 'Unique Payers', value: stats?.uniqueStudents, icon: Users, color: 'text-purple-500' },

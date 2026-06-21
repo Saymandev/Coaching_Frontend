@@ -146,12 +146,12 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden rounded-[2.5rem]">
         <DialogHeader className="p-8 pb-4">
-          <div className="flex items-center gap-2 text-emerald-500 mb-2">
+          <div className="flex items-center gap-2 text-brand-500 mb-2">
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[9px] font-black uppercase tracking-[0.3em]">Institutional Repository</span>
           </div>
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            Append <span className="text-emerald-500">Asset</span>
+            Append <span className="text-brand-500">Asset</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             Inject new digital curriculum metadata into the cohort matrix.
@@ -192,7 +192,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                       <FormLabel>Asset Protocol</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
                             <SelectValue placeholder="Select type..." />
                           </SelectTrigger>
                         </FormControl>
@@ -220,11 +220,11 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                     <Button 
                       type="button"
                       variant="outline"
-                      className={`w-full h-10 rounded-xl border-dashed border-white/20 hover:border-emerald-500/40 hover:bg-emerald-500/5 transition-all ${selectedFile ? 'border-emerald-500/50 bg-emerald-500/5' : ''}`}
+                      className={`w-full h-10 rounded-xl border-dashed border-white/20 hover:border-brand-500/40 hover:bg-brand-500/5 transition-all ${selectedFile ? 'border-brand-500/50 bg-brand-500/5' : ''}`}
                       onClick={() => fileInputRef.current?.click()}
                     >
                       {selectedFile ? (
-                        <FileCheck className="h-4 w-4 text-emerald-500" />
+                        <FileCheck className="h-4 w-4 text-brand-500" />
                       ) : (
                         <Upload className="h-4 w-4 text-muted-foreground mr-2" />
                       )}
@@ -263,7 +263,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                     <FormControl>
                       <Textarea 
                          placeholder="Describe the educational value of this asset..." 
-                         className="resize-none min-h-[80px] border-white/10 bg-white/[0.03] focus-visible:border-emerald-500/50 rounded-xl"
+                         className="resize-none min-h-[80px] border-white/10 bg-white/[0.03] focus-visible:border-brand-500/50 rounded-xl"
                          {...field} 
                       />
                     </FormControl>
@@ -276,7 +276,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                  <Button 
                    type="submit" 
                    disabled={isLoading}
-                   className="w-full h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20"
+                   className="w-full h-12 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                  >
                    {isLoading ? (
                      <div className="flex items-center gap-2">

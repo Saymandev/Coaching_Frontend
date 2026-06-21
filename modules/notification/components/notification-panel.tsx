@@ -44,10 +44,10 @@ export function NotificationPanel() {
         <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-white/5 relative group">
           <Bell className={cn(
             "h-4 w-4 transition-transform group-hover:rotate-12",
-            unreadCount > 0 && "text-emerald-500"
+            unreadCount > 0 && "text-brand-500"
           )} />
           {unreadCount > 0 && (
-            <span className="absolute top-2 right-2 w-4 h-4 bg-emerald-500 text-[8px] font-black text-black rounded-full flex items-center justify-center border-2 border-black animate-in zoom-in duration-300">
+            <span className="absolute top-2 right-2 w-4 h-4 bg-brand-500 text-[8px] font-black text-black rounded-full flex items-center justify-center border-2 border-black animate-in zoom-in duration-300">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
@@ -64,7 +64,7 @@ export function NotificationPanel() {
               variant="ghost" 
               size="sm" 
               onClick={() => markAllRead.mutate()}
-              className="h-7 px-2 text-[8px] font-black uppercase tracking-widest text-emerald-500 hover:text-emerald-400 hover:bg-emerald-500/10 gap-1.5"
+              className="h-7 px-2 text-[8px] font-black uppercase tracking-widest text-brand-500 hover:text-brand-400 hover:bg-brand-500/10 gap-1.5"
             >
               <CheckCheck className="h-3 w-3" /> Mark All Read
             </Button>
@@ -88,27 +88,27 @@ export function NotificationPanel() {
                 key={notif._id} 
                 className={cn(
                   "p-4 flex flex-col items-start gap-2 border-b border-white/5 last:border-0 focus:bg-white/5 cursor-pointer relative group",
-                  !notif.isRead && "bg-emerald-500/[0.02]"
+                  !notif.isRead && "bg-brand-500/[0.02]"
                 )}
               >
                 {!notif.isRead && (
-                  <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-500" />
+                  <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-brand-500" />
                 )}
                 
                 <div className="flex items-center gap-2 w-full">
                   <div className={cn(
                     "h-6 w-6 rounded-lg flex items-center justify-center",
-                    notif.type === 'ALARM' ? "bg-red-500/10" : "bg-emerald-500/10"
+                    notif.type === 'ALARM' ? "bg-red-500/10" : "bg-brand-500/10"
                   )}>
                     {notif.type === 'ALARM' ? (
                       <AlertTriangle className="h-3.5 w-3.5 text-red-500" />
                     ) : (
-                      <Info className="h-3.5 w-3.5 text-emerald-500" />
+                      <Info className="h-3.5 w-3.5 text-brand-500" />
                     )}
                   </div>
                   <span className={cn(
                     "text-[9px] font-black uppercase tracking-widest",
-                    !notif.isRead ? "text-emerald-500" : "text-muted-foreground"
+                    !notif.isRead ? "text-brand-500" : "text-muted-foreground"
                   )}>{notif.title}</span>
                   <span className="text-[8px] font-bold text-muted-foreground ml-auto flex items-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
                     <Clock className="h-2.5 w-2.5" />

@@ -64,13 +64,13 @@ export const StudentNavbar = () => {
           
           {/* Intelligence Badge */}
           {!isMeLoading && studentMe && (
-            <div className="hidden lg:flex items-center gap-3 px-4 py-2 rounded-xl bg-emerald-500/5 border border-emerald-500/10 hover:bg-emerald-500/10 transition-all cursor-default">
+            <div className="hidden lg:flex items-center gap-3 px-4 py-2 rounded-xl bg-brand-500/5 border border-brand-500/10 hover:bg-brand-500/10 transition-all cursor-default">
                <div className="flex flex-col items-end">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500/50">Cognitive Level</span>
-                  <span className="text-xs font-black tracking-tighter text-emerald-400">Lv. {syndicate?.level || 1}</span>
+                  <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/50">Cognitive Level</span>
+                  <span className="text-xs font-black tracking-tighter text-brand-400">Lv. {syndicate?.level || 1}</span>
                </div>
-               <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-                  <Cpu className="h-4 w-4 text-emerald-400" />
+               <div className="w-8 h-8 rounded-lg bg-brand-500/20 flex items-center justify-center">
+                  <Cpu className="h-4 w-4 text-brand-400" />
                </div>
             </div>
           )}
@@ -79,16 +79,16 @@ export const StudentNavbar = () => {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="h-11 w-11 rounded-xl bg-white/[0.03] border border-white/5 hover:border-white/10 relative group">
-                 <Bell className={cn("h-5 w-5 text-white/70 group-hover:text-emerald-400 transition-colors", unreadCount > 0 && "animate-pulse")} />
+                 <Bell className={cn("h-5 w-5 text-white/70 group-hover:text-brand-400 transition-colors", unreadCount > 0 && "animate-pulse")} />
                  {unreadCount > 0 && (
-                   <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] border border-black" />
+                   <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] border border-black" />
                  )}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-80 bg-[#0a0a0a]/90 backdrop-blur-2xl border-white/10 rounded-[2rem] p-2 mt-2 shadow-2xl overflow-hidden">
                <div className="px-4 py-4 border-b border-white/5 flex items-center justify-between">
                   <div className="flex flex-col">
-                     <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500">Transmission Center</span>
+                     <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-500">Transmission Center</span>
                      <span className="text-[9px] font-bold text-muted-foreground uppercase opacity-40">Intelligence Feeds</span>
                   </div>
                   {unreadCount > 0 && (
@@ -96,7 +96,7 @@ export const StudentNavbar = () => {
                       variant="ghost" 
                       size="sm" 
                       onClick={() => markAllRead.mutate()}
-                      className="h-7 px-3 text-[8px] font-black uppercase tracking-widest hover:bg-emerald-500/10 hover:text-emerald-500 rounded-lg"
+                      className="h-7 px-3 text-[8px] font-black uppercase tracking-widest hover:bg-brand-500/10 hover:text-brand-500 rounded-lg"
                     >
                       Sync All
                     </Button>
@@ -117,7 +117,7 @@ export const StudentNavbar = () => {
                          <div className="flex items-center gap-2 w-full">
                             <div className={cn(
                               "h-1.5 w-1.5 rounded-full",
-                              notif.isRead ? "bg-white/10" : "bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.4)]"
+                              notif.isRead ? "bg-white/10" : "bg-brand-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.4)]"
                             )} />
                             <span className="text-[10px] font-black uppercase tracking-widest leading-none flex-1 truncate">{notif.title}</span>
                             <span className="text-[8px] font-bold text-muted-foreground/30 uppercase italic">
@@ -147,7 +147,7 @@ export const StudentNavbar = () => {
                 <div className="flex items-center gap-3 pr-2">
                    <Avatar className="h-9 w-9 rounded-lg border border-white/10">
                       <AvatarImage src={(studentMe?.user as any)?.avatarUrl} />
-                      <AvatarFallback className="bg-emerald-500/10 text-emerald-500 font-bold uppercase text-xs rounded-lg">
+                      <AvatarFallback className="bg-brand-500/10 text-brand-500 font-bold uppercase text-xs rounded-lg">
                          {(studentMe?.user as any)?.fullName?.charAt(0) || 'S'}
                       </AvatarFallback>
                    </Avatar>
@@ -173,7 +173,7 @@ export const StudentNavbar = () => {
               
               <Link href="/profile">
                 <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-white/5 cursor-pointer">
-                  <User className="h-4 w-4 text-emerald-500" />
+                  <User className="h-4 w-4 text-brand-500" />
                   <span className="text-[10px] font-black uppercase tracking-widest">Profile Matrix</span>
                 </DropdownMenuItem>
               </Link>

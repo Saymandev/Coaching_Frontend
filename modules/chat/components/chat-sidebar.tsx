@@ -73,10 +73,10 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
           </div>
         )}
         <div className="relative group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
           <input 
             placeholder="FILTER COMMUNICATION..."
-            className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30"
+            className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30"
           />
         </div>
       </div>
@@ -108,7 +108,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
               className={cn(
                 "w-full p-4 rounded-2xl border transition-all flex items-center gap-4 group text-left",
                 selectedId === conv.id 
-                  ? "bg-emerald-500 border-emerald-500 text-black shadow-lg shadow-emerald-500/20" 
+                  ? "bg-brand-500 border-brand-500 text-black shadow-lg shadow-brand-500/20" 
                   : "bg-white/[0.02] border-white/5 text-white/60 hover:bg-white/5 hover:border-white/10"
               )}
             >
@@ -128,12 +128,12 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
                      {conv.name}
                    </span>
                    {conv.unreadCount ? (
-                      <span className="bg-emerald-400 text-black text-[9px] font-black h-4 w-4 rounded-full flex items-center justify-center">
+                      <span className="bg-brand-400 text-black text-[9px] font-black h-4 w-4 rounded-full flex items-center justify-center">
                         {conv.unreadCount}
                       </span>
                    ) : (
                       <Circle className={cn(
-                        "h-2 w-2 fill-emerald-500 text-emerald-500 opacity-0 transition-opacity",
+                        "h-2 w-2 fill-brand-500 text-brand-500 opacity-0 transition-opacity",
                         selectedId === conv.id && "opacity-100"
                       )} />
                    )}

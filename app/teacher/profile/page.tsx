@@ -83,7 +83,7 @@ export default function TeacherProfilePage() {
         <div className="relative overflow-hidden rounded-[3rem] bg-[#0a0a0a] border border-white/5 p-10 md:p-16 shadow-[0_30px_60px_rgba(0,0,0,0.6)]">
            {/* Background Atmosphere */}
            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-600/[0.04] blur-[140px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-600/[0.02] blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-600/[0.02] blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
            
            <div className="relative z-10 flex flex-col xl:flex-row items-center gap-14">
               {/* Mentor Biometrics */}

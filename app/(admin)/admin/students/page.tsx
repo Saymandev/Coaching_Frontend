@@ -362,12 +362,12 @@ export default function StudentsPage() {
       {/* Sector Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Student Roster</span>
           </div>
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Student <br className="hidden md:block" /> <span className="text-emerald-500 not-italic">Roster Hub</span>
+            Student <br className="hidden md:block" /> <span className="text-brand-500 not-italic">Roster Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Identity Control <ChevronRight className="h-3 w-3" /> Personnel Hub
@@ -379,7 +379,7 @@ export default function StudentsPage() {
             setSelectedStudent(null);
             setIsModalOpen(true);
           }}
-          className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-emerald-500/20 gap-3 md:gap-4 w-full md:w-auto"
+          className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-brand-500/20 gap-3 md:gap-4 w-full md:w-auto"
         >
           <UserPlus className="h-4 w-4 md:h-5 md:w-5" /> Recruit Personnel
         </Button>
@@ -428,10 +428,10 @@ export default function StudentsPage() {
       {/* Identity Configuration Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="max-w-3xl bg-black border-white/10 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 overflow-hidden">
-          <div className="absolute top-0 right-0 p-20 -m-10 bg-emerald-500/5 rounded-full blur-[80px] pointer-events-none" />
+          <div className="absolute top-0 right-0 p-20 -m-10 bg-brand-500/5 rounded-full blur-[80px] pointer-events-none" />
           
           <DialogHeader className="relative z-10 space-y-3 md:space-y-4 mb-6 md:mb-8">
-            <div className="flex items-center gap-2 md:gap-3 text-emerald-500">
+            <div className="flex items-center gap-2 md:gap-3 text-brand-500">
                <ShieldCheck className="h-4 w-4 md:h-5 md:w-5" />
                <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em]">Identification Protocol</span>
             </div>

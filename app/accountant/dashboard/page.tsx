@@ -97,10 +97,10 @@ export default function AccountantDashboardPage() {
         <div className="flex items-center gap-4 bg-white/5 p-3 md:p-4 rounded-2xl md:rounded-3xl border border-white/10 w-full md:w-auto">
            <div className="flex flex-col items-end">
               <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Market Integrity</span>
-              <span className="text-[11px] md:text-sm font-black text-emerald-500 tracking-tighter uppercase italic">Operational</span>
+              <span className="text-[11px] md:text-sm font-black text-brand-500 tracking-tighter uppercase italic">Operational</span>
            </div>
-           <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl md:rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-              <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-emerald-500" />
+           <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl md:rounded-2xl bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
+              <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-brand-500" />
            </div>
         </div>
       </div>
@@ -244,7 +244,7 @@ export default function AccountantDashboardPage() {
                     </div>
                     <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-2 md:pb-3">
                        <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Ledger Sync</span>
-                       <span className="text-emerald-500">Consistent</span>
+                       <span className="text-brand-500">Consistent</span>
                     </div>
                     <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest">
                        <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Gateway Status</span>
@@ -262,15 +262,15 @@ export default function AccountantDashboardPage() {
 
       {/* Verification Handshake Matrix */}
       <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] md:rounded-[3rem] p-5 md:p-8 relative overflow-hidden group">
-         <div className="absolute top-0 right-0 p-40 -m-20 bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
+         <div className="absolute top-0 right-0 p-40 -m-20 bg-brand-500/5 blur-[120px] rounded-full pointer-events-none" />
          
          <div className="relative z-10">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-8 md:mb-10">
                <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Signal Audit Matrix</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Signal Audit Matrix</span>
                   <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">Verification Nexus</h3>
                </div>
-               <Button onClick={handleBulkVerify} disabled={pendingPayments.length === 0 || isBulkVerifying} className="w-full sm:w-auto h-11 md:h-12 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 hover:bg-emerald-500 hover:text-black font-black uppercase tracking-widest transition-all disabled:opacity-30">
+               <Button onClick={handleBulkVerify} disabled={pendingPayments.length === 0 || isBulkVerifying} className="w-full sm:w-auto h-11 md:h-12 rounded-xl bg-brand-500/10 text-brand-500 border border-brand-500/20 hover:bg-brand-500 hover:text-black font-black uppercase tracking-widest transition-all disabled:opacity-30">
                   {isBulkVerifying ? "Verifying..." : `Bulk Verify (${pendingPayments.length})`}
                </Button>
             </div>
@@ -283,13 +283,13 @@ export default function AccountantDashboardPage() {
                   </div>
                ) : (
                   pendingPayments.map((payment: any) => (
-                     <div key={payment._id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 md:p-6 rounded-2xl md:rounded-3xl bg-white/[0.02] border border-white/5 hover:border-emerald-500/30 transition-all group/item shadow-xl gap-6">
+                     <div key={payment._id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 md:p-6 rounded-2xl md:rounded-3xl bg-white/[0.02] border border-white/5 hover:border-brand-500/30 transition-all group/item shadow-xl gap-6">
                         <div className="flex items-center gap-4 md:gap-5 w-full">
-                           <div className="h-12 w-12 md:h-14 md:w-14 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 text-emerald-500 flex items-center justify-center group-hover/item:scale-110 transition-transform shrink-0">
+                           <div className="h-12 w-12 md:h-14 md:w-14 rounded-2xl bg-brand-500/5 border border-brand-500/10 text-brand-500 flex items-center justify-center group-hover/item:scale-110 transition-transform shrink-0">
                               <DollarSign className="h-6 w-6 md:h-7 md:w-7" />
                            </div>
                            <div className="flex flex-col overflow-hidden">
-                              <span className="text-sm md:text-base font-black uppercase tracking-tight group-hover/item:text-emerald-400 transition-colors truncate">
+                              <span className="text-sm md:text-base font-black uppercase tracking-tight group-hover/item:text-brand-400 transition-colors truncate">
                                  {(payment.student as any)?.user?.fullName || 'Student Node'}
                               </span>
                               <div className="flex flex-wrap items-center gap-2 md:gap-3">
@@ -303,13 +303,13 @@ export default function AccountantDashboardPage() {
                         <div className="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto">
                            <div className="flex flex-col items-start sm:items-end">
                               <span className="text-xl md:text-2xl font-black italic tracking-tighter text-white">৳{payment.amount}</span>
-                              <Badge variant="outline" className="text-[7px] md:text-[8px] font-black uppercase tracking-widest text-emerald-500 border-emerald-500/20 bg-emerald-500/5 px-1 py-0">Pending</Badge>
+                              <Badge variant="outline" className="text-[7px] md:text-[8px] font-black uppercase tracking-widest text-brand-500 border-brand-500/20 bg-brand-500/5 px-1 py-0">Pending</Badge>
                            </div>
                            
                            <div className="flex flex-row sm:flex-col gap-2">
                               <Button 
                                 size="icon" 
-                                className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-emerald-500 text-black hover:bg-emerald-600 shadow-lg shadow-emerald-500/20"
+                                className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-brand-500 text-black hover:bg-brand-600 shadow-lg shadow-brand-500/20"
                                 onClick={() => handleVerify(payment._id, 'PAID')}
                               >
                                  <CheckCircle2 className="h-5 w-5" />
@@ -337,7 +337,7 @@ function FiscalCard({ title, value, label, icon: Icon, color, status }: any) {
   const colorMap: any = {
     blue: 'from-blue-500/20 text-blue-500 border-blue-500/30',
     indigo: 'from-indigo-500/20 text-indigo-500 border-indigo-500/30',
-    emerald: 'from-emerald-500/20 text-emerald-500 border-emerald-500/30',
+    emerald: 'from-brand-500/20 text-brand-500 border-brand-500/30',
   };
 
   return (
@@ -352,7 +352,7 @@ function FiscalCard({ title, value, label, icon: Icon, color, status }: any) {
              {status && (
                 <Badge className={cn(
                    "text-[8px] font-black uppercase border-none",
-                   status === 'warning' ? 'bg-red-500/10 text-red-500' : 'bg-emerald-500/10 text-emerald-500'
+                   status === 'warning' ? 'bg-red-500/10 text-red-500' : 'bg-brand-500/10 text-brand-500'
                 )}>
                    {status === 'warning' ? 'Audit Alert' : 'Healthy flux'}
                 </Badge>

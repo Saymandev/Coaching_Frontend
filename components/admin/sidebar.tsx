@@ -46,7 +46,7 @@ export const Sidebar = () => {
               exit={{ opacity: 0, x: -20 }}
               className="flex items-center gap-2"
             >
-              <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center shrink-0">
                 <ShieldCheck className="text-black h-5 w-5" />
               </div>
               <span className="text-lg font-black tracking-tighter uppercase italic truncate">{brandName}</span>
@@ -109,12 +109,12 @@ const SidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boolean, i
       className={cn(
         "flex items-center gap-4 px-4 h-11 rounded-xl transition-all group relative",
         isActive 
-          ? "bg-white/5 text-emerald-500 font-bold" 
+          ? "bg-white/5 text-brand-500 font-bold" 
           : "text-muted-foreground hover:bg-white/[0.02] hover:text-white",
         !isOpen && "justify-center px-0"
       )}
     >
-      <item.icon className={cn("h-5 w-5 shrink-0", isActive && "text-emerald-500")} />
+      <item.icon className={cn("h-5 w-5 shrink-0", isActive && "text-brand-500")} />
       {isOpen && (
         <span className="text-[11px] font-bold uppercase tracking-widest truncate">
           {item.name}

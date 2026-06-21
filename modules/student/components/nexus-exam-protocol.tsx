@@ -53,7 +53,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                return (
                  <div key={exam._id} className={cn(
                    "p-4 sm:p-5 rounded-2xl sm:rounded-[1.8rem] bg-white/[0.02] border transition-all space-y-3 sm:space-y-4 group/item relative overflow-hidden",
-                   result ? "border-white/5 hover:border-emerald-500/30" : "border-red-500/30 hover:border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.1)] animate-pulse hover:animate-none"
+                   result ? "border-white/5 hover:border-brand-500/30" : "border-red-500/30 hover:border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.1)] animate-pulse hover:animate-none"
                  )}>
                     {!result && (
                        <div className="absolute top-0 right-0 w-12 sm:w-16 h-12 sm:h-16 bg-red-500/10 blur-xl rounded-full pointer-events-none" />
@@ -73,8 +73,8 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                              </div>
                              {result && (
                                <div className="flex items-center gap-1 sm:gap-1.5">
-                                 <FileCheck className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-emerald-500/60" />
-                                 <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-emerald-500/60 italic">Evaluated</span>
+                                 <FileCheck className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-brand-500/60" />
+                                 <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-brand-500/60 italic">Evaluated</span>
                                </div>
                              )}
                           </div>
@@ -86,8 +86,8 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                          <div className="flex items-baseline justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.01] border border-white/5">
                             <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Achieved Matrix</span>
                             <div className="flex items-baseline gap-1">
-                               <span className="text-xl sm:text-2xl font-black italic text-emerald-500">{result.totalMarksObtained}</span>
-                               <span className="text-[8px] sm:text-[9px] font-black uppercase text-emerald-500/30">Pts</span>
+                               <span className="text-xl sm:text-2xl font-black italic text-brand-500">{result.totalMarksObtained}</span>
+                               <span className="text-[8px] sm:text-[9px] font-black uppercase text-brand-500/30">Pts</span>
                             </div>
                          </div>
                          {!isGraded && (
@@ -114,7 +114,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
        </div>
 
        <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5">
-          <FileCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-500/60 flex-shrink-0" />
+          <FileCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-brand-500/60 flex-shrink-0" />
           <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/50 italic">Last Scan: Result Matrix Synchronized</span>
        </div>
     </div>

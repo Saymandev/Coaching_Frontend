@@ -231,12 +231,12 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[850px] max-h-[90vh] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
-          <div className="flex items-center gap-3 text-emerald-500 mb-2">
+          <div className="flex items-center gap-3 text-brand-500 mb-2">
             <ScanLine className="h-5 w-5" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Bulk OMR Processing Engine</span>
           </div>
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            Smart <span className="text-emerald-500">Batch Scanner</span>
+            Smart <span className="text-brand-500">Batch Scanner</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {examTitle}
@@ -257,12 +257,12 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
               />
 
               <div
-                className="border-2 border-dashed border-white/10 hover:border-emerald-500/50 transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
+                className="border-2 border-dashed border-white/10 hover:border-brand-500/50 transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
                 onClick={() => fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={e => e.preventDefault()}
               >
-                <UploadCloud className="w-12 h-12 text-emerald-500 mb-4" />
+                <UploadCloud className="w-12 h-12 text-brand-500 mb-4" />
                 <h3 className="text-sm font-black uppercase tracking-widest">
                   Drop OMR Images Here
                 </h3>
@@ -275,7 +275,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                 <>
                   <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
                     <div className="flex items-center gap-3">
-                      <ImagePlus className="h-5 w-5 text-emerald-500" />
+                      <ImagePlus className="h-5 w-5 text-brand-500" />
                       <span className="text-sm font-black uppercase tracking-widest">
                         {selectedFiles.length} Sheet{selectedFiles.length !== 1 ? 's' : ''} Selected
                       </span>
@@ -290,7 +290,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                       </Button>
                       <Button
                         onClick={startBulkScan}
-                        className="bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-black uppercase tracking-widest"
+                        className="bg-brand-500 hover:bg-brand-600 text-black text-xs font-black uppercase tracking-widest"
                       >
                         <ScanLine className="h-4 w-4 mr-2" />
                         Start Scanning
@@ -302,7 +302,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                   <div className="grid grid-cols-3 gap-2 max-h-40 overflow-y-auto pr-2">
                     {selectedFiles.map((f, i) => (
                       <div key={i} className="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/5">
-                        <FileImage className="h-3 w-3 text-emerald-500/50 shrink-0" />
+                        <FileImage className="h-3 w-3 text-brand-500/50 shrink-0" />
                         <span className="text-[10px] font-bold truncate text-muted-foreground">{f.name}</span>
                       </div>
                     ))}
@@ -315,14 +315,14 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
           {/* ===== SCANNING PHASE ===== */}
           {phase === 'scanning' && (
             <div className="flex flex-col items-center justify-center py-16 space-y-6">
-              <Loader2 className="w-16 h-16 text-emerald-500 animate-spin" />
-              <h3 className="text-sm font-black uppercase tracking-widest text-emerald-500">
+              <Loader2 className="w-16 h-16 text-brand-500 animate-spin" />
+              <h3 className="text-sm font-black uppercase tracking-widest text-brand-500">
                 Processing Sheets...
               </h3>
               <p className="text-[10px] text-muted-foreground uppercase font-bold">{progressLabel}</p>
               <div className="w-64 h-2 bg-white/10 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+                  className="h-full bg-brand-500 rounded-full transition-all duration-500"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -334,12 +334,12 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
             <div className="space-y-6">
               {/* Summary Cards */}
               <div className="grid grid-cols-3 gap-3">
-                <div className="p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
+                <div className="p-4 rounded-2xl border border-brand-500/20 bg-brand-500/5">
                   <div className="flex items-center gap-2 mb-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                    <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Auto-Saved</span>
+                    <CheckCircle2 className="h-4 w-4 text-brand-500" />
+                    <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Auto-Saved</span>
                   </div>
-                  <span className="text-3xl font-black text-emerald-500">{autoSaved.length}</span>
+                  <span className="text-3xl font-black text-brand-500">{autoSaved.length}</span>
                 </div>
                 <div className="p-4 rounded-2xl border border-amber-500/20 bg-amber-500/5">
                   <div className="flex items-center gap-2 mb-2">
@@ -360,18 +360,18 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
               {/* Auto-Saved List */}
               {autoSaved.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-emerald-500 flex items-center gap-2">
+                  <h4 className="text-[10px] font-black uppercase tracking-widest text-brand-500 flex items-center gap-2">
                     <CheckCircle2 className="h-3 w-3" /> Successfully Saved
                   </h4>
                   <div className="max-h-40 overflow-y-auto space-y-1 pr-2 custom-scrollbar">
                     {autoSaved.map((item, i) => (
-                      <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
+                      <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-brand-500/5 border border-brand-500/10">
                         <div className="flex items-center gap-3">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                          <CheckCircle2 className="h-4 w-4 text-brand-500" />
                           <span className="text-xs font-bold">{item.studentName}</span>
                           <span className="text-[10px] text-muted-foreground">{item.regNo}</span>
                         </div>
-                        <span className="text-xs font-black text-emerald-500">{item.score}/{item.maxScore}</span>
+                        <span className="text-xs font-black text-brand-500">{item.score}/{item.maxScore}</span>
                       </div>
                     ))}
                   </div>
@@ -519,7 +519,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                         {students.map((s: any) => (
                           <SelectItem key={s._id} value={s._id}>
                             <div className="flex items-center gap-2">
-                              <User className="h-3 w-3 text-emerald-500" />
+                              <User className="h-3 w-3 text-brand-500" />
                               <span className="text-xs font-bold">{s.user?.fullName || 'Unknown'} ({s.regNo || s.omrRoll || s.studentId})</span>
                             </div>
                           </SelectItem>
@@ -551,8 +551,8 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                                   onClick={() => toggleOverride(reviewingIndex, r.questionNumber, opt)}
                                   className={`w-7 h-7 rounded-full text-[10px] font-bold transition-all ${
                                     r.detectedAnswer === opt
-                                      ? 'bg-emerald-500 text-black border-emerald-500'
-                                      : 'border border-white/20 text-muted-foreground hover:border-emerald-500/50'
+                                      ? 'bg-brand-500 text-black border-brand-500'
+                                      : 'border border-white/20 text-muted-foreground hover:border-brand-500/50'
                                   }`}
                                 >
                                   {opt}
@@ -573,7 +573,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                   <Button
                     onClick={() => handleConfirmFlagged(item)}
                     disabled={isSaving || (!selectedStudent && (!item.detectedStudent?._id || item.flagType === 'duplicate'))}
-                    className="bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-black uppercase tracking-widest"
+                    className="bg-brand-500 hover:bg-brand-600 text-black text-xs font-black uppercase tracking-widest"
                   >
                     {isSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                     Confirm & Save

@@ -85,7 +85,7 @@ export default function TeacherResourcesPage() {
   const getIcon = (type: string) => {
     const t = type.toLowerCase();
     if (t.includes('pdf')) return <FileText className="h-6 w-6 text-red-500" />;
-    if (t.includes('video') || t.includes('mp4')) return <Video className="h-6 w-6 text-emerald-500" />;
+    if (t.includes('video') || t.includes('mp4')) return <Video className="h-6 w-6 text-brand-500" />;
     if (t.includes('doc') || t.includes('word')) return <FileCode className="h-6 w-6 text-blue-500" />;
     if (t.includes('link') || t.includes('http')) return <Globe className="h-6 w-6 text-purple-500" />;
     return <Layers className="h-6 w-6" />;
@@ -96,12 +96,12 @@ export default function TeacherResourcesPage() {
       {/* Resource HUD Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <Layers className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Repository: Mentor Assets</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Curriculum <br/> <span className="text-emerald-500 not-italic">Asset Library</span>
+            Curriculum <br/> <span className="text-brand-500 not-italic">Asset Library</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Academic Nodes <ChevronRight className="h-3 w-3" /> Storage Matrix
@@ -110,19 +110,19 @@ export default function TeacherResourcesPage() {
 
         <Button 
           onClick={() => setIsModalOpen(true)}
-          className="h-14 px-8 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-emerald-500/20"
+          className="h-14 px-8 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-brand-500/20"
         >
            Deploy New Asset <Plus className="h-4 w-4" />
         </Button>
       </div>
 
       <div className="relative group max-w-2xl">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-emerald-500 transition-colors" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
         <input 
           placeholder="SEARCH ASSETS BY NAME OR PROTOCOL..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full bg-white/5 border border-white/10 focus:border-emerald-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+          className="w-full bg-white/5 border border-white/10 focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
         />
       </div>
 
@@ -146,7 +146,7 @@ export default function TeacherResourcesPage() {
           </div>
         ) : (
           filteredResources.map((asset: any) => (
-            <Card key={asset._id} className="bg-[#0a0a0a] border-white/5 rounded-3xl overflow-hidden group hover:border-emerald-500/30 transition-all duration-500 p-6 space-y-4 relative">
+            <Card key={asset._id} className="bg-[#0a0a0a] border-white/5 rounded-3xl overflow-hidden group hover:border-brand-500/30 transition-all duration-500 p-6 space-y-4 relative">
                <div className="flex justify-between items-start">
                   <div className="h-12 w-12 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform">
                      {getIcon(asset.type || 'file')}
@@ -172,7 +172,7 @@ export default function TeacherResourcesPage() {
                </div>
 
                <div className="space-y-1">
-                  <h3 className="text-xs font-black uppercase tracking-tight truncate leading-tight group-hover:text-emerald-500 transition-colors">
+                  <h3 className="text-xs font-black uppercase tracking-tight truncate leading-tight group-hover:text-brand-500 transition-colors">
                      {asset.title}
                   </h3>
                   <div className="flex items-center justify-between">
@@ -182,7 +182,7 @@ export default function TeacherResourcesPage() {
                </div>
 
                <a href={asset.url} target="_blank" rel="noopener noreferrer">
-                 <Button className="w-full h-10 rounded-xl bg-white/[0.03] hover:bg-emerald-500 hover:text-black border border-white/10 text-[8px] font-black uppercase tracking-[0.2em] transition-all">
+                 <Button className="w-full h-10 rounded-xl bg-white/[0.03] hover:bg-brand-500 hover:text-black border border-white/10 text-[8px] font-black uppercase tracking-[0.2em] transition-all">
                     Preview Node
                  </Button>
                </a>

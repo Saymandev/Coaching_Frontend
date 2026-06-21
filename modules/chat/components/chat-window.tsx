@@ -343,7 +343,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                 key={i} 
                 className={cn(
                   "px-1.5 py-0.5 rounded-md font-black italic",
-                  isMe ? "bg-black/20 text-black" : "bg-emerald-500/10 text-emerald-500"
+                  isMe ? "bg-black/20 text-black" : "bg-brand-500/10 text-brand-500"
                 )}
               >
                 {part}
@@ -376,13 +376,13 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
               <ChevronLeft className="h-5 w-5" />
             </Button>
           )}
-          <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-            <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-emerald-500" />
+          <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
+            <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-brand-500" />
           </div>
           <div className="flex flex-col min-w-0">
             <span className="text-xs md:text-sm font-black uppercase italic tracking-widest truncate">{conversation.name}</span>
             <div className="flex items-center gap-1.5 md:gap-2 mt-0.5 md:mt-1">
-               <div className={cn("h-1 w-1 md:h-1.5 md:w-1.5 rounded-full", isConnected ? "bg-emerald-500 animate-pulse" : "bg-red-500")} />
+               <div className={cn("h-1 w-1 md:h-1.5 md:w-1.5 rounded-full", isConnected ? "bg-brand-500 animate-pulse" : "bg-red-500")} />
                <span className="text-[7px] md:text-[9px] font-black tracking-[0.2em] text-muted-foreground uppercase">
                  {isConnected ? 'Stable' : 'Offline'}
                </span>
@@ -425,7 +425,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
               <div className="shrink-0 mt-0.5 md:mt-1">
                 <div className={cn(
                   "h-8 w-8 md:h-10 md:w-10 rounded-xl md:rounded-2xl overflow-hidden border-2 transition-all",
-                  isMe ? "border-emerald-500/20 shadow-lg shadow-emerald-500/5" : "border-white/5 bg-white/5"
+                  isMe ? "border-brand-500/20 shadow-lg shadow-brand-500/5" : "border-white/5 bg-white/5"
                 )}>
                   {senderAvatar ? (
                     <img src={senderAvatar} alt="" className="h-full w-full object-cover" />
@@ -445,7 +445,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                   <DropdownMenu>
                     <DropdownMenuTrigger className={cn(
                       "text-[9px] font-black uppercase tracking-widest transition-colors outline-none",
-                      isMe ? "text-emerald-500/80" : "text-muted-foreground/60",
+                      isMe ? "text-brand-500/80" : "text-muted-foreground/60",
                       (isAdminOrTeacher || (user?.role === 'student' && conversation.type === 'DIRECT')) && !isMe && "hover:text-red-500 cursor-pointer"
                     )}>
                       {msg.sender?.fullName}
@@ -493,7 +493,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
               <div className={cn(
                 "px-4 md:px-6 py-3 md:py-4 rounded-2xl md:rounded-[1.5rem] relative group",
                 isMe 
-                  ? "bg-emerald-500 text-black rounded-tr-none shadow-xl shadow-emerald-500/10" 
+                  ? "bg-brand-500 text-black rounded-tr-none shadow-xl shadow-brand-500/10" 
                   : "bg-white/5 border border-white/10 rounded-tl-none"
               )}>
                  {msg.type === 'text' || !msg.type ? (
@@ -511,7 +511,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                  ) : msg.type === 'voice' ? (
                     <div className="flex items-center gap-4 py-2 min-w-[200px]">
                        <div className="h-10 w-10 rounded-full bg-black/20 flex items-center justify-center border border-white/10 shrink-0">
-                          <Mic className={cn("h-4 w-4", isMe ? "text-black" : "text-emerald-500")} />
+                          <Mic className={cn("h-4 w-4", isMe ? "text-black" : "text-brand-500")} />
                        </div>
                        <audio 
                           src={msg.fileUrl} 
@@ -521,11 +521,11 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                     </div>
                  ) : (
                     <div 
-                      className="flex items-center gap-3 p-3 bg-black/40 rounded-xl border border-white/5 hover:border-emerald-500/30 transition-all cursor-pointer group/file"
+                      className="flex items-center gap-3 p-3 bg-black/40 rounded-xl border border-white/5 hover:border-brand-500/30 transition-all cursor-pointer group/file"
                       onClick={() => window.open(msg.fileUrl, '_blank')}
                     >
-                      <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                        <FileIcon className="h-5 w-5 text-emerald-500" />
+                      <div className="h-10 w-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
+                        <FileIcon className="h-5 w-5 text-brand-500" />
                       </div>
                       <div className="flex-1 overflow-hidden">
                         <p className="text-[11px] font-bold truncate">{msg.content}</p>
@@ -543,7 +543,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                    isMe ? "right-2" : "left-2"
                  )}>
                     <div className="bg-black border border-white/10 rounded-full px-2 py-0.5 flex items-center gap-1">
-                       <Zap className="h-3 w-3 text-emerald-500" />
+                       <Zap className="h-3 w-3 text-brand-500" />
                     </div>
                  </div>
               </div>
@@ -555,11 +555,11 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         {typingUsers.length > 0 && (
           <div className="flex items-center gap-2 animate-in fade-in slide-in-from-left-4">
              <div className="flex gap-1 h-4 items-center">
-                <span className="h-1 w-1 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                <span className="h-1 w-1 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '200ms' }} />
-                <span className="h-1 w-1 bg-emerald-500 rounded-full animate-bounce" style={{ animationDelay: '400ms' }} />
+                <span className="h-1 w-1 bg-brand-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                <span className="h-1 w-1 bg-brand-500 rounded-full animate-bounce" style={{ animationDelay: '200ms' }} />
+                <span className="h-1 w-1 bg-brand-500 rounded-full animate-bounce" style={{ animationDelay: '400ms' }} />
              </div>
-             <span className="text-[9px] font-black uppercase tracking-widest text-emerald-500/60 lowercase italic">
+             <span className="text-[9px] font-black uppercase tracking-widest text-brand-500/60 lowercase italic">
                {typingUsers.join(', ')} typing...
              </span>
           </div>
@@ -585,7 +585,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                      onMouseEnter={() => setSelectedMentionIndex(i)}
                      className={cn(
                        "w-full flex items-center gap-3 px-4 py-3 transition-all text-left",
-                       selectedMentionIndex === i ? "bg-emerald-500 text-black" : "hover:bg-white/5"
+                       selectedMentionIndex === i ? "bg-brand-500 text-black" : "hover:bg-white/5"
                      )}
                    >
                       <div className={cn(
@@ -641,7 +641,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         <div className={cn(
           "p-2 rounded-[2rem] bg-white/[0.03] border backdrop-blur-xl flex items-center gap-2 shadow-2xl transition-all",
           isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-white/10",
-          isRecording && "border-emerald-500/50 bg-emerald-500/5"
+          isRecording && "border-brand-500/50 bg-brand-500/5"
         )}>
           <input type="file" hidden ref={fileInputRef} onChange={handleFileUpload} />
           
@@ -655,7 +655,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                    className="h-10 w-10 md:h-12 md:w-12 rounded-full text-muted-foreground hover:bg-white/5"
                    onClick={() => fileInputRef.current?.click()}
                  >
-                   {isUploading ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin text-emerald-500" /> : <Paperclip className="h-4 w-4 md:h-5 md:w-5" />}
+                   {isUploading ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin text-brand-500" /> : <Paperclip className="h-4 w-4 md:h-5 md:w-5" />}
                  </Button>
                  
                  <Button 
@@ -663,7 +663,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                    size="icon" 
                    disabled={isRestricted}
                    onClick={() => setShowEmojis(!showEmojis)}
-                   className={cn("hidden xs:flex h-10 w-10 md:h-12 md:w-12 rounded-full transition-all", showEmojis ? "bg-emerald-500/10 text-emerald-500" : "text-muted-foreground hover:bg-white/5")}
+                   className={cn("hidden xs:flex h-10 w-10 md:h-12 md:w-12 rounded-full transition-all", showEmojis ? "bg-brand-500/10 text-brand-500" : "text-muted-foreground hover:bg-white/5")}
                  >
                    <Smile className="h-4 w-4 md:h-5 md:w-5" />
                  </Button>
@@ -695,7 +695,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                  <Button 
                    onClick={handleSend}
                    disabled={!inputText.trim() || isRestricted}
-                   className="h-10 w-10 md:h-14 md:w-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-black shadow-xl shadow-emerald-500/20 shrink-0"
+                   className="h-10 w-10 md:h-14 md:w-14 rounded-full bg-brand-500 hover:bg-brand-600 text-black shadow-xl shadow-brand-500/20 shrink-0"
                  >
                    <Send className="h-4 w-4 md:h-5 md:w-5" />
                  </Button>
@@ -705,7 +705,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
             <div className="flex-1 flex items-center justify-between px-4 py-2">
                <div className="flex items-center gap-3">
                   <div className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Recording Voice Protocol...</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Recording Voice Protocol...</span>
                </div>
                <div className="flex items-center gap-4">
                   <span className="text-sm font-mono font-bold text-white">{formatDuration(recordingDuration)}</span>

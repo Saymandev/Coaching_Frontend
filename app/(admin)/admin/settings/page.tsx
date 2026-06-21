@@ -60,11 +60,11 @@ function IdentityProfileTab() {
       <div className="flex items-center justify-between">
         <div className="space-y-1">
            <h2 className="text-2xl font-black uppercase tracking-widest flex items-center gap-3">
-             <User className="h-6 w-6 text-emerald-500" /> Identity Profile
+             <User className="h-6 w-6 text-brand-500" /> Identity Profile
            </h2>
            <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold ml-9">Manage your personal credentials</p>
         </div>
-        <Button onClick={handleSave} disabled={loading} className="h-10 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest gap-2">
+        <Button onClick={handleSave} disabled={loading} className="h-10 px-6 rounded-xl bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-widest gap-2">
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Commit
         </Button>
       </div>
@@ -79,7 +79,7 @@ function IdentityProfileTab() {
                     <User className="h-10 w-10 text-white/20" />
                  )}
                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                    <ImageIcon className="h-6 w-6 text-emerald-500" />
+                    <ImageIcon className="h-6 w-6 text-brand-500" />
                  </div>
               </div>
               <div className="space-y-6 flex-1">
@@ -143,7 +143,7 @@ function SecurityHubTab() {
       <div className="flex items-center justify-between">
         <div className="space-y-1">
            <h2 className="text-2xl font-black uppercase tracking-widest flex items-center gap-3">
-             <ShieldAlert className="h-6 w-6 text-emerald-500" /> Security Hub
+             <ShieldAlert className="h-6 w-6 text-brand-500" /> Security Hub
            </h2>
            <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold ml-9">Manage access & encryption protocols</p>
         </div>
@@ -199,7 +199,7 @@ function SecurityHubTab() {
                     <Input type="password" value={formData.confirmPass} onChange={e => setFormData({...formData, confirmPass: e.target.value})} className="bg-white/[0.02] border-white/5" placeholder="••••••••" />
                   </div>
               </div>
-              <Button onClick={handleSave} disabled={loading || !formData.oldPass || !formData.newPass} className="w-full h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest gap-2">
+              <Button onClick={handleSave} disabled={loading || !formData.oldPass || !formData.newPass} className="w-full h-12 rounded-xl bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-widest gap-2">
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />} Commit Encryption
               </Button>
             </CardContent>
@@ -216,7 +216,7 @@ function SecurityHubTab() {
                  <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Active Institutional Connections</CardDescription>
                </div>
                <Link href="/admin/sessions">
-                 <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/10 h-8 gap-2">
+                 <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-brand-500/20 text-brand-500 hover:bg-brand-500/10 h-8 gap-2">
                    <Activity className="h-3 w-3 animate-pulse" /> Live Feed
                  </Button>
                </Link>
@@ -240,19 +240,19 @@ function SecurityHubTab() {
                  <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Real-time activity surveillance</CardDescription>
                </div>
                <Link href="/admin/audit-logs">
-                 <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/10 h-8">Full Logs</Button>
+                 <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-brand-500/20 text-brand-500 hover:bg-brand-500/10 h-8">Full Logs</Button>
                </Link>
              </CardHeader>
              <CardContent className="p-8 pt-0">
                {isRecentLoading ? (
                  <div className="flex items-center justify-center h-40">
-                   <Loader2 className="h-6 w-6 animate-spin text-emerald-500/20" />
+                   <Loader2 className="h-6 w-6 animate-spin text-brand-500/20" />
                  </div>
                ) : (
                  <div className="space-y-4">
                    {recentLogs.map((log: any) => (
-                     <div key={log._id} className="flex items-center gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5 group hover:border-emerald-500/20 transition-all">
-                       <div className={`w-2 h-2 rounded-full ${log.status === 'SUCCESS' ? 'bg-emerald-500' : 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]'}`} />
+                     <div key={log._id} className="flex items-center gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5 group hover:border-brand-500/20 transition-all">
+                       <div className={`w-2 h-2 rounded-full ${log.status === 'SUCCESS' ? 'bg-brand-500' : 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]'}`} />
                        <div className="flex-1 min-w-0">
                          <div className="flex items-center justify-between gap-2">
                            <p className="text-[11px] font-black uppercase truncate tracking-wider">{log.action} <span className="text-muted-foreground/40 px-1">on</span> {log.resource}</p>
@@ -297,8 +297,8 @@ function SystemParamsTab() {
   if (isLoading) {
     return (
       <div className="h-64 w-full flex flex-col items-center justify-center bg-black gap-4 rounded-[2rem] border border-white/5">
-        <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500/40">Accessing Institutional Registry...</p>
+        <Loader2 className="h-10 w-10 text-brand-500 animate-spin" />
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Accessing Institutional Registry...</p>
       </div>
     );
   }
@@ -313,17 +313,17 @@ function SystemParamsTab() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                 <SettingsIcon className="h-5 w-5 text-emerald-400" />
+              <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
+                 <SettingsIcon className="h-5 w-5 text-brand-400" />
               </div>
               <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
-                System <span className="text-emerald-500">Recalibration</span>
+                System <span className="text-brand-500">Recalibration</span>
               </h1>
            </div>
            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Dynamic Institutional Logic Engine</p>
         </div>
 
-        <Button onClick={handleSave} disabled={updateBulkSettings.isPending} className="h-12 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest gap-3 shadow-xl shadow-emerald-500/20">
+        <Button onClick={handleSave} disabled={updateBulkSettings.isPending} className="h-12 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-widest gap-3 shadow-xl shadow-brand-500/20">
           {updateBulkSettings.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Commit Changes
         </Button>
       </div>
@@ -334,7 +334,7 @@ function SystemParamsTab() {
              <Card className="rounded-[2.5rem] border-white/5 bg-[#0a0a0a] shadow-2xl overflow-hidden h-full">
                <CardHeader className="p-8 border-b border-white/5 bg-white/[0.01]">
                  <div className="flex items-center gap-4 mb-2">
-                    <div className="p-2.5 rounded-2xl bg-white/5 text-emerald-500"><section.icon className="h-5 w-5" /></div>
+                    <div className="p-2.5 rounded-2xl bg-white/5 text-brand-500"><section.icon className="h-5 w-5" /></div>
                     <CardTitle className="text-lg font-black uppercase italic tracking-tighter">{section.title}</CardTitle>
                  </div>
                  <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">{section.description}</CardDescription>
@@ -344,7 +344,7 @@ function SystemParamsTab() {
                     <div key={key} className="space-y-3">
                        <div className="flex items-center justify-between">
                           <Label className="text-[10px] font-black uppercase tracking-widest text-white/60">{section.labels[key as keyof typeof section.labels] || key}</Label>
-                          <Badge variant="outline" className="text-[8px] font-bold text-emerald-500/40 border-emerald-500/10 uppercase tracking-tighter">System Logic: {key}</Badge>
+                          <Badge variant="outline" className="text-[8px] font-bold text-brand-500/40 border-brand-500/10 uppercase tracking-tighter">System Logic: {key}</Badge>
                        </div>
                        <Input value={formData[key] || ''} onChange={(e) => handleChange(key, e.target.value)} className="h-14 bg-white/[0.02] border-white/5 rounded-2xl px-6 text-xs font-bold tracking-wider" />
                     </div>
@@ -355,15 +355,15 @@ function SystemParamsTab() {
          ))}
       </div>
 
-      <section className="rounded-[2.5rem] border border-emerald-500/10 bg-emerald-500/5 p-8 md:p-12 relative overflow-hidden group">
-         <div className="absolute top-0 right-0 p-32 -m-16 bg-emerald-500/5 blur-[100px] rounded-full group-hover:scale-150 transition-transform duration-1000" />
+      <section className="rounded-[2.5rem] border border-brand-500/10 bg-brand-500/5 p-8 md:p-12 relative overflow-hidden group">
+         <div className="absolute top-0 right-0 p-32 -m-16 bg-brand-500/5 blur-[100px] rounded-full group-hover:scale-150 transition-transform duration-1000" />
          <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
-            <div className="h-20 w-20 rounded-3xl bg-emerald-500 flex items-center justify-center shadow-2xl shadow-emerald-500/40 transform -rotate-6">
+            <div className="h-20 w-20 rounded-3xl bg-brand-500 flex items-center justify-center shadow-2xl shadow-brand-500/40 transform -rotate-6">
                <ShieldCheck className="h-10 w-10 text-black" />
             </div>
             <div className="space-y-2 text-center md:text-left flex-1">
                <h3 className="text-xl font-black uppercase italic tracking-tighter">Registry Integrity Protocols</h3>
-               <p className="text-[11px] font-bold text-emerald-500/60 uppercase tracking-[0.2em] leading-relaxed max-w-2xl">
+               <p className="text-[11px] font-bold text-brand-500/60 uppercase tracking-[0.2em] leading-relaxed max-w-2xl">
                  All changes committed to the institutional matrix will PROFESSIONALLY RECALIBRATE student-facing terminals in real-time. Use caution when modifying situational **Support Links** to ensure navigational stability.
                </p>
             </div>
@@ -388,7 +388,7 @@ function SettingsRouter() {
 
 export default function AdminSettingsPage() {
   return (
-    <Suspense fallback={<div className="p-10"><Loader2 className="h-8 w-8 animate-spin text-emerald-500" /></div>}>
+    <Suspense fallback={<div className="p-10"><Loader2 className="h-8 w-8 animate-spin text-brand-500" /></div>}>
       <SettingsRouter />
     </Suspense>
   );

@@ -122,7 +122,7 @@ export default function EnrollmentsPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-4xl font-black uppercase tracking-tighter italic">
-            Cross-Link <span className="text-emerald-500">Engine</span>
+            Cross-Link <span className="text-brand-500">Engine</span>
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
             Establish and monitor student-cohort financial relations.
@@ -130,7 +130,7 @@ export default function EnrollmentsPage() {
         </div>
         <Button 
           onClick={handleOpenCreate}
-          className="h-12 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20"
+          className="h-12 px-6 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
         >
           <Link2 className="mr-2 h-4 w-4" /> Synthesize Bridge
         </Button>

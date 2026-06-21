@@ -59,7 +59,7 @@ export function SubmissionsManager({
           {/* Header Section */}
           <div className="p-8 border-b border-white/5 bg-white/[0.02]">
             <DialogHeader className="space-y-4">
-              <Badge variant="outline" className="border-emerald-500/20 text-emerald-500 bg-emerald-500/5 px-3 py-1 uppercase text-[8px] font-black tracking-widest w-fit">Evaluation Terminal</Badge>
+              <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3 py-1 uppercase text-[8px] font-black tracking-widest w-fit">Evaluation Terminal</Badge>
               <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-white">
                 {assignment?.title}
               </DialogTitle>
@@ -73,14 +73,14 @@ export function SubmissionsManager({
           <div className="flex-1 overflow-y-auto p-8 space-y-6 custom-scrollbar-emerald">
             {isLoading ? (
               <div className="h-full flex items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+                <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
               </div>
             ) : (
               submissions.map((sub: any) => (
-                <div key={sub._id} className="p-6 rounded-[2rem] bg-white/[0.03] border border-white/10 hover:border-emerald-500/30 transition-all space-y-4 group">
+                <div key={sub._id} className="p-6 rounded-[2rem] bg-white/[0.03] border border-white/10 hover:border-brand-500/30 transition-all space-y-4 group">
                   <div className="flex justify-between items-start">
                     <div className="flex items-center gap-4">
-                      <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500 font-black text-xs uppercase border border-emerald-500/20 shadow-[0_0_15px_-3px_rgba(16,185,129,0.3)]">
+                      <div className="h-10 w-10 rounded-full bg-brand-500/10 flex items-center justify-center text-brand-500 font-black text-xs uppercase border border-brand-500/20 shadow-[0_0_15px_-3px_rgba(16,185,129,0.3)]">
                         {sub.student?.user?.fullName?.[0] || 'S'}
                       </div>
                       <div>
@@ -90,7 +90,7 @@ export function SubmissionsManager({
                     </div>
                     <Badge className={cn(
                         "text-[8px] font-black uppercase tracking-widest px-2 py-0.5",
-                        sub.status === 'GRADED' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 
+                        sub.status === 'GRADED' ? 'bg-brand-500/10 text-brand-500 border-brand-500/20' : 
                         sub.status === 'LATE' ? 'bg-red-500/10 text-red-400 border-red-500/20' : 
                         'bg-amber-500/10 text-amber-500 border-amber-500/20'
                     )}>
@@ -100,8 +100,8 @@ export function SubmissionsManager({
 
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-black/40 border border-white/5">
-                        <ExternalLink className="h-3 w-3 text-emerald-500" />
-                        <a href={sub.submissionUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold text-emerald-400 hover:underline break-all uppercase tracking-widest truncate">
+                        <ExternalLink className="h-3 w-3 text-brand-500" />
+                        <a href={sub.submissionUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold text-brand-400 hover:underline break-all uppercase tracking-widest truncate">
                             Open Student Artifact
                         </a>
                     </div>
@@ -114,7 +114,7 @@ export function SubmissionsManager({
                     <div className="pt-4 border-t border-white/5 space-y-4 animate-in slide-in-from-top-2 duration-300">
                         <div className="flex items-center gap-4">
                             <div className="w-24 space-y-1">
-                                <label className="text-[8px] font-black uppercase text-emerald-500/80 ml-1">Marks</label>
+                                <label className="text-[8px] font-black uppercase text-brand-500/80 ml-1">Marks</label>
                                 <Input 
                                     type="number"
                                     value={marks}
@@ -136,7 +136,7 @@ export function SubmissionsManager({
                              <Button 
                                 onClick={() => handleGrade(sub)} 
                                 disabled={gradeSubmission.isPending}
-                                className="flex-1 h-10 bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase text-[9px] tracking-[0.2em]"
+                                className="flex-1 h-10 bg-brand-500 hover:bg-brand-600 text-black font-black uppercase text-[9px] tracking-[0.2em]"
                              >
                                 {gradeSubmission.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <><Save className="h-3 w-3 mr-2" /> Synchronize Grade</>}
                              </Button>
@@ -154,7 +154,7 @@ export function SubmissionsManager({
                         <div className="flex gap-4">
                             <div className="text-center">
                                 <p className="text-[8px] font-black text-white/30 uppercase tracking-widest">Achieved</p>
-                                <p className="text-xs font-black text-emerald-500">{sub.marksObtained || 0}XP</p>
+                                <p className="text-xs font-black text-brand-500">{sub.marksObtained || 0}XP</p>
                             </div>
                             <div className="border-r border-white/5 mx-2" />
                             <div className="text-center">
@@ -168,7 +168,7 @@ export function SubmissionsManager({
                                 setMarks(sub.marksObtained || 0);
                                 setFeedback(sub.teacherFeedback || '');
                             }}
-                            className="h-8 px-4 rounded-full bg-white/5 hover:bg-emerald-500 hover:text-black text-[8px] font-black uppercase tracking-[0.2em] transition-all"
+                            className="h-8 px-4 rounded-full bg-white/5 hover:bg-brand-500 hover:text-black text-[8px] font-black uppercase tracking-[0.2em] transition-all"
                         >
                             <GraduationCap className="h-3 w-3 mr-2" /> Evaluate
                         </Button>

@@ -70,8 +70,8 @@ export default function RoutinePage() {
          </div>
 
          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center gap-4">
-            <div className="h-8 w-8 rounded-full bg-emerald-500/10 flex items-center justify-center">
-               <AlertCircle className="h-4 w-4 text-emerald-500" />
+            <div className="h-8 w-8 rounded-full bg-brand-500/10 flex items-center justify-center">
+               <AlertCircle className="h-4 w-4 text-brand-500" />
             </div>
             <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest max-w-[200px]">
               Admit cards are only available for upcoming assessments you haven't yet attended.
@@ -117,7 +117,7 @@ export default function RoutinePage() {
                       </td>
                       <td className="px-8 py-6 hidden md:table-cell">
                         <div className="flex items-center gap-2">
-                          <MapPin className="h-3 w-3 text-emerald-500" />
+                          <MapPin className="h-3 w-3 text-brand-500" />
                           <span className="font-bold text-[10px] uppercase tracking-widest text-muted-foreground">
                             {exam.isPracticeMode ? 'Online Portal' : 'Hybrid (Offline)'}
                           </span>
@@ -125,7 +125,7 @@ export default function RoutinePage() {
                       </td>
                       <td className="px-8 py-6 text-right">
                         {exam.isAttended ? (
-                          <div className="flex items-center justify-end gap-2 text-emerald-500">
+                          <div className="flex items-center justify-end gap-2 text-brand-500">
                              <FileCheck className="h-4 w-4" />
                              <span className="text-[10px] font-black uppercase tracking-widest">Attended</span>
                           </div>

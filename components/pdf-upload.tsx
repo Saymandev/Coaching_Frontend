@@ -63,8 +63,8 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
       <div 
         onClick={() => !isUploading && fileInputRef.current?.click()}
         className={cn(
-          "relative group cursor-pointer border-2 border-dashed border-white/5 rounded-[2rem] h-40 flex flex-col items-center justify-center transition-all hover:border-emerald-500/30 hover:bg-emerald-500/[0.02] overflow-hidden bg-white/[0.01]",
-          value && "border-none border-emerald-500/50 bg-emerald-500/5 shadow-2xl shadow-emerald-500/5"
+          "relative group cursor-pointer border-2 border-dashed border-white/5 rounded-[2rem] h-40 flex flex-col items-center justify-center transition-all hover:border-brand-500/30 hover:bg-brand-500/[0.02] overflow-hidden bg-white/[0.01]",
+          value && "border-none border-brand-500/50 bg-brand-500/5 shadow-2xl shadow-brand-500/5"
         )}
       >
         <input 
@@ -77,11 +77,11 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
 
         {value ? (
           <div className="flex flex-col items-center gap-3">
-             <div className="h-16 w-16 rounded-full bg-emerald-500/10 flex items-center justify-center shadow-2xl">
-                <CheckCircle className="h-8 w-8 text-emerald-500" />
+             <div className="h-16 w-16 rounded-full bg-brand-500/10 flex items-center justify-center shadow-2xl">
+                <CheckCircle className="h-8 w-8 text-brand-500" />
              </div>
              <div className="text-center">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500 block">PDF Linked Successfully</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500 block">PDF Linked Successfully</span>
                 <span className="text-[8px] font-bold text-muted-foreground break-all px-4 max-w-xs block truncate mt-1">{value}</span>
              </div>
              <div className="absolute inset-0 bg-black/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-3">
@@ -92,14 +92,14 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
              </div>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-4 text-muted-foreground group-hover:text-emerald-500 transition-all duration-500">
+          <div className="flex flex-col items-center gap-4 text-muted-foreground group-hover:text-brand-500 transition-all duration-500">
             {isUploading ? (
               <div className="relative">
-                 <div className="absolute inset-0 bg-emerald-500/20 blur-xl animate-pulse rounded-full" />
-                 <Loader2 className="h-12 w-12 animate-spin text-emerald-500 relative" />
+                 <div className="absolute inset-0 bg-brand-500/20 blur-xl animate-pulse rounded-full" />
+                 <Loader2 className="h-12 w-12 animate-spin text-brand-500 relative" />
               </div>
             ) : (
-              <div className="h-16 w-16 rounded-[1.2rem] bg-white/[0.03] border border-white/5 flex items-center justify-center mb-1 group-hover:scale-110 group-hover:border-emerald-500/20 transition-all duration-500 shadow-inner">
+              <div className="h-16 w-16 rounded-[1.2rem] bg-white/[0.03] border border-white/5 flex items-center justify-center mb-1 group-hover:scale-110 group-hover:border-brand-500/20 transition-all duration-500 shadow-inner">
                  <FileText className="h-8 w-8 opacity-40 group-hover:opacity-100 transition-opacity" />
               </div>
             )}

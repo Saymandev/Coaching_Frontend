@@ -89,7 +89,7 @@ export const StudentSidebar = () => {
       {/* Nexus Brand Header */}
       <div className="p-6 flex items-center justify-between h-20 relative overflow-hidden">
         {isSidebarOpen && (
-           <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 blur-[50px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-500/5 blur-[50px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
         )}
         
         <AnimatePresence>
@@ -100,12 +100,12 @@ export const StudentSidebar = () => {
               exit={{ opacity: 0, x: -20 }}
               className="flex items-center gap-3"
             >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.3)]">
                 <ShieldCheck className="text-black h-5 w-5" />
               </div>
               <div className="flex flex-col">
                 <span className="text-[15px] font-black tracking-tighter uppercase italic leading-none">Elite</span>
-                <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-[0.2em] leading-none mt-1">Academy</span>
+                <span className="text-[10px] font-bold text-brand-500 uppercase tracking-[0.2em] leading-none mt-1">Academy</span>
               </div>
             </motion.div>
           )}
@@ -130,7 +130,7 @@ export const StudentSidebar = () => {
             className="px-6 mb-8"
           >
             <div className="p-5 rounded-3xl bg-white/[0.03] border border-white/5 relative group overflow-hidden">
-               <div className="absolute top-0 right-0 p-8 -m-4 bg-emerald-500/5 blur-2xl rounded-full group-hover:scale-150 transition-all duration-700" />
+               <div className="absolute top-0 right-0 p-8 -m-4 bg-brand-500/5 blur-2xl rounded-full group-hover:scale-150 transition-all duration-700" />
                
                <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
@@ -138,21 +138,21 @@ export const StudentSidebar = () => {
                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mb-1">Intelligence</span>
                         <span className="text-xl font-black italic text-white tracking-tighter">Level {currentLevel}</span>
                      </div>
-                     <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                        <Zap className="h-5 w-5 text-emerald-500" />
+                     <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+                        <Zap className="h-5 w-5 text-brand-500" />
                      </div>
                   </div>
 
                   <div className="space-y-2">
                      <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-widest">
                         <span className="text-muted-foreground/30">Cognitive XP</span>
-                        <span className="text-emerald-500">{currentXP} / {xpThreshold}</span>
+                        <span className="text-brand-500">{currentXP} / {xpThreshold}</span>
                      </div>
                      <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
                         <motion.div 
                           initial={{ width: 0 }}
                           animate={{ width: `${xpProgress}%` }}
-                          className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400"
+                          className="h-full bg-gradient-to-r from-brand-500 to-brand-400"
                         />
                      </div>
                   </div>
@@ -207,8 +207,8 @@ export const StudentSidebar = () => {
           {isSidebarOpen && (
              <div className="px-4 py-3 rounded-2xl bg-white/[0.02] border border-white/5 mt-2">
                 <div className="flex items-center gap-2 mb-1">
-                   <Zap className="h-3 w-3 text-emerald-500 animate-pulse" />
-                   <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500/60">System Operational</span>
+                   <Zap className="h-3 w-3 text-brand-500 animate-pulse" />
+                   <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/60">System Operational</span>
                 </div>
                 <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">Latency: 24ms • Grid OK</p>
              </div>
@@ -226,7 +226,7 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
       className={cn(
         "flex items-center gap-4 px-4 h-11 rounded-[1.2rem] transition-all group relative overflow-hidden",
         isActive 
-          ? "bg-emerald-500 text-black font-bold shadow-[0_10px_20px_rgba(16,185,129,0.2)]" 
+          ? "bg-brand-500 text-black font-bold shadow-[0_10px_20px_rgba(16,185,129,0.2)]" 
           : "text-muted-foreground hover:bg-white/[0.03] hover:text-white",
         !isOpen && "justify-center px-0 h-12 w-12"
       )}
@@ -234,11 +234,11 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
       {isActive && (
          <motion.div 
            layoutId="link-active-bg"
-           className="absolute inset-0 bg-emerald-500 z-0" 
+           className="absolute inset-0 bg-brand-500 z-0" 
          />
       )}
       
-      <item.icon className={cn("h-5 w-5 shrink-0 relative z-10", isActive ? "text-black" : "group-hover:text-emerald-400")} />
+      <item.icon className={cn("h-5 w-5 shrink-0 relative z-10", isActive ? "text-black" : "group-hover:text-brand-400")} />
       
       {isOpen && (
         <span className="text-[11px] font-black uppercase tracking-widest truncate relative z-10">

@@ -43,7 +43,7 @@ export const Navbar = () => {
 
          {/* Identification Pulse */}
          <div className="flex items-center gap-3">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-brand-500 animate-pulse" />
             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground hidden xs:block">Admin Network Active</span>
          </div>
       </div>
@@ -54,8 +54,8 @@ export const Navbar = () => {
           onClick={() => setSearchOpen(true)}
           className="relative group hidden md:block cursor-pointer"
         >
-           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-hover:text-emerald-500 transition-colors" />
-           <div className="bg-white/5 border border-white/10 rounded-xl h-10 pl-10 pr-4 text-[10px] font-bold uppercase tracking-wider w-64 hover:w-80 group-hover:border-emerald-500/50 transition-all flex items-center text-muted-foreground/60">
+           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-hover:text-brand-500 transition-colors" />
+           <div className="bg-white/5 border border-white/10 rounded-xl h-10 pl-10 pr-4 text-[10px] font-bold uppercase tracking-wider w-64 hover:w-80 group-hover:border-brand-500/50 transition-all flex items-center text-muted-foreground/60">
              Scan Network (Cmd+K)
            </div>
         </div>
@@ -65,11 +65,11 @@ export const Navbar = () => {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-12 border border-white/5 bg-white/[0.02] hover:bg-white/5 rounded-xl px-3 gap-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center overflow-hidden">
+              <div className="w-8 h-8 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center overflow-hidden">
                 {user?.avatarUrl ? (
                   <img src={user.avatarUrl} alt="" className="w-full h-full object-cover" />
                 ) : (
-                  <User className="h-4 w-4 text-emerald-500" />
+                  <User className="h-4 w-4 text-brand-500" />
                 )}
               </div>
               <div className="flex flex-col items-start px-1 hidden sm:flex">
@@ -84,17 +84,17 @@ export const Navbar = () => {
             <DropdownMenuSeparator className="bg-white/5" />
             <DropdownMenuItem asChild className="p-0 border-none">
               <Link href="/admin/settings?tab=profile" className="flex items-center gap-3 p-3 text-xs font-bold focus:bg-white/5 cursor-pointer w-full">
-                <User className="h-4 w-4 text-emerald-500" /> Identity Profile
+                <User className="h-4 w-4 text-brand-500" /> Identity Profile
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild className="p-0 border-none">
               <Link href="/admin/settings?tab=devices" className="flex items-center gap-3 p-3 text-xs font-bold focus:bg-white/5 cursor-pointer w-full">
-                <Settings className="h-4 w-4 text-emerald-500" /> System Params
+                <Settings className="h-4 w-4 text-brand-500" /> System Params
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild className="p-0 border-none">
               <Link href="/admin/settings?tab=security" className="flex items-center gap-3 p-3 text-xs font-bold focus:bg-white/5 cursor-pointer w-full">
-                <ShieldAlert className="h-4 w-4 text-emerald-500" /> Security HUB
+                <ShieldAlert className="h-4 w-4 text-brand-500" /> Security HUB
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator className="bg-white/5" />

@@ -92,18 +92,18 @@ export default function ChatPage() {
           <div className="flex-1 flex flex-col items-center justify-center p-12 text-center relative overflow-hidden bg-[#050505]">
             {/* HUD Background Decoration */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-500 rounded-full blur-[150px]" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-500 rounded-full blur-[150px]" />
             </div>
 
             <div className="relative z-10 space-y-8">
-              <div className="h-32 w-32 rounded-[2.5rem] bg-emerald-500/5 border border-emerald-500/10 flex items-center justify-center mx-auto group">
+              <div className="h-32 w-32 rounded-[2.5rem] bg-brand-500/5 border border-brand-500/10 flex items-center justify-center mx-auto group">
                 <div className="relative">
-                   <Zap className="h-14 w-14 text-emerald-500 animate-pulse" />
+                   <Zap className="h-14 w-14 text-brand-500 animate-pulse" />
                 </div>
               </div>
               
               <div className="space-y-4">
-                <h2 className="text-3xl font-black uppercase italic tracking-tighter text-white">Grid <span className="text-emerald-500">Synchronization</span> Needed</h2>
+                <h2 className="text-3xl font-black uppercase italic tracking-tighter text-white">Grid <span className="text-brand-500">Synchronization</span> Needed</h2>
                 <p className="max-w-md text-[11px] font-bold text-muted-foreground uppercase tracking-[0.25em] leading-relaxed mx-auto opacity-60">
                   Select a Batch Channel or initialize a Quantum Signal to establish a specialized communication link with institutional faculty.
                 </p>

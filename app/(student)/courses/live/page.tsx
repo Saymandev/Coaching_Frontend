@@ -52,8 +52,8 @@ export default function LiveAcademyPage() {
         </div>
 
         <div className="px-4 py-2 rounded-full border border-white/5 bg-white/[0.02] flex items-center gap-3">
-           <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
-           <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500/80">Synchronized with Node</span>
+           <div className="h-2 w-2 rounded-full bg-brand-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+           <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/80">Synchronized with Node</span>
         </div>
       </div>
 

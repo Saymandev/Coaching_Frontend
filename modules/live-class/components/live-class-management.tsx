@@ -54,7 +54,7 @@ export function LiveClassManagement({
       case 'live':
         return <Badge className="bg-red-500/10 text-red-500 border-red-500/20 animate-pulse">LIVE NOW</Badge>;
       case 'completed':
-        return <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20">COMPLETED</Badge>;
+        return <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20">COMPLETED</Badge>;
       case 'cancelled':
         return <Badge className="bg-white/5 text-muted-foreground border-white/10">CANCELLED</Badge>;
       default:
@@ -71,7 +71,7 @@ export function LiveClassManagement({
             placeholder="Search sessions or cohorts..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-black rounded-xl border-white/10 focus-visible:border-emerald-500/50"
+            className="pl-9 h-11 bg-black rounded-xl border-white/10 focus-visible:border-brand-500/50"
           />
         </div>
       </div>
@@ -80,10 +80,10 @@ export function LiveClassManagement({
         <Table>
           <TableHeader className="bg-white/[0.02]">
             <TableRow className="border-white/5 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Session Identifier</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Temporal Metrics</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Status Sync</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 text-right">Actions</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Session Identifier</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Temporal Metrics</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Status Sync</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -108,7 +108,7 @@ export function LiveClassManagement({
                   <TableCell>
                     <div className="flex items-center gap-3">
                        <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
-                          <Video className="h-5 w-5 text-emerald-500" />
+                          <Video className="h-5 w-5 text-brand-500" />
                        </div>
                        <div className="flex flex-col">
                           <span className="font-bold text-sm tracking-tight">{s.title}</span>
@@ -152,7 +152,7 @@ export function LiveClassManagement({
                         variant="ghost" 
                         size="icon" 
                         onClick={() => onEdit(s)}
-                        className="h-8 w-8 hover:bg-emerald-500/10 hover:text-emerald-500"
+                        className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500"
                         title="Calibrate Session"
                       >
                         <Edit2 className="h-4 w-4" />

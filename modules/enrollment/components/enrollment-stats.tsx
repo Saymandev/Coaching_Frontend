@@ -45,16 +45,16 @@ export function EnrollmentStats({ enrollments }: EnrollmentStatsProps) {
       value: `৳${stats.collected.toLocaleString()}`,
       description: `Target: ৳${stats.expected.toLocaleString()}`,
       icon: CreditCard,
-      color: 'text-emerald-500',
-      bg: 'bg-emerald-500/10'
+      color: 'text-brand-500',
+      bg: 'bg-brand-500/10'
     },
     {
       label: 'Liquidity Ratio',
       value: `${liquidityRatio.toFixed(1)}%`,
       description: liquidityRatio > 70 ? 'Optimal Flow' : 'Deficit Detected',
       icon: liquidityRatio > 70 ? TrendingUp : TrendingDown,
-      color: liquidityRatio > 70 ? 'text-emerald-500' : 'text-red-400',
-      bg: liquidityRatio > 70 ? 'bg-emerald-500/10' : 'bg-red-400/10'
+      color: liquidityRatio > 70 ? 'text-brand-500' : 'text-red-400',
+      bg: liquidityRatio > 70 ? 'bg-brand-500/10' : 'bg-red-400/10'
     },
     {
       label: 'Deficit Nodes',

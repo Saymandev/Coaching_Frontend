@@ -158,7 +158,7 @@ export default function AccountantInvoicesPage() {
                            <Badge variant="outline" className={cn(
                              "text-[8px] font-black uppercase tracking-widest px-2 py-0.5",
                              (invoice.status === 'completed' || invoice.status === 'PAID') 
-                               ? "text-emerald-500 border-emerald-500/20 bg-emerald-500/5" 
+                               ? "text-brand-500 border-brand-500/20 bg-brand-500/5" 
                                : "text-amber-500 border-amber-500/20 bg-amber-500/5"
                            )}>
                               {invoice.status}

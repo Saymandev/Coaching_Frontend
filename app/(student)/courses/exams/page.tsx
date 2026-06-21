@@ -104,10 +104,10 @@ export default function StudentExamsPage() {
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
          <div className="space-y-2">
             <div className="flex items-center gap-3">
-               <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                  <ShieldCheck className="h-5 w-5 text-emerald-500" />
+               <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+                  <ShieldCheck className="h-5 w-5 text-brand-500" />
                </div>
-               <h1 className="text-3xl font-black uppercase italic tracking-tighter text-white">Evaluation <span className="text-emerald-500 text-4xl">Matrix</span></h1>
+               <h1 className="text-3xl font-black uppercase italic tracking-tighter text-white">Evaluation <span className="text-brand-500 text-4xl">Matrix</span></h1>
             </div>
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60 italic">Scholarly Verification & Tactical Assessments</p>
          </div>
@@ -121,7 +121,7 @@ export default function StudentExamsPage() {
                <div className="h-8 w-px bg-white/5" />
                <div className="flex flex-col">
                   <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Active Cycles</span>
-                  <span className="text-lg font-black text-emerald-500 italic">{activeExams.length}</span>
+                  <span className="text-lg font-black text-brand-500 italic">{activeExams.length}</span>
                </div>
             </div>
 
@@ -155,22 +155,22 @@ export default function StudentExamsPage() {
       {activeExams.length > 0 && (
         <section className="space-y-6">
            <div className="flex items-center gap-3 px-2">
-              <Zap className="h-4 w-4 text-emerald-500 animate-pulse" />
-              <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-emerald-500">Ongoing Protocols</h2>
+              <Zap className="h-4 w-4 text-brand-500 animate-pulse" />
+              <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-brand-500">Ongoing Protocols</h2>
            </div>
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {activeExams.map((exam: any) => (
-                <div key={exam._id} className="group relative overflow-hidden rounded-[2.5rem] border border-emerald-500/20 bg-[#050505] p-8 hover:border-emerald-500/40 transition-all shadow-2xl shadow-emerald-500/5">
-                   <div className="absolute top-0 right-0 p-12 -m-6 bg-emerald-500/5 blur-3xl rounded-full group-hover:scale-150 transition-all" />
+                <div key={exam._id} className="group relative overflow-hidden rounded-[2.5rem] border border-brand-500/20 bg-[#050505] p-8 hover:border-brand-500/40 transition-all shadow-2xl shadow-brand-500/5">
+                   <div className="absolute top-0 right-0 p-12 -m-6 bg-brand-500/5 blur-3xl rounded-full group-hover:scale-150 transition-all" />
                    
                    <div className="relative z-10 space-y-6">
                       <div className="flex items-start justify-between">
                          <div className="space-y-1">
-                            <h3 className="text-xl font-black uppercase italic tracking-tighter text-white group-hover:text-emerald-400 transition-colors leading-tight">
+                            <h3 className="text-xl font-black uppercase italic tracking-tighter text-white group-hover:text-brand-400 transition-colors leading-tight">
                                {exam.title}
                             </h3>
                              <div className="flex gap-2">
-                               <Badge variant="outline" className="bg-emerald-500/10 border-emerald-500/20 text-emerald-500 text-[8px] font-black uppercase tracking-widest">
+                               <Badge variant="outline" className="bg-brand-500/10 border-brand-500/20 text-brand-500 text-[8px] font-black uppercase tracking-widest">
                                    BATCH: {exam.batch?.name}
                                </Badge>
                                {exam.isPracticeMode && (
@@ -180,7 +180,7 @@ export default function StudentExamsPage() {
                                )}
                              </div>
                          </div>
-                         <div className="p-3 bg-emerald-500 rounded-2xl shadow-lg shadow-emerald-500/20 group-hover:rotate-12 transition-all">
+                         <div className="p-3 bg-brand-500 rounded-2xl shadow-lg shadow-brand-500/20 group-hover:rotate-12 transition-all">
                             <Play className="h-4 w-4 text-black fill-black" />
                          </div>
                       </div>
@@ -198,7 +198,7 @@ export default function StudentExamsPage() {
 
                       <Button 
                         onClick={() => handleLaunch(exam._id)}
-                        className="w-full h-12 bg-white hover:bg-emerald-500 text-black font-black uppercase tracking-widest text-[10px] rounded-xl shadow-xl shadow-white/5 transition-all"
+                        className="w-full h-12 bg-white hover:bg-brand-500 text-black font-black uppercase tracking-widest text-[10px] rounded-xl shadow-xl shadow-white/5 transition-all"
                         disabled={startExam.isPending}
                       >
                          {startExam.isPending ? "SYNCING MATRIX..." : "INITIALIZE EVALUATION"}
@@ -260,7 +260,7 @@ export default function StudentExamsPage() {
                       key={exam._id} 
                       className={cn(
                         "p-6 bg-white/[0.02] border border-white/5 rounded-3xl flex items-center justify-between group transition-all",
-                        result && isGraded ? "hover:border-emerald-500/30 cursor-pointer" : "hover:border-purple-500/20"
+                        result && isGraded ? "hover:border-brand-500/30 cursor-pointer" : "hover:border-purple-500/20"
                       )}
                       onClick={() => {
                         if (result && isGraded) {
@@ -279,7 +279,7 @@ export default function StudentExamsPage() {
                                 {isGraded ? 'EVALUATION COMPLETE' : result ? 'TERMINATED - PENDING GRADING' : 'CYCLE TERMINATED'}
                               </span>
                               {isGraded && (
-                                <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-black px-1.5 h-4">GRADED</Badge>
+                                <Badge className="bg-brand-500/10 text-brand-500 border-none text-[8px] font-black px-1.5 h-4">GRADED</Badge>
                               )}
                               {exam.isPracticeMode && (
                                 <Badge className="bg-blue-500/10 text-blue-500 border-none text-[8px] font-black px-1.5 h-4">PRACTICE</Badge>
@@ -290,11 +290,11 @@ export default function StudentExamsPage() {
 
                       {result && isGraded && (
                         <div className="flex items-center gap-3">
-                           <div className="flex items-baseline gap-1 bg-white/[0.02] px-4 py-2 rounded-xl border border-white/5 group-hover:border-emerald-500/20 transition-all">
-                              <span className="text-xl font-black italic text-purple-400 group-hover:text-emerald-400 transition-colors">{result.totalMarksObtained}</span>
+                           <div className="flex items-baseline gap-1 bg-white/[0.02] px-4 py-2 rounded-xl border border-white/5 group-hover:border-brand-500/20 transition-all">
+                              <span className="text-xl font-black italic text-purple-400 group-hover:text-brand-400 transition-colors">{result.totalMarksObtained}</span>
                               <span className="text-[9px] font-black uppercase text-purple-500/30">/ {exam.totalMarks}</span>
                            </div>
-                           <ChevronRight className="h-5 w-5 text-white/10 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
+                           <ChevronRight className="h-5 w-5 text-white/10 group-hover:text-brand-500 group-hover:translate-x-1 transition-all" />
                         </div>
                       )}
 
@@ -317,9 +317,9 @@ export default function StudentExamsPage() {
       {pagination && pagination.totalPages > 1 && (
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-white/5">
           <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-white/5 px-6 py-3 rounded-full border border-white/5">
-            Evaluation Sector <span className="text-emerald-500">{pagination.page}</span> / {pagination.totalPages} 
+            Evaluation Sector <span className="text-brand-500">{pagination.page}</span> / {pagination.totalPages} 
             <span className="mx-3 opacity-20">|</span> 
-            Total Cycles: <span className="text-emerald-500">{pagination.total}</span>
+            Total Cycles: <span className="text-brand-500">{pagination.total}</span>
           </div>
           
           <div className="flex items-center gap-3">
@@ -330,7 +330,7 @@ export default function StudentExamsPage() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               disabled={pagination.page === 1}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-emerald-500/10 hover:text-emerald-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
+              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
             >
               Previous Sector
             </Button>
@@ -350,7 +350,7 @@ export default function StudentExamsPage() {
                       className={cn(
                         "h-14 w-14 rounded-2xl text-[10px] font-black transition-all",
                         pagination.page === p 
-                          ? "bg-emerald-500 text-black shadow-2xl shadow-emerald-500/20" 
+                          ? "bg-brand-500 text-black shadow-2xl shadow-brand-500/20" 
                           : "hover:bg-white/5 text-muted-foreground"
                       )}
                     >
@@ -372,7 +372,7 @@ export default function StudentExamsPage() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               disabled={pagination.page === pagination.totalPages}
-              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-emerald-500/10 hover:text-emerald-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
+              className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
             >
               Next Sector
             </Button>

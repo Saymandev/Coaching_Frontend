@@ -48,13 +48,13 @@ export const AssignmentTable = ({ assignments, isLoading, onEdit, onDelete, onMa
     
     if (diff < 0) return <Badge className="bg-red-500/10 text-red-500 border-red-500/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Expired</Badge>;
     if (diff < 1000 * 60 * 60 * 24 * 2) return <Badge className="bg-orange-500/10 text-orange-500 border-orange-500/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Urgent</Badge>;
-    return <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Active</Badge>;
+    return <Badge className="bg-brand-500/10 text-brand-400 border-brand-500/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Active</Badge>;
   };
 
   if (isLoading) {
     return (
       <div className="w-full h-96 flex flex-col items-center justify-center gap-4 border border-white/5 rounded-[2rem] bg-white/[0.02]">
-        <Activity className="h-8 w-8 text-emerald-500 animate-spin" />
+        <Activity className="h-8 w-8 text-brand-500 animate-spin" />
         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Retrieving Assignment Ledger...</span>
       </div>
     );
@@ -87,7 +87,7 @@ export const AssignmentTable = ({ assignments, isLoading, onEdit, onDelete, onMa
               <TableRow key={assignment._id} className="border-white/5 hover:bg-white/[0.02] transition-colors h-20 group">
                 <TableCell className="pl-8">
                   <div className="flex flex-col">
-                    <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">{assignment.title}</span>
+                    <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">{assignment.title}</span>
                     <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest flex items-center gap-2 mt-1 truncate max-w-[200px]">
                       <BookOpen className="h-3 w-3" /> {assignment.description}
                     </span>
@@ -96,14 +96,14 @@ export const AssignmentTable = ({ assignments, isLoading, onEdit, onDelete, onMa
                 <TableCell className="text-center">
                   <div className="inline-flex flex-col gap-1">
                     <span className="text-[10px] font-black uppercase tracking-widest text-white/80">{assignment.course?.title}</span>
-                    <span className="text-[9px] font-bold uppercase text-emerald-500/60 bg-emerald-500/5 px-2 py-0.5 rounded-full border border-emerald-500/10">
+                    <span className="text-[9px] font-bold uppercase text-brand-500/60 bg-brand-500/5 px-2 py-0.5 rounded-full border border-brand-500/10">
                       {assignment.batch?.name}
                     </span>
                   </div>
                 </TableCell>
                 <TableCell className="text-center">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/5">
-                    <Award className="h-3 w-3 text-emerald-500" />
+                    <Award className="h-3 w-3 text-brand-500" />
                     <span className="text-xs font-black italic">{assignment.maxMarks}</span>
                     <span className="text-[8px] font-black uppercase text-muted-foreground">Points</span>
                   </div>
@@ -111,7 +111,7 @@ export const AssignmentTable = ({ assignments, isLoading, onEdit, onDelete, onMa
                 <TableCell className="text-center">
                    <div className="inline-flex flex-col items-center gap-1">
                       <div className="flex items-center gap-2 text-xs font-bold text-white/60">
-                         <Calendar className="h-3 w-3 text-emerald-500" />
+                         <Calendar className="h-3 w-3 text-brand-500" />
                          {new Date(assignment.dueDate).toLocaleDateString()}
                       </div>
                       {getDeadlineStatus(assignment.dueDate)}
@@ -127,7 +127,7 @@ export const AssignmentTable = ({ assignments, isLoading, onEdit, onDelete, onMa
                     <DropdownMenuContent align="end" className="w-56 bg-[#0a0a0a] border-white/10 p-2 rounded-xl">
                       <DropdownMenuItem 
                         onClick={() => onManageSubmissions(assignment)}
-                        className="flex items-center gap-3 p-3 text-[10px] font-black uppercase tracking-widest text-emerald-500 hover:bg-emerald-500/10 rounded-lg cursor-pointer"
+                        className="flex items-center gap-3 p-3 text-[10px] font-black uppercase tracking-widest text-brand-500 hover:bg-brand-500/10 rounded-lg cursor-pointer"
                       >
                         <GraduationCap className="h-4 w-4" /> Manage Submissions
                       </DropdownMenuItem>

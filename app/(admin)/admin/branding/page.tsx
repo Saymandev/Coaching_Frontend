@@ -104,13 +104,13 @@ export default function BrandingPage() {
     }
   };
 
-  if (isLoading) return <div className="p-10 animate-pulse text-emerald-500 font-black uppercase tracking-[0.5em]">Accessing Branding Core...</div>;
+  if (isLoading) return <div className="p-10 animate-pulse text-brand-500 font-black uppercase tracking-[0.5em]">Accessing Branding Core...</div>;
 
   return (
     <div className="max-w-4xl space-y-10 pb-20">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h1 className="text-3xl font-black uppercase tracking-tighter italic">Branding <span className="text-emerald-500 not-italic">Matrix</span></h1>
+          <h1 className="text-3xl font-black uppercase tracking-tighter italic">Branding <span className="text-brand-500 not-italic">Matrix</span></h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/40">Oversee the institutional cinematic portal assets.</p>
         </div>
         <div className="flex gap-4">
@@ -119,11 +119,11 @@ export default function BrandingPage() {
             className="border-white/5 bg-white/[0.02] hover:bg-white/[0.05] rounded-xl px-6 h-12 gap-2"
             onClick={handleAddSlide}
           >
-            <Plus className="h-4 w-4 text-emerald-500" />
+            <Plus className="h-4 w-4 text-brand-500" />
             <span className="text-[10px] font-black uppercase tracking-widest">Add Vector</span>
           </Button>
           <Button 
-            className="bg-emerald-500 hover:bg-emerald-600 text-black rounded-xl px-8 h-12 gap-2 shadow-lg shadow-emerald-500/20"
+            className="bg-brand-500 hover:bg-brand-600 text-black rounded-xl px-8 h-12 gap-2 shadow-lg shadow-brand-500/20"
             onClick={handleSave}
           >
             <Save className="h-4 w-4" />
@@ -140,12 +140,12 @@ export default function BrandingPage() {
               value={slide}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="group relative bg-[#0a0a0a] border border-white/5 rounded-[2rem] p-8 hover:border-emerald-500/20 transition-all shadow-2xl"
+              className="group relative bg-[#0a0a0a] border border-white/5 rounded-[2rem] p-8 hover:border-brand-500/20 transition-all shadow-2xl"
             >
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
                 {/* Image Preview/URL */}
                 <div className="md:col-span-4 space-y-4">
-                  <div className="relative aspect-video rounded-2xl overflow-hidden bg-white/[0.02] border border-white/5 flex items-center justify-center group-hover:border-emerald-500/30 transition-all cursor-pointer overflow-hidden">
+                  <div className="relative aspect-video rounded-2xl overflow-hidden bg-white/[0.02] border border-white/5 flex items-center justify-center group-hover:border-brand-500/30 transition-all cursor-pointer overflow-hidden">
                     {slide.image ? (
                       <img src={slide.image} alt="" className="w-full h-full object-cover" />
                     ) : (
@@ -154,7 +154,7 @@ export default function BrandingPage() {
                     
                     {/* Upload Overlay */}
                     <label className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 cursor-pointer">
-                      <ImageIcon className="h-6 w-6 text-emerald-500" />
+                      <ImageIcon className="h-6 w-6 text-brand-500" />
                       <span className="text-[8px] font-black uppercase tracking-widest text-white">Upload Asset</span>
                       <input 
                         type="file" 
@@ -170,7 +170,7 @@ export default function BrandingPage() {
                       value={slide.image}
                       onChange={(e) => handleSlideChange(index, 'image', e.target.value)}
                       placeholder="/branding/slide-x.png"
-                      className="bg-white/[0.03] border-white/5 rounded-xl h-10 text-[10px] font-bold uppercase tracking-widest focus:border-emerald-500/50"
+                      className="bg-white/[0.03] border-white/5 rounded-xl h-10 text-[10px] font-bold uppercase tracking-widest focus:border-brand-500/50"
                     />
                   </div>
                 </div>
@@ -183,7 +183,7 @@ export default function BrandingPage() {
                       value={slide.title}
                       onChange={(e) => handleSlideChange(index, 'title', e.target.value)}
                       placeholder="e.g. Precision Learning"
-                      className="bg-white/[0.03] border-white/5 rounded-xl h-12 text-xs font-black uppercase tracking-widest focus:border-emerald-500/50"
+                      className="bg-white/[0.03] border-white/5 rounded-xl h-12 text-xs font-black uppercase tracking-widest focus:border-brand-500/50"
                     />
                   </div>
                   <div className="space-y-2">
@@ -192,7 +192,7 @@ export default function BrandingPage() {
                       value={slide.description}
                       onChange={(e) => handleSlideChange(index, 'description', e.target.value)}
                       placeholder="Describe the institutional impact..."
-                      className="bg-white/[0.03] border-white/5 rounded-2xl min-h-[100px] text-[10px] font-bold uppercase tracking-widest leading-relaxed focus:border-emerald-500/50"
+                      className="bg-white/[0.03] border-white/5 rounded-2xl min-h-[100px] text-[10px] font-bold uppercase tracking-widest leading-relaxed focus:border-brand-500/50"
                     />
                   </div>
                 </div>
@@ -226,7 +226,7 @@ export default function BrandingPage() {
                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40 max-w-xs">Initialize the institutional portal by adding cinematic vectors to the slider.</p>
             </div>
             <Button 
-              className="bg-emerald-500 hover:bg-emerald-600 text-black rounded-xl px-10 h-12"
+              className="bg-brand-500 hover:bg-brand-600 text-black rounded-xl px-10 h-12"
               onClick={handleAddSlide}
             >
               <span className="text-[10px] font-black uppercase tracking-widest">Initialize Matrix</span>

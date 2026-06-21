@@ -62,9 +62,9 @@ export function AssignmentSubmissionModal({
           {/* Left Side: Mission Briefing */}
           <div className="col-span-2 bg-white/[0.02] border-r border-white/5 p-8 flex flex-col gap-6">
             <div className="space-y-4">
-              <Badge variant="outline" className="border-emerald-500/20 text-emerald-500 bg-emerald-500/5 px-3 py-1 uppercase text-[8px] font-black tracking-widest leading-none">Mission Parameters</Badge>
+              <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3 py-1 uppercase text-[8px] font-black tracking-widest leading-none">Mission Parameters</Badge>
               <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white leading-tight">{assignment.title}</h2>
-              <div className="h-1 w-12 bg-emerald-500 rounded-full" />
+              <div className="h-1 w-12 bg-brand-500 rounded-full" />
             </div>
 
             <div className="flex-1 space-y-6 overflow-y-auto pr-4 custom-scrollbar-emerald">
@@ -76,7 +76,7 @@ export function AssignmentSubmissionModal({
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
                   <p className="text-[8px] font-black uppercase tracking-widest text-white/30 mb-1">Max Marks</p>
-                  <p className="text-xl font-black text-emerald-500 italic">{assignment.maxMarks || 100}XP</p>
+                  <p className="text-xl font-black text-brand-500 italic">{assignment.maxMarks || 100}XP</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
                   <p className="text-[8px] font-black uppercase tracking-widest text-white/30 mb-1">Deadline</p>
@@ -94,19 +94,19 @@ export function AssignmentSubmissionModal({
           {/* Right Side: Uplink Interface */}
           <div className="col-span-3 p-10 flex flex-col justify-center gap-8 relative overflow-hidden">
             {/* Background Glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-emerald-500/5 rounded-full blur-[100px]" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-500/5 rounded-full blur-[100px]" />
 
             <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500/80 ml-1">Artifact Uplink URL</label>
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-500/80 ml-1">Artifact Uplink URL</label>
                 <div className="relative group">
-                  <Globe className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20 group-focus-within:text-emerald-500 transition-colors" />
+                  <Globe className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20 group-focus-within:text-brand-500 transition-colors" />
                   <Input 
                     required
                     placeholder="ENTER GITHUB, DRIVE, OR DEPLOYMENT LINK..." 
                     value={submissionUrl}
                     onChange={(e) => setSubmissionUrl(e.target.value)}
-                    className="h-14 pl-12 bg-white/[0.03] border-white/10 rounded-xl text-xs font-bold focus:border-emerald-500/40 transition-all placeholder:text-white/10"
+                    className="h-14 pl-12 bg-white/[0.03] border-white/10 rounded-xl text-xs font-bold focus:border-brand-500/40 transition-all placeholder:text-white/10"
                   />
                 </div>
               </div>
@@ -117,14 +117,14 @@ export function AssignmentSubmissionModal({
                   placeholder="PROVIDE NOTES ON ARCHITECTURAL DECISIONS..." 
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  className="min-h-[120px] bg-white/[0.03] border-white/10 rounded-xl text-xs font-bold p-6 focus:border-emerald-500/40 transition-all placeholder:text-white/10 resize-none"
+                  className="min-h-[120px] bg-white/[0.03] border-white/10 rounded-xl text-xs font-bold p-6 focus:border-brand-500/40 transition-all placeholder:text-white/10 resize-none"
                 />
               </div>
 
               <Button 
                 type="submit" 
                 disabled={isSubmitting || !submissionUrl.trim()}
-                className="w-full h-14 bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-[0.3em] rounded-xl text-[11px] shadow-[0_0_30px_-5px_rgba(16,185,129,0.3)] group"
+                className="w-full h-14 bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-[0.3em] rounded-xl text-[11px] shadow-[0_0_30px_-5px_rgba(16,185,129,0.3)] group"
               >
                 {isSubmitting ? (
                   <Loader2 className="h-5 w-5 animate-spin" />

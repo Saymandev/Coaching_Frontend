@@ -197,7 +197,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
       <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-emerald-500">Cross-Link</span>
+            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-brand-500">Cross-Link</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
@@ -234,7 +234,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                               variant="outline"
                               role="combobox"
                               className={cn(
-                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50 font-normal",
+                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50 font-normal",
                                 !field.value && "text-muted-foreground"
                               )}
                             >
@@ -272,14 +272,14 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                                      }}
                                      className={cn(
                                        "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
-                                       field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                       field.value === student._id && "bg-brand-500/10 text-brand-500 font-bold"
                                      )}
                                    >
                                      <div className="flex-1 overflow-hidden">
                                        <div className="flex items-center gap-2">
                                          <p className="truncate font-bold uppercase tracking-tight">{student.user?.fullName}</p>
                                          {isAlreadyEnrolled && (
-                                           <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 text-[8px] font-black uppercase tracking-widest shrink-0">
+                                           <span className="px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-[8px] font-black uppercase tracking-widest shrink-0">
                                              Enrolled
                                            </span>
                                          )}
@@ -305,7 +305,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                          <div className="mt-3 p-4 rounded-xl border border-white/5 bg-white/[0.01] space-y-3 animate-in fade-in duration-300">
                            <div className="flex items-center justify-between border-b border-white/5 pb-2">
                              <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Cohort Bonds (Enrollments)</h4>
-                             <span className="text-[8px] font-black text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Sync Active</span>
+                             <span className="text-[8px] font-black text-brand-500 uppercase tracking-widest bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">Sync Active</span>
                            </div>
                            
                            {enrollments.length > 0 && (
@@ -328,7 +328,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                                        <span className="text-[8px] font-bold text-muted-foreground uppercase">{batchName}</span>
                                      </div>
                                      <div className="flex items-center justify-between mt-1 pt-1 border-t border-white/5">
-                                       <span className="text-[8px] font-bold uppercase tracking-wider text-emerald-400">🟢 Enrolled</span>
+                                       <span className="text-[8px] font-bold uppercase tracking-wider text-brand-400">🟢 Enrolled</span>
                                        <span className="text-[8px] font-black text-white/80 uppercase">
                                          {env.status}
                                        </span>
@@ -346,10 +346,10 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
 
                 <div className="space-y-2">
                   <FormLabel className="flex items-center gap-2">
-                    <BookOpen className="h-3 w-3 text-emerald-500" /> Curriculum Sector (Filter)
+                    <BookOpen className="h-3 w-3 text-brand-500" /> Curriculum Sector (Filter)
                   </FormLabel>
                   <Select onValueChange={setSelectedCourseId} value={selectedCourseId}>
-                    <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                    <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
                       <SelectValue placeholder={isCoursesLoading ? "Scanning..." : "Select curriculum..."} />
                     </SelectTrigger>
                     <SelectContent className="bg-black border-white/10">
@@ -371,7 +371,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                       <FormLabel>Cohort Nexus (Destination)</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
                             <SelectValue placeholder={isBatchesLoading ? "Scanning..." : "Select cohort..."} />
                           </SelectTrigger>
                         </FormControl>
@@ -406,7 +406,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         <FormLabel>Operation Mode</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
                               <SelectValue placeholder="Mode..." />
                             </SelectTrigger>
                           </FormControl>
@@ -427,7 +427,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         <FormLabel>Payment Mechanism</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                            <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
                               <SelectValue placeholder="Mechanism..." />
                             </SelectTrigger>
                           </FormControl>
@@ -488,7 +488,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         <FormLabel>Scholarship Token (Coupon)</FormLabel>
                         <div className="flex gap-2">
                           <FormControl>
-                            <Input placeholder="Code..." {...field} className="uppercase font-black border-emerald-500/20" />
+                            <Input placeholder="Code..." {...field} className="uppercase font-black border-brand-500/20" />
                           </FormControl>
                           <Button 
                             type="button" 
@@ -506,14 +506,14 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                 </div>
 
                 {discountInfo && (
-                  <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 flex justify-between items-center animate-in slide-in-from-top-1 duration-300">
+                  <div className="p-4 rounded-xl bg-brand-500/5 border border-brand-500/20 flex justify-between items-center animate-in slide-in-from-top-1 duration-300">
                      <div className="flex items-center gap-2">
-                        <Check className="h-3.5 w-3.5 text-emerald-500" />
-                        <span className="text-[10px] font-black uppercase text-emerald-500 tracking-widest">Protocol Adjusted</span>
+                        <Check className="h-3.5 w-3.5 text-brand-500" />
+                        <span className="text-[10px] font-black uppercase text-brand-500 tracking-widest">Protocol Adjusted</span>
                      </div>
                      <div className="text-right">
-                        <span className="text-[9px] uppercase font-black text-emerald-500/60 block leading-none">Net Settlement</span>
-                        <span className="text-lg font-black italic tracking-tighter text-emerald-400">৳ {discountInfo.final.toLocaleString()}</span>
+                        <span className="text-[9px] uppercase font-black text-brand-500/60 block leading-none">Net Settlement</span>
+                        <span className="text-lg font-black italic tracking-tighter text-brand-400">৳ {discountInfo.final.toLocaleString()}</span>
                      </div>
                   </div>
                 )}
@@ -528,7 +528,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                       <FormLabel>Link Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50">
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50">
                             <SelectValue placeholder="Status..." />
                           </SelectTrigger>
                         </FormControl>
@@ -562,7 +562,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                  <Button 
                    type="submit" 
                    disabled={isLoading || isBatchesLoading || isStudentsLoading}
-                   className="h-12 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20"
+                   className="h-12 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                  >
                    {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Recalibrate Link' : 'Deploy Protocol')}
                  </Button>

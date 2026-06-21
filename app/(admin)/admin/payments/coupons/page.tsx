@@ -88,13 +88,13 @@ export default function CouponsPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2 mb-2">
-             <Link href="/admin/payments" className="p-2 rounded-xl bg-white/5 border border-white/5 hover:bg-emerald-500/10 hover:border-emerald-500/20 transition-all">
+             <Link href="/admin/payments" className="p-2 rounded-xl bg-white/5 border border-white/5 hover:bg-brand-500/10 hover:border-brand-500/20 transition-all">
                 <ArrowLeft className="h-4 w-4" />
              </Link>
-             <Badge variant="outline" className="border-emerald-500/20 text-emerald-500 bg-emerald-500/5 px-3">Financial Sector</Badge>
+             <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3">Financial Sector</Badge>
           </div>
           <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic leading-none">
-            Coupon <span className="text-emerald-500">Registry</span>
+            Coupon <span className="text-brand-500">Registry</span>
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 max-w-xl">
              Strategize promotional campaigns and define scholarship discount protocols for target student cohorts.
@@ -103,7 +103,7 @@ export default function CouponsPage() {
 
         <Button 
           onClick={() => setIsCreating(true)}
-          className="h-14 px-8 rounded-2xl bg-white text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-white/5 hover:bg-emerald-500 hover:text-black"
+          className="h-14 px-8 rounded-2xl bg-white text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-white/5 hover:bg-brand-500 hover:text-black"
         >
           <Plus className="mr-2 h-4 w-4" /> Initialize Campaign
         </Button>
@@ -120,16 +120,16 @@ export default function CouponsPage() {
         {isLoading ? (
           [1, 2, 3].map(i => <div key={i} className="h-64 bg-white/5 rounded-[2.5rem] animate-pulse" />)
         ) : coupons?.map((coupon: any) => (
-          <Card key={coupon._id} className="p-8 rounded-[2.5rem] bg-white/[0.02] border-white/5 relative overflow-hidden group hover:border-emerald-500/30 transition-all">
-             <div className="absolute top-0 right-0 p-12 bg-emerald-500/5 rounded-full -m-12 group-hover:scale-110 transition-transform blur-2xl" />
+          <Card key={coupon._id} className="p-8 rounded-[2.5rem] bg-white/[0.02] border-white/5 relative overflow-hidden group hover:border-brand-500/30 transition-all">
+             <div className="absolute top-0 right-0 p-12 bg-brand-500/5 rounded-full -m-12 group-hover:scale-110 transition-transform blur-2xl" />
              
              <div className="flex justify-between items-start mb-8 relative z-10">
-                <div className="p-4 rounded-2xl bg-emerald-500 text-black">
+                <div className="p-4 rounded-2xl bg-brand-500 text-black">
                    <Ticket className="h-6 w-6" />
                 </div>
                 <div className="flex flex-col items-end">
                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Status</span>
-                   <Badge className={coupon.isActive ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"}>
+                   <Badge className={coupon.isActive ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"}>
                       {coupon.isActive ? 'ACTIVE' : 'EXPIRED'}
                    </Badge>
                 </div>
@@ -138,8 +138,8 @@ export default function CouponsPage() {
              <div className="space-y-6 relative z-10">
                 <div>
                    <h3 className="text-3xl font-black italic tracking-tighter text-white tracking-widest">{coupon.code}</h3>
-                   <div className="flex items-center gap-2 text-emerald-500 mt-1">
-                      <Zap className="h-4 w-4 fill-emerald-500" />
+                   <div className="flex items-center gap-2 text-brand-500 mt-1">
+                      <Zap className="h-4 w-4 fill-brand-500" />
                       <span className="text-sm font-black uppercase tracking-tighter">
                          {coupon.discountType === 'percentage' ? `${coupon.discountValue}% DISCOUNT` : `৳${coupon.discountValue} OFF`}
                       </span>

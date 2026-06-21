@@ -87,11 +87,11 @@ export default function RegisterPage() {
   return (
     <Card className="border-white/5 bg-white/[0.01] shadow-2xl rounded-[2rem] overflow-hidden">
       <CardHeader className="space-y-4 pb-8">
-        <div className="flex items-center gap-2 text-emerald-500">
+        <div className="flex items-center gap-2 text-brand-500">
            <UserPlus className="h-4 w-4" />
            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Sector Protocol: Enrollment</span>
         </div>
-        <CardTitle className="text-4xl">Enroll <span className="text-emerald-500">Academy</span></CardTitle>
+        <CardTitle className="text-4xl">Enroll <span className="text-brand-500">Academy</span></CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
            Initialize your academic identity with the institutional core.
         </CardDescription>
@@ -150,7 +150,7 @@ export default function RegisterPage() {
                   <FormLabel>Academic Sector</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 focus:border-emerald-500/50">
+                      <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 focus:border-brand-500/50">
                         <SelectValue placeholder="Select sector..." />
                       </SelectTrigger>
                     </FormControl>
@@ -174,7 +174,7 @@ export default function RegisterPage() {
                       <FormLabel>Operation Mode</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 focus:border-emerald-500/50">
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-11 focus:border-brand-500/50">
                             <SelectValue placeholder="Mode..." />
                           </SelectTrigger>
                         </FormControl>
@@ -217,9 +217,9 @@ export default function RegisterPage() {
                   name="sscRegistration"
                   render={({ field }) => (
                     <FormItem className="sm:col-span-2">
-                      <FormLabel className="text-emerald-500 font-black italic">10-Digit Board Registration Number (SSC/HSC)</FormLabel>
+                      <FormLabel className="text-brand-500 font-black italic">10-Digit Board Registration Number (SSC/HSC)</FormLabel>
                       <FormControl>
-                        <Input placeholder="Enter 10-digit registration..." {...field} value={field.value || ""} maxLength={10} className="border-emerald-500/30 focus:border-emerald-500" />
+                        <Input placeholder="Enter 10-digit registration..." {...field} value={field.value || ""} maxLength={10} className="border-brand-500/30 focus:border-brand-500" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -245,14 +245,14 @@ export default function RegisterPage() {
             <Button 
               type="submit" 
               disabled={isRegistering}
-              className="w-full h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20 mt-2"
+              className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 mt-2"
             >
               {isRegistering ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Synthesize Identity'}
             </Button>
 
             <p className="text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               Already enrolled? 
-              <Link href="/login" className="ml-2 text-emerald-500 hover:text-emerald-400 underline underline-offset-4 font-black">
+              <Link href="/login" className="ml-2 text-brand-500 hover:text-brand-400 underline underline-offset-4 font-black">
                  Verify Access
               </Link>
             </p>

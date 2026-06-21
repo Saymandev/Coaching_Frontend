@@ -26,11 +26,11 @@ export default function StudyMatrixPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                 <BookOpen className="h-5 w-5 text-emerald-400" />
+              <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
+                 <BookOpen className="h-5 w-5 text-brand-400" />
               </div>
               <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Study <span className="text-emerald-500">Matrix</span>
+                Study <span className="text-brand-500">Matrix</span>
               </h1>
            </div>
            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Enrolled curriculum synchronization</p>
@@ -82,7 +82,7 @@ export default function StudyMatrixPage() {
               >
                 <Link 
                   href={`/courses/watch/${(enrollment.batch as any)?.course?._id}`}
-                  className="group relative flex flex-col h-72 rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] hover:border-emerald-500/40 transition-all shadow-2xl hover:shadow-emerald-500/5 overflow-hidden"
+                  className="group relative flex flex-col h-72 rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] hover:border-brand-500/40 transition-all shadow-2xl hover:shadow-brand-500/5 overflow-hidden"
                 >
                   {/* Visual Identity Layer */}
                   <div className="absolute inset-0 z-0">
@@ -93,7 +93,7 @@ export default function StudyMatrixPage() {
                           className="w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-700 group-hover:scale-110"
                         />
                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-emerald-500/5 to-transparent opacity-50" />
+                        <div className="w-full h-full bg-gradient-to-br from-brand-500/5 to-transparent opacity-50" />
                      )}
                      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
                   </div>
@@ -101,14 +101,14 @@ export default function StudyMatrixPage() {
                   <div className="flex-1 p-8 space-y-4 relative z-10 flex flex-col justify-end">
                      <div className="flex items-start justify-between">
                         <div className="space-y-1">
-                           <h4 className="text-xl font-black tracking-tighter leading-tight uppercase group-hover:text-emerald-400 transition-colors">
+                           <h4 className="text-xl font-black tracking-tighter leading-tight uppercase group-hover:text-brand-400 transition-colors">
                               {(enrollment.batch as any)?.course?.title}
                            </h4>
-                           <span className="inline-flex px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 text-[8px] font-black uppercase tracking-widest border border-emerald-500/20">
+                           <span className="inline-flex px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-500 text-[8px] font-black uppercase tracking-widest border border-brand-500/20">
                               {(enrollment.batch as any)?.name}
                            </span>
                         </div>
-                        <div className="h-10 w-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-black transition-all">
+                        <div className="h-10 w-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-black transition-all">
                            <ChevronRight className="h-5 w-5" />
                         </div>
                      </div>
@@ -116,7 +116,7 @@ export default function StudyMatrixPage() {
                      <div className="pt-4">
                         <div className="flex items-center justify-between text-[10px] font-black tracking-widest uppercase mb-2">
                            <span className="text-muted-foreground/40 italic">Sync Progress</span>
-                           <span className="text-emerald-500">{enrollment.progressPercentage}%</span>
+                           <span className="text-brand-500">{enrollment.progressPercentage}%</span>
                         </div>
                         <Progress value={enrollment.progressPercentage} className="h-1.5 bg-white/5" />
                      </div>
@@ -124,7 +124,7 @@ export default function StudyMatrixPage() {
 
                   <div className="flex items-center justify-between py-6 px-8 border-t border-white/5 relative z-10">
                      <div className="flex items-center gap-2 opacity-40 group-hover:opacity-100 transition-all">
-                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                        <ShieldCheck className="h-3.5 w-3.5 text-brand-400" />
                         <span className="text-[9px] font-black uppercase tracking-widest">Protocol Verified</span>
                      </div>
                      <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">

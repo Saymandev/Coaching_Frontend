@@ -71,7 +71,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
       <div className="p-4 border-b border-white/5 bg-white/[0.01]">
          <div className="flex justify-between items-start gap-4">
             <div className="space-y-4">
-              <div className="flex items-center gap-3 text-emerald-500">
+              <div className="flex items-center gap-3 text-brand-500">
                 <HelpCircle className="h-4 w-4" />
                 <span className="text-[10px] font-black uppercase tracking-[0.4em]">Sector Protocol: Query Analysis</span>
               </div>
@@ -80,7 +80,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
               </h2>
               <div className="flex items-center gap-6">
                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/40">
-                    <User className="h-3.5 w-3.5 text-emerald-500" />
+                    <User className="h-3.5 w-3.5 text-brand-500" />
                     {doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'Personnel'}
                  </div>
                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/40">
@@ -91,7 +91,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
             </div>
 
             <div className="flex flex-col items-end gap-3">
-               <div className="bg-emerald-500 text-black p-4 rounded-3xl flex flex-col items-center gap-1 shadow-2xl shadow-emerald-500/20">
+               <div className="bg-brand-500 text-black p-4 rounded-3xl flex flex-col items-center gap-1 shadow-2xl shadow-brand-500/20">
                   <span className="text-[9px] font-bold uppercase tracking-widest opacity-60">Resolution Reward</span>
                   <div className="flex items-baseline gap-1">
                      <span className="text-3xl font-black italic">{doubt.bountyXP}</span>
@@ -131,8 +131,8 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                  />
               </div>
             )}
-            <div className="absolute -top-3 -left-3 h-10 w-10 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex items-center justify-center">
-               <Zap className="h-5 w-5 text-emerald-500" />
+            <div className="absolute -top-3 -left-3 h-10 w-10 bg-brand-500/10 border border-brand-500/20 rounded-2xl flex items-center justify-center">
+               <Zap className="h-5 w-5 text-brand-500" />
             </div>
          </div>
       </div>
@@ -140,7 +140,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
       {/* Thread Matrix */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
          <div className="flex items-center gap-3 mb-2">
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500">Response Spectrum</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500">Response Spectrum</span>
             <div className="h-px flex-1 bg-white/5" />
             <span className="text-[9px] font-bold text-muted-foreground uppercase">{doubt.replies?.length || 0} Signals Detected</span>
          </div>
@@ -155,7 +155,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
              <div key={reply._id} className={cn(
                "relative p-6 rounded-3xl border transition-all",
                reply.isSolution 
-                 ? "bg-emerald-500 border-emerald-500 shadow-xl shadow-emerald-500/20" 
+                 ? "bg-brand-500 border-brand-500 shadow-xl shadow-brand-500/20" 
                  : "bg-white/[0.02] border-white/5"
              )}>
                 <div className="flex justify-between items-start mb-4">
@@ -164,7 +164,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                         "h-8 w-8 rounded-xl flex items-center justify-center",
                         reply.isSolution ? "bg-black/20" : "bg-white/5"
                       )}>
-                         <User className={cn("h-4 w-4", reply.isSolution ? "text-black" : "text-emerald-500")} />
+                         <User className={cn("h-4 w-4", reply.isSolution ? "text-black" : "text-brand-500")} />
                       </div>
                       <div className="flex flex-col">
                         <span className={cn("text-[10px] font-black uppercase tracking-widest", reply.isSolution ? "text-black" : "text-white")}>
@@ -181,7 +181,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                        variant="ghost" 
                        size="sm" 
                        onClick={() => onResolve(reply._id)}
-                       className="h-8 rounded-lg hover:bg-emerald-500 hover:text-black gap-2 text-[9px] font-black uppercase tracking-widest"
+                       className="h-8 rounded-lg hover:bg-brand-500 hover:text-black gap-2 text-[9px] font-black uppercase tracking-widest"
                      >
                        <CheckCircle2 className="h-3.5 w-3.5" /> Mark Solution
                      </Button>
@@ -220,7 +220,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                       onClick={() => onUpvoteReply(reply._id)}
                       className={cn(
                         "flex items-center gap-1.5 text-[8px] font-black uppercase transition-colors",
-                        reply.isSolution ? "text-black/40 hover:text-black" : "text-muted-foreground/40 hover:text-emerald-500"
+                        reply.isSolution ? "text-black/40 hover:text-black" : "text-muted-foreground/40 hover:text-brand-500"
                       )}
                    >
                       <ArrowUpCircle className="h-3 w-3" />
@@ -235,20 +235,20 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
       {/* Resolution Input / Lockdown Interface */}
       <div className="p-4 border-t border-white/5 bg-white/[0.01]">
          {doubt.status === 'RESOLVED' ? (
-            <div className="flex flex-col items-center justify-center p-6 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl gap-3 animate-in fade-in zoom-in duration-500">
-               <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                  <Lock className="h-5 w-5 text-emerald-500" />
+            <div className="flex flex-col items-center justify-center p-6 bg-brand-500/5 border border-brand-500/10 rounded-2xl gap-3 animate-in fade-in zoom-in duration-500">
+               <div className="h-10 w-10 rounded-full bg-brand-500/10 flex items-center justify-center">
+                  <Lock className="h-5 w-5 text-brand-500" />
                </div>
                <div className="text-center">
-                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500 mb-1">Resolution Cycle Complete</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500 mb-1">Resolution Cycle Complete</h4>
                   <p className="text-[9px] font-bold text-white/30 uppercase tracking-widest italic">Further communication is restricted to preserve solution integrity.</p>
                </div>
             </div>
          ) : (
             <div className="space-y-4">
                {attachedFile && (
-                  <div className="flex items-center gap-3 p-2 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
-                     <FileIcon className="h-4 w-4 text-emerald-500" />
+                  <div className="flex items-center gap-3 p-2 rounded-xl bg-brand-500/5 border border-brand-500/10">
+                     <FileIcon className="h-4 w-4 text-brand-500" />
                      <span className="text-[8px] font-black text-white/60 truncate uppercase flex-1">{attachedFile.name}</span>
                      <button onClick={() => setAttachedFile(null)} className="text-white/20 hover:text-red-500">
                         <X className="h-3 w-3" />
@@ -269,21 +269,21 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                        onClick={() => fileInputRef.current?.click()}
                        variant="ghost" 
                        size="icon" 
-                       className="h-10 w-10 text-white/10 hover:text-emerald-500"
+                       className="h-10 w-10 text-white/10 hover:text-brand-500"
                      >
                         <Paperclip className="h-4 w-4" />
                      </Button>
                   </div>
                   <Textarea 
                     placeholder="SYNTHESIZE ACADEMIC RESOLUTION..."
-                    className="w-full bg-black/40 border border-white/10 focus:border-emerald-500/50 rounded-xl min-h-[80px] py-4 pl-12 pr-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
+                    className="w-full bg-black/40 border border-white/10 focus:border-brand-500/50 rounded-xl min-h-[80px] py-4 pl-12 pr-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                   />
                   <Button 
                     onClick={handleReplySubmit}
                     disabled={isReplying || isUploading || !replyText.trim()}
-                    className="absolute bottom-2.5 right-2.5 h-9 px-5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black text-[9px] font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 gap-3"
+                    className="absolute bottom-2.5 right-2.5 h-9 px-5 rounded-lg bg-brand-500 hover:bg-brand-600 text-black text-[9px] font-black uppercase tracking-[0.2em] shadow-xl shadow-brand-500/20 gap-3"
                   >
                    {isReplying || isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                    Deploy Response

@@ -132,19 +132,19 @@ export default function AccountantTrendsPage() {
 
         {/* Distribution Card */}
         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] p-8 relative overflow-hidden flex flex-col justify-between">
-           <div className="absolute top-0 right-0 p-40 -m-20 bg-emerald-500/[0.02] blur-[100px] rounded-full pointer-events-none" />
+           <div className="absolute top-0 right-0 p-40 -m-20 bg-brand-500/[0.02] blur-[100px] rounded-full pointer-events-none" />
            
            <div>
-              <div className="flex items-center gap-2 text-emerald-500 mb-2">
+              <div className="flex items-center gap-2 text-brand-500 mb-2">
                  <PieChart className="h-4 w-4" />
                  <span className="text-[10px] font-black uppercase tracking-widest">Cohort Distribution</span>
               </div>
-              <h3 className="text-2xl font-black italic tracking-tighter mb-8 leading-none">Revenue Node <span className="text-emerald-500">Allocation</span></h3>
+              <h3 className="text-2xl font-black italic tracking-tighter mb-8 leading-none">Revenue Node <span className="text-brand-500">Allocation</span></h3>
               
               <div className="space-y-6">
                  {stats?.methodBreakdown?.map((item: any, idx: number) => {
                    const percentage = Math.round((item.amount / stats.totalRevenue) * 100) || 0;
-                   const colors = ['bg-blue-500', 'bg-emerald-500', 'bg-amber-500', 'bg-indigo-500'];
+                   const colors = ['bg-blue-500', 'bg-brand-500', 'bg-amber-500', 'bg-indigo-500'];
                    return (
                      <div key={idx} className="space-y-2 group cursor-pointer">
                         <div className="flex justify-between items-end">
@@ -184,7 +184,7 @@ export default function AccountantTrendsPage() {
                     <span className="text-2xl font-black italic tracking-tighter">{stat.value}</span>
                     <Badge className={cn(
                       "text-[8px] font-black uppercase tracking-widest py-0.5",
-                      stat.trend.startsWith('+') ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                      stat.trend.startsWith('+') ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"
                     )}>
                        {stat.trend}
                     </Badge>

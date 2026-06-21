@@ -186,7 +186,7 @@ export default function TeacherDoubtsPage() {
             <div className={cn(
               "h-16 w-16 rounded-2xl flex flex-col items-center justify-center border transition-all shrink-0",
               doubt.status === 'resolved' 
-                ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" 
+                ? "bg-brand-500/10 border-brand-500/20 text-brand-500" 
                 : "bg-amber-500/10 border-amber-500/20 text-amber-500 shadow-xl shadow-amber-500/5 group-hover:scale-110"
             )}>
               {doubt.status === 'resolved' ? <CheckCircle2 className="h-6 w-6" /> : <Clock className="h-6 w-6 animate-pulse" />}
@@ -252,7 +252,7 @@ export default function TeacherDoubtsPage() {
               <DialogHeader className="space-y-4 text-left">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <Badge className={cn("text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-lg", 
-                    currentDoubt?.status === 'resolved' ? "bg-emerald-500/20 text-emerald-500" : "bg-amber-500/20 text-amber-500"
+                    currentDoubt?.status === 'resolved' ? "bg-brand-500/20 text-brand-500" : "bg-amber-500/20 text-amber-500"
                   )}>
                     {currentDoubt?.status} SIGNAL
                   </Badge>
@@ -306,7 +306,7 @@ export default function TeacherDoubtsPage() {
                   {currentDoubt?.replies?.map((reply: any) => (
                     <div key={reply._id} className={cn(
                       "p-4 sm:p-5 rounded-2xl border transition-all",
-                      reply.isSolution ? "bg-emerald-500/5 border-emerald-500/20 ring-1 ring-emerald-500/20" : "bg-white/5 border-white/5"
+                      reply.isSolution ? "bg-brand-500/5 border-brand-500/20 ring-1 ring-brand-500/20" : "bg-white/5 border-white/5"
                     )}>
                       <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                         <div className="flex items-center gap-3">
@@ -319,13 +319,13 @@ export default function TeacherDoubtsPage() {
                           </div>
                         </div>
                         {reply.isSolution && (
-                          <Badge className="bg-emerald-500 text-black text-[7px] font-black uppercase tracking-widest border-none">Official Resolution</Badge>
+                          <Badge className="bg-brand-500 text-black text-[7px] font-black uppercase tracking-widest border-none">Official Resolution</Badge>
                         )}
                         {currentDoubt?.status !== 'resolved' && !reply.isSolution && (
                           <Button 
                             onClick={() => resolveDoubt.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
                             size="sm" variant="outline"
-                            className="h-7 text-[7px] font-black uppercase tracking-widest border-emerald-500/30 text-emerald-500 hover:bg-emerald-500 hover:text-black"
+                            className="h-7 text-[7px] font-black uppercase tracking-widest border-brand-500/30 text-brand-500 hover:bg-brand-500 hover:text-black"
                           >Mark as Solution</Button>
                         )}
                       </div>
@@ -384,12 +384,12 @@ export default function TeacherDoubtsPage() {
                 </form>
               </footer>
             ) : (
-              <footer className="p-6 sm:p-8 bg-emerald-500/5 border-t border-emerald-500/10 flex items-center justify-center gap-4">
-                <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                  <ShieldCheck className="h-5 w-5 text-emerald-500" />
+              <footer className="p-6 sm:p-8 bg-brand-500/5 border-t border-brand-500/10 flex items-center justify-center gap-4">
+                <div className="h-10 w-10 rounded-full bg-brand-500/10 flex items-center justify-center">
+                  <ShieldCheck className="h-5 w-5 text-brand-500" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500">Resolution Lockdown Active</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-500">Resolution Lockdown Active</span>
                   <span className="text-[8px] font-bold text-muted-foreground/60 uppercase tracking-widest">Query resolved and archived.</span>
                 </div>
               </footer>

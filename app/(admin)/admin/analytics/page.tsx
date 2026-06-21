@@ -73,12 +73,12 @@ export default function AnalyticsPage() {
       {/* Sector Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <LayoutGrid className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Analytics Engine</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Intelligence <br/> <span className="text-emerald-500 not-italic">Diagnostic</span>
+            Intelligence <br/> <span className="text-brand-500 not-italic">Diagnostic</span>
           </h1>
           <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] bg-white/5 py-1.5 px-4 rounded-full border border-white/10 w-fit">
             System Telemetry <ChevronRight className="h-3 w-3" /> Real-time Audit
@@ -89,7 +89,7 @@ export default function AnalyticsPage() {
            <button className="h-14 px-8 rounded-2xl bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-[0.3em] hover:bg-white/10 transition-all">
               Export Dataset
            </button>
-           <button className="h-14 px-8 rounded-2xl bg-emerald-500 text-black text-[10px] font-black uppercase tracking-[0.3em] shadow-xl shadow-emerald-500/20 active:scale-95 transition-transform">
+           <button className="h-14 px-8 rounded-2xl bg-brand-500 text-black text-[10px] font-black uppercase tracking-[0.3em] shadow-xl shadow-brand-500/20 active:scale-95 transition-transform">
               Generate Report
            </button>
         </div>
@@ -98,11 +98,11 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
          {/* Financial Growth Pulse */}
          <div className="lg:col-span-2 p-10 rounded-[3rem] bg-[#0a0a0a] border border-white/5 space-y-8 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-32 bg-emerald-500/5 blur-[100px] rounded-full" />
+            <div className="absolute top-0 right-0 p-32 bg-brand-500/5 blur-[100px] rounded-full" />
             
             <div className="flex justify-between items-center relative z-10">
                <div className="space-y-1">
-                  <h3 className="text-xs font-black uppercase tracking-[0.4em] text-emerald-500">Revenue Growth Pulse</h3>
+                  <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">Revenue Growth Pulse</h3>
                   <p className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">30-day transactional telemetry</p>
                </div>
                <div className="flex items-center gap-6">
@@ -112,7 +112,7 @@ export default function AnalyticsPage() {
                   </div>
                   <div className="text-right border-l border-white/10 pl-6">
                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/30">Target Projection</span>
-                     <p className="text-xl font-black italic tracking-tighter text-emerald-500/60">৳{stats?.projectedRevenue?.toLocaleString() || '0'}</p>
+                     <p className="text-xl font-black italic tracking-tighter text-brand-500/60">৳{stats?.projectedRevenue?.toLocaleString() || '0'}</p>
                   </div>
                </div>
             </div>
@@ -163,19 +163,19 @@ export default function AnalyticsPage() {
          {/* Metric Matrix */}
          <div className="space-y-6">
             {/* Success Index */}
-            <div className="p-8 rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex items-center gap-6 group hover:border-emerald-500/40 transition-all cursor-default relative overflow-hidden">
-               <div className="h-14 w-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                  <Target className="h-7 w-7 text-emerald-500 shrink-0" />
+            <div className="p-8 rounded-[2.5rem] bg-white/[0.02] border border-white/5 flex items-center gap-6 group hover:border-brand-500/40 transition-all cursor-default relative overflow-hidden">
+               <div className="h-14 w-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+                  <Target className="h-7 w-7 text-brand-500 shrink-0" />
                </div>
                <div className="flex-1">
                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Success Index</span>
                   <div className="flex items-baseline gap-2">
                      <h4 className="text-4xl font-black italic tracking-tighter leading-none mt-1">{stats?.passRate || '0'}%</h4>
-                     <TrendingUp className="h-3 w-3 text-emerald-500" />
+                     <TrendingUp className="h-3 w-3 text-brand-500" />
                   </div>
                </div>
                <div className="absolute -right-4 -bottom-4 opacity-10 rotate-12 group-hover:rotate-45 transition-transform duration-1000">
-                  <ShieldCheck className="h-24 w-24 text-emerald-500" />
+                  <ShieldCheck className="h-24 w-24 text-brand-500" />
                </div>
             </div>
 
@@ -227,7 +227,7 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Engagement Feed */}
-            <div className="p-10 rounded-[3rem] bg-emerald-500 text-black flex flex-col justify-between h-[280px] shadow-2xl shadow-emerald-500/20 group relative overflow-hidden">
+            <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between h-[280px] shadow-2xl shadow-brand-500/20 group relative overflow-hidden">
                <div className="absolute top-0 right-0 p-24 bg-white/20 rounded-full blur-[60px]" />
                
                <div className="relative z-10">

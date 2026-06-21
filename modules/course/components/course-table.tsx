@@ -50,7 +50,7 @@ export function CourseTable({
             placeholder="SCAN CURRICULUMS..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-white/5 rounded-xl border-white/10 focus-visible:border-emerald-500/50 uppercase text-[10px] font-black tracking-widest"
+            className="pl-9 h-11 bg-white/5 rounded-xl border-white/10 focus-visible:border-brand-500/50 uppercase text-[10px] font-black tracking-widest"
           />
         </div>
       </div>
@@ -59,10 +59,10 @@ export function CourseTable({
         <Table className="min-w-[600px] md:min-w-full">
           <TableHeader className="bg-black/40">
             <TableRow className="border-white/5 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Framework Title</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden sm:table-cell">Valuation</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 hidden md:table-cell">Status</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 text-right">Actions</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Framework Title</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Valuation</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Status</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -102,11 +102,11 @@ export function CourseTable({
                     </div>
                   </TableCell>
                   <TableCell className="hidden sm:table-cell py-4 md:py-5">
-                    <span className="font-mono text-[10px] md:text-sm tracking-tight text-emerald-500 font-black">৳{course.price.toLocaleString()}</span>
+                    <span className="font-mono text-[10px] md:text-sm tracking-tight text-brand-500 font-black">৳{course.price.toLocaleString()}</span>
                   </TableCell>
                   <TableCell className="hidden md:table-cell py-4 md:py-5">
                     <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-wider border-white/10 px-1 py-0 ${
-                      course.status === 'published' ? 'text-emerald-400 bg-emerald-400/10' : 
+                      course.status === 'published' ? 'text-brand-400 bg-brand-400/10' : 
                       course.status === 'draft' ? 'text-amber-400 bg-amber-400/10' : 
                       'text-red-400 bg-red-400/10'
                     }`}>
@@ -116,13 +116,13 @@ export function CourseTable({
                   <TableCell className="text-right py-4 md:py-5">
                     <div className="flex items-center justify-end gap-1 md:gap-2">
                       <div className="hidden md:flex items-center gap-2">
-                        <Button variant="ghost" size="icon" onClick={() => onEdit(course)} className="h-8 w-8 hover:bg-emerald-500/10 text-muted-foreground hover:text-emerald-500">
+                        <Button variant="ghost" size="icon" onClick={() => onEdit(course)} className="h-8 w-8 hover:bg-brand-500/10 text-muted-foreground hover:text-brand-500">
                           <Edit2 className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" onClick={() => onManageCurriculum(course)} className="h-8 w-8 hover:bg-emerald-500/10 text-muted-foreground hover:text-emerald-500">
+                        <Button variant="ghost" size="icon" onClick={() => onManageCurriculum(course)} className="h-8 w-8 hover:bg-brand-500/10 text-muted-foreground hover:text-brand-500">
                           <LibraryBig className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" asChild className="h-8 w-8 hover:bg-emerald-500/10 text-muted-foreground hover:text-emerald-500">
+                        <Button variant="ghost" size="icon" asChild className="h-8 w-8 hover:bg-brand-500/10 text-muted-foreground hover:text-brand-500">
                           <a href={`/courses/watch/${course._id}`} target="_blank"><Eye className="h-4 w-4" /></a>
                         </Button>
                         <Button variant="ghost" size="icon" onClick={() => onDelete(course._id)} disabled={isDeletingId === course._id} className="h-8 w-8 hover:bg-red-500/10 text-muted-foreground hover:text-red-500">
@@ -139,13 +139,13 @@ export function CourseTable({
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="bg-black border-white/10 rounded-xl w-40">
                             <DropdownMenuItem onClick={() => onEdit(course)} className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest focus:bg-white/5 cursor-pointer">
-                              <Edit2 className="h-4 w-4 text-emerald-500" /> Edit Metadata
+                              <Edit2 className="h-4 w-4 text-brand-500" /> Edit Metadata
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => onManageCurriculum(course)} className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest focus:bg-white/5 cursor-pointer">
-                              <LibraryBig className="h-4 w-4 text-emerald-500" /> Manage Syllabi
+                              <LibraryBig className="h-4 w-4 text-brand-500" /> Manage Syllabi
                             </DropdownMenuItem>
                             <DropdownMenuItem asChild className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest focus:bg-white/5 cursor-pointer">
-                               <a href={`/courses/watch/${course._id}`} target="_blank"><Eye className="h-4 w-4 text-emerald-500" /> Watch Mode</a>
+                               <a href={`/courses/watch/${course._id}`} target="_blank"><Eye className="h-4 w-4 text-brand-500" /> Watch Mode</a>
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => onDelete(course._id)} className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest text-red-500 focus:bg-red-500/10 cursor-pointer">
                               <Trash2 className="h-4 w-4" /> Delete Framework

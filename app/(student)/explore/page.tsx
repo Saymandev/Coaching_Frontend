@@ -53,11 +53,11 @@ export default function ExplorationNexusPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                 <Rocket className="h-5 w-5 text-emerald-400" />
+              <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
+                 <Rocket className="h-5 w-5 text-brand-400" />
               </div>
               <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Tactical <span className="text-emerald-500">Discovery</span>
+                Tactical <span className="text-brand-500">Discovery</span>
               </h1>
            </div>
            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">New curriculum acquisition terminal</p>
@@ -108,18 +108,18 @@ export default function ExplorationNexusPage() {
                    initial={{ opacity: 0, y: 20 }}
                    animate={{ opacity: 1, y: 0 }}
                    transition={{ delay: idx * 0.05 }}
-                   className="group relative flex flex-col h-80 rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-8 hover:border-emerald-500/40 transition-all shadow-2xl hover:shadow-emerald-500/5 overflow-hidden"
+                   className="group relative flex flex-col h-80 rounded-[2.5rem] border border-white/5 bg-[#0a0a0a] p-8 hover:border-brand-500/40 transition-all shadow-2xl hover:shadow-brand-500/5 overflow-hidden"
                  >
                     {/* Background Decorative Element */}
                     <div className="absolute -top-10 -right-10 p-12 opacity-0 group-hover:opacity-5 transition-all scale-150 transform rotate-12 blur-sm">
-                       <Zap className="h-48 w-48 text-emerald-500" />
+                       <Zap className="h-48 w-48 text-brand-500" />
                     </div>
 
                     <div className="flex-1 space-y-4 relative z-10">
                        <div className="flex items-start justify-between">
                           <div className="space-y-1">
                              <div className="flex items-center gap-2">
-                                <Badge className="bg-emerald-500/10 text-emerald-500 text-[8px] border-emerald-500/20 font-black tracking-widest">
+                                <Badge className="bg-brand-500/10 text-brand-500 text-[8px] border-brand-500/20 font-black tracking-widest">
                                    {batch.course?.category || 'TACTICAL'}
                                 </Badge>
                                 {isEnrolled && (
@@ -128,7 +128,7 @@ export default function ExplorationNexusPage() {
                                    </Badge>
                                 )}
                              </div>
-                             <h4 className="text-xl font-black tracking-tighter leading-tight uppercase group-hover:text-emerald-400 transition-colors pt-1">
+                             <h4 className="text-xl font-black tracking-tighter leading-tight uppercase group-hover:text-brand-400 transition-colors pt-1">
                                 {batch.course?.title}
                              </h4>
                              <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">
@@ -166,7 +166,7 @@ export default function ExplorationNexusPage() {
                        ) : (
                           <Button 
                             onClick={() => handleEnrollClick(batch)}
-                            className="w-full h-12 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[10px] font-black uppercase tracking-widest group/btn"
+                            className="w-full h-12 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] font-black uppercase tracking-widest group/btn"
                           >
                              Initiate Enrollment <ArrowUpRight className="h-3.5 w-3.5 ml-2 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
                           </Button>

@@ -407,12 +407,12 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] flex flex-col overflow-hidden border-white/5 bg-[#0a0a0a] shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
         <DialogHeader className="p-4 sm:p-8 pb-2 sm:pb-4 flex-shrink-0">
-          <div className="flex items-center gap-3 text-emerald-500 mb-2">
+          <div className="flex items-center gap-3 text-brand-500 mb-2">
             <ScanLine className="h-5 w-5" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Optical Mark Recognition</span>
           </div>
           <DialogTitle className="text-xl sm:text-3xl font-black uppercase italic tracking-tighter">
-            OMR Auto <span className="text-emerald-500">Scanner</span>
+            OMR Auto <span className="text-brand-500">Scanner</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {examTitle}
@@ -421,7 +421,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
         <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-8 pt-2 sm:pt-4 flex flex-col">
           {isCameraActive ? (
-            <div className="relative rounded-3xl overflow-hidden bg-black aspect-[3/4] max-h-[60vh] w-full flex-shrink-0 flex flex-col items-center justify-center border-2 border-emerald-500/50 mx-auto">
+            <div className="relative rounded-3xl overflow-hidden bg-black aspect-[3/4] max-h-[60vh] w-full flex-shrink-0 flex flex-col items-center justify-center border-2 border-brand-500/50 mx-auto">
               <video 
                 ref={(el) => {
                   videoRef.current = el;
@@ -438,12 +438,12 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               
               {/* Alignment Guide Overlay */}
               <div className="absolute inset-0 pointer-events-none z-10 flex flex-col items-center justify-center">
-                 <div className="w-[85%] h-[90%] border-2 border-emerald-500/30 relative shadow-[0_0_0_9999px_rgba(0,0,0,0.6)]">
+                 <div className="w-[85%] h-[90%] border-2 border-brand-500/30 relative shadow-[0_0_0_9999px_rgba(0,0,0,0.6)]">
                     {/* Pulsing Corner Brackets */}
-                    <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-emerald-500 animate-pulse" />
-                    <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-emerald-500 animate-pulse" />
-                    <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-500 animate-pulse" />
-                    <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-emerald-500 animate-pulse" />
+                    <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-brand-500 animate-pulse" />
+                    <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-brand-500 animate-pulse" />
+                    <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-brand-500 animate-pulse" />
+                    <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-brand-500 animate-pulse" />
                  </div>
                  <div className="absolute top-8 text-center w-full flex justify-center flex-col items-center gap-2">
                     <p className="bg-black/60 px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest backdrop-blur-md border border-white/10">
@@ -455,8 +455,8 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                       className={`px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest backdrop-blur-md border transition-colors ${
                         isAutoCaptureEnabled 
                           ? autoCaptureProgress > 50 
-                            ? 'bg-black/60 text-emerald-400 border-emerald-500/50' 
-                            : 'bg-black/60 text-emerald-500/50 border-white/10 hover:border-emerald-500/30'
+                            ? 'bg-black/60 text-brand-400 border-brand-500/50' 
+                            : 'bg-black/60 text-brand-500/50 border-white/10 hover:border-brand-500/30'
                           : 'bg-black/40 text-muted-foreground/50 border-white/5 hover:border-white/10'
                       }`}
                     >
@@ -487,7 +487,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                    {/* Progress Ring for Auto-Capture */}
                    {isAutoCaptureEnabled && autoCaptureProgress > 0 && (
                      <div 
-                       className="absolute inset-0 border-4 border-emerald-500 rounded-full transition-all duration-100" 
+                       className="absolute inset-0 border-4 border-brand-500 rounded-full transition-all duration-100" 
                        style={{ 
                          clipPath: `polygon(50% 50%, 50% 0, ${autoCaptureProgress < 25 ? '100% 0' : autoCaptureProgress < 50 ? '100% 100%' : autoCaptureProgress < 75 ? '0 100%' : '0 0'}, 0 0, 50% 0)`
                        }}
@@ -513,18 +513,18 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               />
 
               {isScanning ? (
-                <div className="w-full border-2 border-dashed border-emerald-500/50 rounded-3xl p-12 flex flex-col items-center justify-center text-center bg-emerald-500/[0.02]">
-                  <Loader2 className="w-12 h-12 text-emerald-500 animate-spin mb-4" />
-                  <h3 className="text-sm font-black uppercase tracking-widest text-emerald-500">Scanning Document...</h3>
+                <div className="w-full border-2 border-dashed border-brand-500/50 rounded-3xl p-12 flex flex-col items-center justify-center text-center bg-brand-500/[0.02]">
+                  <Loader2 className="w-12 h-12 text-brand-500 animate-spin mb-4" />
+                  <h3 className="text-sm font-black uppercase tracking-widest text-brand-500">Scanning Document...</h3>
                   <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">{progressLabel || 'Analyzing image...'}</p>
                 </div>
               ) : (
                 <>
                   <div 
-                    className="flex-1 border-2 border-dashed border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/[0.02] transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
+                    className="flex-1 border-2 border-dashed border-white/10 hover:border-brand-500/50 hover:bg-brand-500/[0.02] transition-colors rounded-3xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
                     onClick={() => startCamera()}
                   >
-                    <Camera className="w-10 h-10 text-emerald-500 mb-4" />
+                    <Camera className="w-10 h-10 text-brand-500 mb-4" />
                     <h3 className="text-sm font-black uppercase tracking-widest">Take Photo</h3>
                     <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">Use mobile camera</p>
                   </div>
@@ -543,9 +543,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           ) : (
             <div className="flex flex-col h-full space-y-4 sm:space-y-6">
               {/* Review Header */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-brand-500/10 border border-brand-500/20">
                 <div>
-                  <h3 className="text-sm font-black uppercase tracking-widest text-emerald-500">Scan Complete</h3>
+                  <h3 className="text-sm font-black uppercase tracking-widest text-brand-500">Scan Complete</h3>
                   <p className="text-xs text-muted-foreground font-medium mt-1">Detected Score: <span className="text-white font-bold">{scanResult.totalScore} / {scanResult.maxScore}</span></p>
                 </div>
                 
@@ -574,7 +574,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                       {students.map((s) => (
                         <SelectItem key={s._id} value={s._id}>
                           <div className="flex items-center gap-2">
-                            <User className="h-3 w-3 text-emerald-500" />
+                            <User className="h-3 w-3 text-brand-500" />
                             <span className="text-xs font-bold">{s.user?.fullName || 'Unknown'} ({s.regNo || s.studentId})</span>
                           </div>
                         </SelectItem>
@@ -587,7 +587,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               {/* Legend */}
               <div className="flex items-center gap-6 px-4 py-2 bg-black/20 rounded-lg text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-500/50" />
+                  <CheckCircle2 className="h-3 w-3 text-brand-500/50" />
                   <span>Confident Mark</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -615,8 +615,8 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                               onClick={() => toggleOverride(r.questionNumber, opt)}
                               className={`w-6 h-6 rounded-full text-[10px] font-bold transition-all ${
                                 r.detectedAnswer === opt 
-                                  ? 'bg-emerald-500 text-black border-emerald-500' 
-                                  : 'border border-white/20 text-muted-foreground hover:border-emerald-500/50'
+                                  ? 'bg-brand-500 text-black border-brand-500' 
+                                  : 'border border-white/20 text-muted-foreground hover:border-brand-500/50'
                               }`}
                             >
                               {opt}
@@ -628,7 +628,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                       <div className="flex items-center gap-1.5">
                         {r.confidenceScore !== undefined && (
                           <span className={`text-[9px] font-bold ${
-                            r.confidence === 'high' ? 'text-emerald-500/60' :
+                            r.confidence === 'high' ? 'text-brand-500/60' :
                             r.confidence === 'medium' ? 'text-yellow-500' : 'text-amber-500'
                           }`}>{r.confidenceScore}%</span>
                         )}
@@ -637,7 +637,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                         ) : r.confidence === 'medium' ? (
                           <AlertTriangle className="h-4 w-4 text-yellow-500/70" />
                         ) : (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500/50" />
+                          <CheckCircle2 className="h-4 w-4 text-brand-500/50" />
                         )}
                       </div>
                     </div>
@@ -656,7 +656,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 <Button 
                   onClick={handleSave}
                   disabled={isSaving || !selectedStudent}
-                  className="bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-black uppercase tracking-widest w-full sm:w-auto"
+                  className="bg-brand-500 hover:bg-brand-600 text-black text-xs font-black uppercase tracking-widest w-full sm:w-auto"
                 >
                   {isSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                   Confirm & Save

@@ -47,7 +47,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
       case 'scheduled':
         return <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Scheduled</Badge>;
       case 'ongoing':
-        return <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase animate-pulse">Ongoing</Badge>;
+        return <Badge className="bg-brand-500/10 text-brand-400 border-brand-500/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase animate-pulse">Ongoing</Badge>;
       case 'completed':
         return <Badge className="bg-white/10 text-white border-white/20 font-black text-[9px] tracking-widest px-2 py-0.5 uppercase">Completed</Badge>;
       default:
@@ -58,7 +58,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
   if (isLoading) {
     return (
       <div className="w-full h-96 flex flex-col items-center justify-center gap-4 border border-white/5 rounded-[2rem] bg-white/[0.02]">
-        <Activity className="h-8 w-8 text-emerald-500 animate-spin" />
+        <Activity className="h-8 w-8 text-brand-500 animate-spin" />
         <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Synchronizing Assessment Ledger...</span>
       </div>
     );
@@ -91,7 +91,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
               <TableRow key={exam._id} className="border-white/5 hover:bg-white/[0.02] transition-colors h-20 group">
                 <TableCell className="pl-8">
                   <div className="flex flex-col">
-                    <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-emerald-500 transition-colors">{exam.title}</span>
+                    <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">{exam.title}</span>
                     <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest flex items-center gap-2 mt-1">
                       <Clock className="h-3 w-3" /> {exam.durationMinutes} Minutes Duration
                     </span>
@@ -103,12 +103,12 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                     <div className="flex flex-wrap items-center justify-center gap-1 mt-1 max-w-[150px]">
                       {exam.batches && exam.batches.length > 0 ? (
                         exam.batches.map(b => (
-                          <span key={b._id} className="text-[8px] font-bold uppercase text-emerald-500/80 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 whitespace-nowrap">
+                          <span key={b._id} className="text-[8px] font-bold uppercase text-brand-500/80 bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20 whitespace-nowrap">
                             {b.name}
                           </span>
                         ))
                       ) : (
-                        <span className="text-[9px] font-bold uppercase text-emerald-500/60 bg-emerald-500/5 px-2 py-0.5 rounded-full border border-emerald-500/10 whitespace-nowrap">
+                        <span className="text-[9px] font-bold uppercase text-brand-500/60 bg-brand-500/5 px-2 py-0.5 rounded-full border border-brand-500/10 whitespace-nowrap">
                           {exam.batch?.name || 'No Batch'}
                         </span>
                       )}
@@ -118,7 +118,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                 <TableCell className="text-center">
                    <div className="inline-flex flex-col items-center">
                       <div className="flex items-center gap-2 text-xs font-bold text-white/60">
-                         <Calendar className="h-3 w-3 text-emerald-500" />
+                         <Calendar className="h-3 w-3 text-brand-500" />
                          {new Date(exam.startTime).toLocaleDateString()}
                       </div>
                       <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest mt-1">
@@ -139,7 +139,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                     <DropdownMenuContent align="end" className="bg-black border-white/10 text-white rounded-2xl p-2 shadow-2xl">
                       <DropdownMenuItem 
                         onClick={() => onViewResults?.(exam._id)}
-                        className="rounded-xl focus:bg-emerald-500/10 focus:text-emerald-500 gap-3 cursor-pointer py-3 h-10 px-4"
+                        className="rounded-xl focus:bg-brand-500/10 focus:text-brand-500 gap-3 cursor-pointer py-3 h-10 px-4"
                       >
                         <CheckCircle2 className="h-4 w-4" />
                         <span className="text-[10px] font-black uppercase tracking-widest">Mark Results</span>
@@ -147,12 +147,12 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                       <DropdownMenuItem 
                         className="rounded-xl focus:bg-white/10 gap-3 cursor-pointer py-3 h-10 px-4 mt-1"
                       >
-                        <Activity className="h-4 w-4 text-emerald-500" />
+                        <Activity className="h-4 w-4 text-brand-500" />
                         <span className="text-[10px] font-black uppercase tracking-widest">View Details</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem 
                         onClick={() => onEdit(exam)}
-                        className="rounded-xl focus:bg-emerald-500 focus:text-black gap-3 cursor-pointer py-3 h-10 px-4 mt-1"
+                        className="rounded-xl focus:bg-brand-500 focus:text-black gap-3 cursor-pointer py-3 h-10 px-4 mt-1"
                       >
                         <Edit2 className="h-4 w-4" />
                         <span className="text-[10px] font-black uppercase tracking-widest">Recalibrate</span>

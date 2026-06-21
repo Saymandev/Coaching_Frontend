@@ -42,7 +42,7 @@ export function NexusPresenceCheckin({ summary, onScan }: NexusPresenceCheckinPr
           </div>
           <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
              <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Verified</span>
-             <p className="text-xl font-black tracking-tight text-emerald-500">{summary?.present || 0}</p>
+             <p className="text-xl font-black tracking-tight text-brand-500">{summary?.present || 0}</p>
           </div>
        </div>
 

@@ -36,12 +36,12 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
         <Table>
           <TableHeader className="bg-black/40">
             <TableRow className="border-white/5 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Personnel Node</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Cohort Target</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Liquidity Matrix</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Academic Tracking</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12">Status</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-emerald-500 h-12 text-right">Actions</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Personnel Node</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Cohort Target</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Liquidity Matrix</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Academic Tracking</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Status</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -88,8 +88,8 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                         <span className="text-xs font-mono">৳{en.totalAmount.toLocaleString()}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[9px] uppercase text-emerald-500 w-12">Paid</span>
-                        <span className="text-xs font-mono text-emerald-500">৳{en.paidAmount.toLocaleString()}</span>
+                        <span className="text-[9px] uppercase text-brand-500 w-12">Paid</span>
+                        <span className="text-xs font-mono text-brand-500">৳{en.paidAmount.toLocaleString()}</span>
                       </div>
                       {en.balanceAmount > 0 && (
                          <div className="flex items-center gap-2">
@@ -103,13 +103,13 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                     <div className="flex flex-col">
                       <span className="font-mono text-xs font-bold">{en.progressPercentage}%</span>
                       <div className="w-16 h-1 mt-1 bg-white/10 rounded-full overflow-hidden">
-                        <div className="h-full bg-emerald-500" style={{ width: `${en.progressPercentage}%`}} />
+                        <div className="h-full bg-brand-500" style={{ width: `${en.progressPercentage}%`}} />
                       </div>
                     </div>
                   </TableCell>
                   <TableCell>
                     <Badge variant="outline" className={`text-[9px] uppercase tracking-wider border-white/10 ${
-                      en.status === 'ACTIVE' || en.status === 'PAID_IN_FULL' ? 'text-emerald-400 bg-emerald-400/10' : 
+                      en.status === 'ACTIVE' || en.status === 'PAID_IN_FULL' ? 'text-brand-400 bg-brand-400/10' : 
                       en.status === 'OVERDUE' ? 'text-red-400 bg-red-400/10' : 
                       en.status === 'PENDING' ? 'text-amber-400 bg-amber-400/10' : 
                       'text-muted-foreground bg-white/5'
@@ -123,7 +123,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                         variant="ghost" 
                         size="icon" 
                         onClick={() => onEdit(en)}
-                        className="h-8 w-8 hover:bg-emerald-500/10 hover:text-emerald-500"
+                        className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500"
                         title="Calibrate Enrollment"
                       >
                         <Edit2 className="h-4 w-4" />

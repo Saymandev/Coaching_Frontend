@@ -40,7 +40,7 @@ export default function AccountantHistoryPage() {
 
   const getSeverityStyles = (severity: string) => {
     switch (severity) {
-      case 'success': return 'border-emerald-500/20 text-emerald-500 bg-emerald-500/5';
+      case 'success': return 'border-brand-500/20 text-brand-500 bg-brand-500/5';
       case 'warning': return 'border-amber-500/20 text-amber-500 bg-amber-500/5';
       case 'error': return 'border-red-500/20 text-red-500 bg-red-500/5';
       default: return 'border-white/5 text-muted-foreground bg-white/5';

@@ -101,7 +101,7 @@ export default function AttendanceRegistryPage() {
                              <div className="flex items-center gap-5">
                                 <div className={cn(
                                    "h-12 w-12 rounded-2xl flex items-center justify-center border",
-                                   record.status === 'present' ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-red-500/10 border-red-500/20 text-red-500"
+                                   record.status === 'present' ? "bg-brand-500/10 border-brand-500/20 text-brand-500" : "bg-red-500/10 border-red-500/20 text-red-500"
                                 )}>
                                    {record.status === 'present' ? <CheckCircle2 className="h-6 w-6" /> : <XCircle className="h-6 w-6" />}
                                 </div>
@@ -134,7 +134,7 @@ export default function AttendanceRegistryPage() {
                                 </div>
                                 <Badge className={cn(
                                    "text-[9px] font-black uppercase border-none px-3 py-1",
-                                   record.status === 'present' ? "bg-emerald-500/10 text-emerald-500" : 
+                                   record.status === 'present' ? "bg-brand-500/10 text-brand-500" : 
                                    record.status === 'late' ? "bg-amber-500/10 text-amber-500" :
                                    "bg-red-500/10 text-red-500"
                                 )}>
@@ -155,7 +155,7 @@ export default function AttendanceRegistryPage() {
                              <div key={idx} className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                    {record.status === 'present' ? (
-                                      <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                                      <CheckCircle2 className="h-4 w-4 text-brand-500" />
                                    ) : (
                                       <XCircle className="h-4 w-4 text-red-500" />
                                    )}
@@ -165,7 +165,7 @@ export default function AttendanceRegistryPage() {
                                 </div>
                                 <Badge className={cn(
                                    "text-[8px] font-black uppercase border-none",
-                                   record.status === 'present' ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                                   record.status === 'present' ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"
                                 )}>
                                    {record.status}
                                 </Badge>
@@ -211,7 +211,7 @@ export default function AttendanceRegistryPage() {
                        </div>
                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-white/5 pb-3">
                           <span className="text-muted-foreground/40 text-[9px]">Live Sessions Attended</span>
-                          <span className="text-emerald-500">{liveClasses.filter((r: any) => r.status === 'present').length} / {liveClasses.length}</span>
+                          <span className="text-brand-500">{liveClasses.filter((r: any) => r.status === 'present').length} / {liveClasses.length}</span>
                        </div>
                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest">
                           <span className="text-muted-foreground/40 text-[9px]">Total Engagement</span>

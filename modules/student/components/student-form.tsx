@@ -92,8 +92,8 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
         {/* Section 1: Core Identity */}
         <div className="space-y-6">
           <div className="flex items-center gap-3 border-b border-white/5 pb-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500">Core Identity Protocol</h3>
+            <span className="h-2 w-2 rounded-full bg-brand-500" />
+            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500">Core Identity Protocol</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <FormField
@@ -103,7 +103,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Full Legal Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter student name..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                    <Input placeholder="Enter student name..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-brand-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>
@@ -132,7 +132,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Institutional Email</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="example@academy.com" {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                    <Input type="email" placeholder="example@academy.com" {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-brand-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>
@@ -145,7 +145,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Contact Sequence</FormLabel>
                   <FormControl>
-                    <Input placeholder="+880..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                    <Input placeholder="+880..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-brand-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>
@@ -158,7 +158,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">OMR Roll Number</FormLabel>
                   <FormControl>
-                    <Input placeholder="Auto-generates if empty..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                    <Input placeholder="Auto-generates if empty..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-brand-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>
@@ -277,7 +277,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               name="guardian"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Linked Guardian User</FormLabel>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-brand-500">Linked Guardian User</FormLabel>
                   <Select 
                     onValueChange={(val) => {
                       field.onChange(val);
@@ -289,7 +289,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                     value={field.value}
                   >
                     <FormControl>
-                      <SelectTrigger className="bg-emerald-500/5 border-emerald-500/20 rounded-xl h-12 focus:border-emerald-500 text-[10px] font-bold">
+                      <SelectTrigger className="bg-brand-500/5 border-brand-500/20 rounded-xl h-12 focus:border-brand-500 text-[10px] font-bold">
                         <SelectValue placeholder="Registered Guardian..." />
                       </SelectTrigger>
                     </FormControl>
@@ -426,7 +426,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               <FormItem>
                 <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Security Phrase</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="Min 6 characters..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-emerald-500/50" />
+                  <Input type="password" placeholder="Min 6 characters..." {...field} value={field.value || ""} className="bg-white/5 border-white/10 rounded-xl h-12 focus:border-brand-500/50" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -438,7 +438,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
           <Button 
             type="submit" 
             disabled={isLoading}
-            className="w-full md:w-auto bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest h-12 md:h-14 px-8 rounded-xl gap-3 shadow-xl shadow-emerald-500/20"
+            className="w-full md:w-auto bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-widest h-12 md:h-14 px-8 rounded-xl gap-3 shadow-xl shadow-brand-500/20"
           >
             {isLoading ? (
               <Loader2 className="h-5 w-5 animate-spin" />

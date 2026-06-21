@@ -64,10 +64,10 @@ export default function StudentProfilePage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-black space-y-4">
-        <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center animate-pulse">
-          <Cpu className="w-8 h-8 text-emerald-500" />
+        <div className="w-16 h-16 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center animate-pulse">
+          <Cpu className="w-8 h-8 text-brand-500" />
         </div>
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500/40">Synchronizing Matrix...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Synchronizing Matrix...</p>
       </div>
     );
   }
@@ -75,29 +75,29 @@ export default function StudentProfilePage() {
   const user = profile?.user || {};
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-emerald-500/30 animate-in fade-in duration-1000">
+    <div className="min-h-screen bg-black text-white selection:bg-brand-500/30 animate-in fade-in duration-1000">
       <div className="max-w-[1400px] mx-auto space-y-8 pb-20">
         
         {/* --- NEXUS IDENTITY HEADER --- */}
         <div className="relative overflow-hidden rounded-[2.5rem] bg-[#0a0a0a] border border-white/5 p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
            {/* Background Accents */}
-           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/[0.03] blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/[0.03] blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-500/[0.02] blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
            
            <div className="relative z-10 flex flex-col lg:flex-row items-center gap-10">
               {/* Profile Biometrics */}
               <div className="relative group">
-                 <div className="absolute -inset-4 bg-emerald-500/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition duration-700" />
-                 <div className="relative h-44 w-44 rounded-3xl p-1 bg-gradient-to-br from-emerald-500/20 to-white/5">
+                 <div className="absolute -inset-4 bg-brand-500/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition duration-700" />
+                 <div className="relative h-44 w-44 rounded-3xl p-1 bg-gradient-to-br from-brand-500/20 to-white/5">
                     <div className="absolute inset-0 rounded-[1.8rem] overflow-hidden">
                        <Avatar className="h-full w-full border border-white/10 relative z-10">
                           <AvatarImage src={user.avatarUrl} className="object-cover" />
-                          <AvatarFallback className="bg-black text-5xl font-black text-emerald-500/20">{user.fullName?.[0]}</AvatarFallback>
+                          <AvatarFallback className="bg-black text-5xl font-black text-brand-500/20">{user.fullName?.[0]}</AvatarFallback>
                        </Avatar>
-                       <div className="absolute inset-0 bg-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                       <div className="absolute inset-0 bg-brand-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </div>
                  </div>
-                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-[0_5px_15px_rgba(16,185,129,0.4)] z-20">
+                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-brand-500 text-black text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-[0_5px_15px_rgba(16,185,129,0.4)] z-20">
                     Verified Learner
                  </div>
               </div>
@@ -105,7 +105,7 @@ export default function StudentProfilePage() {
               {/* Identity Details */}
               <div className="text-center lg:text-left flex-1 space-y-6">
                  <div className="space-y-2">
-                    <div className="flex items-center justify-center lg:justify-start gap-3 text-emerald-500/60">
+                    <div className="flex items-center justify-center lg:justify-start gap-3 text-brand-500/60">
                        <Fingerprint size={14} />
                        <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Node Detected</span>
                     </div>
@@ -121,8 +121,8 @@ export default function StudentProfilePage() {
                     </div>
                     <div className="w-px h-8 bg-white/10 hidden md:block self-center" />
                     <div className="flex flex-col">
-                       <span className="text-[9px] font-bold text-emerald-500/40 uppercase tracking-widest mb-1">OMR Recognition Roll</span>
-                       <span className="text-sm font-black text-emerald-400 font-mono tracking-tighter">{profile.omrRoll || 'UNALLOCATED'}</span>
+                       <span className="text-[9px] font-bold text-brand-500/40 uppercase tracking-widest mb-1">OMR Recognition Roll</span>
+                       <span className="text-sm font-black text-brand-400 font-mono tracking-tighter">{profile.omrRoll || 'UNALLOCATED'}</span>
                     </div>
                     <div className="w-px h-8 bg-white/10 hidden md:block self-center" />
                     <div className="flex flex-col">
@@ -135,11 +135,11 @@ export default function StudentProfilePage() {
               {/* Status HUD */}
               <div className="hidden xl:flex items-center gap-4">
                  <div className="p-6 rounded-[2rem] bg-white/[0.02] border border-white/5 text-center min-w-[150px] hover:bg-white/[0.04] transition-all group">
-                    <p className="text-[10px] font-black text-muted-foreground/30 uppercase tracking-[0.2em] mb-2 group-hover:text-emerald-500/50 transition-colors">Cognitive LV</p>
+                    <p className="text-[10px] font-black text-muted-foreground/30 uppercase tracking-[0.2em] mb-2 group-hover:text-brand-500/50 transition-colors">Cognitive LV</p>
                     <p className="text-4xl font-black italic tracking-tighter text-white">12</p>
                  </div>
                  <div className="p-6 rounded-[2rem] bg-white/[0.02] border border-white/5 text-center min-w-[150px] hover:bg-white/[0.04] transition-all group">
-                    <p className="text-[10px] font-black text-muted-foreground/30 uppercase tracking-[0.2em] mb-2 group-hover:text-emerald-500/50 transition-colors">Engagement</p>
+                    <p className="text-[10px] font-black text-muted-foreground/30 uppercase tracking-[0.2em] mb-2 group-hover:text-brand-500/50 transition-colors">Engagement</p>
                     <p className="text-4xl font-black italic tracking-tighter text-white">98%</p>
                  </div>
               </div>
@@ -153,7 +153,7 @@ export default function StudentProfilePage() {
            <div className="lg:col-span-4 space-y-6">
               <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] overflow-hidden shadow-2xl">
                  <CardHeader className="bg-white/[0.02] border-b border-white/5 px-8 py-6">
-                    <CardTitle className="text-xs font-black uppercase tracking-[0.3em] flex items-center gap-3 text-emerald-500">
+                    <CardTitle className="text-xs font-black uppercase tracking-[0.3em] flex items-center gap-3 text-brand-500">
                        <Shield size={16} /> Biometric Records
                     </CardTitle>
                  </CardHeader>
@@ -165,7 +165,7 @@ export default function StudentProfilePage() {
                       { icon: <Calendar size={14} />, label: 'Active Since', value: format(new Date(user.createdAt || Date.now()), 'MMMM yyyy') }
                     ].map((item, i) => (
                       <div key={i} className="flex justify-between items-center group">
-                         <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest flex items-center gap-3 group-hover:text-emerald-500/40 transition-colors">
+                         <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest flex items-center gap-3 group-hover:text-brand-500/40 transition-colors">
                             {item.icon} {item.label}
                          </span>
                          <span className="text-xs font-black text-white/80 tracking-tight text-right truncate max-w-[150px]">{item.value}</span>
@@ -198,13 +198,13 @@ export default function StudentProfilePage() {
                  <TabsList className="bg-[#0a0a0a] border border-white/5 p-1.5 rounded-2xl h-auto w-full md:w-auto mb-8 shadow-2xl">
                     <TabsTrigger 
                        value="academic" 
-                       className="rounded-xl px-10 py-3 data-[state=active]:bg-emerald-500 data-[state=active]:text-black text-[10px] font-black uppercase tracking-[0.2em] transition-all"
+                       className="rounded-xl px-10 py-3 data-[state=active]:bg-brand-500 data-[state=active]:text-black text-[10px] font-black uppercase tracking-[0.2em] transition-all"
                     >
                        Clearance Info
                     </TabsTrigger>
                     <TabsTrigger 
                        value="logs" 
-                       className="rounded-xl px-10 py-3 data-[state=active]:bg-emerald-500 data-[state=active]:text-black text-[10px] font-black uppercase tracking-[0.2em] transition-all"
+                       className="rounded-xl px-10 py-3 data-[state=active]:bg-brand-500 data-[state=active]:text-black text-[10px] font-black uppercase tracking-[0.2em] transition-all"
                     >
                        Neural Archive
                     </TabsTrigger>
@@ -212,10 +212,10 @@ export default function StudentProfilePage() {
 
                  <TabsContent value="academic" className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                       <div className="p-8 rounded-[2rem] bg-gradient-to-br from-white/[0.05] to-transparent border border-white/5 space-y-4 hover:border-emerald-500/20 transition-all group">
+                       <div className="p-8 rounded-[2rem] bg-gradient-to-br from-white/[0.05] to-transparent border border-white/5 space-y-4 hover:border-brand-500/20 transition-all group">
                           <div className="flex items-center justify-between">
                              <span className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-[0.3em]">SSC Credentials</span>
-                             <FileBadge size={20} className="text-emerald-500/20 group-hover:text-emerald-500 transition-colors" />
+                             <FileBadge size={20} className="text-brand-500/20 group-hover:text-brand-500 transition-colors" />
                           </div>
                           <div className="flex items-end justify-between pt-4">
                              <div className="flex flex-col">
@@ -247,7 +247,7 @@ export default function StudentProfilePage() {
 
                     <Card className="bg-[#0a0a0a] border-white/5 rounded-[2.5rem] overflow-hidden shadow-2xl">
                        <CardHeader className="p-8 pb-0">
-                          <CardTitle className="text-xs font-black uppercase tracking-[0.4em] text-emerald-500/60">Institutional Mapping</CardTitle>
+                          <CardTitle className="text-xs font-black uppercase tracking-[0.4em] text-brand-500/60">Institutional Mapping</CardTitle>
                        </CardHeader>
                        <CardContent className="p-8 grid grid-cols-2 md:grid-cols-3 gap-10">
                           {[
@@ -268,28 +268,28 @@ export default function StudentProfilePage() {
                     <div className="rounded-[2rem] bg-[#050505] border border-white/5 overflow-hidden shadow-2xl">
                        <div className="bg-white/[0.02] border-b border-white/5 px-8 py-6 flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                             <Terminal size={18} className="text-emerald-500" />
+                             <Terminal size={18} className="text-brand-500" />
                              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white">Neural Archive Stream</span>
                           </div>
-                          <Badge variant="outline" className="bg-emerald-500/10 text-emerald-500 border-none uppercase text-[8px] font-black px-3 tracking-widest">Live Sync</Badge>
+                          <Badge variant="outline" className="bg-brand-500/10 text-brand-500 border-none uppercase text-[8px] font-black px-3 tracking-widest">Live Sync</Badge>
                        </div>
                        
                        <div className="divide-y divide-white/5 font-mono max-h-[600px] overflow-y-auto custom-scrollbar-emerald">
                           {auditLogs.length > 0 ? (
                             auditLogs.map((log) => (
                               <div key={log._id} className="p-6 flex items-center gap-6 hover:bg-white/[0.02] transition-all group">
-                                 <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center text-muted-foreground/30 group-hover:text-emerald-500/50 transition-colors">
+                                 <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center text-muted-foreground/30 group-hover:text-brand-500/50 transition-colors">
                                     <Activity size={14} />
                                  </div>
                                  <div className="flex-1 space-y-1">
                                     <div className="flex items-center gap-3">
                                        <span className="text-[10px] font-black uppercase text-white tracking-widest">{log.action.replace(/_/g, ' ')}</span>
-                                       <span className="text-[8px] px-2 py-0.5 rounded bg-emerald-500/5 text-emerald-500/40 uppercase font-black">{log.status}</span>
+                                       <span className="text-[8px] px-2 py-0.5 rounded bg-brand-500/5 text-brand-500/40 uppercase font-black">{log.status}</span>
                                     </div>
                                     <p className="text-[9px] text-muted-foreground/40 uppercase">Node: {log.resource} • {format(new Date(log.createdAt), 'PPpp')}</p>
                                  </div>
                                  <div className="hidden md:block text-right opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <Button variant="ghost" size="sm" className="text-[8px] font-black uppercase text-emerald-500/40 hover:text-emerald-500 hover:bg-emerald-500/5 h-8">Inspect Frame</Button>
+                                    <Button variant="ghost" size="sm" className="text-[8px] font-black uppercase text-brand-500/40 hover:text-brand-500 hover:bg-brand-500/5 h-8">Inspect Frame</Button>
                                  </div>
                               </div>
                             ))

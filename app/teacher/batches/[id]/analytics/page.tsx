@@ -53,12 +53,12 @@ export default function BatchAnalyticsPage() {
       {/* Header HUD */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <BarChart3 className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Telemetry: Batch Analytics</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Performance <br/> <span className="text-emerald-500 not-italic">Intelligence Matrix</span>
+            Performance <br/> <span className="text-brand-500 not-italic">Intelligence Matrix</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/5 py-1 px-3 rounded-full border border-white/5 w-fit">
             Cohort: {batch?.name} <ChevronRight className="h-3 w-3" /> Performance Tier: HIGH PERF
@@ -66,7 +66,7 @@ export default function BatchAnalyticsPage() {
         </div>
 
         <div className="flex items-center gap-3">
-           <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20 text-[10px] font-black uppercase px-4 py-2 h-10 rounded-xl italic">
+           <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20 text-[10px] font-black uppercase px-4 py-2 h-10 rounded-xl italic">
               Institutional Verified
            </Badge>
         </div>
@@ -74,12 +74,12 @@ export default function BatchAnalyticsPage() {
 
       {/* Analytics Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-emerald-500/30 transition-all duration-500">
+         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
-               <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                  <Activity className="h-6 w-6 text-emerald-500" />
+               <div className="h-12 w-12 rounded-2xl bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
+                  <Activity className="h-6 w-6 text-brand-500" />
                </div>
-               <Badge className="bg-emerald-500 text-black text-[8px] font-black uppercase">+12.5%</Badge>
+               <Badge className="bg-brand-500 text-black text-[8px] font-black uppercase">+12.5%</Badge>
             </div>
             <div className="space-y-1">
                <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Attendance Velocity</span>
@@ -87,7 +87,7 @@ export default function BatchAnalyticsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-emerald-500/30 transition-all duration-500">
+         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                   <Target className="h-6 w-6 text-blue-500" />
@@ -100,7 +100,7 @@ export default function BatchAnalyticsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-emerald-500/30 transition-all duration-500">
+         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
                <div className="h-12 w-12 rounded-2xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
                   <Zap className="h-6 w-6 text-amber-500" />
@@ -121,7 +121,7 @@ export default function BatchAnalyticsPage() {
                   <h3 className="text-xl font-black uppercase italic tracking-tighter">Syllabus Synchronization</h3>
                   <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Live curriculum node progress tracking</p>
                </div>
-               <LineChart className="h-6 w-6 text-emerald-500/40" />
+               <LineChart className="h-6 w-6 text-brand-500/40" />
             </div>
 
             <div className="space-y-6">
@@ -134,7 +134,7 @@ export default function BatchAnalyticsPage() {
                   <div key={i} className="space-y-2">
                      <div className="flex justify-between items-end">
                         <span className="text-[9px] font-black uppercase tracking-widest text-white/80">{item.label}</span>
-                        <span className="text-[10px] font-black italic text-emerald-500">{item.value}%</span>
+                        <span className="text-[10px] font-black italic text-brand-500">{item.value}%</span>
                      </div>
                      <Progress value={item.value} className="h-1.5 bg-white/5" />
                   </div>
@@ -143,8 +143,8 @@ export default function BatchAnalyticsPage() {
          </Card>
 
          <Card className="bg-[#0a0a0a] border-white/5 rounded-[3rem] p-10 flex flex-col items-center justify-center text-center space-y-6 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-emerald-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="h-32 w-32 rounded-full border-8 border-emerald-500/10 border-t-emerald-500 flex items-center justify-center mb-4">
+            <div className="absolute inset-0 bg-brand-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="h-32 w-32 rounded-full border-8 border-brand-500/10 border-t-brand-500 flex items-center justify-center mb-4">
                <div className="text-3xl font-black italic">88%</div>
             </div>
             <div className="space-y-2 relative z-10">
@@ -153,7 +153,7 @@ export default function BatchAnalyticsPage() {
                   Aggregate success metric based on participation, assignment velocity, and doubt resolution.
                </p>
             </div>
-            <Button className="h-12 px-10 rounded-xl bg-white/[0.03] hover:bg-emerald-500 hover:text-black border border-white/10 text-[9px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl mt-4 relative z-10">
+            <Button className="h-12 px-10 rounded-xl bg-white/[0.03] hover:bg-brand-500 hover:text-black border border-white/10 text-[9px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl mt-4 relative z-10">
                Generate Technical Report <ArrowUpRight className="h-4 w-4" />
             </Button>
          </Card>

@@ -109,12 +109,12 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
-          <div className="flex items-center gap-3 text-emerald-500 mb-2">
+          <div className="flex items-center gap-3 text-brand-500 mb-2">
             <FileSpreadsheet className="h-5 w-5" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Mass Terminal</span>
           </div>
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            {isMCQ ? 'OMR Scanner' : 'Mass Score'} <span className="text-emerald-500">Uplink</span>
+            {isMCQ ? 'OMR Scanner' : 'Mass Score'} <span className="text-brand-500">Uplink</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {isMCQ 
@@ -126,7 +126,7 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
         <div className="p-8 pt-4 space-y-6">
           {!results ? (
             <div 
-              className="border-2 border-dashed border-white/10 hover:border-emerald-500/50 transition-colors rounded-3xl p-12 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
+              className="border-2 border-dashed border-white/10 hover:border-brand-500/50 transition-colors rounded-3xl p-12 flex flex-col items-center justify-center text-center cursor-pointer bg-white/[0.02]"
               onClick={() => fileInputRef.current?.click()}
             >
               <input 
@@ -140,7 +140,7 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
               
               {isUploading ? (
                 <>
-                  <Loader2 className="w-12 h-12 text-emerald-500 animate-spin mb-4" />
+                  <Loader2 className="w-12 h-12 text-brand-500 animate-spin mb-4" />
                   <h3 className="text-sm font-black uppercase tracking-widest">Processing Upload...</h3>
                   <p className="text-[10px] text-muted-foreground mt-2 uppercase">Please do not close this window.</p>
                 </>
@@ -156,10 +156,10 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
             <div className="space-y-4">
               <div className="p-6 rounded-3xl border border-white/5 bg-white/[0.02] flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-500" />
+                  <CheckCircle2 className="w-6 h-6 text-brand-500" />
                   <span className="text-xs font-black uppercase tracking-widest">Successfully Processed</span>
                 </div>
-                <span className="text-2xl font-black text-emerald-500">{results.processed}</span>
+                <span className="text-2xl font-black text-brand-500">{results.processed}</span>
               </div>
 
               {results.skipped > 0 && (

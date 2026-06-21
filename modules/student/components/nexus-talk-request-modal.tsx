@@ -78,7 +78,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className="w-full h-12 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 group flex items-center justify-center gap-3 transition-all text-[10px] italic">
+        <Button className="w-full h-12 px-6 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-[0.2em] shadow-xl shadow-brand-500/20 group flex items-center justify-center gap-3 transition-all text-[10px] italic">
            <MessageSquare className="h-4 w-4 shrink-0 group-hover:scale-110 transition-transform" />
            Initialize Talk Protocol
         </Button>
@@ -87,18 +87,18 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
         <div className="relative p-8">
            {/* HUD Background */}
            <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
-              <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-500 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2" />
+              <div className="absolute top-0 left-0 w-64 h-64 bg-brand-500 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2" />
            </div>
 
            <DialogHeader className="mb-8 items-center text-center">
-              <div className="h-16 w-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4">
-                 <Cpu className="h-8 w-8 text-emerald-500" />
+              <div className="h-16 w-16 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-4">
+                 <Cpu className="h-8 w-8 text-brand-500" />
               </div>
               <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter">
-                Communication <span className="text-emerald-500 text-3xl italic"> Uplink</span>
+                Communication <span className="text-brand-500 text-3xl italic"> Uplink</span>
               </DialogTitle>
               <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] mt-2 leading-relaxed">
-                Spend <span className="text-emerald-500">100 Intelligence XP</span> to establish a direct neural link with an institutional expert. 
+                Spend <span className="text-brand-500">100 Intelligence XP</span> to establish a direct neural link with an institutional expert. 
               </DialogDescription>
            </DialogHeader>
 
@@ -112,13 +112,13 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
                   className={cn(
                     "flex items-center gap-4 p-4 rounded-2xl border transition-all cursor-pointer group",
                     selectedTeacherId === teacher.id 
-                      ? "bg-emerald-500/10 border-emerald-500 shadow-xl shadow-emerald-500/5" 
+                      ? "bg-brand-500/10 border-brand-500 shadow-xl shadow-brand-500/5" 
                       : "bg-white/[0.03] border-white/5 hover:border-white/10"
                   )}
                 >
                   <Avatar className="h-12 w-12 rounded-xl border border-white/10">
                      <AvatarImage src={teacher.image} />
-                     <AvatarFallback className="bg-emerald-500/10 text-emerald-500 font-bold uppercase">
+                     <AvatarFallback className="bg-brand-500/10 text-brand-500 font-bold uppercase">
                         {teacher.fullName.charAt(0)}
                      </AvatarFallback>
                   </Avatar>
@@ -129,7 +129,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
                      </span>
                   </div>
                   {selectedTeacherId === teacher.id && (
-                    <div className="h-6 w-6 rounded-lg bg-emerald-500 flex items-center justify-center animate-in zoom-in">
+                    <div className="h-6 w-6 rounded-lg bg-brand-500 flex items-center justify-center animate-in zoom-in">
                        <CheckCircle2 className="h-4 w-4 text-black" />
                     </div>
                   )}
@@ -140,10 +140,10 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
            <div className="pt-8 flex flex-col gap-4">
               <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.02] border border-white/5">
                  <div className="flex items-center gap-3">
-                    <Zap className="h-4 w-4 text-emerald-500" />
+                    <Zap className="h-4 w-4 text-brand-500" />
                     <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Protocol Cost</span>
                  </div>
-                 <span className="text-xs font-black text-emerald-500">100 XP</span>
+                 <span className="text-xs font-black text-brand-500">100 XP</span>
               </div>
 
               <Button 
@@ -151,7 +151,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
                 disabled={!selectedTeacherId || isSending || isSuccess}
                 className={cn(
                   "w-full h-14 rounded-2xl font-black uppercase tracking-widest text-black transition-all",
-                  isSuccess ? "bg-emerald-500" : "bg-emerald-500 hover:bg-emerald-600"
+                  isSuccess ? "bg-brand-500" : "bg-brand-500 hover:bg-brand-600"
                 )}
               >
                 {isSending ? (

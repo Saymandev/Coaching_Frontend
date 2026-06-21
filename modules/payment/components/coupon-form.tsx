@@ -87,12 +87,12 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[700px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2.5rem]">
         <DialogHeader className="p-10 pb-4">
-          <div className="flex items-center gap-3 mb-2 text-emerald-500">
-             <Zap className="h-5 w-5 fill-emerald-500" />
+          <div className="flex items-center gap-3 mb-2 text-brand-500">
+             <Zap className="h-5 w-5 fill-brand-500" />
              <span className="text-[10px] font-black uppercase tracking-[0.4em]">Promotional Protocol Initializer</span>
           </div>
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
-            Initialize <span className="text-emerald-500">Campaign</span>
+            Initialize <span className="text-brand-500">Campaign</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-2">
             Define institutional discount markers with optional course or student-level specificity.
@@ -110,7 +110,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                     <FormItem>
                       <FormLabel>Campaign Token (Code)</FormLabel>
                       <FormControl>
-                        <Input placeholder="E.G. EID2026" className="uppercase font-black border-emerald-500/20" {...field} />
+                        <Input placeholder="E.G. EID2026" className="uppercase font-black border-brand-500/20" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -155,7 +155,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
 
               <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/5 space-y-6">
                 <div className="flex items-center gap-2 mb-2">
-                   <Target className="h-4 w-4 text-emerald-500" />
+                   <Target className="h-4 w-4 text-brand-500" />
                    <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Targeting Constraints (Optional)</span>
                 </div>
 
@@ -167,7 +167,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                       <FormLabel>Restrict to Course</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl group hover:border-emerald-500/30">
+                          <SelectTrigger className="bg-white/5 border-white/10 rounded-xl group hover:border-brand-500/30">
                             <SelectValue placeholder="Global (No restriction)" />
                           </SelectTrigger>
                         </FormControl>
@@ -213,7 +213,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                               variant="outline"
                               role="combobox"
                               className={cn(
-                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-10 focus:border-emerald-500/50 font-normal",
+                                "w-full justify-between bg-white/5 border-white/10 rounded-xl h-10 focus:border-brand-500/50 font-normal",
                                 !field.value && "text-muted-foreground"
                               )}
                             >
@@ -244,7 +244,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                                 }}
                                 className={cn(
                                   "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3 italic opacity-60",
-                                  !field.value && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                  !field.value && "bg-brand-500/10 text-brand-500 font-bold"
                                 )}
                               >
                                 Public Campaign (All Students)
@@ -259,7 +259,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                                   }}
                                   className={cn(
                                     "relative flex cursor-pointer select-none items-center rounded-lg px-3 py-2.5 text-xs outline-none hover:bg-white/10 transition-colors gap-3",
-                                    field.value === student._id && "bg-emerald-500/10 text-emerald-500 font-bold"
+                                    field.value === student._id && "bg-brand-500/10 text-brand-500 font-bold"
                                   )}
                                 >
                                   <div className="flex-1 overflow-hidden">
@@ -315,7 +315,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                 <Button 
                   type="submit" 
                   disabled={isLoading}
-                  className="h-14 px-10 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-[11px] font-black uppercase tracking-[0.4em] transition-all shadow-2xl shadow-emerald-500/20"
+                  className="h-14 px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.4em] transition-all shadow-2xl shadow-brand-500/20"
                 >
                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Synchronize Campaign'}
                 </Button>

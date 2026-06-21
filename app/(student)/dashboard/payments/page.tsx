@@ -53,12 +53,12 @@ export default function StudentPaymentsPage() {
       {/* Header HUD */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-10">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-500">
+          <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Financial Ledger: Student Access</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Billing <br/> <span className="text-emerald-500 not-italic">& Archives</span>
+            Billing <br/> <span className="text-brand-500 not-italic">& Archives</span>
           </h1>
           <p className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest max-w-md mt-2">
              Verify your institutional contributions and download official tax receipts for your academic archives.
@@ -66,7 +66,7 @@ export default function StudentPaymentsPage() {
         </div>
 
         <div className="px-6 py-4 rounded-3xl bg-white/5 border border-white/10 flex items-center gap-4">
-           <Receipt className="h-6 w-6 text-emerald-500" />
+           <Receipt className="h-6 w-6 text-brand-500" />
            <div className="flex flex-col">
               <span className="text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1">Active Ledger</span>
               <span className="text-xl font-black text-white italic">SYNCHRONIZED</span>
@@ -89,24 +89,24 @@ export default function StudentPaymentsPage() {
                         ) : payments?.map((payment: any) => {
                const hasBalance = payment.enrollment?.balanceAmount > 0;
                return (
-               <Card key={payment._id} className="p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-emerald-500/20 transition-all flex flex-col md:flex-row justify-between items-center gap-6 group relative overflow-hidden">
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500 scale-y-0 group-hover:scale-y-100 transition-transform origin-top" />
+               <Card key={payment._id} className="p-8 rounded-[2rem] bg-white/[0.02] border border-white/5 hover:border-brand-500/20 transition-all flex flex-col md:flex-row justify-between items-center gap-6 group relative overflow-hidden">
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-500 scale-y-0 group-hover:scale-y-100 transition-transform origin-top" />
                   
                   <div className="flex items-center gap-6 w-full md:w-auto">
                      <div className="h-16 w-16 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10">
-                        <CreditCard className="h-8 w-8 text-emerald-500" />
+                        <CreditCard className="h-8 w-8 text-brand-500" />
                      </div>
                      <div className="space-y-1">
                         <div className="flex items-center gap-3">
                            <h4 className="text-xl font-black italic tracking-tighter text-white">{payment.invoiceId}</h4>
-                           <Badge className={payment.status === 'completed' ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"}>
+                           <Badge className={payment.status === 'completed' ? "bg-brand-500/10 text-brand-500" : "bg-amber-500/10 text-amber-500"}>
                               {payment.status.toUpperCase()}
                            </Badge>
                         </div>
                         <p className="text-[10px] font-bold uppercase text-muted-foreground tracking-widest flex items-center gap-2">
                            <Clock className="h-3 w-3" /> {new Date(payment.createdAt).toLocaleDateString()} • {payment.method.toUpperCase()}
                         </p>
-                        <p className="text-[9px] font-bold uppercase text-emerald-500/60 tracking-wider">
+                        <p className="text-[9px] font-bold uppercase text-brand-500/60 tracking-wider">
                            Target: {payment.item?.title || payment.item?.name || 'Academic Unit'}
                         </p>
                      </div>
@@ -115,7 +115,7 @@ export default function StudentPaymentsPage() {
                   <div className="flex items-center gap-8 w-full md:w-auto justify-between md:justify-end">
                      <div className="text-right flex flex-col items-end">
                         <span className="text-[10px] font-black uppercase text-muted-foreground/60 tracking-widest block mb-1">Amount Settled</span>
-                        <h3 className="text-3xl font-black italic tracking-tighter text-emerald-400">৳{payment.finalAmount.toLocaleString()}</h3>
+                        <h3 className="text-3xl font-black italic tracking-tighter text-brand-400">৳{payment.finalAmount.toLocaleString()}</h3>
                         {hasBalance && (
                            <Badge variant="outline" className="mt-2 border-amber-500/20 text-amber-500 text-[8px] font-black uppercase tracking-widest">
                               Remaining: ৳{payment.enrollment.balanceAmount.toLocaleString()}
@@ -162,7 +162,7 @@ export default function StudentPaymentsPage() {
                                  console.error('Invoice Download Failure:', error);
                               }
                            }}
-                           className="h-14 px-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-emerald-500 hover:text-black transition-all group/btn"
+                           className="h-14 px-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-brand-500 hover:text-black transition-all group/btn"
                         >
                            <Download className="mr-2 h-4 w-4 group-hover/btn:animate-bounce" />
                            <span className="text-[10px] font-black uppercase tracking-widest">Archive Receipt</span>
@@ -185,7 +185,7 @@ export default function StudentPaymentsPage() {
       </div>
 
       {/* Info Card */}
-      <div className="p-10 rounded-[3rem] bg-emerald-500 text-black shadow-2xl flex flex-col md:flex-row justify-between items-center relative overflow-hidden group">
+      <div className="p-10 rounded-[3rem] bg-brand-500 text-black shadow-2xl flex flex-col md:flex-row justify-between items-center relative overflow-hidden group">
          <div className="absolute top-0 right-0 p-32 bg-white/10 rounded-full -m-16 group-hover:scale-110 transition-transform blur-2xl pointer-events-none" />
          
          <div className="space-y-4 relative z-10 max-w-xl">

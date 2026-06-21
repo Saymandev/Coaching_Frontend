@@ -41,11 +41,11 @@ export default function AdminLayout({
     return (
       <div className="h-screen w-screen bg-black flex flex-col items-center justify-center gap-6">
         <div className="relative">
-          <div className="h-20 w-20 rounded-full border-2 border-emerald-500/20 border-t-emerald-500 animate-spin" />
-          <ShieldCheck className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-emerald-500" />
+          <div className="h-20 w-20 rounded-full border-2 border-brand-500/20 border-t-brand-500 animate-spin" />
+          <ShieldCheck className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-brand-500" />
         </div>
         <div className="text-center space-y-2">
-           <h2 className="text-sm font-black uppercase tracking-[0.5em] text-emerald-500">Recalibrating Identity</h2>
+           <h2 className="text-sm font-black uppercase tracking-[0.5em] text-brand-500">Recalibrating Identity</h2>
            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40 animate-pulse">Synchronizing with Institutional Matrix...</p>
         </div>
       </div>
@@ -60,7 +60,7 @@ export default function AdminLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
-        <div className="min-h-screen bg-black text-white selection:bg-emerald-500/30">
+        <div className="min-h-screen bg-black text-white selection:bg-brand-500/30">
           <Sidebar />
           
           {/* Mobile Overlay for Sidebar */}

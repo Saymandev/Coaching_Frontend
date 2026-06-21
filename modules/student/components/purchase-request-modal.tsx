@@ -150,7 +150,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
       <DialogContent className="sm:max-w-[500px] border-white/5 bg-[#0a0a0a] shadow-2xl p-0 overflow-hidden gap-0 rounded-[2.5rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            Initialize <span className="text-emerald-500">Uplink</span>
+            Initialize <span className="text-brand-500">Uplink</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             Commit to tactical unit: {batch.course?.title}
@@ -169,8 +169,8 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                 </div>
                 {discountInfo && (
                    <div className="text-right space-y-1">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500/60 block">Net Settlement</span>
-                      <span className="text-3xl font-black italic text-emerald-400 tracking-tighter leading-none animate-in zoom-in-50 duration-300">
+                      <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/60 block">Net Settlement</span>
+                      <span className="text-3xl font-black italic text-brand-400 tracking-tighter leading-none animate-in zoom-in-50 duration-300">
                          ৳ {finalPrice.toLocaleString()}
                       </span>
                    </div>
@@ -185,7 +185,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                         placeholder="ENTER CODE..." 
                         value={couponCode}
                         onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                        className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-emerald-500/50"
+                        className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-brand-500/50"
                       />
                       <Button 
                         variant="secondary"
@@ -206,7 +206,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                 <div className="space-y-2">
                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Transfer Channel</Label>
                    <Select onValueChange={setPaymentMethod} value={paymentMethod}>
-                      <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-bold uppercase focus:border-emerald-500/50">
+                      <SelectTrigger className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-bold uppercase focus:border-brand-500/50">
                          <SelectValue placeholder="METHOD..." />
                       </SelectTrigger>
                       <SelectContent className="bg-[#0f0f0f] border-white/10">
@@ -222,7 +222,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                      placeholder="TRX-XXXX..." 
                      value={transactionId}
                      onChange={(e) => setTransactionId(e.target.value)}
-                     className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-emerald-500/50"
+                     className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-brand-500/50"
                    />
                 </div>
              </div>
@@ -233,7 +233,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                   placeholder="017XXXXXXXX" 
                   value={senderNumber}
                   onChange={(e) => setSenderNumber(e.target.value)}
-                  className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-emerald-500/50"
+                  className="bg-white/5 border-white/10 rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-brand-500/50"
                 />
              </div>
 
@@ -248,7 +248,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
           <Button 
             onClick={handleSubmit}
             disabled={requestMutation.isPending}
-            className="w-full h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black text-xs font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-emerald-500/20"
+            className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-xs font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
           >
              {requestMutation.isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : (
                 <span className="flex items-center gap-2">

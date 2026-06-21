@@ -36,8 +36,8 @@ export default function InvoicePrintPage() {
   const isPending = invoice.status === 'pending' || invoice.status === 'PENDING';
 
   const StatusIcon = isCompleted ? CheckCircle2 : isPending ? Clock : XCircle;
-  const statusColor = isCompleted ? 'text-emerald-500' : isPending ? 'text-amber-500' : 'text-red-500';
-  const statusBg = isCompleted ? 'bg-emerald-500/10 border-emerald-500/20' : isPending ? 'bg-amber-500/10 border-amber-500/20' : 'bg-red-500/10 border-red-500/20';
+  const statusColor = isCompleted ? 'text-brand-500' : isPending ? 'text-amber-500' : 'text-red-500';
+  const statusBg = isCompleted ? 'bg-brand-500/10 border-brand-500/20' : isPending ? 'bg-amber-500/10 border-amber-500/20' : 'bg-red-500/10 border-red-500/20';
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -240,7 +240,7 @@ export default function InvoicePrintPage() {
               <span className="text-[10px] font-black uppercase tracking-widest text-black/40 border-b border-black/10 pb-2 block">Payment Details</span>
               <div className="grid grid-cols-2 gap-3 text-xs font-bold uppercase tracking-widest text-black/60">
                 <div>Status:</div>
-                <div className={cn("font-black", isCompleted ? "text-emerald-600" : "text-amber-600")}>{invoice.status}</div>
+                <div className={cn("font-black", isCompleted ? "text-brand-600" : "text-amber-600")}>{invoice.status}</div>
                 <div>Method:</div>
                 <div className="text-black">{invoice.method || 'CASH'}</div>
                 {invoice.transactionId && (<><div>Transaction:</div><div className="text-black">{invoice.transactionId}</div></>)}

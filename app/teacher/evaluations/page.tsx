@@ -109,12 +109,12 @@ export default function GlobalEvaluationsPage() {
             </div>
          </Card>
 
-         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-emerald-500/30 transition-all duration-500">
+         <Card className="bg-[#0a0a0a] border-white/5 rounded-[2rem] p-8 space-y-4 group hover:border-brand-500/30 transition-all duration-500">
             <div className="flex items-center justify-between">
-               <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                  <ClipboardList className="h-6 w-6 text-emerald-500" />
+               <div className="h-12 w-12 rounded-2xl bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
+                  <ClipboardList className="h-6 w-6 text-brand-500" />
                </div>
-               <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[8px] font-black">TASKS</Badge>
+               <Badge className="bg-brand-500/10 text-brand-500 border-none text-[8px] font-black">TASKS</Badge>
             </div>
             <div className="space-y-1">
                <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Curriculum Tasks</span>
@@ -141,7 +141,7 @@ export default function GlobalEvaluationsPage() {
           <TabsTrigger value="exams" className="rounded-xl data-[state=active]:bg-blue-500 data-[state=active]:text-black text-[10px] font-black uppercase tracking-widest gap-2">
             <GraduationCap className="h-4 w-4" /> Examinations
           </TabsTrigger>
-          <TabsTrigger value="assignments" className="rounded-xl data-[state=active]:bg-emerald-500 data-[state=active]:text-black text-[10px] font-black uppercase tracking-widest gap-2">
+          <TabsTrigger value="assignments" className="rounded-xl data-[state=active]:bg-brand-500 data-[state=active]:text-black text-[10px] font-black uppercase tracking-widest gap-2">
             <ClipboardList className="h-4 w-4" /> Assignments
           </TabsTrigger>
         </TabsList>

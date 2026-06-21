@@ -233,8 +233,8 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                             {/* Linked Personnel Matrix */}
                             <div className="space-y-3">
                                <div className="flex items-center gap-2 px-1">
-                                  <Users className="h-3 w-3 text-emerald-500" />
-                                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-emerald-500/60">Linked Personnel</span>
+                                  <Users className="h-3 w-3 text-brand-500" />
+                                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-brand-500/60">Linked Personnel</span>
                                </div>
                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3">
                                  {field.value?.length === 0 ? (

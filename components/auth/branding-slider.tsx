@@ -68,7 +68,7 @@ export const BrandingSlider = () => {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.3 }}
-              className="text-lg md:text-2xl font-black uppercase tracking-widest text-emerald-500 drop-shadow-md"
+              className="text-lg md:text-2xl font-black uppercase tracking-widest text-brand-500 drop-shadow-md"
             >
               {slides[current].title}
             </motion.h3>
@@ -89,7 +89,7 @@ export const BrandingSlider = () => {
           <div 
             key={i} 
             className={`h-1 transition-all duration-500 rounded-full ${
-              i === current ? 'w-8 bg-emerald-500' : 'w-2 bg-white/20'
+              i === current ? 'w-8 bg-brand-500' : 'w-2 bg-white/20'
             }`}
           />
         ))}

@@ -46,8 +46,8 @@ export function RevenueChart({ data, isLoading }: RevenueChartProps) {
     <Card className="bg-white/[0.02] border-white/5 p-4 sm:p-6 rounded-2xl">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-            <TrendingUp className="h-4 w-4 text-emerald-500" />
+          <div className="h-8 w-8 rounded-full bg-brand-500/10 flex items-center justify-center border border-brand-500/20">
+            <TrendingUp className="h-4 w-4 text-brand-500" />
           </div>
           <div>
             <h3 className="text-sm font-black uppercase tracking-widest text-white">Revenue Trajectory</h3>

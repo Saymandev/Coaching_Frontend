@@ -116,7 +116,7 @@ export default function AcademicMatrixPage() {
                            <div className="flex items-center gap-5">
                               <div className={cn(
                                 "h-14 w-14 rounded-2xl flex items-center justify-center border",
-                                result.isPassed ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-red-500/10 border-red-500/20 text-red-500"
+                                result.isPassed ? "bg-brand-500/10 border-brand-500/20 text-brand-500" : "bg-red-500/10 border-red-500/20 text-red-500"
                               )}>
                                  <BarChart3 className="h-7 w-7" />
                               </div>
@@ -149,7 +149,7 @@ export default function AcademicMatrixPage() {
                               <div className="min-w-[100px] flex justify-end">
                                  <Badge className={cn(
                                     "text-[10px] font-black uppercase px-4 py-1 rounded-lg border-none",
-                                    result.isPassed ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500"
+                                    result.isPassed ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"
                                  )}>
                                     {result.isPassed ? 'CLEARED' : 'NEEDS REHEARSAL'}
                                  </Badge>
@@ -211,7 +211,7 @@ export default function AcademicMatrixPage() {
                        <div className="flex items-center gap-4">
                           <span className="text-4xl font-black italic tracking-tighter">{summary.metrics.performance.mastery}%</span>
                           <div className="flex flex-col">
-                             <div className="flex items-center gap-1 text-emerald-900 font-black text-[10px]">
+                             <div className="flex items-center gap-1 text-brand-900 font-black text-[10px]">
                                 <TrendingUp className="h-3 w-3" />
                                 {summary.metrics.performance.velocity}
                              </div>
