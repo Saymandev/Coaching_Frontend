@@ -42,6 +42,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
 import { 
   BarChart, 
   Bar, 
@@ -62,6 +63,9 @@ export default function ReportsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
   const [reportType, setReportType] = useState<'academic' | 'financial'>('academic');
+  
+  const [page, setPage] = useState(1);
+  const limit = 15;
 
   // Audit Suite State
   const [isExpenseModalOpen, setIsExpenseModalOpen] = useState(false);
@@ -347,7 +351,7 @@ export default function ReportsPage() {
                            <span className="text-[10px] font-black uppercase tracking-widest opacity-10">No Operational Data Detected in Ledger</span>
                          </td>
                        </tr>
-                     ) : globalLedger.map((tx: any, i: number) => (
+                     ) : globalLedger.slice((page - 1) * limit, page * limit).map((tx: any, i: number) => (
                        <tr key={i} className="hover:bg-muted/50 transition-all group">
                           <td className="py-5 px-6">
                              <div className="flex gap-3 items-center">
@@ -400,10 +404,21 @@ export default function ReportsPage() {
                           </td>
                        </tr>
                      ))}
-                  </tbody>
-               </table>
-            </div>
-         </div>
+                   </tbody>
+                </table>
+             </div>
+             {globalLedger && globalLedger.length > limit && (
+               <div className="pt-4 border-t border-border/50">
+                 <MatrixPagination 
+                   page={page}
+                   totalPages={Math.ceil(globalLedger.length / limit)}
+                   total={globalLedger.length}
+                   onPageChange={setPage}
+                   label="Transactions"
+                 />
+               </div>
+             )}
+          </div>
 
          <div className="space-y-6">
             <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between min-h-[300px] relative overflow-hidden group shadow-2xl">

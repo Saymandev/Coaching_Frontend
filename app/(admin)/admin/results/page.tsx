@@ -469,7 +469,7 @@ export default function ResultsPage() {
             <Button
               onClick={handlePrintNoticeBoard}
               disabled={isPrintingNoticeBoard}
-              className="h-12 px-6 rounded-2xl bg-muted/50 border border-border hover:bg-muted font-black uppercase text-[10px] tracking-widest flex items-center gap-2"
+              className="h-12 px-6 rounded-2xl bg-muted/50 text-foreground border border-border hover:bg-muted font-black uppercase text-[10px] tracking-widest flex items-center gap-2"
             >
               {isPrintingNoticeBoard ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
