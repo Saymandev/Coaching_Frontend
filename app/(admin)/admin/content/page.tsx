@@ -186,7 +186,7 @@ export default function ContentPage() {
                       resources.map((res: any) => (
                         <div key={res._id} className="p-6 rounded-[2rem] bg-white/[0.03] border border-border hover:border-brand-500/30 transition-all group relative overflow-hidden">
                            <div className="flex justify-between items-start mb-4 relative z-10">
-                              <div className="h-12 w-12 rounded-2xl bg-black/40 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-black transition-all">
+                              <div className="h-12 w-12 rounded-2xl bg-background/40 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-black transition-all">
                                  {getIcon(res.type)}
                               </div>
                               <div className="flex gap-2">
@@ -236,7 +236,7 @@ export default function ContentPage() {
                  <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between h-[350px] relative overflow-hidden group shadow-2xl shadow-brand-500/20">
                     <div className="absolute top-0 right-0 p-32 bg-muted rounded-full blur-2xl group-hover:scale-110 transition-transform" />
                     <div className="space-y-4 relative z-10">
-                       <div className="h-12 w-12 rounded-2xl bg-black/20 flex items-center justify-center">
+                       <div className="h-12 w-12 rounded-2xl bg-background/20 flex items-center justify-center">
                           <Zap className="h-6 w-6" />
                        </div>
                        <h3 className="text-2xl font-black uppercase italic tracking-tighter leading-tight">Curriculum <br/> Synchronization</h3>

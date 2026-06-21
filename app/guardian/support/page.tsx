@@ -126,7 +126,7 @@ export default function SupportLinkPage() {
                           window.open(`https://wa.me/${contactInfo.whatsapp.replace(/\D/g, '')}`, '_blank');
                        }
                     }}
-                    className="w-full h-14 rounded-2xl bg-black text-amber-500 font-black uppercase tracking-widest hover:bg-black/90 transition-all flex items-center justify-center gap-2"
+                    className="w-full h-14 rounded-2xl bg-background text-amber-500 font-black uppercase tracking-widest hover:bg-background/90 transition-all flex items-center justify-center gap-2"
                   >
                      Open Live Link <ExternalLink className="h-4 w-4" />
                   </Button>

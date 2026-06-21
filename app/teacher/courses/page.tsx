@@ -101,7 +101,7 @@ export default function TeacherCoursesPage() {
                      <div className="h-10 w-10 rounded-full bg-blue-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
                         <Play className="h-5 w-5 text-black fill-current" />
                      </div>
-                     <Badge className="bg-black/60 backdrop-blur-md text-[8px] font-black uppercase border-border">Mentor Review Mode</Badge>
+                     <Badge className="bg-background/60 backdrop-blur-md text-[8px] font-black uppercase border-border">Mentor Review Mode</Badge>
                   </div>
                </div>
 

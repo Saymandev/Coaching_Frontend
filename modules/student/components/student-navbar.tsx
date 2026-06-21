@@ -41,7 +41,7 @@ export const StudentNavbar = () => {
   const { toggleSidebar } = useUIStore();
 
   return (
-    <header className="sticky top-0 z-40 w-full h-20 bg-black/50 backdrop-blur-xl border-b border-border/50 px-4 md:px-8">
+    <header className="sticky top-0 z-40 w-full h-20 bg-background/50 backdrop-blur-xl border-b border-border/50 px-4 md:px-8">
       <div className="flex h-full items-center justify-between gap-4 md:gap-8">
         
         {/* Left: Mobile Toggle & Search */}

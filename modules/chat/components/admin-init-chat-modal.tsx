@@ -61,7 +61,7 @@ export function AdminInitChatModal({ onSelectUser }: AdminInitChatModalProps) {
           Initialize Override Link
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-black border-border max-w-md rounded-[2rem] overflow-hidden">
+      <DialogContent className="bg-background border-border max-w-md rounded-[2rem] overflow-hidden">
         <div className="absolute inset-0 pointer-events-none opacity-20">
            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,#10b98120,transparent_50%)]" />
         </div>

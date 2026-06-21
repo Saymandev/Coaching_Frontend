@@ -157,7 +157,7 @@ export default function TeacherResourcesPage() {
                            <MoreVertical className="h-4 w-4 text-muted-foreground" />
                         </Button>
                      </DropdownMenuTrigger>
-                     <DropdownMenuContent className="bg-black border-border rounded-xl w-48">
+                     <DropdownMenuContent className="bg-background border-border rounded-xl w-48">
                         <DropdownMenuItem className="p-3 text-[10px] font-black uppercase tracking-widest focus:bg-muted/50 cursor-pointer">
                            Deploy to Batch
                         </DropdownMenuItem>

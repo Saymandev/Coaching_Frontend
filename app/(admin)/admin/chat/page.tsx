@@ -25,7 +25,7 @@ export default function ChatPage() {
     (selectedId ? { id: selectedId, name: 'Active Terminal', type: 'DIRECT', unreadCount: 0 } as const : undefined);
 
   return (
-    <div className="h-[calc(100vh-160px)] flex rounded-[2.5rem] overflow-hidden border border-border/50 bg-black/20 backdrop-blur-3xl shadow-2xl">
+    <div className="h-[calc(100vh-160px)] flex rounded-[2.5rem] overflow-hidden border border-border/50 bg-background/20 backdrop-blur-3xl shadow-2xl">
       {/* Sidebar Sector */}
       <div className={cn(
         "md:flex w-full md:w-80 border-r border-border/50",

@@ -104,7 +104,7 @@ export const MatrixFilter = ({
                         >
                           <option value="">All</option>
                           {field.options?.map((opt) => (
-                            <option key={opt.value} value={opt.value} className="bg-black">
+                            <option key={opt.value} value={opt.value} className="bg-background">
                               {opt.label}
                             </option>
                           ))}

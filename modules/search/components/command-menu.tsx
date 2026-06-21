@@ -114,7 +114,7 @@ export function CommandMenu() {
                           onClick={() => navigate(`/admin/students`)}
                           className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-muted/50 transition-all text-left group border border-transparent hover:border-border/50"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-border/50 text-brand-500">
+                          <div className="h-10 w-10 rounded-xl bg-background/40 flex items-center justify-center border border-border/50 text-brand-500">
                              <User className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
@@ -137,7 +137,7 @@ export function CommandMenu() {
                           onClick={() => navigate(`/admin/teachers`)}
                           className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-muted/50 transition-all text-left group border border-transparent hover:border-border/50"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-border/50 text-blue-500">
+                          <div className="h-10 w-10 rounded-xl bg-background/40 flex items-center justify-center border border-border/50 text-blue-500">
                              <ShieldCheck className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
@@ -160,7 +160,7 @@ export function CommandMenu() {
                           onClick={() => navigate(`/admin/courses`)}
                           className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-muted/50 transition-all text-left group border border-transparent hover:border-border/50"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-border/50 text-amber-500">
+                          <div className="h-10 w-10 rounded-xl bg-background/40 flex items-center justify-center border border-border/50 text-amber-500">
                              <BookOpen className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
@@ -183,7 +183,7 @@ export function CommandMenu() {
                           onClick={() => navigate(`/admin/batches`)}
                           className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-muted/50 transition-all text-left group border border-transparent hover:border-border/50"
                         >
-                          <div className="h-10 w-10 rounded-xl bg-black/40 flex items-center justify-center border border-border/50 text-purple-500">
+                          <div className="h-10 w-10 rounded-xl bg-background/40 flex items-center justify-center border border-border/50 text-purple-500">
                              <Layers className="h-4 w-4" />
                           </div>
                           <div className="flex-1">

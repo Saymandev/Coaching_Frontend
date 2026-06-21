@@ -55,7 +55,7 @@ export default function AchievementsPage() {
                      </span>
                   </div>
                </div>
-               <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-black border border-brand-500/30 px-6 py-2 rounded-full flex items-center gap-3 shadow-2xl ring-1 ring-brand-500/20">
+               <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-background border border-brand-500/30 px-6 py-2 rounded-full flex items-center gap-3 shadow-2xl ring-1 ring-brand-500/20">
                   <Crown className="h-4 w-4 text-brand-400" />
                   <span className="text-[11px] font-black uppercase tracking-[0.3em] text-brand-400">{syndicate?.tier || 'Novice'}</span>
                </div>

@@ -54,7 +54,7 @@ export const ResultTable = ({
   }
 
   return (
-    <div className="rounded-[2rem] border border-border/50 bg-black/40 backdrop-blur-xl overflow-hidden animate-in fade-in duration-500">
+    <div className="rounded-[2rem] border border-border/50 bg-background/40 backdrop-blur-xl overflow-hidden animate-in fade-in duration-500">
       <Table>
         <TableHeader>
           <TableRow className="border-border/50 hover:bg-transparent px-6">

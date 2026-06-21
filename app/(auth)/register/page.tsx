@@ -154,7 +154,7 @@ export default function RegisterPage() {
                         <SelectValue placeholder="Select sector..." />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="bg-black border-border">
+                    <SelectContent className="bg-background border-border">
                       <SelectItem value="student">STATION: STUDENT</SelectItem>
                       <SelectItem value="guardian">STATION: GUARDIAN</SelectItem>
                     </SelectContent>
@@ -178,7 +178,7 @@ export default function RegisterPage() {
                             <SelectValue placeholder="Mode..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           <SelectItem value="online">MODE: ONLINE</SelectItem>
                           <SelectItem value="offline">MODE: OFFLINE</SelectItem>
                         </SelectContent>

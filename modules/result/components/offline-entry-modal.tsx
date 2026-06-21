@@ -100,7 +100,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[600px] bg-black border-border p-0 overflow-hidden rounded-[2rem]">
+      <DialogContent className="sm:max-w-[600px] bg-background border-border p-0 overflow-hidden rounded-[2rem]">
         <div className="absolute top-0 right-0 p-40 -m-20 bg-brand-500/[0.03] blur-[100px] rounded-full pointer-events-none" />
         
         <div className="p-8 pb-6">
@@ -143,7 +143,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                          <div className="flex items-center gap-4">
                            <Avatar className="h-10 w-10 border border-border">
                               <AvatarImage src={student.user?.avatarUrl} />
-                              <AvatarFallback className="bg-black text-[10px]">{student.user?.fullName?.[0]}</AvatarFallback>
+                              <AvatarFallback className="bg-background text-[10px]">{student.user?.fullName?.[0]}</AvatarFallback>
                            </Avatar>
                            <div>
                              <p className="text-xs font-black uppercase tracking-wider">{student.user?.fullName}</p>
@@ -164,7 +164,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                    <div className="flex items-center gap-4">
                      <Avatar className="h-12 w-12 border border-border">
                         <AvatarImage src={students.find((s:any) => s._id === selectedStudent)?.user?.avatarUrl} />
-                        <AvatarFallback className="bg-black text-[10px]">{students.find((s:any) => s._id === selectedStudent)?.user?.fullName?.[0]}</AvatarFallback>
+                        <AvatarFallback className="bg-background text-[10px]">{students.find((s:any) => s._id === selectedStudent)?.user?.fullName?.[0]}</AvatarFallback>
                      </Avatar>
                      <div>
                        <p className="text-xs font-black uppercase tracking-wider">{students.find((s:any) => s._id === selectedStudent)?.user?.fullName}</p>

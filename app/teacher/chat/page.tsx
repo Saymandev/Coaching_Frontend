@@ -15,7 +15,7 @@ export default function TeacherChatPage() {
   const selectedConversation = conversations.find(c => c.id === selectedConversationId);
 
   return (
-    <div className="h-[calc(100vh-160px)] flex bg-black border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl relative">
+    <div className="h-[calc(100vh-160px)] flex bg-background border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl relative">
       {/* Background Ambience */}
       <div className="absolute inset-0 pointer-events-none opacity-20">
          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />

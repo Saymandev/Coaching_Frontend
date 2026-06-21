@@ -130,7 +130,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                               <SelectValue placeholder="Type" />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-black border-border">
+                          <SelectContent className="bg-background border-border">
                             <SelectItem value="percentage">PERCENT (%)</SelectItem>
                             <SelectItem value="fixed">FIXED (৳)</SelectItem>
                           </SelectContent>
@@ -171,7 +171,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                             <SelectValue placeholder="Global (No restriction)" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border max-h-60">
+                        <SelectContent className="bg-background border-border max-h-60">
                            <SelectItem value="all">Global (Apply to all)</SelectItem>
                            {courses?.map((c: any) => <SelectItem key={c._id} value={c._id}>{c.title}</SelectItem>)}
                         </SelectContent>
@@ -192,7 +192,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                             <SelectValue placeholder="Global (No restriction)" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border max-h-60">
+                        <SelectContent className="bg-background border-border max-h-60">
                            {batches?.map((b: any) => <SelectItem key={b._id} value={b._id}>{b.name}</SelectItem>)}
                         </SelectContent>
                       </Select>

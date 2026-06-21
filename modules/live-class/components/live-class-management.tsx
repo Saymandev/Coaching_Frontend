@@ -71,7 +71,7 @@ export function LiveClassManagement({
             placeholder="Search sessions or cohorts..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-9 h-11 bg-black rounded-xl border-border focus-visible:border-brand-500/50"
+            className="pl-9 h-11 bg-background rounded-xl border-border focus-visible:border-brand-500/50"
           />
         </div>
       </div>

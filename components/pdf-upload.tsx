@@ -84,7 +84,7 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500 block">PDF Linked Successfully</span>
                 <span className="text-[8px] font-bold text-muted-foreground break-all px-4 max-w-xs block truncate mt-1">{value}</span>
              </div>
-             <div className="absolute inset-0 bg-black/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-3">
+             <div className="absolute inset-0 bg-background/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-3">
                <div className="h-12 w-12 rounded-full bg-red-500 flex items-center justify-center shadow-2xl shadow-red-500/40 cursor-pointer" onClick={(e) => { e.stopPropagation(); onChange(''); }}>
                   <Trash2 className="h-5 w-5 text-black" />
                </div>

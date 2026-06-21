@@ -343,7 +343,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                 key={i} 
                 className={cn(
                   "px-1.5 py-0.5 rounded-md font-black italic",
-                  isMe ? "bg-black/20 text-black" : "bg-brand-500/10 text-brand-500"
+                  isMe ? "bg-background/20 text-black" : "bg-brand-500/10 text-brand-500"
                 )}
               >
                 {part}
@@ -364,7 +364,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       </div>
 
       {/* Channel Header */}
-      <div className="h-16 md:h-20 border-b border-border/50 flex items-center justify-between px-4 md:px-8 bg-black/40 backdrop-blur-3xl z-10 shrink-0">
+      <div className="h-16 md:h-20 border-b border-border/50 flex items-center justify-between px-4 md:px-8 bg-background/40 backdrop-blur-3xl z-10 shrink-0">
         <div className="flex items-center gap-3 md:gap-4 min-w-0">
           {onBack && (
             <Button 
@@ -451,7 +451,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                       {msg.sender?.fullName}
                     </DropdownMenuTrigger>
                     {((isAdminOrTeacher) || (user?.role === 'student' && conversation.type === 'DIRECT')) && !isMe && (
-                      <DropdownMenuContent className="bg-black border-border rounded-2xl">
+                      <DropdownMenuContent className="bg-background border-border rounded-2xl">
                         {/* Security Protocol: Teachers only see modulation options for Students */}
                         {(user?.role === 'admin' || (user?.role === 'teacher' && msg.sender?.role === 'student')) ? (
                           <DropdownMenuItem 
@@ -510,7 +510,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                    </div>
                  ) : msg.type === 'voice' ? (
                     <div className="flex items-center gap-4 py-2 min-w-[200px]">
-                       <div className="h-10 w-10 rounded-full bg-black/20 flex items-center justify-center border border-border shrink-0">
+                       <div className="h-10 w-10 rounded-full bg-background/20 flex items-center justify-center border border-border shrink-0">
                           <Mic className={cn("h-4 w-4", isMe ? "text-black" : "text-brand-500")} />
                        </div>
                        <audio 
@@ -521,7 +521,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                     </div>
                  ) : (
                     <div 
-                      className="flex items-center gap-3 p-3 bg-black/40 rounded-xl border border-border/50 hover:border-brand-500/30 transition-all cursor-pointer group/file"
+                      className="flex items-center gap-3 p-3 bg-background/40 rounded-xl border border-border/50 hover:border-brand-500/30 transition-all cursor-pointer group/file"
                       onClick={() => window.open(msg.fileUrl, '_blank')}
                     >
                       <div className="h-10 w-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
@@ -542,7 +542,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                    "absolute -bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity",
                    isMe ? "right-2" : "left-2"
                  )}>
-                    <div className="bg-black border border-border rounded-full px-2 py-0.5 flex items-center gap-1">
+                    <div className="bg-background border border-border rounded-full px-2 py-0.5 flex items-center gap-1">
                        <Zap className="h-3 w-3 text-brand-500" />
                     </div>
                  </div>
@@ -572,7 +572,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         {mentionSearch !== null && filteredParticipants.length > 0 && (
           <div 
             ref={mentionDropdownRef}
-            className="absolute bottom-full left-8 mb-4 w-64 bg-black border border-border backdrop-blur-3xl rounded-[1.5rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50 overflow-hidden"
+            className="absolute bottom-full left-8 mb-4 w-64 bg-background border border-border backdrop-blur-3xl rounded-[1.5rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50 overflow-hidden"
           >
              <div className="p-3 border-b border-border/50 bg-muted/50">
                 <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Mention Personnel</span>
@@ -614,7 +614,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         )}
 
         {showEmojis && (
-          <div className="absolute bottom-full left-8 mb-4 p-4 bg-black border border-border backdrop-blur-3xl rounded-[2rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50">
+          <div className="absolute bottom-full left-8 mb-4 p-4 bg-background border border-border backdrop-blur-3xl rounded-[2rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50">
              <div className="flex justify-between items-center mb-3 px-2">
                 <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Select Reaction</span>
                 <button 
@@ -721,7 +721,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         </div>
 
           {isRestricted && (
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-md rounded-[2rem] flex flex-col items-center justify-center p-6 text-center z-30 animate-in fade-in duration-500">
+            <div className="absolute inset-0 bg-background/80 backdrop-blur-md rounded-[2rem] flex flex-col items-center justify-center p-6 text-center z-30 animate-in fade-in duration-500">
                <div className="relative mb-6">
                  <div className="absolute inset-0 bg-red-500 blur-2xl opacity-20 animate-pulse" />
                  <div className="relative h-16 w-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">

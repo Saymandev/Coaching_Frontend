@@ -63,7 +63,7 @@ export default function StudentProfilePage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-black space-y-4">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background space-y-4">
         <div className="w-16 h-16 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center animate-pulse">
           <Cpu className="w-8 h-8 text-brand-500" />
         </div>
@@ -75,7 +75,7 @@ export default function StudentProfilePage() {
   const user = profile?.user || {};
 
   return (
-    <div className="min-h-screen bg-black text-foreground selection:bg-brand-500/30 animate-in fade-in duration-1000">
+    <div className="min-h-screen bg-background text-foreground selection:bg-brand-500/30 animate-in fade-in duration-1000">
       <div className="max-w-[1400px] mx-auto space-y-8 pb-20">
         
         {/* --- NEXUS IDENTITY HEADER --- */}
@@ -92,7 +92,7 @@ export default function StudentProfilePage() {
                     <div className="absolute inset-0 rounded-[1.8rem] overflow-hidden">
                        <Avatar className="h-full w-full border border-border relative z-10">
                           <AvatarImage src={user.avatarUrl} className="object-cover" />
-                          <AvatarFallback className="bg-black text-5xl font-black text-brand-500/20">{user.fullName?.[0]}</AvatarFallback>
+                          <AvatarFallback className="bg-background text-5xl font-black text-brand-500/20">{user.fullName?.[0]}</AvatarFallback>
                        </Avatar>
                        <div className="absolute inset-0 bg-brand-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </div>

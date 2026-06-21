@@ -491,7 +491,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                   <div className="flex gap-2">
                     <Input 
                       placeholder="Type Roll..." 
-                      className="bg-black border-border w-32 h-10 text-xs"
+                      className="bg-background border-border w-32 h-10 text-xs"
                       onChange={(e) => {
                         const val = e.target.value;
                         if (val.length >= 3) {
@@ -512,10 +512,10 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                       }}
                     />
                     <Select value={selectedStudent} onValueChange={setSelectedStudent}>
-                      <SelectTrigger className="bg-black border-border h-10 flex-1">
+                      <SelectTrigger className="bg-background border-border h-10 flex-1">
                         <SelectValue placeholder="Or select from list..." />
                       </SelectTrigger>
-                      <SelectContent className="bg-black border-border max-h-60">
+                      <SelectContent className="bg-background border-border max-h-60">
                         {students.map((s: any) => (
                           <SelectItem key={s._id} value={s._id}>
                             <div className="flex items-center gap-2">

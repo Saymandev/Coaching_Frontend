@@ -78,7 +78,7 @@ function IdentityProfileTab() {
                  ) : (
                     <User className="h-10 w-10 text-white/20" />
                  )}
-                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                 <div className="absolute inset-0 bg-background/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                     <ImageIcon className="h-6 w-6 text-brand-500" />
                  </div>
               </div>
@@ -296,7 +296,7 @@ function SystemParamsTab() {
 
   if (isLoading) {
     return (
-      <div className="h-64 w-full flex flex-col items-center justify-center bg-black gap-4 rounded-[2rem] border border-border/50">
+      <div className="h-64 w-full flex flex-col items-center justify-center bg-background gap-4 rounded-[2rem] border border-border/50">
         <Loader2 className="h-10 w-10 text-brand-500 animate-spin" />
         <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Accessing Institutional Registry...</p>
       </div>

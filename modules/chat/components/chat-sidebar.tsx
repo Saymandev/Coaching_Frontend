@@ -46,7 +46,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
   };
 
   return (
-    <div className="w-full border-r border-border/50 bg-black/40 backdrop-blur-3xl flex flex-col overflow-hidden">
+    <div className="w-full border-r border-border/50 bg-background/40 backdrop-blur-3xl flex flex-col overflow-hidden">
       {/* Search HUD */}
       <div className="p-4 md:p-6 pb-2 space-y-3">
         {(user?.role === 'student' || user?.role === 'teacher') && (
@@ -114,7 +114,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
             >
               <div className={cn(
                 "h-10 w-10 rounded-xl flex items-center justify-center transition-colors",
-                selectedId === conv.id ? "bg-black/20" : "bg-muted/50"
+                selectedId === conv.id ? "bg-background/20" : "bg-muted/50"
               )}>
                 {getIcon(conv.type)}
               </div>

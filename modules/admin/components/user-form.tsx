@@ -153,7 +153,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                             <SelectValue placeholder="Select Role" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border rounded-xl">
+                        <SelectContent className="bg-background border-border rounded-xl">
                           <SelectItem value="admin" className="text-[10px] font-black uppercase">Admin</SelectItem>
                           <SelectItem value="teacher" className="text-[10px] font-black uppercase">Teacher</SelectItem>
                           <SelectItem value="student" className="text-[10px] font-black uppercase">Student</SelectItem>

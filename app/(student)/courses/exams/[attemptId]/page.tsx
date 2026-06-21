@@ -238,14 +238,14 @@ export default function ExamCockpitPage() {
   };
 
   if (isLoading) return (
-     <div className="min-h-screen bg-black flex flex-col items-center justify-center space-y-4">
+     <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
         <Binary className="h-12 w-12 text-red-500 animate-pulse" />
         <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Synchronizing War Room Matrix...</p>
      </div>
   );
 
   if (!attempt || !attempt.exam) return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center space-y-4 text-center p-8">
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4 text-center p-8">
         <ShieldAlert className="h-12 w-12 text-red-500" />
         <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Signal Interrupted</h2>
         <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 max-w-xs">The evaluation node could not be retrieved from the central nexus. Verify your mission credentials.</p>
@@ -265,7 +265,7 @@ export default function ExamCockpitPage() {
   // Fullscreen Gate: Require user click to enter fullscreen (browser policy)
   if (!isFullscreenReady && !attempt.isCompleted) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center text-center p-8">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center text-center p-8">
         <div className="space-y-8 max-w-md">
           <div className="mx-auto w-20 h-20 rounded-full bg-red-500/10 border-2 border-red-500/30 flex items-center justify-center animate-pulse">
             <ShieldAlert className="h-10 w-10 text-red-500" />
@@ -309,7 +309,7 @@ export default function ExamCockpitPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-foreground selection:bg-red-500/30 overflow-hidden flex flex-col font-sans select-none" style={{ userSelect: 'none', WebkitUserSelect: 'none' }}>
+    <div className="min-h-screen bg-background text-foreground selection:bg-red-500/30 overflow-hidden flex flex-col font-sans select-none" style={{ userSelect: 'none', WebkitUserSelect: 'none' }}>
       
       {/* Violation Warning Modal */}
       <AnimatePresence>
@@ -318,7 +318,7 @@ export default function ExamCockpitPage() {
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/90 backdrop-blur-xl z-[100] flex items-center justify-center p-8"
+            className="fixed inset-0 bg-background/90 backdrop-blur-xl z-[100] flex items-center justify-center p-8"
           >
             <motion.div 
               initial={{ scale: 0.8, y: 20 }}
@@ -354,7 +354,7 @@ export default function ExamCockpitPage() {
       </AnimatePresence>
 
       {/* 1. Tactical HUD (Top Bar) */}
-      <header className="h-20 border-b border-border/50 bg-black/40 backdrop-blur-xl px-8 flex items-center justify-between sticky top-0 z-50">
+      <header className="h-20 border-b border-border/50 bg-background/40 backdrop-blur-xl px-8 flex items-center justify-between sticky top-0 z-50">
           <div className="flex items-center gap-2 md:gap-6 min-w-0">
              <div className="flex items-center gap-2 md:gap-3">
                 <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
@@ -561,7 +561,7 @@ export default function ExamCockpitPage() {
                          <h2 className="text-lg xs:text-xl md:text-2xl font-black tracking-tight text-foreground leading-relaxed underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
                             <MathRenderer content={currentQuestion?.questionText || ''} />
                             {currentQuestion?.questionImageUrl && (
-                              <div className="mt-4 border border-border rounded-xl overflow-hidden bg-black/50 p-2">
+                              <div className="mt-4 border border-border rounded-xl overflow-hidden bg-background/50 p-2">
                                 <img 
                                   src={currentQuestion.questionImageUrl} 
                                   alt="Question Illustration" 

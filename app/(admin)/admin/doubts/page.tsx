@@ -176,7 +176,7 @@ export default function DoubtsPage() {
               <SelectTrigger className="h-8 w-[140px] bg-muted/50 border-border rounded-lg text-[9px] font-black uppercase tracking-widest">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-black border-border">
+              <SelectContent className="bg-background border-border">
                 <SelectItem value="newest" className="text-[9px] font-black uppercase">Newest</SelectItem>
                 <SelectItem value="upvotes" className="text-[9px] font-black uppercase">Most Upvoted</SelectItem>
                 <SelectItem value="unanswered" className="text-[9px] font-black uppercase">Unanswered</SelectItem>
@@ -193,7 +193,7 @@ export default function DoubtsPage() {
           <div 
             key={doubt._id}
             onClick={() => setSelectedDoubt(doubt)}
-            className="group relative bg-black/20 backdrop-blur-3xl border border-border/50 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-brand-500/30 transition-all cursor-pointer overflow-hidden flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8"
+            className="group relative bg-background/20 backdrop-blur-3xl border border-border/50 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-brand-500/30 transition-all cursor-pointer overflow-hidden flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8"
           >
             {/* Status */}
             <div className={cn(
@@ -262,7 +262,7 @@ export default function DoubtsPage() {
 
         {/* Detail Dialog */}
         <Dialog open={!!selectedDoubt} onOpenChange={(open) => !open && setSelectedDoubt(null)}>
-          <DialogContent className="sm:max-w-[700px] bg-black/90 backdrop-blur-3xl border-border p-0 overflow-hidden rounded-[2.5rem] max-h-[85vh] flex flex-col">
+          <DialogContent className="sm:max-w-[700px] bg-background/90 backdrop-blur-3xl border-border p-0 overflow-hidden rounded-[2.5rem] max-h-[85vh] flex flex-col">
             <div className="p-6 sm:p-8 space-y-6 overflow-y-auto flex-1 no-scrollbar">
               <DialogHeader className="space-y-4 text-left">
                 <div className="flex items-center justify-between flex-wrap gap-2">
@@ -379,7 +379,7 @@ export default function DoubtsPage() {
 
             {/* Reply Footer */}
             {currentDoubt?.status !== 'resolved' ? (
-              <footer className="p-4 sm:p-6 bg-black border-t border-border/50 space-y-4">
+              <footer className="p-4 sm:p-6 bg-background border-t border-border/50 space-y-4">
                 {replyFile && (
                   <div className="flex items-center gap-3 p-2 rounded-xl bg-brand-500/5 border border-brand-500/10">
                     <FileIcon className="h-4 w-4 text-brand-500" />

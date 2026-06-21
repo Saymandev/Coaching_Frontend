@@ -283,7 +283,7 @@ export default function AuditLogsPage() {
 
                <div className="space-y-3">
                   <Label className="text-[10px] font-black uppercase tracking-widest text-brand-500/60">Metadata Payload</Label>
-                  <div className="p-4 md:p-6 rounded-2xl md:rounded-3xl bg-black border border-border/50 font-mono text-[9px] md:text-[10px] leading-relaxed text-brand-500/80 overflow-auto max-h-[250px] md:max-h-[350px] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-brand-500/10">
+                  <div className="p-4 md:p-6 rounded-2xl md:rounded-3xl bg-background border border-border/50 font-mono text-[9px] md:text-[10px] leading-relaxed text-brand-500/80 overflow-auto max-h-[250px] md:max-h-[350px] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-brand-500/10">
                      <pre className="whitespace-pre-wrap break-words">{JSON.stringify(selectedLog.metadata, null, 2)}</pre>
                   </div>
                </div>

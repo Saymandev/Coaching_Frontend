@@ -186,7 +186,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                         <SelectValue placeholder="Select Board" />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="bg-black border-border">
+                    <SelectContent className="bg-background border-border">
                       {['Dhaka', 'Rajshahi', 'Chittagong', 'Sylhet', 'Cumilla', 'Barisal', 'Jessore', 'Dinajpur', 'Mymensingh', 'Madrasah', 'Technical'].map(b => (
                         <SelectItem key={b} value={b} className="uppercase text-[10px] font-bold">{b} Board</SelectItem>
                       ))}
@@ -293,7 +293,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                         <SelectValue placeholder="Registered Guardian..." />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="bg-black border-border">
+                    <SelectContent className="bg-background border-border">
                       <SelectItem value="none" className="text-[10px] font-black uppercase tracking-widest opacity-40 italic">No User Linked</SelectItem>
                       {guardians.map((g: any) => (
                         <SelectItem key={g._id} value={g._id} className="text-[10px] font-bold uppercase">

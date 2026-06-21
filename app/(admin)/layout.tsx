@@ -39,7 +39,7 @@ export default function AdminLayout({
   // We check 'mounted' to ensure we don't show this during a hydration shift
   if (token && !user && mounted) {
     return (
-      <div className="h-screen w-screen bg-black flex flex-col items-center justify-center gap-6">
+      <div className="h-screen w-screen bg-background flex flex-col items-center justify-center gap-6">
         <div className="relative">
           <div className="h-20 w-20 rounded-full border-2 border-brand-500/20 border-t-brand-500 animate-spin" />
           <ShieldCheck className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-brand-500" />
@@ -60,14 +60,14 @@ export default function AdminLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
-        <div className="min-h-screen bg-black text-foreground selection:bg-brand-500/30">
+        <div className="min-h-screen bg-background text-foreground selection:bg-brand-500/30">
           <Sidebar />
           
           {/* Mobile Overlay for Sidebar */}
           {isSidebarOpen && (
             <div 
               onClick={toggleSidebar}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-300" 
+              className="fixed inset-0 bg-background/60 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-300" 
             />
           )}
 

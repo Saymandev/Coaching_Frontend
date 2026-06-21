@@ -212,7 +212,7 @@ export default function AccountantDashboardPage() {
                     <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-60">Compliance Audit</span>
                     <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter leading-tight">Overdue <br className="hidden md:block" /> Balances</h3>
                  </div>
-                 <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-black/10 border border-border backdrop-blur-sm">
+                 <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-background/10 border border-border backdrop-blur-sm">
                     <div className="flex items-center justify-between mb-1">
                        <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-60 text-blue-200">Defaulter Nodes</span>
                        <AlertCircle className="h-4 w-4 opacity-40 text-blue-200" />

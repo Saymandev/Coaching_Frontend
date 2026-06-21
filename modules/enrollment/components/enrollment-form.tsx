@@ -352,7 +352,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                     <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
                       <SelectValue placeholder={isCoursesLoading ? "Scanning..." : "Select curriculum..."} />
                     </SelectTrigger>
-                    <SelectContent className="bg-black border-border">
+                    <SelectContent className="bg-background border-border">
                       <SelectItem value="none" className="text-[10px] font-black uppercase tracking-widest opacity-40 italic">Universal Scan</SelectItem>
                       {courses?.map((course: any) => (
                         <SelectItem key={course._id} className="text-xs" value={course._id}>
@@ -375,7 +375,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                             <SelectValue placeholder={isBatchesLoading ? "Scanning..." : "Select cohort..."} />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border max-h-64">
+                        <SelectContent className="bg-background border-border max-h-64">
                           {filteredBatches.map((batch: any) => (
                             <SelectItem key={batch._id} className="text-xs" value={batch._id}>
                               {batch.name} ({batch.course?.title || 'No Course Link'})
@@ -410,7 +410,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                               <SelectValue placeholder="Mode..." />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-black border-border">
+                          <SelectContent className="bg-background border-border">
                             <SelectItem value="onlinePurchase">ONLINE PURCHASE</SelectItem>
                             <SelectItem value="manual">MANUAL</SelectItem>
                           </SelectContent>
@@ -431,7 +431,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                               <SelectValue placeholder="Mechanism..." />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-black border-border">
+                          <SelectContent className="bg-background border-border">
                             <SelectItem value="full">ONE-TIME</SelectItem>
                             <SelectItem value="installments">INSTALLMENTS</SelectItem>
                           </SelectContent>
@@ -532,7 +532,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                             <SelectValue placeholder="Status..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           <SelectItem value="PENDING">PENDING</SelectItem>
                           <SelectItem value="ACTIVE">ACTIVE</SelectItem>
                           <SelectItem value="PAID_IN_FULL">PAID_IN_FULL</SelectItem>

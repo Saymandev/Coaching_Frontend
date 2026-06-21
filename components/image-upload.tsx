@@ -79,7 +79,7 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
         {value ? (
           <>
             <img src={value} alt="Upload" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-            <div className="absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-1">
+            <div className="absolute inset-0 bg-background/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-1">
                <div className="h-8 w-8 rounded-full bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/40">
                   <UploadCloud className="h-4 w-4 text-black" />
                </div>
@@ -91,7 +91,7 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
                 e.stopPropagation();
                 onChange('');
               }}
-              className="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-black/60 backdrop-blur-md border border-border text-foreground flex items-center justify-center hover:bg-red-500 hover:border-red-500 transition-all shadow-xl z-20"
+              className="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-background/60 backdrop-blur-md border border-border text-foreground flex items-center justify-center hover:bg-red-500 hover:border-red-500 transition-all shadow-xl z-20"
             >
               <X className="h-3 w-3" />
             </button>

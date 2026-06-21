@@ -152,7 +152,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         <Calendar className="h-3 w-3" /> Activation Date
                       </FormLabel>
                       <FormControl>
-                        <Input type="date" className="h-12 bg-black/40 border-border/50 rounded-xl" {...field} />
+                        <Input type="date" className="h-12 bg-background/40 border-border/50 rounded-xl" {...field} />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -168,7 +168,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                         <Calendar className="h-3 w-3" /> Termination Date
                       </FormLabel>
                       <FormControl>
-                        <Input type="date" className="h-12 bg-black/40 border-border/50 rounded-xl" {...field} />
+                        <Input type="date" className="h-12 bg-background/40 border-border/50 rounded-xl" {...field} />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -185,11 +185,11 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                       <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-500/60">Lifecycle State</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-black/40 border-border/50 rounded-xl h-12">
+                          <SelectTrigger className="bg-background/40 border-border/50 rounded-xl h-12">
                             <SelectValue placeholder="Select state..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           <SelectItem value="draft" className="text-xs">DRAFT (Hidden)</SelectItem>
                           <SelectItem value="published" className="text-xs">PUBLISHED (Active)</SelectItem>
                           <SelectItem value="expired" className="text-xs">EXPIRED (ReadOnly)</SelectItem>
@@ -211,7 +211,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                       <FormControl>
                         <Input 
                           type="number" 
-                          className="h-12 bg-black/40 border-border/50 rounded-xl text-center font-black" 
+                          className="h-12 bg-background/40 border-border/50 rounded-xl text-center font-black" 
                           {...field} 
                           onChange={(e) => field.onChange(Number(e.target.value))}
                         />

@@ -101,7 +101,7 @@ export default function AssignmentsPage() {
         {assignments?.map((assignment: Assignment) => (
           <div 
             key={assignment._id}
-            className="group relative bg-black/20 backdrop-blur-3xl border border-border/50 rounded-[2.5rem] p-8 hover:border-brand-500/30 transition-all cursor-pointer overflow-hidden"
+            className="group relative bg-background/20 backdrop-blur-3xl border border-border/50 rounded-[2.5rem] p-8 hover:border-brand-500/30 transition-all cursor-pointer overflow-hidden"
             onClick={() => handleOpenDetails(assignment)}
           >
             {/* Visual HUD Decoration */}

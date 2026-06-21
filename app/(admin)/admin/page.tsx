@@ -170,7 +170,7 @@ export default function DashboardPage() {
             <div className="absolute top-0 right-0 p-32 bg-muted rounded-full -m-16 group-hover:scale-110 transition-transform blur-2xl pointer-events-none" />
             
             <div className="space-y-3 md:space-y-4 relative z-10">
-               <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl bg-black/20 flex items-center justify-center">
+               <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl bg-background/20 flex items-center justify-center">
                   <Zap className="h-5 w-5 md:h-6 md:w-6" />
                </div>
                <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter leading-tight">Institutional <br className="hidden md:block" /> Optimization</h3>
@@ -181,7 +181,7 @@ export default function DashboardPage() {
 
             <button 
               onClick={() => router.push('/admin/analytics')}
-              className="w-full h-12 md:h-14 bg-black rounded-xl md:rounded-2xl text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] text-foreground hover:bg-white hover:text-black transition-all shadow-xl relative z-10 mt-6 md:mt-8"
+              className="w-full h-12 md:h-14 bg-background rounded-xl md:rounded-2xl text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] text-foreground hover:bg-white hover:text-black transition-all shadow-xl relative z-10 mt-6 md:mt-8"
             >
                Launch Intelligence Sector
             </button>

@@ -126,7 +126,7 @@ export const MatrixFilter = ({
                 )}
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-[320px] bg-black border-border p-6 rounded-2xl shadow-2xl z-50">
+            <PopoverContent className="w-[320px] bg-background border-border p-6 rounded-2xl shadow-2xl z-50">
               <div className="space-y-6">
                 <div className="flex items-center justify-between border-b border-border/50 pb-4">
                   <div className="flex items-center gap-2 text-brand-500">
@@ -156,7 +156,7 @@ export const MatrixFilter = ({
                               <SelectValue placeholder={`Select ${field.label}`} />
                             </div>
                           </SelectTrigger>
-                          <SelectContent className="bg-black border-border">
+                          <SelectContent className="bg-background border-border">
                             <SelectItem value="all">Every {field.label}</SelectItem>
                             {field.options?.map((opt) => (
                               <SelectItem key={opt.value} value={opt.value}>

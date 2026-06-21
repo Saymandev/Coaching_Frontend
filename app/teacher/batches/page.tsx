@@ -102,7 +102,7 @@ export default function TeacherBatchesPage() {
                               <MoreVertical className="h-4 w-4 text-muted-foreground" />
                            </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent className="bg-black border-border rounded-xl w-48">
+                        <DropdownMenuContent className="bg-background border-border rounded-xl w-48">
                            <Link href={`/teacher/batches/${batch._id}/students`}>
                               <DropdownMenuItem className="p-3 text-[10px] font-black uppercase tracking-widest focus:bg-muted/50 cursor-pointer">
                                  <Users className="mr-3 h-4 w-4" /> View Students

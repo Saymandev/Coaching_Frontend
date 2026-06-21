@@ -599,7 +599,7 @@ export default function ResultsPage() {
       )}
 
       <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
-        <DialogContent className="max-w-4xl bg-black border-border rounded-[2.5rem] p-8 overflow-hidden h-[85vh] flex flex-col">
+        <DialogContent className="max-w-4xl bg-background border-border rounded-[2.5rem] p-8 overflow-hidden h-[85vh] flex flex-col">
           <div className="absolute top-0 right-0 p-24 -m-12 bg-brand-500/5 rounded-full blur-[100px] pointer-events-none" />
           
           <DialogHeader className="relative z-10 mb-8 pb-8 border-b border-border/50">
@@ -647,7 +647,7 @@ export default function ResultsPage() {
                         <MathRenderer content={question?.questionText || `Question #${index + 1}`} />
                     </div>
                     {question?.questionImageUrl && (
-                        <div className="mt-2 rounded-xl overflow-hidden border border-border max-w-[200px] bg-black/50 p-2">
+                        <div className="mt-2 rounded-xl overflow-hidden border border-border max-w-[200px] bg-background/50 p-2">
                            <img src={question.questionImageUrl} alt="Question" className="w-full h-auto object-contain" />
                         </div>
                     )}
@@ -664,7 +664,7 @@ export default function ResultsPage() {
                               isCorrectAndChosen ? 'border-brand-500 bg-brand-500/10 text-brand-400 ring-2 ring-brand-500/40' :
                               isWrongChoice ? 'border-red-500/30 bg-red-500/5 text-red-400' : 
                               isCorrectOption ? 'border-brand-500/30 bg-brand-500/5 text-brand-400' : 
-                              'border-border/50 bg-black text-muted-foreground'
+                              'border-border/50 bg-background text-muted-foreground'
                             }`}>
                               <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-black ${
                                 isCorrectAndChosen ? 'bg-brand-500 text-black' :
@@ -682,11 +682,11 @@ export default function ResultsPage() {
                       </div>
                     )}
                     <div className="grid grid-cols-2 gap-4">
-                       <div className="p-4 rounded-2xl bg-black border border-border/50">
+                       <div className="p-4 rounded-2xl bg-background border border-border/50">
                           <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Personnel Response</span>
                           <span className="text-xs font-bold text-foreground line-clamp-4">{answer.studentAnswer || <span className="text-muted-foreground italic">No response</span>}</span>
                        </div>
-                       <div className="p-4 rounded-2xl bg-black border border-border/50">
+                       <div className="p-4 rounded-2xl bg-background border border-border/50">
                           <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Assigned Marks ({question?.marks || 0} max)</span>
                           <Input 
                             type="number"

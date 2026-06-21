@@ -18,7 +18,7 @@ export default function AuthLayout({
 
   return (
     <QueryProvider>
-      <div className="min-h-screen bg-black flex flex-col md:flex-row overflow-hidden relative selection:bg-brand-500/30">
+      <div className="min-h-screen bg-background flex flex-col md:flex-row overflow-hidden relative selection:bg-brand-500/30">
       {/* HUD Background Decorations */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
         <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-[120px]" />

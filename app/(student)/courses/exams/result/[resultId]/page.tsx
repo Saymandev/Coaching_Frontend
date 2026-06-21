@@ -93,7 +93,7 @@ export default function ExamResultPage() {
   };
 
   if (isLoading) return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center space-y-4">
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
        <Binary className="h-12 w-12 text-blue-500 animate-pulse" />
        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Analyzing Statistical Deviations...</p>
     </div>
@@ -105,7 +105,7 @@ export default function ExamResultPage() {
   const isPerfect = percentage === 100;
 
   return (
-    <div className="min-h-screen bg-black text-foreground p-8 lg:p-20 overflow-hidden relative">
+    <div className="min-h-screen bg-background text-foreground p-8 lg:p-20 overflow-hidden relative">
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2" />
@@ -255,7 +255,7 @@ export default function ExamResultPage() {
                                 </p>
                              )}
                              {examQuestion?.questionImageUrl && (
-                                <div className="mt-2 mb-4 rounded-xl overflow-hidden bg-black/50 p-2 border border-border">
+                                <div className="mt-2 mb-4 rounded-xl overflow-hidden bg-background/50 p-2 border border-border">
                                    <img 
                                       src={examQuestion.questionImageUrl} 
                                       alt="Question Illustration" 

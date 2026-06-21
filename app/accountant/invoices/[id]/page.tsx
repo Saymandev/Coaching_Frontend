@@ -251,7 +251,7 @@ export default function InvoicePrintPage() {
           {/* Print Line Items */}
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-black/5 text-[10px] font-black uppercase tracking-widest text-black/40">
+              <tr className="bg-background/5 text-[10px] font-black uppercase tracking-widest text-black/40">
                 <th className="p-5 border-b border-black/10">Description</th>
                 <th className="p-5 border-b border-black/10 text-right">Amount</th>
               </tr>

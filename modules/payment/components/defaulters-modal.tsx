@@ -22,7 +22,7 @@ interface DefaultersModalProps {
 export function DefaultersModal({ open, onOpenChange, defaulters, isLoading }: DefaultersModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl bg-black border-border p-0 overflow-hidden">
+      <DialogContent className="max-w-4xl bg-background border-border p-0 overflow-hidden">
         <div className="p-6 sm:p-8 space-y-6">
           <DialogHeader>
             <div className="flex items-center gap-3 mb-2">
@@ -41,7 +41,7 @@ export function DefaultersModal({ open, onOpenChange, defaulters, isLoading }: D
 
           <ScrollArea className="h-[400px] w-full rounded-2xl border border-border bg-muted/50">
             <Table>
-              <TableHeader className="bg-black/40 sticky top-0 backdrop-blur-md">
+              <TableHeader className="bg-background/40 sticky top-0 backdrop-blur-md">
                 <TableRow className="border-border/50 hover:bg-transparent">
                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-red-500">Subject Identity</TableHead>
                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-red-500 hidden sm:table-cell">Contact Vector</TableHead>

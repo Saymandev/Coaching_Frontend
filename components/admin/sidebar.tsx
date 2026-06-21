@@ -30,7 +30,7 @@ export const Sidebar = () => {
           : 0 
       }}
       className={cn(
-        "fixed left-0 top-0 h-screen bg-black border-r border-border/50 z-50 flex flex-col transition-all duration-300 ease-in-out",
+        "fixed left-0 top-0 h-screen bg-background border-r border-border/50 z-50 flex flex-col transition-all duration-300 ease-in-out",
         !isSidebarOpen && "items-center",
         "lg:translate-x-0",
         !isSidebarOpen ? "-translate-x-full lg:translate-x-0" : "translate-x-0"
@@ -121,7 +121,7 @@ const SidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boolean, i
         </span>
       )}
       {!isOpen && (
-        <div className="absolute left-14 bg-black border border-border px-3 py-1.5 rounded-lg text-[10px] uppercase font-bold tracking-widest opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap shadow-2xl">
+        <div className="absolute left-14 bg-background border border-border px-3 py-1.5 rounded-lg text-[10px] uppercase font-bold tracking-widest opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap shadow-2xl">
           {item.name}
         </div>
       )}

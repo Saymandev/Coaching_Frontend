@@ -71,7 +71,7 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
                  <span className="text-[6px] sm:text-[7px] font-black uppercase tracking-tighter text-center line-clamp-1 opacity-40 group-hover:opacity-100">{badge.name}</span>
                  
                  {/* Tooltip Simulation */}
-                 <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-28 sm:w-32 p-2 bg-black border border-border rounded-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-50 shadow-2xl hidden sm:block">
+                 <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-28 sm:w-32 p-2 bg-background border border-border rounded-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all z-50 shadow-2xl hidden sm:block">
                     <p className="text-[7px] sm:text-[8px] font-bold text-center leading-tight">{badge.description}</p>
                  </div>
               </motion.div>

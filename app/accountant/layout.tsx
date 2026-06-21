@@ -30,14 +30,14 @@ export default function AccountantLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
-        <div className="min-h-screen bg-black text-foreground selection:bg-blue-500/30 font-sans">
+        <div className="min-h-screen bg-background text-foreground selection:bg-blue-500/30 font-sans">
           <AccountantSidebar />
           
           {/* Mobile Overlay for Sidebar */}
           {isSidebarOpen && (
             <div 
               onClick={toggleSidebar}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-300" 
+              className="fixed inset-0 bg-background/60 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-300" 
             />
           )}
 
@@ -50,7 +50,7 @@ export default function AccountantLayout({
             )}
           >
             {/* Header placeholder */}
-            <div className="h-20 border-b border-border/50 bg-black/50 backdrop-blur-xl flex items-center px-4 md:px-8 justify-between sticky top-0 z-40 gap-4 print:hidden">
+            <div className="h-20 border-b border-border/50 bg-background/50 backdrop-blur-xl flex items-center px-4 md:px-8 justify-between sticky top-0 z-40 gap-4 print:hidden">
                <div className="flex items-center gap-4">
                   <Button 
                     variant="ghost" 

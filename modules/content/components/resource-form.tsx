@@ -196,7 +196,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                             <SelectValue placeholder="Select type..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           <SelectItem value="video">VIDEO TERMINAL</SelectItem>
                           <SelectItem value="pdf">DOCUMENT (PDF)</SelectItem>
                           <SelectItem value="link">EXTERNAL LINK</SelectItem>

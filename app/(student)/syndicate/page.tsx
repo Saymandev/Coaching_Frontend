@@ -173,7 +173,7 @@ export default function SyndicateLeaderboardPage() {
                   </div>
 
                   <h3 className="text-2xl font-black uppercase italic tracking-tight text-foreground mb-2">{syndicate.tier || 'Novice'}</h3>
-                  <div className="w-full flex justify-between px-4 py-4 bg-black/40 rounded-2xl border border-border/50 mb-6">
+                  <div className="w-full flex justify-between px-4 py-4 bg-background/40 rounded-2xl border border-border/50 mb-6">
                      <div className="space-y-1">
                         <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50">Total XP</span>
                         <p className="text-lg font-black text-blue-400">{syndicate.xp || 0}</p>

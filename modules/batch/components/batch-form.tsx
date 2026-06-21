@@ -131,7 +131,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                             <SelectValue placeholder={isCoursesLoading ? "SCANNING..." : "SELECT FRAMEWORK..."} />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           {courses.map((course: any) => (
                             <SelectItem key={course._id} className="text-[10px] font-bold uppercase" value={course._id}>
                               {course.title}
@@ -156,7 +156,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                             <SelectValue placeholder={isTeachersLoading ? "SCANNING..." : "SELECT PERSONNEL..."} />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           {teachers.map((teacher: any) => (
                             <SelectItem key={teacher._id} className="text-[10px] font-bold uppercase" value={teacher._id}>
                               {teacher.user?.fullName}
@@ -202,7 +202,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                             <SelectValue placeholder="Status..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           <SelectItem value="upcoming" className="text-[10px] font-bold uppercase">UPCOMING</SelectItem>
                           <SelectItem value="ongoing" className="text-[10px] font-bold uppercase">ONGOING</SelectItem>
                           <SelectItem value="completed" className="text-[10px] font-bold uppercase">COMPLETED</SelectItem>
@@ -263,7 +263,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                           type="checkbox" 
                           checked={field.value} 
                           onChange={(e) => field.onChange(e.target.checked)}
-                          className="w-5 h-5 accent-brand-500 rounded border-border bg-black cursor-pointer"
+                          className="w-5 h-5 accent-brand-500 rounded border-border bg-background cursor-pointer"
                         />
                       </FormControl>
                     </FormItem>
@@ -284,7 +284,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                           type="checkbox" 
                           checked={field.value} 
                           onChange={(e) => field.onChange(e.target.checked)}
-                          className="w-5 h-5 accent-brand-500 rounded border-border bg-black cursor-pointer"
+                          className="w-5 h-5 accent-brand-500 rounded border-border bg-background cursor-pointer"
                         />
                       </FormControl>
                     </FormItem>

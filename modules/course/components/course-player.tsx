@@ -612,7 +612,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
 
   if (isLoading) {
     return (
-      <div className="h-screen w-full flex flex-col items-center justify-center bg-black gap-4">
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-background gap-4">
         <Loader2 className="h-12 w-12 text-brand-500 animate-spin" />
         <p className="text-[10px] font-black uppercase tracking-[0.5em] text-brand-500/50">Synchronizing Matrix Content...</p>
       </div>
@@ -622,7 +622,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
 
 
   return (
-    <div className="h-screen w-full overflow-hidden flex flex-col lg:flex-row bg-black relative">
+    <div className="h-screen w-full overflow-hidden flex flex-col lg:flex-row bg-background relative">
        {/* Mobile Overlay */}
        <AnimatePresence>
          {isMobile && isSidebarOpen && (
@@ -631,7 +631,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
              animate={{ opacity: 1 }}
              exit={{ opacity: 0 }}
              onClick={() => setIsSidebarOpen(false)}
-             className="absolute inset-0 bg-black/60 backdrop-blur-sm z-[60]"
+             className="absolute inset-0 bg-background/60 backdrop-blur-sm z-[60]"
            />
          )}
        </AnimatePresence>
@@ -649,7 +649,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
           isMobile ? "fixed inset-0 z-[70]" : "h-full relative z-50"
         )}
       >
-        <div className="p-4 md:p-6 border-b border-border/50 flex items-center justify-between bg-black/40 backdrop-blur-xl">
+        <div className="p-4 md:p-6 border-b border-border/50 flex items-center justify-between bg-background/40 backdrop-blur-xl">
           <div className="flex flex-col gap-1">
              <div className="flex items-center gap-2 text-brand-500">
                 <Layers className="h-3 w-3" />
@@ -759,9 +759,9 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
       </motion.aside>
 
       {/* Main Playback HUD */}
-      <section className="flex-1 flex flex-col relative h-screen overflow-hidden bg-black">
+      <section className="flex-1 flex flex-col relative h-screen overflow-hidden bg-background">
          {/* Top Navigation Strip */}
-         <header className="h-auto md:h-[80px] border-b border-border/50 flex flex-col md:flex-row items-center justify-between p-4 md:px-10 bg-black/40 backdrop-blur-xl z-10 shrink-0 gap-4">
+         <header className="h-auto md:h-[80px] border-b border-border/50 flex flex-col md:flex-row items-center justify-between p-4 md:px-10 bg-background/40 backdrop-blur-xl z-10 shrink-0 gap-4">
            <div className="flex items-center justify-between w-full md:w-auto md:gap-6">
               <div className="flex items-center gap-3">
                 {!isSidebarOpen && (
@@ -840,7 +840,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                     size="sm" 
                     variant="secondary" 
                     onClick={() => setIsTheatreMode(!isTheatreMode)}
-                    className="h-9 bg-black/60 backdrop-blur-md border border-border hover:bg-brand-500 hover:text-black transition-all rounded-lg text-[9px] font-black uppercase tracking-widest italic flex items-center gap-2"
+                    className="h-9 bg-background/60 backdrop-blur-md border border-border hover:bg-brand-500 hover:text-black transition-all rounded-lg text-[9px] font-black uppercase tracking-widest italic flex items-center gap-2"
                   >
                     {isTheatreMode ? <Minimize2 className="h-3 w-3" /> : <Monitor className="h-3 w-3" />}
                     {isTheatreMode ? "Exit Cinema" : "Cinema Mode"}
@@ -894,7 +894,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
-                          className="absolute inset-0 z-[100] bg-black/90 backdrop-blur-2xl flex flex-col items-center justify-center p-12 text-center"
+                          className="absolute inset-0 z-[100] bg-background/90 backdrop-blur-2xl flex flex-col items-center justify-center p-12 text-center"
                         >
                            <div className="h-24 w-24 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-8 animate-pulse">
                               <Lock className="h-10 w-10 text-red-500" />
@@ -921,7 +921,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                       className="absolute pointer-events-none z-30 opacity-20 select-none whitespace-nowrap"
                     >
                       <div className="flex flex-col items-center">
-                        <span className="text-[9px] font-black uppercase text-brand-500 tracking-[0.3em] bg-black/40 px-2 py-0.5 rounded-lg border border-brand-500/10 backdrop-blur-md">{user?.email}</span>
+                        <span className="text-[9px] font-black uppercase text-brand-500 tracking-[0.3em] bg-background/40 px-2 py-0.5 rounded-lg border border-brand-500/10 backdrop-blur-md">{user?.email}</span>
                         <div className="flex gap-2 items-center mt-0.5">
                            <span className="text-[7px] font-bold text-muted-foreground/50 tracking-[0.2em] italic leading-none">{userIp}</span>
                            <div className="h-1 w-1 rounded-full bg-brand-500/40" />
@@ -1019,7 +1019,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                                 className="bg-transparent text-[9px] font-black text-muted-foreground hover:text-foreground outline-none cursor-pointer uppercase tracking-tighter"
                               >
                                 {[0.5, 0.75, 1, 1.25, 1.5, 2].map(speed => (
-                                  <option key={speed} value={speed} className="bg-black text-foreground">{speed}x Speed</option>
+                                  <option key={speed} value={speed} className="bg-background text-foreground">{speed}x Speed</option>
                                 ))}
                               </select>
                               <button onClick={() => setIsTheatreMode(!isTheatreMode)} className="hidden md:block text-muted-foreground hover:text-brand-500 transition-all">
@@ -1040,7 +1040,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                           <Lock className="h-2.5 w-2.5 text-brand-500" />
                           <span className="text-[7px] font-black text-brand-500 uppercase tracking-[0.5em] leading-none">Security Protocol Active</span>
                        </div>
-                       <p className="text-[6px] font-bold text-muted-foreground/50 uppercase tracking-widest bg-black/40 px-2 py-0.5 rounded-full border border-border/50 backdrop-blur-sm"> Institutional Asset: {courseId} </p>
+                       <p className="text-[6px] font-bold text-muted-foreground/50 uppercase tracking-widest bg-background/40 px-2 py-0.5 rounded-full border border-border/50 backdrop-blur-sm"> Institutional Asset: {courseId} </p>
                     </div>
                   </div>
                ) : (
@@ -1142,7 +1142,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                                     className="relative h-20 w-32 rounded-xl overflow-hidden border border-border group/img cursor-pointer"
                                  >
                                     <img src={doubt.attachmentUrl} className="w-full h-full object-cover transition-transform group-hover/img:scale-110" />
-                                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
+                                    <div className="absolute inset-0 bg-background/40 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
                                        <ImageIcon className="h-4 w-4 text-foreground" />
                                     </div>
                                  </div>
@@ -1365,7 +1365,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
 
        {/* Detailed Thread Dialog */}
        <Dialog open={!!activeThread} onOpenChange={(open) => !open && setActiveThread(null)}>
-          <DialogContent className="sm:max-w-[600px] bg-black/90 backdrop-blur-3xl border-border p-0 overflow-hidden rounded-[2.5rem] max-h-[85vh] flex flex-col">
+          <DialogContent className="sm:max-w-[600px] bg-background/90 backdrop-blur-3xl border-border p-0 overflow-hidden rounded-[2.5rem] max-h-[85vh] flex flex-col">
             <div className="p-8 space-y-6 overflow-y-auto flex-1 custom-scrollbar-emerald">
                <DialogHeader className="space-y-4 text-left">
                   <div className="flex items-center justify-between">
@@ -1476,7 +1476,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
             </div>
 
             {currentThread?.status !== 'resolved' ? (
-              <div className="p-6 bg-black/40 backdrop-blur-xl border-t border-border/50 space-y-4">
+              <div className="p-6 bg-background/40 backdrop-blur-xl border-t border-border/50 space-y-4">
                 {replyFile && (
                    <div className="flex items-center gap-3 p-2 rounded-xl bg-brand-500/5 border border-brand-500/10">
                       <FileIcon className="h-4 w-4 text-brand-500" />

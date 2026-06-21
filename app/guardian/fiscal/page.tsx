@@ -67,7 +67,7 @@ export default function FinancialLedgerPage() {
           >
             <Avatar className="h-6 w-6 border border-black/10">
               <AvatarImage src={(ward.user as any).avatarUrl} />
-              <AvatarFallback className="bg-black/20 text-[8px] font-black">{(ward.user as any).fullName?.[0]}</AvatarFallback>
+              <AvatarFallback className="bg-background/20 text-[8px] font-black">{(ward.user as any).fullName?.[0]}</AvatarFallback>
             </Avatar>
             <span className="text-[10px] font-black uppercase tracking-widest">{(ward.user as any).fullName}</span>
           </button>
@@ -167,7 +167,7 @@ export default function FinancialLedgerPage() {
                     </div>
 
                     <div className="space-y-4">
-                       <div className="p-5 rounded-3xl bg-black/5 border border-black/10 flex items-center justify-between">
+                       <div className="p-5 rounded-3xl bg-background/5 border border-black/10 flex items-center justify-between">
                           <div className="flex flex-col">
                              <span className="text-[9px] font-black uppercase tracking-widest opacity-40">Status</span>
                              <span className="text-sm font-black uppercase tracking-tighter italic">{summary.metrics.financialStatus}</span>
@@ -181,7 +181,7 @@ export default function FinancialLedgerPage() {
 
                        <Button 
                           onClick={() => router.push('/guardian/support')}
-                          className="w-full h-14 rounded-2xl bg-black text-amber-500 font-black uppercase tracking-widest hover:bg-black/90 transition-all gap-2 group-hover:scale-[1.02]"
+                          className="w-full h-14 rounded-2xl bg-background text-amber-500 font-black uppercase tracking-widest hover:bg-background/90 transition-all gap-2 group-hover:scale-[1.02]"
                        >
                            Contact for Settlement <ArrowUpRight className="h-4 w-4" />
                         </Button>

@@ -99,7 +99,7 @@ export function SubmissionsManager({
                   </div>
 
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 rounded-xl bg-black/40 border border-border/50">
+                    <div className="flex items-center gap-3 p-3 rounded-xl bg-background/40 border border-border/50">
                         <ExternalLink className="h-3 w-3 text-brand-500" />
                         <a href={sub.submissionUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold text-brand-400 hover:underline break-all uppercase tracking-widest truncate">
                             Open Student Artifact

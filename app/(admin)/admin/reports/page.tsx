@@ -248,10 +248,10 @@ export default function ReportsPage() {
          <div className="p-8 rounded-[2.5rem] bg-brand-500 text-black space-y-4 relative overflow-hidden group shadow-2xl shadow-brand-500/10">
             <div className="absolute top-0 right-0 p-16 bg-muted/50 rounded-full blur-2xl group-hover:scale-125 transition-transform" />
             <div className="flex justify-between items-start relative z-10">
-               <div className="h-10 w-10 rounded-xl bg-black/10 flex items-center justify-center">
+               <div className="h-10 w-10 rounded-xl bg-background/10 flex items-center justify-center">
                   <TrendingUp className="h-5 w-5" />
                </div>
-               <span className="text-[9px] font-black uppercase tracking-widest bg-black/10 px-2 py-1 rounded-full">Net Profit</span>
+               <span className="text-[9px] font-black uppercase tracking-widest bg-background/10 px-2 py-1 rounded-full">Net Profit</span>
             </div>
             <div className="space-y-1 relative z-10">
                <h4 className="text-3xl font-black italic tracking-tighter leading-none">
@@ -293,7 +293,7 @@ export default function ReportsPage() {
 
          <div className="p-8 rounded-[2.5rem] bg-white text-black space-y-4 shadow-xl shadow-white/5">
             <div className="flex justify-between items-start">
-               <div className="h-10 w-10 rounded-xl bg-black/5 flex items-center justify-center border border-black/10">
+               <div className="h-10 w-10 rounded-xl bg-background/5 flex items-center justify-center border border-black/10">
                   <Wallet className="h-5 w-5" />
                </div>
                <span className="text-[9px] font-black uppercase tracking-widest text-black/40">Vault Balance</span>
@@ -409,7 +409,7 @@ export default function ReportsPage() {
             <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between min-h-[300px] relative overflow-hidden group shadow-2xl">
                <div className="absolute top-0 right-0 p-24 bg-muted rounded-full blur-2xl group-hover:scale-110 transition-transform" />
                <div className="space-y-4 relative z-10">
-                  <div className="h-10 w-10 rounded-xl bg-black/20 flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-xl bg-background/20 flex items-center justify-center">
                      <ShieldCheck className="h-5 w-5" />
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-widest opacity-60 italic text-black">Institutional Integrity</span>
@@ -421,7 +421,7 @@ export default function ReportsPage() {
                   </p>
                </div>
                <div className="relative z-10">
-                   <div className="h-12 w-full rounded-2xl bg-black border border-border flex items-center justify-center gap-3">
+                   <div className="h-12 w-full rounded-2xl bg-background border border-border flex items-center justify-center gap-3">
                      <Zap className="h-4 w-4 text-brand-500 animate-pulse" />
                      <span className="text-[9px] font-black uppercase tracking-widest text-brand-500">Live Encryption: active</span>
                    </div>
@@ -646,7 +646,7 @@ export default function ReportsPage() {
 
       {/* EXPENSE COMMAND MODAL */}
       <Dialog open={isExpenseModalOpen} onOpenChange={setIsExpenseModalOpen}>
-        <DialogContent className="max-w-md bg-black border-border rounded-[2.5rem] p-10">
+        <DialogContent className="max-w-md bg-background border-border rounded-[2.5rem] p-10">
           <DialogHeader className="space-y-2">
             <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">
               Record <span className="text-red-500">Expenditure</span>
@@ -737,7 +737,7 @@ export default function ReportsPage() {
 
       {/* WITHDRAWAL COMMAND MODAL */}
       <Dialog open={isWithdrawModalOpen} onOpenChange={setIsWithdrawModalOpen}>
-        <DialogContent className="max-w-md bg-black border-border rounded-[2.5rem] p-10">
+        <DialogContent className="max-w-md bg-background border-border rounded-[2.5rem] p-10">
           <DialogHeader className="space-y-2">
             <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">
               Profit <span className="text-foreground">Withdrawal</span>

@@ -34,8 +34,8 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-black/95 border-border p-0 overflow-hidden max-w-[90vw] lg:max-w-5xl rounded-[3rem] shadow-2xl">
-        <div className="flex flex-col h-full bg-black">
+      <DialogContent className="bg-background/95 border-border p-0 overflow-hidden max-w-[90vw] lg:max-w-5xl rounded-[3rem] shadow-2xl">
+        <div className="flex flex-col h-full bg-background">
           {/* Hardware Header */}
           <div className="p-6 border-b border-border/50 bg-muted/50 flex justify-between items-center">
             <div className="flex items-center gap-4">
@@ -61,7 +61,7 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
           </div>
 
           {/* Imaging Core */}
-          <div className="aspect-video bg-black relative group">
+          <div className="aspect-video bg-background relative group">
              {isYoutube ? (
                <iframe 
                  src={embedUrl}
@@ -80,7 +80,7 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
 
              {/* HUD Overlays */}
              <div className="absolute top-4 left-4 pointer-events-none">
-                <div className="bg-black/40 backdrop-blur-xl border border-border rounded-xl px-3 py-1.5 flex items-center gap-2">
+                <div className="bg-background/40 backdrop-blur-xl border border-border rounded-xl px-3 py-1.5 flex items-center gap-2">
                    <ShieldCheck className="h-3 w-3 text-brand-500" />
                    <span className="text-[8px] font-black uppercase tracking-widest text-foreground/80">Secured Transmission</span>
                 </div>

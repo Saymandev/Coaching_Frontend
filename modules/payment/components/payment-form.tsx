@@ -220,7 +220,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                             <SelectValue placeholder="CATEGORY..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           <SelectItem value="Course" className="text-[10px] font-bold uppercase">COURSE HUB</SelectItem>
                           <SelectItem value="Batch" className="text-[10px] font-bold uppercase">COHORT BATCH</SelectItem>
                         </SelectContent>
@@ -282,7 +282,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                           <SelectValue placeholder={`SELECT ${watchItemModel.toUpperCase()}...`} />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent className="bg-black border-border max-h-60">
+                      <SelectContent className="bg-background border-border max-h-60">
                         {watchItemModel === 'Course' 
                           ? courses?.map((c: any) => <SelectItem key={c._id} value={c._id} className="text-[10px] font-bold uppercase">{c.title}</SelectItem>)
                           : batches?.map((b: any) => <SelectItem key={b._id} value={b._id} className="text-[10px] font-bold uppercase">{b.name}</SelectItem>)
@@ -327,7 +327,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                             <SelectValue placeholder="METHOD..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           <SelectItem value="cash" className="text-[10px] font-bold uppercase">OFFLINE: CASH</SelectItem>
                           <SelectItem value="bkash" className="text-[10px] font-bold uppercase">MFS: BKASH</SelectItem>
                           <SelectItem value="nagad" className="text-[10px] font-bold uppercase">MFS: NAGAD</SelectItem>

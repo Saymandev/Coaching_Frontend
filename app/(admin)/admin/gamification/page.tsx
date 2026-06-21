@@ -75,7 +75,7 @@ export default function GamificationPage() {
                        {/* Rank Index */}
                        <div className={cn(
                          "h-12 w-12 rounded-2xl flex items-center justify-center font-black italic text-2xl transition-colors shrink-0",
-                         index === 0 ? "bg-black/20" : "bg-muted/50 text-brand-500"
+                         index === 0 ? "bg-background/20" : "bg-muted/50 text-brand-500"
                        )}>
                           #{index + 1}
                        </div>
@@ -95,7 +95,7 @@ export default function GamificationPage() {
                              <span className="text-[9px] font-black flex items-center gap-1 uppercase tracking-widest">
                                 <Activity className="h-3 w-3" /> {entry.xp || 0} Meta-Points
                              </span>
-                             <div className={cn("h-1 w-1 rounded-full", index === 0 ? "bg-black/20" : "bg-muted")} />
+                             <div className={cn("h-1 w-1 rounded-full", index === 0 ? "bg-background/20" : "bg-muted")} />
                              <span className="text-[9px] font-black uppercase tracking-widest">Tier: {entry.tier || 'Novice'}</span>
                           </div>
                        </div>
@@ -105,7 +105,7 @@ export default function GamificationPage() {
                           {index < 3 && (
                             <div className={cn(
                               "h-10 w-10 rounded-xl flex items-center justify-center",
-                              index === 0 ? "bg-black/10" : "bg-brand-500/10 border border-brand-500/20"
+                              index === 0 ? "bg-background/10" : "bg-brand-500/10 border border-brand-500/20"
                             )}>
                                <Trophy className={cn("h-5 w-5", index === 0 ? "text-black" : "text-brand-500")} />
                             </div>
@@ -145,7 +145,7 @@ export default function GamificationPage() {
                <div className="grid grid-cols-2 gap-4 w-full relative z-10">
                   {badges.map((badge) => (
                     <div key={badge._id} className="p-4 rounded-2xl bg-white/[0.03] border border-border hover:border-brand-500/50 transition-all cursor-pointer group">
-                       <div className="h-12 w-12 rounded-xl bg-black/40 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-all">
+                       <div className="h-12 w-12 rounded-xl bg-background/40 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-all">
                           <Award className="h-6 w-6 text-brand-500" />
                        </div>
                        <span className="text-[9px] font-black uppercase tracking-widest text-foreground/80 block">{badge.name}</span>

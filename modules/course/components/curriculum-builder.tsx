@@ -186,7 +186,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-5xl h-[90vh] bg-[#050505] border-border/50 rounded-[3rem] p-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
-        <DialogHeader className="p-10 pb-6 border-b border-border/50 relative bg-black/40 backdrop-blur-3xl z-20">
+        <DialogHeader className="p-10 pb-6 border-b border-border/50 relative bg-background/40 backdrop-blur-3xl z-20">
           <div className="flex justify-between items-center">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-brand-500/80 animate-pulse">
@@ -304,7 +304,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                 key={lesson._id || `lesson-${mIndex}-${lIndex}`}
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
-                                className="p-5 rounded-2xl bg-black border border-border flex flex-col gap-4 group hover:border-brand-500/20 transition-all shadow-lg hover:shadow-brand-500/5"
+                                className="p-5 rounded-2xl bg-background border border-border flex flex-col gap-4 group hover:border-brand-500/20 transition-all shadow-lg hover:shadow-brand-500/5"
                               >
                                 <div className="flex items-center justify-between gap-4">
                                   <div className="flex items-center gap-4 flex-1">
@@ -396,7 +396,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
           </AnimatePresence>
         </div>
 
-        <DialogFooter className="p-10 border-t border-border bg-black/50 backdrop-blur-xl relative z-20">
+        <DialogFooter className="p-10 border-t border-border bg-background/50 backdrop-blur-xl relative z-20">
           <Button 
             onClick={() => onOpenChange(false)}
             variant="ghost"

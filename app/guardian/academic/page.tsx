@@ -64,7 +64,7 @@ export default function AcademicMatrixPage() {
           >
             <Avatar className="h-6 w-6 border border-black/10">
               <AvatarImage src={(ward.user as any).avatarUrl} />
-              <AvatarFallback className="bg-black/20 text-[8px] font-black">{(ward.user as any).fullName?.[0]}</AvatarFallback>
+              <AvatarFallback className="bg-background/20 text-[8px] font-black">{(ward.user as any).fullName?.[0]}</AvatarFallback>
             </Avatar>
             <span className="text-[10px] font-black uppercase tracking-widest">{(ward.user as any).fullName}</span>
           </button>
@@ -203,10 +203,10 @@ export default function AcademicMatrixPage() {
                        <Target className="h-6 w-6" />
                        <h4 className="text-lg font-black uppercase italic tracking-tighter">Academic Velocity</h4>
                     </div>
-                    <div className="p-6 rounded-3xl bg-black/5 border border-black/10">
+                    <div className="p-6 rounded-3xl bg-background/5 border border-black/10">
                        <div className="flex items-center justify-between mb-4">
                           <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Status Diagnostic</span>
-                          <Badge className="bg-black text-amber-500 text-[8px] font-black uppercase border-none">{summary.metrics.performance.label}</Badge>
+                          <Badge className="bg-background text-amber-500 text-[8px] font-black uppercase border-none">{summary.metrics.performance.label}</Badge>
                        </div>
                        <div className="flex items-center gap-4">
                           <span className="text-4xl font-black italic tracking-tighter">{summary.metrics.performance.mastery}%</span>
@@ -219,7 +219,7 @@ export default function AcademicMatrixPage() {
                           </div>
                        </div>
                     </div>
-                    <Button onClick={() => window.print()} className="w-full h-12 rounded-2xl bg-black text-amber-500 font-black uppercase tracking-widest hover:bg-black/90 transition-all">
+                    <Button onClick={() => window.print()} className="w-full h-12 rounded-2xl bg-background text-amber-500 font-black uppercase tracking-widest hover:bg-background/90 transition-all">
                        Download Transcript
                     </Button>
                  </div>

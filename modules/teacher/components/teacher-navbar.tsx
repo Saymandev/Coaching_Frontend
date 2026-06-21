@@ -34,7 +34,7 @@ export function TeacherNavbar() {
   const { toggleSidebar } = useUIStore();
 
   return (
-    <nav className="h-20 border-b border-border/50 bg-black/40 backdrop-blur-3xl sticky top-0 z-40 px-4 md:px-8 flex items-center justify-between">
+    <nav className="h-20 border-b border-border/50 bg-background/40 backdrop-blur-3xl sticky top-0 z-40 px-4 md:px-8 flex items-center justify-between">
       {/* Context Branding */}
       <div className="flex items-center gap-4 md:gap-6">
          {/* Mobile Trigger */}

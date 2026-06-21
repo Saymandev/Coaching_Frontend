@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 export default function MaintenancePage() {
   return (
-    <div className="h-screen w-full bg-black flex flex-col items-center justify-center p-6 text-center overflow-hidden relative">
+    <div className="h-screen w-full bg-background flex flex-col items-center justify-center p-6 text-center overflow-hidden relative">
       {/* Background Grid / Aura */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.1)_0%,transparent_70%)]" />
       <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />

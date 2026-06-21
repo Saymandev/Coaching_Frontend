@@ -53,7 +53,7 @@ export function NotificationPanel() {
           )}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-80 bg-black/95 border-border rounded-2xl backdrop-blur-xl p-0 overflow-hidden shadow-2xl">
+      <DropdownMenuContent align="end" className="w-80 bg-background/95 border-border rounded-2xl backdrop-blur-xl p-0 overflow-hidden shadow-2xl">
         <div className="p-4 flex items-center justify-between bg-muted/50 border-b border-border/50">
           <div>
             <DropdownMenuLabel className="text-[10px] uppercase font-black tracking-[0.2em] p-0">Institutional Intelligence</DropdownMenuLabel>

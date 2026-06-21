@@ -65,7 +65,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
   }
 
   return (
-    <div className="rounded-[2rem] border border-border/50 bg-black/40 backdrop-blur-xl overflow-hidden">
+    <div className="rounded-[2rem] border border-border/50 bg-background/40 backdrop-blur-xl overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow className="border-border/50 hover:bg-transparent px-6">
@@ -136,7 +136,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                         <MoreHorizontal className="h-5 w-5" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="bg-black border-border text-foreground rounded-2xl p-2 shadow-2xl">
+                    <DropdownMenuContent align="end" className="bg-background border-border text-foreground rounded-2xl p-2 shadow-2xl">
                       <DropdownMenuItem 
                         onClick={() => onViewResults?.(exam._id)}
                         className="rounded-xl focus:bg-brand-500/10 focus:text-brand-500 gap-3 cursor-pointer py-3 h-10 px-4"

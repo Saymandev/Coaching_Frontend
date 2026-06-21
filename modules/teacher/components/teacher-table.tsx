@@ -43,7 +43,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
     <div className="space-y-4">
       <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-x-auto no-scrollbar">
         <Table className="min-w-[600px] md:min-w-full">
-          <TableHeader className="bg-black/40">
+          <TableHeader className="bg-background/40">
             <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Educator</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Protocol</TableHead>
@@ -127,7 +127,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
                             <MoreVertical className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="bg-black border-border rounded-xl w-40">
+                        <DropdownMenuContent align="end" className="bg-background border-border rounded-xl w-40">
                           <DropdownMenuItem onClick={() => onEdit(teacher)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
                             <Edit2 className="h-4 w-4 text-brand-500" /> Edit Access
                           </DropdownMenuItem>

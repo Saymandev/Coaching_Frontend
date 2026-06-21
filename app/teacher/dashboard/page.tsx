@@ -149,7 +149,7 @@ export default function TeacherDashboard() {
                <h3 className="text-xs md:text-sm font-black uppercase italic tracking-widest text-amber-500">Priority <span className="text-foreground ml-2">Signals</span></h3>
             </div>
             
-            <Card className="bg-black border-border rounded-[2rem] md:rounded-[2.5rem] overflow-hidden p-5 md:p-6 space-y-5 md:space-y-6">
+            <Card className="bg-background border-border rounded-[2rem] md:rounded-[2.5rem] overflow-hidden p-5 md:p-6 space-y-5 md:space-y-6">
                <div className="space-y-4">
                   {stats?.recentDoubts?.length === 0 ? (
                     <div className="py-8 text-center">

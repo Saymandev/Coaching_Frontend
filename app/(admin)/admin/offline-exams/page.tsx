@@ -194,7 +194,7 @@ export default function OfflineExamsPage() {
              max={8} 
              value={numberOfSets}
              onChange={(e) => setNumberOfSets(Number(e.target.value))}
-             className="w-16 h-8 bg-black text-foreground text-center text-sm font-black rounded-xl border border-border outline-none focus:border-brand-500/50"
+             className="w-16 h-8 bg-background text-foreground text-center text-sm font-black rounded-xl border border-border outline-none focus:border-brand-500/50"
            />
         </div>
       </div>
@@ -210,7 +210,7 @@ export default function OfflineExamsPage() {
         placeholder="SCAN ASSESSMENT TERMINAL..."
       />
 
-      <div className="rounded-[2rem] border border-border/50 bg-black/40 backdrop-blur-xl overflow-hidden">
+      <div className="rounded-[2rem] border border-border/50 bg-background/40 backdrop-blur-xl overflow-hidden">
         {isLoading ? (
           <div className="w-full h-96 flex flex-col items-center justify-center gap-4 border border-border/50 rounded-[2rem] bg-muted/50">
             <Activity className="h-8 w-8 text-brand-500 animate-spin" />
@@ -281,7 +281,7 @@ export default function OfflineExamsPage() {
                               Generate Printables
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="w-56 bg-black border-border rounded-2xl p-2 shadow-2xl">
+                          <DropdownMenuContent align="end" className="w-56 bg-background border-border rounded-2xl p-2 shadow-2xl">
                             <DropdownMenuLabel className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground">Print Options</DropdownMenuLabel>
                             <DropdownMenuSeparator className="bg-muted/50" />
                             <DropdownMenuItem onClick={() => triggerPrintQuestionPaper(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 focus:bg-brand-500/10 focus:text-brand-500">
@@ -305,7 +305,7 @@ export default function OfflineExamsPage() {
                               Score Entry
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="w-56 bg-black border-border rounded-2xl p-2 shadow-2xl">
+                          <DropdownMenuContent align="end" className="w-56 bg-background border-border rounded-2xl p-2 shadow-2xl">
                             <DropdownMenuLabel className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground">Entry Mode</DropdownMenuLabel>
                             <DropdownMenuSeparator className="bg-muted/50" />
                             <DropdownMenuItem onClick={() => openSingleEntry(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 focus:bg-brand-500/10 focus:text-brand-500">

@@ -203,7 +203,7 @@ export default function StudentPaymentsPage() {
                      window.open(`https://wa.me/${contactInfo.whatsapp.replace(/\D/g, '')}`, '_blank');
                   }
                }}
-               className="h-12 px-6 rounded-2xl bg-black text-foreground text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all"
+               className="h-12 px-6 rounded-2xl bg-background text-foreground text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all"
             >
                Contact Accountant <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

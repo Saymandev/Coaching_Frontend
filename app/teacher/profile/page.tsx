@@ -64,7 +64,7 @@ export default function TeacherProfilePage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-black space-y-4">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background space-y-4">
         <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center animate-pulse">
           <ShieldCheck className="w-8 h-8 text-indigo-500" />
         </div>
@@ -76,7 +76,7 @@ export default function TeacherProfilePage() {
   const user = profile?.user || {};
 
   return (
-    <div className="min-h-screen bg-black text-foreground selection:bg-indigo-500/30 animate-in fade-in duration-1000">
+    <div className="min-h-screen bg-background text-foreground selection:bg-indigo-500/30 animate-in fade-in duration-1000">
       <div className="max-w-[1400px] mx-auto space-y-10 pb-20 p-6 md:p-12">
         
         {/* --- TACTICAL FACULTY BANNER --- */}

@@ -47,7 +47,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
 
       <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-x-auto no-scrollbar">
         <Table className="min-w-[800px] md:min-w-full">
-          <TableHeader className="bg-black/40">
+          <TableHeader className="bg-background/40">
             <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Cohort Node</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Curriculum</TableHead>

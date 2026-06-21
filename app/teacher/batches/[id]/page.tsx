@@ -143,7 +143,7 @@ export default function BatchControlCenter() {
         <Link href={`/teacher/courses/${batch?.course?._id}`}>
           <Card className="bg-brand-500 border-none rounded-[2.5rem] p-8 h-full hover:bg-brand-600 group transition-all duration-500 flex flex-col justify-between text-black">
              <div className="space-y-6">
-                <div className="h-16 w-16 rounded-2xl bg-black/10 flex items-center justify-center border border-black/5">
+                <div className="h-16 w-16 rounded-2xl bg-background/10 flex items-center justify-center border border-black/5">
                    <BookOpen className="h-8 w-8 text-black" />
                 </div>
                 <div className="space-y-2">

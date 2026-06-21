@@ -232,7 +232,7 @@ export default function AnalyticsPage() {
                
                <div className="relative z-10">
                   <div className="flex items-center gap-2 mb-4">
-                     <div className="h-2 w-2 rounded-full bg-black animate-pulse" />
+                     <div className="h-2 w-2 rounded-full bg-background animate-pulse" />
                      <span className="text-[10px] font-black uppercase tracking-[0.3em]">Live Pulse</span>
                   </div>
                   <h4 className="text-6xl font-black italic tracking-tighter leading-none mb-2">{stats?.activeEngagement || '0'}%</h4>

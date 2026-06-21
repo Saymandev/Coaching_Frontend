@@ -66,7 +66,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-black/20 backdrop-blur-3xl rounded-[2.5rem] border border-border/50 overflow-hidden animate-in slide-in-from-right-8 duration-500">
+    <div className="flex-1 flex flex-col bg-background/20 backdrop-blur-3xl rounded-[2.5rem] border border-border/50 overflow-hidden animate-in slide-in-from-right-8 duration-500">
       {/* Detail Header HUD */}
       <div className="p-4 border-b border-border/50 bg-muted/30">
          <div className="flex justify-between items-start gap-4">
@@ -162,7 +162,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                    <div className="flex items-center gap-3">
                       <div className={cn(
                         "h-8 w-8 rounded-xl flex items-center justify-center",
-                        reply.isSolution ? "bg-black/20" : "bg-muted/50"
+                        reply.isSolution ? "bg-background/20" : "bg-muted/50"
                       )}>
                          <User className={cn("h-4 w-4", reply.isSolution ? "text-black" : "text-brand-500")} />
                       </div>
@@ -188,7 +188,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                    )}
 
                    {reply.isSolution && (
-                      <div className="flex items-center gap-2 bg-black/20 px-3 py-1 rounded-full">
+                      <div className="flex items-center gap-2 bg-background/20 px-3 py-1 rounded-full">
                          <ShieldCheck className="h-3 w-3 text-black" />
                          <span className="text-[8px] font-black uppercase tracking-widest text-black">Official Resolution</span>
                       </div>
@@ -276,7 +276,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                   </div>
                   <Textarea 
                     placeholder="SYNTHESIZE ACADEMIC RESOLUTION..."
-                    className="w-full bg-black/40 border border-border focus:border-brand-500/50 rounded-xl min-h-[80px] py-4 pl-12 pr-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
+                    className="w-full bg-background/40 border border-border focus:border-brand-500/50 rounded-xl min-h-[80px] py-4 pl-12 pr-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                   />

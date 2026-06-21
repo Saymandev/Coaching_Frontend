@@ -29,7 +29,7 @@ export const Navbar = () => {
   const { setSearchOpen, toggleSidebar } = useUIStore();
 
   return (
-    <header className="h-20 border-b border-border/50 bg-black/50 backdrop-blur-xl sticky top-0 z-40 px-4 md:px-8 flex items-center justify-between">
+    <header className="h-20 border-b border-border/50 bg-background/50 backdrop-blur-xl sticky top-0 z-40 px-4 md:px-8 flex items-center justify-between">
       <div className="flex items-center gap-4 md:gap-6">
          {/* Mobile Trigger */}
          <Button 
@@ -79,7 +79,7 @@ export const Navbar = () => {
               <ChevronDown className="h-3 w-3 text-muted-foreground" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56 bg-black border-border rounded-xl">
+          <DropdownMenuContent align="end" className="w-56 bg-background border-border rounded-xl">
             <DropdownMenuLabel className="text-[10px] uppercase font-black text-muted-foreground p-3 tracking-widest">Account Matrix</DropdownMenuLabel>
             <DropdownMenuSeparator className="bg-muted/50" />
             <DropdownMenuItem asChild className="p-0 border-none">

@@ -129,7 +129,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                             <SelectValue placeholder="Status..." />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           <SelectItem value="draft" className="uppercase text-[10px] font-bold">Draft</SelectItem>
                           <SelectItem value="published" className="uppercase text-[10px] font-bold">Published</SelectItem>
                           <SelectItem value="archived" className="uppercase text-[10px] font-bold">Archived</SelectItem>

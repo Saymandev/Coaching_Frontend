@@ -63,7 +63,7 @@ export default function ChatPage() {
         </div>
       )}
 
-      <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-border/50 bg-black/20 backdrop-blur-3xl shadow-2xl">
+      <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-border/50 bg-background/20 backdrop-blur-3xl shadow-2xl">
         {/* Sidebar Sector */}
         <div className={cn(
           "w-full md:w-80 flex shrink-0",

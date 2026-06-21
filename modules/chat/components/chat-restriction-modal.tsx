@@ -72,7 +72,7 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md bg-black border-border rounded-[2.5rem] p-10 shadow-2xl overflow-hidden">
+      <DialogContent className="max-w-md bg-background border-border rounded-[2.5rem] p-10 shadow-2xl overflow-hidden">
         {/* HUD Background Decoration */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
            <div className="absolute top-0 right-0 w-64 h-64 bg-red-500 rounded-full blur-[100px]" />

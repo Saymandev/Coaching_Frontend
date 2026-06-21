@@ -29,7 +29,7 @@ export function GuardianTable({ guardians, isLoading, onEdit, onDelete, isDeleti
     <div className="space-y-4">
       <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-hidden">
         <Table>
-          <TableHeader className="bg-black/40">
+          <TableHeader className="bg-background/40">
             <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Guardian Profile</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Contact Link</TableHead>

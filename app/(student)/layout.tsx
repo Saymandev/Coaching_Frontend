@@ -33,14 +33,14 @@ export default function StudentLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
-        <div className="min-h-screen bg-black text-foreground selection:bg-brand-500/30 font-sans">
+        <div className="min-h-screen bg-background text-foreground selection:bg-brand-500/30 font-sans">
           {!isImmersive && <StudentSidebar />}
           
           {/* Mobile Overlay for Sidebar */}
           {!isImmersive && isSidebarOpen && (
             <div 
               onClick={toggleSidebar}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-300" 
+              className="fixed inset-0 bg-background/60 backdrop-blur-sm z-40 lg:hidden animate-in fade-in duration-300" 
             />
           )}
 

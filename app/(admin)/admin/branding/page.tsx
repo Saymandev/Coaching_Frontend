@@ -153,7 +153,7 @@ export default function BrandingPage() {
                     )}
                     
                     {/* Upload Overlay */}
-                    <label className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 cursor-pointer">
+                    <label className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 cursor-pointer">
                       <ImageIcon className="h-6 w-6 text-brand-500" />
                       <span className="text-[8px] font-black uppercase tracking-widest text-foreground">Upload Asset</span>
                       <input 

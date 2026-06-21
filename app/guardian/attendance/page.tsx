@@ -53,7 +53,7 @@ export default function AttendanceRegistryPage() {
           >
             <Avatar className="h-6 w-6 border border-black/10">
               <AvatarImage src={(ward.user as any).avatarUrl} />
-              <AvatarFallback className="bg-black/20 text-[8px] font-black">{(ward.user as any).fullName?.[0]}</AvatarFallback>
+              <AvatarFallback className="bg-background/20 text-[8px] font-black">{(ward.user as any).fullName?.[0]}</AvatarFallback>
             </Avatar>
             <span className="text-[10px] font-black uppercase tracking-widest">{(ward.user as any).fullName}</span>
           </button>

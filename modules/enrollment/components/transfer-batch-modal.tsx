@@ -74,7 +74,7 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
           <div className="space-y-3">
             <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Target Cohort</label>
             <Select value={selectedBatchId} onValueChange={setSelectedBatchId} disabled={isLoadingBatches || isTransferring}>
-              <SelectTrigger className="bg-black/50 border-border h-12 rounded-xl focus:ring-blue-500/50">
+              <SelectTrigger className="bg-background/50 border-border h-12 rounded-xl focus:ring-blue-500/50">
                 <SelectValue placeholder={isLoadingBatches ? "Scanning cohorts..." : "Select target cohort"} />
               </SelectTrigger>
               <SelectContent className="bg-[#0f0f0f] border-border text-foreground max-h-[200px]">

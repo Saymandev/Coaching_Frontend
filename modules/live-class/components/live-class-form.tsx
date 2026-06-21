@@ -163,7 +163,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                               <SelectValue placeholder={isTeachersLoading ? "Scanning..." : "Select teacher..."} />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="bg-black border-border max-h-64">
+                          <SelectContent className="bg-background border-border max-h-64">
                             {teachers?.map((teacher: any) => (
                               <SelectItem key={teacher._id} className="text-xs" value={teacher._id}>
                                 {teacher.user?.fullName}
@@ -221,7 +221,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                             <SelectValue placeholder="Status" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-black border-border">
+                        <SelectContent className="bg-background border-border">
                           <SelectItem value="scheduled">SCHEDULED</SelectItem>
                           <SelectItem value="live">LIVE</SelectItem>
                           <SelectItem value="completed">COMPLETED</SelectItem>
@@ -241,7 +241,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                     <FormItem>
                       <FormLabel className="text-brand-500 font-black tracking-widest">Broadcast Link (Zoom/Meet)</FormLabel>
                       <FormControl>
-                        <Input placeholder="https://zoom.us/j/..." className="bg-black/50 border-brand-500/20" {...field} />
+                        <Input placeholder="https://zoom.us/j/..." className="bg-background/50 border-brand-500/20" {...field} />
                       </FormControl>
                     </FormItem>
                   )}
@@ -253,7 +253,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                     <FormItem>
                       <FormLabel className="text-muted-foreground font-black tracking-widest">Archive Link (Recording)</FormLabel>
                       <FormControl>
-                        <Input placeholder="Optional recording URL..." className="bg-black/20 border-border" {...field} />
+                        <Input placeholder="Optional recording URL..." className="bg-background/20 border-border" {...field} />
                       </FormControl>
                     </FormItem>
                   )}

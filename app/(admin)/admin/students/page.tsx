@@ -427,7 +427,7 @@ export default function StudentsPage() {
 
       {/* Identity Configuration Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-3xl bg-black border-border rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 overflow-hidden">
+        <DialogContent className="max-w-3xl bg-background border-border rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-8 overflow-hidden">
           <div className="absolute top-0 right-0 p-20 -m-10 bg-brand-500/5 rounded-full blur-[80px] pointer-events-none" />
           
           <DialogHeader className="relative z-10 space-y-3 md:space-y-4 mb-6 md:mb-8">

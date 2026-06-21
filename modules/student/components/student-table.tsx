@@ -96,7 +96,7 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                         <MoreVertical className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="bg-black border-border rounded-xl w-40">
+                    <DropdownMenuContent align="end" className="bg-background border-border rounded-xl w-40">
                       <DropdownMenuItem onClick={() => onView(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
                         <Eye className="h-4 w-4 text-brand-500" /> View Protocol
                       </DropdownMenuItem>

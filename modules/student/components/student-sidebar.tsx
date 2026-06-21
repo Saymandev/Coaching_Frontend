@@ -248,9 +248,9 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
 
       {/* Tooltip for collapsed state */}
       {!isOpen && (
-        <div className="absolute left-16 bg-black border border-border px-3 py-2 rounded-xl text-[9px] uppercase font-black tracking-[0.2em] opacity-0 pointer-events-none group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50 whitespace-nowrap shadow-2xl">
+        <div className="absolute left-16 bg-background border border-border px-3 py-2 rounded-xl text-[9px] uppercase font-black tracking-[0.2em] opacity-0 pointer-events-none group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50 whitespace-nowrap shadow-2xl">
           {item.name}
-          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-black border-l border-b border-border rotate-45" />
+          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-background border-l border-b border-border rotate-45" />
         </div>
       )}
     </Link>

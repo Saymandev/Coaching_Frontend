@@ -107,7 +107,7 @@ export default function GuardianDashboardPage() {
             >
               <Avatar className="h-6 w-6 md:h-8 md:w-8 border border-black/10">
                 <AvatarImage src={(ward.user as any).avatarUrl} />
-                <AvatarFallback className="bg-black/20 text-[8px] md:text-[10px] font-black">{(ward.user as any).fullName?.[0]}</AvatarFallback>
+                <AvatarFallback className="bg-background/20 text-[8px] md:text-[10px] font-black">{(ward.user as any).fullName?.[0]}</AvatarFallback>
               </Avatar>
               <div className="flex flex-col items-start">
                  <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest truncate max-w-[80px] md:max-w-none">{(ward.user as any).fullName}</span>
@@ -224,14 +224,14 @@ export default function GuardianDashboardPage() {
                         <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-60">Strategic Action</span>
                         <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter leading-tight">Financial <br className="hidden md:block" /> Handshake</h3>
                      </div>
-                     <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-black/5 border border-black/10">
+                     <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-background/5 border border-black/10">
                         <div className="flex items-center justify-between mb-1">
                            <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-40">Settlement</span>
                            <CreditCard className="h-4 w-4 opacity-40" />
                         </div>
                         <span className="text-2xl md:text-3xl font-black tracking-tighter">৳{summary.metrics.totalBalance}</span>
                      </div>
-                     <Button className="w-full h-12 md:h-14 rounded-xl md:rounded-2xl bg-black text-amber-500 font-black uppercase tracking-widest hover:bg-black/90 transition-all gap-2 group-hover:scale-[1.02] text-[9px] md:text-[10px]">
+                     <Button className="w-full h-12 md:h-14 rounded-xl md:rounded-2xl bg-background text-amber-500 font-black uppercase tracking-widest hover:bg-background/90 transition-all gap-2 group-hover:scale-[1.02] text-[9px] md:text-[10px]">
                         Settle Dues <ArrowUpRight className="h-4 w-4" />
                      </Button>
                   </div>

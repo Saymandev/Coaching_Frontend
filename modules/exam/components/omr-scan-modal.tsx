@@ -421,7 +421,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
         <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-8 pt-2 sm:pt-4 flex flex-col">
           {isCameraActive ? (
-            <div className="relative rounded-3xl overflow-hidden bg-black aspect-[3/4] max-h-[60vh] w-full flex-shrink-0 flex flex-col items-center justify-center border-2 border-brand-500/50 mx-auto">
+            <div className="relative rounded-3xl overflow-hidden bg-background aspect-[3/4] max-h-[60vh] w-full flex-shrink-0 flex flex-col items-center justify-center border-2 border-brand-500/50 mx-auto">
               <video 
                 ref={(el) => {
                   videoRef.current = el;
@@ -446,7 +446,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                     <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-brand-500 animate-pulse" />
                  </div>
                  <div className="absolute top-8 text-center w-full flex justify-center flex-col items-center gap-2">
-                    <p className="bg-black/60 px-4 py-2 rounded-full text-[10px] font-bold text-foreground uppercase tracking-widest backdrop-blur-md border border-border">
+                    <p className="bg-background/60 px-4 py-2 rounded-full text-[10px] font-bold text-foreground uppercase tracking-widest backdrop-blur-md border border-border">
                       Align OMR sheet within the frame
                     </p>
                     <button 
@@ -455,9 +455,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                       className={`px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest backdrop-blur-md border transition-colors ${
                         isAutoCaptureEnabled 
                           ? autoCaptureProgress > 50 
-                            ? 'bg-black/60 text-brand-400 border-brand-500/50' 
-                            : 'bg-black/60 text-brand-500/50 border-border hover:border-brand-500/30'
-                          : 'bg-black/40 text-muted-foreground/50 border-border/50 hover:border-border'
+                            ? 'bg-background/60 text-brand-400 border-brand-500/50' 
+                            : 'bg-background/60 text-brand-500/50 border-border hover:border-brand-500/30'
+                          : 'bg-background/40 text-muted-foreground/50 border-border/50 hover:border-border'
                       }`}
                     >
                       {isAutoCaptureEnabled 
@@ -475,7 +475,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
               {/* Camera Controls */}
               <div className="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-10 z-20">
-                 <Button type="button" variant="outline" className="rounded-full bg-black/50 border-border text-foreground backdrop-blur-md" onClick={stopCamera}>
+                 <Button type="button" variant="outline" className="rounded-full bg-background/50 border-border text-foreground backdrop-blur-md" onClick={stopCamera}>
                    Cancel
                  </Button>
                  
@@ -552,7 +552,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 <div className="w-full sm:w-[350px] flex gap-2">
                   <Input 
                     placeholder="Type Roll..." 
-                    className="bg-black border-border w-28 h-10 text-xs"
+                    className="bg-background border-border w-28 h-10 text-xs"
                     onChange={(e) => {
                       const val = e.target.value;
                       if (val.length >= 3) {
@@ -562,10 +562,10 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                     }}
                   />
                   <Select value={selectedStudent} onValueChange={setSelectedStudent}>
-                    <SelectTrigger className="bg-black border-border h-10 flex-1">
+                    <SelectTrigger className="bg-background border-border h-10 flex-1">
                       <SelectValue placeholder="Select Student..." />
                     </SelectTrigger>
-                    <SelectContent className="bg-black border-border max-h-60 overflow-y-auto custom-scrollbar">
+                    <SelectContent className="bg-background border-border max-h-60 overflow-y-auto custom-scrollbar">
                       {scanResult?.detectedRegNumber && !students.some((s: any) => s.omrRoll === scanResult.detectedRegNumber || s.sscRegistration === scanResult.detectedRegNumber || s.hscRegistration === scanResult.detectedRegNumber) && (
                         <div className="p-2 text-xs font-bold text-amber-500 bg-amber-500/10 mb-2 border-b border-amber-500/20 rounded-t-md">
                           Scanned Roll: {scanResult.detectedRegNumber} (Not Found)
@@ -585,7 +585,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               </div>
 
               {/* Legend */}
-              <div className="flex items-center gap-6 px-4 py-2 bg-black/20 rounded-lg text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center gap-6 px-4 py-2 bg-background/20 rounded-lg text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-3 w-3 text-brand-500/50" />
                   <span>Confident Mark</span>
