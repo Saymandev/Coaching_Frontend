@@ -56,8 +56,8 @@ export const ResultService = {
     return data;
   },
 
-  publishResultsAndSendSms: async (examId: string) => {
-    const { data } = await api.post(`/result/exam/${examId}/publish-results`);
+  publishResultsAndSendSms: async (examId: string, batchId?: string) => {
+    const { data } = await api.post(`/result/exam/${examId}/publish-results`, { batchId });
     return data;
   },
 

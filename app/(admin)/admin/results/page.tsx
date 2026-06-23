@@ -96,7 +96,7 @@ export default function ResultsPage() {
 
   const queryClient = useQueryClient();
   const publishMutation = useMutation({
-    mutationFn: () => ResultService.publishResultsAndSendSms(selectedExamId as string),
+    mutationFn: () => ResultService.publishResultsAndSendSms(selectedExamId as string, selectedBatchId || undefined),
     onSuccess: (data) => {
       toast({
         title: 'SMS Broadcast Complete',
@@ -119,7 +119,13 @@ export default function ResultsPage() {
     if (!selectedExamId) return;
     setIsPrintingNoticeBoard(true);
     try {
-      const allResults = await ResultService.getByExamId(selectedExamId);
+      const allResultsReq = await ResultService.getAllResults({ 
+        examId: selectedExamId, 
+        batchId: selectedBatchId || undefined, 
+        courseId: selectedCourseId || undefined, 
+        limit: 10000 
+      });
+      const allResults = allResultsReq.data || [];
       
       if (!allResults || allResults.length === 0) {
         toast({
@@ -465,7 +471,7 @@ export default function ResultsPage() {
           </div>
         </div>
         {selectedExamId && (
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 md:mt-0 relative z-10 w-full md:w-auto">
             <Button
               onClick={handlePrintNoticeBoard}
               disabled={isPrintingNoticeBoard}
@@ -482,7 +488,7 @@ export default function ResultsPage() {
             {(!selectedExam?.batch || (selectedExam.batch as any).isStudentSmsEnabled !== false || (selectedExam.batch as any).isGuardianSmsEnabled !== false) && (
               <Button 
                 onClick={() => {
-                  if (window.confirm('Are you sure you want to broadcast SMS to all students in this exam? This will send their scores and ranks.')) {
+                  if (window.confirm('Are you sure you want to broadcast SMS to all students in this selected batch/exam? This will send their scores and ranks.')) {
                     publishMutation.mutate();
                   }
                 }}
