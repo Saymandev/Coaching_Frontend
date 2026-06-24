@@ -181,6 +181,7 @@ export default function ResultsPage() {
           const skipped = res.totalSkipped ?? 0;
           const penalty = res.totalNegativeMarks ?? 0;
           const score = res.totalMarksObtained ?? 0;
+          const examTotalMarks = res.totalMarks || totalMarks || 100;
 
           return `
             <tr>
@@ -191,6 +192,7 @@ export default function ResultsPage() {
               <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${wrong}</td>
               <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${skipped}</td>
               <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${penalty > 0 ? `-${penalty}` : '0'}</td>
+              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${examTotalMarks}</td>
               <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${score}</td>
             </tr>
           `;
@@ -298,6 +300,7 @@ export default function ResultsPage() {
                       <th style="width: 60px; border: 1px solid #000000; text-align: center;">Wrong</th>
                       <th style="width: 60px; border: 1px solid #000000; text-align: center;">Skip</th>
                       <th style="width: 70px; border: 1px solid #000000; text-align: center;">Penalty</th>
+                      <th style="width: 70px; border: 1px solid #000000; text-align: center;">Total</th>
                       <th style="width: 70px; border: 1px solid #000000; text-align: center;">Score</th>
                     </tr>
                   </thead>
