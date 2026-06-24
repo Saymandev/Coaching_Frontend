@@ -160,7 +160,14 @@ export default function ResultsPage() {
           day: 'numeric'
         }) : new Date().toLocaleDateString();
 
-        const examBatch = selectedExam?.batch?.name ||
+        let filteredBatchName = null;
+        if (selectedBatchId && batches) {
+          const b = batches.find((b: any) => b._id === selectedBatchId);
+          if (b) filteredBatchName = b.name;
+        }
+
+        const examBatch = filteredBatchName || 
+                          selectedExam?.batch?.name ||
                           ((sortedResults[0]?.student as any)?.batch && typeof (sortedResults[0].student as any).batch === 'object' ? (sortedResults[0].student as any).batch.name : null) ||
                           (sortedResults[0]?.student as any)?.batch ||
                           "General Batch";
