@@ -81,6 +81,7 @@ export default function SmsOutboxPage() {
 
   // Dynamic Credentials State
   const [smsGateUsername, setSmsGateUsername] = useState('');
+  const [smsGatePassword, setSmsGatePassword] = useState('');
   const [smsGateDeviceId, setSmsGateDeviceId] = useState('');
   const [bulkSmsBdApiKey, setBulkSmsBdApiKey] = useState('');
   const [bulkSmsBdSenderId, setBulkSmsBdSenderId] = useState('');
