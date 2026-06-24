@@ -81,8 +81,9 @@ export default function SmsOutboxPage() {
 
   // Dynamic Credentials State
   const [smsGateUsername, setSmsGateUsername] = useState('');
-  const [smsGatePassword, setSmsGatePassword] = useState('');
   const [smsGateDeviceId, setSmsGateDeviceId] = useState('');
+  const [bulkSmsBdApiKey, setBulkSmsBdApiKey] = useState('');
+  const [bulkSmsBdSenderId, setBulkSmsBdSenderId] = useState('');
   const [isSavingCredentials, setIsSavingCredentials] = useState(false);
 
   // Target batch/all recipients
@@ -108,10 +109,14 @@ export default function SmsOutboxPage() {
         const userSetting = data.find((s: any) => s.key === 'SMSGATE_USERNAME');
         const passSetting = data.find((s: any) => s.key === 'SMSGATE_PASSWORD');
         const deviceSetting = data.find((s: any) => s.key === 'SMSGATE_DEVICE_ID');
+        const apiKeySetting = data.find((s: any) => s.key === 'BULKSMSBD_API_KEY');
+        const senderIdSetting = data.find((s: any) => s.key === 'BULKSMSBD_SENDER_ID');
 
         if (userSetting?.value) setSmsGateUsername(userSetting.value);
         if (passSetting?.value) setSmsGatePassword(passSetting.value);
         if (deviceSetting?.value) setSmsGateDeviceId(deviceSetting.value);
+        if (apiKeySetting?.value) setBulkSmsBdApiKey(apiKeySetting.value);
+        if (senderIdSetting?.value) setBulkSmsBdSenderId(senderIdSetting.value);
       } catch (err) {
         console.error('Failed to load settings:', err);
       }
@@ -126,6 +131,8 @@ export default function SmsOutboxPage() {
         SMSGATE_USERNAME: smsGateUsername,
         SMSGATE_PASSWORD: smsGatePassword,
         SMSGATE_DEVICE_ID: smsGateDeviceId,
+        BULKSMSBD_API_KEY: bulkSmsBdApiKey,
+        BULKSMSBD_SENDER_ID: bulkSmsBdSenderId,
       });
       toast({
         title: 'Credentials Saved ✅',
@@ -1085,25 +1092,63 @@ export default function SmsOutboxPage() {
                         />
                       </div>
                     </div>
-                    <Button
-                      onClick={handleSaveCredentials}
-                      disabled={isSavingCredentials}
-                      className="w-full bg-brand-500 hover:bg-brand-400 text-black rounded-xl font-black py-4 uppercase tracking-widest text-[9px] h-9 gap-1.5 transition-all duration-300"
-                    >
-                      {isSavingCredentials ? (
-                        <>
-                          <Loader2 className="h-3 w-3 animate-spin" />
-                          Saving...
-                        </>
-                      ) : (
-                        <>
-                          <Settings className="h-3.5 w-3.5" />
-                          Save & Apply Credentials
-                        </>
-                      )}
-                    </Button>
                   </div>
                 </div>
+
+                {/* Bulk SMS BD */}
+                <div className="space-y-4">
+                  <h3 className="text-xs font-black uppercase tracking-widest text-foreground flex items-center gap-2">
+                    <Key className="h-4 w-4 text-brand-400" />
+                    Bulk SMS BD Credentials
+                  </h3>
+                  <div className="bg-muted/50 border border-border/50 p-4 rounded-xl space-y-4">
+                    <div className="space-y-1">
+                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">BULKSMSBD_API_KEY</label>
+                      <div className="relative">
+                        <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <Input
+                          placeholder="API Key"
+                          value={bulkSmsBdApiKey}
+                          onChange={(e) => setBulkSmsBdApiKey(e.target.value)}
+                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">BULKSMSBD_SENDER_ID</label>
+                      <div className="relative">
+                        <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <Input
+                          placeholder="Sender ID (Optional)"
+                          value={bulkSmsBdSenderId}
+                          onChange={(e) => setBulkSmsBdSenderId(e.target.value)}
+                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Save Button spanning full width below the two columns */}
+              <div className="pt-2">
+                <Button
+                  onClick={handleSaveCredentials}
+                  disabled={isSavingCredentials}
+                  className="w-full bg-brand-500 hover:bg-brand-400 text-black rounded-xl font-black py-4 uppercase tracking-widest text-[9px] h-12 gap-2 transition-all duration-300"
+                >
+                  {isSavingCredentials ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Saving...
+                    </>
+                  ) : (
+                    <>
+                      <Settings className="h-4 w-4" />
+                      Save & Apply All Credentials
+                    </>
+                  )}
+                </Button>
               </div>
 
               {/* Real-time Delivery Reports (Webhook Setup) */}
