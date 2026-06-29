@@ -190,6 +190,7 @@ export default function ResultsPage() {
           previousCorrect = correct;
           
           const rank = currentRank;
+          const serial = index + 1;
           const name = res.student?.user?.fullName || "N/A";
           const omrRoll = res.student?.omrRoll || "N/A";
           const wrong = res.totalWrong ?? 0;
@@ -199,7 +200,7 @@ export default function ResultsPage() {
 
           return `
             <tr>
-              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${rank}</td>
+              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${serial}</td>
               <td style="text-align: center; font-weight: 700; font-family: monospace; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${omrRoll}</td>
               <td style="font-weight: 600; text-transform: uppercase; border: 1px solid #000000; padding: 6px 8px; font-size: 12px; color: #000000;">${name}</td>
               <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${correct}</td>
@@ -208,6 +209,7 @@ export default function ResultsPage() {
               <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${penalty > 0 ? `-${penalty}` : '0'}</td>
               <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${examTotalMarks}</td>
               <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${score}</td>
+              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000; background-color: #f8f8f8;">${rank}</td>
             </tr>
           `;
         }).join('');
@@ -307,15 +309,16 @@ export default function ResultsPage() {
                 <table class="result-table">
                   <thead>
                     <tr>
-                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Merit</th>
+                      <th style="width: 40px; border: 1px solid #000000; text-align: center;">SL</th>
                       <th style="width: 80px; border: 1px solid #000000; text-align: center;">Roll</th>
                       <th style="border: 1px solid #000000; text-align: left; padding-left: 8px;">Student Name</th>
-                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Right</th>
-                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Wrong</th>
-                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Skip</th>
-                      <th style="width: 70px; border: 1px solid #000000; text-align: center;">Penalty</th>
-                      <th style="width: 70px; border: 1px solid #000000; text-align: center;">Total</th>
-                      <th style="width: 70px; border: 1px solid #000000; text-align: center;">Score</th>
+                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Right</th>
+                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Wrong</th>
+                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Skip</th>
+                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Penalty</th>
+                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Total</th>
+                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Score</th>
+                      <th style="width: 50px; border: 1px solid #000000; text-align: center; background-color: #f8f8f8;">Merit</th>
                     </tr>
                   </thead>
                   <tbody>
