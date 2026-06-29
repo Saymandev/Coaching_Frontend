@@ -172,15 +172,25 @@ export default function ResultsPage() {
                           (sortedResults[0]?.student as any)?.batch ||
                           "General Batch";
 
+        let currentRank = 1;
+        let previousScore: number | null = null;
+
         const rowsHtml = sortedResults.map((res: any, index: number) => {
-          const rank = index + 1;
+          const score = res.totalMarksObtained ?? 0;
+          
+          // Tie-handling logic for competitive ranking
+          if (previousScore !== null && score < previousScore) {
+            currentRank = index + 1;
+          }
+          previousScore = score;
+          
+          const rank = currentRank;
           const name = res.student?.user?.fullName || "N/A";
           const omrRoll = res.student?.omrRoll || "N/A";
           const correct = res.totalCorrect ?? 0;
           const wrong = res.totalWrong ?? 0;
           const skipped = res.totalSkipped ?? 0;
           const penalty = res.totalNegativeMarks ?? 0;
-          const score = res.totalMarksObtained ?? 0;
           const examTotalMarks = res.totalMarks || totalMarks || 100;
 
           return `
