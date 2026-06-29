@@ -146,7 +146,7 @@ export default function ExamResultPage() {
          </div>
 
           {/* 2. Primary Metrics HUD */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
              <div className="p-8 rounded-[2.5rem] bg-brand-500/5 border border-brand-500/10 flex flex-col items-center justify-center gap-2 group hover:border-brand-500/20 transition-all">
                 <CheckCircle2 className="h-5 w-5 text-brand-500 mb-2" />
                 <span className="text-3xl font-black italic text-brand-500">{result.totalCorrect || 0}</span>
@@ -167,14 +167,6 @@ export default function ExamResultPage() {
                 <span className="text-[8px] font-black uppercase tracking-widest text-amber-500/40">Negative Penalty</span>
              </div>
 
-             <div className="p-8 rounded-[2.5rem] bg-blue-500/5 border border-blue-500/10 flex flex-col items-center justify-center gap-2 group hover:border-blue-500/20 transition-all">
-                <Trophy className="h-5 w-5 text-blue-500 mb-2" />
-                <div className="flex items-baseline gap-1">
-                   <span className="text-3xl font-black italic text-blue-500">#{result.rank}</span>
-                   <span className="text-[10px] font-bold text-blue-500/20">/ {result.totalParticipants}</span>
-                </div>
-                <span className="text-[8px] font-black uppercase tracking-widest text-blue-500/40">Merit Position</span>
-             </div>
 
              <div className="p-8 rounded-[2.5rem] bg-muted border border-border flex flex-col items-center justify-center gap-2 group hover:border-border transition-all relative overflow-hidden">
                 <div className={cn(
@@ -423,17 +415,11 @@ export default function ExamResultPage() {
                <table style={{ width: '100%', borderCollapse: 'collapse', border: '2px solid black' }}>
                   <thead>
                      <tr style={{ background: '#f8fafc' }}>
-                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center', width: '25%' }}>Exam Name</th>
-                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Correct</th>
-                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Wrong</th>
-                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Negative Marks</th>
-                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center', background: '#dcfce7' }}>Obtained Marks</th>
-                        <th rowSpan={2} style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Highest Marks</th>
-                        <th colSpan={2} style={{ padding: '10px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Merit Position</th>
-                     </tr>
-                     <tr style={{ background: '#f8fafc' }}>
-                        <th style={{ padding: '8px', border: '1px solid black', fontSize: '10px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Batch Rank</th>
-                        <th style={{ padding: '8px', border: '1px solid black', fontSize: '10px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Overall Rank</th>
+                        <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center', width: '30%' }}>Exam Name</th>
+                        <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Correct</th>
+                        <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Wrong</th>
+                        <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Negative Marks</th>
+                        <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center', background: '#dcfce7' }}>Obtained Marks</th>
                      </tr>
                   </thead>
                   <tbody>
@@ -443,9 +429,6 @@ export default function ExamResultPage() {
                            <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', color: '#dc2626', fontWeight: 'bold' }}>{result.totalWrong || 0}</td>
                            <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', color: '#ea580c', fontWeight: 'bold' }}>-{result.totalNegativeMarks || 0}</td>
                            <td style={{ padding: '12px', border: '1px solid black', fontSize: '12px', textAlign: 'center', fontWeight: '900', color: '#1e3a8a', background: '#dcfce7' }}>{result.totalMarksObtained}</td>
-                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold' }}>{result.highestMarks ?? result.exam?.totalMarks}</td>
-                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold', color: '#1e3a8a' }}>#{result.rank}</td>
-                           <td style={{ padding: '12px', border: '1px solid black', fontSize: '11px', textAlign: 'center', fontWeight: 'bold', color: '#1e3a8a' }}>#{result.rank} / {result.totalParticipants}</td>
                         </tr>
                   </tbody>
                </table>
