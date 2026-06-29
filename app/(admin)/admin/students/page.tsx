@@ -15,8 +15,11 @@ import {
   BookOpen,
   LayoutGrid,
   ShieldCheck,
-  ChevronRight
+  ChevronRight,
+  KeyRound
 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { api } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/hooks/api/use-session';
 import { useCourses } from '@/hooks/api/use-courses';
@@ -53,6 +56,9 @@ export default function StudentsPage() {
   
   const [page, setPage] = useState(1);
   const [restrictionTarget, setRestrictionTarget] = useState<{ id: string; name: string } | null>(null);
+  const [passwordResetTarget, setPasswordResetTarget] = useState<{ id: string; name: string } | null>(null);
+  const [newPassword, setNewPassword] = useState('');
+  const [isResettingPassword, setIsResettingPassword] = useState(false);
   const debouncedSearch = useDebounce(searchTerm, 500);
 
   const { courses } = useCourses();
@@ -90,11 +96,31 @@ export default function StudentsPage() {
   const handleToggleChat = (userId: string) => {
     const student = students.find((s: any) => (s.user?._id || s.user) === userId);
     if (student?.user?.isChatRestricted) {
-      // Immediate release if already restricted
       toggleChatRestriction.mutate(userId);
     } else {
-      // Open modal if not restricted
       setRestrictionTarget({ id: userId, name: student?.user?.fullName || student?.fullName || 'Personnel' });
+    }
+  };
+
+  const handleResetPassword = (student: any) => {
+    const userId = student.user?._id || student.user;
+    const name = student.user?.fullName || student.fullName || 'Personnel';
+    setPasswordResetTarget({ id: userId, name });
+    setNewPassword('');
+  };
+
+  const handleConfirmPasswordReset = async () => {
+    if (!passwordResetTarget || !newPassword.trim()) return;
+    setIsResettingPassword(true);
+    try {
+      await api.patch(`/user/${passwordResetTarget.id}`, { password: newPassword });
+      alert(`Password for ${passwordResetTarget.name} has been updated successfully.`);
+      setPasswordResetTarget(null);
+      setNewPassword('');
+    } catch (err) {
+      alert('Failed to reset password. Please try again.');
+    } finally {
+      setIsResettingPassword(false);
     }
   };
 
@@ -413,6 +439,7 @@ export default function StudentsPage() {
             onToggleChat={handleToggleChat}
             onResolvePeerBlock={(id) => resolvePeerRestriction.mutate(id)}
             onDownloadReport={handleDownloadReport}
+            onResetPassword={handleResetPassword}
           />
 
           <MatrixPagination 
@@ -451,6 +478,41 @@ export default function StudentsPage() {
               onSubmit={handleFormSubmit}
               isLoading={createStudent.isPending || updateStudent.isPending}
             />
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Password Reset Dialog */}
+      <Dialog open={!!passwordResetTarget} onOpenChange={(open) => { if (!open) { setPasswordResetTarget(null); setNewPassword(''); } }}>
+        <DialogContent className="max-w-md bg-background border-border rounded-[1.5rem] p-8">
+          <DialogHeader className="space-y-3 mb-6">
+            <div className="flex items-center gap-2 text-amber-500">
+              <KeyRound className="h-5 w-5" />
+              <span className="text-[10px] font-black uppercase tracking-[0.4em]">Security Protocol</span>
+            </div>
+            <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter">
+              Reset <span className="text-amber-500">Password</span>
+            </DialogTitle>
+            <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              Set a new password for <span className="text-foreground">{passwordResetTarget?.name}</span>.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <Input
+              type="password"
+              placeholder="Enter new password..."
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              className="bg-background border-amber-500/30 focus:border-amber-500 h-12"
+              onKeyDown={(e) => { if (e.key === 'Enter') handleConfirmPasswordReset(); }}
+            />
+            <Button
+              onClick={handleConfirmPasswordReset}
+              disabled={!newPassword.trim() || isResettingPassword}
+              className="w-full h-12 rounded-xl bg-amber-500 hover:bg-amber-600 text-black text-[11px] font-black uppercase tracking-[0.3em]"
+            >
+              {isResettingPassword ? 'Updating...' : 'Confirm Password Reset'}
+            </Button>
           </div>
         </DialogContent>
       </Dialog>

@@ -18,7 +18,8 @@ import {
   GraduationCap,
   MessageSquareOff,
   MessageSquare,
-  ShieldCheck
+  ShieldCheck,
+  KeyRound
 } from 'lucide-react';
 import { 
   DropdownMenu, 
@@ -29,16 +30,17 @@ import {
 import { Badge } from '@/components/ui/badge';
 
 interface StudentTableProps {
-  data: any[]; // Using any because the backend field is 'institution' but type says 'institutionName'
+  data: any[];
   onEdit: (student: any) => void;
   onDelete: (id: string) => void;
   onView: (student: any) => void;
   onToggleChat: (userId: string) => void;
   onResolvePeerBlock: (id: string) => void;
   onDownloadReport: (student: any) => void;
+  onResetPassword: (student: any) => void;
 }
 
-export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onResolvePeerBlock, onDownloadReport }: StudentTableProps) => {
+export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onResolvePeerBlock, onDownloadReport, onResetPassword }: StudentTableProps) => {
   return (
     <div className="rounded-2xl border border-border/50 bg-muted/50 overflow-x-auto no-scrollbar">
       <Table className="min-w-[600px] md:min-w-full">
@@ -105,6 +107,9 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => onEdit(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
                         <Pencil className="h-4 w-4 text-brand-500" /> Edit Metadata
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => onResetPassword(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-amber-500/10 cursor-pointer uppercase tracking-widest text-amber-500">
+                        <KeyRound className="h-4 w-4" /> Reset Password
                       </DropdownMenuItem>
                       <DropdownMenuItem 
                         onClick={() => onToggleChat(student.user?._id || student.user)} 

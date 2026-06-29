@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useBatches } from '@/hooks/api/use-batches';
 import { useCourses } from '@/hooks/api/use-courses';
 import { CourseBatchSelector } from '@/components/shared/course-batch-selector';
+import { MathRenderer } from '@/components/ui/math-renderer';
 
 import { 
   Dialog, 
@@ -784,20 +785,26 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                            {form.watch('examMode') !== 'pdf_omr' && (
                              <>
                                <FormField
-                                 control={form.control}
-                                 name={`questions.${index}.questionText`}
-                                 render={({ field }) => (
-                                   <FormItem>
-                                     <FormControl>
-                                       <Textarea 
-                                         placeholder="Enter evaluative question text..." 
-                                         className="bg-background min-h-[80px]" 
-                                         {...field} 
-                                       />
-                                     </FormControl>
-                                   </FormItem>
-                                 )}
-                               />
+                                  control={form.control}
+                                  name={`questions.${index}.questionText`}
+                                  render={({ field }) => (
+                                    <FormItem>
+                                      <FormControl>
+                                        <Textarea 
+                                          placeholder="Enter evaluative question text... (supports LaTeX: $\frac{1}{2}$ or raw \times)" 
+                                          className="bg-background min-h-[80px]" 
+                                          {...field} 
+                                        />
+                                      </FormControl>
+                                      {field.value && (
+                                        <div className="mt-1 px-3 py-2 rounded-xl bg-brand-500/5 border border-brand-500/10 text-sm">
+                                          <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/40 block mb-1">Preview</span>
+                                          <MathRenderer content={field.value} />
+                                        </div>
+                                      )}
+                                    </FormItem>
+                                  )}
+                                />
 
                                <FormField
                                  control={form.control}
@@ -817,23 +824,30 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                {form.watch(`questions.${index}.type`) === 'mcq' && (
                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                                    {[0, 1, 2, 3].map((optIndex) => (
-                                     <FormField
-                                       key={optIndex}
-                                       control={form.control}
-                                       name={`questions.${index}.options.${optIndex}`}
-                                       render={({ field }) => (
-                                         <div className="relative group/opt">
-                                           <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-muted-foreground/30">
-                                             {String.fromCharCode(65 + optIndex)}
-                                           </div>
-                                           <Input 
-                                             {...field} 
-                                             placeholder={`Option ${optIndex + 1}...`}
-                                             className="pl-8 bg-background/40 h-10 text-sm border-border/50" 
-                                           />
-                                         </div>
-                                       )}
-                                     />
+                                      <FormField
+                                        key={optIndex}
+                                        control={form.control}
+                                        name={`questions.${index}.options.${optIndex}`}
+                                        render={({ field }) => (
+                                          <div className="relative group/opt space-y-1">
+                                            <div className="relative">
+                                              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-muted-foreground/30">
+                                                {String.fromCharCode(65 + optIndex)}
+                                              </div>
+                                              <Input 
+                                                {...field} 
+                                                placeholder={`Option ${optIndex + 1}... (supports LaTeX: $\\times$)`}
+                                                className="pl-8 bg-background/40 h-10 text-sm border-border/50" 
+                                              />
+                                            </div>
+                                            {field.value && (
+                                              <div className="px-2 py-1 rounded-lg bg-brand-500/5 border border-brand-500/10 text-xs">
+                                                <MathRenderer content={field.value} />
+                                              </div>
+                                            )}
+                                          </div>
+                                        )}
+                                      />
                                    ))}
                                  </div>
                                )}
