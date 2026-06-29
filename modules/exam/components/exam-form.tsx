@@ -238,7 +238,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[900px] lg:max-w-[1100px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent 
+        onInteractOutside={(e) => e.preventDefault()}
+        className="sm:max-w-[900px] lg:max-w-[1100px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]"
+      >
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <FileQuestion className="h-5 w-5" />
