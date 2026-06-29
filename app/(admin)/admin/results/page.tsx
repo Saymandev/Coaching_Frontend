@@ -180,10 +180,10 @@ export default function ResultsPage() {
           const score = res.totalMarksObtained ?? 0;
           const correct = res.totalCorrect ?? 0;
           
-          // Tie-handling logic for competitive ranking (Primary: Score, Secondary: Total Correct)
+          // Tie-handling logic for DENSE ranking (Primary: Score, Secondary: Total Correct)
           if (previousScore !== null) {
             if (score < previousScore || (score === previousScore && correct < previousCorrect!)) {
-              currentRank = index + 1;
+              currentRank = currentRank + 1;
             }
           }
           previousScore = score;
