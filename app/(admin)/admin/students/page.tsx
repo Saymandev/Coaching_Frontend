@@ -19,7 +19,7 @@ import {
   KeyRound
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { api } from '@/lib/api';
+import api from '@/lib/api-client';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/hooks/api/use-session';
 import { useCourses } from '@/hooks/api/use-courses';
