@@ -192,7 +192,6 @@ export default function ResultsPage() {
           const rank = currentRank;
           const name = res.student?.user?.fullName || "N/A";
           const omrRoll = res.student?.omrRoll || "N/A";
-          const correct = res.totalCorrect ?? 0;
           const wrong = res.totalWrong ?? 0;
           const skipped = res.totalSkipped ?? 0;
           const penalty = res.totalNegativeMarks ?? 0;
