@@ -174,15 +174,20 @@ export default function ResultsPage() {
 
         let currentRank = 1;
         let previousScore: number | null = null;
+        let previousCorrect: number | null = null;
 
         const rowsHtml = sortedResults.map((res: any, index: number) => {
           const score = res.totalMarksObtained ?? 0;
+          const correct = res.totalCorrect ?? 0;
           
-          // Tie-handling logic for competitive ranking
-          if (previousScore !== null && score < previousScore) {
-            currentRank = index + 1;
+          // Tie-handling logic for competitive ranking (Primary: Score, Secondary: Total Correct)
+          if (previousScore !== null) {
+            if (score < previousScore || (score === previousScore && correct < previousCorrect!)) {
+              currentRank = index + 1;
+            }
           }
           previousScore = score;
+          previousCorrect = correct;
           
           const rank = currentRank;
           const name = res.student?.user?.fullName || "N/A";
