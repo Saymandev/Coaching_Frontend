@@ -44,7 +44,7 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
         try {
           const { data } = await api.post('/upload', formData, {
             headers: { 'Content-Type': 'multipart/form-data' },
-            timeout: 60000 // 60 second timeout
+            timeout: 180000 // 180 second timeout for slow networks
           });
           uploadedUrl = data.url;
           break; // Success, exit loop

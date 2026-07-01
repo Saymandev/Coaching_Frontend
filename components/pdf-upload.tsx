@@ -43,7 +43,7 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
         try {
           const { data } = await api.post('/upload', formData, {
             headers: { 'Content-Type': 'multipart/form-data' },
-            timeout: 60000 // 60 second timeout for large files
+            timeout: 180000 // 180 second timeout for large files on slow networks
           });
           uploadedUrl = data.url;
           break; // Success, exit loop
