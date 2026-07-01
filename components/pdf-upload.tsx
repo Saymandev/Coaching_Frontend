@@ -36,11 +36,26 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
       const formData = new FormData();
       formData.append('file', file);
 
-      const { data } = await api.post('/upload', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
+      let uploadedUrl = '';
+      let retries = 3;
+      
+      while (retries > 0) {
+        try {
+          const { data } = await api.post('/upload', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+            timeout: 60000 // 60 second timeout for large files
+          });
+          uploadedUrl = data.url;
+          break; // Success, exit loop
+        } catch (error) {
+          retries--;
+          if (retries === 0) throw error;
+          // Wait 2 seconds before retrying
+          await new Promise(res => setTimeout(res, 2000));
+        }
+      }
 
-      onChange(data.url);
+      onChange(uploadedUrl);
       toast({
         title: "Document Uploaded",
         description: "The PDF asset has been successfully transmitted."
