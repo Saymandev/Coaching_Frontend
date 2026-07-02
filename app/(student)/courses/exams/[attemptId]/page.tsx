@@ -444,7 +444,7 @@ export default function ExamCockpitPage() {
 
                {/* Digital OMR — always visible on desktop, toggle on mobile */}
                <aside className={cn(
-                  "w-full md:w-[400px] bg-[#050505] p-4 md:p-8 overflow-y-auto custom-scrollbar flex-col gap-4 md:gap-8 flex-1 md:flex-none",
+                  "w-full md:w-[400px] bg-[#050505] p-2 md:p-8 overflow-y-auto custom-scrollbar flex-col gap-4 md:gap-8 flex-1 md:flex-none",
                   mobileOmrTab !== 'omr' ? "hidden md:flex" : "flex"
                )}>
                   <div className="space-y-4 md:space-y-6">
@@ -463,10 +463,10 @@ export default function ExamCockpitPage() {
 
                      <div className="space-y-2 md:space-y-4">
                         {attempt.exam.questions.map((q: any, idx: number) => (
-                           <div key={q._id} className={cn("p-2.5 md:p-4 rounded-xl md:rounded-2xl border transition-all", answers[q._id] ? "border-red-500/30 bg-red-500/5 shadow-[0_0_20px_rgba(220,38,38,0.05)]" : "border-border/50 bg-muted/50")}>
-                              <div className="flex items-center justify-between gap-2 md:gap-4">
-                                 <span className="w-5 md:w-6 text-left text-[10px] md:text-[11px] font-black text-muted-foreground/50 tracking-wider">{String(idx + 1).padStart(2, '0')}.</span>
-                                 <div className="flex gap-2 md:gap-3">
+                           <div key={q._id} className={cn("p-1.5 md:p-4 rounded-xl md:rounded-2xl border transition-all", answers[q._id] ? "border-red-500/30 bg-red-500/5 shadow-[0_0_20px_rgba(220,38,38,0.05)]" : "border-border/50 bg-muted/50")}>
+                              <div className="flex items-center justify-between gap-1.5 md:gap-4">
+                                 <span className="w-4 md:w-6 text-left text-[9px] md:text-[11px] font-black text-muted-foreground/50 tracking-wider">{String(idx + 1).padStart(2, '0')}.</span>
+                                 <div className="flex gap-1.5 md:gap-3">
                                     {q.options?.length > 0 ? q.options.map((option: string, optIdx: number) => {
                                        const label = String.fromCharCode(65 + optIdx);
                                        const actualOptionValue = option.trim() ? option : label;
@@ -476,7 +476,7 @@ export default function ExamCockpitPage() {
                                              key={optIdx}
                                              onClick={() => handleSelectAnswer(q._id, actualOptionValue)}
                                              className={cn(
-                                                "h-9 w-9 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[11px] md:text-xs transition-all active:scale-95",
+                                                "h-7 w-7 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[9px] md:text-xs transition-all active:scale-95",
                                                 isSelected ? "bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)] scale-110" : "border-border text-white/20 hover:border-white/30 hover:bg-muted/50"
                                              )}
                                           >
@@ -523,7 +523,7 @@ export default function ExamCockpitPage() {
          ) : (
             <>
          {/* Left Side: Question Cockpit */}
-         <div className="flex-1 overflow-y-auto p-4 xs:p-6 md:p-12 custom-scrollbar relative">
+         <div className="flex-1 overflow-y-auto px-2 py-4 xs:px-4 xs:py-6 md:p-12 custom-scrollbar relative">
             <div className="max-w-4xl mx-auto space-y-6 md:space-y-12">
                {/* Progress Module */}
                <div className="space-y-3">
@@ -558,7 +558,7 @@ export default function ExamCockpitPage() {
                                {currentQuestion?.marks} Marks Point
                             </Badge>
                          </div>
-                         <h2 className="text-lg xs:text-xl md:text-2xl font-black tracking-tight text-foreground leading-relaxed underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
+                         <h2 className="text-base xs:text-lg md:text-2xl font-black tracking-tight text-foreground leading-relaxed underline decoration-red-500/20 underline-offset-[8px] md:underline-offset-[12px] decoration-2 md:decoration-4">
                             <MathRenderer content={currentQuestion?.questionText || ''} />
                             {currentQuestion?.questionImageUrl && (
                               <div className="mt-4 border border-border rounded-xl overflow-hidden bg-background/50 p-2">
@@ -579,15 +579,15 @@ export default function ExamCockpitPage() {
                             key={`${currentQuestion._id}-${idx}`}
                             onClick={() => handleSelectAnswer(currentQuestion._id, option)}
                             className={cn(
-                              "group relative p-6 rounded-[2rem] border transition-all cursor-pointer overflow-hidden",
+                              "group relative p-3 xs:p-4 md:p-6 rounded-2xl md:rounded-[2rem] border transition-all cursor-pointer overflow-hidden",
                               answers[currentQuestion._id] === option
                                 ? "bg-red-600/10 border-red-600/50 shadow-2xl shadow-red-600/10" 
                                 : "bg-muted/50 border-border/50 hover:bg-white/[0.08] hover:border-border"
                             )}
                           >
-                             <div className="flex items-center gap-4 md:gap-6 relative z-10">
+                             <div className="flex items-center gap-3 md:gap-6 relative z-10">
                                 <div className={cn(
-                                   "h-8 w-8 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[10px] md:text-xs transition-all shrink-0",
+                                   "h-6 w-6 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[9px] md:text-xs transition-all shrink-0",
                                    answers[currentQuestion._id] === option 
                                      ? "bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)]" 
                                      : "border-border text-white/20 group-hover:border-white/30"
@@ -595,7 +595,7 @@ export default function ExamCockpitPage() {
                                    {String.fromCharCode(65 + idx)}
                                 </div>
                                 <span className={cn(
-                                   "text-sm md:text-base font-semibold transition-all leading-relaxed",
+                                   "text-xs md:text-base font-semibold transition-all leading-relaxed",
                                    answers[currentQuestion._id] === option ? "text-foreground" : "text-muted-foreground group-hover:text-foreground/80"
                                 )}>
                                     <MathRenderer content={option} />
