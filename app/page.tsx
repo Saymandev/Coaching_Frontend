@@ -35,7 +35,7 @@ export default function LandingPage() {
                 Admin Login
               </Button>
             </Link>
-            <Link href="/student/login">
+            <Link href="/login">
               <Button className="bg-brand-500 hover:bg-brand-600 text-white dark:text-black text-xs font-black uppercase tracking-widest rounded-xl px-6 shadow-md">
                 Student Portal
               </Button>
@@ -64,7 +64,7 @@ export default function LandingPage() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <Link href="/student/login">
+            <Link href="/login">
               <Button className="h-14 px-8 bg-brand-500 hover:bg-brand-600 text-white dark:text-black text-sm font-black uppercase tracking-widest rounded-2xl group shadow-lg shadow-brand-500/20">
                 Enter Student Portal
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
