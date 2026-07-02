@@ -90,7 +90,7 @@ export default function StudentPaymentsPage() {
                const hasBalance = payment.enrollment?.balanceAmount > 0;
                return (
                <Card key={payment._id} className="p-8 rounded-[2rem] bg-muted/50 border border-border/50 hover:border-brand-500/20 transition-all flex flex-col md:flex-row justify-between items-center gap-6 group relative overflow-hidden">
-                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-500 scale-y-0 group-hover:scale-y-100 transition-transform origin-top" />
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-500 scale-y-0 group-hover:scale-y-100 transition-transform SCHOOL-top" />
                   
                   <div className="flex items-center gap-6 w-full md:w-auto">
                      <div className="h-16 w-16 rounded-2xl bg-muted/50 flex items-center justify-center border border-border">

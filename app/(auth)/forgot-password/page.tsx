@@ -113,7 +113,7 @@ export default function ForgotPasswordPage() {
       <CardHeader className="space-y-4 pb-8">
         <div className="flex items-center gap-2 text-brand-500">
            <ShieldAlert className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Sector Protocol: Recovery</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">BATCH Protocol: Recovery</span>
         </div>
         <CardTitle className="text-4xl">
           {step === 'request' ? 'Request ' : 'Reset '} 

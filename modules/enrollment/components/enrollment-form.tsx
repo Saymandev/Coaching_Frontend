@@ -239,8 +239,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                               )}
                             >
                               {field.value
-                                ? students?.find((s: any) => s._id === field.value)?.user?.fullName || "Select personnel..."
-                                : "Select personnel..."}
+                                ? students?.find((s: any) => s._id === field.value)?.user?.fullName || "Select STUDENT..."
+                                : "Select STUDENT..."}
                               <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                             </Button>
                           </FormControl>
@@ -292,7 +292,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                                })}
                                {(!students || students.length === 0) && (
                                  <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
-                                   No personnel detected matching this query.
+                                   No STUDENT detected matching this query.
                                  </div>
                                )}
                              </div>
@@ -346,7 +346,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
 
                 <div className="space-y-2">
                   <FormLabel className="flex items-center gap-2">
-                    <BookOpen className="h-3 w-3 text-brand-500" /> Curriculum Sector (Filter)
+                    <BookOpen className="h-3 w-3 text-brand-500" /> Curriculum BATCH (Filter)
                   </FormLabel>
                   <Select onValueChange={setSelectedCourseId} value={selectedCourseId}>
                     <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
@@ -383,7 +383,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                           ))}
                           {filteredBatches.length === 0 && (
                             <div className="p-4 text-center text-[10px] font-black uppercase tracking-widest opacity-20 italic">
-                               No active cohorts detected in this sector.
+                               No active cohorts detected in this BATCH.
                             </div>
                           )}
                         </SelectContent>

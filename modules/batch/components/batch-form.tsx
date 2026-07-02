@@ -97,7 +97,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
               ? 'Modify relational parameters for this batch matrix.' 
-              : 'Construct a new deployment cohort bridging curriculum and personnel.'}
+              : 'Construct a new deployment cohort bridging curriculum and STUDENT.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -153,7 +153,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
-                            <SelectValue placeholder={isTeachersLoading ? "SCANNING..." : "SELECT PERSONNEL..."} />
+                            <SelectValue placeholder={isTeachersLoading ? "SCANNING..." : "SELECT STUDENT..."} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-background border-border">

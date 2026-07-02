@@ -92,7 +92,7 @@ export const DoubtFeed = ({ doubts, selectedId, onSelect, isLoading }: DoubtFeed
                 <div className="flex items-center gap-6 pt-2">
                    <div className="flex items-center gap-2">
                       <User className="h-3.5 w-3.5 text-brand-500" />
-                      <span className="text-[10px] font-black uppercase text-muted-foreground tracking-tighter">{doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'Personnel'}</span>
+                      <span className="text-[10px] font-black uppercase text-muted-foreground tracking-tighter">{doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'STUDENT'}</span>
                    </div>
                    {doubt.batch && (
                      <div className="flex items-center gap-2">

@@ -84,7 +84,7 @@ export default function StudentChatPage() {
       )}
 
       <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-border/50 bg-background/20 backdrop-blur-3xl shadow-2xl">
-        {/* Sidebar Sector */}
+        {/* Sidebar BATCH */}
         <div className={cn(
           "md:flex w-full md:w-80 border-r border-border/50",
           selectedId ? "hidden" : "flex"
@@ -97,7 +97,7 @@ export default function StudentChatPage() {
           />
         </div>
 
-        {/* Message Sector */}
+        {/* Message BATCH */}
         <div className={cn(
           "flex-1 flex flex-col min-w-0",
           !selectedId ? "hidden md:flex" : "flex"

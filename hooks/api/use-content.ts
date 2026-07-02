@@ -48,7 +48,7 @@ export const useContent = (params?: {
       queryClient.invalidateQueries({ queryKey: ['academic-resources'] });
       toast({
         title: "Repository Purged",
-        description: "Official resource has been removed from the academic sector.",
+        description: "Official resource has been removed from the academic BATCH.",
       });
     },
   });

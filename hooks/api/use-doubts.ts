@@ -101,7 +101,7 @@ export const useDoubts = (params?: any) => {
     mutationFn: (id: string) => DoubtService.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
-      toast({ title: "Signal Purged", description: "Doubt has been removed from the roster." });
+      toast({ title: "Signal Purged", description: "Doubt has been removed from the LIST." });
     },
   });
 

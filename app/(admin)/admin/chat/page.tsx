@@ -26,7 +26,7 @@ export default function ChatPage() {
 
   return (
     <div className="h-[calc(100vh-160px)] flex rounded-[2.5rem] overflow-hidden border border-border/50 bg-background/20 backdrop-blur-3xl shadow-2xl">
-      {/* Sidebar Sector */}
+      {/* Sidebar BATCH */}
       <div className={cn(
         "md:flex w-full md:w-80 border-r border-border/50",
         selectedId ? "hidden" : "flex"
@@ -39,7 +39,7 @@ export default function ChatPage() {
         />
       </div>
 
-      {/* Message Sector */}
+      {/* Message BATCH */}
       <div className={cn(
         "flex-1 flex flex-col min-w-0",
         !selectedId ? "hidden md:flex" : "flex"
@@ -69,7 +69,7 @@ export default function ChatPage() {
               <div className="space-y-2">
                 <h2 className="text-2xl font-black uppercase italic tracking-tighter italic">Messaging <span className="text-brand-500">Idle</span></h2>
                 <p className="max-w-md text-xs font-bold text-muted-foreground uppercase tracking-[0.2em] leading-relaxed mx-auto">
-                  Initialize a communication link by selecting a target cohort or curriculum channel from the personnel roster.
+                  Initialize a communication link by selecting a target cohort or curriculum channel from the STUDENT LIST.
                 </p>
               </div>
 

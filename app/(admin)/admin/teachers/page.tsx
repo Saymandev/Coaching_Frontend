@@ -60,7 +60,7 @@ export default function TeachersPage() {
     if (teacher?.user?.isChatRestricted) {
       toggleChatRestriction.mutate(userId);
     } else {
-      setRestrictionTarget({ id: userId, name: teacher?.user?.fullName || 'Personnel' });
+      setRestrictionTarget({ id: userId, name: teacher?.user?.fullName || 'STUDENT' });
     }
   };
 
@@ -105,14 +105,14 @@ export default function TeachersPage() {
             Educator <span className="text-brand-500">Matrix</span>
           </h1>
           <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
-            Oversee and recalibrate institutional teaching personnel.
+            Oversee and recalibrate institutional teaching STUDENT.
           </p>
         </div>
         <Button 
           onClick={handleOpenCreate}
           className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto"
         >
-          <Plus className="mr-2 h-4 w-4" /> Recruit Personnel
+          <Plus className="mr-2 h-4 w-4" /> ADD STUDENT
         </Button>
       </div>
 
@@ -137,7 +137,7 @@ export default function TeachersPage() {
         totalPages={pagination?.totalPages || 1}
         total={pagination?.total || 0}
         onPageChange={setPage}
-        label="Personnel"
+        label="STUDENT"
       />
 
       <TeacherForm 

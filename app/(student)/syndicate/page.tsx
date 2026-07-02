@@ -43,7 +43,7 @@ export default function SyndicateLeaderboardPage() {
               The <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-brand-400">Syndicate</span>
             </h1>
             <p className="max-w-xl text-xs font-bold text-muted-foreground uppercase leading-relaxed tracking-[0.2em]">
-              The official institutional roster. Synchronize your cognitive signature and climb the ranks. Only the elite survive the matrix.
+              The official institutional LIST. Synchronize your cognitive signature and climb the ranks. Only the elite survive the matrix.
             </p>
          </div>
       </section>
@@ -52,8 +52,8 @@ export default function SyndicateLeaderboardPage() {
          {/* Leaderboard List */}
          <div className="lg:col-span-8 space-y-6">
             <div className="flex items-center justify-between px-4">
-               <h3 className="text-xs font-black uppercase tracking-[0.4em] text-white/50">High-Performance Roster</h3>
-               <span className="text-[10px] font-bold text-brand-400 uppercase">{leaderboard.length} Personnel</span>
+               <h3 className="text-xs font-black uppercase tracking-[0.4em] text-white/50">High-Performance LIST</h3>
+               <span className="text-[10px] font-bold text-brand-400 uppercase">{leaderboard.length} STUDENT</span>
             </div>
 
             <div className="space-y-4">
@@ -149,7 +149,7 @@ export default function SyndicateLeaderboardPage() {
                   totalPages={pagination.totalPages}
                   total={pagination.total}
                   onPageChange={setPage}
-                  label="Personnel"
+                  label="STUDENT"
                />
             </div>
          </div>

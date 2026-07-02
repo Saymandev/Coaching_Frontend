@@ -71,7 +71,7 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
         <DialogHeader className="relative z-10">
           <DialogTitle className="text-xl font-black uppercase italic tracking-tighter flex items-center gap-3">
              <UserPlus className="h-5 w-5 text-brand-500" />
-             Recruit Personnel
+             ADD STUDENT
           </DialogTitle>
           <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">
              Initiate 1-to-1 encrypted handshake protocol
@@ -91,7 +91,7 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
 
           <div className="space-y-3">
             <div className="flex items-center justify-between px-2">
-               <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Available Personnel</span>
+               <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Available STUDENT</span>
                <div className="flex items-center gap-1 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
                   <Zap className="h-2.5 w-2.5 text-amber-500 fill-amber-500" />
                   <span className="text-[8px] font-black text-amber-500 uppercase">Cost: 100 XP</span>
@@ -151,7 +151,7 @@ export function PeerRecruitModal({ isOpen, onClose, activeTargetIds = [] }: Peer
         <div className="mt-6 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10 flex items-start gap-3">
            <ShieldAlert className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
            <p className="text-[8px] font-bold text-amber-500/80 uppercase leading-relaxed tracking-wider">
-              Warning: Peer-to-peer protocols require XP investment. Excessively restricted personnel (10+ reports) will be automatically decommissioned from 1-to-1 chat matrix.
+              Warning: Peer-to-peer protocols require XP investment. Excessively restricted STUDENT (10+ reports) will be automatically decommissioned from 1-to-1 chat matrix.
            </p>
         </div>
       </DialogContent>

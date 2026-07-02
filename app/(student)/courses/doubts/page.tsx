@@ -224,7 +224,7 @@ export default function DoubtsPage() {
                       });
                     }}>
                       <SelectTrigger className="h-12 bg-muted/50 border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]">
-                        <SelectValue placeholder="SELECT SECTOR" />
+                        <SelectValue placeholder="SELECT BATCH" />
                       </SelectTrigger>
                       <SelectContent className="bg-background border-border">
                         {enrollments?.map((e: any) => (
@@ -600,7 +600,7 @@ export default function DoubtsPage() {
              </div>
              <div className="space-y-2">
                 <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">Matrix <span className="text-white/5">Synced</span></h3>
-                <p className="text-[10px] font-black text-muted-foreground/20 uppercase tracking-widest italic">No active query signals detected in your sector.</p>
+                <p className="text-[10px] font-black text-muted-foreground/20 uppercase tracking-widest italic">No active query signals detected in your BATCH.</p>
              </div>
           </div>
         )}

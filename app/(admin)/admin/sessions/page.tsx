@@ -28,7 +28,7 @@ export default function ActiveSessionsPage() {
   const { sessions, isLoading, terminateSession, isTerminating } = useActiveSessions();
 
   const handleTerminate = (userId: string, name: string) => {
-    if (confirm(`Are you sure you want to terminate session for ${name}? They will be forced to log in again.`)) {
+    if (confirm(`Are you sure you want to LOGOUT for ${name}? They will be forced to log in again.`)) {
       terminateSession(userId, {
         onSuccess: () => {
           toast({
@@ -74,7 +74,7 @@ export default function ActiveSessionsPage() {
             onClear={() => setSearchTerm('')}
             filters={[]} // Simple search for now
             currentValues={{}}
-            placeholder="Search active personnel..."
+            placeholder="Search active STUDENT..."
             searchValue={searchTerm}
            />
         </div>
@@ -146,7 +146,7 @@ export default function ActiveSessionsPage() {
           {filteredSessions.length === 0 && (
             <div className="col-span-full p-20 text-center border border-dashed border-border/50 rounded-[3rem]">
                <ShieldAlert className="h-12 w-12 text-muted-foreground/10 mx-auto mb-4" />
-               <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/20">No active sessions detected in this sector.</p>
+               <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/20">No active sessions detected in this BATCH.</p>
             </div>
           )}
         </div>

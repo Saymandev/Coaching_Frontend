@@ -86,12 +86,12 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
       <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
         <DialogHeader className="p-6 md:p-8 pb-4 md:pb-4">
           <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Update' : 'Recruit'} <span className="text-brand-500">Personnel</span>
+            {initialData ? 'Update' : 'Recruit'} <span className="text-brand-500">STUDENT</span>
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
               ? 'Modify the operational parameters of this educator.' 
-              : 'Create a new academic identity for the platform.'}
+              : 'Create a new STUDENT IDentity for the platform.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -118,7 +118,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="avatarUrl"
                   render={({ field }) => (
                     <FormItem className="sm:col-span-2">
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Personnel Identity Image</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">STUDENT Identity Image</FormLabel>
                       <FormControl>
                         <ImageUpload 
                           value={field.value || ''} 
@@ -193,7 +193,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="educationalBackground"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Origin Institution</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">SCHOOL</FormLabel>
                       <FormControl>
                         <Input placeholder="MSc in Physics..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
                       </FormControl>
@@ -227,7 +227,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                 name="bio"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Personnel Bio</FormLabel>
+                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">STUDENT Bio</FormLabel>
                     <FormControl>
                       <Textarea 
                          placeholder="Short operational summary..." 

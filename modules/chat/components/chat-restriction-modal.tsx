@@ -49,13 +49,13 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
       setIsSubmitting(true);
       await ChatService.restrictUser(userId, duration, reason);
       
-      // Invalidate all personnel queries to reflect the modulation
+      // Invalidate all STUDENT queries to reflect the modulation
       queryClient.invalidateQueries({ queryKey: ['students'] });
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       queryClient.invalidateQueries({ queryKey: ['users'] });
 
       toast({
-        title: "Sector Lockdown Active",
+        title: "BATCH Lockdown Active",
         description: `${userName} has been restricted for ${duration === 0 ? 'eternity' : duration + ' minutes'}.`,
       });
       onClose();
@@ -87,7 +87,7 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
               Communication <span className="text-red-500">Restriction</span>
             </DialogTitle>
             <DialogDescription className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-              Personnel: <span className="text-foreground">{userName}</span>
+              STUDENT: <span className="text-foreground">{userName}</span>
             </DialogDescription>
           </div>
         </DialogHeader>

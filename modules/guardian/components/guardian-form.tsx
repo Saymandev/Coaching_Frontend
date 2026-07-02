@@ -194,7 +194,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                         <div className="relative group">
                           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground group-focus-within:text-amber-500 transition-colors" />
                           <Input 
-                            placeholder="SEARCH PERSONNEL..." 
+                            placeholder="SEARCH STUDENT..." 
                             value={studentSearch}
                             onChange={(e) => setStudentSearch(e.target.value)}
                             className="h-11 md:h-12 pl-12 rounded-xl bg-muted/50 border-border text-[9px] font-black uppercase tracking-widest focus:border-amber-500/50 transition-all placeholder:text-muted-foreground/20"
@@ -212,7 +212,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 pb-4 border-b border-border/50">
                                   {students.filter(s => !field.value?.includes(s._id)).length === 0 ? (
-                                    <p className="text-[9px] font-bold text-muted-foreground/30 p-4 text-center uppercase tracking-widest italic">No new personnel</p>
+                                    <p className="text-[9px] font-bold text-muted-foreground/30 p-4 text-center uppercase tracking-widest italic">No new STUDENT</p>
                                   ) : (
                                     students.filter(s => !field.value?.includes(s._id)).map((student: any) => (
                                       <StudentSelectionItem 
@@ -230,11 +230,11 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                               </div>
                             )}
 
-                            {/* Linked Personnel Matrix */}
+                            {/* Linked STUDENT Matrix */}
                             <div className="space-y-3">
                                <div className="flex items-center gap-2 px-1">
                                   <Users className="h-3 w-3 text-brand-500" />
-                                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-brand-500/60">Linked Personnel</span>
+                                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-brand-500/60">Linked STUDENT</span>
                                </div>
                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3">
                                  {field.value?.length === 0 ? (

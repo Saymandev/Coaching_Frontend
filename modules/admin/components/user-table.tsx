@@ -41,7 +41,7 @@ export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, is
         <Table>
           <TableHeader className="bg-muted/50">
             <TableRow className="border-border/50 hover:bg-transparent h-14">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-6">Personnel Profile</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-6">STUDENT Profile</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-6">Role / Nexus</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-6">Status</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-6 text-right">Actions</TableHead>

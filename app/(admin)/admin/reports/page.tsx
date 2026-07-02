@@ -194,7 +194,7 @@ export default function ReportsPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-1000 pb-20">
-      {/* Sector Header */}
+      {/* BATCH Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8 no-print">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
@@ -205,7 +205,7 @@ export default function ReportsPage() {
             Institutional <br/> <span className="text-brand-500 not-italic">Reports</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Audit Engine <ChevronRight className="h-3 w-3" /> Personnel Diagnostics
+            Audit Engine <ChevronRight className="h-3 w-3" /> STUDENT Diagnostics
           </div>
         </div>
 
@@ -479,7 +479,7 @@ export default function ReportsPage() {
                    <DialogTitle className="text-2xl font-black uppercase tracking-tighter italic text-foreground">
                      Student <span className="text-brand-500">Profile Report</span>
                    </DialogTitle>
-                   <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Personnel Identification Protocol: {report?.profile?.studentId}</p>
+                   <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">STUDENT Identification Protocol: {report?.profile?.studentId}</p>
                 </div>
                 <div className="flex gap-4 no-print">
                    <button 

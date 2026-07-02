@@ -193,7 +193,7 @@ export default function TeacherProfilePage() {
               </Card>
            </div>
 
-           {/* Right: Sector Channels & Activity Archive */}
+           {/* Right: BATCH Channels & Activity Archive */}
            <div className="lg:col-span-8 space-y-10">
               <Tabs defaultValue="activity" className="w-full">
                  <TabsList className="bg-card border border-border/50 p-2 rounded-2xl h-auto w-full md:w-auto mb-10 shadow-2xl">
@@ -204,7 +204,7 @@ export default function TeacherProfilePage() {
                        Activity Archive
                     </TabsTrigger>
                     <TabsTrigger 
-                       value="sectors" 
+                       value="BATCHs" 
                        className="rounded-xl px-12 py-4 data-[state=active]:bg-indigo-600 data-[state=active]:text-foreground text-[11px] font-black uppercase tracking-[0.3em] transition-all"
                     >
                        Assigned Batches
@@ -250,7 +250,7 @@ export default function TeacherProfilePage() {
                     </div>
                  </TabsContent>
 
-                 <TabsContent value="sectors" className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                 <TabsContent value="BATCHs" className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {stats?.curriculumChannels?.map((batch: any) => (
                       <div key={batch.id} className="p-10 rounded-[2.5rem] bg-card border border-border/50 space-y-6 hover:border-indigo-500/30 transition-all group relative overflow-hidden">
                          <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/[0.02] blur-3xl rounded-full" />

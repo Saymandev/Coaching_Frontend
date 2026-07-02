@@ -226,7 +226,7 @@ function SecurityHubTab() {
                    <Users className="h-10 w-10 text-muted-foreground/10" />
                    <div className="text-center">
                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Secure Session Monitoring</p>
-                      <p className="text-[9px] font-bold uppercase text-muted-foreground/20">Track active personnel and terminate suspicious links</p>
+                      <p className="text-[9px] font-bold uppercase text-muted-foreground/20">Track active STUDENT and terminate suspicious links</p>
                    </div>
                 </div>
              </CardContent>

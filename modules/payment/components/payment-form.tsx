@@ -196,7 +196,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                                ))}
                                {(!students || students.length === 0) && (
                                  <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
-                                   No personnel detected matching this query.
+                                   No STUDENT detected matching this query.
                                  </div>
                                )}
                              </div>
@@ -237,7 +237,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                     <span className="text-[8px] font-black text-brand-500 uppercase tracking-widest bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">Sync Active</span>
                   </div>
                   {enrollments.length === 0 ? (
-                    <p className="text-[9px] font-bold text-amber-500/70 uppercase tracking-widest italic py-1">No active enrollments detected for this personnel matrix.</p>
+                    <p className="text-[9px] font-bold text-amber-500/70 uppercase tracking-widest italic py-1">No active enrollments detected for this STUDENT matrix.</p>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-32 overflow-y-auto no-scrollbar">
                       {enrollments.map((env: any) => {
@@ -392,7 +392,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                    </div>
                    <div className="flex items-center gap-6 md:gap-8 w-full sm:w-auto justify-between sm:justify-end">
                       <div className="text-right">
-                         <span className="text-[8px] md:text-[9px] uppercase font-black text-muted-foreground/40 block">Original</span>
+                         <span className="text-[8px] md:text-[9px] uppercase font-black text-muted-foreground/40 block">SCHOOLal</span>
                          <span className="text-[10px] md:text-xs font-black line-through opacity-40">৳ {watchAmount.toLocaleString()}</span>
                       </div>
                       <div className="text-right">

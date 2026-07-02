@@ -22,7 +22,7 @@ export default function GamificationPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Sector Header */}
+      {/* BATCH Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
@@ -33,7 +33,7 @@ export default function GamificationPage() {
             Gamification <br/> <span className="text-brand-500 not-italic">Matrix</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Engagement Hub <ChevronRight className="h-3 w-3" /> Personnel Rewards
+            Engagement Hub <ChevronRight className="h-3 w-3" /> STUDENT Rewards
           </div>
         </div>
 
@@ -49,11 +49,11 @@ export default function GamificationPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-         {/* Leaderboard Sector */}
+         {/* Leaderboard BATCH */}
          <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center justify-between px-4">
-               <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">High-Performance Roster</h3>
-               <span className="text-[10px] font-bold text-muted-foreground uppercase">{leaderboard.length} Personnel Indexed</span>
+               <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">High-Performance LIST</h3>
+               <span className="text-[10px] font-bold text-muted-foreground uppercase">{leaderboard.length} STUDENT Indexed</span>
             </div>
 
             <div className="space-y-4 overflow-hidden">
@@ -80,7 +80,7 @@ export default function GamificationPage() {
                           #{index + 1}
                        </div>
 
-                       {/* Personnel Identity */}
+                       {/* STUDENT Identity */}
                        <div className="flex-1 min-w-0">
                           <h4 className={cn(
                             "text-sm font-black uppercase tracking-widest truncate",
@@ -122,7 +122,7 @@ export default function GamificationPage() {
             </div>
          </div>
 
-         {/* Reward Forge Sector */}
+         {/* Reward Forge BATCH */}
          <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center justify-between px-4">
                <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">Engagement Forge</h3>
@@ -138,7 +138,7 @@ export default function GamificationPage() {
                <div className="space-y-2 relative z-10">
                   <h3 className="text-2xl font-black uppercase italic tracking-tight leading-none">Official <br/> <span className="text-brand-500 not-italic text-4xl">Rewards Matrix</span></h3>
                   <p className="max-w-xs text-[10px] font-bold text-muted-foreground uppercase leading-relaxed tracking-[0.2em] mx-auto">
-                    Create institutional merit badges and transmit them to high-performing personnel across the curriculum.
+                    Create institutional merit badges and transmit them to high-performing STUDENT across the curriculum.
                   </p>
                </div>
 
@@ -165,7 +165,7 @@ export default function GamificationPage() {
                 <div>
                    <span className="text-[10px] font-black uppercase tracking-widest opacity-60">System Synergy</span>
                    <p className="text-[10px] font-bold text-muted-foreground uppercase leading-relaxed tracking-widest mt-1">
-                     Merit protocols are automatically synchronized with the Personnel HUD and Academic Transcript.
+                     Merit protocols are automatically synchronized with the STUDENT HUD and Academic Transcript.
                    </p>
                 </div>
             </div>

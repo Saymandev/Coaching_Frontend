@@ -37,26 +37,26 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    const originalRequest = error.config;
+    const SCHOOLalRequest = error.config;
 
     // Do not attempt to refresh tokens during Server-Side Rendering
     if (typeof window === 'undefined') {
       return Promise.reject(error);
     }
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && !SCHOOLalRequest._retry) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
         })
           .then((token) => {
-            originalRequest.headers.Authorization = `Bearer ${token}`;
-            return api(originalRequest);
+            SCHOOLalRequest.headers.Authorization = `Bearer ${token}`;
+            return api(SCHOOLalRequest);
           })
           .catch((err) => Promise.reject(err));
       }
 
-      originalRequest._retry = true;
+      SCHOOLalRequest._retry = true;
       isRefreshing = true;
 
       try {
@@ -83,10 +83,10 @@ api.interceptors.response.use(
         }
 
         api.defaults.headers.common.Authorization = `Bearer ${access_token}`;
-        originalRequest.headers.Authorization = `Bearer ${access_token}`;
+        SCHOOLalRequest.headers.Authorization = `Bearer ${access_token}`;
 
         processQueue(null, access_token);
-        return api(originalRequest);
+        return api(SCHOOLalRequest);
       } catch (refreshError: any) {
         processQueue(refreshError, null);
         

@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Link from 'next/link';
 
-export default function GlobalPersonnelHub() {
+export default function GlobalSTUDENTHub() {
   const [searchTerm, setSearchTerm] = useState('');
   const { data: profile } = useTeacherProfile();
 
@@ -60,13 +60,13 @@ export default function GlobalPersonnelHub() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <Briefcase className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Command: Global Personnel</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Command: Global STUDENT</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Personnel <br/> <span className="text-brand-500 not-italic">Matrix Hub</span>
+            STUDENT <br/> <span className="text-brand-500 not-italic">Matrix Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Master Roster <ChevronRight className="h-3 w-3" /> All Assigned Batches
+            Master LIST <ChevronRight className="h-3 w-3" /> All Assigned Batches
           </div>
         </div>
 
@@ -104,7 +104,7 @@ export default function GlobalPersonnelHub() {
                         </AvatarFallback>
                      </Avatar>
                      <div className="space-y-1">
-                        <Badge className="bg-brand-500/10 text-brand-500 text-[8px] font-black uppercase px-2 py-0 h-4 border-none italic">Academic Personnel</Badge>
+                        <Badge className="bg-brand-500/10 text-brand-500 text-[8px] font-black uppercase px-2 py-0 h-4 border-none italic">Academic STUDENT</Badge>
                         <h3 className="text-lg font-black uppercase italic tracking-tighter leading-none group-hover:text-brand-500 transition-colors">
                            {student.fullName || student.user?.fullName || 'Student Profile'}
                         </h3>
@@ -147,7 +147,7 @@ export default function GlobalPersonnelHub() {
                </div>
 
                <Button className="w-full h-12 rounded-xl bg-white/[0.03] hover:bg-brand-500 hover:text-black border border-border text-[9px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
-                  Personnel Intelligence <ArrowUpRight className="h-3 w-3" />
+                  STUDENT Intelligence <ArrowUpRight className="h-3 w-3" />
                </Button>
             </Card>
           ))}

@@ -31,8 +31,8 @@ export default function AccountantHistoryPage() {
     id: p._id,
     type: p.status === 'PAID' ? 'SETTLEMENT_SYNC' : 'SIGNAL_INTERCEPTED',
     message: p.status === 'PAID' 
-      ? `Fiscal settlement verified for student node ${(p.student as any)?.user?.fullName || 'Personnel'}`
-      : `Pending signal detected from student node ${(p.student as any)?.user?.fullName || 'Personnel'}`,
+      ? `Fiscal settlement verified for student node ${(p.student as any)?.user?.fullName || 'STUDENT'}`
+      : `Pending signal detected from student node ${(p.student as any)?.user?.fullName || 'STUDENT'}`,
     timestamp: p.createdAt || new Date().toISOString(),
     severity: p.status === 'PAID' ? 'success' : 'warning',
     actor: 'TREASURY_OVERSIGHT_AUTO'
@@ -76,7 +76,7 @@ export default function AccountantHistoryPage() {
          <div className="relative flex-1 w-full">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40" />
             <Input 
-              placeholder="Filter by Operation ID, Message, or Personnel..." 
+              placeholder="Filter by Operation ID, Message, or STUDENT..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="h-14 pl-12 bg-muted/50 border-border rounded-2xl text-[11px] font-bold uppercase tracking-widest focus:ring-indigo-500/20 focus:border-indigo-500/50 transition-all"

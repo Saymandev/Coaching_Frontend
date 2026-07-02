@@ -18,7 +18,7 @@ export const useTeachers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
-        title: "Personnel Added",
+        title: "STUDENT Added",
         description: "Teacher successfully added.",
       });
     },
@@ -37,7 +37,7 @@ export const useTeachers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
-        title: "Personnel Updated",
+        title: "STUDENT Updated",
         description: "Teacher metadata successfully updated.",
       });
     },
@@ -55,7 +55,7 @@ export const useTeachers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
-        title: "Personnel Expunged",
+        title: "STUDENT Expunged",
         description: "Teacher successfully removed.",
       });
     },
@@ -75,8 +75,8 @@ export const useTeachers = (params?: any) => {
       toast({
         title: data.isChatRestricted ? 'Communication Restricted' : 'Communication Restored',
         description: data.isChatRestricted 
-          ? 'Personnel communication module has been locked.' 
-          : 'Personnel communication module has been synchronized.',
+          ? 'STUDENT communication module has been locked.' 
+          : 'STUDENT communication module has been synchronized.',
       });
     },
   });

@@ -91,7 +91,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
           <DialogDescription className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/40 mt-2">
             {initialData 
               ? 'Modify the core metadata parameters of this institutional node.' 
-              : 'Register a new personnel identity into the academy ledger.'}
+              : 'Register a new STUDENT identity into the academy ledger.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -106,7 +106,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     <FormItem>
                       <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Full Legal Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Personnel Name..." {...field} className="h-12 rounded-xl bg-muted/50 border-border focus:border-blue-500/50" />
+                        <Input placeholder="STUDENT Name..." {...field} className="h-12 rounded-xl bg-muted/50 border-border focus:border-blue-500/50" />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>

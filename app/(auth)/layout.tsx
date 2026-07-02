@@ -61,7 +61,7 @@ export default function AuthLayout({
         </div>
       </div>
 
-      {/* Identity Sector (Form) */}
+      {/* Identity BATCH (Form) */}
       <div className="flex-1 flex items-center justify-center p-8 relative z-10">
         <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-1000">
            {children}

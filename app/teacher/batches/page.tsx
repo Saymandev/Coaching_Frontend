@@ -56,7 +56,7 @@ export default function TeacherBatchesPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <LayoutGrid className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Curriculum Sector: Assigned Batches</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Curriculum BATCH: Assigned Batches</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Batch <br/> <span className="text-brand-500 not-italic">Intelligence Matrix</span>
@@ -85,7 +85,7 @@ export default function TeacherBatchesPage() {
       ) : filteredBatches?.length === 0 ? (
         <div className="py-20 text-center border border-dashed border-border rounded-[3rem]">
            <Zap className="h-10 w-10 text-muted-foreground/20 mx-auto mb-4" />
-           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No assigned batches detected in this sector</p>
+           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No assigned batches detected in this BATCH</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -150,7 +150,7 @@ export default function TeacherBatchesPage() {
                            </div>
                         </div>
                         <div className="flex flex-col">
-                           <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest mb-1">Sector Status</span>
+                           <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest mb-1">BATCH Status</span>
                            <div className="flex items-center gap-2">
                               <TrendingUp className="h-3 w-3 text-brand-500" />
                               <span className="text-xs font-black italic uppercase tracking-tighter">{batch.status}</span>

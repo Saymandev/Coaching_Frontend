@@ -32,7 +32,7 @@ const registerSchema = z.object({
   password: z.string().min(6, 'Security phrase must be at least 6 characters.'),
   role: z.string().min(1, "Role identification required.").refine(
     (val) => ['student', 'guardian'].includes(val),
-    "Invalid sector selection."
+    "Invalid BATCH selection."
   ),
   // Student Specific Fields
   studentType: z.union([z.literal('online'), z.literal('offline')]).optional(),
@@ -89,11 +89,11 @@ export default function RegisterPage() {
       <CardHeader className="space-y-4 pb-8">
         <div className="flex items-center gap-2 text-brand-500">
            <UserPlus className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Sector Protocol: Enrollment</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">BATCH Protocol: Enrollment</span>
         </div>
         <CardTitle className="text-4xl">Enroll <span className="text-brand-500">Academy</span></CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
-           Initialize your academic identity with the institutional core.
+           Initialize your STUDENT IDentity with the institutional core.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -147,11 +147,11 @@ export default function RegisterPage() {
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Academic Sector</FormLabel>
+                  <FormLabel>Academic BATCH</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 focus:border-brand-500/50">
-                        <SelectValue placeholder="Select sector..." />
+                        <SelectValue placeholder="Select BATCH..." />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent className="bg-background border-border">
@@ -191,7 +191,7 @@ export default function RegisterPage() {
                   name="institution"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Origin Hub</FormLabel>
+                      <FormLabel>SCHOOL Hub</FormLabel>
                       <FormControl>
                         <Input placeholder="Institution..." {...field} value={field.value || ""} />
                       </FormControl>

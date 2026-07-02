@@ -148,7 +148,7 @@ export default function AuditLogsPage() {
                <thead>
                   <tr className="border-b border-border/50 bg-muted/30">
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Timestamp</th>
-                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Personnel</th>
+                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">STUDENT</th>
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Action Matrix</th>
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Status</th>
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-right">Reference</th>
@@ -272,7 +272,7 @@ export default function AuditLogsPage() {
                      <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{selectedLog.resource}</p>
                   </div>
                   <div className="space-y-1">
-                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">Personnel</p>
+                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">STUDENT</p>
                      <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{selectedLog.userId?.fullName || 'SYSTEM'}</p>
                   </div>
                   <div className="space-y-1">

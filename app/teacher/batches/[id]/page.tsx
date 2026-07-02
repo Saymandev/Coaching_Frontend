@@ -26,7 +26,7 @@ export default function BatchControlCenter() {
 
   const commandNodes = [
     { 
-      label: 'Personnel Matrix', 
+      label: 'STUDENT Matrix', 
       desc: 'Monitor learner population and activity', 
       icon: Users, 
       href: `/teacher/batches/${id}/students`,
@@ -58,7 +58,7 @@ export default function BatchControlCenter() {
       bg: 'bg-amber-500/10'
     },
     { 
-      label: 'Sector Analytics', 
+      label: 'BATCH Analytics', 
       desc: 'High-fidelity performance evaluations', 
       icon: BarChart3, 
       href: `/teacher/batches/${id}/analytics`,
@@ -84,13 +84,13 @@ export default function BatchControlCenter() {
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-brand-500">
            <Zap className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Command Room: Sector Oversight</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Command Room: BATCH Oversight</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
           Batch <br/> <span className="text-brand-500 not-italic">{batch?.name || 'Module'}</span>
         </h1>
         <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-          Sector Control <ChevronRight className="h-3 w-3" /> {batch?.course?.title || 'Advanced Curriculum'}
+          BATCH Control <ChevronRight className="h-3 w-3" /> {batch?.course?.title || 'Advanced Curriculum'}
         </div>
       </div>
 

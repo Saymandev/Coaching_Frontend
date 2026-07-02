@@ -70,7 +70,7 @@ export default function AnalyticsPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-1000 pb-20">
-      {/* Sector Header */}
+      {/* BATCH Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">

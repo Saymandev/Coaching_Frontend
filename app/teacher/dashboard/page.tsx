@@ -27,7 +27,7 @@ export default function TeacherDashboard() {
 
   const metrics = [
     { icon: LayoutGrid, label: 'Assigned Batches', value: stats?.assignedBatches || 0, trend: 'Operational Hubs', color: 'text-blue-500' },
-    { icon: Users, label: 'Active Students', value: stats?.activeStudents || 0, trend: 'Global Roster', color: 'text-brand-500' },
+    { icon: Users, label: 'Active Students', value: stats?.activeStudents || 0, trend: 'Global LIST', color: 'text-brand-500' },
     { icon: HelpCircle, label: 'Pending Doubts', value: stats?.pendingDoubts || 0, trend: 'Priority Signal', color: 'text-amber-500' },
     { icon: MessageSquare, label: 'Active Channels', value: stats?.activeChannels || 0, trend: 'Direct Handshakes', color: 'text-purple-500' },
   ];
@@ -153,7 +153,7 @@ export default function TeacherDashboard() {
                <div className="space-y-4">
                   {stats?.recentDoubts?.length === 0 ? (
                     <div className="py-8 text-center">
-                       <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30 italic">No signals detected in your sectors.</p>
+                       <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30 italic">No signals detected in your BATCHs.</p>
                     </div>
                   ) : (
                     stats?.recentDoubts?.map((doubt: any) => (

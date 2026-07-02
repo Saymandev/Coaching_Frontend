@@ -102,7 +102,7 @@ export const useNotifications = () => {
 
       toast({
         title: "Transmission Success",
-        description: "Official broadcast has been synchronized across all personnel handsets.",
+        description: "Official broadcast has been synchronized across all STUDENT handsets.",
       });
     },
     onError: (error: any) => {

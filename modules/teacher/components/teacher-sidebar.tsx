@@ -27,7 +27,7 @@ import { useAuthStore } from '@/store/use-auth-store';
 
 const navItems = [
   { icon: LayoutDashboard, label: 'Command Terminal', href: '/teacher/dashboard' },
-  { icon: Users, label: 'Personnel Hub', href: '/teacher/students' },
+  { icon: Users, label: 'STUDENT Hub', href: '/teacher/students' },
   { icon: Briefcase, label: 'Academic Evaluation', href: '/teacher/batches' },
   { icon: Video, label: 'Live Operations', href: '/teacher/live-sessions' },
   { icon: BookOpen, label: 'Curriculum Master', href: '/teacher/courses' },

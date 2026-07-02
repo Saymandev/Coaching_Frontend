@@ -745,7 +745,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                           })}
                           {(!module.lessons || module.lessons.length === 0) && (
                             <div className="p-4 text-center">
-                              <p className="text-[8px] font-black uppercase tracking-widest text-white/20 italic">No protocols found in this sector</p>
+                              <p className="text-[8px] font-black uppercase tracking-widest text-white/20 italic">No protocols found in this BATCH</p>
                             </div>
                           )}
                       </motion.div>

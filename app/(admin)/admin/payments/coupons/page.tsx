@@ -91,7 +91,7 @@ export default function CouponsPage() {
              <Link href="/admin/payments" className="p-2 rounded-xl bg-muted/50 border border-border/50 hover:bg-brand-500/10 hover:border-brand-500/20 transition-all">
                 <ArrowLeft className="h-4 w-4" />
              </Link>
-             <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3">Financial Sector</Badge>
+             <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3">Financial BATCH</Badge>
           </div>
           <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic leading-none">
             Coupon <span className="text-brand-500">Registry</span>

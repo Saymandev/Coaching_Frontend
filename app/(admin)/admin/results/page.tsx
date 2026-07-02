@@ -640,7 +640,7 @@ export default function ResultsPage() {
               <div>
                 <div className="flex items-center gap-2 text-brand-500 mb-2">
                   <UserIcon className="h-4 w-4" />
-                  <span className="text-[9px] font-black uppercase tracking-[0.4em]">Sector Protocol: Personnel Evaluation</span>
+                  <span className="text-[9px] font-black uppercase tracking-[0.4em]">BATCH Protocol: STUDENT Evaluation</span>
                 </div>
                 <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter leading-none">
                   {selectedResult?.student?.user?.fullName} <br/> <span className="text-brand-500 not-italic">Scoreboard</span>
@@ -716,7 +716,7 @@ export default function ResultsPage() {
                     )}
                     <div className="grid grid-cols-2 gap-4">
                        <div className="p-4 rounded-2xl bg-background border border-border/50">
-                          <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Personnel Response</span>
+                          <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">STUDENT Response</span>
                           <span className="text-xs font-bold text-foreground line-clamp-4">{answer.studentAnswer || <span className="text-muted-foreground italic">No response</span>}</span>
                        </div>
                        <div className="p-4 rounded-2xl bg-background border border-border/50">

@@ -75,7 +75,7 @@ export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveCl
              <Table>
                <TableHeader className="bg-muted/50">
                  <TableRow className="border-border/50 hover:bg-transparent">
-                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground h-12">Personnel Candidate</TableHead>
+                   <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground h-12">STUDENT Candidate</TableHead>
                    <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground h-12 text-center">Status</TableHead>
                    <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground h-12 text-center">Residency (Min)</TableHead>
                    <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground h-12 text-right">Engagement Points</TableHead>

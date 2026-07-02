@@ -32,7 +32,7 @@ export const navigationItems = [
     ],
   },
   {
-    name: 'Personnel',
+    name: 'STUDENT',
     items: [
       { name: 'Students', href: '/admin/students', icon: GraduationCap },
       { name: 'Teachers', href: '/admin/teachers', icon: UsersRound },

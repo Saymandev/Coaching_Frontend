@@ -62,9 +62,9 @@ export default function StudentDashboard() {
   // 2. Tactical Subtitle Logic
   const getTacticalSubtitle = () => {
     const level = syndicate?.level || 1;
-    if (level > 10) return "Strategic Commander: Neural link optimized. Elite sector clearance authorized.";
+    if (level > 10) return "Strategic Commander: Neural link optimized. Elite BATCH clearance authorized.";
     if (level > 5) return "Tactical Officer: Synchronization active. Standard orbital protocols engaged.";
-    return "Authorized access granted to institutional matrix. Tactical protocols are operational within your sector.";
+    return "Authorized access granted to institutional matrix. Tactical protocols are operational within your BATCH.";
   };
 
   // 3. Temporal Grid Mapping (Weekly Timeline) — Use ALL sessions for this week

@@ -43,7 +43,7 @@ export default function NotificationsPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Sector Header */}
+      {/* BATCH Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
@@ -54,7 +54,7 @@ export default function NotificationsPage() {
             Broadcast <br/> <span className="text-brand-500 not-italic">Center</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Transmission Hub <ChevronRight className="h-3 w-3" /> Personnel Alerts
+            Transmission Hub <ChevronRight className="h-3 w-3" /> STUDENT Alerts
           </div>
         </div>
 
@@ -77,7 +77,7 @@ export default function NotificationsPage() {
                  <DialogHeader className="mb-6">
                     <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter">Transmission <span className="text-brand-500">Protocol</span></DialogTitle>
                     <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-2">
-                       Broadcast institutional announcements to all authenticated personnel handsets.
+                       Broadcast institutional announcements to all authenticated STUDENT handsets.
                     </DialogDescription>
                  </DialogHeader>
                  
@@ -160,7 +160,7 @@ export default function NotificationsPage() {
             </div>
          </div>
 
-         {/* Sector Overview */}
+         {/* BATCH Overview */}
          <div className="lg:col-span-4 space-y-8">
             <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between h-[300px] relative overflow-hidden group shadow-2xl shadow-brand-500/20">
                <div className="absolute top-0 right-0 p-32 bg-muted rounded-full blur-2xl group-hover:scale-110 transition-transform" />

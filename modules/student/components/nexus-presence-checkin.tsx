@@ -50,7 +50,7 @@ export function NexusPresenceCheckin({ summary, onScan }: NexusPresenceCheckinPr
          onClick={onScan}
          className="w-full h-20 rounded-[1.5rem] bg-blue-600 hover:bg-blue-500 text-white shadow-xl shadow-blue-600/20 group relative overflow-hidden"
        >
-          <div className="absolute inset-x-0 bottom-0 h-1 bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
+          <div className="absolute inset-x-0 bottom-0 h-1 bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform SCHOOL-left duration-500" />
           <div className="flex items-center justify-center gap-4">
              <QrCode className="h-6 w-6" />
              <span className="text-xs font-black uppercase tracking-[0.4em]">Initialize Check-in</span>

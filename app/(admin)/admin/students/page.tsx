@@ -88,7 +88,7 @@ export default function StudentsPage() {
   };
 
   const handleDelete = (id: string) => {
-    if (window.confirm('INITIATE PERSONNEL DECOMMISSION PROTOCOL? THIS ACTION IS IRREVERSIBLE.')) {
+    if (window.confirm('INITIATE STUDENT DECOMMISSION PROTOCOL? THIS ACTION IS IRREVERSIBLE.')) {
       removeStudent.mutate(id);
     }
   };
@@ -98,13 +98,13 @@ export default function StudentsPage() {
     if (student?.user?.isChatRestricted) {
       toggleChatRestriction.mutate(userId);
     } else {
-      setRestrictionTarget({ id: userId, name: student?.user?.fullName || student?.fullName || 'Personnel' });
+      setRestrictionTarget({ id: userId, name: student?.user?.fullName || student?.fullName || 'STUDENT' });
     }
   };
 
   const handleResetPassword = (student: any) => {
     const userId = student.user?._id || student.user;
-    const name = student.user?.fullName || student.fullName || 'Personnel';
+    const name = student.user?.fullName || student.fullName || 'STUDENT';
     setPasswordResetTarget({ id: userId, name });
     setNewPassword('');
   };
@@ -385,18 +385,18 @@ export default function StudentsPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Sector Header */}
+      {/* BATCH Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Student Roster</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">STUDENT LIST</span>
           </div>
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Student <br className="hidden md:block" /> <span className="text-brand-500 not-italic">Roster Hub</span>
+            Student <br className="hidden md:block" /> <span className="text-brand-500 not-italic">LIST Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Identity Control <ChevronRight className="h-3 w-3" /> Personnel Hub
+            STUDENTS <ChevronRight className="h-3 w-3" /> STUDENT Hub
           </div>
         </div>
         
@@ -407,7 +407,7 @@ export default function StudentsPage() {
           }}
           className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-brand-500/20 gap-3 md:gap-4 w-full md:w-auto"
         >
-          <UserPlus className="h-4 w-4 md:h-5 md:w-5" /> Recruit Personnel
+          <UserPlus className="h-4 w-4 md:h-5 md:w-5" /> ADD STUDENT
         </Button>
       </div>
 
@@ -420,7 +420,7 @@ export default function StudentsPage() {
           batchId,
           isRestricted
         }}
-        placeholder="SCAN STUDENT IDENTITY..."
+        placeholder="SEARCH STUDENTS..."
       />
 
       {/* Main Table HUD */}
@@ -463,11 +463,11 @@ export default function StudentsPage() {
                <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em]">Identification Protocol</span>
             </div>
             <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-              {selectedStudent ? 'Update Identity' : 'Recruit Personnel'}
+              {selectedStudent ? 'Update Identity' : 'ADD STUDENT'}
             </DialogTitle>
             <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground">
               {selectedStudent 
-                ? 'Update established metadata for existing academic personnel.' 
+                ? 'Update established metadata for existing academic STUDENT.' 
                 : 'Initialize identity synthesis for new institutional recruits.'}
             </DialogDescription>
           </DialogHeader>

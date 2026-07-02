@@ -404,7 +404,7 @@ export default function TeacherDoubtsPage() {
             </div>
             <div className="space-y-2">
               <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">Matrix <span className="text-white/5">Synced</span></h3>
-              <p className="text-[10px] font-black text-muted-foreground/20 uppercase tracking-widest italic">No active query signals in your sector.</p>
+              <p className="text-[10px] font-black text-muted-foreground/20 uppercase tracking-widest italic">No active query signals in your BATCH.</p>
             </div>
           </div>
         )}

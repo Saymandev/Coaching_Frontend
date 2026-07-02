@@ -71,7 +71,7 @@ export const ResultTable = ({
                 />
               </TableHead>
             )}
-            <TableHead className={`text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 ${onSelect ? 'pl-4' : 'pl-8'}`}>Academic Personnel (Student)</TableHead>
+            <TableHead className={`text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 ${onSelect ? 'pl-4' : 'pl-8'}`}>Academic STUDENT (Student)</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Score Vector</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Assessment Status</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Submission Index</TableHead>

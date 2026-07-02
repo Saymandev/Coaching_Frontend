@@ -50,7 +50,7 @@ export default function TeacherCoursesPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Course Sector Header */}
+      {/* Course BATCH Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-blue-500">
@@ -61,7 +61,7 @@ export default function TeacherCoursesPage() {
             Assigned <br/> <span className="text-blue-500 not-italic">Course Nodes</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Academic Roster <ChevronRight className="h-3 w-3" /> Mentor Verification
+            Academic LIST <ChevronRight className="h-3 w-3" /> Mentor Verification
           </div>
         </div>
 

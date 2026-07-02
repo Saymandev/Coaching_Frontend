@@ -67,7 +67,7 @@ export default function GuardianDashboardPage() {
             refetchWards();
             toast({
               title: "Nexus Synchronization Initiated",
-              description: "System is scanning the institutional roster for your ward nodes. Please wait for real-time anchoring.",
+              description: "System is scanning the institutional LIST for your ward nodes. Please wait for real-time anchoring.",
               className: "bg-amber-500 text-black font-black uppercase tracking-widest border-none"
             });
           }}

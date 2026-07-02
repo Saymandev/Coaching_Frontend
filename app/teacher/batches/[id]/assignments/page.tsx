@@ -107,7 +107,7 @@ export default function BatchAssignmentsPage() {
           <ArrowLeft className="h-4 w-4" /> Back to Intelligence Matrix
         </Button>
         <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20 font-black text-[8px] tracking-[0.2em] px-4 py-1 rounded-full uppercase italic">
-           Sector Lockdown: Verified Personnel Only
+           BATCH Lockdown: Verified STUDENT Only
         </Badge>
       </div>
 
@@ -116,7 +116,7 @@ export default function BatchAssignmentsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ClipboardList className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Batch Evaluation Sector</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Batch Evaluation BATCH</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             {batch?.name} <br/> <span className="text-brand-500 not-italic text-2xl md:text-4xl">Assignment Terminal</span>

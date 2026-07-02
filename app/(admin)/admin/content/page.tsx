@@ -110,7 +110,7 @@ export default function ContentPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* Sector Header */}
+      {/* BATCH Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
@@ -152,7 +152,7 @@ export default function ContentPage() {
            <div className="space-y-2 relative z-10">
               <h3 className="text-xl font-black uppercase italic tracking-tight">Repository Standby</h3>
               <p className="max-w-md text-[10px] font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-[0.2em] mx-auto">
-                Select a target cohort from the sector controller to initialize the digital curriculum repository and announcement matrix.
+                Select a target cohort from the BATCH controller to initialize the digital curriculum repository and announcement matrix.
               </p>
            </div>
         </div>
@@ -231,7 +231,7 @@ export default function ContentPage() {
                  />
               </div>
 
-              {/* Engagement Sector Overview */}
+              {/* Engagement BATCH Overview */}
               <div className="space-y-6">
                  <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between h-[350px] relative overflow-hidden group shadow-2xl shadow-brand-500/20">
                     <div className="absolute top-0 right-0 p-32 bg-muted rounded-full blur-2xl group-hover:scale-110 transition-transform" />

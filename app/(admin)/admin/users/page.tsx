@@ -41,7 +41,7 @@ export default function UsersManagementPage() {
   const userFilterFields: FilterField[] = [
     {
       id: 'role',
-      label: 'Personnel Role',
+      label: 'STUDENT Role',
       type: 'select',
       icon: UserCog,
       options: [
@@ -124,7 +124,7 @@ export default function UsersManagementPage() {
             Identity <span className="text-blue-500 text-stroke">Nexus</span>
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50 mt-3 max-w-xl leading-relaxed">
-            Centralized terminal for personnel synthesis, role recalibration, and institutional access control across all academy nodes.
+            Centralized terminal for STUDENT synthesis, role recalibration, and institutional access control across all academy nodes.
           </p>
         </div>
         <Button 

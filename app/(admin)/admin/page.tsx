@@ -105,7 +105,7 @@ export default function DashboardPage() {
          ))}
       </div>
 
-      {/* Intelligence Sector */}
+      {/* Intelligence BATCH */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
          {/* Main Chart */}
          <div className="lg:col-span-2 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] bg-muted/50 border border-border/50 space-y-6 md:space-y-8 relative overflow-hidden">
@@ -183,7 +183,7 @@ export default function DashboardPage() {
               onClick={() => router.push('/admin/analytics')}
               className="w-full h-12 md:h-14 bg-background rounded-xl md:rounded-2xl text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] text-foreground hover:bg-white hover:text-black transition-all shadow-xl relative z-10 mt-6 md:mt-8"
             >
-               Launch Intelligence Sector
+               Launch Intelligence BATCH
             </button>
          </div>
       </div>

@@ -66,7 +66,7 @@ export const useAuth = () => {
     onError: (error: any) => {
       toast({
         title: 'Enrollment Terminated',
-        description: error.response?.data?.message || 'Academic identity conflict detected.',
+        description: error.response?.data?.message || 'STUDENT IDentity conflict detected.',
         variant: 'destructive',
       });
     },

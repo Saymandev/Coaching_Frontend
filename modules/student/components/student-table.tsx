@@ -46,10 +46,10 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
       <Table className="min-w-[600px] md:min-w-full">
         <TableHeader className="bg-muted/50">
           <TableRow className="border-border/50 hover:bg-transparent">
-            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">Personnel</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">Academic ID</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 hidden sm:table-cell">Sector</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 hidden md:table-cell">Origin Institution</TableHead>
+            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT</TableHead>
+            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT ID</TableHead>
+            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 hidden sm:table-cell">BATCH</TableHead>
+            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 hidden md:table-cell">SCHOOL</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
@@ -57,7 +57,7 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
           {data.length === 0 ? (
             <TableRow>
               <TableCell colSpan={5} className="h-32 text-center text-muted-foreground uppercase text-[10px] font-bold tracking-widest">
-                No personnel records detected.
+                No STUDENT records detected.
               </TableCell>
             </TableRow>
           ) : (

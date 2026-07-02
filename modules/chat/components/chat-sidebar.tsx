@@ -62,7 +62,7 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
               className="w-full bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-border/50 italic text-[10px]"
             >
               <UserPlus className="h-4 w-4" /> 
-              {user?.role === 'student' ? 'Recruit Personnel' : 'Initialize Handshake'}
+              {user?.role === 'student' ? 'ADD STUDENT' : 'Initialize Handshake'}
             </Button>
           </div>
         )}

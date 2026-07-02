@@ -29,7 +29,7 @@ export default function WardSelectionPage() {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center space-y-6">
         <Users className="h-16 w-16 text-amber-500/20" />
-        <h2 className="text-2xl font-black uppercase italic tracking-tighter">No Linked Personnel</h2>
+        <h2 className="text-2xl font-black uppercase italic tracking-tighter">No Linked STUDENT</h2>
         <p className="text-muted-foreground text-sm max-w-md">No student nodes have been Professionally anchored to your identity.</p>
       </div>
     );

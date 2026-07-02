@@ -114,7 +114,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               name="avatarUrl"
               render={({ field }) => (
                 <FormItem className="md:col-span-2">
-                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Personnel Identity Image</FormLabel>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">STUDENT Identity Image</FormLabel>
                   <FormControl>
                     <ImageUpload 
                       value={field.value || ''} 
@@ -253,7 +253,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               name="institutionName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Origin Institution</FormLabel>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">SCHOOL</FormLabel>
                   <FormControl>
                     <Input placeholder="School/College..." {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-blue-500/50" />
                   </FormControl>
@@ -445,7 +445,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
             ) : (
               <Save className="h-5 w-5" />
             )}
-            {initialData ? 'Update Identity' : 'Recruit Personnel'}
+            {initialData ? 'Update Identity' : 'ADD STUDENT'}
           </Button>
         </div>
       </form>

@@ -72,7 +72,7 @@ export function AdminInitChatModal({ onSelectUser }: AdminInitChatModalProps) {
              Admin Override Chat
           </DialogTitle>
           <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">
-             Directly initiate communication with any registered personnel.
+             Directly initiate communication with any registered STUDENT.
           </DialogDescription>
         </DialogHeader>
 

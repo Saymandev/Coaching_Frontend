@@ -24,7 +24,7 @@ export const useStudents = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       toast({
         title: 'Identity Recruited',
-        description: 'New personnel has been successfully onboarded to the academy.',
+        description: 'New STUDENT has been successfully onboarded to the academy.',
       });
     },
     onError: (error: any) => {
@@ -43,7 +43,7 @@ export const useStudents = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       toast({
         title: 'Identity Updated',
-        description: 'Personnel metadata has been successfully updated.',
+        description: 'STUDENT metadata has been successfully updated.',
       });
     },
   });
@@ -54,7 +54,7 @@ export const useStudents = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       toast({
         title: 'Identity Decommissioned',
-        description: 'Personnel has been removed from the active roster.',
+        description: 'STUDENT has been removed from the active LIST.',
       });
     },
   });
@@ -66,8 +66,8 @@ export const useStudents = (params?: any) => {
       toast({
         title: data.isChatRestricted ? 'Communication Restricted' : 'Communication Restored',
         description: data.isChatRestricted 
-          ? 'Personnel communication module has been locked.' 
-          : 'Personnel communication module has been synchronized.',
+          ? 'STUDENT communication module has been locked.' 
+          : 'STUDENT communication module has been synchronized.',
       });
     },
   });

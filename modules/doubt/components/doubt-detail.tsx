@@ -73,7 +73,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-brand-500">
                 <HelpCircle className="h-4 w-4" />
-                <span className="text-[10px] font-black uppercase tracking-[0.4em]">Sector Protocol: Query Analysis</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.4em]">BATCH Protocol: Query Analysis</span>
               </div>
               <h2 className="text-3xl font-black uppercase italic tracking-tighter leading-tight">
                 {doubt.title}
@@ -81,7 +81,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
               <div className="flex items-center gap-6">
                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
                     <User className="h-3.5 w-3.5 text-brand-500" />
-                    {doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'Personnel'}
+                    {doubt.student?.fullName || (doubt.student as any)?.user?.fullName || 'STUDENT'}
                  </div>
                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
                     <Calendar className="h-3.5 w-3.5" />

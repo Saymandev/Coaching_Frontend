@@ -77,7 +77,7 @@ export default function AccountantDefaultersPage() {
          <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/40" />
             <Input 
-              placeholder="AUDIT PERSONNEL..." 
+              placeholder="AUDIT STUDENT..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="h-12 md:h-14 pl-12 bg-muted/50 border-border rounded-xl md:rounded-2xl text-[10px] md:text-[11px] font-bold uppercase tracking-widest focus:ring-amber-500/20 focus:border-amber-500/50 transition-all"

@@ -69,7 +69,7 @@ export function TeacherTable({ teachers, isLoading, onEdit, onDelete, onToggleCh
               <TableRow>
                 <TableCell colSpan={5} className="h-32 text-center">
                   <div className="flex flex-col items-center justify-center space-y-1">
-                    <span className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">No Personnel Found</span>
+                    <span className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">No STUDENT Found</span>
                   </div>
                 </TableCell>
               </TableRow>

@@ -119,7 +119,7 @@ export default function BatchExamsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-amber-500">
              <GraduationCap className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Evaluation Sector</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Evaluation BATCH</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             {batch?.name} <br/> <span className="text-amber-500 not-italic text-2xl md:text-4xl">Assessment Hub</span>
@@ -193,7 +193,7 @@ export default function BatchExamsPage() {
         {pagination && pagination.totalPages > 1 && (
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-border/50">
             <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-muted/50 px-6 py-3 rounded-full border border-border/50">
-              Evaluation Sector <span className="text-amber-500">{pagination.page}</span> / {pagination.totalPages} 
+              Evaluation BATCH <span className="text-amber-500">{pagination.page}</span> / {pagination.totalPages} 
               <span className="mx-3 opacity-20">|</span> 
               Total Arrays: <span className="text-amber-500">{pagination.total}</span>
             </div>
@@ -208,7 +208,7 @@ export default function BatchExamsPage() {
                 disabled={pagination.page === 1}
                 className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-amber-500/10 hover:text-amber-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
               >
-                Previous Sector
+                Previous BATCH
               </Button>
               
               <div className="flex items-center gap-2">
@@ -250,7 +250,7 @@ export default function BatchExamsPage() {
                 disabled={pagination.page === pagination.totalPages}
                 className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-amber-500/10 hover:text-amber-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
               >
-                Next Sector
+                Next BATCH
               </Button>
             </div>
           </div>

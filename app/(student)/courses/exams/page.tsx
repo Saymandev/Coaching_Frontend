@@ -317,7 +317,7 @@ export default function StudentExamsPage() {
       {pagination && pagination.totalPages > 1 && (
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-border/50">
           <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-muted/50 px-6 py-3 rounded-full border border-border/50">
-            Evaluation Sector <span className="text-brand-500">{pagination.page}</span> / {pagination.totalPages} 
+            Evaluation BATCH <span className="text-brand-500">{pagination.page}</span> / {pagination.totalPages} 
             <span className="mx-3 opacity-20">|</span> 
             Total Cycles: <span className="text-brand-500">{pagination.total}</span>
           </div>
@@ -332,7 +332,7 @@ export default function StudentExamsPage() {
               disabled={pagination.page === 1}
               className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
             >
-              Previous Sector
+              Previous BATCH
             </Button>
             
             <div className="flex items-center gap-2">
@@ -374,7 +374,7 @@ export default function StudentExamsPage() {
               disabled={pagination.page === pagination.totalPages}
               className="h-14 px-8 rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all"
             >
-              Next Sector
+              Next BATCH
             </Button>
           </div>
         </div>

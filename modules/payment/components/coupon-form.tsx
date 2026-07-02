@@ -271,7 +271,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                               ))}
                               {(!students || students.length === 0) && (
                                 <div className="py-6 text-center text-xs text-muted-foreground italic opacity-50">
-                                  No personnel detected matching this query.
+                                  No STUDENT detected matching this query.
                                 </div>
                               )}
                             </div>

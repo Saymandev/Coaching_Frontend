@@ -95,7 +95,7 @@ export const Sidebar = () => {
           className={cn("w-full justify-start gap-4 h-12 rounded-xl text-red-500 hover:text-red-400 hover:bg-red-500/5", !isSidebarOpen && "justify-center px-0")}
         >
            <LogOut className="h-5 w-5 shrink-0" />
-           {isSidebarOpen && <span className="text-xs font-bold uppercase tracking-widest">{isLoggingOut ? 'Terminating...' : 'Terminate Session'}</span>}
+           {isSidebarOpen && <span className="text-xs font-bold uppercase tracking-widest">{isLoggingOut ? 'Terminating...' : 'LOGOUT'}</span>}
         </Button>
       </div>
     </motion.aside>

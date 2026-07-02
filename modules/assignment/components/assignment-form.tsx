@@ -92,7 +92,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <BookOpen className="h-5 w-5" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Sector Protocol: Distribution</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em]">BATCH Protocol: Distribution</span>
           </div>
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
             {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Assignment</span>

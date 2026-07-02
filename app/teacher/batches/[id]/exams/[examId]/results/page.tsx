@@ -134,7 +134,7 @@ export default function ExamResultsPage() {
              <span className="text-brand-500 not-italic text-2xl md:text-4xl uppercase">Submission Ledger</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Academic Roster <ChevronRight className="h-3 w-3" /> Result Synchronization
+            Academic LIST <ChevronRight className="h-3 w-3" /> Result Synchronization
           </div>
         </div>
 
@@ -159,7 +159,7 @@ export default function ExamResultsPage() {
          <div className="relative group w-full md:w-[400px]">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <input 
-              placeholder="SEARCH PERSONNEL BY NAME OR IDENTITY..."
+              placeholder="SEARCH STUDENT BY NAME OR IDENTITY..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"

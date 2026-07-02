@@ -516,7 +516,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                        <audio 
                           src={msg.fileUrl} 
                           controls 
-                          className="h-10 brightness-90 contrast-125 filter invert scale-90 origin-left"
+                          className="h-10 brightness-90 contrast-125 filter invert scale-90 SCHOOL-left"
                        />
                     </div>
                  ) : (
@@ -575,7 +575,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
             className="absolute bottom-full left-8 mb-4 w-64 bg-background border border-border backdrop-blur-3xl rounded-[1.5rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50 overflow-hidden"
           >
              <div className="p-3 border-b border-border/50 bg-muted/50">
-                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Mention Personnel</span>
+                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Mention STUDENT</span>
              </div>
              <ScrollArea className="max-h-60">
                 {filteredParticipants.map((p: any, i: number) => (
@@ -747,7 +747,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                     </div>
                     <div className="p-3 rounded-xl bg-muted/50 border border-border/50">
                        <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Authorization</span>
-                       <span className="text-xs font-black text-foreground uppercase">Sector 7</span>
+                       <span className="text-xs font-black text-foreground uppercase">BATCH 7</span>
                     </div>
                  </div>
                )}

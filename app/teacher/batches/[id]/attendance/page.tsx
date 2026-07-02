@@ -131,7 +131,7 @@ export default function BatchAttendancePage() {
           <div className="relative group">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <input 
-              placeholder="SEARCH PERSONNEL..."
+              placeholder="SEARCH STUDENT..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full md:w-[300px] bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
@@ -151,7 +151,7 @@ export default function BatchAttendancePage() {
          <div className="p-8 border-b border-border/50 bg-muted/50 flex items-center justify-between">
             <div className="flex items-center gap-4">
                <Calendar className="h-5 w-5 text-brand-500" />
-               <span className="text-[10px] font-black uppercase tracking-[0.2em]">Session Roster - {filteredStudents.length} personnel</span>
+               <span className="text-[10px] font-black uppercase tracking-[0.2em]">Session LIST - {filteredStudents.length} STUDENT</span>
             </div>
             <div className="flex items-center gap-2">
                <Badge className="bg-brand-500/10 text-brand-500 border-none text-[8px] font-black uppercase">Present: {Object.values(attendanceRecords).filter(v => v === 'present').length}</Badge>
@@ -166,7 +166,7 @@ export default function BatchAttendancePage() {
                </div>
             ) : filteredStudents.length === 0 ? (
                <div className="p-20 text-center">
-                  <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No personnel signatures detected</p>
+                  <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No STUDENT signatures detected</p>
                </div>
             ) : (
                <div className="divide-y divide-white/5">

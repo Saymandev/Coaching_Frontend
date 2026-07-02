@@ -121,7 +121,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                 <div className="relative">
                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                    <Input 
-                     placeholder="Search personnel by name or ID..."
+                     placeholder="Search STUDENT by name or ID..."
                      value={searchTerm}
                      onChange={(e) => setSearchTerm(e.target.value)}
                      className="h-14 pl-12 bg-muted/50 border-border rounded-2xl text-xs font-bold uppercase tracking-widest focus:border-brand-500/50 transition-all"
@@ -130,9 +130,9 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                 
                 <div className="max-h-[300px] overflow-y-auto space-y-2 pr-2 custom-scrollbar">
                    {isLoading ? (
-                     <div className="text-center py-10 text-xs font-black uppercase text-muted-foreground/50">Initializing Roster...</div>
+                     <div className="text-center py-10 text-xs font-black uppercase text-muted-foreground/50">Initializing LIST...</div>
                    ) : eligibleStudents.length === 0 ? (
-                     <div className="text-center py-10 text-xs font-black uppercase text-muted-foreground/50">No eligible personnel found</div>
+                     <div className="text-center py-10 text-xs font-black uppercase text-muted-foreground/50">No eligible STUDENT found</div>
                    ) : (
                      eligibleStudents.map((student: any) => (
                        <button

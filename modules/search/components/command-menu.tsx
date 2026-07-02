@@ -66,8 +66,8 @@ export function CommandMenu() {
 
   const navigationItems = [
     { name: 'Dashboard HQ', path: '/admin', icon: LayoutDashboard },
-    { name: 'Personnel: Students', path: '/admin/students', icon: User },
-    { name: 'Personnel: Teachers', path: '/admin/teachers', icon: User },
+    { name: 'STUDENT: Students', path: '/admin/students', icon: User },
+    { name: 'STUDENT: Teachers', path: '/admin/teachers', icon: User },
     { name: 'Curriculum Forge', path: '/admin/courses', icon: BookOpen },
     { name: 'Batch Matrix', path: '/admin/batches', icon: Layers },
     { name: 'Financial Ledger', path: '/admin/payments', icon: CreditCard },
@@ -107,7 +107,7 @@ export function CommandMenu() {
                   {/* Results: Students */}
                   {filteredStudents.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Personnel: Students</h4>
+                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">STUDENT: Students</h4>
                       {filteredStudents.map((s: any) => (
                         <button 
                           key={s._id}
@@ -130,7 +130,7 @@ export function CommandMenu() {
                   {/* Results: Teachers */}
                   {filteredTeachers.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Personnel: Teachers</h4>
+                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">STUDENT: Teachers</h4>
                       {filteredTeachers.map((t: any) => (
                         <button 
                           key={t._id}
