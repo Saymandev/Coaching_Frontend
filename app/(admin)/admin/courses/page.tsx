@@ -78,7 +78,7 @@ export default function CoursesPage() {
           onClick={handleOpenCreate}
           className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto"
         >
-          <BookOpen className="mr-2 h-4 w-4" /> Initialize Framework
+          <BookOpen className="mr-2 h-4 w-4" /> Initialize Course
         </Button>
       </div>
 
@@ -106,7 +106,7 @@ export default function CoursesPage() {
       {pagination && pagination.totalPages > 1 && (
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-border/50">
           <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-muted/50 px-6 py-3 rounded-full border border-border/50">
-            Framework Sector <span className="text-brand-500">{pagination.page}</span> / {pagination.totalPages} 
+            Course Sector <span className="text-brand-500">{pagination.page}</span> / {pagination.totalPages} 
             <span className="mx-3 opacity-20">|</span> 
             Total Nodes: <span className="text-brand-500">{pagination.total}</span>
           </div>

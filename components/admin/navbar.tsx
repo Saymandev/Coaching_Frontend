@@ -56,7 +56,7 @@ export const Navbar = () => {
         >
            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-hover:text-brand-500 transition-colors" />
            <div className="bg-muted/50 border border-border rounded-xl h-10 pl-10 pr-4 text-[10px] font-bold uppercase tracking-wider w-64 hover:w-80 group-hover:border-brand-500/50 transition-all flex items-center text-muted-foreground/60">
-             Scan Network (Cmd+K)
+             SEARCH (CMD+K)
            </div>
         </div>
 

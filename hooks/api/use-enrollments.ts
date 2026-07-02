@@ -17,7 +17,7 @@ export const useEnrollments = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['enrollments'] });
       toast({
-        title: "Link Synthesized",
+        title: "Enrollment Created",
         description: "Student successfully assigned to cohort.",
       });
     },
@@ -36,13 +36,13 @@ export const useEnrollments = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['enrollments'] });
       toast({
-        title: "Link Recalibrated",
+        title: "Link Updated",
         description: "Enrollment metadata successfully updated.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Recalibration Failed",
+        title: "Update Failed",
         description: error.response?.data?.message || "Failed to patch enrollment data.",
         variant: "destructive",
       });

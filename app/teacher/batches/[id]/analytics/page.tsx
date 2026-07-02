@@ -61,7 +61,7 @@ export default function BatchAnalyticsPage() {
             Performance <br/> <span className="text-brand-500 not-italic">Intelligence Matrix</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Cohort: {batch?.name} <ChevronRight className="h-3 w-3" /> Performance Tier: HIGH PERF
+            Batch: {batch?.name} <ChevronRight className="h-3 w-3" /> Performance Tier: HIGH PERF
           </div>
         </div>
 
@@ -148,7 +148,7 @@ export default function BatchAnalyticsPage() {
                <div className="text-3xl font-black italic">88%</div>
             </div>
             <div className="space-y-2 relative z-10">
-               <h3 className="text-2xl font-black uppercase italic tracking-tighter">Cohort Health Score</h3>
+               <h3 className="text-2xl font-black uppercase italic tracking-tighter">Batch Health Score</h3>
                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest max-w-xs mx-auto">
                   Aggregate success metric based on participation, assignment velocity, and doubt resolution.
                </p>

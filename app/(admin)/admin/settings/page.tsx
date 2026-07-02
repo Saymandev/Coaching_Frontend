@@ -317,7 +317,7 @@ function SystemParamsTab() {
                  <SettingsIcon className="h-5 w-5 text-brand-400" />
               </div>
               <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
-                System <span className="text-brand-500">Recalibration</span>
+                System <span className="text-brand-500">Update</span>
               </h1>
            </div>
            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Dynamic Institutional Logic Engine</p>

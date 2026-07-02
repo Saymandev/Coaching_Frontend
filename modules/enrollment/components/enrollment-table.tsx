@@ -37,7 +37,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
           <TableHeader className="bg-background/40">
             <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Personnel Node</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Cohort Target</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Batch Target</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Liquidity Matrix</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Academic Tracking</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Status</TableHead>
@@ -134,7 +134,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                            size="icon" 
                            onClick={() => setTransferEnrollment(en)}
                            className="h-8 w-8 hover:bg-blue-500/10 hover:text-blue-500"
-                           title="Transfer Cohort"
+                           title="Transfer Batch"
                          >
                            <ArrowRightLeft className="h-4 w-4" />
                          </Button>

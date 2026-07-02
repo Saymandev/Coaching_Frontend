@@ -22,13 +22,13 @@ export const useSettings = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['settings'] });
       toast({
-        title: "Matrix Recalibrated",
+        title: "Matrix Updated",
         description: "Institutional settings successfully synchronized.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Recalibration Failed",
+        title: "Update Failed",
         description: error.response?.data?.message || "Failed to update settings.",
         variant: "destructive",
       });

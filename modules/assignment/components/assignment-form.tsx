@@ -95,7 +95,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Sector Protocol: Distribution</span>
           </div>
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-brand-500">Assignment</span>
+            {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Assignment</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             Define academic requirements and temporal constraints for student tasks.
@@ -228,7 +228,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                    disabled={isLoading || isBatchesLoading || isCoursesLoading}
                    className="h-14 px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Recalibrate Task' : 'Deploy Protocol')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Task' : 'Deploy Protocol')}
                  </Button>
               </div>
             </form>

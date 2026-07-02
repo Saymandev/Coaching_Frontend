@@ -53,7 +53,7 @@ export default function StudentDashboard() {
       "Accelerate your cognitive journey by synchronizing with daily curriculum streams.",
       "Peak performance detected. Maintain neural sync for maximum rewards.",
       "Institutional archives show 85% success for students submitting assignments within 48h.",
-      "Advanced modules unlocked. Recalibrate your learning trajectory for higher XP gain.",
+      "Advanced modules unlocked. Update your learning trajectory for higher XP gain.",
       "Neural link warning: Unallocated skill points detected. Optimize your talent tree."
     ];
     setTacticalTip(tips[Math.floor(Math.random() * tips.length)]);

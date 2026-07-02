@@ -38,7 +38,7 @@ const resourceSchema = z.object({
   type: z.enum(['video', 'pdf', 'link', 'doc', 'image']),
   fileUrl: z.string().optional(),
   courseId: z.string().min(1, 'Curriculum required'),
-  batchId: z.string().min(1, 'Cohort target required'),
+  batchId: z.string().min(1, 'Batch target required'),
 });
 
 type ResourceFormData = z.infer<typeof resourceSchema>;

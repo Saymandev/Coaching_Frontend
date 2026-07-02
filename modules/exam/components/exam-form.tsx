@@ -248,7 +248,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Sector Protocol: Assessment</span>
           </div>
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-brand-500">Examination</span>
+            {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Examination</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             Configure the structural and evaluative parameters of the academic assessment.
@@ -658,7 +658,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       className="h-10 px-6 rounded-xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                     >
                       {isSynthesizing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
-                      Synthesize AI (PDF)
+                      Create AI (PDF)
                     </Button>
                     <div className="flex items-center gap-2">
                       <Button 

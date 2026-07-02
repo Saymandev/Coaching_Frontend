@@ -27,7 +27,7 @@ export default function MaintenancePage() {
           </h1>
           <div className="flex items-center justify-center gap-3">
              <div className="h-[2px] w-12 bg-red-500/20" />
-             <p className="text-[10px] font-black uppercase tracking-[0.5em] text-red-500/60">Matrix Recalibration Active</p>
+             <p className="text-[10px] font-black uppercase tracking-[0.5em] text-red-500/60">Matrix Update Active</p>
              <div className="h-[2px] w-12 bg-red-500/20" />
           </div>
         </div>

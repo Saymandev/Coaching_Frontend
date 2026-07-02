@@ -247,7 +247,7 @@ export default function RegisterPage() {
               disabled={isRegistering}
               className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 mt-2"
             >
-              {isRegistering ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Synthesize Identity'}
+              {isRegistering ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Create User'}
             </Button>
 
             <p className="text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground">

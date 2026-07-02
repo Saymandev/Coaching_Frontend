@@ -34,7 +34,7 @@ const navItems = [
   { icon: HelpCircle, label: 'Doubt Protocol', href: '/teacher/doubts' },
   { icon: MessageSquare, label: 'Handshake Matrix', href: '/teacher/chat' },
   { icon: Layers, label: 'Asset Repository', href: '/teacher/resources' },
-  { icon: Printer, label: 'Offline Assessments', href: '/teacher/offline-exams' },
+  { icon: Printer, label: 'OMR Scan', href: '/teacher/offline-exams' },
 ];
 
 export function TeacherSidebar() {

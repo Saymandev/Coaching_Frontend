@@ -118,7 +118,7 @@ export default function SupportLinkPage() {
                      <h4 className="text-lg font-black uppercase italic tracking-tighter">Instant Query</h4>
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-widest opacity-60 leading-relaxed">
-                     Synthesize a direct situational message to the institutional registrar for immediate oversight.
+                     Create a direct situational message to the institutional registrar for immediate oversight.
                   </p>
                   <Button 
                     onClick={() => {

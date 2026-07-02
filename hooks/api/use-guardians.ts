@@ -36,13 +36,13 @@ export const useGuardians = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['guardians'] });
       toast({
-        title: "Guardian Recalibrated",
+        title: "Guardian Updated",
         description: "Guardian metadata successfully updated.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Recalibration Failed",
+        title: "Update Failed",
         description: error.response?.data?.message || "Failed to update internal record.",
         variant: "destructive",
       });

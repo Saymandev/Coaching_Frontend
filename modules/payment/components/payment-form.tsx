@@ -241,7 +241,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-32 overflow-y-auto no-scrollbar">
                       {enrollments.map((env: any) => {
-                        const batchName = env.batch?.name || 'Cohort';
+                        const batchName = env.batch?.name || 'Batch';
                         const courseTitle = env.batch?.course?.title || 'Curriculum';
                         const isFullyPaid = env.status === 'PAID_IN_FULL' || env.paidAmount >= env.totalAmount;
                         return (

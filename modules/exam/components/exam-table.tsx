@@ -155,7 +155,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                         className="rounded-xl focus:bg-brand-500 focus:text-black gap-3 cursor-pointer py-3 h-10 px-4 mt-1"
                       >
                         <Edit2 className="h-4 w-4" />
-                        <span className="text-[10px] font-black uppercase tracking-widest">Recalibrate</span>
+                        <span className="text-[10px] font-black uppercase tracking-widest">Update</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem 
                         onClick={() => onDelete(exam._id)}

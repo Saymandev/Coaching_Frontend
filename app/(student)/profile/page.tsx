@@ -186,7 +186,7 @@ export default function StudentProfilePage() {
                        </div>
                     </div>
                     <Button variant="ghost" className="w-full bg-white/[0.03] border border-border/50 hover:bg-muted text-[10px] font-black uppercase tracking-[0.3em] py-6 rounded-2xl">
-                       Recalibrate Interface
+                       Update Interface
                     </Button>
                  </CardContent>
               </Card>

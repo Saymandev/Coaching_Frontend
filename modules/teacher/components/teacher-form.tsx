@@ -86,12 +86,12 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
       <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
         <DialogHeader className="p-6 md:p-8 pb-4 md:pb-4">
           <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Recruit'} <span className="text-brand-500">Personnel</span>
+            {initialData ? 'Update' : 'Recruit'} <span className="text-brand-500">Personnel</span>
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
               ? 'Modify the operational parameters of this educator.' 
-              : 'Synthesize a new academic identity for the platform.'}
+              : 'Create a new academic identity for the platform.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -246,7 +246,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                    disabled={isLoading}
                    className="h-12 md:h-14 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Execute Recalibration' : 'Synthesize Recruitment')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Execute Update' : 'Add Teacher')}
                  </Button>
               </div>
             </form>

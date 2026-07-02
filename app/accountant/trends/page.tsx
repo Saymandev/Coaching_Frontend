@@ -137,7 +137,7 @@ export default function AccountantTrendsPage() {
            <div>
               <div className="flex items-center gap-2 text-brand-500 mb-2">
                  <PieChart className="h-4 w-4" />
-                 <span className="text-[10px] font-black uppercase tracking-widest">Cohort Distribution</span>
+                 <span className="text-[10px] font-black uppercase tracking-widest">Batch Distribution</span>
               </div>
               <h3 className="text-2xl font-black italic tracking-tighter mb-8 leading-none">Revenue Node <span className="text-brand-500">Allocation</span></h3>
               

@@ -41,7 +41,7 @@ export const useLiveClasses = (filters?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['live-classes'] });
       toast({
-        title: "Session Recalibrated",
+        title: "Session Updated",
         description: "Live class parameters successfully updated.",
       });
     },

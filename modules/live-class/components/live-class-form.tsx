@@ -99,12 +99,12 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
       <DialogContent className="sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Schedule'} <span className="text-brand-500">Live Session</span>
+            {initialData ? 'Update' : 'Schedule'} <span className="text-brand-500">Live Session</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
               ? 'Modify the temporal or relational parameters of this broadcast.' 
-              : 'Synthesize a new academic broadcast for the academy.'}
+              : 'Create a new academic broadcast for the academy.'}
           </DialogDescription>
         </DialogHeader>
 

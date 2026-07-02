@@ -137,7 +137,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
       await createStudent.mutateAsync(studentData);
       // Refetch students to ensure the new one appears in the list
       await refetchStudents();
-      toast({ title: 'Identity Synthesized', description: 'Detailed student node created in fly mode.' });
+      toast({ title: 'User Created', description: 'Detailed student node created in fly mode.' });
       setIsNewUserFormOpen(false);
     } catch (error) {
        // Handled in hook
@@ -197,7 +197,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
       <DialogContent className="sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-brand-500">Cross-Link</span>
+            {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Enrollment</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
@@ -304,7 +304,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                        {watchStudent && enrollments && (
                          <div className="mt-3 p-4 rounded-xl border border-border/50 bg-muted/30 space-y-3 animate-in fade-in duration-300">
                            <div className="flex items-center justify-between border-b border-border/50 pb-2">
-                             <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Cohort Bonds (Enrollments)</h4>
+                             <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Batch Bonds (Enrollments)</h4>
                              <span className="text-[8px] font-black text-brand-500 uppercase tracking-widest bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">Sync Active</span>
                            </div>
                            
@@ -319,7 +319,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                            ) : (
                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-32 overflow-y-auto no-scrollbar">
                                {enrollments.map((env: any) => {
-                                 const batchName = env.batch?.name || 'Cohort';
+                                 const batchName = env.batch?.name || 'Batch';
                                  const courseName = env.batch?.course?.title || env.course?.title || 'Curriculum';
                                  return (
                                    <div key={env._id} className="p-2 rounded-lg border border-border/50 bg-muted/50 flex flex-col justify-between gap-1">
@@ -368,7 +368,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   name="batch"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Cohort Nexus (Destination)</FormLabel>
+                      <FormLabel>Batch Nexus (Destination)</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
@@ -564,7 +564,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                    disabled={isLoading || isBatchesLoading || isStudentsLoading}
                    className="h-12 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Recalibrate Link' : 'Deploy Protocol')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Link' : 'Deploy Protocol')}
                  </Button>
               </div>
             </form>

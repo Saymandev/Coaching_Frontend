@@ -121,7 +121,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
     const newModules = [...localModules];
     const lesson = newModules[moduleIndex].lessons[lessonIndex];
     
-    // Synthesize updates back into the nested structure
+    // Create updates back into the nested structure
     newModules[moduleIndex].lessons[lessonIndex] = {
       ...lesson,
       ...data
@@ -227,7 +227,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                 className="h-64 rounded-[2rem] border-2 border-dashed border-border/50 flex flex-col items-center justify-center space-y-4 bg-muted/30"
               >
                 <Layout className="h-12 w-12 text-muted-foreground/20" />
-                <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40 italic">Framework Matrix is Current Empty</p>
+                <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40 italic">Course Matrix is Current Empty</p>
                 <Button 
                   onClick={addModule}
                   variant="ghost"

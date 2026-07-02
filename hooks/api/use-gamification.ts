@@ -27,7 +27,7 @@ export const useGamification = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['leaderboard'] });
       toast({
-        title: "Badge Synthesized",
+        title: "Badge Created",
         description: "The official award has been transmitted to the personnel's profile.",
       });
     },

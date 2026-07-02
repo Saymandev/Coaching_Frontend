@@ -86,7 +86,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-50" />
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter flex items-center gap-3">
             <ShieldCheck className="h-8 w-8 text-blue-500" />
-            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-blue-500 text-stroke">Identity</span>
+            {initialData ? 'Update' : 'Create'} <span className="text-blue-500 text-stroke">Identity</span>
           </DialogTitle>
           <DialogDescription className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/40 mt-2">
             {initialData 
@@ -189,7 +189,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                    disabled={isLoading}
                    className="h-14 px-10 rounded-[1.2rem] bg-blue-500 hover:bg-blue-600 text-black text-[12px] font-black uppercase tracking-[0.2em] transition-all shadow-2xl shadow-blue-500/20 active:scale-95"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Record' : 'Synthesize Identity')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Record' : 'Create User')}
                  </Button>
               </div>
             </form>

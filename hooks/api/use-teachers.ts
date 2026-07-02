@@ -18,7 +18,7 @@ export const useTeachers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
-        title: "Personnel Synthesized",
+        title: "Personnel Added",
         description: "Teacher identity successfully added to the nexus.",
       });
     },
@@ -37,13 +37,13 @@ export const useTeachers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
-        title: "Personnel Recalibrated",
+        title: "Personnel Updated",
         description: "Teacher metadata successfully updated.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Recalibration Failed",
+        title: "Update Failed",
         description: error.response?.data?.message || "Failed to update teacher metadata.",
         variant: "destructive",
       });

@@ -123,7 +123,7 @@ export default function BatchAttendancePage() {
             Attendance <br/> <span className="text-brand-500 not-italic">Sync Terminal</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Cohort: {batch?.name || 'Loading...'} <ChevronRight className="h-3 w-3" /> {format(selectedDate, 'MMMM dd, yyyy')}
+            Batch: {batch?.name || 'Loading...'} <ChevronRight className="h-3 w-3" /> {format(selectedDate, 'MMMM dd, yyyy')}
           </div>
         </div>
 

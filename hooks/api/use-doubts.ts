@@ -84,7 +84,7 @@ export const useDoubts = (params?: any) => {
       DoubtService.updateStatus(id, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
-      toast({ title: "Status Recalibrated" });
+      toast({ title: "Status Updated" });
     },
   });
 

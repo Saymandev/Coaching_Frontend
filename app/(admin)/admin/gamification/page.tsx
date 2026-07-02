@@ -27,7 +27,7 @@ export default function GamificationPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Sector: Operations</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Operations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Gamification <br/> <span className="text-brand-500 not-italic">Matrix</span>
@@ -138,7 +138,7 @@ export default function GamificationPage() {
                <div className="space-y-2 relative z-10">
                   <h3 className="text-2xl font-black uppercase italic tracking-tight leading-none">Official <br/> <span className="text-brand-500 not-italic text-4xl">Rewards Matrix</span></h3>
                   <p className="max-w-xs text-[10px] font-bold text-muted-foreground uppercase leading-relaxed tracking-[0.2em] mx-auto">
-                    Synthesize institutional merit badges and transmit them to high-performing personnel across the curriculum.
+                    Create institutional merit badges and transmit them to high-performing personnel across the curriculum.
                   </p>
                </div>
 
@@ -154,7 +154,7 @@ export default function GamificationPage() {
                </div>
 
                <Button className="w-full h-14 bg-brand-500 text-black text-[11px] font-black uppercase tracking-[0.3em] rounded-2xl hover:bg-brand-600 transition-all shadow-xl shadow-brand-500/20 gap-3">
-                  <Plus className="h-4 w-4" /> Synthesize Merit Protocol
+                  <Plus className="h-4 w-4" /> Create Merit Protocol
                </Button>
             </div>
             

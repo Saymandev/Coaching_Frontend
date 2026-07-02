@@ -105,12 +105,12 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-50" />
           <DialogTitle className="text-2xl md:text-4xl font-black uppercase italic tracking-tighter flex items-center gap-3">
             <Users className="h-6 w-6 md:h-8 md:w-8 text-amber-500" />
-            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-amber-500 text-stroke">Guardian</span>
+            {initialData ? 'Update' : 'Create'} <span className="text-amber-500 text-stroke">Guardian</span>
           </DialogTitle>
           <DialogDescription className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/40 mt-1 md:mt-2">
             {initialData 
               ? 'Modify the metadata parameters and ward linkages.' 
-              : 'Synthesize a new guardian connection and link wards.'}
+              : 'Create a new guardian connection and link wards.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -279,7 +279,7 @@ export function GuardianForm({ open, onOpenChange, onSubmit, initialData, isLoad
                    disabled={isLoading}
                    className="h-12 md:h-14 px-8 md:px-10 rounded-xl md:rounded-[1.2rem] bg-amber-500 hover:bg-amber-600 text-black text-[11px] md:text-[12px] font-black uppercase tracking-[0.2em] transition-all shadow-2xl shadow-amber-500/20 active:scale-95 w-full md:w-auto"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Record' : 'Synthesize Guardian')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Record' : 'Add Guardian')}
                  </Button>
               </div>
             </form>

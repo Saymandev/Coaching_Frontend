@@ -463,7 +463,7 @@ export default function StudentsPage() {
                <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em]">Identification Protocol</span>
             </div>
             <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-              {selectedStudent ? 'Recalibrate Identity' : 'Recruit Personnel'}
+              {selectedStudent ? 'Update Identity' : 'Recruit Personnel'}
             </DialogTitle>
             <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground">
               {selectedStudent 

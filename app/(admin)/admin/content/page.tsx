@@ -115,7 +115,7 @@ export default function ContentPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Sector: Curriculum</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Curriculum</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Content <br/> <span className="text-brand-500 not-italic">Library</span>

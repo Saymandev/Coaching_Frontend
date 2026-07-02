@@ -59,7 +59,7 @@ export function CourseTable({
         <Table className="min-w-[600px] md:min-w-full">
           <TableHeader className="bg-background/40">
             <TableRow className="border-border/50 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Framework Title</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Course Title</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Valuation</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Status</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 text-right">Actions</TableHead>
@@ -79,7 +79,7 @@ export function CourseTable({
               <TableRow>
                 <TableCell colSpan={4} className="h-32 text-center">
                   <div className="flex flex-col items-center justify-center space-y-1">
-                    <span className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">No Frameworks Found</span>
+                    <span className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">No Courses Found</span>
                   </div>
                 </TableCell>
               </TableRow>
@@ -148,7 +148,7 @@ export function CourseTable({
                                <a href={`/courses/watch/${course._id}`} target="_blank"><Eye className="h-4 w-4 text-brand-500" /> Watch Mode</a>
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => onDelete(course._id)} className="gap-3 p-3 text-[10px] font-black uppercase tracking-widest text-red-500 focus:bg-red-500/10 cursor-pointer">
-                              <Trash2 className="h-4 w-4" /> Delete Framework
+                              <Trash2 className="h-4 w-4" /> Delete Course
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>

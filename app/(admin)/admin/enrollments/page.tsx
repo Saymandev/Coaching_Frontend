@@ -54,7 +54,7 @@ export default function EnrollmentsPage() {
     },
     {
       id: 'batchId',
-      label: 'Cohort',
+      label: 'Batch',
       type: 'select',
       icon: LayoutGrid,
       options: batches?.filter((b: any) => courseId === 'all' || (b.course?._id || b.course) === courseId).map((b: any) => ({ label: b.name, value: b._id })) || []
@@ -122,7 +122,7 @@ export default function EnrollmentsPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-4xl font-black uppercase tracking-tighter italic">
-            Cross-Link <span className="text-brand-500">Engine</span>
+            Enrollment <span className="text-brand-500">Engine</span>
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
             Establish and monitor student-cohort financial relations.
@@ -132,7 +132,7 @@ export default function EnrollmentsPage() {
           onClick={handleOpenCreate}
           className="h-12 px-6 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
         >
-          <Link2 className="mr-2 h-4 w-4" /> Synthesize Bridge
+          <Link2 className="mr-2 h-4 w-4" /> Create Bridge
         </Button>
       </div>
 

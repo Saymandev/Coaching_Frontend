@@ -17,7 +17,7 @@ export const useBatches = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       toast({
-        title: "Cohort Synthesized",
+        title: "Batch Created",
         description: "Batch structural framework added successfully.",
       });
     },
@@ -36,13 +36,13 @@ export const useBatches = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       toast({
-        title: "Cohort Recalibrated",
+        title: "Batch Updated",
         description: "Batch metadata successfully updated.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Recalibration Failed",
+        title: "Update Failed",
         description: error.response?.data?.message || "Failed to update cohort data.",
         variant: "destructive",
       });
@@ -54,7 +54,7 @@ export const useBatches = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       toast({
-        title: "Cohort Expunged",
+        title: "Batch Expunged",
         description: "Batch permanently removed from index.",
       });
     },

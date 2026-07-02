@@ -118,7 +118,7 @@ export const MatrixFilter = ({
                 )}
               >
                 <Filter className="h-4 w-4" />
-                Advanced Matrix
+                Advanced Filter
                 {activeFiltersCount > 0 && (
                   <Badge className="bg-brand-500 text-black ml-1 h-5 w-5 flex items-center justify-center p-0 rounded-full">
                     {activeFiltersCount}

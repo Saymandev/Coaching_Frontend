@@ -119,7 +119,7 @@ export default function ExamsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Sector: Evaluations</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Evaluations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Assessment <br/> <span className="text-brand-500 not-italic">Terminal</span>
@@ -136,7 +136,7 @@ export default function ExamsPage() {
           }}
           className="h-16 px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-brand-500/20 gap-4"
         >
-          <Plus className="h-5 w-5" /> Synthesize Exam
+          <Plus className="h-5 w-5" /> Create Exam
         </Button>
       </div>
 
@@ -150,7 +150,7 @@ export default function ExamsPage() {
           batchId,
           type: examType
         }}
-        placeholder="SCAN ASSESSMENT TERMINAL..."
+        placeholder="SCAN EXAM HUB..."
       />
 
       {/* Main Table HUD */}

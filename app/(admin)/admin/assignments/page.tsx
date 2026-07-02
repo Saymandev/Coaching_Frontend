@@ -100,7 +100,7 @@ export default function AssignmentsPage() {
     },
     {
       id: 'batchId',
-      label: 'Cohort',
+      label: 'Batch',
       type: 'select',
       icon: Activity,
       options: availableBatches?.filter((b: any) => selectedCourse === 'all' || (b.course?._id || b.course) === selectedCourse).map((b: any) => ({ label: b.name, value: b._id })) || []
@@ -119,7 +119,7 @@ export default function AssignmentsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Sector: Evaluations</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Evaluations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Assignment <br/> <span className="text-brand-500 not-italic">Hub</span>

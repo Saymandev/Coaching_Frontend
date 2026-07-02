@@ -69,7 +69,7 @@ export function CommandMenu() {
     { name: 'Personnel: Students', path: '/admin/students', icon: User },
     { name: 'Personnel: Teachers', path: '/admin/teachers', icon: User },
     { name: 'Curriculum Forge', path: '/admin/courses', icon: BookOpen },
-    { name: 'Cohort Matrix', path: '/admin/batches', icon: Layers },
+    { name: 'Batch Matrix', path: '/admin/batches', icon: Layers },
     { name: 'Financial Ledger', path: '/admin/payments', icon: CreditCard },
     { name: 'Intelligence HUD', path: '/admin/analytics', icon: TrendingUp },
     { name: 'Broadcast Tower', path: '/admin/notifications', icon: Bell },
@@ -153,7 +153,7 @@ export function CommandMenu() {
                   {/* Results: Courses */}
                   {filteredCourses.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Curriculum Frameworks</h4>
+                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Curriculum Courses</h4>
                       {filteredCourses.map((c: any) => (
                         <button 
                           key={c._id}
@@ -176,7 +176,7 @@ export function CommandMenu() {
                   {/* Results: Batches */}
                   {filteredBatches.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Active Cohort Arrays</h4>
+                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Active Batch Arrays</h4>
                       {filteredBatches.map((b: any) => (
                         <button 
                           key={b._id}
@@ -188,7 +188,7 @@ export function CommandMenu() {
                           </div>
                           <div className="flex-1">
                              <div className="text-[11px] font-black uppercase tracking-widest text-white/90">{b.name}</div>
-                             <div className="text-[9px] font-bold text-muted-foreground uppercase">{b.course?.title || 'Standalone Cohort'}</div>
+                             <div className="text-[9px] font-bold text-muted-foreground uppercase">{b.course?.title || 'Standalone Batch'}</div>
                           </div>
                           <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
                         </button>

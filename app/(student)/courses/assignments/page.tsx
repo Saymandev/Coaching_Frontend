@@ -253,7 +253,7 @@ export default function AssignmentsPage() {
                     </p>
                   </div>
                   <div className="bg-white/[0.03] border border-border/50 rounded-2xl p-4 space-y-1">
-                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">Cohort</span>
+                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">Batch</span>
                     <p className="text-sm font-black uppercase tracking-tight">
                       {detailAssignment.batch?.name || 'Global'}
                     </p>

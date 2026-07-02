@@ -187,7 +187,7 @@ export default function TeacherProfilePage() {
                        </div>
                     </div>
                     <Button variant="ghost" className="w-full bg-white/[0.03] border border-border/50 hover:bg-muted text-[11px] font-black uppercase tracking-[0.4em] py-8 rounded-[1.8rem] transition-all">
-                       Recalibrate Neural Link
+                       Update Neural Link
                     </Button>
                  </CardContent>
               </Card>

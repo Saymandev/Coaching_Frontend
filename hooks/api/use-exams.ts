@@ -23,7 +23,7 @@ export const useExams = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['exams'] });
       toast({
-        title: "Examination Synthesized",
+        title: "Exam Created",
         description: "Assessment framework has been successfully deployed.",
       });
     },
@@ -42,13 +42,13 @@ export const useExams = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['exams'] });
       toast({
-        title: "Examination Recalibrated",
+        title: "Examination Updated",
         description: "Assessment metadata has been successfully updated.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Recalibration Failed",
+        title: "Update Failed",
         description: error.response?.data?.message || "Failed to update assessment parameters.",
         variant: "destructive",
       });

@@ -92,7 +92,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
       <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
         <DialogHeader className="p-6 md:p-8 pb-4">
           <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-brand-500">Cohort</span>
+            {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Batch</span>
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
@@ -109,7 +109,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Cohort Designation</FormLabel>
+                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Batch Designation</FormLabel>
                     <FormControl>
                       <Input placeholder="E.g., Quantum Batch 01..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                     </FormControl>
@@ -195,7 +195,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                   name="status"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Cohort Status</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Batch Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
@@ -298,7 +298,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                    disabled={isLoading || isCoursesLoading || isTeachersLoading}
                    className="h-12 md:h-14 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Matrix' : 'Synthesize')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update' : 'Create')}
                  </Button>
               </div>
             </form>

@@ -131,7 +131,7 @@ export default function UsersManagementPage() {
           onClick={handleOpenCreate}
           className="h-14 px-8 rounded-2xl bg-blue-500 hover:bg-blue-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-2xl shadow-blue-500/20 active:scale-95 group"
         >
-          <UserPlus className="mr-3 h-5 w-5 transition-transform group-hover:rotate-12" /> Synthesize Identity
+          <UserPlus className="mr-3 h-5 w-5 transition-transform group-hover:rotate-12" /> Create User
         </Button>
       </div>
 
@@ -143,7 +143,7 @@ export default function UsersManagementPage() {
           role: roleFilter,
           isActive: statusFilter
         }}
-        placeholder="SCAN IDENTITY NEXUS..."
+        placeholder="SEARCH USERS..."
       />
 
       <div className="grid grid-cols-1 gap-6">

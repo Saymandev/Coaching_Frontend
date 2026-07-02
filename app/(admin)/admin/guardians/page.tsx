@@ -105,7 +105,7 @@ export default function GuardiansPage() {
           onClick={handleOpenCreate}
           className="h-12 px-6 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
         >
-          <Users className="mr-2 h-4 w-4" /> Synthesize Guardian
+          <Users className="mr-2 h-4 w-4" /> Add Guardian
         </Button>
       </div>
 

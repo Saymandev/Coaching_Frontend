@@ -18,7 +18,7 @@ export const useUsers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
       toast({
-        title: "Identity Synthesized",
+        title: "User Created",
         description: "New institutional user successfully registered.",
       });
     },
@@ -37,13 +37,13 @@ export const useUsers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
       toast({
-        title: "Metadata Recalibrated",
+        title: "Metadata Updated",
         description: "User identity successfully updated.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Recalibration Failed",
+        title: "Update Failed",
         description: error.response?.data?.message || "Failed to update record.",
         variant: "destructive",
       });

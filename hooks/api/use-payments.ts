@@ -38,7 +38,7 @@ export const usePayments = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['payments'] });
       queryClient.invalidateQueries({ queryKey: ['payment-stats'] });
       toast({
-        title: "Status Recalibrated",
+        title: "Status Updated",
         description: "Transaction status updated in the database.",
       });
     },

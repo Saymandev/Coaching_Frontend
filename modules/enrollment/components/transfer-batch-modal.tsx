@@ -55,7 +55,7 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
       <DialogContent className="sm:max-w-[425px] bg-card border-border text-foreground shadow-2xl shadow-blue-500/10">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl font-black uppercase tracking-widest text-blue-400">
-            <ArrowRightLeft className="h-5 w-5" /> Cohort Transfer
+            <ArrowRightLeft className="h-5 w-5" /> Batch Transfer
           </DialogTitle>
           <DialogDescription className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground/80">
             Reassign student to a new operational cohort.
@@ -72,7 +72,7 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
           </div>
 
           <div className="space-y-3">
-            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Target Cohort</label>
+            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Target Batch</label>
             <Select value={selectedBatchId} onValueChange={setSelectedBatchId} disabled={isLoadingBatches || isTransferring}>
               <SelectTrigger className="bg-background/50 border-border h-12 rounded-xl focus:ring-blue-500/50">
                 <SelectValue placeholder={isLoadingBatches ? "Scanning cohorts..." : "Select target cohort"} />

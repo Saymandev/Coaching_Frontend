@@ -93,7 +93,7 @@ export function CourseBatchSelector({
         name={courseFieldName}
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Curriculum Framework</FormLabel>
+            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Curriculum Course</FormLabel>
             <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
               <FormControl>
                 <SelectTrigger className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50">
@@ -118,7 +118,7 @@ export function CourseBatchSelector({
         name={batchFieldName}
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Target Cohort</FormLabel>
+            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Target Batch</FormLabel>
             {isMultiBatch ? (
               <FormControl>
                 <div className="flex flex-wrap gap-2 p-3 bg-muted/50 border border-border rounded-xl min-h-12 max-h-48 overflow-y-auto">

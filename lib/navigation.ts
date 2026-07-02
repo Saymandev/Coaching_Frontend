@@ -37,7 +37,7 @@ export const navigationItems = [
       { name: 'Students', href: '/admin/students', icon: GraduationCap },
       { name: 'Teachers', href: '/admin/teachers', icon: UsersRound },
       { name: 'Guardians', href: '/admin/guardians', icon: Users },
-      { name: 'Identity Nexus', href: '/admin/users', icon: ShieldCheck },
+      { name: 'Users', href: '/admin/users', icon: ShieldCheck },
     ],
   },
   {
@@ -53,7 +53,7 @@ export const navigationItems = [
     items: [
       { name: 'Exams', href: '/admin/exams', icon: FileText },
       { name: 'Results', href: '/admin/results', icon: BarChart3 },
-      { name: 'Offline Assessments', href: '/admin/offline-exams', icon: Printer },
+      { name: 'OMR Scan', href: '/admin/offline-exams', icon: Printer },
       { name: 'Assignments', href: '/admin/assignments', icon: ClipboardList },
     ],
   },

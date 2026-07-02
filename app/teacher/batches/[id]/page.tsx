@@ -87,7 +87,7 @@ export default function BatchControlCenter() {
            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Command Room: Sector Oversight</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-          Batch <br/> <span className="text-brand-500 not-italic">{batch?.name || 'Institutional Sector'}</span>
+          Batch <br/> <span className="text-brand-500 not-italic">{batch?.name || 'Module'}</span>
         </h1>
         <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
           Sector Control <ChevronRight className="h-3 w-3" /> {batch?.course?.title || 'Advanced Curriculum'}

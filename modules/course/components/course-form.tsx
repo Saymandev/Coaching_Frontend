@@ -71,7 +71,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
       <DialogContent className="max-w-[95vw] sm:max-w-[600px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[1.5rem] md:rounded-[2rem]">
         <DialogHeader className="p-6 md:p-8 pb-4">
           <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Recalibrate' : 'Synthesize'} <span className="text-brand-500">Framework</span>
+            {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Course</span>
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
@@ -88,7 +88,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                 name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Framework Title</FormLabel>
+                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Course Title</FormLabel>
                     <FormControl>
                       <Input placeholder="E.g., Physics Masterclass..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                     </FormControl>
@@ -146,7 +146,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="thumbnail"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Framework Visual (Thumbnail)</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Course Visual (Thumbnail)</FormLabel>
                       <FormControl>
                         <ImageUpload 
                           value={field.value || ''} 
@@ -163,7 +163,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="category"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Institutional Sector</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Module</FormLabel>
                       <FormControl>
                         <Input placeholder="E.g., Mathematics, Science..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                       </FormControl>
@@ -196,7 +196,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                    disabled={isLoading}
                    className="h-12 md:h-14 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Matrix' : 'Synthesize')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update' : 'Create')}
                  </Button>
               </div>
             </form>

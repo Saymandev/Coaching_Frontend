@@ -49,7 +49,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
         <Table className="min-w-[800px] md:min-w-full">
           <TableHeader className="bg-background/40">
             <TableRow className="border-border/50 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Cohort Node</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Batch Node</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden sm:table-cell">Curriculum</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden md:table-cell">Instructor</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 hidden lg:table-cell">Cap</TableHead>
@@ -73,7 +73,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
               <TableRow>
                 <TableCell colSpan={6} className="h-32 text-center">
                   <div className="flex flex-col items-center justify-center space-y-1">
-                    <span className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">No Cohorts Found</span>
+                    <span className="text-xs font-black uppercase tracking-widest text-muted-foreground/50">No Batchs Found</span>
                   </div>
                 </TableCell>
               </TableRow>

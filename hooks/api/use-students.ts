@@ -42,7 +42,7 @@ export const useStudents = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       toast({
-        title: 'Identity Recalibrated',
+        title: 'Identity Updated',
         description: 'Personnel metadata has been successfully updated.',
       });
     },
