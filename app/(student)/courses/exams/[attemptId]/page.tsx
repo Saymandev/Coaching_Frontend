@@ -240,16 +240,16 @@ export default function ExamCockpitPage() {
   if (isLoading) return (
      <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
         <Binary className="h-12 w-12 text-red-500 animate-pulse" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Synchronizing War Room Matrix...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Synchronizing Exam System...</p>
      </div>
   );
 
   if (!attempt || !attempt.exam) return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4 text-center p-8">
         <ShieldAlert className="h-12 w-12 text-red-500" />
-        <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Signal Interrupted</h2>
-        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 max-w-xs">The evaluation node could not be retrieved from the central nexus. Verify your mission credentials.</p>
-        <Button onClick={() => router.push('/dashboard')} variant="outline" className="mt-4 border-border text-foreground font-black uppercase tracking-widest text-[9px]">Return to Nexus</Button>
+        <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Exam Not Found</h2>
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 max-w-xs">The requested exam could not be loaded. Please verify your access.</p>
+        <Button onClick={() => router.push('/dashboard')} variant="outline" className="mt-4 border-border text-foreground font-black uppercase tracking-widest text-[9px]">Return to Dashboard</Button>
     </div>
   );
 
@@ -271,7 +271,7 @@ export default function ExamCockpitPage() {
             <ShieldAlert className="h-10 w-10 text-red-500" />
           </div>
           <div className="space-y-3">
-            <h2 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Examination Protocol</h2>
+            <h2 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Exam Rules</h2>
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 leading-relaxed">
               This exam requires fullscreen mode for integrity monitoring.<br/>
               Copy, paste, and keyboard shortcuts will be disabled.<br/>
@@ -298,7 +298,7 @@ export default function ExamCockpitPage() {
             }}
             className="w-full py-4 px-8 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-2xl shadow-red-500/20 hover:shadow-red-500/40"
           >
-            ⚡ Enter Examination Mode
+            ⚡ Start Exam
           </button>
           <p className="text-[8px] font-bold text-white/20 uppercase tracking-widest">
             Time: {attempt.exam.durationMinutes} Minutes • Questions: {attempt.exam.questions.length}
@@ -346,7 +346,7 @@ export default function ExamCockpitPage() {
                 onClick={() => setShowViolationWarning(false)}
                 className="w-full h-14 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-[0.3em] text-xs shadow-2xl"
               >
-                Acknowledge & Resume
+                I Understand
               </Button>
             </motion.div>
           </motion.div>
@@ -392,7 +392,7 @@ export default function ExamCockpitPage() {
                 disabled={submitExam.isPending}
                 className="h-9 md:h-12 px-3 md:px-8 bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-[0.1em] md:tracking-[0.2em] rounded-lg md:rounded-xl text-[9px] md:text-xs shadow-2xl shadow-red-600/20"
              >
-                {submitExam.isPending ? "UPLINK..." : "Submit"}
+                {submitExam.isPending ? "SUBMITTING..." : "Submit"}
              </Button>
           </div>
       </header>
@@ -451,7 +451,7 @@ export default function ExamCockpitPage() {
                      <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 md:gap-3">
                            <Binary className="h-3.5 w-3.5 md:h-4 md:w-4 text-red-500" />
-                           <h3 className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-muted-foreground">Digital OMR Matrix</h3>
+                           <h3 className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-muted-foreground">OMR Sheet</h3>
                         </div>
                         <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-muted-foreground/50">{Math.round(progress)}%</span>
                      </div>
@@ -522,14 +522,14 @@ export default function ExamCockpitPage() {
             </>
          ) : (
             <>
-         {/* Left Side: Question Cockpit */}
+         {/* Left Side: Question Panel */}
          <div className="flex-1 overflow-y-auto px-2 py-4 xs:px-4 xs:py-6 md:p-12 custom-scrollbar relative">
             <div className="max-w-4xl mx-auto space-y-6 md:space-y-12">
                {/* Progress Module */}
                <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Engagement Matrix: Question {currentQuestionIndex + 1}/{attempt.exam.questions.length}</span>
-                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">{Math.round(progress)}% Optimized</span>
+                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Progress: Question {currentQuestionIndex + 1}/{attempt.exam.questions.length}</span>
+                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">{Math.round(progress)}% Completed</span>
                   </div>
                   <div className="h-1.5 w-full bg-muted/50 rounded-full overflow-hidden">
                      <motion.div 
@@ -616,12 +616,12 @@ export default function ExamCockpitPage() {
                               <textarea 
                                  value={answers[currentQuestion._id] || ''}
                                  onChange={(e) => handleSelectAnswer(currentQuestion._id, e.target.value)}
-                                 placeholder="Initialize intellectual response..."
+                                 placeholder="Type your answer..."
                                  className="w-full min-h-[300px] bg-muted/50 border border-border/50 rounded-[2.5rem] p-8 text-foreground font-bold text-sm tracking-wide focus:outline-none focus:border-red-500/40 focus:bg-white/[0.04] transition-all custom-scrollbar placeholder:text-white/10"
                               />
                               <div className="flex items-center gap-3 px-4">
                                  <Terminal className="h-3 w-3 text-red-500/40" />
-                                 <span className="text-[8px] font-black uppercase tracking-widest text-white/20">Uplink active: Character count {answers[currentQuestion._id]?.length || 0}</span>
+                                 <span className="text-[8px] font-black uppercase tracking-widest text-white/20">Status: Character count {answers[currentQuestion._id]?.length || 0}</span>
                               </div>
                            </div>
                         )}
@@ -663,12 +663,12 @@ export default function ExamCockpitPage() {
             </div>
          </div>
 
-         {/* Right Side: Neural Minimap (Hidden on Mobile, Sticky on Desktop) */}
+         {/* Right Side: Question Navigator (Hidden on Mobile, Sticky on Desktop) */}
          <aside className="hidden lg:flex w-96 border-l border-border/50 bg-[#050505] p-8 flex-col gap-8">
             <div className="space-y-6">
                <div className="flex items-center gap-3">
                   <Zap className="h-4 w-4 text-red-500" />
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Neural Minimap</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Question Navigator</h3>
                </div>
 
                <div className="grid grid-cols-5 gap-3">
@@ -704,7 +704,7 @@ export default function ExamCockpitPage() {
                <div className="p-6 rounded-2xl bg-muted/50 border border-border/50 space-y-4">
                   <div className="flex items-center gap-2">
                      <ShieldAlert className="h-4 w-4 text-red-500" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Integrity Metrics</span>
+                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Exam Rules & Warnings</span>
                   </div>
                   <div className="flex items-center justify-between">
                      <span className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground">Violations</span>
@@ -718,8 +718,8 @@ export default function ExamCockpitPage() {
                <div className="p-6 rounded-2xl bg-muted/50 border border-border/50 flex items-center gap-4">
                   <Activity className="h-5 w-5 text-blue-500" />
                   <div>
-                     <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground block">Tactical Status</span>
-                     <span className="text-[10px] font-black uppercase tracking-widest text-foreground">Nominal Operations</span>
+                     <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground block">System Status</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-foreground">All Systems Normal</span>
                   </div>
                </div>
             </div>

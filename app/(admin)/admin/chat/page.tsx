@@ -80,7 +80,7 @@ export default function ChatPage() {
                  </div>
                  <div className="flex flex-col items-center gap-2">
                     <Zap className="h-4 w-4 text-brand-500/40" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Latency Optimized</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Latency Completed</span>
                  </div>
                  <div className="flex flex-col items-center gap-2">
                     <ShieldAlert className="h-4 w-4 text-brand-500/40" />

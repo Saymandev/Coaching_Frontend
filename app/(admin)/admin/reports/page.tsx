@@ -187,7 +187,7 @@ export default function ReportsPage() {
 
       pdf.save(`${report.profile.fullName.replace(/\s+/g, '_')}_Academic_Audit.pdf`);
     } catch (error) {
-      console.error('PDF Precision Protocol Failed:', error);
+      console.error('PDF Precision Result: Failed:', error);
       window.print();
     }
   };
@@ -577,7 +577,7 @@ export default function ReportsPage() {
                   <div style={{ height: '80px', width: '300px', background: '#f8fafc', margin: '0 auto 10px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px dashed #cbd5e1' }}>
                      <span style={{ fontSize: '10px', fontWeight: 'bold', color: '#94a3b8' }}>INSTITUTIONAL LOGO SPACE</span>
                   </div>
-                  <h1 style={{ fontSize: '28px', fontWeight: '900', color: '#1e3a8a', margin: '0 0 5px 0', letterSpacing: '1px' }}>INSTITUTIONAL PERFORMANCE AUDIT</h1>
+                  <h1 style={{ fontSize: '28px', fontWeight: '900', color: '#1e3a8a', margin: '0 0 5px 0', letterSpacing: '1px' }}>EXAM RESULT TRANSCRIPT</h1>
                </div>
 
                {/* 2. Student Info Grid (Udvash Style) */}

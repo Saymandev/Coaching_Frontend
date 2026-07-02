@@ -87,7 +87,7 @@ export default function ExamResultPage() {
 
       pdf.save(`Exam_Result_${result.exam?.title.replace(/\s+/g, '_')}.pdf`);
     } catch (error) {
-      console.error('PDF Precision Protocol Failed:', error);
+      console.error('PDF Precision Result: Failed:', error);
       window.print();
     }
   };
@@ -95,7 +95,7 @@ export default function ExamResultPage() {
   if (isLoading) return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
        <Binary className="h-12 w-12 text-blue-500 animate-pulse" />
-       <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Analyzing Statistical Deviations...</p>
+       <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Loading Result...</p>
     </div>
   );
 
@@ -141,7 +141,7 @@ export default function ExamResultPage() {
                     {result.isPassed ? "Successful" : "Failed"}
                   </span>
                </h1>
-               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/30 italic">Assessment Summary: {result.exam?.title}</p>
+               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/30 italic">Exam Title: {result.exam?.title}</p>
             </div>
          </div>
 
@@ -368,14 +368,14 @@ export default function ExamResultPage() {
                onClick={() => router.push('/dashboard')}
                className="h-16 px-12 rounded-[2rem] bg-white text-black hover:bg-brand-500 transition-all font-black uppercase tracking-[0.2em] text-[10px] group shadow-2xl shadow-brand-500/10"
             >
-               Return to Nexus <ArrowRight className="ml-3 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+               Return to Dashboard <ArrowRight className="ml-3 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button 
                variant="outline" 
                onClick={handleDownloadPDF}
                className="h-16 px-10 rounded-[2rem] border-border bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-[0.2em] text-[10px]"
             >
-               Secure Result Download <Download className="ml-3 h-4 w-4" />
+               Download Result PDF <Download className="ml-3 h-4 w-4" />
             </Button>
          </div>
 
@@ -390,7 +390,7 @@ export default function ExamResultPage() {
                   <div style={{ height: '80px', width: '300px', background: '#f8fafc', margin: '0 auto 10px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px dashed #cbd5e1' }}>
                      <span style={{ fontSize: '10px', fontWeight: 'bold', color: '#94a3b8' }}>INSTITUTIONAL LOGO SPACE</span>
                   </div>
-                  <h1 style={{ fontSize: '28px', fontWeight: '900', color: '#1e3a8a', margin: '0 0 5px 0', letterSpacing: '1px' }}>INSTITUTIONAL PERFORMANCE AUDIT</h1>
+                  <h1 style={{ fontSize: '28px', fontWeight: '900', color: '#1e3a8a', margin: '0 0 5px 0', letterSpacing: '1px' }}>EXAM RESULT TRANSCRIPT</h1>
                </div>
 
                {/* 2. Student Info Grid (Udvash Style) */}
@@ -434,7 +434,7 @@ export default function ExamResultPage() {
                </table>
 
                {/* 4. Detailed Answers Section (Only in student version) */}
-               <h3 style={{ fontSize: '14px', fontWeight: '900', textTransform: 'uppercase', margin: '40px 0 10px 0', borderBottom: '2px solid black', paddingBottom: '5px' }}>Sector Performance Analysis</h3>
+               <h3 style={{ fontSize: '14px', fontWeight: '900', textTransform: 'uppercase', margin: '40px 0 10px 0', borderBottom: '2px solid black', paddingBottom: '5px' }}>Question-by-Question Analysis</h3>
                <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #e2e8f0' }}>
                   <thead>
                      <tr style={{ background: '#f8fafc' }}>

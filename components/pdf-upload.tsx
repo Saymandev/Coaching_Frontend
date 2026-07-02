@@ -25,8 +25,8 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
     if (file.type !== 'application/pdf') {
       toast({
         variant: "destructive",
-        title: "Protocol Error",
-        description: "Only PDF documents are accepted for this matrix."
+        title: "Upload Error",
+        description: "Only PDF documents are accepted."
       });
       return;
     }
@@ -58,14 +58,14 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
       onChange(uploadedUrl);
       toast({
         title: "Document Uploaded",
-        description: "The PDF asset has been successfully transmitted."
+        description: "The PDF has been successfully uploaded."
       });
     } catch (error) {
       console.error('Upload failed:', error);
       toast({
         variant: "destructive",
-        title: "Link Interrupted",
-        description: "Failed to transmit the document."
+        title: "Upload Failed",
+        description: "Failed to upload the document."
       });
     } finally {
       setIsUploading(false);
@@ -96,7 +96,7 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
                 <CheckCircle className="h-8 w-8 text-brand-500" />
              </div>
              <div className="text-center">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500 block">PDF Linked Successfully</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500 block">PDF Uploaded Successfully</span>
                 <span className="text-[8px] font-bold text-muted-foreground break-all px-4 max-w-xs block truncate mt-1">{value}</span>
              </div>
              <div className="absolute inset-0 bg-background/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-3">
@@ -120,7 +120,7 @@ export function PdfUpload({ value, onChange, className }: PdfUploadProps) {
             )}
             <div className="text-center space-y-1">
               <p className="text-[11px] font-black uppercase tracking-[0.2em] group-hover:tracking-[0.3em] transition-all">
-                {isUploading ? "Transmitting Signal..." : "Initialize PDF Upload"}
+                {isUploading ? "Uploading..." : "Click to Upload PDF"}
               </p>
               <p className="text-[9px] font-bold opacity-30 uppercase tracking-widest">
                 Support: PDF ONLY

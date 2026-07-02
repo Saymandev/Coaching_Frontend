@@ -26,8 +26,8 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
     if (!file.type.startsWith('image/')) {
       toast({
         variant: "destructive",
-        title: "Protocol Error",
-        description: "Only image assets are accepted for identity synthesis."
+        title: "Upload Error",
+        description: "Only image files are accepted."
       });
       return;
     }
@@ -58,15 +58,15 @@ export function ImageUpload({ value, onChange, className }: ImageUploadProps) {
 
       onChange(uploadedUrl);
       toast({
-        title: "Identity Signal Uploaded",
-        description: "The image asset has been successfully transmitted."
+        title: "Image Uploaded",
+        description: "The image has been successfully uploaded."
       });
     } catch (error) {
       console.error('Upload failed:', error);
       toast({
         variant: "destructive",
-        title: "Link Interrupted",
-        description: "Failed to transmit the image asset through the matrix."
+        title: "Upload Failed",
+        description: "Failed to upload the image."
       });
     } finally {
       setIsUploading(false);

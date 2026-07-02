@@ -303,7 +303,7 @@ export default function StudentDashboard() {
         {/* On mobile, this stacks below. On desktop, it's the right column */}
         {/* ════════════════════════════════════════════════════════════════ */}
         <div className="space-y-6 md:space-y-8">
-           {/* Examination Protocol (Desktop version — hidden on mobile where it's promoted above) */}
+           {/* Exam Rules (Desktop version — hidden on mobile where it's promoted above) */}
            <div className={cn(ongoingExams.length > 0 ? "hidden lg:block" : "block")}>
              <NexusExamProtocol 
                activeExams={ongoingExams.slice(0, 5)} 
