@@ -50,8 +50,8 @@ export default function TeacherProfilePage() {
         setAuditLogs(logsRes.data.items);
       } catch (error) {
         toast({
-          title: 'Nexus Synchronization Failed',
-          description: 'Failed to authenticate faculty node.',
+          title: 'Authentication Failed',
+          description: 'Failed to authenticate teacher profile.',
           variant: 'destructive',
         });
       } finally {
@@ -68,7 +68,7 @@ export default function TeacherProfilePage() {
         <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center animate-pulse">
           <ShieldCheck className="w-8 h-8 text-indigo-500" />
         </div>
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-indigo-500/40">Authenticating Faculty Node...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-indigo-500/40">Authenticating Profile...</p>
       </div>
     );
   }
@@ -99,7 +99,7 @@ export default function TeacherProfilePage() {
                     </div>
                  </div>
                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-[0.2em] px-6 py-2 rounded-full shadow-[0_10px_20px_rgba(79,70,229,0.4)] whitespace-nowrap z-20">
-                    Verified Mentor Node
+                    Verified Teacher
                  </div>
               </div>
 
@@ -122,12 +122,12 @@ export default function TeacherProfilePage() {
                     </div>
                     <div className="w-px h-10 bg-muted hidden md:block self-center" />
                     <div className="flex flex-col">
-                       <span className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest mb-1">Sector Assigned</span>
+                       <span className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest mb-1">Department</span>
                        <span className="text-base font-black text-white/90 font-mono tracking-tighter">{profile.department || 'General Science'}</span>
                     </div>
                     <div className="w-px h-10 bg-muted hidden md:block self-center" />
                     <div className="flex flex-col">
-                       <span className="text-[10px] font-bold text-indigo-400/40 uppercase tracking-widest mb-1">Faculty Protocol</span>
+                       <span className="text-[10px] font-bold text-indigo-400/40 uppercase tracking-widest mb-1">Role</span>
                        <span className="text-base font-black text-indigo-400 font-mono tracking-tighter">Level 04 • Lead Instructor</span>
                     </div>
                  </div>
@@ -147,7 +147,7 @@ export default function TeacherProfilePage() {
            </div>
         </div>
 
-        {/* --- FACULTY OPERATIONS MATRIX --- */}
+        {/* --- TEACHER DETAILS --- */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
            
            {/* Left: Administrative Dossier */}
@@ -160,9 +160,9 @@ export default function TeacherProfilePage() {
                  </CardHeader>
                  <CardContent className="p-10 space-y-8">
                     {[
-                      { icon: <Phone size={16} />, label: 'Neural Link', value: user.phoneNumber || 'N/A' },
+                      { icon: <Phone size={16} />, label: 'Phone Number', value: user.phoneNumber || 'N/A' },
                       { icon: <Briefcase size={16} />, label: 'Designation', value: profile.designation || 'Senior Lecturer' },
-                      { icon: <Users size={16} />, label: 'Academy Sector', value: profile.department || 'Science' },
+                      { icon: <Users size={16} />, label: 'Department', value: profile.department || 'Science' },
                       { icon: <Clock size={16} />, label: 'Active Service', value: format(new Date(user.createdAt || Date.now()), 'MMMM yyyy') }
                     ].map((item, i) => (
                       <div key={i} className="flex justify-between items-center group">
@@ -183,11 +183,11 @@ export default function TeacherProfilePage() {
                        </div>
                        <div className="flex flex-col">
                           <span className="text-[11px] font-black uppercase tracking-widest text-indigo-400">System Link</span>
-                          <span className="text-xs font-bold text-muted-foreground/40">Identity Protocol Synchronized</span>
+                          <span className="text-xs font-bold text-muted-foreground/40">Profile Verified</span>
                        </div>
                     </div>
                     <Button variant="ghost" className="w-full bg-white/[0.03] border border-border/50 hover:bg-muted text-[11px] font-black uppercase tracking-[0.4em] py-8 rounded-[1.8rem] transition-all">
-                       Update Neural Link
+                       Update Phone Number
                     </Button>
                  </CardContent>
               </Card>
@@ -207,7 +207,7 @@ export default function TeacherProfilePage() {
                        value="sectors" 
                        className="rounded-xl px-12 py-4 data-[state=active]:bg-indigo-600 data-[state=active]:text-foreground text-[11px] font-black uppercase tracking-[0.3em] transition-all"
                     >
-                       Assigned Sectors
+                       Assigned Batches
                     </TabsTrigger>
                  </TabsList>
 

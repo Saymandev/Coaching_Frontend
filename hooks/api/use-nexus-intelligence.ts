@@ -32,7 +32,7 @@ export const useNexusIntelligence = () => {
     onError: (error: any) => {
       toast({
         title: "Synchronization Error",
-        description: error.response?.data?.message || "Failed to establish a secure link with the attendance matrix.",
+        description: error.response?.data?.message || "Failed to retrieve attendance records.",
         variant: "destructive"
       });
     }

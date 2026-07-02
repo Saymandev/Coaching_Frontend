@@ -33,7 +33,7 @@ import { Loader2, ShieldCheck } from 'lucide-react';
 
 const userSchema = z.object({
   fullName: z.string().min(3, 'Identity name requires at least 3 characters'),
-  email: z.string().email('Invalid institutional email protocol'),
+  email: z.string().email('Invalid email address'),
   phoneNumber: z.string().min(10, 'Contact sequence too short'),
   password: z.string().min(6, 'Security phrase must be at least 6 characters').optional().or(z.literal('')),
   role: z.enum(['admin', 'teacher', 'student', 'guardian', 'accountant']),

@@ -2,7 +2,7 @@ import * as z from "zod";
 
 export const teacherSchema = z.object({
   fullName: z.string().min(3, "Identity Name must be at least 3 characters"),
-  email: z.string().email("Invalid institutional email protocol"),
+  email: z.string().email("Invalid email address"),
   phoneNumber: z.string().min(10, "Contact sequence is too short"),
   password: z.string().min(6, "Security phrase must be at least 6 characters").optional().or(z.literal('')),
   avatarUrl: z.string().optional(),

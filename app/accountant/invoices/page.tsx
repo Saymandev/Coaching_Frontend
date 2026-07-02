@@ -165,7 +165,7 @@ export default function AccountantInvoicesPage() {
                            </Badge>
                         </div>
                         <h3 className="text-xl font-black uppercase tracking-tighter italic">
-                           {invoice.student?.user?.fullName || 'Personnel Node'}
+                           {invoice.student?.user?.fullName || 'Student Profile'}
                         </h3>
                      </div>
                   </div>

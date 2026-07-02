@@ -113,7 +113,7 @@ export default function TeacherDashboard() {
             <div className="space-y-3">
                {stats?.curriculumChannels?.length === 0 ? (
                  <div className="p-10 rounded-3xl bg-muted/30 border border-dashed border-border text-center">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">No Assigned Sectors Detected</p>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">No Assigned Batches Detected</p>
                  </div>
                ) : (
                  stats?.curriculumChannels?.map((channel: any) => (

@@ -111,7 +111,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
              <div className="p-4 rounded-2xl bg-muted/30 border border-border/50 space-y-3">
                 <div className="flex items-center gap-2 opacity-40">
                    <User className="h-3.5 w-3.5" />
-                   <span className="text-[9px] font-black uppercase tracking-widest">Personnel Node</span>
+                   <span className="text-[9px] font-black uppercase tracking-widest">Student Profile</span>
                 </div>
                 <div className="space-y-1">
                    <p className="text-sm font-black uppercase tracking-tight">{payment.student?.user?.fullName}</p>

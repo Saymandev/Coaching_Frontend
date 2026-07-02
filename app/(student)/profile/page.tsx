@@ -159,9 +159,9 @@ export default function StudentProfilePage() {
                  </CardHeader>
                  <CardContent className="p-8 space-y-6">
                     {[
-                      { icon: <Phone size={14} />, label: 'Neural Link', value: user.phoneNumber || 'N/A' },
+                      { icon: <Phone size={14} />, label: 'Phone Number', value: user.phoneNumber || 'N/A' },
                       { icon: <MapPin size={14} />, label: 'Geographic Node', value: profile.address || 'N/A' },
-                      { icon: <BookOpen size={14} />, label: 'Academy Sector', value: profile.institution || 'N/A' },
+                      { icon: <BookOpen size={14} />, label: 'Department', value: profile.institution || 'N/A' },
                       { icon: <Calendar size={14} />, label: 'Active Since', value: format(new Date(user.createdAt || Date.now()), 'MMMM yyyy') }
                     ].map((item, i) => (
                       <div key={i} className="flex justify-between items-center group">

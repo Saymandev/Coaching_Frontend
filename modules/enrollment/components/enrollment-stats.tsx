@@ -33,7 +33,7 @@ export function EnrollmentStats({ enrollments }: EnrollmentStatsProps) {
 
   const cards = [
     {
-      label: 'Personnel Nodes',
+      label: 'Student Profiles',
       value: stats.total,
       description: 'Total active links',
       icon: Users,

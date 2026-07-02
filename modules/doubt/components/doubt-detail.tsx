@@ -275,7 +275,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                      </Button>
                   </div>
                   <Textarea 
-                    placeholder="SYNTHESIZE ACADEMIC RESOLUTION..."
+                    placeholder="TYPE YOUR ANSWER HERE..."
                     className="w-full bg-background/40 border border-border focus:border-brand-500/50 rounded-xl min-h-[80px] py-4 pl-12 pr-4 text-xs font-bold placeholder:text-muted-foreground/20 resize-none transition-all no-scrollbar"
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}

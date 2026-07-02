@@ -2,7 +2,7 @@ import * as z from "zod";
 
 export const enrollmentSchema = z.object({
   student: z.string().min(1, "Student identity must be selected"),
-  batch: z.string().min(1, "Cohort nexus must be assigned"),
+  batch: z.string().min(1, "Batch must be assigned"),
   enrollmentType: z.union([z.literal('manual'), z.literal('onlinePurchase')]),
   modalityChoice: z.union([z.literal('full'), z.literal('installments')]),
   totalAmount: z.number().min(0, "Total amount cannot be negative"),

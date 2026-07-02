@@ -85,7 +85,7 @@ export function TeacherSidebar() {
           )}
         </div>
 
-        {/* Navigation Matrix */}
+        {/* Navigation */}
         <nav className="flex-1 space-y-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href;

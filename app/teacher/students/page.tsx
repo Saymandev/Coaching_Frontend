@@ -66,7 +66,7 @@ export default function GlobalPersonnelHub() {
             Personnel <br/> <span className="text-brand-500 not-italic">Matrix Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Master Roster <ChevronRight className="h-3 w-3" /> All Assigned Sectors
+            Master Roster <ChevronRight className="h-3 w-3" /> All Assigned Batches
           </div>
         </div>
 
@@ -81,7 +81,7 @@ export default function GlobalPersonnelHub() {
         </div>
       </div>
 
-      {/* Global Matrix */}
+      {/* Global List */}
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array(6).fill(0).map((_, i) => <Skeleton key={i} className="h-48 rounded-[2.5rem] bg-muted/50" />)}
@@ -89,7 +89,7 @@ export default function GlobalPersonnelHub() {
       ) : filteredStudents.length === 0 ? (
         <div className="py-20 text-center border border-dashed border-border rounded-[3rem]">
            <UserCircle className="h-10 w-10 text-muted-foreground/20 mx-auto mb-4" />
-           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No personnel signatures detected in your command nexus</p>
+           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No students found in your assigned batches</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -106,7 +106,7 @@ export default function GlobalPersonnelHub() {
                      <div className="space-y-1">
                         <Badge className="bg-brand-500/10 text-brand-500 text-[8px] font-black uppercase px-2 py-0 h-4 border-none italic">Academic Personnel</Badge>
                         <h3 className="text-lg font-black uppercase italic tracking-tighter leading-none group-hover:text-brand-500 transition-colors">
-                           {student.fullName || student.user?.fullName || 'Personnel Node'}
+                           {student.fullName || student.user?.fullName || 'Student Profile'}
                         </h3>
                         <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest truncate max-w-[150px]">
                            {student.user?.email}

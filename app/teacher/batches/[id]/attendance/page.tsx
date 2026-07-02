@@ -183,7 +183,7 @@ export default function BatchAttendancePage() {
                               </Avatar>
                               <div>
                                  <h4 className="text-[11px] font-black uppercase italic group-hover:text-brand-500 transition-colors">
-                                   {student.fullName || student.user?.fullName || 'Personnel Node'}
+                                   {student.fullName || student.user?.fullName || 'Student Profile'}
                                  </h4>
                                  <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{student.user?.email}</p>
                               </div>

@@ -98,7 +98,7 @@ export const GuardianSidebar = () => {
         </Button>
       </div>
 
-      {/* Navigation Matrix */}
+      {/* Navigation */}
       <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-8 custom-scrollbar-amber">
         {guardianNavItems.map((section, idx) => (
           <div key={idx} className="space-y-3">

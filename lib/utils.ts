@@ -11,6 +11,6 @@ export function playNotificationSound() {
     audio.volume = 0.5;
     audio.play().catch(e => '');
   } catch (error) {
-    console.error('[Acoustic Matrix] Failed to synthesize signal sound:', error);
+    console.error('[System] Failed to play notification sound:', error);
   }
 }

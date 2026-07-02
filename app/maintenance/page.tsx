@@ -27,7 +27,7 @@ export default function MaintenancePage() {
           </h1>
           <div className="flex items-center justify-center gap-3">
              <div className="h-[2px] w-12 bg-red-500/20" />
-             <p className="text-[10px] font-black uppercase tracking-[0.5em] text-red-500/60">Matrix Update Active</p>
+             <p className="text-[10px] font-black uppercase tracking-[0.5em] text-red-500/60">System Update Active</p>
              <div className="h-[2px] w-12 bg-red-500/20" />
           </div>
         </div>
@@ -39,11 +39,11 @@ export default function MaintenancePage() {
         <div className="flex flex-col items-center gap-6 pt-10">
            <div className="flex items-center gap-3 px-6 py-3 rounded-full bg-red-500/10 border border-red-500/20">
               <Loader2 className="h-4 w-4 text-red-500 animate-spin" />
-              <span className="text-[10px] font-black uppercase tracking-widest text-red-500">Re-shaping Neural Pathways...</span>
+              <span className="text-[10px] font-black uppercase tracking-widest text-red-500">Updating Systems...</span>
            </div>
            
            <p className="text-[9px] font-bold text-muted-foreground/30 uppercase tracking-[0.2em]">
-             Access will be restored once the encryption protocols are normalized.
+             Access will be restored once the system update is complete.
            </p>
         </div>
       </motion.div>
@@ -52,7 +52,7 @@ export default function MaintenancePage() {
       <div className="absolute bottom-10 left-0 right-0 flex justify-center gap-8 opacity-20">
          <div className="flex items-center gap-2">
             <Globe className="h-4 w-4" />
-            <span className="text-[10px] font-black uppercase tracking-widest">Global Node: Zahid_Vai</span>
+            <span className="text-[10px] font-black uppercase tracking-widest">Platform: Zahid Vai Coaching</span>
          </div>
       </div>
     </div>

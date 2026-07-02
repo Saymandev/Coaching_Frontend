@@ -121,7 +121,7 @@ export default function StudentDashboard() {
                    <div className="space-y-3 md:space-y-4">
                      <div className="flex items-center gap-2 md:gap-3">
                         <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-ping" />
-                        <span className="text-[8px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] md:tracking-[0.6em] text-brand-500/80 italic">Neural Link: Synchronized</span>
+                        <span className="text-[8px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] md:tracking-[0.6em] text-brand-500/80 italic">Phone Number: Synchronized</span>
                      </div>
                      <div className="space-y-0.5 md:space-y-1">
                         <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-[0.9]">

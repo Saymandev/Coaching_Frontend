@@ -232,11 +232,11 @@ function SecurityHubTab() {
              </CardContent>
           </Card>
 
-          {/* Audit Matrix */}
+          {/* Audits */}
           <Card className="rounded-[2rem] border-border/50 bg-card flex-1">
              <CardHeader className="p-8 pb-4 flex flex-row items-center justify-between">
                <div>
-                 <CardTitle className="text-lg font-black uppercase tracking-widest">Audit Matrix</CardTitle>
+                 <CardTitle className="text-lg font-black uppercase tracking-widest">Audits</CardTitle>
                  <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Real-time activity surveillance</CardDescription>
                </div>
                <Link href="/admin/audit-logs">

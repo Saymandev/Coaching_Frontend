@@ -71,7 +71,7 @@ export default function TeacherResourcesPage() {
       setIsModalOpen(false);
       toast({
         title: "Asset Injected",
-        description: "Institutional repository has been synchronized with the new curriculum node.",
+        description: "Resources have been successfully updated.",
       });
     }
   });
@@ -119,7 +119,7 @@ export default function TeacherResourcesPage() {
       <div className="relative group max-w-2xl">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
         <input 
-          placeholder="SEARCH ASSETS BY NAME OR PROTOCOL..."
+          placeholder="SEARCH ASSETS..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
@@ -165,7 +165,7 @@ export default function TeacherResourcesPage() {
                            Modify Asset
                         </DropdownMenuItem>
                         <DropdownMenuItem className="p-3 text-[10px] font-black uppercase tracking-widest focus:bg-red-500/10 text-red-500 cursor-pointer">
-                           Archive Node
+                           Archive Resource
                         </DropdownMenuItem>
                      </DropdownMenuContent>
                   </DropdownMenu>
@@ -183,7 +183,7 @@ export default function TeacherResourcesPage() {
 
                <a href={asset.url} target="_blank" rel="noopener noreferrer">
                  <Button className="w-full h-10 rounded-xl bg-white/[0.03] hover:bg-brand-500 hover:text-black border border-border text-[8px] font-black uppercase tracking-[0.2em] transition-all">
-                    Preview Node
+                    Preview Resource
                  </Button>
                </a>
             </Card>

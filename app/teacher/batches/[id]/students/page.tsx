@@ -104,7 +104,7 @@ export default function BatchStudentsPage() {
                      <div className="space-y-1">
                         <Badge className="bg-brand-500/10 text-brand-500 text-[8px] font-black uppercase px-2 py-0 h-4 border-none italic">Active Student</Badge>
                         <h3 className="text-lg font-black uppercase italic tracking-tighter leading-none group-hover:text-brand-500 transition-colors">
-                           {student.fullName || student.user?.fullName || 'Personnel Node'}
+                           {student.fullName || student.user?.fullName || 'Student Profile'}
                         </h3>
                         <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest truncate max-w-[150px]">
                            {student.user?.email}

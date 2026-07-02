@@ -19,7 +19,7 @@ export const useTeachers = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
         title: "Personnel Added",
-        description: "Teacher identity successfully added to the nexus.",
+        description: "Teacher successfully added.",
       });
     },
     onError: (error: any) => {
@@ -56,7 +56,7 @@ export const useTeachers = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
         title: "Personnel Expunged",
-        description: "Teacher identity removed from operational matrix.",
+        description: "Teacher successfully removed.",
       });
     },
     onError: () => {

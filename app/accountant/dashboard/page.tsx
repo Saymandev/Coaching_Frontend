@@ -267,7 +267,7 @@ export default function AccountantDashboardPage() {
          <div className="relative z-10">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-8 md:mb-10">
                <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Signal Audit Matrix</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Signal Audits</span>
                   <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">Verification Nexus</h3>
                </div>
                <Button onClick={handleBulkVerify} disabled={pendingPayments.length === 0 || isBulkVerifying} className="w-full sm:w-auto h-11 md:h-12 rounded-xl bg-brand-500/10 text-brand-500 border border-brand-500/20 hover:bg-brand-500 hover:text-black font-black uppercase tracking-widest transition-all disabled:opacity-30">

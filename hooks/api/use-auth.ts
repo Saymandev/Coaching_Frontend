@@ -47,7 +47,7 @@ export const useAuth = () => {
       setAuth(data.user, data.access_token);
       toast({
         title: 'Enrollment Successful',
-        description: 'Welcome to the academy. Your identity has been synthesized.',
+        description: 'Welcome! Your account has been created successfully.',
       });
       
       // Dynamic Redirection Protocol

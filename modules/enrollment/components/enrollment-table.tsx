@@ -36,7 +36,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
         <Table>
           <TableHeader className="bg-background/40">
             <TableRow className="border-border/50 hover:bg-transparent">
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Personnel Node</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Student Profile</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Batch Target</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Liquidity Matrix</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Academic Tracking</TableHead>

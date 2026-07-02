@@ -178,7 +178,7 @@ export default function AcademicMatrixPage() {
                     <div className="space-y-4">
                        <h4 className="text-sm font-black uppercase italic tracking-tighter border-b border-border/50 pb-4">Merit Vault</h4>
                        {summary.certificates.length === 0 ? (
-                          <p className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest py-8 text-center italic">No credentials synthesized yet</p>
+                          <p className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest py-8 text-center italic">No credentials added yet</p>
                        ) : (
                           summary.certificates.map((cert: any) => (
                              <div key={cert.id} className="p-4 rounded-2xl bg-muted/50 border border-border/50 group/cert hover:border-amber-500/30 transition-all">

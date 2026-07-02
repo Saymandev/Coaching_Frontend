@@ -137,7 +137,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
       await createStudent.mutateAsync(studentData);
       // Refetch students to ensure the new one appears in the list
       await refetchStudents();
-      toast({ title: 'User Created', description: 'Detailed student node created in fly mode.' });
+      toast({ title: 'User Created', description: 'Student profile created quickly.' });
       setIsNewUserFormOpen(false);
     } catch (error) {
        // Handled in hook

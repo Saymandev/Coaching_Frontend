@@ -67,7 +67,7 @@ export const useDoubts = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
       toast({
         title: "Query Dispatched",
-        description: "Your academic signal has been broadcasted to the support matrix.",
+        description: "Your Your doubt has been submitted to the teachers..",
       });
     },
     onError: (error: any) => {

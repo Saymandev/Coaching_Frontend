@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const studentSchema = z.object({
   fullName: z.string().min(3, 'Identity name requires at least 3 characters'),
-  email: z.string().email('Invalid institutional email protocol').optional().or(z.literal('')),
+  email: z.string().email('Invalid email address').optional().or(z.literal('')),
   phoneNumber: z.string().min(10, 'Contact sequence too short'),
   studentId: z.string().min(2, 'Student ID must be explicit').optional().or(z.literal('')),
   type: z.enum(['school', 'college', 'university', 'online', 'offline', 'other']),
@@ -21,7 +21,7 @@ export const studentSchema = z.object({
   guardian: z.string().optional().or(z.literal('')),
   // On-the-fly Guardian Creation
   createGuardianProfile: z.boolean().optional().default(false),
-  guardianEmail: z.string().email('Invalid guardian email protocol').optional().or(z.literal('')),
+  guardianEmail: z.string().email('Invalid guardian email address').optional().or(z.literal('')),
   guardianPassword: z.string().min(6, 'Guardian security phrase must be at least 6 characters').optional().or(z.literal('')),
 });
 

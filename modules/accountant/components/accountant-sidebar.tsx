@@ -31,10 +31,10 @@ const accountantNavItems = [
     ]
   },
   {
-    name: 'Audit Matrix',
+    name: 'Audits',
     items: [
       { name: 'Defaulters Audit', href: '/accountant/defaulters', icon: AlertCircle },
-      { name: 'Invoicing Nexus', href: '/accountant/invoices', icon: FileText },
+      { name: 'Invoices', href: '/accountant/invoices', icon: FileText },
     ]
   },
   {
@@ -100,7 +100,7 @@ export const AccountantSidebar = () => {
         </Button>
       </div>
 
-      {/* Navigation Matrix */}
+      {/* Navigation */}
       <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-8 custom-scrollbar-blue">
         {accountantNavItems.map((section, idx) => (
           <div key={idx} className="space-y-3">
@@ -148,7 +148,7 @@ export const AccountantSidebar = () => {
                    <Zap className="h-3 w-3 text-blue-500 animate-pulse" />
                    <span className="text-[8px] font-black uppercase tracking-widest text-blue-500/60">Treasury Synchronized</span>
                 </div>
-                <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">Fiscal nodes monitoring all active enrollments.</p>
+                <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">Monitoring all active financial records.</p>
              </div>
           )}
         </div>
