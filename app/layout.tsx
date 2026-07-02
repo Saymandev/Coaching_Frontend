@@ -21,7 +21,7 @@ const notoBengali = Noto_Sans_Bengali({
 });
 
 export const metadata: Metadata = {
-  title: "Zahid Vai Coaching",
+  title: "ZAHID ADMISSION CARE",
   description: "Next-Generation Learning Platform & Institutional Management",
 };
 

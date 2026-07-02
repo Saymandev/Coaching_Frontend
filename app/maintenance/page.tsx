@@ -52,7 +52,7 @@ export default function MaintenancePage() {
       <div className="absolute bottom-10 left-0 right-0 flex justify-center gap-8 opacity-20">
          <div className="flex items-center gap-2">
             <Globe className="h-4 w-4" />
-            <span className="text-[10px] font-black uppercase tracking-widest">Platform: Zahid Vai Coaching</span>
+            <span className="text-[10px] font-black uppercase tracking-widest">Platform: ZAHID ADMISSION CARE</span>
          </div>
       </div>
     </div>

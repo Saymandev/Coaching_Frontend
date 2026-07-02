@@ -26,7 +26,7 @@ export default function LandingPage() {
               <GraduationCap className="h-6 w-6 text-foreground" />
             </div>
             <span className="text-xl font-black uppercase tracking-tighter italic text-foreground">
-              Zahid Vai <span className="text-brand-600 dark:text-brand-500">Coaching</span>
+              ZAHID ADMISSION <span className="text-brand-600 dark:text-brand-500">CARE</span>
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -144,7 +144,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-3 text-muted-foreground">
             <GraduationCap className="h-5 w-5" />
             <span className="text-sm font-black uppercase tracking-widest">
-              Zahid Vai Coaching © {new Date().getFullYear()}
+              ZAHID ADMISSION CARE © {new Date().getFullYear()}
             </span>
           </div>
           <div className="flex gap-6 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
