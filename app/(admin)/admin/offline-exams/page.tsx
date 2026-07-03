@@ -176,13 +176,13 @@ export default function OfflineExamsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Evaluations</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Exams</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Offline <br/> <span className="text-brand-500 not-italic">Assessments</span>
+            Offline <span className="text-brand-500 not-italic">Exams</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Evaluation Hub <ChevronRight className="h-3 w-3" /> Offline Operations
+            Exams <ChevronRight className="h-3 w-3" /> Offline Exams
           </div>
         </div>
         
@@ -207,22 +207,22 @@ export default function OfflineExamsPage() {
           courseId,
           batchId
         }}
-        placeholder="SCAN EXAM HUB..."
+        placeholder="SEARCH EXAMS..."
       />
 
       <div className="rounded-[2rem] border border-border/50 bg-background/40 backdrop-blur-xl overflow-hidden">
         {isLoading ? (
           <div className="w-full h-96 flex flex-col items-center justify-center gap-4 border border-border/50 rounded-[2rem] bg-muted/50">
             <Activity className="h-8 w-8 text-brand-500 animate-spin" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Synchronizing Ledger...</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Loading Exams...</span>
           </div>
         ) : (
           <Table>
             <TableHeader>
               <TableRow className="border-border/50 hover:bg-transparent px-6">
-                <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pl-8 h-16">Assessment Designation</TableHead>
-                <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Context (Course/Batch)</TableHead>
-                <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pr-8 h-16 text-right">Offline Operations</TableHead>
+                <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pl-8 h-16">Exam Name</TableHead>
+                <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Course / Batch</TableHead>
+                <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pr-8 h-16 text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -231,7 +231,7 @@ export default function OfflineExamsPage() {
                   <TableCell colSpan={3} className="h-64 text-center border-border/50">
                     <div className="flex flex-col items-center justify-center gap-2 opacity-20">
                       <Layout className="h-12 w-12" />
-                      <span className="text-xs font-black uppercase tracking-widest">No Examinations Indexed</span>
+                      <span className="text-xs font-black uppercase tracking-widest">No Exams Found</span>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -278,7 +278,7 @@ export default function OfflineExamsPage() {
                           <DropdownMenuTrigger asChild>
                             <Button variant="outline" className="h-10 rounded-xl bg-muted/50 border-border hover:bg-muted hover:border-brand-500/30 font-black uppercase text-[9px] tracking-widest">
                               <Printer className="w-3 h-3 mr-2 text-brand-500" />
-                              Generate Printables
+                              Print Options
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-56 bg-background border-border rounded-2xl p-2 shadow-2xl">
@@ -302,7 +302,7 @@ export default function OfflineExamsPage() {
                           <DropdownMenuTrigger asChild>
                             <Button variant="outline" className="h-10 rounded-xl bg-muted/50 border-border hover:bg-muted hover:border-brand-500/30 font-black uppercase text-[9px] tracking-widest">
                               <UploadCloud className="w-3 h-3 mr-2 text-brand-500" />
-                              Score Entry
+                              Enter Results
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-56 bg-background border-border rounded-2xl p-2 shadow-2xl">
@@ -345,7 +345,7 @@ export default function OfflineExamsPage() {
         totalPages={pagination?.totalPages || 1}
         total={pagination?.total || 0}
         onPageChange={setPage}
-        label="Assessments"
+        label="Exams"
       />
 
       {/* Hidden print components rendered only when an exam is selected */}

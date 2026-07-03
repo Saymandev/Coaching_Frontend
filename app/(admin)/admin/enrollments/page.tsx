@@ -61,11 +61,11 @@ export default function EnrollmentsPage() {
     },
     {
       id: 'status',
-      label: 'Relation Status',
+      label: 'Status',
       type: 'select',
       icon: UserCheck,
       options: [
-        { label: 'Active Bond', value: 'active' },
+        { label: 'Active', value: 'active' },
         { label: 'Completed', value: 'completed' },
         { label: 'Suspended', value: 'suspended' }
       ]
@@ -122,17 +122,17 @@ export default function EnrollmentsPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-4xl font-black uppercase tracking-tighter italic">
-            Enrollment <span className="text-brand-500">Engine</span>
+            Enrollments
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
-            Establish and monitor student-cohort financial relations.
+            Manage student enrollments in batches.
           </p>
         </div>
         <Button 
           onClick={handleOpenCreate}
           className="h-12 px-6 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
         >
-          <Link2 className="mr-2 h-4 w-4" /> Create Bridge
+          <Link2 className="mr-2 h-4 w-4" /> Add Enrollment
         </Button>
       </div>
 
@@ -145,7 +145,7 @@ export default function EnrollmentsPage() {
           batchId,
           status: statusFilter
         }}
-        placeholder="SCAN CROSS-LINK ENGINE..."
+        placeholder="SEARCH ENROLLMENTS..."
       />
 
       <EnrollmentStats enrollments={enrollments} />

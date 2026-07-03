@@ -488,13 +488,13 @@ export default function ResultsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Evaluations</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Results</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Result <span className="text-brand-500 not-italic">Matrix</span>
+            Results
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Evaluation Hub <ChevronRight className="h-3 w-3" /> Performance Analytics
+            Results <ChevronRight className="h-3 w-3" /> Result Analytics
           </div>
         </div>
         {selectedExamId && (
@@ -554,7 +554,7 @@ export default function ResultsPage() {
           batchId: selectedBatchId,
           examId: selectedExamId
         }}
-        placeholder="SCAN PERFORMANCE ANALYTICS..."
+        placeholder="SEARCH RESULTS..."
       />
 
       {results.length === 0 && !isResultsLoading ? (
@@ -563,9 +563,9 @@ export default function ResultsPage() {
               <BarChart3 className="h-8 w-8 text-brand-500/40" />
            </div>
            <div className="space-y-2">
-              <h3 className="text-xl font-black uppercase italic tracking-tight">Analytical Idle Mode</h3>
+              <h3 className="text-xl font-black uppercase italic tracking-tight">No Results Yet</h3>
               <p className="max-w-md text-xs font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-widest">
-                Configure the matrix filters to synchronize performance telemetry and student score distributions.
+                Select a course, batch, or exam to view student results.
               </p>
            </div>
         </div>
@@ -574,7 +574,7 @@ export default function ResultsPage() {
            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="p-8 rounded-[2.5rem] bg-brand-500 text-black shadow-2xl shadow-brand-500/20 flex flex-col justify-between h-48 group overflow-hidden relative">
                  <div className="absolute top-0 right-0 p-12 bg-muted rounded-full -m-12 group-hover:scale-110 transition-transform" />
-                 <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-60">Avg Collective Score</span>
+                 <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-60">Average Score</span>
                  <div className="flex items-end gap-2">
                     <span className="text-6xl font-black tracking-tighter italic leading-none">
                       {results.length > 0 ? (results.reduce((acc: number, r: any) => acc + r.totalMarksObtained, 0) / results.length).toFixed(1) : '0.0'}
@@ -584,7 +584,7 @@ export default function ResultsPage() {
               </div>
 
               <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 flex flex-col justify-between h-48">
-                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Highest Peak</span>
+                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Highest Score</span>
                  <div className="flex items-end gap-2">
                     <span className="text-6xl font-black tracking-tighter italic leading-none text-brand-500">
                       {results.length > 0 ? Math.max(...results.map((r: any) => r.totalMarksObtained)) : '0'}
@@ -594,20 +594,20 @@ export default function ResultsPage() {
               </div>
 
               <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 flex flex-col justify-between h-48">
-                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Qualification Rate</span>
+                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Pass Rate</span>
                  <div className="flex items-end gap-2">
                     <span className="text-6xl font-black tracking-tighter italic leading-none text-foreground">
                       {results.length > 0 ? ((results.filter((r: any) => r.isPassed).length / results.length) * 100).toFixed(0) : '0'}%
                     </span>
-                    <span className="text-xs font-black uppercase text-muted-foreground/40 mb-1 ml-2">Success Index</span>
+                    <span className="text-xs font-black uppercase text-muted-foreground/40 mb-1 ml-2">Passed</span>
                  </div>
               </div>
            </div>
 
            <div className="space-y-4">
               <div className="flex items-center justify-between px-4">
-                 <h3 className="text-xs font-black uppercase tracking-[0.3em] text-brand-500">Participation Ledger</h3>
-                 <span className="text-[10px] font-bold text-muted-foreground uppercase">{results.length} Identity Signals Detected</span>
+                 <h3 className="text-xs font-black uppercase tracking-[0.3em] text-brand-500">Students Participated</h3>
+                 <span className="text-[10px] font-bold text-muted-foreground uppercase">{results.length} Students</span>
               </div>
               <ResultTable 
                 results={results} 
@@ -640,17 +640,17 @@ export default function ResultsPage() {
               <div>
                 <div className="flex items-center gap-2 text-brand-500 mb-2">
                   <UserIcon className="h-4 w-4" />
-                  <span className="text-[9px] font-black uppercase tracking-[0.4em]">BATCH Protocol: STUDENT Evaluation</span>
+                  <span className="text-[9px] font-black uppercase tracking-[0.4em]">Student Result</span>
                 </div>
                 <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter leading-none">
-                  {selectedResult?.student?.user?.fullName} <br/> <span className="text-brand-500 not-italic">Scoreboard</span>
+                  {selectedResult?.student?.user?.fullName} <br/> <span className="text-brand-500 not-italic">Result</span>
                 </DialogTitle>
                 <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-2">
-                  Analyzing performance vectors for {selectedResult?.exam?.title}
+                  Reviewing results for {selectedResult?.exam?.title}
                 </DialogDescription>
               </div>
               <div className="flex flex-col items-end gap-2 px-6 py-4 rounded-3xl bg-muted/50 border border-border/50">
-                 <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Aggregate Achievement</span>
+                 <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Total Score</span>
                  <span className="text-4xl font-black italic text-brand-500 leading-none">{selectedResult?.totalMarksObtained} <span className="text-xs opacity-40 uppercase not-italic">Pts</span></span>
               </div>
             </div>
@@ -670,9 +670,9 @@ export default function ResultsPage() {
                 return (
                 <div key={index} className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Vector {(index+1).toString().padStart(2, '0')}</span>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Question {(index+1).toString().padStart(2, '0')}</span>
                     <Badge className={answer.isCorrect ? "bg-brand-500/10 text-brand-500 border-brand-500/10" : "bg-red-500/10 text-red-500 border-red-500/10"}>
-                       {answer.isCorrect ? 'VALID SIGNAL' : 'SIGNAL ERROR'}
+                       {answer.isCorrect ? 'CORRECT' : 'INCORRECT'}
                     </Badge>
                   </div>
                   <div className="space-y-4">
@@ -732,7 +732,7 @@ export default function ResultsPage() {
                     <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
                         <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Evaluator Feedback</span>
                         <Textarea 
-                          placeholder="Initialize feedback vector..."
+                          placeholder="Write feedback here..."
                           value={editMarks[answer.questionId]?.feedback || ''}
                           onChange={(e) => handleUpdateFeedback(answer.questionId, e.target.value)}
                           className="bg-transparent border-border text-xs font-medium italic min-h-[80px]"
@@ -751,7 +751,7 @@ export default function ResultsPage() {
                onClick={() => setIsDetailOpen(false)}
                className="h-12 px-10 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] hover:bg-muted/50 text-muted-foreground/50"
              >
-                Cancel Evaluation
+                Cancel
              </Button>
              <Button 
                onClick={handleSubmitAssessment}
@@ -761,9 +761,9 @@ export default function ResultsPage() {
                 {gradeResult.isPending ? (
                   <div className="flex items-center gap-2">
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Synchronizing...
+                    Updating...
                   </div>
-                ) : "Update Assessment"}
+                ) : "Update Result"}
              </Button>
           </div>
         </DialogContent>

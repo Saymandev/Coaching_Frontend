@@ -60,7 +60,7 @@ export default function TeachersPage() {
     if (teacher?.user?.isChatRestricted) {
       toggleChatRestriction.mutate(userId);
     } else {
-      setRestrictionTarget({ id: userId, name: teacher?.user?.fullName || 'STUDENT' });
+      setRestrictionTarget({ id: userId, name: teacher?.user?.fullName || 'TEACHER' });
     }
   };
 
@@ -102,17 +102,17 @@ export default function TeachersPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div>
           <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic">
-            Educator <span className="text-brand-500">Matrix</span>
+            Teachers
           </h1>
           <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
-            Oversee and recalibrate institutional teaching STUDENT.
+            Manage teaching staff.
           </p>
         </div>
         <Button 
           onClick={handleOpenCreate}
           className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto"
         >
-          <Plus className="mr-2 h-4 w-4" /> ADD STUDENT
+          <Plus className="mr-2 h-4 w-4" /> ADD TEACHER
         </Button>
       </div>
 
@@ -120,7 +120,7 @@ export default function TeachersPage() {
         fields={teacherFilterFields}
         onFilterChange={handleFilterChange}
         initialFilters={{ search: searchTerm }}
-        placeholder="SCAN EDUCATOR MATRIX..."
+        placeholder="SEARCH TEACHERS..."
       />
 
       <TeacherTable 
@@ -137,7 +137,7 @@ export default function TeachersPage() {
         totalPages={pagination?.totalPages || 1}
         total={pagination?.total || 0}
         onPageChange={setPage}
-        label="STUDENT"
+        label="Teachers"
       />
 
       <TeacherForm 
@@ -148,7 +148,7 @@ export default function TeachersPage() {
         isLoading={createTeacher.isPending || updateTeacher.isPending}
       />
 
-      {/* Protocol Modulation Matrix */}
+      {/* Chat Restriction Modal */}
       {restrictionTarget && (
         <ChatRestrictionModal 
           isOpen={!!restrictionTarget}

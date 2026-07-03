@@ -133,7 +133,7 @@ export default function PaymentsPage() {
             Financial <span className="text-brand-500">Ledger</span>
           </h1>
           <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
-            Monitor institutional liquidity and verify global transactions.
+            Monitor revenue and verify transactions.
           </p>
         </div>
         <div className="flex flex-col xs:flex-row gap-3 w-full md:w-auto">
@@ -142,7 +142,7 @@ export default function PaymentsPage() {
               <Button 
                 className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto flex items-center justify-center gap-2"
               >
-                <Zap className="h-4 w-4 fill-current" /> Tactical Operations <ChevronDown className="h-4 w-4" />
+                <Zap className="h-4 w-4 fill-current" /> Actions <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64 bg-card border-border rounded-2xl p-2 shadow-2xl animate-in slide-in-from-top-2 duration-300">
@@ -155,7 +155,7 @@ export default function PaymentsPage() {
                 </div>
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-brand-500">Record Entry</p>
-                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Inject manual transaction</p>
+                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Add manual transaction</p>
                 </div>
               </DropdownMenuItem>
               
@@ -168,7 +168,7 @@ export default function PaymentsPage() {
                 </div>
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-red-500">Defaulters List</p>
-                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Scan overdue accounts</p>
+                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">View overdue accounts</p>
                 </div>
               </DropdownMenuItem>
 
@@ -183,7 +183,7 @@ export default function PaymentsPage() {
                     <Ticket className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-foreground/80">Coupon Matrix</p>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-foreground/80">Coupons</p>
                     <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Manage discount codes</p>
                   </div>
                 </Link>
@@ -220,7 +220,7 @@ export default function PaymentsPage() {
       {/* Revenue Trends Chart */}
       <RevenueChart data={trends} isLoading={isTrendsLoading} />
 
-      {/* Financial Search HUD */}
+      {/* Financial Search */}
       <MatrixFilter 
         fields={paymentFilterFields}
         onFilterChange={handleFilterChange}
@@ -231,7 +231,7 @@ export default function PaymentsPage() {
           startDate: fromDate,
           endDate: toDate
         }}
-        placeholder="SCAN FINANCIAL LEDGER..."
+        placeholder="SEARCH BY OMR ROLL, NAME, OR INVOICE..."
       />
 
       <PaymentTable 
