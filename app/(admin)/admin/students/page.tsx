@@ -393,7 +393,7 @@ export default function StudentsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">STUDENT LIST</span>
           </div>
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Student <br className="hidden md:block" /> <span className="text-brand-500 not-italic">LIST Hub</span>
+            Student <span className="text-brand-500 not-italic">LIST Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             STUDENTS <ChevronRight className="h-3 w-3" /> STUDENT Hub

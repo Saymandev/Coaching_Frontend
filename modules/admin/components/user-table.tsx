@@ -89,7 +89,7 @@ export function UserTable({ users, isLoading, onEdit, onDelete, onReactivate, is
                     </div>
                   </TableCell>
                   <TableCell className="px-6 py-4 text-right">
-                    <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-all">
+                    <div className="flex items-center justify-end gap-2 opacity-100 transition-all">
                       <Button 
                         variant="ghost" 
                         size="icon" 

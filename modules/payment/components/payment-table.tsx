@@ -159,7 +159,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                          variant="ghost" 
                          size="icon" 
                          onClick={() => handleShowDetails(payment)}
-                         className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                         className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500 opacity-100 transition-opacity"
                          title="View Dossier"
                        >
                           <Eye className="h-4 w-4" />
@@ -170,7 +170,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                               variant="ghost" 
                               size="icon" 
                               onClick={() => onUpdateStatus(payment._id, 'completed')}
-                              className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                              className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500 opacity-100 transition-opacity"
                               title="Verify"
                             >
                               <CheckCircle2 className="h-4 w-4" />
@@ -179,7 +179,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                               variant="ghost" 
                               size="icon" 
                               onClick={() => onUpdateStatus(payment._id, 'rejected')}
-                              className="h-8 w-8 hover:bg-red-500/10 hover:text-red-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                              className="h-8 w-8 hover:bg-red-500/10 hover:text-red-500 opacity-100 transition-opacity"
                               title="Reject"
                             >
                               <XCircle className="h-4 w-4" />
@@ -211,7 +211,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                              variant="ghost" 
                              size="icon" 
                              onClick={() => setRefundConfirmId(payment._id)}
-                             className="h-8 w-8 hover:bg-amber-500/10 hover:text-amber-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                             className="h-8 w-8 hover:bg-amber-500/10 hover:text-amber-500 opacity-100 transition-opacity"
                              title="Refund"
                            >
                              <RotateCcw className="h-4 w-4" />
@@ -223,7 +223,7 @@ export function PaymentTable({ payments, isLoading, onUpdateStatus, onDownloadIn
                            variant="ghost" 
                            size="icon" 
                            onClick={(e) => { e.stopPropagation(); onDownloadInvoice(payment._id); }} 
-                           className="h-8 w-8 hover:bg-blue-500/10 hover:text-blue-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                           className="h-8 w-8 hover:bg-blue-500/10 hover:text-blue-500 opacity-100 transition-opacity"
                            title="Download Invoice PDF"
                          >
                             <Download className="h-4 w-4" />

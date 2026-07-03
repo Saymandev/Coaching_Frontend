@@ -110,7 +110,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
                         variant="ghost" 
                         size="icon" 
                         onClick={() => onEdit(batch)}
-                        className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                        className="h-8 w-8 hover:bg-brand-500/10 hover:text-brand-500 opacity-100 transition-opacity"
                       >
                         <Edit2 className="h-4 w-4" />
                       </Button>
@@ -119,7 +119,7 @@ export function BatchTable({ batches, isLoading, onEdit, onDelete, isDeletingId 
                         size="icon" 
                         onClick={() => onDelete(batch._id)}
                         disabled={isDeletingId === batch._id}
-                        className="h-8 w-8 hover:bg-red-500/10 hover:text-red-500 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                        className="h-8 w-8 hover:bg-red-500/10 hover:text-red-500 opacity-100 transition-opacity"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
