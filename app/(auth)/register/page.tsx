@@ -85,7 +85,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <Card className="backdrop-blur-xl bg-background/60 border border-border shadow-2xl shadow-brand-500/10 rounded-[2.5rem] overflow-hidden w-full mx-auto relative group">
+    <Card className="backdrop-blur-xl bg-background/60 border border-border shadow-2xl shadow-brand-500/10 rounded-[2.5rem] overflow-hidden w-full max-w-xl mx-auto relative group">
       <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
       <CardHeader className="space-y-4 pb-8">
         <div className="flex items-center gap-2 text-brand-500">

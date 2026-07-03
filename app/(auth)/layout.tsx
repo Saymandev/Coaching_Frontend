@@ -35,7 +35,7 @@ export default function AuthLayout({
       </div>
 
       {/* Form Section */}
-      <div className="w-full max-w-md px-6 relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+      <div className="w-full px-4 sm:px-6 relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-1000">
          {children}
       </div>
       </div>
