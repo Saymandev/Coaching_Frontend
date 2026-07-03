@@ -21,13 +21,13 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Loader2, ShieldAlert, ArrowLeft, CheckCircle2 } from 'lucide-react';
 
 const forgotSchema = z.object({
-  email: z.string().email('Institutional identity protocol failed.'),
+  email: z.string().email('Please enter a valid email address.'),
 });
 
 const resetSchema = z.object({
   email: z.string().email(),
   otp: z.string().length(6, 'Verification code must be 6 digits.'),
-  newPass: z.string().min(6, 'New security phrase must be at least 6 characters.'),
+  newPass: z.string().min(6, 'New password must be at least 6 characters.'),
 });
 
 export default function ForgotPasswordPage() {
@@ -53,13 +53,13 @@ export default function ForgotPasswordPage() {
       resetForm.setValue('email', data.email);
       setStep('reset');
       toast({
-        title: 'Recovery Code Dispatched',
-        description: 'Verification code has been sent to your registered channel.',
+        title: 'Verification Code Sent',
+        description: 'A verification code has been sent to your email.',
       });
     } catch (error: any) {
       toast({
-        title: 'Recovery Failed',
-        description: error.response?.data?.message || 'Identity not found.',
+        title: 'Request Failed',
+        description: error.response?.data?.message || 'Email address not found.',
         variant: 'destructive',
       });
     } finally {
@@ -73,13 +73,13 @@ export default function ForgotPasswordPage() {
       await AuthService.resetPassword(data);
       setStep('success');
       toast({
-        title: 'Identity Restored',
-        description: 'Your security credentials have been recalibrated.',
+        title: 'Password Reset Successful',
+        description: 'Your password has been updated successfully.',
       });
     } catch (error: any) {
       toast({
-        title: 'Restoration Terminated',
-        description: error.response?.data?.message || 'Verification token invalid.',
+        title: 'Reset Failed',
+        description: error.response?.data?.message || 'Invalid or expired verification code.',
         variant: 'destructive',
       });
     } finally {
@@ -96,13 +96,13 @@ export default function ForgotPasswordPage() {
            </div>
         </div>
         <CardHeader className="p-0 mb-8">
-          <CardTitle className="text-3xl uppercase tracking-tighter italic">Identity Restored</CardTitle>
+          <CardTitle className="text-3xl uppercase tracking-tighter italic">Password Updated</CardTitle>
           <CardDescription className="text-xs font-bold uppercase tracking-widest text-brand-500">
-             Security credentials have been successfully updated.
+             Your password has been successfully changed.
           </CardDescription>
         </CardHeader>
         <Button asChild className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20">
-          <Link href="/login">Verify New Access</Link>
+          <Link href="/login">Go to Login</Link>
         </Button>
       </Card>
     );
@@ -113,16 +113,16 @@ export default function ForgotPasswordPage() {
       <CardHeader className="space-y-4 pb-8">
         <div className="flex items-center gap-2 text-brand-500">
            <ShieldAlert className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">BATCH Protocol: Recovery</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Password Recovery</span>
         </div>
         <CardTitle className="text-4xl">
-          {step === 'request' ? 'Request ' : 'Reset '} 
-          <span className="text-brand-500">Access</span>
+          {step === 'request' ? 'Forgot ' : 'Reset '} 
+          <span className="text-brand-500">Password</span>
         </CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
            {step === 'request' 
-             ? 'Enter your identity email to initiate security recovery.' 
-             : 'Enter the verification code and set your new security phrase.'}
+             ? 'Enter your email address and we will send you a verification code.' 
+             : 'Enter the verification code and set your new password.'}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -134,16 +134,16 @@ export default function ForgotPasswordPage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Identity Email</FormLabel>
+                    <FormLabel>Email Address</FormLabel>
                     <FormControl>
-                      <Input placeholder="admin@academy.com" {...field} />
+                      <Input placeholder="example@email.com" {...field} />
                     </FormControl>
                     <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                   </FormItem>
                 )}
               />
               <Button type="submit" disabled={isLoading} className="w-full h-14 rounded-2xl bg-brand-500 text-black text-[11px] font-black uppercase tracking-[0.3em]">
-                {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Dispatch Code'}
+                {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Send Code'}
               </Button>
             </form>
           </Form>
@@ -168,7 +168,7 @@ export default function ForgotPasswordPage() {
                 name="newPass"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>New Security Phrase</FormLabel>
+                    <FormLabel>New Password</FormLabel>
                     <FormControl>
                       <Input type="password" placeholder="Min 6 characters..." {...field} />
                     </FormControl>
@@ -177,7 +177,7 @@ export default function ForgotPasswordPage() {
                 )}
               />
               <Button type="submit" disabled={isLoading} className="w-full h-14 rounded-2xl bg-brand-500 text-black text-[11px] font-black uppercase tracking-[0.3em]">
-                {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Execute Recall'}
+                {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Reset Password'}
               </Button>
             </form>
           </Form>
@@ -185,7 +185,7 @@ export default function ForgotPasswordPage() {
 
         <div className="mt-8 text-center">
            <Link href="/login" className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors">
-              <ArrowLeft className="h-3 w-3" /> Abort Protocol: Back to Verification
+              <ArrowLeft className="h-3 w-3" /> Back to Login
            </Link>
         </div>
       </CardContent>

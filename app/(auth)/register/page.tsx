@@ -26,13 +26,13 @@ import {
 import { Loader2, UserPlus } from 'lucide-react';
 
 const registerSchema = z.object({
-  fullName: z.string().min(3, 'Identity name requires at least 3 characters.'),
-  email: z.string().email('Institutional identity protocol failed.'),
-  phoneNumber: z.string().min(10, 'Contact sequence too short.'),
-  password: z.string().min(6, 'Security phrase must be at least 6 characters.'),
-  role: z.string().min(1, "Role identification required.").refine(
+  fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
+  email: z.string().email('Please enter a valid email address.'),
+  phoneNumber: z.string().min(10, 'Phone number is too short.'),
+  password: z.string().min(6, 'Password must be at least 6 characters.'),
+  role: z.string().min(1, "Please select a role.").refine(
     (val) => ['student', 'guardian'].includes(val),
-    "Invalid BATCH selection."
+    "Invalid role selection."
   ),
   // Student Specific Fields
   studentType: z.union([z.literal('online'), z.literal('offline')]).optional(),
@@ -89,11 +89,11 @@ export default function RegisterPage() {
       <CardHeader className="space-y-4 pb-8">
         <div className="flex items-center gap-2 text-brand-500">
            <UserPlus className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">BATCH Protocol: Enrollment</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Create Account</span>
         </div>
-        <CardTitle className="text-4xl">Enroll <span className="text-brand-500">Academy</span></CardTitle>
+        <CardTitle className="text-4xl">Register <span className="text-brand-500">Now</span></CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
-           Initialize your STUDENT IDentity with the institutional core.
+           Fill in your details below to create a new account.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -104,7 +104,7 @@ export default function RegisterPage() {
               name="fullName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Identity Name</FormLabel>
+                  <FormLabel>Full Name</FormLabel>
                   <FormControl>
                     <Input placeholder="Enter full name..." {...field} value={field.value || ""} />
                   </FormControl>
@@ -119,9 +119,9 @@ export default function RegisterPage() {
                  name="email"
                  render={({ field }) => (
                    <FormItem>
-                     <FormLabel>Identity Email</FormLabel>
+                     <FormLabel>Email</FormLabel>
                      <FormControl>
-                       <Input type="email" placeholder="example@academy.com" {...field} value={field.value || ""} />
+                       <Input type="email" placeholder="example@email.com" {...field} value={field.value || ""} />
                      </FormControl>
                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                    </FormItem>
@@ -132,7 +132,7 @@ export default function RegisterPage() {
                  name="phoneNumber"
                  render={({ field }) => (
                    <FormItem>
-                     <FormLabel>Contact Sequence</FormLabel>
+                     <FormLabel>Phone Number</FormLabel>
                      <FormControl>
                        <Input placeholder="+880..." {...field} value={field.value || ""} />
                      </FormControl>
@@ -147,16 +147,16 @@ export default function RegisterPage() {
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Academic BATCH</FormLabel>
+                  <FormLabel>Register As</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 focus:border-brand-500/50">
-                        <SelectValue placeholder="Select BATCH..." />
+                        <SelectValue placeholder="Select role..." />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent className="bg-background border-border">
-                      <SelectItem value="student">STATION: STUDENT</SelectItem>
-                      <SelectItem value="guardian">STATION: GUARDIAN</SelectItem>
+                      <SelectItem value="student">Student</SelectItem>
+                      <SelectItem value="guardian">Guardian</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
@@ -171,16 +171,16 @@ export default function RegisterPage() {
                   name="studentType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Operation Mode</FormLabel>
+                      <FormLabel>Student Type</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 focus:border-brand-500/50">
-                            <SelectValue placeholder="Mode..." />
+                            <SelectValue placeholder="Select type..." />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-background border-border">
-                          <SelectItem value="online">MODE: ONLINE</SelectItem>
-                          <SelectItem value="offline">MODE: OFFLINE</SelectItem>
+                          <SelectItem value="online">Online</SelectItem>
+                          <SelectItem value="offline">Offline</SelectItem>
                         </SelectContent>
                       </Select>
                     </FormItem>
@@ -191,9 +191,9 @@ export default function RegisterPage() {
                   name="institution"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>SCHOOL Hub</FormLabel>
+                      <FormLabel>School / Institution</FormLabel>
                       <FormControl>
-                        <Input placeholder="Institution..." {...field} value={field.value || ""} />
+                        <Input placeholder="Institution name..." {...field} value={field.value || ""} />
                       </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
@@ -233,7 +233,7 @@ export default function RegisterPage() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Security Phrase</FormLabel>
+                  <FormLabel>Password</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="Min 6 characters..." {...field} value={field.value || ""} />
                   </FormControl>
@@ -247,13 +247,13 @@ export default function RegisterPage() {
               disabled={isRegistering}
               className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 mt-2"
             >
-              {isRegistering ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Create User'}
+              {isRegistering ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Create Account'}
             </Button>
 
             <p className="text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-              Already enrolled? 
+              Already have an account? 
               <Link href="/login" className="ml-2 text-brand-500 hover:text-brand-400 underline underline-offset-4 font-black">
-                 Verify Access
+                 Sign In
               </Link>
             </p>
           </form>

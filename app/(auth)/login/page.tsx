@@ -22,8 +22,8 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Loader2, KeyRound } from 'lucide-react';
 
 const loginSchema = z.object({
-  email: z.string().min(1, 'Identity email or phone number is required.'),
-  password: z.string().min(6, 'Security phrase must be at least 6 characters.'),
+  email: z.string().min(1, 'Email or phone number is required.'),
+  password: z.string().min(6, 'Password must be at least 6 characters.'),
 });
 
 function LoginForm() {
@@ -36,8 +36,8 @@ function LoginForm() {
     if (error === 'security_breach') {
       toast({
         variant: 'destructive',
-        title: '🛡️ Perimeter Breach Detected',
-        description: 'Concurrent session identified. Your previous institutional handshake has been neutralized by a newer login.',
+        title: '🛡️ Session Expired',
+        description: 'You have been logged out because another session was detected. Please log in again.',
       });
     }
   }, [searchParams, toast]);
@@ -59,11 +59,11 @@ function LoginForm() {
       <CardHeader className="space-y-4 pb-8">
         <div className="flex items-center gap-2 text-brand-500">
            <KeyRound className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Access Protocol: Verify</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Sign In</span>
         </div>
-        <CardTitle className="text-4xl">Gains <span className="text-brand-500">Access</span></CardTitle>
+        <CardTitle className="text-4xl">Welcome <span className="text-brand-500">Back</span></CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
-           Enter your institutional credentials to initialize the academy session.
+           Enter your email and password to access your account.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -74,9 +74,9 @@ function LoginForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Identity Email or Phone</FormLabel>
+                  <FormLabel>Email or Phone</FormLabel>
                   <FormControl>
-                    <Input placeholder="admin@academy.com or 01XXXXXXXXX" {...field} />
+                    <Input placeholder="example@email.com or 01XXXXXXXXX" {...field} />
                   </FormControl>
                   <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                 </FormItem>
@@ -88,9 +88,9 @@ function LoginForm() {
               render={({ field }) => (
                 <FormItem>
                   <div className="flex justify-between items-center">
-                    <FormLabel>Security Phrase</FormLabel>
+                    <FormLabel>Password</FormLabel>
                     <Link href="/forgot-password" className="text-[9px] font-black uppercase text-brand-500 hover:text-brand-400 underline underline-offset-4 tracking-widest">
-                      Recovery Protocol?
+                      Forgot Password?
                     </Link>
                   </div>
                   <FormControl>
@@ -106,13 +106,13 @@ function LoginForm() {
               disabled={isLoggingIn}
               className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
             >
-              {isLoggingIn ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Execute Sequence'}
+              {isLoggingIn ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Sign In'}
             </Button>
 
             <p className="text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-              New identity enrollment? 
+              Don&apos;t have an account? 
               <Link href="/register" className="ml-2 text-brand-500 hover:text-brand-400 underline underline-offset-4 font-black">
-                Enroll Academy
+                Register
               </Link>
             </p>
           </form>
