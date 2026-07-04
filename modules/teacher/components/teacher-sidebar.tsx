@@ -24,6 +24,7 @@ import { cn } from '@/lib/utils';
 import { useUIStore } from '@/store/use-ui-store';
 import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/store/use-auth-store';
+import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
 
 const navItems = [
   { icon: LayoutDashboard, label: 'Command Terminal', href: '/teacher/dashboard' },
@@ -41,6 +42,8 @@ export function TeacherSidebar() {
   const pathname = usePathname();
   const { isSidebarOpen, toggleSidebar } = useUIStore();
   const { logout } = useAuthStore();
+
+  useMobileSidebar();
 
   return (
     <aside 

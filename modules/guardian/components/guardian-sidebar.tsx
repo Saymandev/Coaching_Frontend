@@ -19,6 +19,7 @@ import {
   MessageSquare
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
 
 const guardianNavItems = [
   {
@@ -47,6 +48,8 @@ const guardianNavItems = [
 export const GuardianSidebar = () => {
   const pathname = usePathname();
   const { isSidebarOpen, toggleSidebar } = useUIStore();
+
+  useMobileSidebar();
 
   return (
     <motion.aside

@@ -1,5 +1,6 @@
 'use client';
 
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useUIStore } from '@/store/use-ui-store';
@@ -61,10 +62,14 @@ const studentNavItems = [
   */
 ];
 
+import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
+
 export const StudentSidebar = () => {
   const pathname = usePathname();
   const { isSidebarOpen, toggleSidebar } = useUIStore();
   const { syndicate, isLoading: isGamificationLoading } = useGamification();
+
+  useMobileSidebar();
 
   const currentLevel = syndicate?.level || 1;
   const currentXP = syndicate?.totalXP || syndicate?.xp || 0;

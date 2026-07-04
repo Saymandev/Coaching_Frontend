@@ -10,12 +10,15 @@ import { ChevronLeft, LogOut, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/api/use-auth';
 import { useSettings } from '@/hooks/api/use-settings';
+import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
 
 export const Sidebar = () => {
   const pathname = usePathname();
   const { isSidebarOpen, toggleSidebar } = useUIStore();
   const { logout, isLoggingOut } = useAuth();
   const { settings } = useSettings();
+
+  useMobileSidebar();
 
   const brandNameSetting = settings?.find((s: any) => s.key === 'INSTITUTION_NAME');
   const brandName = brandNameSetting?.value || 'Institutional';

@@ -20,6 +20,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
 
 const accountantNavItems = [
   {
@@ -49,6 +50,8 @@ const accountantNavItems = [
 export const AccountantSidebar = () => {
   const pathname = usePathname();
   const { isSidebarOpen, toggleSidebar } = useUIStore();
+
+  useMobileSidebar();
 
   return (
     <motion.aside
