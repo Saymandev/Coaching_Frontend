@@ -47,7 +47,7 @@ export default function EnrollmentsPage() {
   const enrollmentFilterFields: FilterField[] = [
     {
       id: 'courseId',
-      label: 'Curriculum',
+      label: 'Course',
       type: 'select',
       icon: BookOpen,
       options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
@@ -145,7 +145,7 @@ export default function EnrollmentsPage() {
           batchId,
           status: statusFilter
         }}
-        placeholder="SEARCH ENROLLMENTS..."
+        placeholder="Search enrollments..."
       />
 
       <EnrollmentStats enrollments={enrollments} />

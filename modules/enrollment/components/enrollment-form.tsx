@@ -201,8 +201,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
-              ? 'Modify the financial or relational vectors of an existing student bond.' 
-              : 'Bind a student to an active curriculum cohort.'}
+              ? 'Update an existing student enrollment.' 
+              : 'Enroll a student in a batch.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -216,14 +216,14 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
                       <FormLabel className="flex items-center justify-between mb-2">
-                         <span>Student Node (Target)</span>
+                         <span>Student</span>
                          <Button 
                            type="button" 
                            variant="ghost" 
                            onClick={() => setIsNewUserFormOpen(true)}
                            className="h-6 px-2 rounded-lg bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-black transition-all gap-1 text-[8px] font-black uppercase"
                          >
-                            <UserPlus className="h-3 w-3" /> Fly Mode Synthesis
+                            <UserPlus className="h-3 w-3" /> Quick Create
                          </Button>
                       </FormLabel>
                       
@@ -304,8 +304,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                        {watchStudent && enrollments && (
                          <div className="mt-3 p-4 rounded-xl border border-border/50 bg-muted/30 space-y-3 animate-in fade-in duration-300">
                            <div className="flex items-center justify-between border-b border-border/50 pb-2">
-                             <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Batch Bonds (Enrollments)</h4>
-                             <span className="text-[8px] font-black text-brand-500 uppercase tracking-widest bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">Sync Active</span>
+                             <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Enrollments</h4>
+                             <span className="text-[8px] font-black text-brand-500 uppercase tracking-widest bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">Active</span>
                            </div>
                            
                            {enrollments.length > 0 && (
@@ -315,7 +315,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                            )}
 
                            {enrollments.length === 0 ? (
-                             <p className="text-[9px] font-bold text-amber-500/70 uppercase tracking-widest italic py-1">No active batch/course bonds detected for this student.</p>
+                             <p className="text-[9px] font-bold text-amber-500/70 uppercase tracking-widest italic py-1">No active enrollments found for this student.</p>
                            ) : (
                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-32 overflow-y-auto no-scrollbar">
                                {enrollments.map((env: any) => {
@@ -346,14 +346,14 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
 
                 <div className="space-y-2">
                   <FormLabel className="flex items-center gap-2">
-                    <BookOpen className="h-3 w-3 text-brand-500" /> Curriculum BATCH (Filter)
+                    <BookOpen className="h-3 w-3 text-brand-500" /> Course (Filter)
                   </FormLabel>
                   <Select onValueChange={setSelectedCourseId} value={selectedCourseId}>
                     <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
                       <SelectValue placeholder={isCoursesLoading ? "Scanning..." : "Select curriculum..."} />
                     </SelectTrigger>
                     <SelectContent className="bg-background border-border">
-                      <SelectItem value="none" className="text-[10px] font-black uppercase tracking-widest opacity-40 italic">Universal Scan</SelectItem>
+                      <SelectItem value="none" className="text-[10px] font-black uppercase tracking-widest opacity-40 italic">All Courses</SelectItem>
                       {courses?.map((course: any) => (
                         <SelectItem key={course._id} className="text-xs" value={course._id}>
                           {course.title}
@@ -368,7 +368,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   name="batch"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Batch Nexus (Destination)</FormLabel>
+                      <FormLabel>Batch</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
@@ -383,7 +383,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                           ))}
                           {filteredBatches.length === 0 && (
                             <div className="p-4 text-center text-[10px] font-black uppercase tracking-widest opacity-20 italic">
-                               No active cohorts detected in this BATCH.
+                               No active batches found for this course.
                             </div>
                           )}
                         </SelectContent>
@@ -395,7 +395,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
               </div>
 
               <div className="p-4 rounded-xl border border-border/50 bg-muted/50 space-y-4">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border/50 pb-2">Financial Vectors</h4>
+                <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border/50 pb-2">Financial Details</h4>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormField
@@ -403,7 +403,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                     name="enrollmentType"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Operation Mode</FormLabel>
+                        <FormLabel>Enrollment Type</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                           <FormControl>
                             <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
@@ -424,7 +424,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                     name="modalityChoice"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Payment Mechanism</FormLabel>
+                        <FormLabel>Payment Type</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                           <FormControl>
                             <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
@@ -447,7 +447,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                     name="totalAmount"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Total Valuation (৳)</FormLabel>
+                        <FormLabel>Total Amount (৳)</FormLabel>
                         <FormControl>
                           <Input 
                             type="number" 
@@ -465,7 +465,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                     name="paidAmount"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Initial Clearance (৳)</FormLabel>
+                        <FormLabel>Paid Amount (৳)</FormLabel>
                         <FormControl>
                           <Input 
                             type="number" 
@@ -485,7 +485,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                     name="couponCode"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Scholarship Token (Coupon)</FormLabel>
+                        <FormLabel>Coupon Code</FormLabel>
                         <div className="flex gap-2">
                           <FormControl>
                             <Input placeholder="Code..." {...field} className="uppercase font-black border-brand-500/20" />
@@ -509,10 +509,10 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   <div className="p-4 rounded-xl bg-brand-500/5 border border-brand-500/20 flex justify-between items-center animate-in slide-in-from-top-1 duration-300">
                      <div className="flex items-center gap-2">
                         <Check className="h-3.5 w-3.5 text-brand-500" />
-                        <span className="text-[10px] font-black uppercase text-brand-500 tracking-widest">Protocol Adjusted</span>
+                        <span className="text-[10px] font-black uppercase text-brand-500 tracking-widest">Discount Applied</span>
                      </div>
                      <div className="text-right">
-                        <span className="text-[9px] uppercase font-black text-brand-500/60 block leading-none">Net Settlement</span>
+                        <span className="text-[9px] uppercase font-black text-brand-500/60 block leading-none">Final Amount</span>
                         <span className="text-lg font-black italic tracking-tighter text-brand-400">৳ {discountInfo.final.toLocaleString()}</span>
                      </div>
                   </div>
@@ -525,7 +525,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   name="status"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Link Status</FormLabel>
+                      <FormLabel>Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
@@ -549,7 +549,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   name="overdueDate"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Overdue Threshold (Date)</FormLabel>
+                      <FormLabel>Overdue Date</FormLabel>
                       <FormControl>
                         <Input type="date" className="h-10" {...field} />
                       </FormControl>
@@ -564,7 +564,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                    disabled={isLoading || isBatchesLoading || isStudentsLoading}
                    className="h-12 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Link' : 'Deploy Protocol')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Enrollment' : 'Create Enrollment')}
                  </Button>
               </div>
             </form>
@@ -576,10 +576,10 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
         <DialogContent className="max-w-3xl bg-card border-border rounded-[2rem] p-8 overflow-hidden">
           <DialogHeader className="mb-6">
             <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-              Fly Mode <span className="text-blue-500">Recruitment</span>
+              Quick <span className="text-blue-500">Create</span>
             </DialogTitle>
             <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50">
-              Initialize a high-fidelity student identity profile on the fly.
+              Create a new student profile quickly.
             </DialogDescription>
           </DialogHeader>
           <div className="max-h-[60vh] overflow-y-auto pr-2 no-scrollbar">

@@ -31,7 +31,7 @@ export default function DashboardPage() {
 
   const metrics = [
     {
-      name: 'Collective Revenue',
+      name: 'Total Revenue',
       value: stats ? `৳${stats.revenue.toLocaleString()}` : '৳0',
       icon: CreditCard,
       color: 'emerald'
@@ -43,7 +43,7 @@ export default function DashboardPage() {
       color: 'blue'
     },
     {
-      name: 'Active Assessments',
+      name: 'Active Exams',
       value: stats?.examsCount || '0',
       icon: BookOpen,
       color: 'purple'
@@ -63,10 +63,10 @@ export default function DashboardPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Core</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Dashboard</span>
           </div>
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Institutional <br className="hidden md:block" /> <span className="text-brand-500 not-italic">Telemetry</span>
+            Admin <br className="hidden md:block" /> <span className="text-brand-500 not-italic">Dashboard</span>
           </h1>
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             System Online <Zap className="h-3 w-3 text-brand-500 fill-brand-500 animate-pulse" /> Real-time
@@ -76,8 +76,8 @@ export default function DashboardPage() {
         <div className="px-4 md:px-6 py-3 md:py-4 rounded-3xl bg-muted/50 border border-border flex items-center gap-4 w-full md:w-auto">
            <Activity className="h-5 w-5 md:h-6 md:w-6 text-brand-500" />
            <div className="flex flex-col">
-              <span className="text-[8px] md:text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1">Heartbeat Signal</span>
-              <span className="text-lg md:text-xl font-black text-foreground italic uppercase">Synchronized</span>
+              <span className="text-[8px] md:text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1">Status</span>
+              <span className="text-lg md:text-xl font-black text-foreground italic uppercase">Online</span>
            </div>
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function DashboardPage() {
          ))}
       </div>
 
-      {/* Intelligence BATCH */}
+      {/* Analytics Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
          {/* Main Chart */}
          <div className="lg:col-span-2 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] bg-muted/50 border border-border/50 space-y-6 md:space-y-8 relative overflow-hidden">
@@ -113,11 +113,11 @@ export default function DashboardPage() {
             
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 relative z-10">
                <div className="space-y-1 md:space-y-2">
-                 <h3 className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-brand-500">Revenue Velocity</h3>
-                 <p className="text-xl md:text-2xl font-black uppercase italic tracking-tighter">Diagnostic Analytics</p>
+                 <h3 className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-brand-500">Revenue</h3>
+                 <p className="text-xl md:text-2xl font-black uppercase italic tracking-tighter">Revenue Over Time</p>
                </div>
                <div className="flex items-center gap-2 text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase bg-muted/50 px-3 py-1.5 rounded-xl border border-border/50">
-                  Last 30 Cycles <ArrowUpRight className="h-3 w-3" />
+                  Last 30 Days <ArrowUpRight className="h-3 w-3" />
                </div>
             </div>
 
@@ -173,9 +173,9 @@ export default function DashboardPage() {
                <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl bg-background/20 flex items-center justify-center">
                   <Zap className="h-5 w-5 md:h-6 md:w-6" />
                </div>
-               <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter leading-tight">Institutional <br className="hidden md:block" /> Optimization</h3>
+               <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter leading-tight">System <br className="hidden md:block" /> Performance</h3>
                <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-widest leading-relaxed opacity-60">
-                 System performance is currently at {stats?.passRate || '0.0'}%. Academic qualification rates have stabilized based on the last deployment cycle results.
+                 The current pass rate across all exams is {stats?.passRate || '0.0'}%. Performance metrics are based on the latest exam results.
                </p>
             </div>
 
@@ -183,7 +183,7 @@ export default function DashboardPage() {
               onClick={() => router.push('/admin/analytics')}
               className="w-full h-12 md:h-14 bg-background rounded-xl md:rounded-2xl text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] text-foreground hover:bg-white hover:text-black transition-all shadow-xl relative z-10 mt-6 md:mt-8"
             >
-               Launch Intelligence BATCH
+               View Full Analytics
             </button>
          </div>
       </div>

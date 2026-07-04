@@ -75,8 +75,8 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
-              ? 'Modify the metadata parameters of this curriculum hub.' 
-              : 'Construct a new structural framework for academy deployment.'}
+              ? 'Update the details for this course.' 
+              : 'Create a new course.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -103,7 +103,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="price"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Valuation (৳)</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Price (৳)</FormLabel>
                       <FormControl>
                         <Input 
                           type="number" 
@@ -122,7 +122,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="status"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Deployment Status</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
@@ -146,7 +146,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="thumbnail"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Course Visual (Thumbnail)</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Course Thumbnail</FormLabel>
                       <FormControl>
                         <ImageUpload 
                           value={field.value || ''} 
@@ -163,7 +163,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="category"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Module</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Category</FormLabel>
                       <FormControl>
                         <Input placeholder="E.g., Mathematics, Science..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                       </FormControl>
@@ -177,10 +177,10 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Brief Overview</FormLabel>
+                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Description</FormLabel>
                     <FormControl>
                       <Textarea 
-                         placeholder="Short operational summary..." 
+                         placeholder="Short description..." 
                          className="resize-none min-h-[100px] border-border bg-white/[0.03] focus-visible:border-brand-500/50 rounded-xl text-[10px] font-medium"
                          {...field} 
                       />
