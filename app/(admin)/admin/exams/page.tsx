@@ -56,7 +56,7 @@ export default function ExamsPage() {
   const examFilterFields: FilterField[] = [
     {
       id: 'courseId',
-      label: 'Curriculum',
+      label: 'Course',
       type: 'select',
       icon: BookOpen,
       options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
@@ -74,8 +74,8 @@ export default function ExamsPage() {
       type: 'select',
       icon: FileText,
       options: [
-        { label: 'MCQ Matrix', value: 'mcq' },
-        { label: 'Written Assessment', value: 'written' }
+        { label: 'MCQ', value: 'mcq' },
+        { label: 'Written', value: 'written' }
       ]
     }
   ];
@@ -94,7 +94,7 @@ export default function ExamsPage() {
   };
 
   const handleDelete = (id: string) => {
-    if (window.confirm('INITIATE ASSESSMENT EXPUNGEMENT? DATA CORRELATION WILL BE LOST.')) {
+    if (window.confirm('Are you sure you want to delete this exam? This action cannot be undone.')) {
       deleteExam.mutate(id);
     }
   };
@@ -125,7 +125,7 @@ export default function ExamsPage() {
             Exams
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Exams <ChevronRight className="h-3 w-3" /> Exam Index
+            Exams <ChevronRight className="h-3 w-3" /> List
           </div>
         </div>
         

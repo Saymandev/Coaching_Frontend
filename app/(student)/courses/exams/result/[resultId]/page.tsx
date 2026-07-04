@@ -105,7 +105,7 @@ export default function ExamResultPage() {
   const isPerfect = percentage === 100;
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-4 sm:p-8 lg:p-20 overflow-hidden relative">
+    <div className="min-h-screen bg-background text-foreground p-2 sm:p-8 lg:p-16 overflow-hidden relative">
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2" />
@@ -146,20 +146,20 @@ export default function ExamResultPage() {
          </div>
 
           {/* 2. Primary Metrics HUD */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
-             <div className="p-4 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-brand-500/5 border border-brand-500/10 flex flex-col items-center justify-center gap-2 group hover:border-brand-500/20 transition-all">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-6">
+             <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-brand-500/5 border border-brand-500/10 flex flex-col items-center justify-center gap-2 group hover:border-brand-500/20 transition-all">
                 <CheckCircle2 className="h-5 w-5 text-brand-500 mb-2" />
                 <span className="text-3xl font-black italic text-brand-500">{result.totalCorrect || 0}</span>
                 <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/40">Correct Answers</span>
              </div>
 
-             <div className="p-4 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-red-500/5 border border-red-500/10 flex flex-col items-center justify-center gap-2 group hover:border-red-500/20 transition-all">
+             <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-red-500/5 border border-red-500/10 flex flex-col items-center justify-center gap-2 group hover:border-red-500/20 transition-all">
                 <XCircle className="h-5 w-5 text-red-500 mb-2" />
                 <span className="text-3xl font-black italic text-red-500">{result.totalWrong || 0}</span>
                 <span className="text-[8px] font-black uppercase tracking-widest text-red-500/40">Incorrect Answers</span>
              </div>
 
-             <div className="p-4 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-amber-500/5 border border-amber-500/10 flex flex-col items-center justify-center gap-2 group hover:border-amber-500/20 transition-all">
+             <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-amber-500/5 border border-amber-500/10 flex flex-col items-center justify-center gap-2 group hover:border-amber-500/20 transition-all">
                 <Star className="h-5 w-5 text-amber-500 mb-2" />
                 <span className="text-3xl font-black italic text-amber-500">
                    {result.totalNegativeMarks > 0 ? `-${result.totalNegativeMarks}` : '0'}
@@ -168,7 +168,7 @@ export default function ExamResultPage() {
              </div>
 
 
-             <div className="p-4 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-muted border border-border flex flex-col items-center justify-center gap-2 group hover:border-border transition-all relative overflow-hidden">
+             <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-muted border border-border flex flex-col items-center justify-center gap-2 group hover:border-border transition-all relative overflow-hidden">
                 <div className={cn(
                   "absolute inset-0 bg-gradient-to-br opacity-[0.03]",
                   result.isPassed ? "from-brand-500" : "from-red-500"
@@ -183,7 +183,7 @@ export default function ExamResultPage() {
           </div>
 
          {/* 3. Detailed Question Breakdown */}
-         <div className="rounded-2xl sm:rounded-3xl md:rounded-[3rem] border border-border/50 bg-[#050505] p-4 sm:p-6 md:p-10 space-y-8">
+         <div className="rounded-2xl sm:rounded-3xl md:rounded-[3rem] border border-border/50 bg-[#050505] p-2 sm:p-6 md:p-10 space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
                <Binary className="h-4 w-4 text-muted-foreground/50" />
                <h2 className="text-xs font-black uppercase tracking-[0.4em] text-muted-foreground/50">Question-by-Question Analysis</h2>
@@ -229,7 +229,7 @@ export default function ExamResultPage() {
                  const isMcqType = examQuestion?.type === 'mcq' || examQuestion?.type === 'true_false';
                  
                  return (
-                 <div key={idx} className={cn("rounded-2xl sm:rounded-3xl border p-4 sm:p-5 md:p-8 transition-all space-y-5", statusColor)}>
+                 <div key={idx} className={cn("rounded-2xl sm:rounded-3xl border p-3 sm:p-5 md:p-8 transition-all space-y-3 sm:space-y-5", statusColor)}>
                     {/* Question Header */}
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                        <div className="flex items-start gap-3 md:gap-4 min-w-0 flex-1">
@@ -302,7 +302,7 @@ export default function ExamResultPage() {
                              }
                              
                              return (
-                                <div key={optIdx} className={cn("flex items-center gap-3 p-3 md:p-4 rounded-2xl border transition-all", optionStyle)}>
+                                <div key={optIdx} className={cn("flex items-center gap-2 sm:gap-3 p-2 sm:p-3 md:p-4 rounded-2xl border transition-all", optionStyle)}>
                                    <div className={cn("h-7 w-7 rounded-full border-2 flex items-center justify-center text-[10px] font-black shrink-0", labelStyle)}>
                                       {optionLabel}
                                    </div>

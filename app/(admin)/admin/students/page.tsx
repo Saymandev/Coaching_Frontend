@@ -88,7 +88,7 @@ export default function StudentsPage() {
   };
 
   const handleDelete = (id: string) => {
-    if (window.confirm('INITIATE STUDENT DECOMMISSION PROTOCOL? THIS ACTION IS IRREVERSIBLE.')) {
+    if (window.confirm('Are you sure you want to delete this student? This action cannot be undone.')) {
       removeStudent.mutate(id);
     }
   };
@@ -351,7 +351,7 @@ export default function StudentsPage() {
   const studentFilterFields: FilterField[] = [
     {
       id: 'courseId',
-      label: 'Curriculum',
+      label: 'Course',
       type: 'select',
       icon: BookOpen,
       options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
@@ -390,13 +390,13 @@ export default function StudentsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">STUDENT LIST</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">STUDENTS</span>
           </div>
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Student <span className="text-brand-500 not-italic">LIST Hub</span>
+            Students
           </h1>
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            STUDENTS <ChevronRight className="h-3 w-3" /> STUDENT Hub
+            STUDENTS <ChevronRight className="h-3 w-3" /> List
           </div>
         </div>
         
@@ -420,7 +420,7 @@ export default function StudentsPage() {
           batchId,
           isRestricted
         }}
-        placeholder="SEARCH STUDENTS..."
+        placeholder="Search students..."
       />
 
       {/* Main Table HUD */}
@@ -447,7 +447,7 @@ export default function StudentsPage() {
             totalPages={pagination?.totalPages || 1}
             total={pagination?.total || 0}
             onPageChange={setPage}
-            label="Identities"
+            label="Students"
           />
         </>
       )}
@@ -460,15 +460,15 @@ export default function StudentsPage() {
           <DialogHeader className="relative z-10 space-y-3 md:space-y-4 mb-6 md:mb-8">
             <div className="flex items-center gap-2 md:gap-3 text-brand-500">
                <ShieldCheck className="h-4 w-4 md:h-5 md:w-5" />
-               <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em]">Identification Protocol</span>
+               <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em]">Student Details</span>
             </div>
             <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-              {selectedStudent ? 'Update Identity' : 'ADD STUDENT'}
+              {selectedStudent ? 'Update Student' : 'Add Student'}
             </DialogTitle>
             <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground">
               {selectedStudent 
-                ? 'Update established metadata for existing academic STUDENT.' 
-                : 'Initialize identity synthesis for new institutional recruits.'}
+                ? 'Update the details for this student.' 
+                : 'Fill in the details to add a new student.'}
             </DialogDescription>
           </DialogHeader>
 

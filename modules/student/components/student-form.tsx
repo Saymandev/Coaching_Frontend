@@ -93,7 +93,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
         <div className="space-y-6">
           <div className="flex items-center gap-3 border-b border-border/50 pb-2">
             <span className="h-2 w-2 rounded-full bg-brand-500" />
-            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500">Core Identity Protocol</h3>
+            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500">Student Details</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <FormField
@@ -101,7 +101,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               name="fullName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Full Legal Name</FormLabel>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Full Name</FormLabel>
                   <FormControl>
                     <Input placeholder="Enter student name..." {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50" />
                   </FormControl>
@@ -114,7 +114,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               name="avatarUrl"
               render={({ field }) => (
                 <FormItem className="md:col-span-2">
-                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">STUDENT Identity Image</FormLabel>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Student Image</FormLabel>
                   <FormControl>
                     <ImageUpload 
                       value={field.value || ''} 
@@ -130,7 +130,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Institutional Email</FormLabel>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Email Address</FormLabel>
                   <FormControl>
                     <Input type="email" placeholder="example@academy.com" {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50" />
                   </FormControl>
@@ -143,7 +143,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               name="phoneNumber"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Contact Sequence</FormLabel>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Phone Number</FormLabel>
                   <FormControl>
                     <Input placeholder="+880..." {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50" />
                   </FormControl>
@@ -171,7 +171,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
         <div className="space-y-6">
           <div className="flex items-center gap-3 border-b border-border/50 pb-2">
             <span className="h-2 w-2 rounded-full bg-blue-500" />
-            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-500">Board Academic Matrix</h3>
+            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-blue-500">Academic Information</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
             <FormField
@@ -268,7 +268,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
         <div className="space-y-6">
           <div className="flex items-center gap-3 border-b border-border/50 pb-2">
             <span className="h-2 w-2 rounded-full bg-amber-500" />
-            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-amber-500">Guardian Oversight Liaison</h3>
+            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-amber-500">Guardian Details</h3>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -277,7 +277,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               name="guardian"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-brand-500">Linked Guardian User</FormLabel>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-brand-500">Link Existing Guardian</FormLabel>
                   <Select 
                     onValueChange={(val) => {
                       field.onChange(val);
@@ -371,7 +371,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
             )}
             <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
                <Zap className="h-5 w-5 text-amber-500 shrink-0" />
-               <p className="text-[8px] md:text-[9px] font-medium text-amber-500/60 uppercase leading-relaxed">Diagnostic metrics synchronization protocols enabled upon guardian linkage.</p>
+               <p className="text-[8px] md:text-[9px] font-medium text-amber-500/60 uppercase leading-relaxed">The guardian will be able to see the student's progress and results.</p>
             </div>
           </div>
 
@@ -407,7 +407,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               name="guardianPhone"
               render={({ field }) => (
                 <FormItem className="sm:col-span-2 md:col-span-1">
-                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Liaison Contact</FormLabel>
+                  <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Guardian Phone</FormLabel>
                   <FormControl>
                     <Input placeholder="+880..." {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-amber-500/50" />
                   </FormControl>
@@ -424,7 +424,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Security Phrase</FormLabel>
+                <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Password</FormLabel>
                 <FormControl>
                   <Input type="password" placeholder="Min 6 characters..." {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50" />
                 </FormControl>
@@ -445,7 +445,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
             ) : (
               <Save className="h-5 w-5" />
             )}
-            {initialData ? 'Update Identity' : 'ADD STUDENT'}
+            {initialData ? 'Update Student' : 'Add Student'}
           </Button>
         </div>
       </form>

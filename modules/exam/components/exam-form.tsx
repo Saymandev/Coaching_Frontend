@@ -245,13 +245,13 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <FileQuestion className="h-5 w-5" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em]">BATCH Protocol: Assessment</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Exam Details</span>
           </div>
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
-            {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Examination</span>
+            {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Exam</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
-            Configure the structural and evaluative parameters of the academic assessment.
+            Fill in the details for the exam.
           </DialogDescription>
         </DialogHeader>
 
@@ -296,7 +296,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     name="title"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Exam Designation</FormLabel>
+                        <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Exam Title</FormLabel>
                         <FormControl>
                           <Input placeholder="E.g., Quantum Physics Midterm..." {...field} className="bg-background/40" />
                         </FormControl>
@@ -320,7 +320,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         name="startTime"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Zero Hour (Start)</FormLabel>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Start Time</FormLabel>
                             <FormControl>
                               <Input type="datetime-local" {...field} className="bg-background/40" />
                             </FormControl>
@@ -332,7 +332,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         name="endTime"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Termination (End)</FormLabel>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">End Time</FormLabel>
                             <FormControl>
                               <Input type="datetime-local" {...field} className="bg-background/40" />
                             </FormControl>
@@ -359,7 +359,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         name="status"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Phase Status</FormLabel>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">Status</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                               <SelectTrigger className="bg-background/40">
                                 <SelectValue placeholder="Select..." />
@@ -383,7 +383,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         name="examVisibility"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-500/80">Visibility Protocol</FormLabel>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-500/80">Visibility</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                               <FormControl>
                                 <SelectTrigger className="bg-background/40 border-brand-500/20">
@@ -409,7 +409,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         name="examMode"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-500/80">Exam Format</FormLabel>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-500/80">Exam Mode</FormLabel>
                             <Select onValueChange={field.onChange} value={field.value}>
                               <SelectTrigger className="bg-background/40 h-10 border-brand-500/20">
                                 <SelectValue />
@@ -464,7 +464,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                           name="negativeMarkPerQuestion"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-[10px] uppercase font-black tracking-widest text-red-500/60">Penalty Mark</FormLabel>
+                              <FormLabel className="text-[10px] uppercase font-black tracking-widest text-red-500/60">Negative Mark</FormLabel>
                               <FormControl>
                                 <Input type="number" step="0.25" {...field} onChange={e => field.onChange(Number(e.target.value))} className="bg-background/40 h-10" />
                               </FormControl>
@@ -519,7 +519,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         name="questionsToShow"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-amber-500/80">Question Pool — Show Per Student</FormLabel>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-amber-500/80">Questions to Show</FormLabel>
                             <FormControl>
                               <div className="flex items-center gap-3">
                                 <Input 
@@ -639,8 +639,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               <div className="space-y-6">
                 <div className="flex justify-between items-end border-b border-border/50 pb-4">
                   <div>
-                    <h3 className="text-xl font-black uppercase italic tracking-tight">Question <span className="text-brand-500">Matrix</span></h3>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Defined evaluation vectors for student assessment.</p>
+                    <h3 className="text-xl font-black uppercase italic tracking-tight">Questions</h3>
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Add questions for the exam.</p>
                   </div>
                   <div className="flex gap-2">
                     <input 
@@ -679,7 +679,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         }}
                         className="h-10 px-6 rounded-xl border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                       >
-                        <Plus className="h-4 w-4" /> Add Vector
+                        <Plus className="h-4 w-4" /> Add Question
                       </Button>
                       
                       <Button 
@@ -977,7 +977,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                          }}
                          className="h-10 px-6 rounded-xl border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                        >
-                         <Plus className="h-4 w-4" /> Add Vector
+                         <Plus className="h-4 w-4" /> Add Question
                        </Button>
                        <Button 
                          type="button" 
@@ -1019,7 +1019,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                   disabled={isLoading}
                   className="h-12 px-10 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                 >
-                  {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Assessment' : 'Deploy Assessment')}
+                  {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Exam' : 'Save Exam')}
                 </Button>
               </div>
             </form>

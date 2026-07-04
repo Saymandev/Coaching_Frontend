@@ -96,8 +96,8 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
-              ? 'Modify relational parameters for this batch matrix.' 
-              : 'Construct a new deployment cohort bridging curriculum and STUDENT.'}
+              ? 'Update the details for this batch.' 
+              : 'Fill in the details to create a new batch.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -109,7 +109,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Batch Designation</FormLabel>
+                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Batch Name</FormLabel>
                     <FormControl>
                       <Input placeholder="E.g., Quantum Batch 01..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                     </FormControl>
@@ -124,11 +124,11 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                   name="course"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Curriculum Hub</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Course</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
-                            <SelectValue placeholder={isCoursesLoading ? "SCANNING..." : "SELECT FRAMEWORK..."} />
+                            <SelectValue placeholder={isCoursesLoading ? "Loading..." : "Select Course..."} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-background border-border">
@@ -149,11 +149,11 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                   name="teacher"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Instructor Matrix</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Teacher</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
-                            <SelectValue placeholder={isTeachersLoading ? "SCANNING..." : "SELECT STUDENT..."} />
+                            <SelectValue placeholder={isTeachersLoading ? "Loading..." : "Select Teacher..."} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="bg-background border-border">
@@ -176,7 +176,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                   name="maxStudents"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Capacity Limit</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Max Students</FormLabel>
                       <FormControl>
                         <Input 
                           type="number" 
@@ -222,7 +222,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                     name="days"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Operational Days</FormLabel>
+                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Class Days</FormLabel>
                         <FormControl>
                           <Input placeholder="Mon, Wed, Fri" {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                         </FormControl>
@@ -237,7 +237,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                     name="startTime"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Time Index</FormLabel>
+                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Start Time</FormLabel>
                         <FormControl>
                           <Input placeholder="10:00 AM" {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                         </FormControl>
