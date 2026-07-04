@@ -29,34 +29,36 @@ const studentNavItems = [
   {
     name: 'Academic Core',
     items: [
-      { name: 'Nexus Overview', href: '/dashboard', icon: LayoutGrid },
-      { name: 'Study Matrix', href: '/courses', icon: BookOpen },
-      { name: 'Explore Units', href: '/explore', icon: Rocket },
-      { name: 'Live Academy', href: '/courses/live', icon: Video },
+      { name: 'Dashboard', href: '/dashboard', icon: LayoutGrid },
+      // { name: 'Study Matrix', href: '/courses', icon: BookOpen },
+      // { name: 'Explore Units', href: '/explore', icon: Rocket },
+      // { name: 'Live Academy', href: '/courses/live', icon: Video },
     ]
   },
   {
     name: 'Engagement',
     items: [
       { name: 'Exams', href: '/courses/exams', icon: BarChart3 },
-      { name: 'Assignments', href: '/courses/assignments', icon: FileText },
-      { name: 'Doubt Portal', href: '/courses/doubts', icon: HelpCircle },
-      { name: 'Nexus Chat', href: '/courses/chat', icon: MessageSquare },
+      // { name: 'Assignments', href: '/courses/assignments', icon: FileText },
+      // { name: 'Doubt Portal', href: '/courses/doubts', icon: HelpCircle },
+      // { name: 'Nexus Chat', href: '/courses/chat', icon: MessageSquare },
     ]
   },
   {
-    name: 'Intelligence',
+    name: 'Reports',
     items: [
-      { name: 'Merit Vault', href: '/courses/achievements', icon: Award },
-      { name: 'Tactical Stats', href: '/courses/reports', icon: BarChart3 },
+      { name: 'Achievements', href: '/courses/achievements', icon: Award },
+      { name: 'Reports', href: '/courses/reports', icon: BarChart3 },
     ]
   },
+  /* 
   {
     name: 'Finance',
     items: [
       { name: 'Payment Portal', href: '/dashboard/payments', icon: CreditCard },
     ]
-  }
+  } 
+  */
 ];
 
 export const StudentSidebar = () => {
@@ -104,8 +106,8 @@ export const StudentSidebar = () => {
                 <ShieldCheck className="text-black h-5 w-5" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[15px] font-black tracking-tighter uppercase italic leading-none">Elite</span>
-                <span className="text-[10px] font-bold text-brand-500 uppercase tracking-[0.2em] leading-none mt-1">Academy</span>
+                <span className="text-[15px] font-black tracking-tighter uppercase italic leading-none">ZAHID ADMISSION</span>
+                <span className="text-[10px] font-bold text-brand-500 uppercase tracking-[0.2em] leading-none mt-1">CARE</span>
               </div>
             </motion.div>
           )}
@@ -135,17 +137,17 @@ export const StudentSidebar = () => {
                <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
                      <div className="flex flex-col">
-                        <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mb-1">Intelligence</span>
+                        <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mb-1">Student Rank</span>
                         <span className="text-xl font-black italic text-foreground tracking-tighter">Level {currentLevel}</span>
                      </div>
                      <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
-                        <Zap className="h-5 w-5 text-brand-500" />
+                        <Award className="h-5 w-5 text-brand-500" />
                      </div>
                   </div>
 
                   <div className="space-y-2">
                      <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-widest">
-                        <span className="text-muted-foreground/30">Cognitive XP</span>
+                        <span className="text-muted-foreground/30">Total XP</span>
                         <span className="text-brand-500">{currentXP} / {xpThreshold}</span>
                      </div>
                      <div className="h-1 w-full bg-muted/50 rounded-full overflow-hidden">
@@ -201,16 +203,16 @@ export const StudentSidebar = () => {
             }}
           >
              <LogOut className="h-5 w-5" />
-             {isSidebarOpen && <span className="text-[10px] font-black uppercase tracking-widest leading-none">Terminate Link</span>}
+             {isSidebarOpen && <span className="text-[10px] font-black uppercase tracking-widest leading-none">Logout</span>}
           </Button>
 
           {isSidebarOpen && (
              <div className="px-4 py-3 rounded-2xl bg-muted/50 border border-border/50 mt-2">
                 <div className="flex items-center gap-2 mb-1">
                    <Zap className="h-3 w-3 text-brand-500 animate-pulse" />
-                   <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/60">System Operational</span>
+                   <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/60">Online</span>
                 </div>
-                <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">Latency: 24ms • Grid OK</p>
+                <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">Connected to Server</p>
              </div>
           )}
         </div>
