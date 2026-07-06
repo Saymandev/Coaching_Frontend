@@ -33,9 +33,9 @@ export interface SmsLogResponse {
 }
 
 export const SmsService = {
-  getLogs: async (page = 1, limit = 20, search = '', status = '') => {
+  getLogs: async (page = 1, limit = 20, search = '', status = '', roll = '') => {
     const { data } = await api.get<SmsLogResponse>('/sms/logs', {
-      params: { page, limit, search, status },
+      params: { page, limit, search, status, roll },
     });
     return data;
   },

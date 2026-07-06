@@ -67,6 +67,7 @@ export default function SmsOutboxPage() {
 
   // Active Ledger state
   const [search, setSearch] = useState('');
+  const [rollFilter, setRollFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [page, setPage] = useState(1);
   const [logsLimit] = useState(15);
@@ -267,7 +268,7 @@ export default function SmsOutboxPage() {
   const handleRegisterWebhook = async () => {
     setIsRegisteringWebhook(true);
     try {
-      const data = await SmsService.registerWebhook(window.location.SCHOOL);
+      const data = await SmsService.registerWebhook(window.location.origin);
       if (data.success) {
         toast({
           title: 'Webhook Registered ✅',
@@ -319,8 +320,8 @@ export default function SmsOutboxPage() {
 
   // Queries
   const { data: logsData, isLoading: isLogsLoading, refetch: refetchLogs } = useQuery({
-    queryKey: ['sms-logs', page, search, statusFilter],
-    queryFn: () => SmsService.getLogs(page, logsLimit, search, statusFilter),
+    queryKey: ['sms-logs', page, search, statusFilter, rollFilter],
+    queryFn: () => SmsService.getLogs(page, logsLimit, search, statusFilter, rollFilter),
     refetchInterval: 15000, // Fallback query sync
   });
 
@@ -626,6 +627,17 @@ export default function SmsOutboxPage() {
                         setPage(1);
                       }}
                       className="pl-10 pr-4 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
+                    />
+                  </div>
+                  <div className="relative w-32">
+                    <Input
+                      placeholder="OMR Roll..."
+                      value={rollFilter}
+                      onChange={(e) => {
+                        setRollFilter(e.target.value);
+                        setPage(1);
+                      }}
+                      className="px-4 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30 text-center font-mono"
                     />
                   </div>
                   <Select
