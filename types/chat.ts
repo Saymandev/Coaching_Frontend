@@ -8,7 +8,7 @@ export interface ChatMessage {
     avatarUrl?: string;
   };
   content: string;
-  type: 'text' | 'image' | 'file' | 'voice';
+  type: 'text' | 'image' | 'file' | 'voice' | 'call' | 'missed_call';
   fileUrl?: string;
   metadata?: any;
   createdAt: string;
