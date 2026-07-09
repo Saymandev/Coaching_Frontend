@@ -20,7 +20,7 @@ export function IncomingCallModal({ caller, onAccept, onReject }: IncomingCallMo
     if (!caller) return;
 
     // A futuristic or standard ringtone URL
-    const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2870/2870-preview.mp3');
+    const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2853/2853-preview.mp3');
     audio.loop = true;
     audio.play().catch((err) => console.log('Audio autoplay prevented by browser', err));
 

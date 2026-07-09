@@ -5,6 +5,8 @@ import { io, Socket } from 'socket.io-client';
 import { IncomingCallModal } from '@/modules/chat/components/incoming-call-modal';
 import { AudioCallWidget } from '@/modules/chat/components/audio-call-widget';
 import api from '@/lib/api-client';
+import { useQueryClient } from '@tanstack/react-query';
+import { playNotificationSound } from '@/lib/utils';
 
 interface SocketContextType {
   socket: Socket | null;
@@ -58,6 +60,7 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
 
 function GlobalCallListener() {
   const { socket } = useSocket();
+  const queryClient = useQueryClient();
   const [incomingCall, setIncomingCall] = useState<{ roomId: string, caller: any } | null>(null);
   const [activeCallData, setActiveCallData] = useState<{ token: string, url: string, roomName: string } | null>(null);
 
@@ -76,14 +79,22 @@ function GlobalCallListener() {
       }
     };
 
+    const handleDirectMessage = () => {
+      // Refresh the conversations list so the new direct chat appears in the sidebar!
+      queryClient.invalidateQueries({ queryKey: ['conversations'] });
+      playNotificationSound();
+    };
+
     socket.on('incoming-call', handleIncomingCall);
     socket.on('call-response', handleCallResponse);
+    socket.on('directMessage', handleDirectMessage);
 
     return () => {
       socket.off('incoming-call', handleIncomingCall);
       socket.off('call-response', handleCallResponse);
+      socket.off('directMessage', handleDirectMessage);
     };
-  }, [socket]);
+  }, [socket, queryClient]);
 
   const acceptCall = async () => {
     if (!incomingCall) return;
