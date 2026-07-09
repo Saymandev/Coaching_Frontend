@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Phone, PhoneOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -16,6 +16,20 @@ interface IncomingCallModalProps {
 }
 
 export function IncomingCallModal({ caller, onAccept, onReject }: IncomingCallModalProps) {
+  useEffect(() => {
+    if (!caller) return;
+
+    // A futuristic or standard ringtone URL
+    const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2870/2870-preview.mp3');
+    audio.loop = true;
+    audio.play().catch((err) => console.log('Audio autoplay prevented by browser', err));
+
+    return () => {
+      audio.pause();
+      audio.currentTime = 0;
+    };
+  }, [caller]);
+
   if (!caller) return null;
 
   return (
