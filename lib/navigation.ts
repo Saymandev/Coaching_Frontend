@@ -66,7 +66,7 @@ export const navigationItems = [
       { name: 'Payments', href: '/admin/payments', icon: CreditCard },
       // { name: 'Coupon Registry', href: '/admin/payments/coupons', icon: Layers },
       // { name: 'Live Classes', href: '/admin/live-classes', icon: Video },
-      // { name: 'Chat Terminal', href: '/admin/chat', icon: MessageSquare },
+      { name: 'Chat Terminal', href: '/admin/chat', icon: MessageSquare },
       // { name: 'Doubt Portal', href: '/admin/doubts', icon: Bell },
       // { name: 'Gamification', href: '/admin/gamification', icon: Gamepad2 },
       // { name: 'Broadcast', href: '/admin/notifications', icon: Bell },
