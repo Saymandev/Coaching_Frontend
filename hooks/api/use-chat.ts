@@ -82,11 +82,13 @@ export const useChat = (roomId?: string) => {
     };
 
     socket.on('newMessage', handleNewMessage);
+    socket.on('directMessage', handleNewMessage);
     socket.on('userTyping', handleTyping);
     socket.on('error', handleError);
 
     return () => {
       socket.off('newMessage');
+      socket.off('directMessage');
       socket.off('userTyping');
       socket.off('error');
     };
