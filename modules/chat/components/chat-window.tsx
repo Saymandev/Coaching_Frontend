@@ -16,10 +16,10 @@ import {
   FileIcon,
   ExternalLink,
   Mic,
-  Square,
   Play,
   Pause,
-  ChevronLeft
+  ChevronLeft,
+  Phone
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import api from '@/lib/api-client';
@@ -34,6 +34,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 import { ChatRestrictionModal } from './chat-restriction-modal';
 import { ShieldX } from 'lucide-react';
+import { AudioCallWidget } from './audio-call-widget';
 
 interface ChatWindowProps {
   conversation: Conversation;
@@ -54,6 +55,10 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const recordingTimerRef = useRef<NodeJS.Timeout | null>(null);
   const { toast } = useToast();
   const { messages, participants, typingUsers, sendMessage, sendTyping, isConnected } = useChat(conversation.id);
+  
+  // Call State
+  const [callData, setCallData] = useState<{ token: string; url: string } | null>(null);
+  const [isCalling, setIsCalling] = useState(false);
   
   // Mention Logic
   const [mentionSearch, setMentionSearch] = useState<string | null>(null);
@@ -132,6 +137,18 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages]);
+
+  const initiateCall = async () => {
+    try {
+      setIsCalling(true);
+      const { data } = await api.get(`/chat/call/token?room=${conversation.id}`);
+      setCallData({ token: data.token, url: data.url });
+    } catch (error) {
+      toast({ variant: 'destructive', title: 'Connection Failed', description: 'Could not establish secure WebRTC link.' });
+    } finally {
+      setIsCalling(false);
+    }
+  };
 
   const startRecording = async () => {
     try {
@@ -398,6 +415,17 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                 </div>
               ))}
            </div>
+           
+           <Button 
+             variant="ghost" 
+             size="icon" 
+             onClick={initiateCall} 
+             disabled={isCalling || isRestricted}
+             className="h-8 w-8 md:h-10 md:w-10 text-brand-500 hover:text-brand-400 hover:bg-brand-500/10 rounded-full transition-all"
+           >
+             {isCalling ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin" /> : <Phone className="h-4 w-4 md:h-5 md:w-5" />}
+           </Button>
+
            <Button variant="ghost" size="icon" className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground hover:text-foreground">
               <MoreVertical className="h-4 w-4 md:h-5 md:w-5" />
            </Button>
@@ -767,6 +795,16 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
           onClose={() => setRestrictionTarget(null)}
           userId={restrictionTarget.id}
           userName={restrictionTarget.name}
+        />
+      )}
+      
+      {/* Active Call Widget */}
+      {callData && (
+        <AudioCallWidget 
+          token={callData.token} 
+          wsUrl={callData.url} 
+          roomName={conversation.name}
+          onDisconnect={() => setCallData(null)} 
         />
       )}
     </div>

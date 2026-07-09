@@ -1,0 +1,99 @@
+'use client';
+
+import React from 'react';
+import {
+  LiveKitRoom,
+  RoomAudioRenderer,
+  useParticipants,
+  useLocalParticipant,
+  DisconnectButton,
+  TrackToggle,
+} from '@livekit/components-react';
+import { Track } from 'livekit-client';
+import { PhoneOff, Mic, MicOff, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+export function AudioCallWidget({ 
+  token, 
+  wsUrl, 
+  roomName, 
+  onDisconnect 
+}: { 
+  token: string, 
+  wsUrl: string, 
+  roomName: string, 
+  onDisconnect: () => void 
+}) {
+  if (!token || !wsUrl) return null;
+
+  return (
+    <LiveKitRoom
+      token={token}
+      serverUrl={wsUrl}
+      connect={true}
+      onDisconnected={onDisconnect}
+      className="fixed bottom-6 right-6 w-80 bg-background/90 backdrop-blur-3xl border border-border/50 shadow-2xl rounded-[2.5rem] overflow-hidden z-[100] animate-in slide-in-from-bottom-10 fade-in duration-500"
+    >
+      {/* Invisible component that plays all incoming audio tracks */}
+      <RoomAudioRenderer />
+      
+      {/* Custom UI for the call */}
+      <ActiveCallUI roomName={roomName} />
+    </LiveKitRoom>
+  );
+}
+
+function ActiveCallUI({ roomName }: { roomName: string }) {
+  const participants = useParticipants();
+  const { isMicrophoneEnabled } = useLocalParticipant();
+  
+  return (
+    <div className="p-5 flex flex-col gap-4 relative">
+      {/* Background Glow */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-brand-500 rounded-full blur-[50px]" />
+      </div>
+
+      <div className="relative z-10 flex items-center justify-between">
+        <div className="flex items-center gap-2 text-brand-500">
+           <div className="relative flex h-3 w-3">
+             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+             <span className="relative inline-flex rounded-full h-3 w-3 bg-brand-500"></span>
+           </div>
+           <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quantum Link</span>
+        </div>
+        <div className="flex items-center gap-1.5 text-muted-foreground bg-muted/40 border border-border/50 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-inner">
+           <Users className="h-3 w-3 text-brand-500/70" />
+           <span>{participants.length}</span>
+        </div>
+      </div>
+
+      <div className="relative z-10 text-center py-6">
+        <h4 className="text-lg font-black uppercase italic tracking-tighter truncate max-w-[250px] mx-auto text-foreground drop-shadow-md">
+          {roomName}
+        </h4>
+        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] mt-2">
+          {participants.length > 1 ? 'Link Established' : 'Awaiting Connection...'}
+        </p>
+      </div>
+
+      <div className="relative z-10 flex items-center justify-center gap-5 pt-2 pb-1">
+         <TrackToggle source={Track.Source.Microphone}>
+           <Button variant={isMicrophoneEnabled ? "outline" : "destructive"} size="icon" className="rounded-2xl h-14 w-14 border border-border/50 shadow-xl transition-all duration-300 hover:scale-105 group bg-background/50 backdrop-blur-sm">
+             {isMicrophoneEnabled ? (
+                <Mic className="h-6 w-6 text-brand-500 group-hover:text-brand-400" />
+             ) : (
+                <MicOff className="h-6 w-6 text-foreground" />
+             )}
+           </Button>
+         </TrackToggle>
+         
+         <DisconnectButton>
+           <Button variant="destructive" size="icon" className="rounded-2xl h-14 w-14 shadow-[0_0_30px_rgba(239,68,68,0.2)] hover:shadow-[0_0_40px_rgba(239,68,68,0.4)] transition-all duration-300 hover:scale-110">
+             <PhoneOff className="h-6 w-6" />
+           </Button>
+         </DisconnectButton>
+      </div>
+    </div>
+  );
+}
