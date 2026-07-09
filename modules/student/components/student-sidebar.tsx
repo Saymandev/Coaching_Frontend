@@ -41,8 +41,8 @@ const studentNavItems = [
     items: [
       { name: 'Exams', href: '/courses/exams', icon: BarChart3 },
       // { name: 'Assignments', href: '/courses/assignments', icon: FileText },
-      // { name: 'Doubt Portal', href: '/courses/doubts', icon: HelpCircle },
-      { name: 'Nexus Chat', href: '/chat', icon: MessageSquare },
+      // { name: 'Doubts', href: '/courses/doubts', icon: HelpCircle },
+      { name: 'Chat', href: '/chat', icon: MessageSquare },
     ]
   },
   {

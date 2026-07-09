@@ -27,15 +27,15 @@ import { useAuthStore } from '@/store/use-auth-store';
 import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
 
 const navItems = [
-  { icon: LayoutDashboard, label: 'Command Terminal', href: '/teacher/dashboard' },
-  { icon: Users, label: 'STUDENT Hub', href: '/teacher/students' },
-  { icon: Briefcase, label: 'Academic Evaluation', href: '/teacher/batches' },
-  { icon: Video, label: 'Live Operations', href: '/teacher/live-sessions' },
-  { icon: BookOpen, label: 'Curriculum Master', href: '/teacher/courses' },
-  { icon: HelpCircle, label: 'Doubt Protocol', href: '/teacher/doubts' },
-  { icon: MessageSquare, label: 'Handshake Matrix', href: '/teacher/chat' },
-  { icon: Layers, label: 'Asset Repository', href: '/teacher/resources' },
-  { icon: Printer, label: 'OMR Scan', href: '/teacher/offline-exams' },
+  { icon: LayoutDashboard, label: 'Dashboard', href: '/teacher/dashboard' },
+  { icon: Users, label: 'Students', href: '/teacher/students' },
+  { icon: Briefcase, label: 'Batches', href: '/teacher/batches' },
+  { icon: Video, label: 'Live Sessions', href: '/teacher/live-sessions' },
+  { icon: BookOpen, label: 'Courses', href: '/teacher/courses' },
+  { icon: HelpCircle, label: 'Doubts', href: '/teacher/doubts' },
+  { icon: MessageSquare, label: 'Chat', href: '/teacher/chat' },
+  { icon: Layers, label: 'Resources', href: '/teacher/resources' },
+  { icon: Printer, label: 'Offline Exams', href: '/teacher/offline-exams' },
 ];
 
 export function TeacherSidebar() {
