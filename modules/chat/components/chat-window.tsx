@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useChat } from '@/hooks/api/use-chat';
 import { useSession } from '@/hooks/api/use-session';
 import { ChatMessage, Conversation } from '@/types/chat';
+import { useSocket } from '@/providers/socket-provider';
 import { cn } from '@/lib/utils';
 import { 
   Send, 
@@ -19,7 +20,8 @@ import {
   Play,
   Pause,
   ChevronLeft,
-  Phone
+  Phone,
+  Square
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import api from '@/lib/api-client';
@@ -55,6 +57,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const recordingTimerRef = useRef<NodeJS.Timeout | null>(null);
   const { toast } = useToast();
   const { messages, participants, typingUsers, sendMessage, sendTyping, isConnected } = useChat(conversation.id);
+  const { socket } = useSocket();
   
   // Call State
   const [callData, setCallData] = useState<{ token: string; url: string } | null>(null);
@@ -142,9 +145,15 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
     try {
       setIsCalling(true);
       const { data } = await api.get(`/chat/call/token?room=${conversation.id}`);
+      
+      // Notify the receiver
+      if (socket) {
+         socket.emit('call-initiate', { roomId: conversation.id });
+      }
+
       setCallData({ token: data.token, url: data.url });
-    } catch (error) {
-      toast({ variant: 'destructive', title: 'Connection Failed', description: 'Could not establish secure WebRTC link.' });
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Connection Failed', description: error.response?.data?.message || 'Could not establish secure WebRTC link.' });
     } finally {
       setIsCalling(false);
     }

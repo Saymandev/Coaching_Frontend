@@ -2,6 +2,9 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
+import { IncomingCallModal } from '@/modules/chat/components/incoming-call-modal';
+import { AudioCallWidget } from '@/modules/chat/components/audio-call-widget';
+import api from '@/lib/api-client';
 
 interface SocketContextType {
   socket: Socket | null;
@@ -48,6 +51,78 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <SocketContext.Provider value={{ socket, isConnected }}>
       {children}
+      <GlobalCallListener />
     </SocketContext.Provider>
   );
 };
+
+function GlobalCallListener() {
+  const { socket } = useSocket();
+  const [incomingCall, setIncomingCall] = useState<{ roomId: string, caller: any } | null>(null);
+  const [activeCallData, setActiveCallData] = useState<{ token: string, url: string, roomName: string } | null>(null);
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleIncomingCall = (data: { roomId: string, caller: any }) => {
+      setIncomingCall(data);
+    };
+
+    const handleCallResponse = async (data: { responderId: string, accepted: boolean }) => {
+      // This is mostly for the caller to know if the receiver rejected, but LiveKit handles the actual connection.
+      if (!data.accepted) {
+        // Maybe show a toast
+        console.log('Call was rejected by', data.responderId);
+      }
+    };
+
+    socket.on('incoming-call', handleIncomingCall);
+    socket.on('call-response', handleCallResponse);
+
+    return () => {
+      socket.off('incoming-call', handleIncomingCall);
+      socket.off('call-response', handleCallResponse);
+    };
+  }, [socket]);
+
+  const acceptCall = async () => {
+    if (!incomingCall) return;
+    try {
+      const { data } = await api.get(`/chat/call/token?room=${incomingCall.roomId}`);
+      setActiveCallData({ 
+        token: data.token, 
+        url: data.url, 
+        roomName: incomingCall.caller.fullName 
+      });
+      socket?.emit('call-respond', { callerId: incomingCall.caller._id, accepted: true });
+    } catch (e) {
+      console.error('Failed to join call');
+    } finally {
+      setIncomingCall(null);
+    }
+  };
+
+  const rejectCall = () => {
+    if (!incomingCall) return;
+    socket?.emit('call-respond', { callerId: incomingCall.caller._id, accepted: false });
+    setIncomingCall(null);
+  };
+
+  return (
+    <>
+      <IncomingCallModal 
+        caller={incomingCall?.caller || null} 
+        onAccept={acceptCall} 
+        onReject={rejectCall} 
+      />
+      {activeCallData && (
+        <AudioCallWidget 
+          token={activeCallData.token} 
+          wsUrl={activeCallData.url} 
+          roomName={activeCallData.roomName}
+          onDisconnect={() => setActiveCallData(null)} 
+        />
+      )}
+    </>
+  );
+}
