@@ -21,7 +21,9 @@ import {
   Pause,
   ChevronLeft,
   Phone,
-  Square
+  Square,
+  PhoneMissed,
+  PhoneCall
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import api from '@/lib/api-client';
@@ -556,6 +558,28 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                           className="h-10 brightness-90 contrast-125 filter invert scale-90 SCHOOL-left"
                        />
                     </div>
+                 ) : msg.type === 'call' || msg.type === 'missed_call' ? (
+                    <div className="flex items-center gap-3 py-2 min-w-[200px]">
+                      <div className={cn(
+                        "h-10 w-10 rounded-full flex items-center justify-center shrink-0 border",
+                        msg.type === 'missed_call' 
+                          ? "bg-red-500/10 border-red-500/30 text-red-500"
+                          : isMe 
+                            ? "bg-black/10 border-black/20 text-black" 
+                            : "bg-brand-500/10 border-brand-500/30 text-brand-500"
+                      )}>
+                        {msg.type === 'missed_call' ? <PhoneMissed className="h-4 w-4" /> : <PhoneCall className="h-4 w-4" />}
+                      </div>
+                      <div className="flex-1">
+                        <p className={cn(
+                          "text-xs font-black uppercase tracking-widest",
+                          msg.type === 'missed_call' && !isMe ? "text-red-500" : ""
+                        )}>
+                          {msg.content}
+                        </p>
+                        <span className="text-[9px] font-bold opacity-60 uppercase">{msg.type === 'missed_call' ? 'Call Ended' : 'Link Established'}</span>
+                      </div>
+                    </div>
                  ) : (
                     <div 
                       className="flex items-center gap-3 p-3 bg-background/40 rounded-xl border border-border/50 hover:border-brand-500/30 transition-all cursor-pointer group/file"
@@ -813,7 +837,12 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
           token={callData.token} 
           wsUrl={callData.url} 
           roomName={conversation.name}
-          onDisconnect={() => setCallData(null)} 
+          onDisconnect={(wasAnswered) => {
+            setCallData(null);
+            if (!wasAnswered && socket) {
+              socket.emit('call-cancel', { roomId: conversation.id });
+            }
+          }} 
         />
       )}
     </div>

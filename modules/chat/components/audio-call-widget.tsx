@@ -22,8 +22,9 @@ export function AudioCallWidget({
   token: string, 
   wsUrl: string, 
   roomName: string, 
-  onDisconnect: () => void 
+  onDisconnect: (wasAnswered: boolean) => void 
 }) {
+  const maxParticipantsRef = React.useRef(0);
   if (!token || !wsUrl) return null;
 
   return (
@@ -31,21 +32,27 @@ export function AudioCallWidget({
       token={token}
       serverUrl={wsUrl}
       connect={true}
-      onDisconnected={onDisconnect}
+      onDisconnected={() => onDisconnect(maxParticipantsRef.current > 1)}
       className="fixed bottom-6 right-6 w-80 bg-background/90 backdrop-blur-3xl border border-border/50 shadow-2xl rounded-[2.5rem] overflow-hidden z-[100] animate-in slide-in-from-bottom-10 fade-in duration-500"
     >
       {/* Invisible component that plays all incoming audio tracks */}
       <RoomAudioRenderer />
       
       {/* Custom UI for the call */}
-      <ActiveCallUI roomName={roomName} />
+      <ActiveCallUI roomName={roomName} maxParticipantsRef={maxParticipantsRef} />
     </LiveKitRoom>
   );
 }
 
-function ActiveCallUI({ roomName }: { roomName: string }) {
+function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxParticipantsRef: React.MutableRefObject<number> }) {
   const participants = useParticipants();
   const { isMicrophoneEnabled } = useLocalParticipant();
+
+  React.useEffect(() => {
+    if (participants.length > maxParticipantsRef.current) {
+      maxParticipantsRef.current = participants.length;
+    }
+  }, [participants.length, maxParticipantsRef]);
   
   return (
     <div className="p-5 flex flex-col gap-4 relative">

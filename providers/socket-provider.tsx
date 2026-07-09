@@ -85,14 +85,23 @@ function GlobalCallListener() {
       playNotificationSound();
     };
 
+    const handleCallCancelled = (data: { roomId: string }) => {
+      setIncomingCall((prev) => {
+        if (prev?.roomId === data.roomId) return null;
+        return prev;
+      });
+    };
+
     socket.on('incoming-call', handleIncomingCall);
     socket.on('call-response', handleCallResponse);
     socket.on('directMessage', handleDirectMessage);
+    socket.on('call-cancelled', handleCallCancelled);
 
     return () => {
       socket.off('incoming-call', handleIncomingCall);
       socket.off('call-response', handleCallResponse);
       socket.off('directMessage', handleDirectMessage);
+      socket.off('call-cancelled', handleCallCancelled);
     };
   }, [socket, queryClient]);
 
@@ -131,7 +140,11 @@ function GlobalCallListener() {
           token={activeCallData.token} 
           wsUrl={activeCallData.url} 
           roomName={activeCallData.roomName}
-          onDisconnect={() => setActiveCallData(null)} 
+          onDisconnect={(wasAnswered) => {
+            setActiveCallData(null);
+            // Receiver disconnecting. We don't need to send call-cancel since the caller handles it if missed, 
+            // and if answered, we're just leaving the room.
+          }} 
         />
       )}
     </>
