@@ -8,9 +8,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Result } from '@/types/result';
 import { ResultService } from '@/services/result-service';
 import { MathRenderer } from '@/components/ui/math-renderer';
-import { 
-  Plus, 
-  Search, 
+import {
+  Plus,
+  Search,
   ChevronRight,
   ShieldCheck,
   Award,
@@ -31,12 +31,12 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogDescription 
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -88,9 +88,13 @@ export default function ResultsPage() {
     documentTitle: `Question_Papers_Exam_${selectedExamId}`,
   });
 
-  const { courses } = useCourses();
-  const { batches } = useBatches();
-  const { exams, isLoading: isExamsLoading } = useExams();
+  const { courses } = useCourses({ limit: 1000 });
+  const { batches } = useBatches({ limit: 1000 });
+  const { exams, isLoading: isExamsLoading } = useExams({ 
+    limit: 1000,
+    course: selectedCourseId || undefined,
+    batch: selectedBatchId || undefined
+  });
 
   const selectedExam = exams?.find((e: any) => e._id === selectedExamId);
 
@@ -119,14 +123,14 @@ export default function ResultsPage() {
     if (!selectedExamId) return;
     setIsPrintingNoticeBoard(true);
     try {
-      const allResultsReq = await ResultService.getAllResults({ 
-        examId: selectedExamId, 
-        batchId: selectedBatchId || undefined, 
-        courseId: selectedCourseId || undefined, 
-        limit: 10000 
+      const allResultsReq = await ResultService.getAllResults({
+        examId: selectedExamId,
+        batchId: selectedBatchId || undefined,
+        courseId: selectedCourseId || undefined,
+        limit: 10000
       });
       const allResults = allResultsReq.data || [];
-      
+
       if (!allResults || allResults.length === 0) {
         toast({
           title: "No Results Found",
@@ -166,11 +170,11 @@ export default function ResultsPage() {
           if (b) filteredBatchName = b.name;
         }
 
-        const examBatch = filteredBatchName || 
-                          selectedExam?.batch?.name ||
-                          ((sortedResults[0]?.student as any)?.batch && typeof (sortedResults[0].student as any).batch === 'object' ? (sortedResults[0].student as any).batch.name : null) ||
-                          (sortedResults[0]?.student as any)?.batch ||
-                          "General Batch";
+        const examBatch = filteredBatchName ||
+          selectedExam?.batch?.name ||
+          ((sortedResults[0]?.student as any)?.batch && typeof (sortedResults[0].student as any).batch === 'object' ? (sortedResults[0].student as any).batch.name : null) ||
+          (sortedResults[0]?.student as any)?.batch ||
+          "General Batch";
 
         let currentRank = 1;
         let previousScore: number | null = null;
@@ -179,7 +183,7 @@ export default function ResultsPage() {
         const rowsHtml = sortedResults.map((res: any, index: number) => {
           const score = res.totalMarksObtained ?? 0;
           const correct = res.totalCorrect ?? 0;
-          
+
           // Tie-handling logic for DENSE ranking (Primary: Score, Secondary: Total Correct)
           if (previousScore !== null) {
             if (score < previousScore || (score === previousScore && correct < previousCorrect!)) {
@@ -188,7 +192,7 @@ export default function ResultsPage() {
           }
           previousScore = score;
           previousCorrect = correct;
-          
+
           const rank = currentRank;
           const serial = index + 1;
           const name = res.student?.user?.fullName || "N/A";
@@ -408,7 +412,10 @@ export default function ResultsPage() {
       label: 'Examination',
       type: 'select',
       icon: FileText,
-      options: exams?.map((e: any) => ({ label: e.title, value: e._id })) || []
+      options: exams?.filter((e: any) => 
+        (!selectedCourseId || (e.course?._id || e.course) === selectedCourseId) &&
+        (!selectedBatchId || (e.batch?._id || e.batch) === selectedBatchId)
+      ).map((e: any) => ({ label: e.title, value: e._id })) || []
     }
   ];
 
@@ -479,7 +486,7 @@ export default function ResultsPage() {
     try {
       await gradeResult.mutateAsync({ id: selectedResult._id, data });
       setIsDetailOpen(false);
-    } catch (error) {}
+    } catch (error) { }
   };
 
   return (
@@ -487,8 +494,8 @@ export default function ResultsPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
-             <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Results</span>
+            <ShieldCheck className="h-4 w-4" />
+            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Results</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Results
@@ -511,9 +518,9 @@ export default function ResultsPage() {
               )}
               Board Publication Print
             </Button>
-            
+
             {(!selectedExam?.batch || (selectedExam.batch as any).isStudentSmsEnabled !== false || (selectedExam.batch as any).isGuardianSmsEnabled !== false) && (
-              <Button 
+              <Button
                 onClick={() => {
                   if (window.confirm('Are you sure you want to broadcast SMS to all students in this selected batch/exam? This will send their scores and ranks.')) {
                     publishMutation.mutate();
@@ -530,9 +537,9 @@ export default function ResultsPage() {
                 {publishMutation.isPending ? 'Broadcasting...' : 'Publish & Send SMS'}
               </Button>
             )}
-            
+
             {selectedIds.length > 0 && (
-              <Button 
+              <Button
                 onClick={handleBulkDelete}
                 disabled={bulkDeleteResults.isPending}
                 className="h-12 px-6 rounded-2xl bg-red-500/10 text-red-500 border border-red-500/20 hover:bg-red-500 hover:text-black font-black uppercase text-[10px] tracking-widest flex items-center gap-2 transition-all"
@@ -545,7 +552,7 @@ export default function ResultsPage() {
         )}
       </div>
 
-      <MatrixFilter 
+      <MatrixFilter
         fields={resultFilterFields}
         onFilterChange={handleFilterChange}
         initialFilters={{
@@ -559,82 +566,82 @@ export default function ResultsPage() {
 
       {results.length === 0 && !isResultsLoading ? (
         <div className="h-96 flex flex-col items-center justify-center border border-dashed border-border/50 rounded-[3rem] bg-muted/30 gap-6 text-center px-8">
-           <div className="h-20 w-20 rounded-full bg-brand-500/5 flex items-center justify-center border border-brand-500/10">
-              <BarChart3 className="h-8 w-8 text-brand-500/40" />
-           </div>
-           <div className="space-y-2">
-              <h3 className="text-xl font-black uppercase italic tracking-tight">No Results Yet</h3>
-              <p className="max-w-md text-xs font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-widest">
-                Select a course, batch, or exam to view student results.
-              </p>
-           </div>
+          <div className="h-20 w-20 rounded-full bg-brand-500/5 flex items-center justify-center border border-brand-500/10">
+            <BarChart3 className="h-8 w-8 text-brand-500/40" />
+          </div>
+          <div className="space-y-2">
+            <h3 className="text-xl font-black uppercase italic tracking-tight">No Results Yet</h3>
+            <p className="max-w-md text-xs font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-widest">
+              Select a course, batch, or exam to view student results.
+            </p>
+          </div>
         </div>
       ) : (
         <div className="space-y-8 animate-in slide-in-from-right-8 duration-500">
-           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-8 rounded-[2.5rem] bg-brand-500 text-black shadow-2xl shadow-brand-500/20 flex flex-col justify-between h-48 group overflow-hidden relative">
-                 <div className="absolute top-0 right-0 p-12 bg-muted rounded-full -m-12 group-hover:scale-110 transition-transform" />
-                 <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-60">Average Score</span>
-                 <div className="flex items-end gap-2">
-                    <span className="text-6xl font-black tracking-tighter italic leading-none">
-                      {results.length > 0 ? (results.reduce((acc: number, r: any) => acc + r.totalMarksObtained, 0) / results.length).toFixed(1) : '0.0'}
-                    </span>
-                    <span className="text-xl font-black uppercase opacity-40 mb-1">Pts</span>
-                 </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-8 rounded-[2.5rem] bg-brand-500 text-black shadow-2xl shadow-brand-500/20 flex flex-col justify-between h-48 group overflow-hidden relative">
+              <div className="absolute top-0 right-0 p-12 bg-muted rounded-full -m-12 group-hover:scale-110 transition-transform" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-60">Average Score</span>
+              <div className="flex items-end gap-2">
+                <span className="text-6xl font-black tracking-tighter italic leading-none">
+                  {results.length > 0 ? (results.reduce((acc: number, r: any) => acc + r.totalMarksObtained, 0) / results.length).toFixed(1) : '0.0'}
+                </span>
+                <span className="text-xl font-black uppercase opacity-40 mb-1">Pts</span>
               </div>
+            </div>
 
-              <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 flex flex-col justify-between h-48">
-                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Highest Score</span>
-                 <div className="flex items-end gap-2">
-                    <span className="text-6xl font-black tracking-tighter italic leading-none text-brand-500">
-                      {results.length > 0 ? Math.max(...results.map((r: any) => r.totalMarksObtained)) : '0'}
-                    </span>
-                    <span className="text-xl font-black uppercase text-muted-foreground/40 mb-1">Pts</span>
-                 </div>
+            <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 flex flex-col justify-between h-48">
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Highest Score</span>
+              <div className="flex items-end gap-2">
+                <span className="text-6xl font-black tracking-tighter italic leading-none text-brand-500">
+                  {results.length > 0 ? Math.max(...results.map((r: any) => r.totalMarksObtained)) : '0'}
+                </span>
+                <span className="text-xl font-black uppercase text-muted-foreground/40 mb-1">Pts</span>
               </div>
+            </div>
 
-              <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 flex flex-col justify-between h-48">
-                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Pass Rate</span>
-                 <div className="flex items-end gap-2">
-                    <span className="text-6xl font-black tracking-tighter italic leading-none text-foreground">
-                      {results.length > 0 ? ((results.filter((r: any) => r.isPassed).length / results.length) * 100).toFixed(0) : '0'}%
-                    </span>
-                    <span className="text-xs font-black uppercase text-muted-foreground/40 mb-1 ml-2">Passed</span>
-                 </div>
+            <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 flex flex-col justify-between h-48">
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Pass Rate</span>
+              <div className="flex items-end gap-2">
+                <span className="text-6xl font-black tracking-tighter italic leading-none text-foreground">
+                  {results.length > 0 ? ((results.filter((r: any) => r.isPassed).length / results.length) * 100).toFixed(0) : '0'}%
+                </span>
+                <span className="text-xs font-black uppercase text-muted-foreground/40 mb-1 ml-2">Passed</span>
               </div>
-           </div>
+            </div>
+          </div>
 
-           <div className="space-y-4">
-              <div className="flex items-center justify-between px-4">
-                 <h3 className="text-xs font-black uppercase tracking-[0.3em] text-brand-500">Students Participated</h3>
-                 <span className="text-[10px] font-bold text-muted-foreground uppercase">{results.length} Students</span>
-              </div>
-              <ResultTable 
-                results={results} 
-                isLoading={isResultsLoading} 
-                onViewDetails={handleViewDetails} 
-                onDelete={handleDeleteResult}
-                onSendSms={(id) => sendIndividualSms.mutate(id)}
-                selectedIds={selectedIds}
-                onSelect={handleSelectResult}
-                onSelectAll={handleSelectAllResults}
-              />
-              
-              <MatrixPagination 
-                page={pagination?.page || 1}
-                totalPages={pagination?.totalPages || 1}
-                total={pagination?.total || 0}
-                onPageChange={setPage}
-                label="Results"
-              />
-           </div>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between px-4">
+              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-brand-500">Students Participated</h3>
+              <span className="text-[10px] font-bold text-muted-foreground uppercase">{results.length} Students</span>
+            </div>
+            <ResultTable
+              results={results}
+              isLoading={isResultsLoading}
+              onViewDetails={handleViewDetails}
+              onDelete={handleDeleteResult}
+              onSendSms={(id) => sendIndividualSms.mutate(id)}
+              selectedIds={selectedIds}
+              onSelect={handleSelectResult}
+              onSelectAll={handleSelectAllResults}
+            />
+
+            <MatrixPagination
+              page={pagination?.page || 1}
+              totalPages={pagination?.totalPages || 1}
+              total={pagination?.total || 0}
+              onPageChange={setPage}
+              label="Results"
+            />
+          </div>
         </div>
       )}
 
       <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
         <DialogContent className="max-w-4xl bg-background border-border rounded-[2.5rem] p-8 overflow-hidden h-[85vh] flex flex-col">
           <div className="absolute top-0 right-0 p-24 -m-12 bg-brand-500/5 rounded-full blur-[100px] pointer-events-none" />
-          
+
           <DialogHeader className="relative z-10 mb-8 pb-8 border-b border-border/50">
             <div className="flex justify-between items-start">
               <div>
@@ -643,21 +650,21 @@ export default function ResultsPage() {
                   <span className="text-[9px] font-black uppercase tracking-[0.4em]">Student Result</span>
                 </div>
                 <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter leading-none">
-                  {selectedResult?.student?.user?.fullName} <br/> <span className="text-brand-500 not-italic">Result</span>
+                  {selectedResult?.student?.user?.fullName} <br /> <span className="text-brand-500 not-italic">Result</span>
                 </DialogTitle>
                 <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-2">
                   Reviewing results for {selectedResult?.exam?.title}
                 </DialogDescription>
               </div>
               <div className="flex flex-col items-end gap-2 px-6 py-4 rounded-3xl bg-muted/50 border border-border/50">
-                 <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Total Score</span>
-                 <span className="text-4xl font-black italic text-brand-500 leading-none">{selectedResult?.totalMarksObtained} <span className="text-xs opacity-40 uppercase not-italic">Pts</span></span>
+                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Total Score</span>
+                <span className="text-4xl font-black italic text-brand-500 leading-none">{selectedResult?.totalMarksObtained} <span className="text-xs opacity-40 uppercase not-italic">Pts</span></span>
               </div>
             </div>
           </DialogHeader>
 
-           <div className="flex-1 overflow-y-auto pr-4 no-scrollbar min-h-0">
-             <div className="relative z-10 space-y-6">
+          <div className="flex-1 overflow-y-auto pr-4 no-scrollbar min-h-0">
+            <div className="relative z-10 space-y-6">
               {isLoadingDetail ? (
                 <div className="flex flex-col items-center justify-center py-20 gap-4">
                   <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
@@ -668,103 +675,101 @@ export default function ResultsPage() {
                 const examQuestions = (fullResult || selectedResult)?.exam?.questions || [];
                 const question = examQuestions.find((q: any) => q._id?.toString() === answer.questionId?.toString() || q._id === answer.questionId) || examQuestions[index];
                 return (
-                <div key={index} className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Question {(index+1).toString().padStart(2, '0')}</span>
-                    <Badge className={answer.isCorrect ? "bg-brand-500/10 text-brand-500 border-brand-500/10" : "bg-red-500/10 text-red-500 border-red-500/10"}>
-                       {answer.isCorrect ? 'CORRECT' : 'INCORRECT'}
-                    </Badge>
-                  </div>
-                  <div className="space-y-4">
-                    <div className="text-sm font-bold text-foreground/80 leading-relaxed">
-                        <MathRenderer content={question?.questionText || `Question #${index + 1}`} />
+                  <div key={index} className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Question {(index + 1).toString().padStart(2, '0')}</span>
+                      <Badge className={answer.isCorrect ? "bg-brand-500/10 text-brand-500 border-brand-500/10" : "bg-red-500/10 text-red-500 border-red-500/10"}>
+                        {answer.isCorrect ? 'CORRECT' : 'INCORRECT'}
+                      </Badge>
                     </div>
-                    {question?.questionImageUrl && (
-                        <div className="mt-2 rounded-xl overflow-hidden border border-border max-w-[200px] bg-background/50 p-2">
-                           <img src={question.questionImageUrl} alt="Question" className="w-full h-auto object-contain" />
-                        </div>
-                    )}
-                    {question?.options && question.options.length > 0 && (
-                      <div className="grid grid-cols-2 gap-2">
-                        {question.options.map((opt: string, oi: number) => {
-                          const optionLetter = String.fromCharCode(65 + oi);
-                          const isStudentChoice = answer.studentAnswer === opt || answer.studentAnswer === optionLetter;
-                          const isCorrectOption = question.correctAnswer === optionLetter;
-                          const isCorrectAndChosen = isStudentChoice && isCorrectOption;
-                          const isWrongChoice = isStudentChoice && !isCorrectOption;
-                          return (
-                            <div key={oi} className={`p-3 rounded-xl border text-xs font-bold flex items-center gap-2 ${
-                              isCorrectAndChosen ? 'border-brand-500 bg-brand-500/10 text-brand-400 ring-2 ring-brand-500/40' :
-                              isWrongChoice ? 'border-red-500/30 bg-red-500/5 text-red-400' : 
-                              isCorrectOption ? 'border-brand-500/30 bg-brand-500/5 text-brand-400' : 
-                              'border-border/50 bg-background text-muted-foreground'
-                            }`}>
-                              <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-black ${
-                                isCorrectAndChosen ? 'bg-brand-500 text-black' :
-                                isWrongChoice ? 'bg-red-500/20 text-red-500' :
-                                isCorrectOption ? 'bg-brand-500/20 text-brand-500' : 
-                                'bg-muted/50 text-white/30'
-                              }`}>{optionLetter}</span>
-                              <MathRenderer content={opt} />
-                              {isCorrectAndChosen && <CheckCircle2 className="h-4 w-4 ml-auto text-brand-500" />}
-                              {isCorrectOption && !isStudentChoice && <CheckCircle2 className="h-3 w-3 ml-auto text-brand-500/50" />}
-                              {isWrongChoice && <span className="ml-auto text-[9px] text-red-400 font-black">✗</span>}
-                            </div>
-                          );
-                        })}
+                    <div className="space-y-4">
+                      <div className="text-sm font-bold text-foreground/80 leading-relaxed">
+                        <MathRenderer content={question?.questionText || `Question #${index + 1}`} />
                       </div>
-                    )}
-                    <div className="grid grid-cols-2 gap-4">
-                       <div className="p-4 rounded-2xl bg-background border border-border/50">
+                      {question?.questionImageUrl && (
+                        <div className="mt-2 rounded-xl overflow-hidden border border-border max-w-[200px] bg-background/50 p-2">
+                          <img src={question.questionImageUrl} alt="Question" className="w-full h-auto object-contain" />
+                        </div>
+                      )}
+                      {question?.options && question.options.length > 0 && (
+                        <div className="grid grid-cols-2 gap-2">
+                          {question.options.map((opt: string, oi: number) => {
+                            const optionLetter = String.fromCharCode(65 + oi);
+                            const isStudentChoice = answer.studentAnswer === opt || answer.studentAnswer === optionLetter;
+                            const isCorrectOption = question.correctAnswer === optionLetter;
+                            const isCorrectAndChosen = isStudentChoice && isCorrectOption;
+                            const isWrongChoice = isStudentChoice && !isCorrectOption;
+                            return (
+                              <div key={oi} className={`p-3 rounded-xl border text-xs font-bold flex items-center gap-2 ${isCorrectAndChosen ? 'border-brand-500 bg-brand-500/10 text-brand-400 ring-2 ring-brand-500/40' :
+                                  isWrongChoice ? 'border-red-500/30 bg-red-500/5 text-red-400' :
+                                    isCorrectOption ? 'border-brand-500/30 bg-brand-500/5 text-brand-400' :
+                                      'border-border/50 bg-background text-muted-foreground'
+                                }`}>
+                                <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-black ${isCorrectAndChosen ? 'bg-brand-500 text-black' :
+                                    isWrongChoice ? 'bg-red-500/20 text-red-500' :
+                                      isCorrectOption ? 'bg-brand-500/20 text-brand-500' :
+                                        'bg-muted/50 text-white/30'
+                                  }`}>{optionLetter}</span>
+                                <MathRenderer content={opt} />
+                                {isCorrectAndChosen && <CheckCircle2 className="h-4 w-4 ml-auto text-brand-500" />}
+                                {isCorrectOption && !isStudentChoice && <CheckCircle2 className="h-3 w-3 ml-auto text-brand-500/50" />}
+                                {isWrongChoice && <span className="ml-auto text-[9px] text-red-400 font-black">✗</span>}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="p-4 rounded-2xl bg-background border border-border/50">
                           <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">STUDENT Response</span>
                           <span className="text-xs font-bold text-foreground line-clamp-4">{answer.studentAnswer || <span className="text-muted-foreground italic">No response</span>}</span>
-                       </div>
-                       <div className="p-4 rounded-2xl bg-background border border-border/50">
+                        </div>
+                        <div className="p-4 rounded-2xl bg-background border border-border/50">
                           <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Assigned Marks ({question?.marks || 0} max)</span>
-                          <Input 
+                          <Input
                             type="number"
                             value={editMarks[answer.questionId]?.marks || 0}
                             onChange={(e) => handleUpdateMark(answer.questionId, parseFloat(e.target.value))}
                             className="bg-brand-500/5 border-brand-500/20 text-brand-500 font-black h-10 rounded-xl"
                           />
-                       </div>
-                    </div>
-                    <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
+                        </div>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
                         <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Evaluator Feedback</span>
-                        <Textarea 
+                        <Textarea
                           placeholder="Write feedback here..."
                           value={editMarks[answer.questionId]?.feedback || ''}
                           onChange={(e) => handleUpdateFeedback(answer.questionId, e.target.value)}
                           className="bg-transparent border-border text-xs font-medium italic min-h-[80px]"
                         />
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
+                );
               })}
-             </div>
+            </div>
           </div>
 
           <div className="mt-6 pt-6 flex justify-end gap-4 relative z-10 border-t border-border/50">
-             <Button 
-               variant="ghost"
-               onClick={() => setIsDetailOpen(false)}
-               className="h-12 px-10 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] hover:bg-muted/50 text-muted-foreground/50"
-             >
-                Cancel
-             </Button>
-             <Button 
-               onClick={handleSubmitAssessment}
-               disabled={gradeResult.isPending}
-               className="h-12 px-10 rounded-2xl bg-brand-500 text-black text-[10px] font-black uppercase tracking-[0.3em] hover:bg-brand-400 transition-all shadow-xl"
-             >
-                {gradeResult.isPending ? (
-                  <div className="flex items-center gap-2">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Updating...
-                  </div>
-                ) : "Update Result"}
-             </Button>
+            <Button
+              variant="ghost"
+              onClick={() => setIsDetailOpen(false)}
+              className="h-12 px-10 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] hover:bg-muted/50 text-muted-foreground/50"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleSubmitAssessment}
+              disabled={gradeResult.isPending}
+              className="h-12 px-10 rounded-2xl bg-brand-500 text-black text-[10px] font-black uppercase tracking-[0.3em] hover:bg-brand-400 transition-all shadow-xl"
+            >
+              {gradeResult.isPending ? (
+                <div className="flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Updating...
+                </div>
+              ) : "Update Result"}
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
