@@ -405,7 +405,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] flex flex-col overflow-hidden border-border/50 bg-card shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
+      <DialogContent onInteractOutside={(e) => e.preventDefault()} className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] flex flex-col overflow-hidden border-border/50 bg-card shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
         <DialogHeader className="p-4 sm:p-8 pb-2 sm:pb-4 flex-shrink-0">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <ScanLine className="h-5 w-5" />
@@ -419,7 +419,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-8 pt-2 sm:pt-4 flex flex-col">
+        <div className="flex-1 overflow-hidden p-4 sm:p-8 pt-2 sm:pt-4 flex flex-col">
           {isCameraActive ? (
             <div className="relative rounded-3xl overflow-hidden bg-background aspect-[3/4] max-h-[60vh] w-full flex-shrink-0 flex flex-col items-center justify-center border-2 border-brand-500/50 mx-auto">
               <video 
@@ -541,7 +541,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               )}
             </div>
           ) : (
-            <div className="flex flex-col h-full space-y-4 sm:space-y-6">
+            <div className="flex flex-col h-full space-y-4 sm:space-y-6 overflow-hidden">
               {/* Review Header */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-brand-500/10 border border-brand-500/20">
                 <div>
@@ -597,7 +597,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
               </div>
 
               {/* Review Matrix */}
-              <div className="flex-1 min-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
+              <div className="flex-1 min-h-0 overflow-y-auto pr-2 custom-scrollbar">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4">
                   {scanResult.results.map((r: any) => (
                     <div key={r.questionNumber} className={`p-3 rounded-xl border flex items-center justify-between ${
