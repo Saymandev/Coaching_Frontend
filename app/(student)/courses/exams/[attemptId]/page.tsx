@@ -660,6 +660,42 @@ export default function ExamCockpitPage() {
                      </Button>
                   </div>
                </div>
+
+               {/* Mobile: Question Navigator */}
+               <div className="lg:hidden pt-8 border-t border-border/50 space-y-6 pb-8">
+                  <div className="flex items-center gap-3">
+                     <Zap className="h-4 w-4 text-red-500" />
+                     <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Question Navigator</h3>
+                  </div>
+
+                  <div className="grid grid-cols-5 xs:grid-cols-6 sm:grid-cols-8 gap-2">
+                     {attempt.exam.questions.map((q: any, idx: number) => (
+                       <div 
+                         key={q._id}
+                         onClick={() => setCurrentQuestionIndex(idx)}
+                         className={cn(
+                           "h-10 w-full rounded-xl border flex items-center justify-center cursor-pointer transition-all relative overflow-hidden",
+                           currentQuestionIndex === idx ? "border-red-500 shadow-[0_0_15px_rgba(220,38,38,0.2)]" : "border-border/50",
+                           answers[q._id] ? "bg-red-500/10" : "bg-muted/50",
+                           flaggedQuestions.includes(q._id) && "border-orange-500/50 bg-orange-500/10"
+                         )}
+                       >
+                          <span className={cn(
+                             "text-[9px] font-black uppercase tracking-widest",
+                             currentQuestionIndex === idx ? "text-red-500" : (answers[q._id] ? "text-muted-foreground" : "text-white/20")
+                          )}>
+                             {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          {answers[q._id] && !flaggedQuestions.includes(q._id) && (
+                             <div className="absolute top-1 right-1 h-1.5 w-1.5 bg-red-500 rounded-full" />
+                          )}
+                          {flaggedQuestions.includes(q._id) && (
+                             <div className="absolute top-1 right-1 h-1.5 w-1.5 bg-orange-500 rounded-full" />
+                          )}
+                       </div>
+                     ))}
+                  </div>
+               </div>
             </div>
          </div>
 
