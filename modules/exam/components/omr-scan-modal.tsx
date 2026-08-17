@@ -146,13 +146,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
       setScanResult(result);
       
-      // Auto-select student by OMR Roll or Registration Number
+      // Auto-select student by OMR Roll
       if (result.detectedRegNumber && students.length > 0) {
-        const matchedStudent = students.find((s: any) => 
-          s.omrRoll === result.detectedRegNumber ||
-          s.sscRegistration === result.detectedRegNumber || 
-          s.hscRegistration === result.detectedRegNumber
-        );
+        const matchedStudent = students.find((s: any) => s.omrRoll === result.detectedRegNumber);
         if (matchedStudent) {
           setSelectedStudent(matchedStudent._id);
           toast({
@@ -556,7 +552,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                     onChange={(e) => {
                       const val = e.target.value;
                       if (val.length >= 3) {
-                        const found = students.find(s => s.regNo === val || s.omrRoll === val || s.sscRegistration === val);
+                        const found = students.find(s => s.omrRoll === val);
                         if (found) setSelectedStudent(found._id);
                       }
                     }}
@@ -566,7 +562,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                       <SelectValue placeholder="Select Student..." />
                     </SelectTrigger>
                     <SelectContent className="bg-background border-border max-h-60 overflow-y-auto custom-scrollbar">
-                      {scanResult?.detectedRegNumber && !students.some((s: any) => s.omrRoll === scanResult.detectedRegNumber || s.sscRegistration === scanResult.detectedRegNumber || s.hscRegistration === scanResult.detectedRegNumber) && (
+                      {scanResult?.detectedRegNumber && !students.some((s: any) => s.omrRoll === scanResult.detectedRegNumber) && (
                         <div className="p-2 text-xs font-bold text-amber-500 bg-amber-500/10 mb-2 border-b border-amber-500/20 rounded-t-md">
                           Scanned Roll: {scanResult.detectedRegNumber} (Not Found)
                         </div>
