@@ -100,7 +100,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[600px] bg-background border-border p-0 overflow-hidden rounded-[2rem]">
+      <DialogContent onInteractOutside={(e) => e.preventDefault()} className="sm:max-w-[600px] bg-background border-border p-0 overflow-hidden rounded-[2rem]">
         <div className="absolute top-0 right-0 p-40 -m-20 bg-brand-500/[0.03] blur-[100px] rounded-full pointer-events-none" />
         
         <div className="p-8 pb-6">

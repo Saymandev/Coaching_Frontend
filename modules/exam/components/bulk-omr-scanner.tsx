@@ -229,7 +229,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[850px] max-h-[90vh] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
+      <DialogContent onInteractOutside={(e) => e.preventDefault()} className="sm:max-w-[850px] max-h-[90vh] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <ScanLine className="h-5 w-5" />
