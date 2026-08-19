@@ -401,7 +401,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent onInteractOutside={(e) => e.preventDefault()} className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] flex flex-col overflow-hidden border-border/50 bg-card shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
+      <DialogContent onInteractOutside={(e) => e.preventDefault()} onPointerDownOutside={(e) => e.preventDefault()} onEscapeKeyDown={(e) => e.preventDefault()} className="max-w-[95vw] sm:max-w-[700px] max-h-[90vh] sm:max-h-[95vh] flex flex-col overflow-hidden border-border/50 bg-card shadow-2xl p-0 gap-0 rounded-2xl sm:rounded-[2rem]">
         <DialogHeader className="p-4 sm:p-8 pb-2 sm:pb-4 flex-shrink-0">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <ScanLine className="h-5 w-5" />
