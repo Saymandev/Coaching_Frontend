@@ -652,9 +652,6 @@ export default function ResultsPage() {
                 <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter leading-none">
                   {selectedResult?.student?.user?.fullName} <br /> <span className="text-brand-500 not-italic">Result</span>
                 </DialogTitle>
-                <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-2">
-                  Reviewing results for {selectedResult?.exam?.title}
-                </DialogDescription>
               </div>
               <div className="flex flex-col items-end gap-2 px-6 py-4 rounded-3xl bg-muted/50 border border-border/50">
                 <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Total Score</span>
@@ -675,15 +672,15 @@ export default function ResultsPage() {
                 const examQuestions = (fullResult || selectedResult)?.exam?.questions || [];
                 const question = examQuestions.find((q: any) => q._id?.toString() === answer.questionId?.toString() || q._id === answer.questionId) || examQuestions[index];
                 return (
-                  <div key={index} className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-4">
+                  <div key={index} className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-3">
                     <div className="flex justify-between items-center">
                       <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Question {(index + 1).toString().padStart(2, '0')}</span>
                       <Badge className={answer.isCorrect ? "bg-brand-500/10 text-brand-500 border-brand-500/10" : "bg-red-500/10 text-red-500 border-red-500/10"}>
                         {answer.isCorrect ? 'CORRECT' : 'INCORRECT'}
                       </Badge>
                     </div>
-                    <div className="space-y-4">
-                      <div className="text-sm font-bold text-foreground/80 leading-relaxed">
+                    <div className="space-y-3">
+                      <div className="text-xs font-bold text-foreground/80 leading-relaxed">
                         <MathRenderer content={question?.questionText || `Question #${index + 1}`} />
                       </div>
                       {question?.questionImageUrl && (
@@ -733,15 +730,6 @@ export default function ResultsPage() {
                             className="bg-brand-500/5 border-brand-500/20 text-brand-500 font-black h-10 rounded-xl"
                           />
                         </div>
-                      </div>
-                      <div className="p-4 rounded-2xl bg-muted/30 border border-border/50">
-                        <span className="text-[9px] font-black uppercase text-muted-foreground block mb-2">Evaluator Feedback</span>
-                        <Textarea
-                          placeholder="Write feedback here..."
-                          value={editMarks[answer.questionId]?.feedback || ''}
-                          onChange={(e) => handleUpdateFeedback(answer.questionId, e.target.value)}
-                          className="bg-transparent border-border text-xs font-medium italic min-h-[80px]"
-                        />
                       </div>
                     </div>
                   </div>

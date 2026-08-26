@@ -6,6 +6,7 @@ import { useDebounce } from '@/hooks/use-debounce';
 import { ResultService } from '@/services/result-service';
 import { StudentTable } from '@/modules/student/components/student-table';
 import { StudentForm } from '@/modules/student/components/student-form';
+import { BulkUploadStudentModal } from '@/modules/student/components/bulk-upload-student-modal';
 import { Student, StudentFormValues } from '@/types/student';
 import { 
   Plus, 
@@ -16,7 +17,8 @@ import {
   LayoutGrid,
   ShieldCheck,
   ChevronRight,
-  KeyRound
+  KeyRound,
+  UploadCloud
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import api from '@/lib/api-client';
@@ -48,6 +50,7 @@ import { MatrixPagination } from '@/components/shared/matrix-pagination';
 export default function StudentsPage() {
   const { user } = useSession('admin');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [courseId, setCourseId] = useState<string>('all');
@@ -399,16 +402,23 @@ export default function StudentsPage() {
             STUDENTS <ChevronRight className="h-3 w-3" /> List
           </div>
         </div>
-        
-        <Button 
-          onClick={() => {
-            setSelectedStudent(null);
-            setIsModalOpen(true);
-          }}
-          className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-brand-500/20 gap-3 md:gap-4 w-full md:w-auto"
-        >
-          <UserPlus className="h-4 w-4 md:h-5 md:w-5" /> ADD STUDENT
-        </Button>
+        <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+          <Button 
+            onClick={() => setIsBulkModalOpen(true)}
+            className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-muted text-foreground border border-border hover:bg-muted/80 text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto"
+          >
+            <UploadCloud className="h-4 w-4 md:h-5 md:w-5" /> BULK UPLOAD
+          </Button>
+          <Button 
+            onClick={() => {
+              setSelectedStudent(null);
+              setIsModalOpen(true);
+            }}
+            className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-brand-500/20 gap-3 md:gap-4 w-full sm:w-auto"
+          >
+            <UserPlus className="h-4 w-4 md:h-5 md:w-5" /> ADD STUDENT
+          </Button>
+        </div>
       </div>
 
       <MatrixFilter 
@@ -526,6 +536,15 @@ export default function StudentsPage() {
           userName={restrictionTarget.name}
         />
       )}
+
+      <BulkUploadStudentModal 
+        open={isBulkModalOpen} 
+        onOpenChange={setIsBulkModalOpen} 
+        onSuccess={() => {
+          setIsBulkModalOpen(false);
+          // Optional: refresh data manually if query invalidation is slow
+        }}
+      />
     </div>
   );
 }
