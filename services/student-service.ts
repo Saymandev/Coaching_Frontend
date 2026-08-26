@@ -23,6 +23,11 @@ export const StudentService = {
     return data;
   },
 
+  bulkCreate: async (students: any[]) => {
+    const { data } = await api.post('/student/bulk-upload', students);
+    return data;
+  },
+
   update: async (id: string, studentData: Partial<StudentFormValues>) => {
     const { data } = await api.patch(`/student/profile/${id}`, studentData);
     return data;

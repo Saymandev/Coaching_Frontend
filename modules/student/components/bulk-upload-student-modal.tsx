@@ -123,61 +123,47 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
 
       setUploadProgress({ current: 0, total: parsedData.length });
 
-      // Upload in concurrent chunks to vastly improve speed
-      const CHUNK_SIZE = 25;
-      
-      for (let i = 0; i < parsedData.length; i += CHUNK_SIZE) {
-        const chunk = parsedData.slice(i, i + CHUNK_SIZE);
-        
-        const promises = chunk.map(async (data) => {
-          try {
-            await StudentService.create(data as any);
-            return { status: 'fulfilled', data };
-          } catch (error: any) {
-            return { 
-              status: 'rejected', 
-              data, 
-              reason: error.response?.data?.message || error.message || "Failed to create" 
-            };
-          }
+      try {
+        const response = await StudentService.bulkCreate(parsedData);
+        setResults({
+          processed: response.processed,
+          skipped: response.skipped,
+          skippedDetails: response.skippedDetails
         });
-
-        const chunkResults = await Promise.all(promises);
-        
-        chunkResults.forEach(res => {
-          if (res.status === 'fulfilled') {
-            processed++;
-          } else {
-            skipped++;
-            skippedDetails.push({
-              name: res.data.fullName,
-              reason: res.reason
-            });
-          }
-        });
-
-        setUploadProgress({ current: Math.min(i + CHUNK_SIZE, parsedData.length), total: parsedData.length });
-      }
-
-      setResults({ processed, skipped, skippedDetails });
-
-      if (skipped > 0) {
+      } catch (error: any) {
         toast({
-          title: "⚠️ Bulk Upload Complete (With Skips)",
-          description: `Saved: ${processed}. Skipped: ${skipped}.`,
-          variant: processed === 0 ? "destructive" : "default",
+          title: "Upload Failed",
+          description: error.response?.data?.message || error.message || "Failed to process bulk upload.",
+          variant: "destructive"
         });
-      } else {
-        toast({
-          title: "✅ Bulk Upload Complete",
-          description: `All ${processed} students saved successfully.`,
-        });
+        return;
       }
 
-      if (processed > 0) {
-        queryClient.invalidateQueries({ queryKey: ['students'] });
-        onSuccess();
+      if (results || true) { // We set results above, so we know we have response
+        const processed = results?.processed || (await setResults && 0); // fallback check, though results will be set in next render
       }
+
+      setResults(prev => {
+        if (!prev) return prev;
+        if (prev.skipped > 0) {
+          toast({
+            title: "⚠️ Bulk Upload Complete (With Skips)",
+            description: `Saved: ${prev.processed}. Skipped: ${prev.skipped}.`,
+            variant: prev.processed === 0 ? "destructive" : "default",
+          });
+        } else {
+          toast({
+            title: "✅ Bulk Upload Complete",
+            description: `All ${prev.processed} students saved successfully.`,
+          });
+        }
+
+        if (prev.processed > 0) {
+          queryClient.invalidateQueries({ queryKey: ['students'] });
+          onSuccess();
+        }
+        return prev;
+      });
     } catch (error: any) {
       toast({
         title: "Upload Failed",
@@ -228,10 +214,10 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
                   <Loader2 className="w-12 h-12 text-brand-500 animate-spin mb-4" />
                   <h3 className="text-sm font-black uppercase tracking-widest mb-4">Processing Upload...</h3>
                   
-                  <Progress value={uploadProgress.total > 0 ? (uploadProgress.current / uploadProgress.total) * 100 : 0} className="w-full h-2 mb-2" />
+                  <Progress value={100} className="w-full h-2 mb-2 animate-pulse" />
                   
                   <p className="text-xs font-bold text-brand-500 mt-2 uppercase tracking-widest">
-                    {uploadProgress.current} / {uploadProgress.total} PROCESSED ({Math.round((uploadProgress.current / uploadProgress.total) * 100)}%)
+                    Sending {uploadProgress.total} records to server...
                   </p>
                   <p className="text-[10px] text-muted-foreground mt-4 uppercase font-black">Please do not close this window.</p>
                 </div>
