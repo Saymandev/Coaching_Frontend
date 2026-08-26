@@ -11,6 +11,8 @@ import { UploadCloud, FileSpreadsheet, Loader2, CheckCircle2, AlertCircle } from
 import { useToast } from '@/hooks/use-toast';
 import { StudentService } from '@/services/student-service';
 import { useQueryClient } from '@tanstack/react-query';
+import { Progress } from '@/components/ui/progress';
+import * as XLSX from 'xlsx';
 
 interface BulkUploadStudentModalProps {
   open: boolean;
@@ -20,28 +22,42 @@ interface BulkUploadStudentModalProps {
 
 export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUploadStudentModalProps) {
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState({ current: 0, total: 0 });
   const [results, setResults] = useState<{ processed: number; skipped: number; skippedDetails: any[] } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const parseCSV = (text: string) => {
-    const lines = text.split('\n');
+  const parseSpreadsheetData = (data: any[][]) => {
+    if (data.length < 2) return [];
+
+    const headers = (data[0] || []).map(h => String(h).toLowerCase().trim());
+    
+    // Auto-detect columns based on header strings
+    let nameIdx = headers.findIndex(h => h.includes('name') && !h.includes('unit'));
+    let rollIdx = headers.findIndex(h => h.includes('roll'));
+    let phoneIdx = headers.findIndex(h => h.includes('student p') || h === 'phone');
+    let guardianIdx = headers.findIndex(h => h.includes('gardian') || h.includes('guardian'));
+    
+    // Fallback if no exact headers found
+    if (nameIdx === -1) nameIdx = 0;
+    if (rollIdx === -1) rollIdx = 1;
+    if (phoneIdx === -1) phoneIdx = 2;
+    if (guardianIdx === -1) guardianIdx = 3;
+
     const parsedData = [];
-    
-    // Skip header if it exists. Assuming format: Name, Roll, Phone, Guardian Phone
-    const startIndex = lines[0].toLowerCase().includes('name') ? 1 : 0;
-    
-    for (let i = startIndex; i < lines.length; i++) {
-      const line = lines[i].trim();
-      if (!line) continue;
+    for (let i = 1; i < data.length; i++) {
+      const row = data[i];
+      if (!row || row.length === 0 || !row[nameIdx]) continue;
       
-      const parts = line.split(',').map(s => s.trim());
+      let name = row[nameIdx]?.toString().trim() || '';
+      let roll = row[rollIdx]?.toString().trim() || '';
+      let phone = row[phoneIdx]?.toString().trim() || '';
+      let guardianPhone = row[guardianIdx]?.toString().trim() || '';
       
-      const name = parts[0];
-      let roll = parts[1];
-      const phone = parts[2];
-      let guardianPhone = parts[3];
+      // Excel might drop leading zeros for phones
+      if (phone && !phone.startsWith('0') && phone.length > 8) phone = '0' + phone;
+      if (guardianPhone && !guardianPhone.startsWith('0') && guardianPhone.length > 8) guardianPhone = '0' + guardianPhone;
       
       if (name && roll) {
         // Pad roll to 4 digits if it is 3 digits
@@ -81,20 +97,35 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
     const skippedDetails = [];
 
     try {
-      const text = await file.text();
-      const parsedData = parseCSV(text);
+      let parsedData: any[] = [];
+
+      if (file.name.endsWith('.xlsx') || file.name.endsWith('.xls')) {
+        const buffer = await file.arrayBuffer();
+        const workbook = XLSX.read(buffer, { type: 'array' });
+        const sheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[sheetName];
+        const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+        parsedData = parseSpreadsheetData(jsonData as any[][]);
+      } else {
+        const text = await file.text();
+        const lines = text.split('\n').map(l => l.split(','));
+        parsedData = parseSpreadsheetData(lines);
+      }
 
       if (parsedData.length === 0) {
         toast({
           title: "Invalid File Format",
-          description: "Could not parse any valid results from the CSV. Ensure format is 'Name, Roll, Phone, GuardianPhone'.",
+          description: "Could not parse any valid results from the file. Ensure the headers contain 'Name, Roll, Phone'.",
           variant: "destructive"
         });
         return;
       }
 
+      setUploadProgress({ current: 0, total: parsedData.length });
+
       // Upload sequentially to avoid overloading
-      for (const data of parsedData) {
+      for (let index = 0; index < parsedData.length; index++) {
+        const data = parsedData[index];
         try {
           await StudentService.create(data as any);
           processed++;
@@ -105,6 +136,7 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
             reason: error.response?.data?.message || error.message || "Failed to create"
           });
         }
+        setUploadProgress({ current: index + 1, total: parsedData.length });
       }
 
       setResults({ processed, skipped, skippedDetails });
@@ -152,7 +184,7 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
             Bulk Student <span className="text-brand-500">Uplink</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
-            Upload a CSV file containing Student details (Name, Roll, Phone, GuardianPhone).
+            Upload an Excel (.xlsx) or CSV file containing Student details.
           </DialogDescription>
         </DialogHeader>
 
@@ -164,7 +196,7 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
             >
               <input 
                 type="file" 
-                accept=".csv" 
+                accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" 
                 className="hidden" 
                 ref={fileInputRef}
                 onChange={handleFileUpload}
@@ -172,16 +204,22 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
               />
               
               {isUploading ? (
-                <>
+                <div className="w-full flex flex-col items-center">
                   <Loader2 className="w-12 h-12 text-brand-500 animate-spin mb-4" />
-                  <h3 className="text-sm font-black uppercase tracking-widest">Processing Upload...</h3>
-                  <p className="text-[10px] text-muted-foreground mt-2 uppercase">Please do not close this window.</p>
-                </>
+                  <h3 className="text-sm font-black uppercase tracking-widest mb-4">Processing Upload...</h3>
+                  
+                  <Progress value={uploadProgress.total > 0 ? (uploadProgress.current / uploadProgress.total) * 100 : 0} className="w-full h-2 mb-2" />
+                  
+                  <p className="text-xs font-bold text-brand-500 mt-2 uppercase tracking-widest">
+                    {uploadProgress.current} / {uploadProgress.total} PROCESSED ({Math.round((uploadProgress.current / uploadProgress.total) * 100)}%)
+                  </p>
+                  <p className="text-[10px] text-muted-foreground mt-4 uppercase font-black">Please do not close this window.</p>
+                </div>
               ) : (
                 <>
                   <UploadCloud className="w-12 h-12 text-muted-foreground mb-4" />
-                  <h3 className="text-sm font-black uppercase tracking-widest">Select CSV File</h3>
-                  <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">Format: Name, Roll, Phone, GuardianPhone</p>
+                  <h3 className="text-sm font-black uppercase tracking-widest">Select Excel or CSV File</h3>
+                  <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">Auto-detects: Name, Roll, Phone, Guardian</p>
                 </>
               )}
             </div>
