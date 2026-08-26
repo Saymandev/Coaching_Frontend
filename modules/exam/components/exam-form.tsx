@@ -11,6 +11,15 @@ import { useCourses } from '@/hooks/api/use-courses';
 import { CourseBatchSelector } from '@/components/shared/course-batch-selector';
 import { MathRenderer } from '@/components/ui/math-renderer';
 
+// Helper to convert UTC Date to local datetime-local string
+const toLocalDatetimeString = (dateInput: string | Date | undefined) => {
+  if (!dateInput) return '';
+  const date = new Date(dateInput);
+  if (isNaN(date.getTime())) return '';
+  const offset = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() - offset).toISOString().slice(0, 16);
+};
+
 import { 
   Dialog, 
   DialogContent, 
@@ -192,8 +201,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         batches: initialData.batches?.map(b => b._id) || (initialData.batch ? [initialData.batch._id] : []),
         examVisibility: initialData.examVisibility || 'online_and_offline',
         durationMinutes: initialData.durationMinutes,
-        startTime: new Date(initialData.startTime).toISOString().slice(0, 16),
-        endTime: new Date(initialData.endTime).toISOString().slice(0, 16),
+        startTime: toLocalDatetimeString(initialData.startTime),
+        endTime: toLocalDatetimeString(initialData.endTime),
         status: initialData.status,
         negativeMarking: initialData.negativeMarking || false,
         negativeMarkPerQuestion: initialData.negativeMarkPerQuestion || 0,
@@ -286,7 +295,16 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                  }));
               }
               const totalMarks = data.questions.reduce((acc, q) => acc + q.marks, 0);
-              onSubmit({ ...data, totalMarks } as any);
+              
+              // Convert local datetime strings to full UTC ISO strings before sending to backend
+              const payload = {
+                ...data,
+                totalMarks,
+                startTime: data.startTime ? new Date(data.startTime).toISOString() : data.startTime,
+                endTime: data.endTime ? new Date(data.endTime).toISOString() : data.endTime,
+              };
+              
+              onSubmit(payload as any);
             })} className="space-y-8 pt-4">
               {/* Metadata Cluster */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 rounded-3xl border border-border/50 bg-muted/50">
