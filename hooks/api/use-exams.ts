@@ -10,7 +10,6 @@ export const useExams = (params?: any) => {
   const examsQuery = useQuery({
     queryKey: ['exams', params],
     queryFn: () => ExamService.getAll(params),
-    refetchInterval: 15000, // Auto-refresh every 15 seconds so exams unlock dynamically
   });
 
   const useAttemptQuery = (attemptId: string) => useQuery({
