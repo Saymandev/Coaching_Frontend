@@ -642,23 +642,7 @@ export default function ResultsPage() {
         <DialogContent className="max-w-4xl bg-background border-border rounded-[2.5rem] p-8 overflow-hidden h-[85vh] flex flex-col">
           <div className="absolute top-0 right-0 p-24 -m-12 bg-brand-500/5 rounded-full blur-[100px] pointer-events-none" />
 
-          <DialogHeader className="relative z-10 mb-8 pb-8 border-b border-border/50">
-            <div className="flex justify-between items-start">
-              <div>
-                <div className="flex items-center gap-2 text-brand-500 mb-2">
-                  <UserIcon className="h-4 w-4" />
-                  <span className="text-[9px] font-black uppercase tracking-[0.4em]">Student Result</span>
-                </div>
-                <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter leading-none">
-                  {selectedResult?.student?.user?.fullName} <br /> <span className="text-brand-500 not-italic">Result</span>
-                </DialogTitle>
-              </div>
-              <div className="flex flex-col items-end gap-2 px-6 py-4 rounded-3xl bg-muted/50 border border-border/50">
-                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Total Score</span>
-                <span className="text-4xl font-black italic text-brand-500 leading-none">{selectedResult?.totalMarksObtained} <span className="text-xs opacity-40 uppercase not-italic">Pts</span></span>
-              </div>
-            </div>
-          </DialogHeader>
+          <DialogTitle className="sr-only">Student Result</DialogTitle>
 
           <div className="flex-1 overflow-y-auto pr-4 no-scrollbar min-h-0">
             <div className="relative z-10 space-y-6">
