@@ -123,20 +123,40 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
 
       setUploadProgress({ current: 0, total: parsedData.length });
 
-      // Upload sequentially to avoid overloading
-      for (let index = 0; index < parsedData.length; index++) {
-        const data = parsedData[index];
-        try {
-          await StudentService.create(data as any);
-          processed++;
-        } catch (error: any) {
-          skipped++;
-          skippedDetails.push({
-            name: data.fullName,
-            reason: error.response?.data?.message || error.message || "Failed to create"
-          });
-        }
-        setUploadProgress({ current: index + 1, total: parsedData.length });
+      // Upload in concurrent chunks to vastly improve speed
+      const CHUNK_SIZE = 25;
+      
+      for (let i = 0; i < parsedData.length; i += CHUNK_SIZE) {
+        const chunk = parsedData.slice(i, i + CHUNK_SIZE);
+        
+        const promises = chunk.map(async (data) => {
+          try {
+            await StudentService.create(data as any);
+            return { status: 'fulfilled', data };
+          } catch (error: any) {
+            return { 
+              status: 'rejected', 
+              data, 
+              reason: error.response?.data?.message || error.message || "Failed to create" 
+            };
+          }
+        });
+
+        const chunkResults = await Promise.all(promises);
+        
+        chunkResults.forEach(res => {
+          if (res.status === 'fulfilled') {
+            processed++;
+          } else {
+            skipped++;
+            skippedDetails.push({
+              name: res.data.fullName,
+              reason: res.reason
+            });
+          }
+        });
+
+        setUploadProgress({ current: Math.min(i + CHUNK_SIZE, parsedData.length), total: parsedData.length });
       }
 
       setResults({ processed, skipped, skippedDetails });
