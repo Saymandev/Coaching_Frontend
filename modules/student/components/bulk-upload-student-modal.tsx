@@ -77,8 +77,7 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
           guardianPhone: guardianPhone,
           password: '123456',
           type: 'school', // default type
-          createGuardianProfile: false,
-          guardian: 'none'
+          createGuardianProfile: false
         });
       }
     }
