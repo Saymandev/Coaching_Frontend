@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
 import api from '@/lib/api-client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function RoutinePage() {
   const { exams, isLoading: isExamsLoading } = useExams({ limit: 50 });
@@ -23,8 +23,19 @@ export default function RoutinePage() {
 
   const isLoading = isExamsLoading;
 
-  // Filter only scheduled or ongoing exams
-  const upcomingExams = exams?.filter((e: any) => e.status === 'scheduled' || e.status === 'ongoing') || [];
+  // Client-side clock to trigger auto-unlocks with 0 server load
+  const [currentTime, setCurrentTime] = useState(new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 10000); // 10s
+    return () => clearInterval(timer);
+  }, []);
+
+  // Filter only scheduled or ongoing exams, dynamically evaluated against current time
+  const upcomingExams = exams?.filter((e: any) => 
+    e.status === 'scheduled' || 
+    e.status === 'ongoing' || 
+    (new Date(e.startTime) > currentTime)
+  ) || [];
 
   const handleDownloadAdmitCard = async (examId: string, examTitle: string) => {
     try {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useExams } from '@/hooks/api/use-exams';
 import { useResults } from '@/hooks/api/use-results';
 import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
@@ -40,11 +40,29 @@ export default function StudentExamsPage() {
   const { enrollments } = useLearnerNexus();
   const router = useRouter();
  
+  // Client-side clock to trigger auto-unlocks with 0 server load
+  const [currentTime, setCurrentTime] = useState(new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 10000); // 10s
+    return () => clearInterval(timer);
+  }, []);
+
   const isLoading = isExamsLoading || isResultsLoading;
  
-  const activeExams = ongoingExams.filter((e: any) => !e.isAttended);
-  const upcomingExams = exams.filter((e: any) => e.status === 'scheduled');
-  const pastExams = exams.filter((e: any) => e.status === 'completed' || e.isAttended);
+  // Dynamically calculate statuses based on exact time
+  const activeExams = exams.filter((e: any) => 
+    !e.isAttended && 
+    ((e.status === 'ongoing') || (e.status === 'scheduled' && new Date(e.startTime) <= currentTime)) &&
+    (e.status !== 'completed' && (!e.endTime || new Date(e.endTime) > currentTime))
+  );
+
+  const upcomingExams = exams.filter((e: any) => 
+    e.status === 'scheduled' && new Date(e.startTime) > currentTime
+  );
+
+  const pastExams = exams.filter((e: any) => 
+    e.status === 'completed' || e.isAttended || (e.endTime && new Date(e.endTime) <= currentTime)
+  );
 
   const handleLaunch = (examId: string) => {
     startExam.mutate(examId, {
