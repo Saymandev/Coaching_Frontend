@@ -146,11 +146,6 @@ export default function ResultsPage() {
         if (scoreB !== scoreA) {
           return scoreB - scoreA;
         }
-        const correctA = a.totalCorrect ?? 0;
-        const correctB = b.totalCorrect ?? 0;
-        if (correctB !== correctA) {
-          return correctB - correctA;
-        }
         return (a.student?.omrRoll || '').localeCompare(b.student?.omrRoll || '');
       });
 
@@ -184,9 +179,9 @@ export default function ResultsPage() {
           const score = res.totalMarksObtained ?? 0;
           const correct = res.totalCorrect ?? 0;
 
-          // Tie-handling logic for DENSE ranking (Primary: Score, Secondary: Total Correct)
+          // Tie-handling logic for DENSE ranking (Primary: Score only)
           if (previousScore !== null) {
-            if (score < previousScore || (score === previousScore && correct < previousCorrect!)) {
+            if (score < previousScore) {
               currentRank = currentRank + 1;
             }
           }
