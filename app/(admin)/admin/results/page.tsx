@@ -161,6 +161,9 @@ export default function ResultsPage() {
           day: 'numeric'
         }) : new Date().toLocaleDateString();
 
+        const selectedCourse = courses?.find((c: any) => c._id === selectedCourseId);
+        const logoImgTag = selectedCourse?.thumbnail ? `<img src="${selectedCourse.thumbnail}" style="height: 60px; margin-bottom: 10px;" alt="Logo" />` : '';
+
         let filteredBatchName = null;
         if (selectedBatchId && batches) {
           const b = batches.find((b: any) => b._id === selectedBatchId);
@@ -301,6 +304,7 @@ export default function ResultsPage() {
             <body>
               <div class="container">
                 <div class="header-wrapper">
+                  ${logoImgTag}
                     <h1 class="institution-title">Zahid Admission Care</h1>
                   <div class="exam-meta-inline">
                     <strong>Batch:</strong> ${examBatch} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Exam:</strong> ${examTitle}
