@@ -476,6 +476,19 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                           </FormItem>
                         )}
                       />
+                                            <FormField
+                        control={form.control}
+                        name="globalBonusMarks"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-emerald-500/80">Global Bonus / Fixed Written Marks</FormLabel>
+                            <FormControl>
+                              <Input type="number" step="0.5" {...field} onChange={e => field.onChange(Number(e.target.value))} className="bg-background/40 h-10 border-emerald-500/20" />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+
                       {form.watch('negativeMarking') && (
                         <FormField
                           control={form.control}

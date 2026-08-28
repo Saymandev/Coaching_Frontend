@@ -63,6 +63,7 @@ export default function ResultsPage() {
 
   const { toast } = useToast();
   const [isPrintingNoticeBoard, setIsPrintingNoticeBoard] = useState(false);
+  const [printCols, setPrintCols] = useState({ sl: true, roll: true, name: true, right: true, wrong: true, skip: true, penalty: true, total: true, score: true, merit: true, written: true });
 
   const [selectedResult, setSelectedResult] = useState<Result | null>(null);
   const [fullResult, setFullResult] = useState<any>(null);
@@ -299,7 +300,8 @@ export default function ResultsPage() {
             <body>
               <div class="container">
                 <div class="header-wrapper">
-                  <h1 class="institution-title">Zahid Admission Care</h1>
+                  ${logoImgTag}
+                    <h1 class="institution-title">Zahid Admission Care</h1>
                   <div class="exam-meta-inline">
                     <strong>Batch:</strong> ${examBatch} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Exam:</strong> ${examTitle}
                   </div>
