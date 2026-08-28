@@ -7,6 +7,7 @@ import { ResultTable } from '@/modules/result/components/result-table';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Result } from '@/types/result';
 import { ResultService } from '@/services/result-service';
+import { ExamService } from '@/services/exam-service';
 import { MathRenderer } from '@/components/ui/math-renderer';
 import {
   Plus,
@@ -132,6 +133,7 @@ export default function ResultsPage() {
         limit: 10000
       });
       const allResults = allResultsReq.data || [];
+      const fullExam = await ExamService.getById(selectedExamId);
 
       if (!allResults || allResults.length === 0) {
         toast({
@@ -202,12 +204,12 @@ export default function ResultsPage() {
           const penalty = res.totalNegativeMarks ?? 0;
           const examTotalMarks = res.totalMarks || totalMarks || 100;
 
-          const writtenMarks = selectedExam?.globalBonusMarks || 0;
-          const graceQuestions = selectedExam?.questions?.filter((q: any) => q.isGraceMark) || [];
+          const writtenMarks = fullExam?.globalBonusMarks || 0;
+          const graceQuestions = fullExam?.questions?.filter((q: any) => q.isGraceMark) || [];
           let graceMarks = 0;
           if (graceQuestions.length > 0 && res.answers) {
             graceQuestions.forEach((gq: any) => {
-              const ans = res.answers?.find((a: any) => a.questionId === gq._id);
+              const ans = res.answers?.find((a: any) => String(a.questionId) === String(gq._id));
               if (ans) graceMarks += gq.marks || 1;
             });
           }
