@@ -178,6 +178,9 @@ export default function ResultsPage() {
           (sortedResults[0]?.student as any)?.batch ||
           "General Batch";
 
+        const hasGrace = (fullExam?.questions?.filter((q: any) => q.isGraceMark) || []).length > 0;
+        const hasWritten = (fullExam?.globalBonusMarks || 0) > 0;
+
         let currentRank = 1;
         let previousScore: number | null = null;
         let previousCorrect: number | null = null;
@@ -230,8 +233,8 @@ export default function ResultsPage() {
               ${printCols.wrong ? `<td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${wrong}</td>` : ''}
               ${printCols.skip ? `<td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${skipped}</td>` : ''}
               ${printCols.penalty ? `<td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${penalty > 0 ? `-${penalty}` : '0'}</td>` : ''}
-              ${printCols.written ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${writtenMarks}</td>` : ''}
-              ${printCols.grace ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${graceMarks}</td>` : ''}
+              ${(printCols.written && hasWritten) ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${writtenMarks}</td>` : ''}
+              ${(printCols.grace && hasGrace) ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${graceMarks}</td>` : ''}
               ${printCols.total ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${examTotalMarks}</td>` : ''}
               ${printCols.score ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${score}</td>` : ''}
               ${printCols.merit ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000; background-color: #f8f8f8;">${rank}</td>` : ''}
@@ -342,8 +345,8 @@ export default function ResultsPage() {
                       ${printCols.wrong ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Wrong</th>' : ''}
                       ${printCols.skip ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Skip</th>' : ''}
                       ${printCols.penalty ? '<th style="width: 60px; border: 1px solid #000000; text-align: center;">Penalty</th>' : ''}
-                      ${printCols.written ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Written</th>' : ''}
-                      ${printCols.grace ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Grace</th>' : ''}
+                      ${(printCols.written && hasWritten) ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Written</th>' : ''}
+                      ${(printCols.grace && hasGrace) ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Grace</th>' : ''}
                       ${printCols.total ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Total</th>' : ''}
                       ${printCols.score ? '<th style="width: 60px; border: 1px solid #000000; text-align: center;">Score</th>' : ''}
                       ${printCols.merit ? '<th style="width: 50px; border: 1px solid #000000; text-align: center; background-color: #f8f8f8;">Merit</th>' : ''}
