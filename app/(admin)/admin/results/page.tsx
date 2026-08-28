@@ -201,16 +201,16 @@ export default function ResultsPage() {
 
           return `
             <tr>
-              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${serial}</td>
-              <td style="text-align: center; font-weight: 700; font-family: monospace; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${omrRoll}</td>
-              <td style="font-weight: 600; text-transform: uppercase; border: 1px solid #000000; padding: 6px 8px; font-size: 12px; color: #000000;">${name}</td>
-              <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${correct}</td>
-              <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${wrong}</td>
-              <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${skipped}</td>
-              <td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${penalty > 0 ? `-${penalty}` : '0'}</td>
-              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${examTotalMarks}</td>
-              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${score}</td>
-              <td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000; background-color: #f8f8f8;">${rank}</td>
+              ${printCols.sl ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${serial}</td>` : ''}
+              ${printCols.roll ? `<td style="text-align: center; font-weight: 700; font-family: monospace; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${omrRoll}</td>` : ''}
+              ${printCols.name ? `<td style="font-weight: 600; text-transform: uppercase; border: 1px solid #000000; padding: 6px 8px; font-size: 12px; color: #000000;">${name}</td>` : ''}
+              ${printCols.right ? `<td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${correct}</td>` : ''}
+              ${printCols.wrong ? `<td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${wrong}</td>` : ''}
+              ${printCols.skip ? `<td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${skipped}</td>` : ''}
+              ${printCols.penalty ? `<td style="text-align: center; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${penalty > 0 ? `-${penalty}` : '0'}</td>` : ''}
+              ${printCols.total ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${examTotalMarks}</td>` : ''}
+              ${printCols.score ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${score}</td>` : ''}
+              ${printCols.merit ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000; background-color: #f8f8f8;">${rank}</td>` : ''}
             </tr>
           `;
         }).join('');
@@ -301,7 +301,6 @@ export default function ResultsPage() {
             <body>
               <div class="container">
                 <div class="header-wrapper">
-                  ${logoImgTag}
                     <h1 class="institution-title">Zahid Admission Care</h1>
                   <div class="exam-meta-inline">
                     <strong>Batch:</strong> ${examBatch} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Exam:</strong> ${examTitle}
