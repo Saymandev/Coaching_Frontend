@@ -743,6 +743,36 @@ export default function ResultsPage() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <Dialog open={isPrintConfigOpen} onOpenChange={setIsPrintConfigOpen}>
+        <DialogContent className="max-w-md bg-background border-border rounded-3xl p-6">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-black uppercase tracking-widest text-brand-500">Print Layout Options</DialogTitle>
+            <DialogDescription className="text-xs uppercase tracking-widest font-bold text-muted-foreground/60">
+              Select which columns you want to include in the Board Publication Print.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid grid-cols-2 gap-3 py-6">
+            {Object.keys(printCols).map((col) => (
+              <label key={col} className="flex items-center gap-3 p-3 rounded-xl bg-muted/40 border border-border/50 cursor-pointer hover:bg-muted transition-colors">
+                <input
+                  type="checkbox"
+                  checked={(printCols as any)[col]}
+                  onChange={(e) => setPrintCols(prev => ({ ...prev, [col]: e.target.checked }))}
+                  className="w-4 h-4 accent-brand-500 rounded border-border"
+                />
+                <span className="text-[10px] font-black uppercase tracking-widest">{col === 'sl' ? 'Serial' : col === 'right' ? 'Right (Correct)' : col}</span>
+              </label>
+            ))}
+          </div>
+          <div className="flex justify-end gap-3 mt-4">
+            <Button variant="outline" onClick={() => setIsPrintConfigOpen(false)} className="rounded-xl text-[10px] font-black uppercase tracking-widest h-12">Cancel</Button>
+            <Button onClick={() => { setIsPrintConfigOpen(false); handlePrintNoticeBoard(); }} className="rounded-xl text-[10px] font-black uppercase tracking-widest h-12 bg-brand-500 text-black px-6 gap-2 hover:bg-brand-400">
+              <Printer className="w-4 h-4" /> Generate Print
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
