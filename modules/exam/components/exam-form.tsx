@@ -184,6 +184,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       chapters: [],
       examMode: 'traditional',
       pdfUrl: '',
+      globalBonusMarks: 0,
       questions: [],
     },
   });
@@ -216,7 +217,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         chapters: initialData.chapters || [],
         examMode: initialData.examMode || 'traditional',
         pdfUrl: initialData.pdfUrl || '',
-        questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '', explanationImageUrl: q.explanationImageUrl || '' })),
+        globalBonusMarks: initialData.globalBonusMarks || 0,
+        questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '', explanationImageUrl: q.explanationImageUrl || '', isGraceMark: q.isGraceMark || false })),
       });
     } else if (open) {
       form.reset({
@@ -240,6 +242,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         chapters: [],
         examMode: 'traditional',
         pdfUrl: '',
+        globalBonusMarks: 0,
         questions: [],
       });
     }
@@ -788,6 +791,24 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                     onChange={e => field.onChange(Number(e.target.value))}
                                     className="h-8 w-16 bg-background border-border/50 text-[10px] text-center"
                                   />
+                                </div>
+                              )}
+                            />
+                            <FormField
+                              control={form.control}
+                              name={`questions.${index}.isGraceMark`}
+                              render={({ field }) => (
+                                <div className="flex items-center gap-2">
+                                  <span className="text-[9px] font-black uppercase tracking-tighter text-emerald-500/60">Grace:</span>
+                                  <Select onValueChange={(v) => field.onChange(v === 'true')} value={field.value ? 'true' : 'false'}>
+                                    <SelectTrigger className="bg-background/60 border-border h-8 w-16 text-[9px] font-black px-2">
+                                      <SelectValue placeholder="No" />
+                                    </SelectTrigger>
+                                    <SelectContent className="bg-background border-border min-w-[3rem]">
+                                      <SelectItem value="false" className="text-xs">No</SelectItem>
+                                      <SelectItem value="true" className="text-xs text-emerald-500">Yes</SelectItem>
+                                    </SelectContent>
+                                  </Select>
                                 </div>
                               )}
                             />

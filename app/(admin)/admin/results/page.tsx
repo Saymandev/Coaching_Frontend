@@ -63,6 +63,7 @@ export default function ResultsPage() {
 
   const { toast } = useToast();
   const [isPrintingNoticeBoard, setIsPrintingNoticeBoard] = useState(false);
+  const [isPrintConfigOpen, setIsPrintConfigOpen] = useState(false);
   const [printCols, setPrintCols] = useState({ sl: true, roll: true, name: true, right: true, wrong: true, skip: true, penalty: true, total: true, score: true, merit: true, written: true });
 
   const [selectedResult, setSelectedResult] = useState<Result | null>(null);
@@ -310,16 +311,16 @@ export default function ResultsPage() {
                 <table class="result-table">
                   <thead>
                     <tr>
-                      <th style="width: 40px; border: 1px solid #000000; text-align: center;">SL</th>
-                      <th style="width: 80px; border: 1px solid #000000; text-align: center;">Roll</th>
-                      <th style="border: 1px solid #000000; text-align: left; padding-left: 8px;">Student Name</th>
-                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Right</th>
-                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Wrong</th>
-                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Skip</th>
-                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Penalty</th>
-                      <th style="width: 50px; border: 1px solid #000000; text-align: center;">Total</th>
-                      <th style="width: 60px; border: 1px solid #000000; text-align: center;">Score</th>
-                      <th style="width: 50px; border: 1px solid #000000; text-align: center; background-color: #f8f8f8;">Merit</th>
+                      ${printCols.sl ? '<th style="width: 40px; border: 1px solid #000000; text-align: center;">SL</th>' : ''}
+                      ${printCols.roll ? '<th style="width: 80px; border: 1px solid #000000; text-align: center;">Roll</th>' : ''}
+                      ${printCols.name ? '<th style="border: 1px solid #000000; text-align: left; padding-left: 8px;">Student Name</th>' : ''}
+                      ${printCols.right ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Right</th>' : ''}
+                      ${printCols.wrong ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Wrong</th>' : ''}
+                      ${printCols.skip ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Skip</th>' : ''}
+                      ${printCols.penalty ? '<th style="width: 60px; border: 1px solid #000000; text-align: center;">Penalty</th>' : ''}
+                      ${printCols.total ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Total</th>' : ''}
+                      ${printCols.score ? '<th style="width: 60px; border: 1px solid #000000; text-align: center;">Score</th>' : ''}
+                      ${printCols.merit ? '<th style="width: 50px; border: 1px solid #000000; text-align: center; background-color: #f8f8f8;">Merit</th>' : ''}
                     </tr>
                   </thead>
                   <tbody>
@@ -504,7 +505,7 @@ export default function ResultsPage() {
         {selectedExamId && (
           <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 md:mt-0 relative z-10 w-full md:w-auto">
             <Button
-              onClick={handlePrintNoticeBoard}
+              onClick={() => setIsPrintConfigOpen(true)}
               disabled={isPrintingNoticeBoard}
               className="h-12 px-6 rounded-2xl bg-muted/50 text-foreground border border-border hover:bg-muted font-black uppercase text-[10px] tracking-widest flex items-center gap-2"
             >

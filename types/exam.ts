@@ -10,6 +10,7 @@ export const questionSchema = z.object({
   explanation: z.string().optional(),
   explanationImageUrl: z.string().optional(),
   questionImageUrl: z.string().optional(),
+  isGraceMark: z.boolean().optional(),
 });
 
 export const examSchema = z.object({
@@ -40,6 +41,7 @@ export const examSchema = z.object({
   subject: z.string().optional(),
   paper: z.string().optional(),
   chapters: z.array(z.string()).optional(),
+  globalBonusMarks: z.number().optional(),
 });
 
 export type ExamFormData = z.infer<typeof examSchema>;
@@ -63,6 +65,7 @@ export interface Exam {
   examVisibility?: 'offline_only' | 'online_and_offline';
   questions: Question[];
   totalMarks: number;
+  globalBonusMarks?: number;
   passingMarks?: number;
   durationMinutes: number;
   startTime: string;
