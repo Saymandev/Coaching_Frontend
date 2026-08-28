@@ -184,7 +184,22 @@ export default function ResultsPage() {
 
         const rowsHtml = sortedResults.map((res: any, index: number) => {
           const score = res.totalMarksObtained ?? 0;
-          const correct = res.totalCorrect ?? 0;
+          
+          // Calculate true "Right" count excluding grace marks that were answered
+          const graceQuestions = fullExam?.questions?.filter((q: any) => q.isGraceMark) || [];
+          let graceMarks = 0;
+          let graceCorrect = 0;
+          if (graceQuestions.length > 0 && res.answers) {
+            graceQuestions.forEach((gq: any) => {
+              const ans = res.answers?.find((a: any) => String(a.questionId) === String(gq._id));
+              const hasAnswered = ans && ans.studentAnswer && ans.studentAnswer !== '' && ans.studentAnswer !== '-';
+              if (hasAnswered) {
+                graceMarks += gq.marks || 1;
+                graceCorrect += 1;
+              }
+            });
+          }
+          const correct = Math.max(0, (res.totalCorrect ?? 0) - graceCorrect);
 
           // Tie-handling logic for DENSE ranking (Primary: Score only)
           if (previousScore !== null) {
@@ -205,14 +220,6 @@ export default function ResultsPage() {
           const examTotalMarks = res.totalMarks || totalMarks || 100;
 
           const writtenMarks = fullExam?.globalBonusMarks || 0;
-          const graceQuestions = fullExam?.questions?.filter((q: any) => q.isGraceMark) || [];
-          let graceMarks = 0;
-          if (graceQuestions.length > 0 && res.answers) {
-            graceQuestions.forEach((gq: any) => {
-              const ans = res.answers?.find((a: any) => String(a.questionId) === String(gq._id));
-              if (ans) graceMarks += gq.marks || 1;
-            });
-          }
 
           return `
             <tr>
