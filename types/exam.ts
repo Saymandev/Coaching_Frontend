@@ -1,6 +1,7 @@
 import * as z from "zod";
 
 export const questionSchema = z.object({
+  _id: z.string().optional(),
   id: z.string().optional(),
   type: z.union([z.literal('mcq'), z.literal('short_answer'), z.literal('essay'), z.literal('true_false')]),
   questionText: z.string().optional().default(''),
