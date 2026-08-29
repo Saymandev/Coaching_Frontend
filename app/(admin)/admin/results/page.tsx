@@ -165,7 +165,7 @@ export default function ResultsPage() {
 
         const actualCourseId = selectedCourseId || selectedExam?.course?._id || selectedExam?.course;
         const selectedCourse = courses?.find((c: any) => c._id === actualCourseId);
-        const logoImgTag = `<img src="https://res.cloudinary.com/dy9yjhmex/image/upload/v1785080222/curriculum_assets/uagp7axt6xh4jkkcxnmh.jpg" style="height: 60px; margin-bottom: 10px;" alt="Logo" />`;
+        const logoImgTag = `<img src="https://res.cloudinary.com/dy9yjhmex/image/upload/v1785080222/curriculum_assets/uagp7axt6xh4jkkcxnmh.jpg" style="height: 60px; width: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;" alt="Logo" />`;
 
         let filteredBatchName = null;
         if (selectedBatchId && batches) {
@@ -806,4 +806,5 @@ export default function ResultsPage() {
     </div>
   );
 }
+
 
