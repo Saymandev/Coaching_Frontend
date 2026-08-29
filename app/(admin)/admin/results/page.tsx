@@ -163,7 +163,8 @@ export default function ResultsPage() {
           day: 'numeric'
         }) : new Date().toLocaleDateString();
 
-        const selectedCourse = courses?.find((c: any) => c._id === selectedCourseId);
+        const actualCourseId = selectedCourseId || selectedExam?.course?._id || selectedExam?.course;
+        const selectedCourse = courses?.find((c: any) => c._id === actualCourseId);
         const logoImgTag = selectedCourse?.thumbnail ? `<img src="${selectedCourse.thumbnail}" style="height: 60px; margin-bottom: 10px;" alt="Logo" />` : '';
 
         let filteredBatchName = null;
