@@ -146,7 +146,7 @@ export default function ExamResultPage() {
          </div>
 
           {/* 2. Primary Metrics HUD */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-6">
              <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-brand-500/5 border border-brand-500/10 flex flex-col items-center justify-center gap-2 group hover:border-brand-500/20 transition-all">
                 <CheckCircle2 className="h-5 w-5 text-brand-500 mb-2" />
                 <span className="text-3xl font-black italic text-brand-500">{result.totalCorrect || 0}</span>
@@ -179,24 +179,6 @@ export default function ExamResultPage() {
                    <span className="text-xs font-bold text-white/20">/ {result.totalMarks}</span>
                 </div>
                 <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Marks Obtained</span>
-             </div>
-
-             <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-blue-500/5 border border-blue-500/10 flex flex-col items-center justify-center gap-2 group hover:border-blue-500/20 transition-all">
-                <Trophy className="h-5 w-5 text-blue-500 mb-2" />
-                <div className="flex items-baseline gap-1">
-                   <span className="text-3xl font-black italic text-blue-500">{result.rank || '-'}</span>
-                   <span className="text-xs font-bold text-blue-500/40">/ {result.totalParticipants || '-'}</span>
-                </div>
-                <span className="text-[8px] font-black uppercase tracking-widest text-blue-500/40">Position / Rank</span>
-             </div>
-
-             <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-emerald-500/5 border border-emerald-500/10 flex flex-col items-center justify-center gap-2 group hover:border-emerald-500/20 transition-all">
-                <Star className="h-5 w-5 text-emerald-500 mb-2" />
-                <div className="flex items-baseline gap-1">
-                   <span className="text-3xl font-black italic text-emerald-500">{result.highestMarks || '-'}</span>
-                   <span className="text-xs font-bold text-emerald-500/40">/ {result.totalMarks}</span>
-                </div>
-                <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500/40">Highest Mark</span>
              </div>
           </div>
 
