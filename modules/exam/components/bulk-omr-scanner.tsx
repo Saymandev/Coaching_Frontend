@@ -59,15 +59,19 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
-    const images = files.filter(f => f.type.startsWith('image/'));
-    setSelectedFiles(prev => [...prev, ...images]);
+    const jsonFiles = files.filter(f => f.type === 'application/json' || f.name.endsWith('.json'));
+    if (jsonFiles.length > 0) {
+      setSelectedFiles([jsonFiles[0]]);
+    }
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
-    const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
-    setSelectedFiles(prev => [...prev, ...files]);
+    const files = Array.from(e.dataTransfer.files).filter(f => f.type === 'application/json' || f.name.endsWith('.json'));
+    if (files.length > 0) {
+      setSelectedFiles([files[0]]);
+    }
   }, []);
 
   const fetchStudents = async () => {
@@ -86,56 +90,25 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
     setPhase('scanning');
     setProgress(0);
-    setProgressLabel('Compressing images for faster upload...');
-
-    // Larger chunks to saturate the backend's 4 parallel Python workers
-    const chunkSize = 8;
-    const totalChunks = Math.ceil(selectedFiles.length / chunkSize);
-    
-    let allAutoSaved: any[] = [];
-    let allFlagged: any[] = [];
-    let allFailed: any[] = [];
+    setProgressLabel('Uploading JSON for backend grading...');
 
     try {
-      for (let i = 0; i < selectedFiles.length; i += chunkSize) {
-        const currentChunkNumber = Math.floor(i / chunkSize) + 1;
-        setProgressLabel(`Batch ${currentChunkNumber}/${totalChunks} — Compressing & uploading...`);
-        
-        const chunkFiles = selectedFiles.slice(i, i + chunkSize);
-        
-        const formData = new FormData();
-        chunkFiles.forEach(file => formData.append('files', file));
+      const formData = new FormData();
+      formData.append('file', selectedFiles[0]);
 
-        try {
-          const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
-            headers: { 'Content-Type': 'multipart/form-data' },
-            timeout: 600000,
-          });
+      const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        timeout: 600000,
+      });
 
-          const result = data.data;
-          allAutoSaved = [...allAutoSaved, ...(result.autoSaved || [])];
-          allFlagged = [...allFlagged, ...(result.flagged || [])];
-          allFailed = [...allFailed, ...(result.failed || [])];
-        } catch (chunkErr: any) {
-          // If a chunk fails (e.g., network timeout), mark its files as failed and continue
-          chunkFiles.forEach((file, idx) => {
-            allFailed.push({
-              filename: file.name,
-              index: i + idx,
-              reason: chunkErr.response?.data?.message || 'Network error or timeout during upload.',
-            });
-          });
-        }
+      const result = data.data;
+      setAutoSaved(result.autoSaved || []);
+      setFlagged(result.flagged || []);
+      setFailed(result.failed || []);
 
-        const progressPercent = Math.min(100, Math.round(((i + chunkSize) / selectedFiles.length) * 100));
-        setProgress(progressPercent);
-      }
+      setProgress(100);
 
-      setAutoSaved(allAutoSaved);
-      setFlagged(allFlagged);
-      setFailed(allFailed);
-
-      if (allFlagged.length > 0) {
+      if ((result.flagged || []).length > 0) {
         await fetchStudents();
       }
 
@@ -143,12 +116,12 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
       toast({
         title: 'Bulk Scan Complete',
-        description: `✅ ${allAutoSaved.length} auto-saved, ⚠️ ${allFlagged.length} flagged, ❌ ${allFailed.length} failed`,
+        description: `✅ ${result.autoSavedCount} auto-saved, ⚠️ ${result.flaggedCount} flagged, ❌ ${result.failedCount} failed`,
       });
     } catch (err: any) {
       toast({
         title: 'Bulk Scan Failed',
-        description: err.message || 'A critical error occurred.',
+        description: err.response?.data?.message || err.message || 'A critical error occurred.',
         variant: 'destructive',
       });
       setPhase('upload');
@@ -249,8 +222,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
             <div className="space-y-4">
               <input
                 type="file"
-                accept="image/jpeg,image/png"
-                multiple
+                accept=".json,application/json"
                 className="hidden"
                 ref={fileInputRef}
                 onChange={handleFileSelect}
@@ -264,10 +236,10 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
               >
                 <UploadCloud className="w-12 h-12 text-brand-500 mb-4" />
                 <h3 className="text-sm font-black uppercase tracking-widest">
-                  Drop OMR Images Here
+                  Drop JSON from Offline Engine
                 </h3>
                 <p className="text-[10px] text-muted-foreground mt-2 uppercase font-bold">
-                  Or click to browse — JPG/PNG — up to 200 sheets
+                  Or click to browse — .JSON format
                 </p>
               </div>
 
@@ -277,7 +249,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                     <div className="flex items-center gap-3">
                       <ImagePlus className="h-5 w-5 text-brand-500" />
                       <span className="text-sm font-black uppercase tracking-widest">
-                        {selectedFiles.length} Sheet{selectedFiles.length !== 1 ? 's' : ''} Selected
+                        JSON Selected: {selectedFiles[0].name}
                       </span>
                     </div>
                     <div className="flex gap-2">
