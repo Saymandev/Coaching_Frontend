@@ -94,7 +94,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
     try {
       const formData = new FormData();
-      formData.append('file', selectedFiles[0]);
+      formData.append('files', selectedFiles[0]);
 
       const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
