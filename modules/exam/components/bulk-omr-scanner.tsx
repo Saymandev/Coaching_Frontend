@@ -85,39 +85,120 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
 
 
+  const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
   const startBulkScan = async () => {
     if (selectedFiles.length === 0) return;
 
     setPhase('scanning');
     setProgress(0);
-    setProgressLabel('Uploading JSON for backend grading...');
+    setProgressLabel('Uploading JSON and creating a background job...');
 
     try {
       const formData = new FormData();
       formData.append('files', selectedFiles[0]);
 
+      // This request should now be fast: the backend only validates the JSON,
+      // creates a job, and returns a jobId. It no longer waits for 60–200 scans.
       const { data } = await api.post(`/omr/scan/bulk?examId=${examId}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
-        timeout: 600000,
+        timeout: 60000,
       });
 
-      const result = data.data;
-      setAutoSaved(result.autoSaved || []);
-      setFlagged(result.flagged || []);
-      setFailed(result.failed || []);
-
-      setProgress(100);
-
-      if ((result.flagged || []).length > 0) {
-        await fetchStudents();
+      const job = data?.data;
+      if (!job?.jobId) {
+        throw new Error('Backend did not return a bulk scan job ID.');
       }
 
-      setPhase('results');
+      const jobId = job.jobId as string;
+      const startedAt = Date.now();
+      const MAX_WAIT_MS = 30 * 60 * 1000;
+      let consecutiveNetworkErrors = 0;
 
-      toast({
-        title: 'Bulk Scan Complete',
-        description: `✅ ${result.autoSavedCount} auto-saved, ⚠️ ${result.flaggedCount} flagged, ❌ ${result.failedCount} failed`,
-      });
+      while (Date.now() - startedAt < MAX_WAIT_MS) {
+        try {
+          const response = await api.get(`/omr/scan/bulk/${encodeURIComponent(jobId)}`, {
+            timeout: 15000,
+          });
+          consecutiveNetworkErrors = 0;
+
+          const status = response.data?.data;
+          if (!status) {
+            const error = new Error('Invalid bulk job status response.');
+            (error as any).isBulkJobFailure = true;
+            throw error;
+          }
+
+          const total = Number(status.total || 0);
+          const processed = Number(status.processed || 0);
+          const pct = Number.isFinite(status.progress)
+            ? Number(status.progress)
+            : total > 0
+              ? Math.round((processed / total) * 100)
+              : 0;
+
+          setProgress(Math.max(0, Math.min(100, pct)));
+          setProgressLabel(
+            status.status === 'queued'
+              ? `Queued — ${total} scan records...`
+              : `Processing ${processed} / ${total} records • ${status.autoSavedCount || 0} saved • ${status.flaggedCount || 0} flagged • ${status.failedCount || 0} failed`,
+          );
+
+          if (status.status === 'complete') {
+            const autoSavedResults = status.autoSaved || [];
+            const flaggedResults = status.flagged || [];
+            const failedResults = status.failed || [];
+
+            setAutoSaved(autoSavedResults);
+            setFlagged(flaggedResults);
+            setFailed(failedResults);
+            setProgress(100);
+            setProgressLabel(`Complete — processed ${total} / ${total}`);
+
+            if (flaggedResults.length > 0) {
+              await fetchStudents();
+            }
+
+            setPhase('results');
+            toast({
+              title: 'Bulk Scan Complete',
+              description: `✅ ${status.autoSavedCount || 0} auto-saved, ⚠️ ${status.flaggedCount || 0} flagged, ❌ ${status.failedCount || 0} failed`,
+            });
+            return;
+          }
+
+          if (status.status === 'failed') {
+            const error = new Error(status.error || 'Bulk scan job failed on the server.');
+            (error as any).isBulkJobFailure = true;
+            throw error;
+          }
+        } catch (pollError: any) {
+          // A transient network problem should NOT turn a still-running job
+          // into a false "Bulk Scan Failed" UI state. Keep polling.
+          consecutiveNetworkErrors += 1;
+          setProgressLabel(
+            `Connection hiccup — job ${jobId.slice(0, 8)}... is still processing (retry ${consecutiveNetworkErrors})`,
+          );
+
+          // A server-side job failure / HTTP validation failure should stop.
+          if (pollError?.isBulkJobFailure) {
+            throw pollError;
+          }
+
+          const statusCode = pollError?.response?.status;
+          if (statusCode && statusCode >= 400 && statusCode !== 408 && statusCode !== 429 && statusCode !== 502 && statusCode !== 503 && statusCode !== 504) {
+            throw pollError;
+          }
+
+          // Avoid hammering the API when the network is unstable.
+          await sleep(Math.min(5000, 1000 + consecutiveNetworkErrors * 500));
+          continue;
+        }
+
+        await sleep(1500);
+      }
+
+      throw new Error('Bulk scan is still processing after 30 minutes. Check the job status before retrying.');
     } catch (err: any) {
       toast({
         title: 'Bulk Scan Failed',
