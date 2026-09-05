@@ -367,7 +367,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
           {/* ===== SCANNING PHASE ===== */}
           {phase === 'scanning' && (
-            <div className="flex flex-col items-start justify-center py-16 space-y-2 max-w-sm mx-auto w-full px-8 bg-muted/20 rounded-xl border border-border/50">
+            <div className="flex flex-col items-center justify-center py-16 space-y-2 max-w-sm mx-auto w-full px-8 bg-muted/20 rounded-xl border border-border/50 text-center">
               <p className="text-sm font-mono">{progressLabel}</p>
               
               <div className="text-base font-mono tracking-widest text-brand-500">
