@@ -141,7 +141,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
           setProgressLabel(
             status.status === 'queued'
               ? `Queued — ${total} scan records...`
-              : `Processing ${processed} / ${total} records • ${status.autoSavedCount || 0} saved • ${status.flaggedCount || 0} flagged • ${status.failedCount || 0} failed`,
+              : `Processing ${processed} / ${total}`
           );
 
           if (status.status === 'complete') {
@@ -367,17 +367,15 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
           {/* ===== SCANNING PHASE ===== */}
           {phase === 'scanning' && (
-            <div className="flex flex-col items-center justify-center py-16 space-y-6">
-              <Loader2 className="w-16 h-16 text-brand-500 animate-spin" />
-              <h3 className="text-sm font-black uppercase tracking-widest text-brand-500">
-                Processing Sheets...
-              </h3>
-              <p className="text-[10px] text-muted-foreground uppercase font-bold">{progressLabel}</p>
-              <div className="w-64 h-2 bg-muted rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-brand-500 rounded-full transition-all duration-500"
-                  style={{ width: `${progress}%` }}
-                />
+            <div className="flex flex-col items-start justify-center py-16 space-y-2 max-w-sm mx-auto w-full px-8 bg-muted/20 rounded-xl border border-border/50">
+              <p className="text-sm font-mono">{progressLabel}</p>
+              
+              <div className="text-base font-mono tracking-widest text-brand-500">
+                {'█'.repeat(Math.round((progress / 100) * 20))}{'░'.repeat(20 - Math.round((progress / 100) * 20))}
+              </div>
+              
+              <div className="text-sm font-mono text-muted-foreground">
+                {progress}%
               </div>
             </div>
           )}
