@@ -98,6 +98,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
   const [discountInfo, setDiscountInfo] = useState<{ discount: number, final: number } | null>(null);
   const [isNewUserFormOpen, setIsNewUserFormOpen] = useState(false);
   const [isStudentSelectOpen, setIsStudentSelectOpen] = useState(false);
+  const [selectedStudentData, setSelectedStudentData] = useState<any>(null);
   const studentSearchRef = useRef<HTMLInputElement>(null);
 
   // Auto-open student selector when dialog opens for new enrollments
@@ -145,8 +146,23 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
   };
 
   const handleCreateStudentOnFly = async (studentData: any) => {
+    const payload: any = { ...studentData };
+    
+    if (payload.guardian === 'none' || payload.guardian === '') {
+      delete payload.guardian;
+    }
+    
+    if (!payload.createGuardianProfile) {
+      delete payload.guardianEmail;
+      delete payload.guardianPassword;
+    }
+
+    if (payload.password === '') {
+      delete payload.password;
+    }
+
     try {
-      await createStudent.mutateAsync(studentData);
+      await createStudent.mutateAsync(payload);
       // Refetch students to ensure the new one appears in the list
       await refetchStudents();
       toast({ title: 'User Created', description: 'Student profile created quickly.' });
@@ -165,6 +181,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
 
   useEffect(() => {
     if (initialData) {
+      setSelectedStudentData(initialData.student || null);
       const courseId = (initialData.batch as any)?.course?._id || (initialData.batch as any)?.course || '';
       setSelectedCourseId(courseId);
       
@@ -251,7 +268,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                               )}
                             >
                               {field.value
-                                ? students?.find((s: any) => s._id === field.value)?.user?.fullName || "Select STUDENT..."
+                                ? selectedStudentData?.user?.fullName || students?.find((s: any) => s._id === field.value)?.user?.fullName || "Select STUDENT..."
                                 : "Select STUDENT..."}
                               <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                             </Button>
@@ -281,6 +298,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                                      key={student._id}
                                      onClick={() => {
                                        field.onChange(student._id);
+                                       setSelectedStudentData(student);
                                        setIsStudentSelectOpen(false);
                                        setStudentSearch('');
                                      }}
