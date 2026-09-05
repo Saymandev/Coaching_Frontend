@@ -266,9 +266,20 @@ export default function OfflineExamsPage() {
                     <TableCell className="text-center">
                       <div className="inline-flex flex-col gap-1">
                         <span className="text-[10px] font-black uppercase tracking-widest text-foreground/80">{exam.course?.title}</span>
-                        <span className="text-[9px] font-bold uppercase text-brand-500/60 bg-brand-500/5 px-2 py-0.5 rounded-full border border-brand-500/10">
-                          {exam.batch?.name}
-                        </span>
+                        <div className="flex flex-wrap justify-center gap-1">
+                          {exam.batches && exam.batches.length > 0
+                            ? exam.batches.map((b: any) => (
+                                <span key={b._id || b} className="text-[9px] font-bold uppercase text-brand-500/60 bg-brand-500/5 px-2 py-0.5 rounded-full border border-brand-500/10">
+                                  {b.name || 'Batch'}
+                                </span>
+                              ))
+                            : exam.batch?.name && (
+                                <span className="text-[9px] font-bold uppercase text-brand-500/60 bg-brand-500/5 px-2 py-0.5 rounded-full border border-brand-500/10">
+                                  {exam.batch.name}
+                                </span>
+                              )
+                          }
+                        </div>
                       </div>
                     </TableCell>
                     <TableCell className="text-right pr-8">

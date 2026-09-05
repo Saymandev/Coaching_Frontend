@@ -442,7 +442,7 @@ export default function ResultsPage() {
       icon: FileText,
       options: exams?.filter((e: any) => 
         (!selectedCourseId || (e.course?._id || e.course) === selectedCourseId) &&
-        (!selectedBatchId || (e.batch?._id || e.batch) === selectedBatchId)
+        (!selectedBatchId || (e.batch?._id || e.batch) === selectedBatchId || e.batches?.some((b: any) => (b._id || b) === selectedBatchId))
       ).map((e: any) => ({ label: e.title, value: e._id })) || []
     }
   ];

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Enrollment, EnrollmentFormData, enrollmentSchema } from '@/types/enrollment';
@@ -38,7 +38,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Loader2, Check, Zap, UserPlus, BookOpen, Search, ChevronsUpDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import api from '@/lib/api-client';
 import { toast } from '@/hooks/use-toast';
 
@@ -98,6 +98,18 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
   const [discountInfo, setDiscountInfo] = useState<{ discount: number, final: number } | null>(null);
   const [isNewUserFormOpen, setIsNewUserFormOpen] = useState(false);
   const [isStudentSelectOpen, setIsStudentSelectOpen] = useState(false);
+  const studentSearchRef = useRef<HTMLInputElement>(null);
+
+  // Auto-open student selector when dialog opens for new enrollments
+  useEffect(() => {
+    if (open && !initialData) {
+      // Small delay to let the dialog animate in first
+      const timer = setTimeout(() => {
+        setIsStudentSelectOpen(true);
+      }, 300);
+      return () => clearTimeout(timer);
+    }
+  }, [open, initialData]);
 
   const handleValidateCoupon = async () => {
     if (!watchCoupon || !watchTotal) {
@@ -249,6 +261,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                           <div className="flex items-center border-b border-border/50 px-3 py-2 bg-muted/50">
                             <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
                             <input
+                              ref={studentSearchRef}
+                              autoFocus
                               className="flex h-8 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
                               placeholder="Search by name or email..."
                               value={studentSearch}
