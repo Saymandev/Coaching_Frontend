@@ -223,10 +223,11 @@ export function BulkUploadEnrollmentModal({ open, onOpenChange, onSuccess }: Bul
             </Select>
           </div>
 
-          <div 
-            className="border-2 border-dashed border-border rounded-3xl p-10 flex flex-col items-center justify-center text-center transition-all duration-300 hover:border-brand-500/50 hover:bg-brand-500/5 group cursor-pointer"
-            onClick={() => fileInputRef.current?.click()}
-          >
+          {!results ? (
+            <div 
+              className="border-2 border-dashed border-border rounded-3xl p-10 flex flex-col items-center justify-center text-center transition-all duration-300 hover:border-brand-500/50 hover:bg-brand-500/5 group cursor-pointer"
+              onClick={() => fileInputRef.current?.click()}
+            >
               <input 
                 type="file" 
                 accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" 
