@@ -132,7 +132,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Email Address</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="example@academy.com" {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50" />
+                    <Input type="email" autoComplete="new-password" placeholder="example@academy.com" {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>
@@ -418,21 +418,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
           </div>
         </div>
 
-        {!initialData && (
-          <FormField
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Password</FormLabel>
-                <FormControl>
-                  <Input type="password" placeholder="Min 6 characters..." {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        )}
+
 
         <div className="flex justify-end pt-4">
           <Button 

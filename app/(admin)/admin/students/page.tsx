@@ -8,6 +8,7 @@ import { StudentService } from '@/services/student-service';
 import { StudentTable } from '@/modules/student/components/student-table';
 import { StudentForm } from '@/modules/student/components/student-form';
 import { BulkUploadStudentModal } from '@/modules/student/components/bulk-upload-student-modal';
+import { BulkUploadEnrollmentModal } from '@/modules/student/components/bulk-upload-enrollment-modal';
 import { Student, StudentFormValues } from '@/types/student';
 import { 
   Plus, 
@@ -56,6 +57,7 @@ export default function StudentsPage() {
   const { user } = useSession('admin');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [isBulkEnrollModalOpen, setIsBulkEnrollModalOpen] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [courseId, setCourseId] = useState<string>('all');
@@ -526,6 +528,12 @@ export default function StudentsPage() {
             {isExporting ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin" /> : <Download className="h-4 w-4 md:h-5 md:w-5" />} {isExporting ? 'EXPORTING...' : 'EXPORT EXCEL'}
           </Button>
           <Button 
+            onClick={() => setIsBulkEnrollModalOpen(true)}
+            className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20 hover:bg-amber-500 hover:text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto transition-all"
+          >
+            <UploadCloud className="h-4 w-4 md:h-5 md:w-5" /> UPLOAD & ENROLL
+          </Button>
+          <Button 
             onClick={() => setIsBulkModalOpen(true)}
             className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-muted text-foreground border border-border hover:bg-muted/80 text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto"
           >
@@ -664,7 +672,15 @@ export default function StudentsPage() {
         onOpenChange={setIsBulkModalOpen} 
         onSuccess={() => {
           setIsBulkModalOpen(false);
-          // Optional: refresh data manually if query invalidation is slow
+          // Query invalidation is handled in the modal
+        }}
+      />
+
+      <BulkUploadEnrollmentModal 
+        open={isBulkEnrollModalOpen} 
+        onOpenChange={setIsBulkEnrollModalOpen}
+        onSuccess={() => {
+          setIsBulkEnrollModalOpen(false);
         }}
       />
     </div>

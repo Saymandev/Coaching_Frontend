@@ -28,6 +28,11 @@ export const StudentService = {
     return data;
   },
 
+  bulkUploadAndEnroll: async (students: any[], batchId: string) => {
+    const { data } = await api.post('/student/bulk-upload-enroll', { students, batchId });
+    return data;
+  },
+
   update: async (id: string, studentData: Partial<StudentFormValues>) => {
     const { data } = await api.patch(`/student/profile/${id}`, studentData);
     return data;
