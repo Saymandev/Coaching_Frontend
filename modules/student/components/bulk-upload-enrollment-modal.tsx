@@ -45,10 +45,10 @@ export function BulkUploadEnrollmentModal({ open, onOpenChange, onSuccess }: Bul
     const headers = (data[0] || []).map(h => String(h).toLowerCase().trim());
     
     // Auto-detect columns based on header strings
-    let nameIdx = headers.findIndex(h => h.includes('name') && !h.includes('unit'));
-    let rollIdx = headers.findIndex(h => h.includes('roll'));
-    let phoneIdx = headers.findIndex(h => h.includes('student p') || h === 'phone');
-    let guardianIdx = headers.findIndex(h => h.includes('gardian') || h.includes('guardian'));
+    let nameIdx = headers.findIndex(h => h?.includes('name') && !h?.includes('unit'));
+    let rollIdx = headers.findIndex(h => h?.includes('roll'));
+    let phoneIdx = headers.findIndex(h => h?.includes('student p') || h === 'phone');
+    let guardianIdx = headers.findIndex(h => h?.includes('gardian') || h?.includes('guardian'));
     
     // Fallback if no exact headers found
     if (nameIdx === -1) nameIdx = 0;

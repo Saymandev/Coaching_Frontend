@@ -19,11 +19,18 @@ import {
   LayoutGrid,
   ShieldCheck,
   ChevronRight,
+  ChevronDown,
   KeyRound,
   UploadCloud,
   Download,
   Loader2
 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import * as XLSX from 'xlsx';
 import { EnrollmentService } from '@/services/enrollment-service';
 import { Input } from '@/components/ui/input';
@@ -519,26 +526,40 @@ export default function StudentsPage() {
             STUDENTS <ChevronRight className="h-3 w-3" /> List
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
-          <Button 
-            onClick={handleExportExcel}
-            disabled={isExporting}
-            className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 hover:bg-emerald-500 hover:text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto transition-all"
-          >
-            {isExporting ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin" /> : <Download className="h-4 w-4 md:h-5 md:w-5" />} {isExporting ? 'EXPORTING...' : 'EXPORT EXCEL'}
-          </Button>
-          <Button 
-            onClick={() => setIsBulkEnrollModalOpen(true)}
-            className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20 hover:bg-amber-500 hover:text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto transition-all"
-          >
-            <UploadCloud className="h-4 w-4 md:h-5 md:w-5" /> UPLOAD & ENROLL
-          </Button>
-          <Button 
-            onClick={() => setIsBulkModalOpen(true)}
-            className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-muted text-foreground border border-border hover:bg-muted/80 text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto"
-          >
-            <UploadCloud className="h-4 w-4 md:h-5 md:w-5" /> BULK UPLOAD
-          </Button>
+        <div className="flex items-center gap-4 w-full md:w-auto">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button 
+                className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-muted text-foreground border border-border hover:bg-muted/80 text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto"
+              >
+                Actions <ChevronDown className="h-4 w-4 ml-1" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56 bg-background border border-border rounded-xl p-1">
+              <DropdownMenuItem 
+                onClick={handleExportExcel}
+                disabled={isExporting}
+                className="flex items-center gap-3 px-4 py-3 rounded-lg text-emerald-500 focus:bg-emerald-500/10 focus:text-emerald-500 cursor-pointer text-[11px] font-black uppercase tracking-widest"
+              >
+                {isExporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+                {isExporting ? 'Exporting...' : 'Export Excel'}
+              </DropdownMenuItem>
+              <DropdownMenuItem 
+                onClick={() => setIsBulkEnrollModalOpen(true)}
+                className="flex items-center gap-3 px-4 py-3 rounded-lg text-amber-500 focus:bg-amber-500/10 focus:text-amber-500 cursor-pointer text-[11px] font-black uppercase tracking-widest"
+              >
+                <UploadCloud className="h-4 w-4" />
+                Upload & Enroll
+              </DropdownMenuItem>
+              <DropdownMenuItem 
+                onClick={() => setIsBulkModalOpen(true)}
+                className="flex items-center gap-3 px-4 py-3 rounded-lg text-foreground focus:bg-muted cursor-pointer text-[11px] font-black uppercase tracking-widest"
+              >
+                <UploadCloud className="h-4 w-4" />
+                Bulk Upload
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button 
             onClick={() => {
               setSelectedStudent(null);
