@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useStudents } from '@/hooks/api/use-students';
 import { useDebounce } from '@/hooks/use-debounce';
 import { ResultService } from '@/services/result-service';
+import { StudentService } from '@/services/student-service';
 import { StudentTable } from '@/modules/student/components/student-table';
 import { StudentForm } from '@/modules/student/components/student-form';
 import { BulkUploadStudentModal } from '@/modules/student/components/bulk-upload-student-modal';
@@ -18,8 +19,12 @@ import {
   ShieldCheck,
   ChevronRight,
   KeyRound,
-  UploadCloud
+  UploadCloud,
+  Download,
+  Loader2
 } from 'lucide-react';
+import * as XLSX from 'xlsx';
+import { EnrollmentService } from '@/services/enrollment-service';
 import { Input } from '@/components/ui/input';
 import api from '@/lib/api-client';
 import { Button } from '@/components/ui/button';
@@ -62,6 +67,7 @@ export default function StudentsPage() {
   const [passwordResetTarget, setPasswordResetTarget] = useState<{ id: string; name: string } | null>(null);
   const [newPassword, setNewPassword] = useState('');
   const [isResettingPassword, setIsResettingPassword] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
   const debouncedSearch = useDebounce(searchTerm, 500);
 
   const { courses } = useCourses();
@@ -157,6 +163,92 @@ export default function StudentsPage() {
       createStudent.mutate(payload, {
         onSuccess: () => setIsModalOpen(false),
       });
+    }
+  };
+
+  const handleExportExcel = async () => {
+    setIsExporting(true);
+    try {
+      // Fetch all students matching current filters with high limit
+      const allStudentsRes = await StudentService.getAll({
+        limit: 10000,
+        search: debouncedSearch || undefined,
+        courseId: courseId === 'all' ? undefined : courseId,
+        batchId: batchId === 'all' ? undefined : batchId,
+        isRestricted: isRestricted === 'all' ? undefined : isRestricted === 'true'
+      });
+      const allStudents = allStudentsRes?.data || [];
+
+      if (allStudents.length === 0) {
+        alert('No students found with the current filters.');
+        return;
+      }
+
+      // Determine batch name for the export
+      let batchNameMap: Record<string, string> = {};
+      const selectedBatch = batches?.find((b: any) => b._id === batchId);
+
+      if (batchId !== 'all' && selectedBatch) {
+        // All students belong to this batch
+        allStudents.forEach((s: any) => {
+          batchNameMap[s._id] = selectedBatch.name;
+        });
+      } else {
+        // Fetch enrollments for each student to get batch names
+        try {
+          const enrollRes = await EnrollmentService.getAll({ limit: 10000 });
+          const enrollments = enrollRes?.data || [];
+          enrollments.forEach((e: any) => {
+            const studentId = e.student?._id || e.student;
+            const bName = e.batch?.name || '';
+            if (studentId && bName) {
+              if (batchNameMap[studentId]) {
+                // Append if student has multiple batches
+                if (!batchNameMap[studentId].includes(bName)) {
+                  batchNameMap[studentId] += `, ${bName}`;
+                }
+              } else {
+                batchNameMap[studentId] = bName;
+              }
+            }
+          });
+        } catch {
+          // If enrollment fetch fails, leave batch empty
+        }
+      }
+
+      // Build rows
+      const rows = allStudents.map((s: any, idx: number) => ({
+        'SL': idx + 1,
+        'Name': s.user?.fullName || s.fullName || '',
+        'OMR Roll': s.omrRoll || '',
+        'Batch': batchNameMap[s._id] || '',
+        'Phone': s.user?.phoneNumber || s.phoneNumber || '',
+        'Guardian Phone': s.guardianPhone || '',
+      }));
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      // Set column widths
+      ws['!cols'] = [
+        { wch: 5 },   // SL
+        { wch: 30 },  // Name
+        { wch: 12 },  // OMR Roll
+        { wch: 25 },  // Batch
+        { wch: 18 },  // Phone
+        { wch: 18 },  // Guardian Phone
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Students');
+
+      const fileName = selectedBatch 
+        ? `Students_${selectedBatch.name.replace(/\s+/g, '_')}.xlsx`
+        : 'All_Students.xlsx';
+      XLSX.writeFile(wb, fileName);
+    } catch (err) {
+      console.error('Export failed:', err);
+      alert('Failed to export student data. Please try again.');
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -403,6 +495,13 @@ export default function StudentsPage() {
           </div>
         </div>
         <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+          <Button 
+            onClick={handleExportExcel}
+            disabled={isExporting}
+            className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 hover:bg-emerald-500 hover:text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto transition-all"
+          >
+            {isExporting ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin" /> : <Download className="h-4 w-4 md:h-5 md:w-5" />} {isExporting ? 'EXPORTING...' : 'EXPORT EXCEL'}
+          </Button>
           <Button 
             onClick={() => setIsBulkModalOpen(true)}
             className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-muted text-foreground border border-border hover:bg-muted/80 text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto"
