@@ -169,15 +169,27 @@ export default function StudentsPage() {
   const handleExportExcel = async () => {
     setIsExporting(true);
     try {
-      // Fetch all students matching current filters with high limit
-      const allStudentsRes = await StudentService.getAll({
-        limit: 10000,
-        search: debouncedSearch || undefined,
-        courseId: courseId === 'all' ? undefined : courseId,
-        batchId: batchId === 'all' ? undefined : batchId,
-        isRestricted: isRestricted === 'all' ? undefined : isRestricted === 'true'
-      });
-      const allStudents = allStudentsRes?.data || [];
+      // Fetch all students matching current filters using paginated chunks
+      let allStudents: any[] = [];
+      let currentPage = 1;
+      let totalPages = 1;
+
+      do {
+        const allStudentsRes = await StudentService.getAll({
+          page: currentPage,
+          limit: 1000,
+          search: debouncedSearch || undefined,
+          courseId: courseId === 'all' ? undefined : courseId,
+          batchId: batchId === 'all' ? undefined : batchId,
+          isRestricted: isRestricted === 'all' ? undefined : isRestricted === 'true'
+        });
+        
+        if (allStudentsRes?.data) {
+          allStudents = [...allStudents, ...allStudentsRes.data];
+        }
+        totalPages = allStudentsRes?.totalPages || 1;
+        currentPage++;
+      } while (currentPage <= totalPages);
 
       if (allStudents.length === 0) {
         alert('No students found with the current filters.');
@@ -194,11 +206,22 @@ export default function StudentsPage() {
           batchNameMap[s._id] = selectedBatch.name;
         });
       } else {
-        // Fetch enrollments for each student to get batch names
+        // Fetch enrollments for each student to get batch names using paginated chunks
         try {
-          const enrollRes = await EnrollmentService.getAll({ limit: 10000 });
-          const enrollments = enrollRes?.data || [];
-          enrollments.forEach((e: any) => {
+          let allEnrollments: any[] = [];
+          let enrPage = 1;
+          let enrTotalPages = 1;
+
+          do {
+            const enrollRes = await EnrollmentService.getAll({ page: enrPage, limit: 1000 });
+            if (enrollRes?.data) {
+              allEnrollments = [...allEnrollments, ...enrollRes.data];
+            }
+            enrTotalPages = enrollRes?.totalPages || 1;
+            enrPage++;
+          } while (enrPage <= enrTotalPages);
+
+          allEnrollments.forEach((e: any) => {
             const studentId = e.student?._id || e.student;
             const bName = e.batch?.name || '';
             if (studentId && bName) {
