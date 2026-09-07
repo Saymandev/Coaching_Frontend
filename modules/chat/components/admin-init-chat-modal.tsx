@@ -118,7 +118,7 @@ export function AdminInitChatModal({ onSelectUser, buttonText = "Initialize Over
                       <span className="text-[9px] font-bold text-brand-500 uppercase tracking-widest">{u.role}</span>
                     </div>
                   </div>
-                  <UserPlus className="h-4 w-4 text-white/20 group-hover:text-brand-500 transition-colors" />
+                  <UserPlus className="h-4 w-4 text-muted-foreground/50 group-hover:text-brand-500 transition-colors" />
                 </div>
               ))
             )}

@@ -385,7 +385,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-[#050505] relative overflow-hidden">
+    <div className="flex-1 flex flex-col bg-background relative overflow-hidden">
       {/* HUD Background Decoration */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
@@ -469,7 +469,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                   {senderAvatar ? (
                     <img src={senderAvatar} alt="" className="h-full w-full object-cover" />
                   ) : (
-                    <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-white/10 to-transparent">
+                    <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-foreground/10 to-transparent">
                        <span className="text-[8px] md:text-[10px] font-black uppercase text-muted-foreground/50">{msg.sender?.fullName?.charAt(0)}</span>
                     </div>
                   )}
@@ -700,8 +700,8 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         )}
 
         <div className={cn(
-          "p-2 rounded-[2rem] bg-white/[0.03] border backdrop-blur-xl flex items-center gap-2 shadow-2xl transition-all",
-          isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-border",
+          "p-2 rounded-[2rem] bg-muted/50 border backdrop-blur-xl flex items-center gap-2 shadow-2xl transition-all",
+          isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : (isFocused ? "border-brand-500/50 shadow-brand-500/5" : "border-border/50"),
           isRecording && "border-brand-500/50 bg-brand-500/5"
         )}>
           <input type="file" hidden ref={fileInputRef} onChange={handleFileUpload} />
