@@ -24,7 +24,7 @@ import {
 
 export const navigationItems = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
-  /*
+ 
   {
     name: 'Intelligence',
     items: [
@@ -32,7 +32,7 @@ export const navigationItems = [
       { name: 'Financial Reports', href: '/admin/reports', icon: ClipboardList },
     ],
   },
-  */
+ 
   {
     name: 'STUDENT',
     items: [
@@ -47,7 +47,7 @@ export const navigationItems = [
     items: [
       { name: 'Courses', href: '/admin/courses', icon: BookOpen },
       { name: 'Batches', href: '/admin/batches', icon: TableProperties },
-      // { name: 'Content Library', href: '/admin/content', icon: Layers },
+      { name: 'Content Library', href: '/admin/content', icon: Layers },
     ],
   },
   {
@@ -56,7 +56,7 @@ export const navigationItems = [
       { name: 'Exams', href: '/admin/exams', icon: FileText },
       { name: 'Results', href: '/admin/results', icon: BarChart3 },
       { name: 'OMR Scan', href: '/admin/offline-exams', icon: Printer },
-      // { name: 'Assignments', href: '/admin/assignments', icon: ClipboardList },
+      { name: 'Assignments', href: '/admin/assignments', icon: ClipboardList },
     ],
   },
   {
@@ -64,12 +64,12 @@ export const navigationItems = [
     items: [
       { name: 'Enrollments', href: '/admin/enrollments', icon: ClipboardList },
       { name: 'Payments', href: '/admin/payments', icon: CreditCard },
-      // { name: 'Coupon Registry', href: '/admin/payments/coupons', icon: Layers },
-      // { name: 'Live Classes', href: '/admin/live-classes', icon: Video },
+      { name: 'Coupon Registry', href: '/admin/payments/coupons', icon: Layers },
+      { name: 'Live Classes', href: '/admin/live-classes', icon: Video },
       { name: 'Chat', href: '/admin/chat', icon: MessageSquare },
-      // { name: 'Doubt Portal', href: '/admin/doubts', icon: Bell },
-      // { name: 'Gamification', href: '/admin/gamification', icon: Gamepad2 },
-      // { name: 'Broadcast', href: '/admin/notifications', icon: Bell },
+      { name: 'Doubt Portal', href: '/admin/doubts', icon: Bell },
+      { name: 'Lider Board', href: '/admin/gamification', icon: Gamepad2 },
+      { name: 'Broadcast', href: '/admin/notifications', icon: Bell },
       { name: 'SMS Outbox', href: '/admin/sms', icon: MessageSquare },
     ],
   },

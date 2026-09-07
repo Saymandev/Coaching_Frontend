@@ -125,8 +125,7 @@ export default function StudentDashboard() {
                      </div>
                      <div className="space-y-0.5 md:space-y-1">
                         <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-[0.9]">
-                          <span className="text-white/40">Active</span> 
-                          <span className="text-white">Commander</span> 
+                          
                           <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent drop-shadow-2xl">{user?.fullName?.split(' ')[0]}</span>
                         </h1>
                      </div>

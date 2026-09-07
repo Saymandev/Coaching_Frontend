@@ -31,17 +31,17 @@ const studentNavItems = [
     name: 'Academic Core',
     items: [
       { name: 'Dashboard', href: '/dashboard', icon: LayoutGrid },
-      // { name: 'Study Matrix', href: '/courses', icon: BookOpen },
-      // { name: 'Explore Units', href: '/explore', icon: Rocket },
-      // { name: 'Live Academy', href: '/courses/live', icon: Video },
+      { name: 'Classes', href: '/courses', icon: BookOpen },
+      { name: 'Study Material', href: '/explore', icon: Rocket },
+      { name: 'Live Academy', href: '/courses/live', icon: Video },
     ]
   },
   {
     name: 'Engagement',
     items: [
       { name: 'Exams', href: '/courses/exams', icon: BarChart3 },
-      // { name: 'Assignments', href: '/courses/assignments', icon: FileText },
-      // { name: 'Doubts', href: '/courses/doubts', icon: HelpCircle },
+      { name: 'Assignments', href: '/courses/assignments', icon: FileText },
+      { name: 'Doubts', href: '/courses/doubts', icon: HelpCircle },
       { name: 'Chat', href: '/chat', icon: MessageSquare },
     ]
   },
