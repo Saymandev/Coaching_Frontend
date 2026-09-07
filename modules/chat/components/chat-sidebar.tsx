@@ -10,7 +10,8 @@ import {
   Users, 
   BookOpen,
   Circle,
-  UserPlus
+  UserPlus,
+  ShieldAlert
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/hooks/api/use-session';
