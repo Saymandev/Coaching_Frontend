@@ -53,7 +53,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
       hscRegistration: '',
       board: '',
       avatarUrl: '',
-      password: '',
+      password: '123456',
       guardian: '',
       createGuardianProfile: false,
       guardianEmail: '',
