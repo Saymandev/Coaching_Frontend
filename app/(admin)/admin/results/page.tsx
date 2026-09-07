@@ -720,6 +720,15 @@ export default function ResultsPage() {
                                         'bg-muted/50 text-white/30'
                                   }`}>{optionLetter}</span>
                                 <MathRenderer content={opt} />
+                                {question.optionImageUrls && question.optionImageUrls[oi] && (
+                                  <div className="ml-2">
+                                    <img 
+                                      src={question.optionImageUrls[oi]} 
+                                      alt={`Option ${optionLetter}`} 
+                                      className="max-h-[60px] object-contain rounded border border-border/50"
+                                    />
+                                  </div>
+                                )}
                                 {isCorrectAndChosen && <CheckCircle2 className="h-4 w-4 ml-auto text-brand-500" />}
                                 {isCorrectOption && !isStudentChoice && <CheckCircle2 className="h-3 w-3 ml-auto text-brand-500/50" />}
                                 {isWrongChoice && <span className="ml-auto text-[9px] text-red-400 font-black">✗</span>}

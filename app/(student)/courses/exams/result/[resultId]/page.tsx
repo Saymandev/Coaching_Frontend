@@ -307,7 +307,16 @@ export default function ExamResultPage() {
                                       {optionLabel}
                                    </div>
                                    <span className="text-sm font-medium leading-relaxed flex-1 break-words">
-                                      <MathRenderer content={option} />
+                                      {option && <MathRenderer content={option} />}
+                                      {examQuestion.optionImageUrls && examQuestion.optionImageUrls[optIdx] && (
+                                         <div className="mt-2">
+                                            <img 
+                                               src={examQuestion.optionImageUrls[optIdx]} 
+                                               alt={`Option ${optionLabel}`} 
+                                               className="max-h-[100px] object-contain rounded-md border border-border/50"
+                                            />
+                                         </div>
+                                      )}
                                    </span>
                                    {iconEl}
                                    {isStudentPick && (
