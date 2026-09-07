@@ -219,7 +219,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         examMode: initialData.examMode || 'traditional',
         pdfUrl: initialData.pdfUrl || '',
         globalBonusMarks: initialData.globalBonusMarks || 0,
-        questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '', explanationImageUrl: q.explanationImageUrl || '', isGraceMark: q.isGraceMark || false })),
+        questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '', explanationImageUrl: q.explanationImageUrl || '', isGraceMark: q.isGraceMark || false, optionImageUrls: q.optionImageUrls || ['', '', '', ''] })),
       });
     } else if (open) {
       form.reset({
