@@ -68,7 +68,7 @@ export default function AchievementsPage() {
                      <span className="text-[10px] font-black uppercase tracking-[0.6em] text-brand-500/60 italic">Profile Sync: Elite Status</span>
                   </div>
                   <h1 className="text-6xl lg:text-8xl font-black uppercase italic tracking-tighter text-foreground leading-[0.85]">
-                    Prestige <br/><span className="bg-gradient-to-r from-brand-400 to-blue-500 bg-clip-text text-transparent">Vault</span>
+                    Prestige <span className="bg-gradient-to-r from-brand-400 to-blue-500 bg-clip-text text-transparent">Vault</span>
                   </h1>
                </div>
 

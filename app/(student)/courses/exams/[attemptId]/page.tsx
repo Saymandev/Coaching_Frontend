@@ -273,8 +273,8 @@ export default function ExamCockpitPage() {
           <div className="space-y-3">
             <h2 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Exam Rules</h2>
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 leading-relaxed">
-              This exam requires fullscreen mode for integrity monitoring.<br/>
-              Copy, paste, and keyboard shortcuts will be disabled.<br/>
+              This exam requires fullscreen mode for integrity monitoring.
+              Copy, paste, and keyboard shortcuts will be disabled.
               Tab switching will trigger violation warnings.
             </p>
           </div>

@@ -202,7 +202,7 @@ export default function ReportsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Intelligence</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none text-foreground">
-            Institutional <br/> <span className="text-brand-500 not-italic">Reports</span>
+            Institutional  <span className="text-brand-500 not-italic">Reports</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Audit Engine <ChevronRight className="h-3 w-3" /> STUDENT Diagnostics
@@ -429,7 +429,7 @@ export default function ReportsPage() {
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-widest opacity-60 italic text-black">Institutional Integrity</span>
                   <p className="text-xl font-black leading-tight max-w-[90%] uppercase tracking-tighter italic text-black">
-                    Certified Financial <br/> Auditing Protocol <br/> v4.0.0
+                    Certified Financial  Auditing Protocol  v4.0.0
                   </p>
                   <p className="text-[10px] font-bold opacity-60 leading-relaxed uppercase text-black">
                     Every transaction is hashed and indexed for full administrative transparency.

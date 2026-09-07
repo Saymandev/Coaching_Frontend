@@ -58,7 +58,7 @@ export default function TeacherCoursesPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Curriculum: Assigned Modules</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Assigned <br/> <span className="text-blue-500 not-italic">Course Nodes</span>
+            Assigned  <span className="text-blue-500 not-italic">Course Nodes</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Academic LIST <ChevronRight className="h-3 w-3" /> Mentor Verification

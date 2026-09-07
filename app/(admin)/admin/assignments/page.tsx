@@ -122,7 +122,7 @@ export default function AssignmentsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Evaluations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Assignment <br/> <span className="text-brand-500 not-italic">Hub</span>
+            Assignment  <span className="text-brand-500 not-italic">Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Evaluation Hub <ChevronRight className="h-3 w-3" /> Task Index

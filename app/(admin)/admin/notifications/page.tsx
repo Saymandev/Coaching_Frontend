@@ -51,7 +51,7 @@ export default function NotificationsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Operations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Broadcast <br/> <span className="text-brand-500 not-italic">Center</span>
+            Broadcast  <span className="text-brand-500 not-italic">Center</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Transmission Hub <ChevronRight className="h-3 w-3" /> STUDENT Alerts
@@ -168,7 +168,7 @@ export default function NotificationsPage() {
                   <div className="h-12 w-12 rounded-2xl bg-background/20 flex items-center justify-center">
                      <AlertCircle className="h-6 w-6" />
                   </div>
-                  <h3 className="text-2xl font-black uppercase italic tracking-tighter leading-tight">Critical <br/> Transmission Mode</h3>
+                  <h3 className="text-2xl font-black uppercase italic tracking-tighter leading-tight">Critical  Transmission Mode</h3>
                   <p className="text-[10px] font-bold uppercase tracking-widest leading-relaxed opacity-60">
                     Direct protocols for institutional lockdowns, emergency evacuations, and system-wide synchronization.
                   </p>

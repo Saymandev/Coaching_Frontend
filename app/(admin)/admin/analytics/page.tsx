@@ -78,7 +78,7 @@ export default function AnalyticsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Analytics Engine</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Intelligence <br/> <span className="text-brand-500 not-italic">Diagnostic</span>
+            Intelligence  <span className="text-brand-500 not-italic">Diagnostic</span>
           </h1>
           <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] bg-muted/50 py-1.5 px-4 rounded-full border border-border w-fit">
             System Telemetry <ChevronRight className="h-3 w-3" /> Real-time Audit

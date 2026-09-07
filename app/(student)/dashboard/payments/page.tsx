@@ -58,7 +58,7 @@ export default function StudentPaymentsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Financial Ledger: Student Access</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Billing <br/> <span className="text-brand-500 not-italic">& Archives</span>
+            Billing  <span className="text-brand-500 not-italic">& Archives</span>
           </h1>
           <p className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest max-w-md mt-2">
              Verify your institutional contributions and download official tax receipts for your academic archives.
@@ -189,7 +189,7 @@ export default function StudentPaymentsPage() {
          <div className="absolute top-0 right-0 p-32 bg-muted rounded-full -m-16 group-hover:scale-110 transition-transform blur-2xl pointer-events-none" />
          
          <div className="space-y-4 relative z-10 max-w-xl">
-            <h3 className="text-3xl font-black uppercase italic tracking-tighter leading-tight">Financial <br/> Transparency</h3>
+            <h3 className="text-3xl font-black uppercase italic tracking-tighter leading-tight">Financial  Transparency</h3>
             <p className="text-[10px] font-bold uppercase tracking-widest leading-relaxed opacity-70">
               Your payments support the institutional evolution. All transactions are recorded in the central academic ledger for maximum security and accountability.
             </p>

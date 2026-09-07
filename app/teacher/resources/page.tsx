@@ -101,7 +101,7 @@ export default function TeacherResourcesPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Repository: Mentor Assets</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Curriculum <br/> <span className="text-brand-500 not-italic">Asset Library</span>
+            Curriculum  <span className="text-brand-500 not-italic">Asset Library</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Academic Nodes <ChevronRight className="h-3 w-3" /> Storage Matrix

@@ -388,10 +388,10 @@ export const OMRSheetGenerator = React.forwardRef<HTMLDivElement, OMRSheetGenera
           }}>
             <span style={{ fontWeight: 700 }}>
               ১. উত্তরপত্রে ইংরেজি বল, কালো ও মোটা প্রভৃতি কলম দিয়ে পূরণ করতে হবে।
-            </span><br/>
+            </span>
             <span style={{ fontWeight: 700 }}>
               ২. প্রত্যেক প্রশ্নের সঠিক উত্তরের বৃত্ত সম্পূর্ণভাবে কালো (⬤) করতে হবে।
-            </span><br/>
+            </span>
             <span style={{ fontWeight: 700 }}>
               {hasNegativeMarking 
                 ? `৩. প্রতিটি ভুল উত্তরের জন্য (${negativeMarkValue}) নম্বর কাটা যাবে।`

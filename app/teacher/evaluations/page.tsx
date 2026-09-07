@@ -76,7 +76,7 @@ export default function GlobalEvaluationsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Evaluation: Global Oversight</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Academic <br/> <span className="text-blue-500 not-italic">Evaluation Hub</span>
+            Academic  <span className="text-blue-500 not-italic">Evaluation Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Assessment Matrix <ChevronRight className="h-3 w-3" /> All Evaluative Tasks

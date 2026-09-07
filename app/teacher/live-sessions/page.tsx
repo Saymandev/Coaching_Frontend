@@ -93,7 +93,7 @@ export default function TeacherLiveSessionsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Broadcast: Live Operations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Temporal <br/> <span className="text-brand-500 not-italic">Session Matrix</span>
+            Temporal  <span className="text-brand-500 not-italic">Session Matrix</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Command Center <ChevronRight className="h-3 w-3" /> Synchronous Instruction

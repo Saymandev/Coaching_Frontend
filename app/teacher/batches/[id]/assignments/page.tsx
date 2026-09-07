@@ -119,7 +119,7 @@ export default function BatchAssignmentsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Batch Evaluation BATCH</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            {batch?.name} <br/> <span className="text-brand-500 not-italic text-2xl md:text-4xl">Assignment Terminal</span>
+            {batch?.name}  <span className="text-brand-500 not-italic text-2xl md:text-4xl">Assignment Terminal</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Curriculum Node <ChevronRight className="h-3 w-3" /> Evaluation Suite
