@@ -691,7 +691,7 @@ export default function ExamCockpitPage() {
                        >
                           <span className={cn(
                              "text-[9px] font-black uppercase tracking-widest",
-                             currentQuestionIndex === idx ? "text-red-500" : (answers[q._id] ? "text-muted-foreground" : "text-white/20")
+                             currentQuestionIndex === idx ? "text-red-500" : (answers[q._id] ? "text-muted-foreground" : "text-muted-foreground/30")
                           )}>
                              {String(idx + 1).padStart(2, '0')}
                           </span>
@@ -730,7 +730,7 @@ export default function ExamCockpitPage() {
                     >
                        <span className={cn(
                           "text-[9px] font-black uppercase tracking-widest",
-                          currentQuestionIndex === idx ? "text-red-500" : (answers[q._id] ? "text-muted-foreground" : "text-white/20")
+                          currentQuestionIndex === idx ? "text-red-500" : (answers[q._id] ? "text-muted-foreground" : "text-muted-foreground/30")
                        )}>
                           {String(idx + 1).padStart(2, '0')}
                        </span>
