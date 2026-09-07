@@ -825,7 +825,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
               <div 
                 onContextMenu={(e) => e.preventDefault()}
                 className={cn(
-                  "w-full aspect-video bg-card group relative overflow-hidden transition-all duration-700",
+                  "w-full aspect-video bg-black group relative overflow-hidden transition-all duration-700",
                   isTheatreMode ? "rounded-none" : "rounded-none md:rounded-[2.5rem] shadow-2xl border-b md:border border-border"
                 )}
                 style={{ userSelect: 'none', WebkitTouchCallout: 'none' } as any}
@@ -840,7 +840,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                     size="sm" 
                     variant="secondary" 
                     onClick={() => setIsTheatreMode(!isTheatreMode)}
-                    className="h-9 bg-background/60 backdrop-blur-md border border-border hover:bg-brand-500 hover:text-black transition-all rounded-lg text-[9px] font-black uppercase tracking-widest italic flex items-center gap-2"
+                    className="h-9 bg-black/60 backdrop-blur-md border border-white/10 hover:bg-brand-500 hover:text-black text-white transition-all rounded-lg text-[9px] font-black uppercase tracking-widest italic flex items-center gap-2"
                   >
                     {isTheatreMode ? <Minimize2 className="h-3 w-3" /> : <Monitor className="h-3 w-3" />}
                     {isTheatreMode ? "Exit Cinema" : "Cinema Mode"}
@@ -858,7 +858,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                     </div>
 
                     {!streamUrl && (
-                      <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-background gap-4">
+                      <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black gap-4">
                         <Loader2 className="h-10 w-10 text-brand-500 animate-spin" />
                         <p className="text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/40">Initializing Secure Stream...</p>
                       </div>
@@ -894,7 +894,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
-                          className="absolute inset-0 z-[100] bg-background/90 backdrop-blur-2xl flex flex-col items-center justify-center p-12 text-center"
+                          className="absolute inset-0 z-[100] bg-black/90 backdrop-blur-2xl flex flex-col items-center justify-center p-12 text-center"
                         >
                            <div className="h-24 w-24 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-8 animate-pulse">
                               <Lock className="h-10 w-10 text-red-500" />
@@ -921,11 +921,11 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                       className="absolute pointer-events-none z-30 opacity-20 select-none whitespace-nowrap"
                     >
                       <div className="flex flex-col items-center">
-                        <span className="text-[9px] font-black uppercase text-brand-500 tracking-[0.3em] bg-background/40 px-2 py-0.5 rounded-lg border border-brand-500/10 backdrop-blur-md">{user?.email}</span>
+                        <span className="text-[9px] font-black uppercase text-brand-500 tracking-[0.3em] bg-black/40 px-2 py-0.5 rounded-lg border border-brand-500/10 backdrop-blur-md">{user?.email}</span>
                         <div className="flex gap-2 items-center mt-0.5">
-                           <span className="text-[7px] font-bold text-muted-foreground/50 tracking-[0.2em] italic leading-none">{userIp}</span>
+                           <span className="text-[7px] font-bold text-white/50 tracking-[0.2em] italic leading-none">{userIp}</span>
                            <div className="h-1 w-1 rounded-full bg-brand-500/40" />
-                           <span className="text-[7px] font-bold text-muted-foreground/50 tracking-[0.2em] italic leading-none">{new Date().toLocaleTimeString()}</span>
+                           <span className="text-[7px] font-bold text-white/50 tracking-[0.2em] italic leading-none">{new Date().toLocaleTimeString()}</span>
                         </div>
                       </div>
                     </motion.div>
@@ -975,24 +975,24 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
 
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-6">
-                              <button onClick={togglePlay} className="text-foreground hover:text-brand-500 transition-all">
+                              <button onClick={togglePlay} className="text-white hover:text-brand-500 transition-all">
                                 {isPlaying ? <Pause className="h-6 w-6 fill-current" /> : <Play className="h-6 w-6 fill-current" />}
                               </button>
                               
                               <div className="flex items-center gap-3">
-                                <button onClick={handlePrevLesson} className="text-muted-foreground/50 hover:text-foreground transition-all p-1">
+                                <button onClick={handlePrevLesson} className="text-white/50 hover:text-white transition-all p-1">
                                   <ChevronLeft className="h-5 w-5" />
                                 </button>
-                                <button onClick={handleNextLesson} className="text-muted-foreground/50 hover:text-foreground transition-all p-1">
+                                <button onClick={handleNextLesson} className="text-white/50 hover:text-white transition-all p-1">
                                   <ChevronRight className="h-5 w-5" />
                                 </button>
                               </div>
 
                               <div className="flex items-center gap-4 ml-2">
-                                <button onClick={() => skip(-10)} className="hidden xs:block text-muted-foreground hover:text-foreground transition-all">
+                                <button onClick={() => skip(-10)} className="hidden xs:block text-white/70 hover:text-white transition-all">
                                   <RotateCcw className="h-4 w-4" />
                                 </button>
-                                <span className="text-[9px] md:text-[10px] font-black text-foreground/80 font-mono tracking-widest whitespace-nowrap">
+                                <span className="text-[9px] md:text-[10px] font-black text-white/90 font-mono tracking-widest whitespace-nowrap">
                                   {Math.floor(currentTime / 60)}:{Math.floor(currentTime % 60).toString().padStart(2, '0')} <span className="text-white/20">/</span> {Math.floor(duration / 60)}:{Math.floor(duration % 60).toString().padStart(2, '0')}
                                 </span>
                               </div>
@@ -1000,7 +1000,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
 
                             <div className="flex items-center gap-4">
                               <div className="flex items-center gap-2 group/volume relative">
-                                <button onClick={() => setIsMuted(!isMuted)} className="text-muted-foreground hover:text-foreground transition-all">
+                                <button onClick={() => setIsMuted(!isMuted)} className="text-white/70 hover:text-white transition-all">
                                   {isMuted || volume === 0 ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                                 </button>
                                 <input
@@ -1016,13 +1016,13 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                               <select 
                                 value={playbackSpeed}
                                 onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
-                                className="bg-transparent text-[9px] font-black text-muted-foreground hover:text-foreground outline-none cursor-pointer uppercase tracking-tighter"
+                                className="bg-transparent text-[9px] font-black text-white/70 hover:text-white outline-none cursor-pointer uppercase tracking-tighter"
                               >
                                 {[0.5, 0.75, 1, 1.25, 1.5, 2].map(speed => (
-                                  <option key={speed} value={speed} className="bg-background text-foreground">{speed}x Speed</option>
+                                  <option key={speed} value={speed} className="bg-[#050505] text-white">{speed}x Speed</option>
                                 ))}
                               </select>
-                              <button onClick={() => setIsTheatreMode(!isTheatreMode)} className="hidden md:block text-muted-foreground hover:text-brand-500 transition-all">
+                              <button onClick={() => setIsTheatreMode(!isTheatreMode)} className="hidden md:block text-white/70 hover:text-brand-500 transition-all">
                                 <Monitor className="h-4 w-4" />
                               </button>
                               <button onClick={toggleFullscreen} className="text-brand-500 hover:text-brand-400 transition-all p-1">
