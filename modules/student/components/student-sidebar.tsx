@@ -107,9 +107,7 @@ export const StudentSidebar = () => {
               exit={{ opacity: 0, x: -20 }}
               className="flex items-center gap-3"
             >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-                <ShieldCheck className="text-black h-5 w-5" />
-              </div>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
               <div className="flex flex-col">
                 <span className="text-[15px] font-black tracking-tighter uppercase italic leading-none">ZAHID ADMISSION</span>
                 <span className="text-[10px] font-bold text-brand-500 uppercase tracking-[0.2em] leading-none mt-1">CARE</span>
@@ -145,9 +143,7 @@ export const StudentSidebar = () => {
                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mb-1">Student Rank</span>
                         <span className="text-xl font-black italic text-foreground tracking-tighter">Level {currentLevel}</span>
                      </div>
-                     <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
-                        <Award className="h-5 w-5 text-brand-500" />
-                     </div>
+                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
                   </div>
 
                   <div className="space-y-2">

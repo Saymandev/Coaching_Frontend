@@ -57,7 +57,7 @@ export default function TeacherDashboard() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Mentor</span>
           </div>
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Welcome Back, <br className="hidden md:block" /> <span className="text-brand-500 not-italic">{user?.fullName?.split(' ')[0]}</span>
+            Welcome Back, <span className="text-brand-500 not-italic">{user?.fullName?.split(' ')[0]}</span>
           </h1>
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Tactical Overview <ChevronRight className="h-3 w-3" /> Optimal

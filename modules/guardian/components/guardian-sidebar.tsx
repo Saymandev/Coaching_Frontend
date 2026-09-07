@@ -81,9 +81,7 @@ export const GuardianSidebar = () => {
               exit={{ opacity: 0, x: -20 }}
               className="flex items-center gap-3"
             >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.3)]">
-                <ShieldCheck className="text-black h-5 w-5" />
-              </div>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
               <div className="flex flex-col">
                 <span className="text-[15px] font-black tracking-tighter uppercase italic leading-none">Guardian</span>
                 <span className="text-[10px] font-bold text-amber-500 uppercase tracking-[0.2em] leading-none mt-1">Matrix</span>

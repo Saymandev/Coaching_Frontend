@@ -222,7 +222,7 @@ export default function GuardianDashboardPage() {
                   <div className="relative z-10 space-y-4 md:space-y-6">
                      <div className="space-y-1 md:space-y-2">
                         <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-60">Strategic Action</span>
-                        <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter leading-tight">Financial <br className="hidden md:block" /> Handshake</h3>
+                        <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter leading-tight">Financial  Handshake</h3>
                      </div>
                      <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-background/5 border border-black/10">
                         <div className="flex items-center justify-between mb-1">

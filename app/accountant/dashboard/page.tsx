@@ -210,7 +210,7 @@ export default function AccountantDashboardPage() {
               <div className="relative z-10 space-y-4 md:space-y-6">
                  <div className="space-y-1 md:space-y-2">
                     <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-60">Compliance Audit</span>
-                    <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter leading-tight">Overdue <br className="hidden md:block" /> Balances</h3>
+                    <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter leading-tight">Overdue  Balances</h3>
                  </div>
                  <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-background/10 border border-border backdrop-blur-sm">
                     <div className="flex items-center justify-between mb-1">

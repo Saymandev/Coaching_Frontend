@@ -63,9 +63,7 @@ export function TeacherSidebar() {
         {/* Logo Section */}
         <div className="flex items-center justify-between px-2 mb-10 h-12">
           <div className="flex items-center gap-4">
-            <div className="h-10 w-10 bg-brand-500 rounded-2xl flex items-center justify-center shadow-lg shadow-brand-500/20 shrink-0">
-               <Briefcase className="text-black h-5 w-5" />
-            </div>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
             <div className={cn(
               "flex flex-col transition-all duration-300",
               !isSidebarOpen && "opacity-0 invisible translate-x-[-10px]"

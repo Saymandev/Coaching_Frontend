@@ -49,9 +49,7 @@ export const Sidebar = () => {
               exit={{ opacity: 0, x: -20 }}
               className="flex items-center gap-2"
             >
-              <div className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center shrink-0">
-                <ShieldCheck className="text-black h-5 w-5" />
-              </div>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
               <span className="text-lg font-black tracking-tighter uppercase italic truncate">{brandName}</span>
             </motion.div>
           )}

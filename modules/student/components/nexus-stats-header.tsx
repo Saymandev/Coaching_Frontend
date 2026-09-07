@@ -55,7 +55,7 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
 
           <div className="space-y-2">
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-none">
-              Welcome Back, <br />
+              Welcome Back, 
               <span className="text-brand-500 leading-normal">{user?.fullName.split(' ')[0]}</span>
             </h1>
             <p className="text-muted-foreground/60 text-xs lg:text-sm font-bold uppercase tracking-[0.2em] max-w-xl italic">

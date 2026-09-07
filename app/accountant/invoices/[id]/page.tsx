@@ -210,8 +210,8 @@ export default function InvoicePrintPage() {
                 </div>
               </div>
               <div className="text-xs font-bold text-black/60 uppercase tracking-widest leading-relaxed">
-                123 Academy Road, Education District<br />
-                Dhaka, Bangladesh 1000<br />
+                123 Academy Road, Education District
+                Dhaka, Bangladesh 1000
                 support@zahidvai.edu
               </div>
             </div>
@@ -231,7 +231,7 @@ export default function InvoicePrintPage() {
               <div>
                 <h3 className="text-lg font-black uppercase tracking-tight text-black">{invoice.student?.user?.fullName || 'Walk-in Student'}</h3>
                 <div className="text-xs font-bold text-black/60 uppercase tracking-widest mt-1">
-                  ID: {invoice.student?._id?.toString().slice(-6).toUpperCase() || 'N/A'}<br />
+                  ID: {invoice.student?._id?.toString().slice(-6).toUpperCase() || 'N/A'}
                   {invoice.student?.user?.phone || 'No Contact Info'}
                 </div>
               </div>

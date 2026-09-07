@@ -66,7 +66,7 @@ export default function DashboardPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Dashboard</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter uppercase italic leading-none break-words">
-            Admin <br className="hidden md:block" /> <span className="text-brand-500 not-italic">Dashboard</span>
+            Admin  <span className="text-brand-500 not-italic">Dashboard</span>
           </h1>
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             System Online <Zap className="h-3 w-3 text-brand-500 fill-brand-500 animate-pulse" /> Real-time
