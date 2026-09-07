@@ -219,7 +219,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         examMode: initialData.examMode || 'traditional',
         pdfUrl: initialData.pdfUrl || '',
         globalBonusMarks: initialData.globalBonusMarks || 0,
-        questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '', explanationImageUrl: q.explanationImageUrl || '', isGraceMark: q.isGraceMark || false, optionImageUrls: q.optionImageUrls || ['', '', '', ''] })),
+        questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '', explanationImageUrl: q.explanationImageUrl || '', isGraceMark: q.isGraceMark || false, optionImageUrls: (q.optionImageUrls && q.optionImageUrls.length > 0) ? q.optionImageUrls : ['', '', '', ''] })),
       });
     } else if (open) {
       form.reset({
@@ -1038,7 +1038,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                          onClick={() => {
                            const currentQuestions = form.getValues('questions') || [];
                            const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
-                           append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
+                           append({ type: 'mcq', questionText: '', options: ['', '', '', ''], optionImageUrls: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
                          }}
                          className="h-10 px-6 rounded-xl border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                        >
