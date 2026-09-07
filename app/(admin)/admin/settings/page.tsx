@@ -23,6 +23,7 @@ import {
   Users
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ImageUpload } from '@/components/image-upload';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -72,21 +73,15 @@ function IdentityProfileTab() {
       <Card className="rounded-[2rem] border-border/50 bg-card">
         <CardContent className="p-8 space-y-6">
            <div className="flex gap-8 items-start">
-              <div className="w-32 h-32 rounded-2xl bg-muted/50 border border-border flex items-center justify-center overflow-hidden shrink-0 relative group">
-                 {formData.avatarUrl ? (
-                    <img src={formData.avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
-                 ) : (
-                    <User className="h-10 w-10 text-white/20" />
-                 )}
-                 <div className="absolute inset-0 bg-background/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                    <ImageIcon className="h-6 w-6 text-brand-500" />
-                 </div>
+              <div className="shrink-0 space-y-2">
+                 <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Profile Avatar</Label>
+                 <ImageUpload
+                    value={formData.avatarUrl}
+                    onChange={(url) => setFormData({...formData, avatarUrl: url})}
+                    className="w-32 h-32"
+                 />
               </div>
               <div className="space-y-6 flex-1">
-                 <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Avatar URL</Label>
-                    <Input value={formData.avatarUrl} onChange={e => setFormData({...formData, avatarUrl: e.target.value})} placeholder="https://..." className="bg-muted/50 border-border/50" />
-                 </div>
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
