@@ -701,7 +701,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
         <div className={cn(
           "p-2 rounded-[2rem] bg-muted/50 border backdrop-blur-xl flex items-center gap-2 shadow-2xl transition-all",
-          isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : (isFocused ? "border-brand-500/50 shadow-brand-500/5" : "border-border/50"),
+          isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-border/50 focus-within:border-brand-500/50 focus-within:shadow-brand-500/5",
           isRecording && "border-brand-500/50 bg-brand-500/5"
         )}>
           <input type="file" hidden ref={fileInputRef} onChange={handleFileUpload} />

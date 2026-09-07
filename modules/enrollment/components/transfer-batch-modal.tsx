@@ -77,7 +77,7 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
               <SelectTrigger className="bg-background/50 border-border h-12 rounded-xl focus:ring-blue-500/50">
                 <SelectValue placeholder={isLoadingBatches ? "Scanning cohorts..." : "Select target cohort"} />
               </SelectTrigger>
-              <SelectContent className="bg-[#0f0f0f] border-border text-foreground max-h-[200px]">
+              <SelectContent className="bg-popover border-border text-foreground max-h-[200px]">
                 {batches
                   .filter(b => b._id !== (typeof enrollment.batch === 'object' ? enrollment.batch?._id : enrollment.batch))
                   .map((batch) => (

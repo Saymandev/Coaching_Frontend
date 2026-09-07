@@ -209,7 +209,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                       <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 text-[10px] font-bold uppercase focus:border-brand-500/50">
                          <SelectValue placeholder="METHOD..." />
                       </SelectTrigger>
-                      <SelectContent className="bg-[#0f0f0f] border-border">
+                      <SelectContent className="bg-popover border-border">
                          <SelectItem value="bkash">BKASH</SelectItem>
                          <SelectItem value="nagad">NAGAD</SelectItem>
                          <SelectItem value="rocket">ROCKET</SelectItem>
