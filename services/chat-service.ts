@@ -13,6 +13,11 @@ export const ChatService = {
     return data;
   },
 
+  getAdminSurveillanceConversations: async (targetUserId: string) => {
+    const { data } = await api.get<Conversation[]>(`/chat/admin/surveillance/${targetUserId}`);
+    return data;
+  },
+
   sendMessage: async (roomId: string, content: string, type: string = 'TEXT') => {
     const { data } = await api.post<ChatMessage>('/chat', {
       roomId,
