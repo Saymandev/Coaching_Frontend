@@ -11,6 +11,9 @@ import {
   ScanLine, UploadCloud, Loader2, CheckCircle2, AlertTriangle, XCircle,
   User, ChevronRight, ArrowLeft, FileImage, ImagePlus
 } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { ExamService } from '@/services/exam-service';
+import { MathRenderer } from '@/components/ui/math-renderer';
 
 interface BulkOmrScannerProps {
   open: boolean;
@@ -40,6 +43,12 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+
+  const { data: exam } = useQuery({
+    queryKey: ['exam', examId],
+    queryFn: () => ExamService.getById(examId),
+    enabled: !!examId && phase === 'results',
+  });
 
   const reset = () => {
     setPhase('upload');
@@ -590,28 +599,46 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                       {reviewQs.map((r: any) => (
                         <div
                           key={r.questionNumber}
-                          className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/5 flex items-center justify-between"
+                          className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/5 flex flex-col"
                         >
                           <div className="flex items-center gap-3">
                             <span className="text-xs font-black w-8 text-muted-foreground">Q.{r.questionNumber}</span>
-                            <div className="flex gap-1.5">
-                              {['A', 'B', 'C', 'D'].map((opt) => (
-                                <button
-                                  key={opt}
-                                  type="button"
-                                  onClick={() => toggleOverride(reviewingIndex, r.questionNumber, opt)}
-                                  className={`w-7 h-7 rounded-full text-[10px] font-bold transition-all ${
-                                    r.detectedAnswer === opt
-                                      ? 'bg-brand-500 text-black border-brand-500'
-                                      : 'border border-border text-muted-foreground hover:border-brand-500/50'
-                                  }`}
-                                >
-                                  {opt}
-                                </button>
-                              ))}
-                            </div>
                           </div>
-                          <span className="text-[10px] font-bold text-amber-500">
+                          <div className="flex flex-col gap-2 w-full mt-2">
+                            {['A', 'B', 'C', 'D'].map((opt, idx) => {
+                              const examQuestion = exam?.questions?.[r.questionNumber - 1];
+                              const optionText = examQuestion?.options?.[idx] || '';
+                              const optionImage = examQuestion?.optionImageUrls?.[idx] || '';
+
+                              return (
+                                <div key={opt} className="flex items-center gap-3 bg-background/50 p-2 rounded-lg border border-border/50">
+                                  <button
+                                    onClick={() => toggleOverride(reviewingIndex, r.questionNumber, opt)}
+                                    className={`
+                                      h-8 w-8 rounded-full border-2 text-[10px] font-black transition-colors shrink-0
+                                      ${r.detectedAnswer === opt
+                                        ? 'bg-brand-500 border-brand-500 text-black'
+                                        : 'border-border/50 text-muted-foreground hover:border-brand-500/50'
+                                      }
+                                    `}
+                                  >
+                                    {opt}
+                                  </button>
+                                  {(optionText || optionImage) && (
+                                    <div className="flex items-center gap-2">
+                                      {optionImage && (
+                                        <img src={optionImage} alt={`Option ${opt}`} className="h-8 object-contain rounded bg-white" />
+                                      )}
+                                      {optionText && (
+                                        <span className="text-xs font-semibold text-foreground"><MathRenderer content={optionText} /></span>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                          <span className="text-[10px] font-bold text-amber-500 mt-2 self-end">
                             {r.confidenceScore}%
                           </span>
                         </div>

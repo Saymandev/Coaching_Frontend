@@ -6,6 +6,7 @@ export const questionSchema = z.object({
   type: z.union([z.literal('mcq'), z.literal('short_answer'), z.literal('essay'), z.literal('true_false')]),
   questionText: z.string().optional().default(''),
   options: z.array(z.string()).optional(),
+  optionImageUrls: z.array(z.string()).optional(),
   correctAnswer: z.string().optional(),
   marks: z.number().min(1, "Marks must be at least 1"),
   explanation: z.string().optional(),

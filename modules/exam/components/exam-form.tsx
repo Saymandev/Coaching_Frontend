@@ -99,6 +99,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         // Append all synthesized questions, applying the preferred marks
         const mappedQuestions = data.map(q => ({
           ...q,
+          optionImageUrls: q.optionImageUrls || ['', '', '', ''],
           marks: lastMarks
         }));
         mappedQuestions.forEach(q => append(q));
@@ -709,7 +710,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         onClick={() => {
                           const currentQuestions = form.getValues('questions') || [];
                           const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
-                          append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
+                          append({ type: 'mcq', questionText: '', options: ['', '', '', ''], optionImageUrls: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
                         }}
                         className="h-10 px-6 rounded-xl border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                       >
@@ -726,6 +727,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                              type: 'mcq' as const, 
                              questionText: '', 
                              options: ['', '', '', ''], 
+                             optionImageUrls: ['', '', '', ''],
                              correctAnswer: '', 
                              marks: lastMarks, 
                              explanation: '', 
@@ -886,14 +888,25 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                                         render={({ field }) => (
                                           <div className="relative group/opt space-y-1">
                                             <div className="relative">
-                                              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-muted-foreground/30">
+                                              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-muted-foreground/30 z-10">
                                                 {String.fromCharCode(65 + optIndex)}
                                               </div>
-                                              <Input 
-                                                {...field} 
-                                                placeholder={`Option ${optIndex + 1}... (supports LaTeX: $\\times$)`}
-                                                className="pl-8 bg-background/40 h-10 text-sm border-border/50" 
-                                              />
+                                              <div className="flex gap-2">
+                                                <Input 
+                                                  {...field} 
+                                                  placeholder={`Option ${optIndex + 1}... (supports LaTeX: $\\times$)`}
+                                                  className="pl-8 bg-background/40 h-10 text-sm border-border/50 flex-1" 
+                                                />
+                                                <FormField
+                                                  control={form.control}
+                                                  name={`questions.${index}.optionImageUrls.${optIndex}`}
+                                                  render={({ field: imgField }) => (
+                                                    <div className="h-10 w-16 shrink-0">
+                                                      <ImageUpload value={imgField.value || ''} onChange={imgField.onChange} className="h-full rounded-md border-border/50 p-1" />
+                                                    </div>
+                                                  )}
+                                                />
+                                              </div>
                                             </div>
                                             {field.value && (
                                               <div className="px-2 py-1 rounded-lg bg-brand-500/5 border border-brand-500/10 text-xs">

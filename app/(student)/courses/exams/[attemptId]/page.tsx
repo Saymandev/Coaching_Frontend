@@ -594,12 +594,21 @@ export default function ExamCockpitPage() {
                                 )}>
                                    {String.fromCharCode(65 + idx)}
                                 </div>
-                                <span className={cn(
-                                   "text-xs md:text-base font-semibold transition-all leading-relaxed",
+                                <div className={cn(
+                                   "flex items-center gap-3",
                                    answers[currentQuestion._id] === option ? "text-foreground" : "text-muted-foreground group-hover:text-foreground/80"
                                 )}>
-                                    <MathRenderer content={option} />
-                                </span>
+                                  {currentQuestion.optionImageUrls?.[idx] && (
+                                    <img 
+                                      src={currentQuestion.optionImageUrls[idx]} 
+                                      alt={`Option ${String.fromCharCode(65 + idx)}`} 
+                                      className="max-h-12 md:max-h-16 object-contain rounded-md bg-white"
+                                    />
+                                  )}
+                                  <span className="text-xs md:text-base font-semibold transition-all leading-relaxed">
+                                      <MathRenderer content={option} />
+                                  </span>
+                                </div>
                              </div>
                              {answers[currentQuestion._id] === option && (
                                 <motion.div 
