@@ -645,7 +645,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
           x: isMobile ? (isSidebarOpen ? 0 : -100) : 0
         }}
         className={cn(
-          "border-r border-border/50 bg-[#050505] flex flex-col overflow-hidden transition-all duration-500",
+          "border-r border-border/50 bg-background flex flex-col overflow-hidden transition-all duration-500",
           isMobile ? "fixed inset-0 z-[70]" : "h-full relative z-50"
         )}
       >
@@ -655,7 +655,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                 <Layers className="h-3 w-3" />
                 <span className="text-[8px] md:text-[9px] font-black uppercase tracking-[0.3em]">Course Index</span>
              </div>
-             <h2 className="text-[10px] md:text-xs font-black uppercase truncate max-w-[200px] text-white/90 italic tracking-tighter">
+             <h2 className="text-[10px] md:text-xs font-black uppercase truncate max-w-[200px] text-foreground/90 italic tracking-tighter">
                 {courseTitle}
              </h2>
           </div>
@@ -733,11 +733,11 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                                    )}
                                  </div>
                                  {isLocked ? (
-                                   <Lock className="h-2.5 w-2.5 md:h-3 md:w-3 text-white/20" />
+                                   <Lock className="h-2.5 w-2.5 md:h-3 md:w-3 text-muted-foreground/50" />
                                  ) : (
                                    <PlayCircle className={cn(
                                      "h-2.5 w-2.5 md:h-3 md:w-3 transition-all",
-                                     isActive ? "text-brand-500 opacity-100" : "text-white/10 opacity-0 group-hover:opacity-100"
+                                     isActive ? "text-brand-500 opacity-100" : "text-muted-foreground/30 opacity-0 group-hover:opacity-100"
                                    )} />
                                  )}
                                </button>
@@ -858,7 +858,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                     </div>
 
                     {!streamUrl && (
-                      <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#050505] gap-4">
+                      <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-background gap-4">
                         <Loader2 className="h-10 w-10 text-brand-500 animate-spin" />
                         <p className="text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/40">Initializing Secure Stream...</p>
                       </div>
