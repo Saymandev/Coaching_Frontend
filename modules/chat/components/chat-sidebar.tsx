@@ -25,9 +25,19 @@ interface ChatSidebarProps {
   onSelect: (id: string) => void;
   isLoading: boolean;
   teachers?: any[];
+  surveillanceTargetId?: string;
+  setSurveillanceTargetId?: (id: string | undefined) => void;
 }
 
-export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, teachers = [] }: ChatSidebarProps) => {
+export const ChatSidebar = ({ 
+  conversations, 
+  selectedId, 
+  onSelect, 
+  isLoading, 
+  teachers = [],
+  surveillanceTargetId,
+  setSurveillanceTargetId
+}: ChatSidebarProps) => {
   const { user } = useSession();
   const [isRecruitOpen, setIsRecruitOpen] = useState(false);
 
@@ -70,6 +80,27 @@ export const ChatSidebar = ({ conversations, selectedId, onSelect, isLoading, te
         {user?.role === 'admin' && (
           <div className="flex flex-col gap-3">
              <AdminInitChatModal onSelectUser={onSelect} />
+             
+             {surveillanceTargetId ? (
+                <Button 
+                  onClick={() => setSurveillanceTargetId?.(undefined)}
+                  variant="destructive"
+                  className="w-full font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 italic text-[10px]"
+                >
+                  Stop Surveillance
+                </Button>
+             ) : (
+                <AdminInitChatModal 
+                  onSelectUser={(id) => {
+                     // Since AdminInitChatModal returns 'DIRECT-id1-id2', we need to just extract id2. 
+                     // But we can modify it or just parse the TargetId out of it.
+                     const parts = id.split('-');
+                     setSurveillanceTargetId?.(parts[2]); // Admin is parts[1], Target is parts[2]
+                  }}
+                  buttonText="Surveillance Mode"
+                  icon={<ShieldAlert className="h-4 w-4" />}
+                />
+             )}
           </div>
         )}
         <div className="relative group">

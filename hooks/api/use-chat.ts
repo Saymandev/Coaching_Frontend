@@ -6,7 +6,7 @@ import { ChatMessage } from '@/types/chat';
 import { useToast } from '@/hooks/use-toast';
 import { playNotificationSound } from '@/lib/utils';
 
-export const useChat = (roomId?: string) => {
+export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
   const { socket, isConnected } = useSocket();
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -15,8 +15,10 @@ export const useChat = (roomId?: string) => {
 
   // 1. Fetch Conversations
   const conversationsQuery = useQuery({
-    queryKey: ['conversations'],
-    queryFn: ChatService.getConversations,
+    queryKey: ['conversations', surveillanceTargetId],
+    queryFn: () => surveillanceTargetId 
+      ? ChatService.getAdminSurveillanceConversations(surveillanceTargetId)
+      : ChatService.getConversations(),
   });
 
   // 2. Fetch History via REST

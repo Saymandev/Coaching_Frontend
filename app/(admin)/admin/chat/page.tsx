@@ -18,8 +18,9 @@ import { cn } from '@/lib/utils';
 
 export default function ChatPage() {
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
+  const [surveillanceTargetId, setSurveillanceTargetId] = useState<string | undefined>(undefined);
 
-  const { conversations, isLoading } = useChat();
+  const { conversations, isLoading } = useChat(selectedId, surveillanceTargetId);
 
   const selectedConversation = conversations?.find(c => c.id === selectedId) || 
     (selectedId ? { id: selectedId, name: 'Active Terminal', type: 'DIRECT', unreadCount: 0 } as const : undefined);
@@ -35,7 +36,9 @@ export default function ChatPage() {
           conversations={conversations || []} 
           selectedId={selectedId} 
           onSelect={setSelectedId} 
-          isLoading={isLoading} 
+          isLoading={isLoading}
+          surveillanceTargetId={surveillanceTargetId}
+          setSurveillanceTargetId={setSurveillanceTargetId}
         />
       </div>
 

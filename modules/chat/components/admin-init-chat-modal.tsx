@@ -25,9 +25,11 @@ import { useSession } from '@/hooks/api/use-session';
 
 interface AdminInitChatModalProps {
   onSelectUser: (roomId: string) => void;
+  buttonText?: string;
+  icon?: React.ReactNode;
 }
 
-export function AdminInitChatModal({ onSelectUser }: AdminInitChatModalProps) {
+export function AdminInitChatModal({ onSelectUser, buttonText = "Initialize Override Link", icon = <MessageSquare className="h-4 w-4" /> }: AdminInitChatModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const { user } = useSession();
@@ -57,8 +59,8 @@ export function AdminInitChatModal({ onSelectUser }: AdminInitChatModalProps) {
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Button className="w-full bg-brand-500/10 hover:bg-brand-500/20 text-brand-500 font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-brand-500/20 italic text-[10px]">
-          <MessageSquare className="h-4 w-4" /> 
-          Initialize Override Link
+          {icon} 
+          {buttonText}
         </Button>
       </DialogTrigger>
       <DialogContent className="bg-background border-border max-w-md rounded-[2rem] overflow-hidden">
