@@ -687,8 +687,12 @@ export default function ResultsPage() {
                   <div key={index} className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-3">
                     <div className="flex justify-between items-center">
                       <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Question {(index + 1).toString().padStart(2, '0')}</span>
-                      <Badge className={answer.isCorrect ? "bg-brand-500/10 text-brand-500 border-brand-500/10" : "bg-red-500/10 text-red-500 border-red-500/10"}>
-                        {answer.isCorrect ? 'CORRECT' : 'INCORRECT'}
+                      <Badge className={
+                        answer.isCorrect ? "bg-brand-500/10 text-brand-500 border-brand-500/10" : 
+                        (!answer.studentAnswer || answer.studentAnswer.trim() === '') ? "bg-muted text-muted-foreground/50 border-border" :
+                        "bg-red-500/10 text-red-500 border-red-500/10"
+                      }>
+                        {answer.isCorrect ? 'CORRECT' : (!answer.studentAnswer || answer.studentAnswer.trim() === '') ? 'SKIPPED' : 'INCORRECT'}
                       </Badge>
                     </div>
                     <div className="space-y-3">
