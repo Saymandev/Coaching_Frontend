@@ -112,11 +112,11 @@ export const QuestionPaperGenerator = React.forwardRef<HTMLDivElement, QuestionP
                     <div style={{ fontWeight: 600, margin: 0, display: 'inline' }}>
                        <MathRenderer content={q.questionText} />
                     </div>
-                    {q.questionImage && (
+                    {q.questionImageUrl && (
                       <img 
-                        src={q.questionImage} 
+                        src={q.questionImageUrl} 
                         alt={`Q${i+1}`} 
-                        style={{ maxHeight: '25mm', marginTop: '1mm', marginBottom: '1mm' }} 
+                        style={{ maxHeight: '25mm', marginTop: '1mm', marginBottom: '1mm', maxWidth: '100%', objectFit: 'contain' }} 
                       />
                     )}
                     {q.type === 'mcq' && q.options && (
@@ -128,9 +128,18 @@ export const QuestionPaperGenerator = React.forwardRef<HTMLDivElement, QuestionP
                         marginTop: '0.5mm',
                       }}>
                         {q.options.map((opt: string, optIdx: number) => (
-                          <div key={optIdx} style={{ display: 'flex', gap: '1mm' }}>
+                          <div key={optIdx} style={{ display: 'flex', gap: '1mm', alignItems: 'center' }}>
                             <span style={{ fontWeight: 700 }}>({String.fromCharCode(65 + optIdx)})</span>
-                            <span style={{ display: 'inline' }}><MathRenderer content={opt} /></span>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2mm' }}>
+                              {opt && <MathRenderer content={opt} />}
+                              {q.optionImageUrls && q.optionImageUrls[optIdx] && (
+                                <img 
+                                  src={q.optionImageUrls[optIdx]} 
+                                  alt={`Option ${String.fromCharCode(65 + optIdx)}`} 
+                                  style={{ maxHeight: '15mm', maxWidth: '30mm', objectFit: 'contain' }} 
+                                />
+                              )}
+                            </span>
                           </div>
                         ))}
                       </div>
