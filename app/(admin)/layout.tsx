@@ -60,7 +60,7 @@ export default function AdminLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
-        <div className="dark min-h-screen bg-background text-foreground selection:bg-brand-500/30">
+        <div className="min-h-screen bg-background text-foreground selection:bg-brand-500/30">
           <Sidebar />
           
           {/* Mobile Overlay for Sidebar */}
