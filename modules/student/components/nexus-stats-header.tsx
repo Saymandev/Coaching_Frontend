@@ -65,7 +65,7 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 md:gap-4 pt-4">
              {stats.map((stat, i) => (
-               <div key={i} className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 md:py-3 rounded-2xl bg-white/[0.03] border border-border group-hover:border-border transition-all min-w-0">
+               <div key={i} className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 md:py-3 rounded-2xl bg-muted/10 border border-border group-hover:border-border transition-all min-w-0">
                   <div className={`p-1.5 md:p-2 rounded-xl shrink-0 ${stat.bg}`}>
                      <stat.icon className={`h-3.5 w-3.5 md:h-4 md:w-4 ${stat.color}`} />
                   </div>

@@ -185,7 +185,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl h-[90vh] bg-[#050505] border-border/50 rounded-[3rem] p-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
+      <DialogContent className="max-w-5xl h-[90vh] bg-background border-border/50 rounded-[3rem] p-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
         <DialogHeader className="p-10 pb-6 border-b border-border/50 relative bg-background/40 backdrop-blur-3xl z-20">
           <div className="flex justify-between items-center">
             <div className="space-y-1">

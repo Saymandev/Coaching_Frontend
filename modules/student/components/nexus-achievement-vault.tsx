@@ -63,7 +63,7 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
               <motion.div 
                 key={badge._id}
                 whileHover={{ scale: 1.1, rotate: 5 }}
-                className="aspect-square rounded-xl sm:rounded-2xl bg-white/[0.03] border border-border flex flex-col items-center justify-center p-2 group cursor-help relative"
+                className="aspect-square rounded-xl sm:rounded-2xl bg-muted/10 border border-border flex flex-col items-center justify-center p-2 group cursor-help relative"
               >
                  <div className="text-xl sm:text-2xl mb-1 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.5)] transition-all">
                     {badge.icon || '🏅'}

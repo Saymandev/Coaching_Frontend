@@ -89,7 +89,7 @@ export default function ChatPage() {
               onBack={() => setSelectedId(null)}
             />
           ) : (
-          <div className="flex-1 flex flex-col items-center justify-center p-12 text-center relative overflow-hidden bg-[#050505]">
+          <div className="flex-1 flex flex-col items-center justify-center p-12 text-center relative overflow-hidden bg-background">
             {/* HUD Background Decoration */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-500 rounded-full blur-[150px]" />

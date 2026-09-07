@@ -87,7 +87,7 @@ export const StudentSidebar = () => {
           : 0 
       }}
       className={cn(
-        "fixed left-0 top-0 h-screen bg-[#050505] border-r border-border/50 z-50 flex flex-col transition-all duration-500 ease-in-out shadow-[10px_0_30px_rgba(0,0,0,0.5)]",
+        "fixed left-0 top-0 h-screen bg-background border-r border-border/50 z-50 flex flex-col transition-all duration-500 ease-in-out shadow-[10px_0_30px_rgba(0,0,0,0.5)]",
         !isSidebarOpen && "items-center",
         "lg:translate-x-0",
         !isSidebarOpen ? "-translate-x-full lg:translate-x-0" : "translate-x-0"
@@ -107,7 +107,7 @@ export const StudentSidebar = () => {
               exit={{ opacity: 0, x: -20 }}
               className="flex items-center gap-3"
             >
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-muted/30"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
               <div className="flex flex-col">
                 <span className="text-[15px] font-black tracking-tighter uppercase italic leading-none">ZAHID ADMISSION</span>
                 <span className="text-[10px] font-bold text-brand-500 uppercase tracking-[0.2em] leading-none mt-1">CARE</span>
@@ -134,7 +134,7 @@ export const StudentSidebar = () => {
             exit={{ opacity: 0, y: -10 }}
             className="px-6 mb-8"
           >
-            <div className="p-5 rounded-3xl bg-white/[0.03] border border-border/50 relative group overflow-hidden">
+            <div className="p-5 rounded-3xl bg-muted/10 border border-border/50 relative group overflow-hidden">
                <div className="absolute top-0 right-0 p-8 -m-4 bg-brand-500/5 blur-2xl rounded-full group-hover:scale-150 transition-all duration-700" />
                
                <div className="relative z-10 space-y-4">
@@ -143,7 +143,7 @@ export const StudentSidebar = () => {
                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mb-1">Student Rank</span>
                         <span className="text-xl font-black italic text-foreground tracking-tighter">Level {currentLevel}</span>
                      </div>
-                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
+                     <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-muted/30"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
                   </div>
 
                   <div className="space-y-2">
@@ -230,7 +230,7 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
         "flex items-center gap-4 px-4 h-11 rounded-[1.2rem] transition-all group relative overflow-hidden",
         isActive 
           ? "bg-brand-500 text-black font-bold shadow-[0_10px_20px_rgba(16,185,129,0.2)]" 
-          : "text-muted-foreground hover:bg-white/[0.03] hover:text-foreground",
+          : "text-muted-foreground hover:bg-muted hover:text-foreground",
         !isOpen && "justify-center px-0 h-12 w-12"
       )}
     >

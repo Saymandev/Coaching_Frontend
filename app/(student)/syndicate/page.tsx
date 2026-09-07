@@ -23,7 +23,7 @@ export default function SyndicateLeaderboardPage() {
     <div className="space-y-12 pb-20 animate-in fade-in duration-1000">
       
       {/* Syndicate Header */}
-      <section className="relative p-10 lg:p-14 rounded-[4rem] bg-[#030303] border border-border/50 overflow-hidden shadow-2xl group">
+      <section className="relative p-10 lg:p-14 rounded-[4rem] bg-background border border-border/50 overflow-hidden shadow-2xl group">
          <div className="absolute inset-0 pointer-events-none opacity-20">
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[140px] translate-x-1/4 -translate-y-1/4" />
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-500 rounded-full blur-[120px] -translate-x-1/4 translate-y-1/4" />

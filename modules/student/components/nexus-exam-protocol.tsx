@@ -69,7 +69,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                           <div className="flex items-center flex-wrap gap-x-3 sm:gap-x-4 gap-y-1">
                              <div className="flex items-center gap-1 sm:gap-1.5">
                                 <Timer className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-muted-foreground/40" />
-                                <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-white/50">{exam.durationMinutes}m Duration</span>
+                                <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground/50">{exam.durationMinutes}m Duration</span>
                              </div>
                              {result && (
                                <div className="flex items-center gap-1 sm:gap-1.5">

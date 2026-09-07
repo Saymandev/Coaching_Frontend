@@ -90,7 +90,7 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
           </div>
        )}
 
-       <Button className="w-full h-14 rounded-2xl bg-white/[0.03] hover:bg-muted text-foreground border border-border group transition-all">
+       <Button className="w-full h-14 rounded-2xl bg-muted/10 hover:bg-muted text-foreground border border-border group transition-all">
           <div className="flex items-center justify-center gap-3">
              <History className="h-4 w-4 text-muted-foreground/60 transition-transform group-hover:rotate-[-45deg]" />
              <span className="text-[10px] font-black uppercase tracking-[0.4em]">Audit Full History</span>

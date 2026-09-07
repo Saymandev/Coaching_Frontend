@@ -53,7 +53,7 @@ export function AssignmentSubmissionModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl bg-[#050505] border-border/50 p-0 overflow-hidden rounded-[2.5rem]">
+      <DialogContent className="max-w-4xl bg-background border-border/50 p-0 overflow-hidden rounded-[2.5rem]">
         <DialogHeader className="sr-only">
           <DialogTitle>{assignment.title}</DialogTitle>
           <DialogDescription>Submit your tactical artifacts for {assignment.title}</DialogDescription>

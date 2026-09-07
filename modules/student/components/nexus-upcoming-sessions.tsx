@@ -77,7 +77,7 @@ export function NexusUpcomingSessions({ sessions, isLoading }: NexusUpcomingSess
             >
               <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg sm:rounded-xl bg-muted/50 border border-border flex flex-col items-center justify-center group-hover:border-brand-500/20 transition-all flex-shrink-0">
                 <span className="text-[7px] sm:text-[8px] font-black uppercase tracking-tighter text-muted-foreground/40">{format(new Date(session.scheduledAt), 'MMM')}</span>
-                <span className="text-xs sm:text-sm font-black text-white/90 leading-none">{format(new Date(session.scheduledAt), 'dd')}</span>
+                <span className="text-xs sm:text-sm font-black text-foreground/90 leading-none">{format(new Date(session.scheduledAt), 'dd')}</span>
               </div>
               
               <div className="flex-1 min-w-0">

@@ -78,7 +78,7 @@ export function NexusResumeEngine({ enrollments, isLoading }: NexusResumeEngineP
 
            <div className="space-y-3">
               <div className="flex items-center justify-center lg:justify-start gap-3">
-                 <span className="text-base font-black tracking-tight text-white/90 uppercase">{course?.title}</span>
+                 <span className="text-base font-black tracking-tight text-foreground/90 uppercase">{course?.title}</span>
                  <span className="h-1 w-1 rounded-full bg-accent" />
                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/60">{lastActive.batch?.name || 'N/A'}</span>
               </div>
@@ -92,7 +92,7 @@ export function NexusResumeEngine({ enrollments, isLoading }: NexusResumeEngineP
         </div>
 
          <Link href={`/courses/${course?._id}`} className="w-full lg:w-auto">
-           <Button className="w-full lg:w-auto h-16 md:h-20 px-8 md:px-10 rounded-2xl md:rounded-[1.8rem] bg-white text-black hover:bg-brand-500 hover:text-white transition-all group/btn shadow-[0_15px_30px_rgba(255,255,255,0.05)] border-none">
+           <Button className="w-full lg:w-auto h-16 md:h-20 px-8 md:px-10 rounded-2xl md:rounded-[1.8rem] bg-foreground text-background hover:bg-brand-500 hover:text-white transition-all group/btn shadow-[0_15px_30px_rgba(255,255,255,0.05)] border-none">
              <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em] mr-2">Jump In</span>
              <ArrowRight className="h-4 w-4 md:h-5 md:w-5 group-hover/btn:translate-x-1 transition-transform" />
            </Button>

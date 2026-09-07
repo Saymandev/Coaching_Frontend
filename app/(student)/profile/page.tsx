@@ -265,7 +265,7 @@ export default function StudentProfilePage() {
                  </TabsContent>
 
                  <TabsContent value="logs">
-                    <div className="rounded-[2rem] bg-[#050505] border border-border/50 overflow-hidden shadow-2xl">
+                    <div className="rounded-[2rem] bg-background border border-border/50 overflow-hidden shadow-2xl">
                        <div className="bg-muted/50 border-b border-border/50 px-8 py-6 flex items-center justify-between">
                           <div className="flex items-center gap-3">
                              <Terminal size={18} className="text-brand-500" />

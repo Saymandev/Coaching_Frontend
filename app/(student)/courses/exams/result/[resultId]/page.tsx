@@ -183,7 +183,7 @@ export default function ExamResultPage() {
           </div>
 
          {/* 3. Detailed Question Breakdown */}
-         <div className="rounded-2xl sm:rounded-3xl md:rounded-[3rem] border border-border/50 bg-[#050505] p-2 sm:p-6 md:p-10 space-y-6 sm:space-y-8">
+         <div className="rounded-2xl sm:rounded-3xl md:rounded-[3rem] border border-border/50 bg-background p-2 sm:p-6 md:p-10 space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
                <Binary className="h-4 w-4 text-muted-foreground/50" />
                <h2 className="text-xs font-black uppercase tracking-[0.4em] text-muted-foreground/50">Question-by-Question Analysis</h2>

@@ -130,7 +130,7 @@ export default function ReportsPage() {
 
       {/* Visualization Matrix */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-         <div className="lg:col-span-8 p-10 lg:p-12 rounded-[3.5rem] bg-[#050505] border border-border/50 relative overflow-hidden group shadow-2xl">
+         <div className="lg:col-span-8 p-10 lg:p-12 rounded-[3.5rem] bg-background border border-border/50 relative overflow-hidden group shadow-2xl">
             <div className="relative z-10 space-y-8 h-full flex flex-col">
                <div className="flex items-center justify-between">
                   <div className="space-y-1">
@@ -163,7 +163,7 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="lg:col-span-4 p-10 lg:p-12 rounded-[3.5rem] bg-[#050505] border border-border/50 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
+         <div className="lg:col-span-4 p-10 lg:p-12 rounded-[3.5rem] bg-background border border-border/50 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
             <div className="relative z-10 w-full space-y-8">
                <div className="space-y-1">
                   <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Engagement <span className="text-brand-500">Pulse</span></h2>

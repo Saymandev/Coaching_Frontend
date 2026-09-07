@@ -54,7 +54,7 @@ export const StudentNavbar = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input 
               placeholder="Search curriculum, lessons, or intelligence..." 
-              className="pl-10 h-11 bg-white/[0.03] border-border/50 rounded-xl text-xs focus:bg-muted transition-all"
+              className="pl-10 h-11 bg-muted/30 border-border/50 rounded-xl text-xs focus:bg-muted transition-all"
             />
           </div>
         </div>
@@ -78,8 +78,8 @@ export const StudentNavbar = () => {
           {/* Notifications Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-11 w-11 rounded-xl bg-white/[0.03] border border-border/50 hover:border-border relative group">
-                 <Bell className={cn("h-5 w-5 text-white/70 group-hover:text-brand-400 transition-colors", unreadCount > 0 && "animate-pulse")} />
+              <Button variant="ghost" size="icon" className="h-11 w-11 rounded-xl bg-muted/30 border border-border/50 hover:border-border relative group">
+                 <Bell className={cn("h-5 w-5 text-muted-foreground/70 group-hover:text-brand-400 transition-colors", unreadCount > 0 && "animate-pulse")} />
                  {unreadCount > 0 && (
                    <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] border border-black" />
                  )}
@@ -106,7 +106,7 @@ export const StudentNavbar = () => {
                <div className="max-h-[350px] overflow-y-auto py-2 custom-scrollbar-emerald">
                   {notifications.length === 0 ? (
                     <div className="py-12 px-8 text-center">
-                       <Zap className="h-8 w-8 text-white/5 mx-auto mb-4" />
+                       <Zap className="h-8 w-8 text-muted-foreground/10 mx-auto mb-4" />
                        <p className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest leading-relaxed">
                          The intelligence grid is quiet. No incoming transmissions detected.
                        </p>

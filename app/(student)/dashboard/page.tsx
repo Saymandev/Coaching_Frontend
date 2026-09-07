@@ -107,13 +107,13 @@ export default function StudentDashboard() {
       {/* ════════════════════════════════════════════════════════════════ */}
       {/* 1. HERO: Tactical Command Center */}
       {/* ════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.5rem] lg:rounded-[3.5rem] border border-border/50 bg-[#030303] shadow-2xl p-1 sm:p-1.5 group">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.5rem] lg:rounded-[3.5rem] border border-border/50 bg-background shadow-2xl p-1 sm:p-1.5 group">
          {/* Dynamic Grid Background with Glows */}
          <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-10 pointer-events-none" />
          <div className="absolute top-0 right-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-brand-500/10 blur-[100px] sm:blur-[140px] rounded-full animate-pulse transition-all duration-[3000ms]" />
          <div className="absolute bottom-0 left-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-blue-500/5 blur-[80px] sm:blur-[120px] rounded-full" />
          
-         <div className="relative rounded-2xl sm:rounded-[2rem] lg:rounded-[3.4rem] bg-[#080808]/50 backdrop-blur-xl md:backdrop-blur-3xl p-5 sm:p-8 md:p-10 lg:p-14 border border-white/[0.02]">
+         <div className="relative rounded-2xl sm:rounded-[2rem] lg:rounded-[3.4rem] bg-muted/50 backdrop-blur-xl md:backdrop-blur-3xl p-5 sm:p-8 md:p-10 lg:p-14 border border-border/50">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                
                {/* Left: Tactical Identity */}
@@ -129,14 +129,14 @@ export default function StudentDashboard() {
                           <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent drop-shadow-2xl">{user?.fullName?.split(' ')[0]}</span>
                         </h1>
                      </div>
-                      <p className="text-[8px] sm:text-[9px] md:text-[11px] font-bold text-white/40 leading-relaxed max-w-sm uppercase tracking-wider italic decoration-brand-500/20 underline underline-offset-8 hidden sm:block">
+                      <p className="text-[8px] sm:text-[9px] md:text-[11px] font-bold text-muted-foreground leading-relaxed max-w-sm uppercase tracking-wider italic decoration-brand-500/20 underline underline-offset-8 hidden sm:block">
                         {getTacticalSubtitle()}
                       </p>
                   </div>
 
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 md:gap-4 pt-2 md:pt-4">
                      <Link href="/courses" className="w-full sm:w-auto">
-                        <Button className="h-11 sm:h-12 md:h-14 px-5 sm:px-6 md:px-10 rounded-xl md:rounded-2xl bg-white text-black hover:bg-brand-500 hover:text-black transition-all duration-500 font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 group shadow-xl shadow-white/5 w-full sm:w-auto">
+                        <Button className="h-11 sm:h-12 md:h-14 px-5 sm:px-6 md:px-10 rounded-xl md:rounded-2xl bg-foreground text-background hover:bg-brand-500 hover:text-black transition-all duration-500 font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 group shadow-xl shadow-foreground/5 w-full sm:w-auto">
                            Enter Study Matrix <Rocket className="h-3 w-3 md:h-4 md:w-4 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
                         </Button>
                      </Link>
@@ -159,25 +159,25 @@ export default function StudentDashboard() {
                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 sm:gap-3 md:gap-4 relative">
                   <div className="absolute inset-0 bg-brand-500/5 blur-3xl rounded-full hidden lg:block" />
                   
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/5 border border-white/10 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-brand-500/30 transition-all duration-500">
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/30 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-brand-500/30 transition-all duration-500">
                      <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-brand-500/40 uppercase tracking-widest">IQ Index</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]">{syndicate?.level || 1}</span>
                      <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Intelligence</span>
                   </div>
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/5 border border-white/10 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-amber-500/30 transition-all duration-500">
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/30 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-amber-500/30 transition-all duration-500">
                      <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-amber-500/40 uppercase tracking-widest">Cognitive</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]">{syndicate?.totalXP || syndicate?.xp || 0}</span>
                      <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Neural XP</span>
                   </div>
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/5 border border-white/10 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-blue-500/30 transition-all duration-500">
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/30 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-blue-500/30 transition-all duration-500">
                      <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-blue-500/40 uppercase tracking-widest">Position</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">#{syndicate?.globalRank || 'N/A'}</span>
                      <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Academy Rank</span>
                   </div>
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-white/5 border border-white/10 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-purple-500/30 transition-all duration-500">
+                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/30 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-purple-500/30 transition-all duration-500">
                      <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-purple-500/40 uppercase tracking-widest">Merit</div>
                      <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)]">{syndicate?.badges?.length || 0}</span>
                      <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Badges</span>
@@ -237,7 +237,7 @@ export default function StudentDashboard() {
                                 <h4 className="text-xs sm:text-sm font-black tracking-tight leading-tight uppercase group-hover:text-brand-400 transition-colors line-clamp-2">{(enrollment.batch as any)?.course?.title}</h4>
                                 <p className="text-[8px] sm:text-[9px] font-black text-muted-foreground/20 uppercase tracking-widest italic">{(enrollment.batch as any)?.name}</p>
                              </div>
-                             <ChevronRight className="h-4 w-4 text-white/10 group-hover:text-brand-500 flex-shrink-0 mt-0.5" />
+                             <ChevronRight className="h-4 w-4 text-muted-foreground/50 group-hover:text-brand-500 flex-shrink-0 mt-0.5" />
                           </div>
                           <div className="space-y-1.5 sm:space-y-2">
                              <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-black tracking-widest uppercase">
@@ -312,7 +312,7 @@ export default function StudentDashboard() {
            </div>
 
            {/* Tactical Weekly Timeline */}
-           <div className="bg-[#050505] border border-border/50 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8 relative overflow-hidden">
+           <div className="bg-muted/30 border border-border/50 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8 relative overflow-hidden">
               <div className="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
                  <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-orange-500/10 border border-orange-500/20">
                     <History className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-orange-500" />

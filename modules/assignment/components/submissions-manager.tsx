@@ -54,7 +54,7 @@ export function SubmissionsManager({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl bg-[#050505] border-border/50 p-0 overflow-hidden rounded-[2.5rem]">
+      <DialogContent className="max-w-4xl bg-background border-border/50 p-0 overflow-hidden rounded-[2.5rem]">
         <div className="h-[700px] flex flex-col">
           {/* Header Section */}
           <div className="p-8 border-b border-border/50 bg-muted/50">

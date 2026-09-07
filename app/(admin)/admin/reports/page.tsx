@@ -472,7 +472,7 @@ export default function ReportsPage() {
       </div>
 
       <Dialog open={!!selectedStudentId} onOpenChange={() => setSelectedStudentId(null)}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col bg-[#050505] border-border p-0 rounded-[2.5rem]">
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col bg-background border-border p-0 rounded-[2.5rem]">
           <DialogHeader className="p-8 border-b border-border shrink-0">
              <div className="flex justify-between items-center">
                 <div className="space-y-1">
@@ -493,7 +493,7 @@ export default function ReportsPage() {
           </DialogHeader>
 
           {/* SCREEN VIEW: PREMIUM DARK UI */}
-          <div className="flex-1 overflow-y-auto p-8 bg-[#050505] custom-scrollbar text-foreground">
+          <div className="flex-1 overflow-y-auto p-8 bg-background custom-scrollbar text-foreground">
             {isReportLoading ? (
               <div className="h-full flex items-center justify-center">
                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-500"></div>

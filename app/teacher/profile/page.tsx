@@ -212,7 +212,7 @@ export default function TeacherProfilePage() {
                  </TabsList>
 
                  <TabsContent value="activity">
-                    <div className="rounded-[3rem] bg-[#050505] border border-border/50 overflow-hidden shadow-2xl">
+                    <div className="rounded-[3rem] bg-background border border-border/50 overflow-hidden shadow-2xl">
                        <div className="bg-muted/50 border-b border-border/50 px-10 py-8 flex items-center justify-between">
                           <div className="flex items-center gap-4">
                              <Terminal size={22} className="text-indigo-500" />

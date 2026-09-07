@@ -48,7 +48,7 @@ export function TeacherSidebar() {
   return (
     <aside 
       className={cn(
-        "fixed left-0 top-0 h-screen bg-[#050505] border-r border-border/50 transition-all duration-500 ease-in-out z-50 overflow-hidden group/sidebar",
+        "fixed left-0 top-0 h-screen bg-background border-r border-border/50 transition-all duration-500 ease-in-out z-50 overflow-hidden group/sidebar",
         isSidebarOpen ? "w-[280px]" : "w-[80px]",
         "lg:translate-x-0",
         !isSidebarOpen ? "-translate-x-full lg:translate-x-0" : "translate-x-0"

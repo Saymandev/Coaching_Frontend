@@ -178,7 +178,7 @@ export default function StudentExamsPage() {
            </div>
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {activeExams.map((exam: any) => (
-                <div key={exam._id} className="group relative overflow-hidden rounded-[2.5rem] border border-brand-500/20 bg-[#050505] p-8 hover:border-brand-500/40 transition-all shadow-2xl shadow-brand-500/5">
+                <div key={exam._id} className="group relative overflow-hidden rounded-[2.5rem] border border-brand-500/20 bg-background p-8 hover:border-brand-500/40 transition-all shadow-2xl shadow-brand-500/5">
                    <div className="absolute top-0 right-0 p-12 -m-6 bg-brand-500/5 blur-3xl rounded-full group-hover:scale-150 transition-all" />
                    
                    <div className="relative z-10 space-y-6">

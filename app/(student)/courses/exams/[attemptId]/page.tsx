@@ -402,7 +402,7 @@ export default function ExamCockpitPage() {
          {attempt.exam.examMode === 'pdf_omr' ? (
             <>
                {/* Mobile Tab Switcher — only visible on small screens */}
-               <div className="md:hidden flex border-b border-border/50 bg-[#050505] shrink-0">
+               <div className="md:hidden flex border-b border-border/50 bg-background shrink-0">
                   <button
                      onClick={() => setMobileOmrTab('omr')}
                      className={cn(
@@ -444,7 +444,7 @@ export default function ExamCockpitPage() {
 
                {/* Digital OMR — always visible on desktop, toggle on mobile */}
                <aside className={cn(
-                  "w-full md:w-[400px] bg-[#050505] p-2 md:p-8 overflow-y-auto custom-scrollbar flex-col gap-4 md:gap-8 flex-1 md:flex-none",
+                  "w-full md:w-[400px] bg-background p-2 md:p-8 overflow-y-auto custom-scrollbar flex-col gap-4 md:gap-8 flex-1 md:flex-none",
                   mobileOmrTab !== 'omr' ? "hidden md:flex" : "flex"
                )}>
                   <div className="space-y-4 md:space-y-6">
@@ -709,7 +709,7 @@ export default function ExamCockpitPage() {
          </div>
 
          {/* Right Side: Question Navigator (Hidden on Mobile, Sticky on Desktop) */}
-         <aside className="hidden lg:flex w-96 border-l border-border/50 bg-[#050505] p-8 flex-col gap-8">
+         <aside className="hidden lg:flex w-96 border-l border-border/50 bg-background p-8 flex-col gap-8">
             <div className="space-y-6">
                <div className="flex items-center gap-3">
                   <Zap className="h-4 w-4 text-red-500" />
