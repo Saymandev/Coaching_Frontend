@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export function playNotificationSound() {
   try {
-    const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3');
+    const audio = new Audio('/ringtone.mp3');
     audio.volume = 0.5;
     audio.play().catch(e => '');
   } catch (error) {

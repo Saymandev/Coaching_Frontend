@@ -8,12 +8,19 @@ export const useMobileSidebar = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-        setSidebarOpen(false);
+      if (typeof window !== 'undefined') {
+        if (window.innerWidth < 1024) {
+          setSidebarOpen(false);
+        } else {
+          setSidebarOpen(true);
+        }
       }
     };
     
     // Close on mount and on pathname change if on mobile
     handleResize();
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, [pathname, setSidebarOpen]);
 };
