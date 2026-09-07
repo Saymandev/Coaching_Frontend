@@ -278,8 +278,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 if (['mcq', 'true_false'].includes(q.type) && !q.correctAnswer) {
                   issues.push(`Q${qNum}: Missing correct answer`);
                 }
-                if (data.examMode !== 'pdf_omr' && !q.questionText?.trim()) {
-                  issues.push(`Q${qNum}: Missing question text`);
+                if (data.examMode !== 'pdf_omr' && !q.questionText?.trim() && !q.questionImageUrl?.trim()) {
+                  issues.push(`Q${qNum}: Missing question text or image`);
                 }
               });
               if (issues.length > 0) {
