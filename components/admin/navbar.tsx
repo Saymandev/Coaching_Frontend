@@ -23,6 +23,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export const Navbar = () => {
   const { user, logout } = useAuthStore();
@@ -60,6 +61,7 @@ export const Navbar = () => {
            </div>
         </div>
 
+        <ThemeToggle />
         <NotificationPanel />
 
         <DropdownMenu>

@@ -33,6 +33,7 @@ import {
   AvatarImage,
 } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export const StudentNavbar = () => {
   const { studentMe, isMeLoading } = useStudents();
@@ -74,6 +75,9 @@ export const StudentNavbar = () => {
                </div>
             </div>
           )}
+
+          {/* Theme Toggle */}
+          <ThemeToggle />
 
           {/* Notifications Dropdown */}
           <DropdownMenu>
