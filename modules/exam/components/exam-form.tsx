@@ -112,54 +112,11 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
     }
   };
 
-  const smartBijoyConvert = (text: string) => {
-    if (!text) return text;
-    // Protect common physics/math units, options, Delta symbols, math variables, and multiplication signs
-    const protectRegex = /(?<=\d\s*)(kg|m3|m\^3|m\/s|ms-1|ms-2|Hz|Pa|cm|mm|km|sec|min|rad|J|N|V|A|C|W|m|s)\b|\b[A-Z]\s*:|∆\s*[A-Za-z0-9]+|\b[A-Za-z]+\d+\b|(?<=\s|^)[A-Z](?=\s|$)|[\(\)]\s*×\s*|\s*×\s*(?=\d)/gm;
-    
-    const protectedMatches: string[] = [];
-    // We use a special unicode block symbol ␢ to ensure it doesn't collide with user text
-    let protectedText = text.replace(protectRegex, (match) => {
-        protectedMatches.push(match);
-        return `␢${protectedMatches.length - 1}␢`;
-    });
 
-    let converted = bnAnsiToUnicode(protectedText);
-
-    // bnAnsiToUnicode translates english digits (0-9) to bengali digits (০-৯).
-    // Our placeholders like ␢0␢ become ␢০␢. We must translate the digits back to English to find the array index.
-    const bnDigitToEn = (str: string) => str.replace(/[০-৯]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x09E6 + 48));
-
-    // Restore the protected math strings exactly as they were
-    converted = converted.replace(/␢([০-৯]+)␢/g, (match, digits) => {
-        const index = parseInt(bnDigitToEn(digits), 10);
-        return protectedMatches[index] || match;
-    });
-
-    return converted;
-  };
 
   const handleConvertBijoyToUnicode = () => {
-    const currentQuestions = form.getValues('questions') || [];
-    const newQuestions = currentQuestions.map(q => ({
-      ...q,
-      questionText: q.questionText ? smartBijoyConvert(q.questionText) : '',
-      options: q.options ? q.options.map(opt => opt ? smartBijoyConvert(opt) : '') : [],
-      explanation: q.explanation ? smartBijoyConvert(q.explanation) : '',
-    }));
-    
-    const currentTitle = form.getValues('title');
-    if (currentTitle) form.setValue('title', smartBijoyConvert(currentTitle));
-    const currentSubject = form.getValues('subject');
-    if (currentSubject) form.setValue('subject', smartBijoyConvert(currentSubject));
-    const currentPaper = form.getValues('paper');
-    if (currentPaper) form.setValue('paper', smartBijoyConvert(currentPaper));
-    const currentChapters = form.getValues('chapters');
-    if (currentChapters && currentChapters.length > 0) {
-       form.setValue('chapters', currentChapters.map((c: string) => smartBijoyConvert(c)));
-    }
-    
-    form.setValue('questions', newQuestions);
+    // We no longer run Bijoy conversion because Gemini outputs standard Unicode and English.
+    // Converting it would ruin actual English text.
   };
 
   const form = useForm<ExamFormData>({

@@ -21,7 +21,8 @@ export const Sidebar = () => {
   useMobileSidebar();
 
   const brandNameSetting = settings?.find((s: any) => s.key === 'INSTITUTION_NAME');
-  const brandName = brandNameSetting?.value || 'Institutional';
+  let brandName = brandNameSetting?.value || 'Zahid Admission Care';
+  if (brandName === 'Zahid Caching') brandName = 'Zahid Admission Care';
 
   return (
     <motion.aside
