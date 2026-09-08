@@ -173,11 +173,24 @@ export default function ResultsPage() {
           if (b) filteredBatchName = b.name;
         }
 
-        const examBatch = filteredBatchName ||
-          selectedExam?.batch?.name ||
-          ((sortedResults[0]?.student as any)?.batch && typeof (sortedResults[0].student as any).batch === 'object' ? (sortedResults[0].student as any).batch.name : null) ||
-          (sortedResults[0]?.student as any)?.batch ||
-          "General Batch";
+        let examBatch = filteredBatchName;
+        if (!examBatch) {
+          const uniqueBatches = Array.from(new Set(
+            sortedResults
+              .map((r: any) => {
+                const b = r.student?.batch;
+                if (!b) return null;
+                if (typeof b === 'object' && b.name) return b.name;
+                return b;
+              })
+              .filter(Boolean)
+          ));
+          if (uniqueBatches.length > 0) {
+            examBatch = uniqueBatches.join(', ');
+          } else {
+            examBatch = selectedExam?.batch?.name || "General Batch";
+          }
+        }
 
         const hasGrace = (fullExam?.questions?.filter((q: any) => q.isGraceMark) || []).length > 0;
         const hasWritten = (fullExam?.globalBonusMarks || 0) > 0;
