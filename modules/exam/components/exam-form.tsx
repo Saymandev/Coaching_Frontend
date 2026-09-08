@@ -89,7 +89,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         headers: {
           'Content-Type': 'multipart/form-data',
         },
-        timeout: 300000, // 5 minute timeout for large PDFs on slow internet
+        timeout: 900000, // 15 minute timeout for large PDFs on slow internet
       });
       if (data && Array.isArray(data)) {
         // Detect the current marks being used in the form
