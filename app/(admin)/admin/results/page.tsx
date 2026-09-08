@@ -721,7 +721,7 @@ export default function ResultsPage() {
                                 <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-black ${isCorrectAndChosen ? 'bg-brand-500 text-black' :
                                     isWrongChoice ? 'bg-red-500/20 text-red-500' :
                                       isCorrectOption ? 'bg-brand-500/20 text-brand-500' :
-                                        'bg-muted/50 text-white/30'
+                                        'bg-muted/50 text-muted-foreground/50'
                                   }`}>{optionLetter}</span>
                                 <MathRenderer content={opt} />
                                 {question.optionImageUrls && question.optionImageUrls[oi] && (

@@ -193,9 +193,9 @@ export default function AccountantDashboardPage() {
                          tick={{ fill: '#ffffff20', fontSize: 10, fontWeight: 900 }}
                        />
                        <Tooltip 
-                         contentStyle={{ backgroundColor: '#000', border: '1px solid #ffffff10', borderRadius: '12px' }}
+                         contentStyle={{ backgroundColor: 'var(--background)', border: '1px solid var(--border)', borderRadius: '1rem', color: 'var(--foreground)' }}
                          itemStyle={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase' }}
-                       />
+                        labelStyle={{ color: 'var(--foreground)', fontSize: '10px', fontWeight: 'bold', marginBottom: '4px' }}/>
                        <Area type="monotone" dataKey="revenue" stroke="#3b82f6" strokeWidth={3} fillOpacity={1} fill="url(#colorRevenue)" />
                     </AreaChart>
                  </ResponsiveContainer>

@@ -137,7 +137,7 @@ export default function ReportsPage() {
                      <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Mark <span className="text-blue-500">Telemetry</span></h2>
                      <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Chronological Performance Mapping</p>
                   </div>
-                  <Calendar className="h-6 w-6 text-white/5" />
+                  <Calendar className="h-6 w-6 text-muted-foreground/50" />
                </div>
 
                <div className="flex-1 w-full min-h-[300px]">
@@ -153,9 +153,9 @@ export default function ReportsPage() {
                         <XAxis dataKey="name" stroke="#ffffff20" fontSize={10} tickLine={false} axisLine={false} />
                         <YAxis stroke="#ffffff20" fontSize={10} tickLine={false} axisLine={false} />
                         <Tooltip 
-                           contentStyle={{ backgroundColor: '#000', border: '1px solid #ffffff10', borderRadius: '16px', fontSize: '10px' }}
+                           contentStyle={{ backgroundColor: 'var(--background)', border: '1px solid var(--border)', borderRadius: '1rem', color: 'var(--foreground)' }}
                            itemStyle={{ color: '#3b82f6', fontWeight: 'bold' }}
-                        />
+                         labelStyle={{ color: 'var(--foreground)', fontSize: '10px', fontWeight: 'bold', marginBottom: '4px' }}/>
                         <Area type="monotone" dataKey="score" stroke="#3b82f6" strokeWidth={4} fill="url(#colorScore)" />
                      </AreaChart>
                   </ResponsiveContainer>

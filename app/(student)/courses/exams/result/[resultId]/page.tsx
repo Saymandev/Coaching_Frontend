@@ -141,7 +141,7 @@ export default function ExamResultPage() {
                     {result.isPassed ? "Successful" : "Failed"}
                   </span>
                </h1>
-               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/30 italic px-4">Exam Title: {result.exam?.title}</p>
+               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground/50 italic px-4">Exam Title: {result.exam?.title}</p>
             </div>
          </div>
 
@@ -176,7 +176,7 @@ export default function ExamResultPage() {
                 <Target className={cn("h-5 w-5 mb-2", result.isPassed ? "text-brand-500" : "text-red-500")} />
                 <div className="flex items-baseline gap-1">
                    <span className="text-3xl font-black italic text-foreground">{result.totalMarksObtained}</span>
-                   <span className="text-xs font-bold text-white/20">/ {result.totalMarks}</span>
+                   <span className="text-xs font-bold text-muted-foreground/50">/ {result.totalMarks}</span>
                 </div>
                 <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Marks Obtained</span>
              </div>
@@ -234,7 +234,7 @@ export default function ExamResultPage() {
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                        <div className="flex items-start gap-3 md:gap-4 min-w-0 flex-1">
                           <div className="flex items-center gap-2 shrink-0 mt-1">
-                             <span className="text-[10px] font-black text-white/30 tabular-nums w-6">Q{idx + 1}</span>
+                             <span className="text-[10px] font-black text-muted-foreground/50 tabular-nums w-6">Q{idx + 1}</span>
                              <div className={cn("h-7 w-7 rounded-lg flex items-center justify-center shrink-0", statusBadge)}>
                                 <StatusIcon className="h-3.5 w-3.5" />
                              </div>
@@ -242,7 +242,7 @@ export default function ExamResultPage() {
                           <div className="min-w-0 flex-1">
                              {/* Question Text */}
                              {examQuestion?.questionText && (
-                                <p className="text-sm md:text-base font-semibold text-white/90 leading-relaxed mb-1">
+                                <p className="text-sm md:text-base font-semibold text-foreground/90 leading-relaxed mb-1">
                                    <MathRenderer content={examQuestion.questionText} />
                                 </p>
                              )}
@@ -266,7 +266,7 @@ export default function ExamResultPage() {
                           </div>
                        </div>
                        <div className="text-left sm:text-right shrink-0 pl-10 sm:pl-0 mt-2 sm:mt-0">
-                          <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-500" : answer.marksObtained > 0 ? "text-brand-500" : "text-white/30")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
+                          <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-500" : answer.marksObtained > 0 ? "text-brand-500" : "text-muted-foreground/50")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
                        </div>
                     </div>
 
@@ -280,8 +280,8 @@ export default function ExamResultPage() {
                              const isStudentPick = studentAnsClean === String(option).trim().toUpperCase() || studentAnsClean === optionLabel;
                              const isWrongPick = isStudentPick && !answer.isCorrect;
                              
-                             let optionStyle = "border-border/50 bg-muted/50 text-white/50";
-                             let labelStyle = "border-border text-white/20";
+                             let optionStyle = "border-border/50 bg-muted/50 text-muted-foreground/80";
+                             let labelStyle = "border-border text-muted-foreground/50";
                              let iconEl = null;
                              
                              if (isCorrectOption) {
@@ -320,7 +320,7 @@ export default function ExamResultPage() {
                                    </span>
                                    {iconEl}
                                    {isStudentPick && (
-                                      <span className="text-[8px] font-black uppercase tracking-widest text-white/30 shrink-0 hidden sm:inline-block">Your Pick</span>
+                                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/50 shrink-0 hidden sm:inline-block">Your Pick</span>
                                    )}
                                 </div>
                              );
@@ -354,7 +354,7 @@ export default function ExamResultPage() {
                              <span className="text-[9px] font-black uppercase tracking-widest text-blue-500">Solution</span>
                           </div>
                           {examQuestion?.explanation && (
-                            <p className="text-sm font-medium text-white/70 whitespace-pre-wrap leading-relaxed">
+                            <p className="text-sm font-medium text-foreground/90 whitespace-pre-wrap leading-relaxed">
                                <MathRenderer content={examQuestion.explanation} />
                             </p>
                           )}

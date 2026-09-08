@@ -130,26 +130,26 @@ export default function DashboardPage() {
                         <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--muted-foreground)" />
                     <XAxis 
                       dataKey="date" 
-                      stroke="rgba(255,255,255,0.2)" 
+                      stroke="var(--muted-foreground)" 
                       fontSize={10} 
                       tickLine={false} 
                       axisLine={false}
                       tickFormatter={(value) => value.split('-').slice(2).join('')}
                     />
                     <YAxis 
-                      stroke="rgba(255,255,255,0.2)" 
+                      stroke="var(--muted-foreground)" 
                       fontSize={10} 
                       tickLine={false} 
                       axisLine={false} 
                       tickFormatter={(value) => `৳${value}`}
                     />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#000', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '1rem' }}
+                      contentStyle={{ backgroundColor: 'var(--background)', border: '1px solid var(--border)', borderRadius: '1rem', color: 'var(--foreground)' }}
                       itemStyle={{ color: '#10b981', fontSize: '10px', fontWeight: 'bold' }}
-                    />
+                     labelStyle={{ color: 'var(--foreground)', fontSize: '10px', fontWeight: 'bold', marginBottom: '4px' }}/>
                     <Area 
                       type="monotone" 
                       dataKey="amount" 

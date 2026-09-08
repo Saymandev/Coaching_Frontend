@@ -126,24 +126,24 @@ export default function AnalyticsPage() {
                         <stop offset="100%" stopColor="#34d399" />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.03)" />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--muted-foreground)" />
                     <XAxis 
                       dataKey="date" 
-                      stroke="rgba(255,255,255,0.2)" 
+                      stroke="var(--muted-foreground)" 
                       fontSize={8} 
                       axisLine={false} 
                       tickLine={false} 
                       tick={{ fill: 'rgba(255,255,255,0.3)', fontWeight: 'bold' }}
                     />
                     <YAxis 
-                      stroke="rgba(255,255,255,0.2)" 
+                      stroke="var(--muted-foreground)" 
                       fontSize={8} 
                       axisLine={false} 
                       tickLine={false} 
                       tick={{ fill: 'rgba(255,255,255,0.3)', fontWeight: 'bold' }}
                     />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#000', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '1.5rem', padding: '1rem' }}
+                      contentStyle={{ backgroundColor: 'var(--background)', border: '1px solid var(--border)', borderRadius: '1rem', color: 'var(--foreground)' }}
                       itemStyle={{ color: '#10b981', fontSize: '10px', fontWeight: '900', textTransform: 'uppercase' }}
                       labelStyle={{ display: 'none' }}
                     />

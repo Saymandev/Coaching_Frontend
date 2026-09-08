@@ -114,9 +114,9 @@ export default function AccountantTrendsPage() {
                        tickFormatter={(value) => `৳${value}`}
                     />
                     <Tooltip 
-                       contentStyle={{ backgroundColor: '#000', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px' }}
+                       contentStyle={{ backgroundColor: 'var(--background)', border: '1px solid var(--border)', borderRadius: '1rem', color: 'var(--foreground)' }}
                        itemStyle={{ fontSize: '10px', fontWeight: 'bold', textTransform: 'uppercase' }}
-                    />
+                     labelStyle={{ color: 'var(--foreground)', fontSize: '10px', fontWeight: 'bold', marginBottom: '4px' }}/>
                     <Area 
                        type="monotone" 
                        dataKey="revenue" 
