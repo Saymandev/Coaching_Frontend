@@ -175,20 +175,12 @@ export default function ResultsPage() {
 
         let examBatch = filteredBatchName;
         if (!examBatch) {
-          const uniqueBatches = Array.from(new Set(
-            sortedResults
-              .map((r: any) => {
-                const b = r.student?.batch;
-                if (!b) return null;
-                if (typeof b === 'object' && b.name) return b.name;
-                return b;
-              })
-              .filter(Boolean)
-          ));
-          if (uniqueBatches.length > 0) {
-            examBatch = uniqueBatches.join(', ');
+          if (selectedExam?.batches && Array.isArray(selectedExam.batches) && selectedExam.batches.length > 0) {
+            examBatch = selectedExam.batches.map((b: any) => b.name || b).join(', ');
+          } else if (selectedExam?.batch) {
+            examBatch = selectedExam.batch.name || selectedExam.batch;
           } else {
-            examBatch = selectedExam?.batch?.name || "General Batch";
+            examBatch = "General Batch";
           }
         }
 
