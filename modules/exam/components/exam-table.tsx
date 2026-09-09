@@ -24,7 +24,8 @@ import {
   Layout, 
   Activity,
   CheckCircle2,
-  Calendar
+  Calendar,
+  ShieldCheck
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
@@ -34,10 +35,11 @@ interface ExamTableProps {
   onEdit: (exam: Exam) => void;
   onDelete: (id: string) => void;
   onViewResults?: (examId: string) => void;
+  onUnblockStudent?: (exam: Exam) => void;
   isDeletingId?: string;
 }
 
-export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, isDeletingId }: ExamTableProps) => {
+export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, onUnblockStudent, isDeletingId }: ExamTableProps) => {
   const getStatusBadge = (status: string) => {
     const s = status.toLowerCase();
     switch (s) {
@@ -167,6 +169,17 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, i
                           {isDeletingId === exam._id ? 'Expunging...' : 'Expunge'}
                         </span>
                       </DropdownMenuItem>
+                      {onUnblockStudent && (
+                        <DropdownMenuItem 
+                          onClick={() => onUnblockStudent(exam)}
+                          className="rounded-xl focus:bg-orange-500 focus:text-white gap-3 cursor-pointer py-3 h-10 px-4 mt-1 text-orange-500"
+                        >
+                          <ShieldCheck className="h-4 w-4" />
+                          <span className="text-[10px] font-black uppercase tracking-widest">
+                            Unblock Student
+                          </span>
+                        </DropdownMenuItem>
+                      )}
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>

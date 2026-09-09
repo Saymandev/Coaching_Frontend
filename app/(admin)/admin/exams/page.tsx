@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useExams } from '@/hooks/api/use-exams';
 import { ExamTable } from '@/modules/exam/components/exam-table';
 import { ExamForm } from '@/modules/exam/components/exam-form';
+import { UnblockStudentModal } from '@/modules/exam/components/unblock-student-modal';
 import { Exam, ExamFormData } from '@/types/exam';
 import { 
   Plus, 
@@ -26,7 +27,9 @@ import { BookOpen, LayoutGrid, FileText, Calendar } from 'lucide-react';
 
 export default function ExamsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isUnblockModalOpen, setIsUnblockModalOpen] = useState(false);
   const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
+  const [selectedExamForUnblock, setSelectedExamForUnblock] = useState<Exam | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [courseId, setCourseId] = useState<string>('all');
   const [batchId, setBatchId] = useState<string>('all');
@@ -91,6 +94,11 @@ export default function ExamsPage() {
   const handleEdit = (exam: Exam) => {
     setSelectedExam(exam);
     setIsModalOpen(true);
+  };
+
+  const handleUnblockStudent = (exam: Exam) => {
+    setSelectedExamForUnblock(exam);
+    setIsUnblockModalOpen(true);
   };
 
   const handleDelete = (id: string) => {
@@ -159,6 +167,7 @@ export default function ExamsPage() {
         isLoading={isLoading} 
         onEdit={handleEdit} 
         onDelete={handleDelete}
+        onUnblockStudent={handleUnblockStudent}
         isDeletingId={deleteExam.isPending ? 'pending' : undefined} 
       />
 
@@ -177,6 +186,16 @@ export default function ExamsPage() {
         onSubmit={handleFormSubmit}
         initialData={selectedExam}
         isLoading={createExam.isPending || updateExam.isPending}
+      />
+
+      <UnblockStudentModal 
+        isOpen={isUnblockModalOpen}
+        onClose={() => {
+          setIsUnblockModalOpen(false);
+          setSelectedExamForUnblock(null);
+        }}
+        examId={selectedExamForUnblock?._id || null}
+        examTitle={selectedExamForUnblock?.title || ''}
       />
     </div>
   );

@@ -133,6 +133,25 @@ export const useExams = (params?: any) => {
     }
   });
 
+  const unblockStudentAttempt = useMutation({
+    mutationFn: ({ examId, studentId }: { examId: string; studentId: string }) => 
+      ExamService.unblockStudentAttempt(examId, studentId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['exams'] });
+      toast({
+        title: "Block Reverted",
+        description: "The student's attempt has been unblocked. They can resume the exam.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Failed to Unblock",
+        description: error.response?.data?.message || "Could not revert the block.",
+        variant: "destructive",
+      });
+    },
+  });
+
   return {
     exams: examsQuery.data?.data || [],
     ongoingExams: examsQuery.data?.ongoingExams || [],
@@ -150,6 +169,7 @@ export const useExams = (params?: any) => {
     submitExam,
     autosave,
     reportViolation,
+    unblockStudentAttempt,
     useAttemptQuery,
   };
 };

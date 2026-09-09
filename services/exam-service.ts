@@ -51,5 +51,10 @@ export const ExamService = {
   reportViolation: async (attemptId: string, payload?: { answers: any }) => {
     const { data } = await api.post<any>(`/exam/attempt/${attemptId}/violation`, payload || {});
     return data;
+  },
+
+  unblockStudentAttempt: async (examId: string, studentId: string) => {
+    const { data } = await api.patch<any>(`/exam/${examId}/student/${studentId}/unblock`);
+    return data;
   }
 };
