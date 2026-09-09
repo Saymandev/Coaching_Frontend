@@ -9,8 +9,10 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ShieldCheck, User as UserIcon, Loader2 } from 'lucide-react';
+import { ShieldCheck, User as UserIcon, Loader2, Search } from 'lucide-react';
 import { useExams } from '@/hooks/api/use-exams';
+import { useStudents } from '@/hooks/api/use-students';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 interface UnblockStudentModalProps {
   isOpen: boolean;
@@ -20,8 +22,15 @@ interface UnblockStudentModalProps {
 }
 
 export function UnblockStudentModal({ isOpen, onClose, examId, examTitle }: UnblockStudentModalProps) {
+  const [searchTerm, setSearchTerm] = useState('');
   const [studentId, setStudentId] = useState('');
   const { unblockStudentAttempt } = useExams();
+  const { students, isLoading } = useStudents({ limit: 1000 });
+
+  const eligibleStudents = (students || []).filter((s: any) => 
+    (s.user?.fullName || '').toLowerCase().includes((searchTerm || '').toLowerCase()) || 
+    (s.studentId || '').toLowerCase().includes((searchTerm || '').toLowerCase())
+  );
 
   const handleUnblock = () => {
     if (!examId || !studentId) return;
@@ -51,24 +60,73 @@ export function UnblockStudentModal({ isOpen, onClose, examId, examTitle }: Unbl
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 py-4">
-          <div className="space-y-2">
-            <label className="text-[10px] uppercase font-black tracking-widest text-muted-foreground">
-              Student ID
-            </label>
-            <div className="relative">
-              <UserIcon className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Enter Student Object ID..."
-                className="pl-9 bg-muted/50 border-border focus:border-brand-500"
-                value={studentId}
-                onChange={(e) => setStudentId(e.target.value)}
-              />
+        <div className="space-y-4 py-4 max-h-[60vh] overflow-y-auto">
+          {!studentId ? (
+            <div className="space-y-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search student by name or ID..."
+                  className="pl-9 bg-muted/50 border-border focus:border-brand-500"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-2 mt-4">
+                {isLoading ? (
+                  <div className="flex items-center justify-center p-4">
+                    <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                  </div>
+                ) : eligibleStudents.length === 0 ? (
+                  <div className="text-center p-4 text-xs text-muted-foreground">
+                    No students found matching your search.
+                  </div>
+                ) : (
+                  eligibleStudents.slice(0, 10).map((student: any) => (
+                    <div 
+                      key={student._id}
+                      onClick={() => setStudentId(student._id)}
+                      className="flex items-center gap-3 p-3 rounded-xl border border-border/50 hover:border-brand-500 hover:bg-brand-500/10 cursor-pointer transition-all"
+                    >
+                      <Avatar className="h-8 w-8 ring-1 ring-border">
+                        <AvatarImage src={student.user?.avatar} />
+                        <AvatarFallback className="bg-brand-500/20 text-brand-500 text-xs font-black">
+                          {student.user?.fullName?.charAt(0) || '?'}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs font-black truncate">{student.user?.fullName}</div>
+                        <div className="text-[10px] text-muted-foreground font-mono truncate">{student.studentId}</div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
             </div>
-            <p className="text-[9px] text-muted-foreground italic">
-              Note: You must enter the Student's database ID (not Roll Number).
-            </p>
-          </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="p-4 bg-muted/50 rounded-xl border border-border flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="h-8 w-8 rounded-full bg-brand-500/20 flex items-center justify-center">
+                    <UserIcon className="h-4 w-4 text-brand-500" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-black">Student Selected</div>
+                    <div className="text-[10px] text-muted-foreground font-mono">ID: {studentId}</div>
+                  </div>
+                </div>
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => setStudentId('')}
+                  className="text-[10px] uppercase font-bold text-muted-foreground hover:text-foreground"
+                >
+                  Change
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
 
         <DialogFooter className="sm:justify-end">
