@@ -13,6 +13,7 @@ import { ShieldCheck, User as UserIcon, Loader2, Search } from 'lucide-react';
 import { useExams } from '@/hooks/api/use-exams';
 import { useStudents } from '@/hooks/api/use-students';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useDebounce } from '@/hooks/use-debounce';
 
 interface UnblockStudentModalProps {
   isOpen: boolean;
@@ -23,14 +24,14 @@ interface UnblockStudentModalProps {
 
 export function UnblockStudentModal({ isOpen, onClose, examId, examTitle }: UnblockStudentModalProps) {
   const [searchTerm, setSearchTerm] = useState('');
+  const debouncedSearchTerm = useDebounce(searchTerm, 500);
   const [studentId, setStudentId] = useState('');
   const { unblockStudentAttempt } = useExams();
-  const { students, isLoading } = useStudents({ limit: 1000 });
+  
+  // Use backend search instead of fetching all and filtering frontend
+  const { students, isLoading } = useStudents({ search: debouncedSearchTerm, limit: 10 });
 
-  const eligibleStudents = (students || []).filter((s: any) => 
-    (s.user?.fullName || '').toLowerCase().includes((searchTerm || '').toLowerCase()) || 
-    (s.studentId || '').toLowerCase().includes((searchTerm || '').toLowerCase())
-  );
+  const eligibleStudents = students || [];
 
   const handleUnblock = () => {
     if (!examId || !studentId) return;
