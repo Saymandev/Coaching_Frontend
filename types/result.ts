@@ -25,6 +25,8 @@ export interface Result {
   isPassed: boolean;
   submittedAt: string;
   isGraded: boolean;
+  isFlagged?: boolean;
+  violations?: number;
   gradedBy?: {
     _id: string;
     fullName: string;

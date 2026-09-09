@@ -17,7 +17,8 @@ import {
   GraduationCap,
   Eye,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  ShieldCheck
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -134,7 +135,11 @@ export const ResultTable = ({
                   ) : (
                     <Badge className="bg-red-500/10 text-red-400 border-red-500/20 font-black text-[9px] tracking-[0.2em] px-3 py-1 uppercase">Below Par</Badge>
                   )}
-                  {result.isGraded ? (
+                  {result.isFlagged ? (
+                    <div className="flex items-center justify-center gap-1 mt-2 text-[8px] font-black uppercase text-red-500/80 tracking-wider">
+                       <ShieldCheck className="h-3 w-3" /> Force Submitted ({result.violations || 0} violations)
+                    </div>
+                  ) : result.isGraded ? (
                     <div className="flex items-center justify-center gap-1 mt-2 text-[8px] font-black uppercase text-brand-500/60 tracking-wider">
                        <CheckCircle2 className="h-3 w-3" /> Graded
                     </div>
