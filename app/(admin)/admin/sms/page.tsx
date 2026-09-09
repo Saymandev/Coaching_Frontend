@@ -331,6 +331,12 @@ export default function SmsOutboxPage() {
     refetchInterval: 15000,
   });
 
+  const { data: balanceData, refetch: refetchBalance } = useQuery({
+    queryKey: ['sms-balance'],
+    queryFn: SmsService.getBalance,
+    refetchInterval: 15000,
+  });
+
   const { data: batches = [] } = useQuery({
     queryKey: ['batches-list-sms'],
     queryFn: () => BatchService.getAll(),
@@ -572,15 +578,21 @@ export default function SmsOutboxPage() {
           <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-blue-500/0 via-blue-500/30 to-blue-500/0" />
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Gateway Status</span>
+              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Gateway & Balance</span>
               <span className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
                 <Wifi className="text-blue-500 h-4.5 w-4.5" />
               </span>
             </div>
-            <div className="mt-4 flex items-center gap-2">
+            <div className="mt-4 flex flex-row items-center justify-between gap-2">
               <Badge className={localStats?.gatewayConfigured ? "bg-brand-500/10 text-brand-400 border-brand-500/20 py-1" : "bg-red-500/10 text-red-400 border-red-500/20 py-1"}>
-                {localStats?.gatewayConfigured ? 'Android SIM Online' : 'Simulation Only'}
+                {localStats?.gatewayConfigured ? 'Online' : 'Simulation'}
               </Badge>
+              {balanceData?.balance !== undefined && (
+                <div className="text-right flex items-baseline gap-1">
+                  <span className="text-2xl font-black">{balanceData.balance}</span>
+                  <span className="text-[10px] font-bold text-muted-foreground/50">BDT</span>
+                </div>
+              )}
             </div>
             <p className="text-[9px] font-bold text-muted-foreground/60 mt-3 truncate">
               URL: {localStats?.gatewayUrl || 'https://api.sms-gate.app'}

@@ -45,6 +45,11 @@ export const SmsService = {
     return data;
   },
 
+  getBalance: async () => {
+    const { data } = await api.get<{ balance: number | string }>('/sms/balance');
+    return data;
+  },
+
   resend: async (id: string) => {
     const { data } = await api.post<{ success: boolean }>(`/sms/resend/${id}`);
     return data;
