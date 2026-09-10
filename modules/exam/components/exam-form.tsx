@@ -288,279 +288,415 @@ export function ExamForm({
    * 2. Wrapped:
    *    { "questions": [{ ... }, { ... }] }
    */
-  const handleJsonImport = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
+const handleJsonImport = async (
+  e: React.ChangeEvent<HTMLInputElement>
+) => {
+  const file = e.target.files?.[0];
 
-    if (!file) return;
+  if (!file) return;
 
-    try {
-      const text = await file.text();
+  try {
+    const text = await file.text();
 
-      const parsed: unknown =
-        JSON.parse(text);
+    const parsed: unknown = JSON.parse(text);
 
-      let rawQuestions: unknown[] = [];
+    let rawQuestions: unknown[] = [];
 
-      if (Array.isArray(parsed)) {
-        rawQuestions = parsed;
-      } else if (
-        parsed &&
-        typeof parsed === 'object' &&
-        Array.isArray(
-          (
-            parsed as {
-              questions?: unknown[];
-            }
-          ).questions
-        )
-      ) {
-        rawQuestions =
-          (
-            parsed as {
-              questions: unknown[];
-            }
-          ).questions;
-      }
+    /**
+     * Support:
+     *
+     * [
+     *   { ... }
+     * ]
+     *
+     * OR
+     *
+     * {
+     *   "questions": [...]
+     * }
+     */
+    if (Array.isArray(parsed)) {
+      rawQuestions = parsed;
+    } else if (
+      parsed &&
+      typeof parsed === 'object' &&
+      Array.isArray(
+        (
+          parsed as {
+            questions?: unknown[];
+          }
+        ).questions
+      )
+    ) {
+      rawQuestions = (
+        parsed as {
+          questions: unknown[];
+        }
+      ).questions;
+    }
 
-      if (!rawQuestions.length) {
-        throw new Error(
-          'No questions were found in the JSON file.'
-        );
-      }
+    if (!rawQuestions.length) {
+      throw new Error(
+        'No questions were found in the JSON file.'
+      );
+    }
 
-      const currentQuestions =
-        form.getValues('questions') || [];
+    const currentQuestions =
+      form.getValues('questions') || [];
 
-      /**
-       * Use current last question marks
-       * as fallback for imported questions.
-       */
-      const defaultMarks =
-        currentQuestions.length > 0
-          ? currentQuestions[
-              currentQuestions.length - 1
-            ].marks
-          : 5;
+    /**
+     * Default mark = 1
+     */
+    const defaultMarks =
+      currentQuestions.length > 0
+        ? currentQuestions[
+            currentQuestions.length - 1
+          ].marks
+        : 1;
 
-      const allowedTypes = new Set([
-        'mcq',
-        'short_answer',
-        'essay',
-        'true_false',
-      ]);
+    const importedQuestions =
+      rawQuestions.map(
+        (rawQuestion, index) => {
+          if (
+            !rawQuestion ||
+            typeof rawQuestion !== 'object' ||
+            Array.isArray(rawQuestion)
+          ) {
+            throw new Error(
+              `Question ${index + 1} is invalid.`
+            );
+          }
 
-      const importedQuestions =
-        rawQuestions.map(
-          (
-            rawQuestion,
-            index
-          ) => {
-            if (
-              !rawQuestion ||
-              typeof rawQuestion !==
-                'object' ||
-              Array.isArray(
-                rawQuestion
-              )
-            ) {
-              throw new Error(
-                `Question ${
-                  index + 1
-                } is not a valid question object.`
-              );
-            }
+          const q =
+            rawQuestion as ImportedQuestion;
 
-            const q =
-              rawQuestion as ImportedQuestion;
+          /**
+           * =====================================================
+           * QUESTION TEXT
+           * =====================================================
+           *
+           * Priority:
+           *
+           * normalized_text
+           * ↓
+           * text
+           * ↓
+           * raw_text
+           */
+          const questionText =
+            q.normalized_text !==
+              undefined &&
+            q.normalized_text !==
+              null &&
+            String(
+              q.normalized_text
+            ).trim() !== ''
+              ? String(
+                  q.normalized_text
+                )
+              : q.text !== undefined &&
+                  q.text !== null &&
+                  String(
+                    q.text
+                  ).trim() !== ''
+                ? String(q.text)
+                : q.raw_text !==
+                      undefined &&
+                    q.raw_text !== null
+                  ? String(
+                      q.raw_text
+                    )
+                  : '';
 
-            const normalizedType =
-              String(q.type || '');
+          /**
+           * =====================================================
+           * QUESTION TYPE
+           * =====================================================
+           *
+           * Parser output doesn't currently provide a type,
+           * so MCQ is the safest default when options exist.
+           */
+          const hasOptions =
+            Array.isArray(q.options) &&
+            q.options.length > 0;
 
-            const type =
-              allowedTypes.has(
-                normalizedType
-              )
-                ? (normalizedType as
-                    | 'mcq'
-                    | 'short_answer'
-                    | 'essay'
-                    | 'true_false')
-                : 'mcq';
+          const type =
+            q.type &&
+            [
+              'mcq',
+              'short_answer',
+              'essay',
+              'true_false',
+            ].includes(
+              String(q.type)
+            )
+              ? (String(q.type) as
+                  | 'mcq'
+                  | 'short_answer'
+                  | 'essay'
+                  | 'true_false')
+              : hasOptions
+                ? 'mcq'
+                : 'short_answer';
 
-            /**
-             * Normalize options
-             * to exactly 4 values.
-             */
-            const options =
-              Array.isArray(q.options)
-                ? q.options
-                    .slice(0, 4)
-                    .map((option) =>
-                      option === null ||
+          /**
+           * =====================================================
+           * OPTIONS
+           * =====================================================
+           *
+           * Parser:
+           *
+           * {
+           *   label: "A",
+           *   text: "তামা"
+           * }
+           *
+           * Form:
+           *
+           * [
+           *   "তামা",
+           *   "রাবার",
+           *   "ইস্পাত",
+           *   "সোনা"
+           * ]
+           */
+          const options: string[] =
+            Array.isArray(q.options)
+              ? q.options
+                  .slice(0, 4)
+                  .map((option) => {
+                    if (
+                      option &&
+                      typeof option ===
+                        'object' &&
+                      !Array.isArray(
+                        option
+                      )
+                    ) {
+                      const optionObject =
+                        option as {
+                          label?: unknown;
+                          text?: unknown;
+                        };
+
+                      return optionObject
+                        .text !==
+                        undefined &&
+                        optionObject.text !==
+                          null
+                        ? String(
+                            optionObject.text
+                          )
+                        : '';
+                    }
+
+                    return option ===
+                      null ||
                       option ===
                         undefined
-                        ? ''
-                        : String(option)
-                    )
-                : [];
+                      ? ''
+                      : String(
+                          option
+                        );
+                  })
+              : [];
 
-            while (
-              options.length < 4
-            ) {
-              options.push('');
-            }
-
-            /**
-             * Normalize option images
-             * to exactly 4 values.
-             */
-            const optionImageUrls =
-              Array.isArray(
-                q.optionImageUrls
-              )
-                ? q.optionImageUrls
-                    .slice(0, 4)
-                    .map((url) =>
-                      url === null ||
-                      url ===
-                        undefined
-                        ? ''
-                        : String(url)
-                    )
-                : [];
-
-            while (
-              optionImageUrls.length <
-              4
-            ) {
-              optionImageUrls.push(
-                ''
-              );
-            }
-
-            /**
-             * Normalize marks.
-             */
-            const numericMarks =
-              typeof q.marks ===
-              'number'
-                ? q.marks
-                : Number(q.marks);
-
-            const marks =
-              Number.isFinite(
-                numericMarks
-              ) &&
-              numericMarks > 0
-                ? numericMarks
-                : defaultMarks;
-
-            return {
-              type,
-
-              questionText:
-                q.questionText ===
-                  null ||
-                q.questionText ===
-                  undefined
-                  ? ''
-                  : String(
-                      q.questionText
-                    ),
-
-              options,
-
-              optionImageUrls,
-
-              correctAnswer:
-                q.correctAnswer ===
-                    null ||
-                q.correctAnswer ===
-                  undefined
-                  ? ''
-                  : String(
-                      q.correctAnswer
-                    ),
-
-              marks,
-
-              explanation:
-                q.explanation ===
-                    null ||
-                q.explanation ===
-                  undefined
-                  ? ''
-                  : String(
-                      q.explanation
-                    ),
-
-              explanationImageUrl:
-                q.explanationImageUrl ===
-                    null ||
-                q.explanationImageUrl ===
-                  undefined
-                  ? ''
-                  : String(
-                      q.explanationImageUrl
-                    ),
-
-              questionImageUrl:
-                q.questionImageUrl ===
-                    null ||
-                q.questionImageUrl ===
-                  undefined
-                  ? ''
-                  : String(
-                      q.questionImageUrl
-                    ),
-
-              isGraceMark:
-                Boolean(
-                  q.isGraceMark
-                ),
-            };
+          while (options.length < 4) {
+            options.push('');
           }
-        );
 
-      append(importedQuestions);
+          /**
+           * =====================================================
+           * OPTION IMAGE URLS
+           * =====================================================
+           */
+          const optionImageUrls: string[] =
+            Array.isArray(
+              q.optionImageUrls
+            )
+              ? q.optionImageUrls
+                  .slice(0, 4)
+                  .map((url) =>
+                    url === null ||
+                    url === undefined
+                      ? ''
+                      : String(url)
+                  )
+              : [];
 
-      toast({
-        title: 'JSON Imported',
-        description: `${
-          importedQuestions.length
-        } question${
-          importedQuestions.length ===
-          1
-            ? ''
-            : 's'
-        } added successfully.`,
-        duration: 5000,
-      });
-    } catch (error) {
-      console.error(
-        'JSON import failed:',
-        error
+          while (
+            optionImageUrls.length < 4
+          ) {
+            optionImageUrls.push('');
+          }
+
+          /**
+           * =====================================================
+           * CORRECT ANSWER
+           * =====================================================
+           *
+           * Supports multiple possible names.
+           *
+           * IMPORTANT:
+           * Your sample JSON doesn't contain any of these,
+           * so it will remain empty.
+           */
+          const correctAnswer =
+            q.correctAnswer !==
+                undefined &&
+            q.correctAnswer !==
+              null
+              ? String(
+                  q.correctAnswer
+                )
+              : q.answer !== undefined &&
+                  q.answer !== null
+                ? String(q.answer)
+                : q.correct_answer !==
+                      undefined &&
+                    q.correct_answer !==
+                      null
+                  ? String(
+                      q.correct_answer
+                    )
+                  : '';
+
+          /**
+           * =====================================================
+           * MARKS
+           * =====================================================
+           *
+           * JSON marks if available.
+           * Otherwise default = 1.
+           */
+          const parsedMarks =
+            typeof q.marks ===
+            'number'
+              ? q.marks
+              : Number(q.marks);
+
+          const marks =
+            Number.isFinite(
+              parsedMarks
+            ) &&
+            parsedMarks > 0
+              ? parsedMarks
+              : defaultMarks;
+
+          /**
+           * =====================================================
+           * EXPLANATION / SOLUTION
+           * =====================================================
+           */
+          const explanation =
+            q.explanation !==
+                undefined &&
+            q.explanation !==
+              null
+              ? String(
+                  q.explanation
+                )
+              : '';
+
+          /**
+           * =====================================================
+           * OTHER FIELDS
+           * =====================================================
+           */
+          const explanationImageUrl =
+            q.explanationImageUrl !==
+                undefined &&
+            q.explanationImageUrl !==
+              null
+              ? String(
+                  q.explanationImageUrl
+                )
+              : '';
+
+          const questionImageUrl =
+            q.questionImageUrl !==
+                undefined &&
+            q.questionImageUrl !==
+              null
+              ? String(
+                  q.questionImageUrl
+                )
+              : '';
+
+          /**
+           * Final question object
+           */
+          return {
+            type,
+
+            questionText,
+
+            options,
+
+            optionImageUrls,
+
+            correctAnswer,
+
+            marks,
+
+            explanation,
+
+            explanationImageUrl,
+
+            questionImageUrl,
+
+            isGraceMark:
+              Boolean(
+                q.isGraceMark
+              ),
+          };
+        }
       );
 
-      toast({
-        variant: 'destructive',
-        title: 'JSON Import Failed',
-        description:
-          error instanceof Error
-            ? error.message
-            : 'Could not import the selected JSON file.',
-        duration: 8000,
-      });
-    } finally {
-      /**
-       * Allow the same JSON file
-       * to be selected again.
-       */
-      e.target.value = '';
-    }
-  };
+    /**
+     * Append all imported questions.
+     */
+    append(importedQuestions);
+
+    /**
+     * JSON questions are real editable questions,
+     * therefore switch to Traditional mode so
+     * question text/options are visible in the form.
+     */
+    form.setValue(
+      'examMode',
+      'traditional'
+    );
+
+    toast({
+      title: 'JSON Imported',
+      description: `${importedQuestions.length} question${
+        importedQuestions.length ===
+        1
+          ? ''
+          : 's'
+      } imported successfully.`,
+      duration: 5000,
+    });
+  } catch (error) {
+    console.error(
+      'JSON import failed:',
+      error
+    );
+
+    toast({
+      variant: 'destructive',
+      title: 'JSON Import Failed',
+      description:
+        error instanceof Error
+          ? error.message
+          : 'Could not import the selected JSON file.',
+      duration: 8000,
+    });
+  } finally {
+    e.target.value = '';
+  }
+};
 
   const form =
     useForm<ExamFormData>({
