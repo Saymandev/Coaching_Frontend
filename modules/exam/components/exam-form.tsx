@@ -354,304 +354,206 @@ const handleJsonImport = async (
           ].marks
         : 1;
 
-    const importedQuestions =
-      rawQuestions.map(
-        (rawQuestion, index) => {
-          if (
-            !rawQuestion ||
-            typeof rawQuestion !== 'object' ||
-            Array.isArray(rawQuestion)
-          ) {
-            throw new Error(
-              `Question ${index + 1} is invalid.`
-            );
-          }
-
-          const q =
-            rawQuestion as ImportedQuestion;
-
-          /**
-           * =====================================================
-           * QUESTION TEXT
-           * =====================================================
-           *
-           * Priority:
-           *
-           * normalized_text
-           * ↓
-           * text
-           * ↓
-           * raw_text
-           */
-          const questionText =
-            q.normalized_text !==
-              undefined &&
-            q.normalized_text !==
-              null &&
-            String(
-              q.normalized_text
-            ).trim() !== ''
-              ? String(
-                  q.normalized_text
-                )
-              : q.text !== undefined &&
-                  q.text !== null &&
-                  String(
-                    q.text
-                  ).trim() !== ''
-                ? String(q.text)
-                : q.raw_text !==
-                      undefined &&
-                    q.raw_text !== null
-                  ? String(
-                      q.raw_text
-                    )
-                  : '';
-
-          /**
-           * =====================================================
-           * QUESTION TYPE
-           * =====================================================
-           *
-           * Parser output doesn't currently provide a type,
-           * so MCQ is the safest default when options exist.
-           */
-          const hasOptions =
-            Array.isArray(q.options) &&
-            q.options.length > 0;
-
-          const type =
-            q.type &&
-            [
-              'mcq',
-              'short_answer',
-              'essay',
-              'true_false',
-            ].includes(
-              String(q.type)
-            )
-              ? (String(q.type) as
-                  | 'mcq'
-                  | 'short_answer'
-                  | 'essay'
-                  | 'true_false')
-              : hasOptions
-                ? 'mcq'
-                : 'short_answer';
-
-          /**
-           * =====================================================
-           * OPTIONS
-           * =====================================================
-           *
-           * Parser:
-           *
-           * {
-           *   label: "A",
-           *   text: "তামা"
-           * }
-           *
-           * Form:
-           *
-           * [
-           *   "তামা",
-           *   "রাবার",
-           *   "ইস্পাত",
-           *   "সোনা"
-           * ]
-           */
-          const options: string[] =
-            Array.isArray(q.options)
-              ? q.options
-                  .slice(0, 4)
-                  .map((option) => {
-                    if (
-                      option &&
-                      typeof option ===
-                        'object' &&
-                      !Array.isArray(
-                        option
-                      )
-                    ) {
-                      const optionObject =
-                        option as {
-                          label?: unknown;
-                          text?: unknown;
-                        };
-
-                      return optionObject
-                        .text !==
-                        undefined &&
-                        optionObject.text !==
-                          null
-                        ? String(
-                            optionObject.text
-                          )
-                        : '';
-                    }
-
-                    return option ===
-                      null ||
-                      option ===
-                        undefined
-                      ? ''
-                      : String(
-                          option
-                        );
-                  })
-              : [];
-
-          while (options.length < 4) {
-            options.push('');
-          }
-
-          /**
-           * =====================================================
-           * OPTION IMAGE URLS
-           * =====================================================
-           */
-          const optionImageUrls: string[] =
-            Array.isArray(
-              q.optionImageUrls
-            )
-              ? q.optionImageUrls
-                  .slice(0, 4)
-                  .map((url) =>
-                    url === null ||
-                    url === undefined
-                      ? ''
-                      : String(url)
-                  )
-              : [];
-
-          while (
-            optionImageUrls.length < 4
-          ) {
-            optionImageUrls.push('');
-          }
-
-          /**
-           * =====================================================
-           * CORRECT ANSWER
-           * =====================================================
-           *
-           * Supports multiple possible names.
-           *
-           * IMPORTANT:
-           * Your sample JSON doesn't contain any of these,
-           * so it will remain empty.
-           */
-          const correctAnswer =
-            q.correctAnswer !==
-                undefined &&
-            q.correctAnswer !==
-              null
-              ? String(
-                  q.correctAnswer
-                )
-              : q.answer !== undefined &&
-                  q.answer !== null
-                ? String(q.answer)
-                : q.correct_answer !==
-                      undefined &&
-                    q.correct_answer !==
-                      null
-                  ? String(
-                      q.correct_answer
-                    )
-                  : '';
-
-          /**
-           * =====================================================
-           * MARKS
-           * =====================================================
-           *
-           * JSON marks if available.
-           * Otherwise default = 1.
-           */
-          const parsedMarks =
-            typeof q.marks ===
-            'number'
-              ? q.marks
-              : Number(q.marks);
-
-          const marks =
-            Number.isFinite(
-              parsedMarks
-            ) &&
-            parsedMarks > 0
-              ? parsedMarks
-              : defaultMarks;
-
-          /**
-           * =====================================================
-           * EXPLANATION / SOLUTION
-           * =====================================================
-           */
-          const explanation =
-            q.explanation !==
-                undefined &&
-            q.explanation !==
-              null
-              ? String(
-                  q.explanation
-                )
-              : '';
-
-          /**
-           * =====================================================
-           * OTHER FIELDS
-           * =====================================================
-           */
-          const explanationImageUrl =
-            q.explanationImageUrl !==
-                undefined &&
-            q.explanationImageUrl !==
-              null
-              ? String(
-                  q.explanationImageUrl
-                )
-              : '';
-
-          const questionImageUrl =
-            q.questionImageUrl !==
-                undefined &&
-            q.questionImageUrl !==
-              null
-              ? String(
-                  q.questionImageUrl
-                )
-              : '';
-
-          /**
-           * Final question object
-           */
-          return {
-            type,
-
-            questionText,
-
-            options,
-
-            optionImageUrls,
-
-            correctAnswer,
-
-            marks,
-
-            explanation,
-
-            explanationImageUrl,
-
-            questionImageUrl,
-
-            isGraceMark:
-              Boolean(
-                q.isGraceMark
-              ),
-          };
-        }
+    const importedQuestions = rawQuestions.map(
+  (rawQuestion, index) => {
+    if (
+      !rawQuestion ||
+      typeof rawQuestion !== 'object' ||
+      Array.isArray(rawQuestion)
+    ) {
+      throw new Error(
+        `Question ${index + 1} is invalid.`
       );
+    }
+
+    const q =
+      rawQuestion as ImportedQuestion;
+
+    // Always MCQ for imported parser questions.
+    const type = 'mcq' as const;
+
+    // Prefer normalized_text, then text, then raw_text.
+    const questionText =
+      q.normalized_text !== undefined &&
+      q.normalized_text !== null &&
+      String(q.normalized_text).trim() !== ''
+        ? String(q.normalized_text)
+        : q.text !== undefined &&
+            q.text !== null &&
+            String(q.text).trim() !== ''
+          ? String(q.text)
+          : q.raw_text !== undefined &&
+              q.raw_text !== null
+            ? String(q.raw_text)
+            : '';
+
+    // Convert parser option objects into plain strings.
+    const options: string[] =
+      Array.isArray(q.options)
+        ? q.options
+            .slice(0, 4)
+            .map((option) => {
+              if (
+                option &&
+                typeof option === 'object' &&
+                !Array.isArray(option)
+              ) {
+                const optionObject =
+                  option as {
+                    label?: unknown;
+                    text?: unknown;
+                  };
+
+                return optionObject.text !==
+                  undefined &&
+                  optionObject.text !== null
+                  ? String(
+                      optionObject.text
+                    )
+                  : '';
+              }
+
+              return option === null ||
+                option === undefined
+                ? ''
+                : String(option);
+            })
+        : [];
+
+    while (options.length < 4) {
+      options.push('');
+    }
+
+    // Keep four option image slots.
+    const optionImageUrls: string[] =
+      Array.isArray(q.optionImageUrls)
+        ? q.optionImageUrls
+            .slice(0, 4)
+            .map((url) =>
+              url === null ||
+              url === undefined
+                ? ''
+                : String(url)
+            )
+        : [];
+
+    while (optionImageUrls.length < 4) {
+      optionImageUrls.push('');
+    }
+
+    // Correct answer comes directly from parser.
+    const correctAnswer =
+      q.answer !== undefined &&
+      q.answer !== null
+        ? String(q.answer).trim().toUpperCase()
+        : q.correctAnswer !== undefined &&
+            q.correctAnswer !== null
+          ? String(
+              q.correctAnswer
+            )
+              .trim()
+              .toUpperCase()
+          : q.correct_answer !==
+                undefined &&
+              q.correct_answer !== null
+            ? String(
+                q.correct_answer
+              )
+                .trim()
+                .toUpperCase()
+            : '';
+
+    // Default marks = 1.
+    const numericMarks =
+      typeof q.marks === 'number'
+        ? q.marks
+        : Number(q.marks);
+
+    const marks =
+      Number.isFinite(numericMarks) &&
+      numericMarks > 0
+        ? numericMarks
+        : 1;
+
+    /**
+     * Explanation / solution:
+     *
+     * Prefer solution_text
+     * ↓
+     * solution.text
+     * ↓
+     * solution_raw_text
+     * ↓
+     * solution.raw_text
+     * ↓
+     * explanation
+     */
+    const explanation =
+      q.solution_text !== undefined &&
+      q.solution_text !== null &&
+      String(q.solution_text).trim() !== ''
+        ? String(q.solution_text)
+        : q.solution?.text !== undefined &&
+            q.solution.text !== null &&
+            String(q.solution.text).trim() !== ''
+          ? String(q.solution.text)
+          : q.solution_raw_text !==
+                undefined &&
+              q.solution_raw_text !==
+                null &&
+              String(
+                q.solution_raw_text
+              ).trim() !== ''
+            ? String(
+                q.solution_raw_text
+              )
+            : q.solution?.raw_text !==
+                  undefined &&
+                q.solution.raw_text !==
+                  null
+              ? String(
+                  q.solution.raw_text
+                )
+              : q.explanation !==
+                    undefined &&
+                  q.explanation !== null
+                ? String(
+                    q.explanation
+                  )
+                : '';
+
+    return {
+      type,
+      questionText,
+      options,
+      optionImageUrls,
+      correctAnswer,
+      marks,
+      explanation,
+
+      explanationImageUrl:
+        q.explanationImageUrl !==
+            undefined &&
+        q.explanationImageUrl !== null
+          ? String(
+              q.explanationImageUrl
+            )
+          : '',
+
+      questionImageUrl:
+        q.questionImageUrl !==
+            undefined &&
+        q.questionImageUrl !== null
+          ? String(
+              q.questionImageUrl
+            )
+          : '',
+
+      isGraceMark:
+        Boolean(q.isGraceMark),
+    };
+  }
+);
 
     /**
      * Append all imported questions.
