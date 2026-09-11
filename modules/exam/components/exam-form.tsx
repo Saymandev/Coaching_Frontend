@@ -56,11 +56,33 @@ import {
   FileQuestion,
   Zap,
   BookOpen,
-  Languages
+  Languages,
+  Upload
 } from 'lucide-react';
 import { PdfUpload } from '@/components/pdf-upload';
 import { ImageUpload } from '@/components/image-upload';
 import bnAnsiToUnicode from 'bn-ansi-to-unicode';
+
+interface ImportedQuestion {
+  type?: string;
+  questionText?: unknown;
+  normalized_text?: unknown;
+  text?: unknown;
+  raw_text?: unknown;
+  options?: unknown;
+  optionImageUrls?: unknown;
+  correctAnswer?: unknown;
+  correct_answer?: unknown;
+  answer?: unknown;
+  marks?: unknown;
+  explanation?: unknown;
+  explanationImageUrl?: unknown;
+  questionImageUrl?: unknown;
+  isGraceMark?: unknown;
+  solution_text?: unknown;
+  solution_raw_text?: unknown;
+  solution?: { text?: unknown; raw_text?: unknown };
+}
 
 interface ExamFormProps {
   open: boolean;
@@ -112,6 +134,141 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
     }
   };
 
+  /**
+   * JSON Import handler
+   * Supports both direct array and wrapped { "questions": [...] } formats.
+   * Maps PDF parser output (normalized_text, option objects, solution fields) to exam form format.
+   */
+  const handleJsonImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      const text = await file.text();
+      const parsed: unknown = JSON.parse(text);
+      let rawQuestions: unknown[] = [];
+
+      if (Array.isArray(parsed)) {
+        rawQuestions = parsed;
+      } else if (
+        parsed &&
+        typeof parsed === 'object' &&
+        Array.isArray((parsed as { questions?: unknown[] }).questions)
+      ) {
+        rawQuestions = (parsed as { questions: unknown[] }).questions;
+      }
+
+      if (!rawQuestions.length) {
+        throw new Error('No questions were found in the JSON file.');
+      }
+
+      const currentQuestions = form.getValues('questions') || [];
+      const defaultMarks = currentQuestions.length > 0
+        ? currentQuestions[currentQuestions.length - 1].marks
+        : 1;
+
+      const importedQuestions = rawQuestions.map((rawQuestion, index) => {
+        if (!rawQuestion || typeof rawQuestion !== 'object' || Array.isArray(rawQuestion)) {
+          throw new Error(`Question ${index + 1} is invalid.`);
+        }
+
+        const q = rawQuestion as ImportedQuestion;
+
+        // Always MCQ for imported parser questions.
+        const type = 'mcq' as const;
+
+        // Prefer normalized_text, then text, then raw_text.
+        const questionText =
+          q.normalized_text !== undefined && q.normalized_text !== null && String(q.normalized_text).trim() !== ''
+            ? String(q.normalized_text)
+            : q.text !== undefined && q.text !== null && String(q.text).trim() !== ''
+              ? String(q.text)
+              : q.raw_text !== undefined && q.raw_text !== null
+                ? String(q.raw_text)
+                : '';
+
+        // Convert parser option objects into plain strings.
+        const options: string[] = Array.isArray(q.options)
+          ? q.options.slice(0, 4).map((option: any) => {
+              if (option && typeof option === 'object' && !Array.isArray(option)) {
+                const optObj = option as { label?: unknown; text?: unknown };
+                return optObj.text !== undefined && optObj.text !== null ? String(optObj.text) : '';
+              }
+              return option === null || option === undefined ? '' : String(option);
+            })
+          : [];
+        while (options.length < 4) options.push('');
+
+        // Keep four option image slots.
+        const optionImageUrls: string[] = Array.isArray(q.optionImageUrls)
+          ? q.optionImageUrls.slice(0, 4).map((url: any) => url === null || url === undefined ? '' : String(url))
+          : [];
+        while (optionImageUrls.length < 4) optionImageUrls.push('');
+
+        // Correct answer comes directly from parser.
+        const correctAnswer =
+          q.answer !== undefined && q.answer !== null
+            ? String(q.answer).trim().toUpperCase()
+            : q.correctAnswer !== undefined && q.correctAnswer !== null
+              ? String(q.correctAnswer).trim().toUpperCase()
+              : q.correct_answer !== undefined && q.correct_answer !== null
+                ? String(q.correct_answer).trim().toUpperCase()
+                : '';
+
+        // Default marks = 1.
+        const numericMarks = typeof q.marks === 'number' ? q.marks : Number(q.marks);
+        const marks = Number.isFinite(numericMarks) && numericMarks > 0 ? numericMarks : defaultMarks;
+
+        // Explanation / solution priority chain.
+        const explanation =
+          q.solution_text !== undefined && q.solution_text !== null && String(q.solution_text).trim() !== ''
+            ? String(q.solution_text)
+            : q.solution?.text !== undefined && q.solution.text !== null && String(q.solution.text).trim() !== ''
+              ? String(q.solution.text)
+              : q.solution_raw_text !== undefined && q.solution_raw_text !== null && String(q.solution_raw_text).trim() !== ''
+                ? String(q.solution_raw_text)
+                : q.solution?.raw_text !== undefined && q.solution.raw_text !== null
+                  ? String(q.solution.raw_text)
+                  : q.explanation !== undefined && q.explanation !== null
+                    ? String(q.explanation)
+                    : '';
+
+        return {
+          type,
+          questionText,
+          options,
+          optionImageUrls,
+          correctAnswer,
+          marks,
+          explanation,
+          explanationImageUrl: q.explanationImageUrl !== undefined && q.explanationImageUrl !== null ? String(q.explanationImageUrl) : '',
+          questionImageUrl: q.questionImageUrl !== undefined && q.questionImageUrl !== null ? String(q.questionImageUrl) : '',
+          isGraceMark: Boolean(q.isGraceMark),
+        };
+      });
+
+      append(importedQuestions);
+
+      // Switch to Traditional mode so question text/options are visible in the form.
+      form.setValue('examMode', 'traditional');
+
+      toast({
+        title: 'JSON Imported',
+        description: `${importedQuestions.length} question${importedQuestions.length === 1 ? '' : 's'} imported successfully.`,
+        duration: 5000,
+      });
+    } catch (error) {
+      console.error('JSON import failed:', error);
+      toast({
+        variant: 'destructive',
+        title: 'JSON Import Failed',
+        description: error instanceof Error ? error.message : 'Could not import the selected JSON file.',
+        duration: 8000,
+      });
+    } finally {
+      e.target.value = '';
+    }
+  };
 
 
   const smartBijoyConvert = (text: string) => {
@@ -719,27 +876,20 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         <Plus className="h-4 w-4" /> Add Question
                       </Button>
                       
+                      <input 
+                        type="file" 
+                        id="json-upload" 
+                        className="hidden" 
+                        accept=".json"
+                        onChange={handleJsonImport}
+                      />
                       <Button 
                         type="button" 
                         variant="outline" 
-                        onClick={() => {
-                          const currentQuestions = form.getValues('questions') || [];
-                          const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
-                          const newQuestions = Array.from({ length: 10 }).map(() => ({ 
-                             type: 'mcq' as const, 
-                             questionText: '', 
-                             options: ['', '', '', ''], 
-                             optionImageUrls: ['', '', '', ''],
-                             correctAnswer: '', 
-                             marks: lastMarks, 
-                             explanation: '', 
-                             explanationImageUrl: '' 
-                          }));
-                          append(newQuestions);
-                        }}
-                        className="h-10 px-6 rounded-xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                        onClick={() => document.getElementById('json-upload')?.click()}
+                        className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                       >
-                        <Plus className="h-4 w-4" /> Bulk Add (+10)
+                        <Upload className="h-4 w-4" /> Import JSON
                       </Button>
                     </div>
                   </div>
