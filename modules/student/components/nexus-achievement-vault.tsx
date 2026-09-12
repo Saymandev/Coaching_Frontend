@@ -99,7 +99,7 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
                            <Award className="h-4 w-4 sm:h-5 sm:w-5 text-purple-400" />
                         </div>
                         <div className="min-w-0">
-                          <h4 className="text-xs sm:text-sm font-black uppercase tracking-tight group-hover:text-purple-400 transition-colors truncate">{cert.exam.title}</h4>
+                          <h4 className="text-xs sm:text-sm font-black uppercase tracking-tight group-hover:text-purple-400 transition-colors truncate">{cert?.exam?.title}</h4>
                           <p className="text-[7px] sm:text-[8px] font-bold text-muted-foreground/40 uppercase tracking-widest truncate">{cert.certificateSerial}</p>
                         </div>
                       </div>
