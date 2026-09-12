@@ -160,6 +160,218 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
    * Supports both direct array and wrapped { "questions": [...] } formats.
    * Maps PDF parser output (normalized_text, option objects, solution fields) to exam form format.
    */
+  const isNonEmptyString = (value: unknown): value is string => {
+  return typeof value === 'string' && value.trim().length > 0;
+};
+
+const getQuestionText = (q: ImportedQuestion): string => {
+  // Canonical field FIRST
+  if (isNonEmptyString(q.questionText)) {
+    return q.questionText.trim();
+  }
+
+  // Legacy fallbacks
+  if (isNonEmptyString(q.normalized_text)) {
+    return q.normalized_text.trim();
+  }
+
+  if (isNonEmptyString(q.text)) {
+    return q.text.trim();
+  }
+
+  if (isNonEmptyString(q.raw_text)) {
+    return q.raw_text.trim();
+  }
+
+  return '';
+};
+
+const getCorrectAnswer = (q: ImportedQuestion): string => {
+  // Canonical field FIRST
+  const raw =
+    q.correctAnswer ??
+    q.correct_answer ??
+    q.answer ??
+    '';
+
+  if (raw === null || raw === undefined) {
+    return '';
+  }
+
+  const answer = String(raw).trim().toUpperCase();
+
+  // Strictly accept only A/B/C/D.
+  if (!['A', 'B', 'C', 'D'].includes(answer)) {
+    return '';
+  }
+
+  return answer;
+};
+
+const getExplanation = (q: ImportedQuestion): string => {
+  if (isNonEmptyString(q.solution_text)) {
+    return q.solution_text.trim();
+  }
+
+  if (q.solution && isNonEmptyString(q.solution.text)) {
+    return q.solution.text.trim();
+  }
+
+  if (isNonEmptyString(q.solution_raw_text)) {
+    return q.solution_raw_text.trim();
+  }
+
+  if (q.solution && isNonEmptyString(q.solution.raw_text)) {
+    return q.solution.raw_text.trim();
+  }
+
+  if (isNonEmptyString(q.explanation)) {
+    return q.explanation.trim();
+  }
+
+  return '';
+};
+
+const normalizeOptions = (
+  rawOptions: unknown,
+  questionNumber: number
+): string[] => {
+  if (!Array.isArray(rawOptions)) {
+    throw new Error(
+      `Question ${questionNumber}: options are missing or invalid.`
+    );
+  }
+
+  // STRICT: exactly 4 options.
+  if (rawOptions.length !== 4) {
+    throw new Error(
+      `Question ${questionNumber}: expected exactly 4 options, received ${rawOptions.length}.`
+    );
+  }
+
+  const options = rawOptions.map((option, optionIndex) => {
+    const label = String.fromCharCode(65 + optionIndex);
+
+    if (option === null || option === undefined) {
+      throw new Error(
+        `Question ${questionNumber}: option ${label} is empty.`
+      );
+    }
+
+    // Supports:
+    // "text"
+    // { label: "A", text: "text" }
+    if (
+      typeof option === 'object' &&
+      !Array.isArray(option)
+    ) {
+      const obj = option as {
+        label?: unknown;
+        text?: unknown;
+      };
+
+      // If the AI returned labels, validate them.
+      if (
+        obj.label !== undefined &&
+        obj.label !== null &&
+        String(obj.label).trim() !== ''
+      ) {
+        const printedLabel = String(obj.label).trim().toUpperCase();
+
+        if (printedLabel !== label) {
+          throw new Error(
+            `Question ${questionNumber}: option order mismatch. Expected ${label}, received ${printedLabel}.`
+          );
+        }
+      }
+
+      if (!isNonEmptyString(obj.text)) {
+        throw new Error(
+          `Question ${questionNumber}: option ${label} has no text.`
+        );
+      }
+
+      return obj.text.trim();
+    }
+
+    const value = String(option).trim();
+
+    if (!value) {
+      throw new Error(
+        `Question ${questionNumber}: option ${label} is empty.`
+      );
+    }
+
+    return value;
+  });
+
+  return options;
+};
+
+const normalizeImageUrls = (
+  value: unknown,
+  count: number,
+  fieldName: string,
+  questionNumber: number
+): string[] => {
+  if (value === undefined || value === null) {
+    return Array(count).fill('');
+  }
+
+  if (!Array.isArray(value)) {
+    throw new Error(
+      `Question ${questionNumber}: ${fieldName} must be an array.`
+    );
+  }
+
+  if (value.length > count) {
+    throw new Error(
+      `Question ${questionNumber}: ${fieldName} contains too many items.`
+    );
+  }
+
+  return Array.from({ length: count }, (_, i) => {
+    const item = value[i];
+
+    if (item === undefined || item === null) {
+      return '';
+    }
+
+    return String(item).trim();
+  });
+};
+
+const normalizeMarks = (value: unknown): number => {
+  if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+    return value;
+  }
+
+  if (typeof value === 'string' && value.trim() !== '') {
+    const parsed = Number(value);
+
+    if (Number.isFinite(parsed) && parsed > 0) {
+      return parsed;
+    }
+  }
+
+  // Source did not explicitly provide marks.
+  return 1;
+};
+
+const normalizeBoolean = (value: unknown): boolean => {
+  if (typeof value === 'boolean') {
+    return value;
+  }
+
+  if (typeof value === 'string') {
+    const normalized = value.trim().toLowerCase();
+
+    if (normalized === 'true') return true;
+    if (normalized === 'false') return false;
+  }
+
+  return false;
+};
   const handleJsonImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
