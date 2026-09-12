@@ -27,6 +27,7 @@ export interface Result {
   isGraded: boolean;
   isFlagged?: boolean;
   violations?: number;
+  submissionSource?: 'online' | 'omr';
   gradedBy?: {
     _id: string;
     fullName: string;

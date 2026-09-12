@@ -18,7 +18,9 @@ import {
   Eye,
   CheckCircle2,
   AlertCircle,
-  ShieldCheck
+  ShieldCheck,
+  Monitor,
+  ScanLine
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -107,9 +109,20 @@ export const ResultTable = ({
                        <User className="h-4 w-4 text-brand-500" />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">
-                        {result.student?.user?.fullName}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">
+                          {result.student?.user?.fullName}
+                        </span>
+                        {result.submissionSource === 'omr' ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/20 text-[8px] font-black uppercase tracking-wider text-purple-400">
+                            <ScanLine className="h-2.5 w-2.5" /> OMR
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-[8px] font-black uppercase tracking-wider text-cyan-400">
+                            <Monitor className="h-2.5 w-2.5" /> Online
+                          </span>
+                        )}
+                      </div>
                       <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest mt-1 flex gap-2">
                         <span>{result.student?.user?.email}</span>
                         {result.student?.omrRoll && (
