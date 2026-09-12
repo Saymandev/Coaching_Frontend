@@ -64,26 +64,47 @@ import { ImageUpload } from '@/components/image-upload';
 import bnAnsiToUnicode from 'bn-ansi-to-unicode';
 
 interface ImportedQuestion {
-  type?: string;
+  type?: unknown;
+
+  // Canonical JSON field
   questionText?: unknown;
+
+  // Legacy / alternate fields
   normalized_text?: unknown;
   text?: unknown;
   raw_text?: unknown;
+
   options?: unknown;
+
   optionImageUrls?: unknown;
+
+  // Canonical answer field
   correctAnswer?: unknown;
+
+  // Alternate answer fields
   correct_answer?: unknown;
   answer?: unknown;
+
   marks?: unknown;
+
   explanation?: unknown;
+
   explanationImageUrl?: unknown;
   questionImageUrl?: unknown;
+
   isGraceMark?: unknown;
+
+  // Optional extraction audit flag
+  extractionUncertain?: unknown;
+
+  // Alternate solution fields
   solution_text?: unknown;
   solution_raw_text?: unknown;
-  solution?: { text?: unknown; raw_text?: unknown };
+  solution?: {
+    text?: unknown;
+    raw_text?: unknown;
+  };
 }
-
 interface ExamFormProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
