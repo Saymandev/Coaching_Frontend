@@ -361,7 +361,7 @@ export default function ExamCockpitPage() {
                    <Terminal className="h-4 w-4 md:h-5 md:w-5 text-red-500" />
                 </div>
                 <div className="min-w-0">
-                   <h1 className="text-sm md:text-xl font-black uppercase italic tracking-tighter leading-none truncate max-w-[120px] xs:max-w-[180px] md:max-w-md">{attempt.exam.title}</h1>
+                   <h1 className="text-sm md:text-xl font-black uppercase italic tracking-tighter leading-none truncate max-w-[120px] xs:max-w-[180px] md:max-w-md">{attempt?.exam?.title}</h1>
                    <div className="flex items-center gap-2 mt-0.5 md:mt-1">
                       <Badge variant="outline" className="text-[6px] md:text-[7px] font-black tracking-widest border-red-500/20 text-red-500 uppercase h-3.5 md:h-4 px-1">Active</Badge>
                       {isSyncing && (
