@@ -93,6 +93,7 @@ interface ExamFormProps {
 }
 
 export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading }: ExamFormProps) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const { batches, isLoading: isBatchesLoading } = useBatches();
   const { courses, isLoading: isCoursesLoading } = useCourses();
@@ -367,6 +368,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
   });
 
   useEffect(() => {
+    if (open) setIsSubmitting(false);
+    
     if (initialData) {
       form.reset({
         title: initialData.title,
@@ -420,6 +423,12 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
     }
   }, [initialData, form, open]);
 
+  useEffect(() => {
+    if (!isLoading) {
+      setIsSubmitting(false);
+    }
+  }, [isLoading]);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
@@ -442,6 +451,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         <div className="px-8 pb-8 max-h-[75vh] overflow-y-auto no-scrollbar">
           <Form {...form}>
             <form onSubmit={form.handleSubmit((data) => {
+              if (isSubmitting) return; // Prevent double submission
               // Validate each question for missing fields
               const issues: string[] = [];
               data.questions.forEach((q, i) => {
@@ -479,6 +489,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 endTime: data.endTime ? new Date(data.endTime).toISOString() : data.endTime,
               };
 
+              setIsSubmitting(true);
               onSubmit(payload as any);
             })} className="space-y-8 pt-4">
               {/* Metadata Cluster */}
@@ -1245,7 +1256,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 </Button>
                 <Button
                   type="submit"
-                  disabled={isLoading}
+                  disabled={isLoading || isSubmitting}
                   className="h-12 px-10 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                 >
                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Exam' : 'Save Exam')}
