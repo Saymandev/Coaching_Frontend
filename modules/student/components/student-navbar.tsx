@@ -39,10 +39,13 @@ export const StudentNavbar = () => {
   const { studentMe, isMeLoading } = useStudents();
   const { syndicate, isLoading: isGamificationLoading } = useGamification();
   const { notifications, unreadCount, markAllRead } = useNotifications();
-  const { toggleSidebar } = useUIStore();
+  const { isSidebarOpen, toggleSidebar } = useUIStore();
 
   return (
-    <header className="sticky top-0 z-40 w-full h-20 bg-background/50 backdrop-blur-xl border-b border-border/50 px-4 md:px-8">
+    <header className={cn(
+      "sticky top-0 z-40 w-full h-20 bg-background/50 backdrop-blur-xl border-b border-border/50 px-4 md:px-8 transition-opacity duration-300",
+      isSidebarOpen && "opacity-0 pointer-events-none lg:opacity-100 lg:pointer-events-auto"
+    )}>
       <div className="flex h-full items-center justify-between gap-4 md:gap-8">
         
         {/* Left: Mobile Toggle & Search */}
