@@ -16,11 +16,10 @@ import {
   User,
   GraduationCap,
   Eye,
-  CheckCircle2,
-  AlertCircle,
   ShieldCheck,
   Monitor,
-  ScanLine
+  ScanLine,
+  BookOpen
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -76,7 +75,7 @@ export const ResultTable = ({
             )}
             <TableHead className={`text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 ${onSelect ? 'pl-4' : 'pl-8'}`}>Academic STUDENT (Student)</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Score Vector</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Assessment Status</TableHead>
+            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Exam Name</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Submission Index</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pr-8 h-16 text-right">Insight</TableHead>
           </TableRow>
@@ -143,22 +142,15 @@ export const ResultTable = ({
                   </div>
                 </TableCell>
                 <TableCell className="text-center">
-                  {result.isPassed ? (
-                    <Badge className="bg-brand-500/10 text-brand-400 border-brand-500/20 font-black text-[9px] tracking-[0.2em] px-3 py-1 uppercase">Qualified</Badge>
-                  ) : (
-                    <Badge className="bg-red-500/10 text-red-400 border-red-500/20 font-black text-[9px] tracking-[0.2em] px-3 py-1 uppercase">Below Par</Badge>
-                  )}
-                  {result.isFlagged ? (
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/50 border border-border/50">
+                    <BookOpen className="h-3.5 w-3.5 text-brand-500 shrink-0" />
+                    <span className="text-xs font-black uppercase italic tracking-tight truncate max-w-[200px]">
+                      {(result as any).exam?.title || 'Untitled Exam'}
+                    </span>
+                  </div>
+                  {result.isFlagged && (
                     <div className="flex items-center justify-center gap-1 mt-2 text-[8px] font-black uppercase text-red-500/80 tracking-wider">
                        <ShieldCheck className="h-3 w-3" /> Force Submitted ({result.violations || 0} violations)
-                    </div>
-                  ) : result.isGraded ? (
-                    <div className="flex items-center justify-center gap-1 mt-2 text-[8px] font-black uppercase text-brand-500/60 tracking-wider">
-                       <CheckCircle2 className="h-3 w-3" /> Graded
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-center gap-1 mt-2 text-[8px] font-black uppercase text-orange-400/60 tracking-wider">
-                       <AlertCircle className="h-3 w-3" /> Evaluation Pending
                     </div>
                   )}
                 </TableCell>
