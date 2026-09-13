@@ -128,6 +128,60 @@ export default function ReportsPage() {
          </div>
       </div>
 
+      {/* Detailed Diagnostic Table (Moved up for better mobile UX) */}
+      <section className="space-y-6 md:space-y-8">
+         <div className="flex items-center gap-3 sm:gap-4 px-2 sm:px-4">
+            <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
+               <FileText className="h-4 w-4 sm:h-5 sm:w-5 text-orange-500" />
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black uppercase italic tracking-tighter text-foreground">Operational <span className="text-orange-500">History</span></h2>
+         </div>
+
+         <div className="overflow-x-auto rounded-2xl sm:rounded-[2.5rem] border border-border/50 bg-background/20 shadow-2xl custom-scrollbar-emerald">
+            <table className="w-full text-left border-collapse min-w-[600px]">
+               <thead>
+                  <tr className="bg-muted/50">
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40">Identification</th>
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40">Status</th>
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Score</th>
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Verification Date</th>
+                  </tr>
+               </thead>
+               <tbody className="divide-y divide-white/5">
+                  {(allResults || []).map((result: any, idx: number) => (
+                    <tr 
+                      key={idx} 
+                      onClick={() => router.push(`/courses/exams/result/${result._id}`)}
+                      className="group hover:bg-muted/50 transition-colors cursor-pointer"
+                    >
+                       <td className="p-4 sm:p-6">
+                          <span className="text-xs sm:text-sm font-black uppercase italic tracking-tight text-foreground group-hover:text-blue-400 transition-colors">
+                             {result.exam?.title || 'External Assessment'}
+                          </span>
+                       </td>
+                       <td className="p-4 sm:p-6">
+                          <Badge className={cn(
+                             "border-none text-[8px] font-black uppercase tracking-widest px-2 sm:px-3 py-1",
+                             result.isPassed ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"
+                          )}>
+                             {result.isPassed ? 'OPTIMAL' : 'BELOW THRESHOLD'}
+                          </Badge>
+                       </td>
+                       <td className="p-4 sm:p-6 text-center">
+                          <span className="text-base sm:text-lg font-black italic text-foreground/80">{result.totalMarksObtained}</span>
+                       </td>
+                       <td className="p-4 sm:p-6 text-center">
+                          <span className="text-[9px] sm:text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest">
+                             {new Date(result.submittedAt).toLocaleDateString()}
+                          </span>
+                       </td>
+                    </tr>
+                  ))}
+               </tbody>
+            </table>
+         </div>
+      </section>
+
       {/* Visualization Matrix */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
          <div className="lg:col-span-8 p-10 lg:p-12 rounded-[3.5rem] bg-background border border-border/50 relative overflow-hidden group shadow-2xl">
@@ -200,59 +254,7 @@ export default function ReportsPage() {
          </div>
       </div>
 
-      {/* Detailed Diagnostic Table */}
-      <section className="space-y-8">
-         <div className="flex items-center gap-4 px-4">
-            <div className="h-10 w-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-               <FileText className="h-5 w-5 text-orange-500" />
-            </div>
-            <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Operational <span className="text-orange-500">History</span></h2>
-         </div>
 
-         <div className="overflow-hidden rounded-[2.5rem] border border-border/50 bg-background/20 shadow-2xl">
-            <table className="w-full text-left border-collapse">
-               <thead>
-                  <tr className="bg-muted/50">
-                     <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40">Identification</th>
-                     <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40">Status</th>
-                     <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Score</th>
-                     <th className="p-6 text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Verification Date</th>
-                  </tr>
-               </thead>
-               <tbody className="divide-y divide-white/5">
-                  {(allResults || []).map((result: any, idx: number) => (
-                    <tr 
-                      key={idx} 
-                      onClick={() => router.push(`/courses/exams/result/${result._id}`)}
-                      className="group hover:bg-muted/50 transition-colors cursor-pointer"
-                    >
-                       <td className="p-6">
-                          <span className="text-sm font-black uppercase italic tracking-tight text-foreground group-hover:text-blue-400 transition-colors">
-                             {result.exam?.title || 'External Assessment'}
-                          </span>
-                       </td>
-                       <td className="p-6">
-                          <Badge className={cn(
-                             "border-none text-[8px] font-black uppercase tracking-widest px-3 py-1",
-                             result.isPassed ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"
-                          )}>
-                             {result.isPassed ? 'OPTIMAL' : 'BELOW THRESHOLD'}
-                          </Badge>
-                       </td>
-                       <td className="p-6 text-center">
-                          <span className="text-lg font-black italic text-foreground/80">{result.totalMarksObtained}</span>
-                       </td>
-                       <td className="p-6 text-center">
-                          <span className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest">
-                             {new Date(result.submittedAt).toLocaleDateString()}
-                          </span>
-                       </td>
-                    </tr>
-                  ))}
-               </tbody>
-            </table>
-         </div>
-      </section>
 
     </div>
   );

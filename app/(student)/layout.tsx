@@ -8,6 +8,7 @@ import { useSession } from '@/hooks/api/use-session';
 import { SocketProvider } from '@/providers/socket-provider';
 import { StudentSidebar } from '@/modules/student/components/student-sidebar';
 import { StudentNavbar } from '@/modules/student/components/student-navbar';
+import { StudentBottomNav } from '@/modules/student/components/student-bottom-nav';
 import { usePathname } from 'next/navigation';
 import { NotificationHandler } from '@/components/providers/notification-handler';
 
@@ -56,11 +57,13 @@ export default function StudentLayout({
             
             <div className={cn(
               "mx-auto",
-              isImmersive ? "max-w-none p-0" : "p-4 lg:p-8 max-w-[1700px]"
+              isImmersive ? "max-w-none p-0" : "p-4 lg:p-8 pb-24 lg:pb-8 max-w-[1700px]"
             )}>
               {children}
             </div>
           </main>
+          
+          {!isImmersive && <StudentBottomNav />}
           
           <Toaster />
         </div>

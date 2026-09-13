@@ -113,8 +113,8 @@ export default function StudentDashboard() {
          <div className="absolute top-0 right-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-brand-500/10 blur-[100px] sm:blur-[140px] rounded-full animate-pulse transition-all duration-[3000ms]" />
          <div className="absolute bottom-0 left-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-blue-500/5 blur-[80px] sm:blur-[120px] rounded-full" />
          
-         <div className="relative rounded-2xl sm:rounded-[2rem] lg:rounded-[3.4rem] bg-muted/50 backdrop-blur-xl md:backdrop-blur-3xl p-5 sm:p-8 md:p-10 lg:p-14 border border-border/50">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+         <div className="relative rounded-2xl sm:rounded-[2rem] lg:rounded-[3.4rem] bg-muted/50 backdrop-blur-xl md:backdrop-blur-3xl p-4 sm:p-6 md:p-10 lg:p-14 border border-border/50">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
                
                {/* Left: Tactical Identity */}
                <div className="space-y-5 sm:space-y-6 md:space-y-8 relative z-10">
@@ -134,9 +134,9 @@ export default function StudentDashboard() {
                       </p>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 md:gap-4 pt-2 md:pt-4">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 md:gap-4 pt-2 md:pt-4">
                      <Link href="/courses" className="w-full sm:w-auto">
-                        <Button className="h-11 sm:h-12 md:h-14 px-5 sm:px-6 md:px-10 rounded-xl md:rounded-2xl bg-foreground text-background hover:bg-brand-500 hover:text-black transition-all duration-500 font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 group shadow-xl shadow-foreground/5 w-full sm:w-auto">
+                        <Button className="h-10 sm:h-12 md:h-14 px-4 sm:px-6 md:px-10 rounded-xl md:rounded-2xl bg-foreground text-background hover:bg-brand-500 hover:text-black transition-all duration-500 font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 group shadow-xl shadow-foreground/5 w-full sm:w-auto">
                            Enter Study Matrix <Rocket className="h-3 w-3 md:h-4 md:w-4 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
                         </Button>
                      </Link>
@@ -322,24 +322,7 @@ export default function StudentDashboard() {
                <NexusWeeklyTimeline schedules={mappedSchedules} />
            </div>
 
-           {/* Operational Broadcaster (Tip Card) */}
-           <div className="p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] bg-indigo-500/10 border border-indigo-500/20 relative group overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 sm:p-12 -m-4 bg-indigo-500/10 blur-2xl group-hover:scale-150 transition-all duration-700" />
-              <div className="relative z-10 space-y-3 sm:space-y-4">
-                 <div className="flex items-center gap-2">
-                    <Zap className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-indigo-400" />
-                    <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-indigo-400">Institutional Tip</span>
-                 </div>
-                  <p className="text-[10px] sm:text-xs font-bold leading-relaxed text-muted-foreground/70 uppercase tracking-wider italic">
-                    "{tacticalTip || "Synchronizing with academy archives for latest tactical briefing..."}"
-                  </p>
-                 <Link href="/courses">
-                    <Button variant="ghost" className="p-0 text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-indigo-400 hover:text-indigo-300">
-                      Access Curriculum Matrix <ChevronRight className="ml-1 h-3 w-3" />
-                    </Button>
-                 </Link>
-              </div>
-           </div>
+           {/* Operational Broadcaster (Tip Card) REMOVED */}
         </div>
 
       </div>
