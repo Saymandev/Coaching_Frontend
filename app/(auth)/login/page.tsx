@@ -110,12 +110,7 @@ function LoginForm() {
               {isLoggingIn ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Sign In'}
             </Button>
 
-            <p className="text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-              Don&apos;t have an account? 
-              <Link href="/register" className="ml-2 text-brand-500 hover:text-brand-400 underline underline-offset-4 font-black">
-                Register
-              </Link>
-            </p>
+
           </form>
         </Form>
       </CardContent>
