@@ -9,9 +9,17 @@ import {
   Activity,
   ArrowLeft,
   Loader2,
-  FileText
+  FileText,
+  Trash2,
+  ChevronDown
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -41,7 +49,7 @@ export default function AuditLogsPage() {
   });
   const [selectedLog, setSelectedLog] = useState<any>(null);
 
-  const { allLogs, isAllLoading } = useAuditLogs(filters);
+  const { allLogs, isAllLoading, deleteLogs, isDeleting } = useAuditLogs(filters);
 
   const logs = allLogs?.items || [];
   const meta = {
@@ -115,16 +123,47 @@ export default function AuditLogsPage() {
            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Full Institutional Activity Registry</p>
         </div>
 
-        <div className="w-full md:w-[600px]">
-          <MatrixFilter 
-            onSearch={(val) => handleFilterChange('resource', val)}
-            onFilterChange={handleFilterChange}
-            onClear={handleClearFilters}
-            filters={filterConfig}
-            currentValues={filters}
-            placeholder="Search by resource (User, Course...)"
-            searchValue={filters.resource}
-          />
+        <div className="w-full md:w-[600px] flex items-center gap-4">
+          <div className="flex-1">
+            <MatrixFilter 
+              onSearch={(val) => handleFilterChange('resource', val)}
+              onFilterChange={handleFilterChange}
+              onClear={handleClearFilters}
+              filters={filterConfig}
+              currentValues={filters}
+              placeholder="Search by resource (User, Course...)"
+              searchValue={filters.resource}
+            />
+          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="destructive" className="h-10 px-4 rounded-xl font-bold tracking-widest uppercase text-[10px] gap-2 shadow-lg hover:shadow-red-500/20 transition-all border border-red-500/50" disabled={isDeleting}>
+                {isDeleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
+                Purge Logs
+                <ChevronDown className="h-3.5 w-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-48 bg-card border-border/50 rounded-xl shadow-2xl p-1">
+              <DropdownMenuItem 
+                onClick={() => deleteLogs('7days')}
+                className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-red-500 hover:bg-red-500/10 cursor-pointer rounded-lg p-2.5"
+              >
+                Older than 7 Days
+              </DropdownMenuItem>
+              <DropdownMenuItem 
+                onClick={() => deleteLogs('30days')}
+                className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-red-500 hover:bg-red-500/10 cursor-pointer rounded-lg p-2.5"
+              >
+                Older than 30 Days
+              </DropdownMenuItem>
+              <DropdownMenuItem 
+                onClick={() => deleteLogs('all')}
+                className="text-[10px] font-black uppercase tracking-widest text-red-500 hover:bg-red-500 hover:text-white cursor-pointer rounded-lg p-2.5 mt-1"
+              >
+                Purge All Logs
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 
