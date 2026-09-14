@@ -48,9 +48,9 @@ export default function GamificationPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="max-w-5xl mx-auto">
          {/* Leaderboard BATCH */}
-         <div className="lg:col-span-7 space-y-6">
+         <div className="space-y-6">
             <div className="flex items-center justify-between px-4">
                <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">High-Performance LIST</h3>
                <span className="text-[10px] font-bold text-muted-foreground uppercase">{leaderboard.length} STUDENT Indexed</span>
@@ -80,18 +80,42 @@ export default function GamificationPage() {
                           #{index + 1}
                        </div>
 
+                       {/* STUDENT Avatar */}
+                       <div className="h-12 w-12 rounded-2xl overflow-hidden bg-background/20 flex shrink-0 border border-black/10">
+                          {entry.student?.user?.avatarUrl ? (
+                            <img src={entry.student.user.avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center opacity-50">
+                               <User className="h-5 w-5" />
+                            </div>
+                          )}
+                       </div>
+
                        {/* STUDENT Identity */}
                        <div className="flex-1 min-w-0">
                           <h4 className={cn(
-                            "text-sm font-black uppercase tracking-widest truncate",
+                            "text-sm font-black uppercase tracking-widest truncate flex items-center gap-2",
                             index === 0 ? "text-black" : "text-white/90"
                           )}>
                              {entry.student?.user?.fullName}
+                             {entry.student?.omrRoll && (
+                               <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-black/10 border border-black/10">
+                                 {entry.student.omrRoll}
+                               </span>
+                             )}
                           </h4>
                           <div className={cn(
                             "flex items-center gap-4 mt-1",
                             index === 0 ? "text-black/60" : "text-muted-foreground"
                           )}>
+                             {entry.student?.batch?.name && (
+                               <>
+                                 <span className="text-[9px] font-black uppercase tracking-widest">
+                                   Batch: {entry.student.batch.name}
+                                 </span>
+                                 <div className={cn("h-1 w-1 rounded-full", index === 0 ? "bg-background/20" : "bg-muted")} />
+                               </>
+                             )}
                              <span className="text-[9px] font-black flex items-center gap-1 uppercase tracking-widest">
                                 <Activity className="h-3 w-3" /> {entry.xp || 0} Meta-Points
                              </span>
@@ -101,7 +125,7 @@ export default function GamificationPage() {
                        </div>
 
                        {/* Reward State */}
-                       <div className="flex gap-2">
+                       <div className="flex gap-2 relative z-10">
                           {index < 3 && (
                             <div className={cn(
                               "h-10 w-10 rounded-xl flex items-center justify-center",
@@ -114,60 +138,11 @@ export default function GamificationPage() {
 
                        {/* Design Decoration */}
                        {index === 0 && (
-                          <div className="absolute top-0 right-0 p-12 bg-muted rounded-full -m-6 blur-2xl" />
+                          <div className="absolute top-0 right-0 p-12 bg-muted rounded-full -m-6 blur-2xl pointer-events-none" />
                        )}
                     </div>
                   ))
                )}
-            </div>
-         </div>
-
-         {/* Reward Forge BATCH */}
-         <div className="lg:col-span-5 space-y-6">
-            <div className="flex items-center justify-between px-4">
-               <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">Engagement Forge</h3>
-            </div>
-
-            <div className="p-10 rounded-[3rem] bg-muted/50 border border-border/50 flex flex-col items-center text-center space-y-8 relative overflow-hidden">
-               <div className="absolute top-0 right-0 p-32 bg-brand-500/5 rounded-full -m-16 blur-3xl pointer-events-none" />
-               
-               <div className="h-24 w-24 rounded-[2rem] bg-brand-500/5 border border-brand-500/10 flex items-center justify-center group hover:scale-110 transition-transform">
-                  <Star className="h-10 w-10 text-brand-500 opacity-20 group-hover:opacity-100 transition-opacity" />
-               </div>
-
-               <div className="space-y-2 relative z-10">
-                  <h3 className="text-2xl font-black uppercase italic tracking-tight leading-none">Official  <span className="text-brand-500 not-italic text-4xl">Rewards Matrix</span></h3>
-                  <p className="max-w-xs text-[10px] font-bold text-muted-foreground uppercase leading-relaxed tracking-[0.2em] mx-auto">
-                    Create institutional merit badges and transmit them to high-performing STUDENT across the curriculum.
-                  </p>
-               </div>
-
-               <div className="grid grid-cols-2 gap-4 w-full relative z-10">
-                  {badges.map((badge) => (
-                    <div key={badge._id} className="p-4 rounded-2xl bg-white/[0.03] border border-border hover:border-brand-500/50 transition-all cursor-pointer group">
-                       <div className="h-12 w-12 rounded-xl bg-background/40 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-all">
-                          <Award className="h-6 w-6 text-brand-500" />
-                       </div>
-                       <span className="text-[9px] font-black uppercase tracking-widest text-foreground/80 block">{badge.name}</span>
-                    </div>
-                  ))}
-               </div>
-
-               <Button className="w-full h-14 bg-brand-500 text-black text-[11px] font-black uppercase tracking-[0.3em] rounded-2xl hover:bg-brand-600 transition-all shadow-xl shadow-brand-500/20 gap-3">
-                  <Plus className="h-4 w-4" /> Create Merit Protocol
-               </Button>
-            </div>
-            
-            <div className="p-8 rounded-[2.5rem] bg-muted/30 border border-border/50 flex items-center gap-6">
-                <div className="h-12 w-12 rounded-2xl bg-muted/50 flex items-center justify-center">
-                   <Zap className="h-5 w-5 text-brand-500" />
-                </div>
-                <div>
-                   <span className="text-[10px] font-black uppercase tracking-widest opacity-60">System Synergy</span>
-                   <p className="text-[10px] font-bold text-muted-foreground uppercase leading-relaxed tracking-widest mt-1">
-                     Merit protocols are automatically synchronized with the STUDENT HUD and Academic Transcript.
-                   </p>
-                </div>
             </div>
          </div>
       </div>

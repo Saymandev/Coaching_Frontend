@@ -5,8 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useAnalytics } from '@/hooks/api/use-analytics';
 import { useAttendance } from '@/hooks/api/use-attendance';
 import { useResults } from '@/hooks/api/use-results';
-import { useGamification } from '@/hooks/api/use-gamification';
-import { NexusStatsHeader } from '@/modules/student/components/nexus-stats-header';
 import { 
   BarChart3, 
   TrendingUp, 
@@ -35,11 +33,10 @@ import { cn } from '@/lib/utils';
 export default function ReportsPage() {
   const { pulse, isLoading: isPulseLoading } = useAnalytics();
   const { summary, isLoading: isAttendanceLoading } = useAttendance();
-  const { syndicate, isLoading: isGamificationLoading } = useGamification();
   const { results: allResults, isLoading: isResultsLoading } = useResults();
   const router = useRouter();
 
-  const isLoading = isPulseLoading || isAttendanceLoading || isResultsLoading || isGamificationLoading;
+  const isLoading = isPulseLoading || isAttendanceLoading || isResultsLoading;
 
   if (isLoading) {
     return (
@@ -60,11 +57,8 @@ export default function ReportsPage() {
   ];
 
   return (
-    <div className="space-y-12 pb-20 animate-in fade-in duration-1000">
+    <div className="space-y-12 pb-20 animate-in fade-in duration-1000 pt-8">
       
-      {/* 1. Tactical Intelligence Header - REUSED COMPONENT */}
-      <NexusStatsHeader profile={syndicate} isLoading={isLoading} />
-
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
          <div className="p-8 rounded-[2.5rem] bg-background/40 border border-border/50 space-y-4 relative overflow-hidden group hover:border-brand-500/20 transition-all shadow-xl">

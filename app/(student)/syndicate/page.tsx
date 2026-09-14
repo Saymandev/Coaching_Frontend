@@ -9,6 +9,7 @@ import {
   Star,
   ShieldAlert,
   Zap,
+  User,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { MatrixPagination } from '@/components/shared/matrix-pagination';
@@ -88,6 +89,17 @@ export default function SyndicateLeaderboardPage() {
                               #{entry.rank}
                            </div>
 
+                           {/* STUDENT Avatar */}
+                           <div className="h-14 w-14 rounded-2xl overflow-hidden bg-background/20 flex shrink-0 border border-black/10">
+                              {entry.student?.user?.avatarUrl ? (
+                                <img src={entry.student.user.avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center opacity-50">
+                                   <User className="h-6 w-6" />
+                                </div>
+                              )}
+                           </div>
+
                            <div className="flex-1 min-w-0 z-10">
                               <h4 className={cn(
                                  "text-lg font-black uppercase tracking-widest truncate flex items-center gap-3",
@@ -98,6 +110,14 @@ export default function SyndicateLeaderboardPage() {
                               </h4>
                               
                               <div className="flex items-center gap-4 mt-1.5 text-muted-foreground">
+                                 {entry.student?.batch?.name && (
+                                    <>
+                                       <span className="text-[10px] font-black uppercase tracking-widest">
+                                          Batch: {entry.student.batch.name}
+                                       </span>
+                                       <div className="h-1 w-1 rounded-full bg-muted" />
+                                    </>
+                                 )}
                                  <span className={cn(
                                     "text-[10px] font-black flex items-center gap-1.5 uppercase tracking-widest",
                                     isTop3 && "text-brand-400/80"
