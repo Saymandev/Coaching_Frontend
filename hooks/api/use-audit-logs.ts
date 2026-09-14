@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api-client';
-import { toast } from 'react-hot-toast';
+import { useToast } from '@/hooks/use-toast';
 
 export const useAuditLogs = (filters: { 
   userId?: string; 
@@ -34,6 +34,7 @@ export const useAuditLogs = (filters: {
   });
 
   const queryClient = useQueryClient();
+  const { toast } = useToast();
 
   const deleteLogsMutation = useMutation({
     mutationFn: async (period: '7days' | '30days' | 'all') => {
@@ -42,10 +43,17 @@ export const useAuditLogs = (filters: {
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['audit-logs'] });
-      toast.success(`Successfully deleted ${data.deletedCount} logs.`);
+      toast({
+        title: "Logs Purged",
+        description: `Successfully deleted ${data.deletedCount} logs.`,
+      });
     },
     onError: (error: any) => {
-      toast.error(error?.response?.data?.message || 'Failed to delete audit logs');
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error?.response?.data?.message || 'Failed to delete audit logs',
+      });
     }
   });
 
