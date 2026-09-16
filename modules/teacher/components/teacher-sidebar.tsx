@@ -32,7 +32,7 @@ const navItems = [
   { icon: Briefcase, label: 'Batches', href: '/teacher/batches' },
   { icon: Video, label: 'Live Sessions', href: '/teacher/live-sessions' },
   { icon: BookOpen, label: 'Courses', href: '/teacher/courses' },
-  { icon: HelpCircle, label: 'Issues/Queries', href: '/teacher/doubts' },
+  { icon: HelpCircle, label: 'Add Issues/Quires', href: '/teacher/doubts' },
   { icon: MessageSquare, label: 'Chat', href: '/teacher/chat' },
   { icon: Layers, label: 'Resources', href: '/teacher/resources' },
   { icon: Printer, label: 'Offline Exams', href: '/teacher/offline-exams' },
