@@ -167,7 +167,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
           </div>
         </div>
 
-        {/* Section 2: Board Academic Matrix */}
+        {/* Section 2: Academic Background */}
         <div className="space-y-6">
           <div className="flex items-center gap-3 border-b border-border/50 pb-2">
             <span className="h-2 w-2 rounded-full bg-blue-500" />

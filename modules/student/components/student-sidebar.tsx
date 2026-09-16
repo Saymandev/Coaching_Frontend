@@ -125,7 +125,7 @@ export const StudentSidebar = () => {
         </Button>
       </div>
 
-      {/* Cognitive Matrix HUD */}
+      {/* Student Rank HUD */}
       <AnimatePresence>
         {isSidebarOpen && (
           <motion.div

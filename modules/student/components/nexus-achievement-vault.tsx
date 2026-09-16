@@ -46,13 +46,13 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
                 <Trophy className="h-4 w-4 sm:h-5 sm:w-5 text-purple-400" />
              </div>
              <div>
-                <h3 className="text-base sm:text-lg md:text-xl font-black uppercase italic tracking-tighter">Achievement <span className="text-purple-400">Vault</span></h3>
-                <p className="text-[8px] sm:text-[9px] md:text-[10px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/40">Credential Archive</p>
+                <h3 className="text-base sm:text-lg md:text-xl font-black uppercase italic tracking-tighter">Your <span className="text-purple-400">Achievements</span></h3>
+                <p className="text-[8px] sm:text-[9px] md:text-[10px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground/40">Certificates & Badges</p>
              </div>
           </div>
           
           <div className="text-[8px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-widest text-purple-400/60 px-2.5 sm:px-3 md:px-4 py-1.5 sm:py-2 rounded-full border border-purple-500/10 bg-purple-500/5 flex-shrink-0">
-             {achievements.length + badges.length} ASSETS SECURED
+             {achievements.length + badges.length} EARNED
           </div>
        </div>
 
@@ -84,7 +84,7 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
              <div className="p-4 sm:p-6 rounded-full bg-muted/50 border border-border/50 group-hover:bg-purple-500/5 transition-all">
                 <Award className="h-8 w-8 sm:h-10 md:h-12 sm:w-10 md:w-12 text-muted-foreground/20 group-hover:text-purple-500/40 transition-all" />
              </div>
-             <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-muted-foreground/40 italic max-w-xs">No academic credentials archived in this session matrix.</p>
+             <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-muted-foreground/40 italic max-w-xs">You haven't earned any certificates or badges yet.</p>
           </div>
        ) : (
           <div className="space-y-3 sm:space-y-4">

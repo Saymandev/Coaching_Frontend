@@ -35,14 +35,14 @@ export function NexusResumeEngine({ enrollments, isLoading }: NexusResumeEngineP
             <Layers className="h-14 w-14 text-muted-foreground/20 group-hover:text-brand-500/40 transition-all duration-500" />
          </div>
          <div className="space-y-2">
-            <h3 className="text-sm font-black uppercase tracking-[0.3em] text-muted-foreground/40 italic">No Active Mission Detected</h3>
-            <p className="text-[10px] font-bold text-muted-foreground/20 uppercase tracking-[0.2em] max-w-xs mx-auto leading-relaxed">
-               Your cognitive matrix is ready for synchronization. Access the study matrix to initiate your first operational session.
+            <h3 className="text-sm font-black uppercase tracking-[0.3em] text-muted-foreground/40 italic">No Active Courses</h3>
+            <p className="text-[10px] font-bold text-muted-foreground/30 uppercase tracking-[0.2em] max-w-xs mx-auto leading-relaxed">
+               You haven't started any courses yet. Browse our courses to get started.
             </p>
          </div>
          <Link href="/courses">
             <Button variant="outline" className="h-11 px-8 rounded-xl border-border/50 bg-muted/50 hover:bg-brand-500 hover:text-black hover:border-none transition-all text-[10px] font-black uppercase tracking-widest gap-2">
-               Access Study Matrix <BookOpen className="h-3.5 w-3.5" />
+               Browse Courses <BookOpen className="h-3.5 w-3.5" />
             </Button>
          </Link>
       </motion.div>
@@ -71,9 +71,9 @@ export function NexusResumeEngine({ enrollments, isLoading }: NexusResumeEngineP
         <div className="flex-1 space-y-6 text-center lg:text-left">
             <div>
                <h3 className="text-xl md:text-3xl font-black uppercase italic tracking-tighter leading-tight">
-                 Resume <span className="text-brand-500">Operation</span>
+                 Resume <span className="text-brand-500">Learning</span>
                </h3>
-               <p className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 mt-1">Ready to re-establish curriculum link</p>
+               <p className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 mt-1">Continue from where you left off</p>
             </div>
 
            <div className="space-y-3">

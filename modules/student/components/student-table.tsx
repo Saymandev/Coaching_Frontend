@@ -100,13 +100,13 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="bg-background border-border rounded-xl w-40">
                       <DropdownMenuItem onClick={() => onView(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
-                        <Eye className="h-4 w-4 text-brand-500" /> View Protocol
+                        <Eye className="h-4 w-4 text-brand-500" /> View Details
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => onDownloadReport(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
                         <GraduationCap className="h-4 w-4 text-brand-500" /> Progress Report
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => onEdit(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
-                        <Pencil className="h-4 w-4 text-brand-500" /> Edit Metadata
+                        <Pencil className="h-4 w-4 text-brand-500" /> Edit Information
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => onResetPassword(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-amber-500/10 cursor-pointer uppercase tracking-widest text-amber-500">
                         <KeyRound className="h-4 w-4" /> Reset Password

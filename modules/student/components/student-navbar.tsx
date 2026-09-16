@@ -142,7 +142,7 @@ export const StudentNavbar = () => {
                <DropdownMenuSeparator className="bg-muted/50" />
                <DropdownMenuItem className="p-0">
                   <Button variant="ghost" className="w-full h-12 text-[9px] font-black uppercase tracking-widest hover:bg-muted/50 rounded-none border-t border-border/50">
-                     Access Archives Matrix
+                     View All Notifications
                   </Button>
                </DropdownMenuItem>
             </DropdownMenuContent>
@@ -163,7 +163,7 @@ export const StudentNavbar = () => {
                          {(studentMe?.user as any)?.fullName?.split(' ')[0] || 'Learner'}
                       </span>
                       <span className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest mt-1">
-                         Academic Nexus
+                         Student Portal
                       </span>
                    </div>
                 </div>
@@ -172,7 +172,7 @@ export const StudentNavbar = () => {
             <DropdownMenuContent align="end" className="w-56 bg-card border-border rounded-2xl overflow-hidden p-2">
               <DropdownMenuLabel className="px-4 py-3">
                  <div className="flex flex-col">
-                    <span className="text-xs font-black uppercase tracking-widest">Digital Identity</span>
+                    <span className="text-xs font-black uppercase tracking-widest">Account Identity</span>
                     <span className="text-[10px] text-muted-foreground truncate">{(studentMe?.user as any)?.email}</span>
                  </div>
               </DropdownMenuLabel>
@@ -181,7 +181,7 @@ export const StudentNavbar = () => {
               <Link href="/profile">
                 <DropdownMenuItem className="flex items-center gap-3 px-4 py-3 rounded-xl focus:bg-muted/50 cursor-pointer">
                   <User className="h-4 w-4 text-brand-500" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">Profile Matrix</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest">My Profile</span>
                 </DropdownMenuItem>
               </Link>
               

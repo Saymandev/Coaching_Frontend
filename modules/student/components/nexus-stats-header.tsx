@@ -21,8 +21,8 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
   const { user } = useAuthStore();
 
   const stats = [
-    { label: 'Intelligence Level', value: profile?.level || 1, icon: Cpu, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-    { label: 'Cognitive XP', value: profile?.xp || 0, icon: Zap, color: 'text-amber-500', bg: 'bg-amber-500/10' },
+    { label: 'Level', value: profile?.level || 1, icon: Cpu, color: 'text-blue-500', bg: 'bg-blue-500/10' },
+    { label: 'XP Points', value: profile?.xp || 0, icon: Zap, color: 'text-amber-500', bg: 'bg-amber-500/10' },
     { label: 'Academy Rank', value: `#${profile?.globalRank || 'N/A'}`, icon: Trophy, color: 'text-brand-500', bg: 'bg-brand-500/10' },
     { label: 'Badges earned', value: profile?.badges?.length || 0, icon: Award, color: 'text-purple-500', bg: 'bg-purple-500/10' },
   ];
@@ -44,7 +44,7 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
           <div className="flex items-center gap-3">
              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-500">
                 <Terminal className="h-3 w-3" />
-                <span className="text-[10px] font-black uppercase tracking-[0.4em]">Nexus Profile Authenticated</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.4em]">Profile Authenticated</span>
              </div>
              <motion.div 
                animate={{ scale: [1, 1.2, 1] }} 
@@ -59,7 +59,7 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
               <span className="text-brand-500 leading-normal">{user?.fullName.split(' ')[0]}</span>
             </h1>
             <p className="text-muted-foreground/60 text-xs lg:text-sm font-bold uppercase tracking-[0.2em] max-w-xl italic">
-               Your cognitive trajectory is currently optimized for <span className="text-foreground">Strategic Evolution</span>. All academic matrix signals are nominal.
+               You are on track with your studies. Keep up the good work!
             </p>
           </div>
 

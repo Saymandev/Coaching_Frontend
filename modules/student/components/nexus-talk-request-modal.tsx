@@ -52,8 +52,8 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
       
       setIsSuccess(true);
       toast({
-        title: "Signal Synchronized",
-        description: "Your communication request has been prioritized and dispatched.",
+        title: "Request Sent",
+        description: "Your request to talk has been sent successfully.",
       });
 
       // Invalidate queries to refresh XP balance and requests list
@@ -68,7 +68,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
       toast({
         variant: "destructive",
         title: "Transmission Failure",
-        description: error.response?.data?.message || "Insufficient XP or protocol interruption.",
+        description: error.response?.data?.message || "Insufficient XP or request failed.",
       });
     } finally {
       setIsSending(false);
@@ -80,7 +80,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
       <DialogTrigger asChild>
         <Button className="w-full h-12 px-6 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-[0.2em] shadow-xl shadow-brand-500/20 group flex items-center justify-center gap-3 transition-all text-[10px] italic">
            <MessageSquare className="h-4 w-4 shrink-0 group-hover:scale-110 transition-transform" />
-           Initialize Talk Protocol
+           Request to Talk
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[500px] bg-card border-border rounded-[2.5rem] overflow-hidden p-0 shadow-2xl">
@@ -94,11 +94,9 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
               <div className="h-16 w-16 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-4">
                  <Cpu className="h-8 w-8 text-brand-500" />
               </div>
-              <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter">
-                Communication <span className="text-brand-500 text-3xl italic"> Uplink</span>
-              </DialogTitle>
+                Talk <span className="text-brand-500 text-3xl italic"> Request</span>
               <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] mt-2 leading-relaxed">
-                Spend <span className="text-brand-500">100 Intelligence XP</span> to establish a direct neural link with an institutional expert. 
+                Spend <span className="text-brand-500">100 XP</span> to send a talk request to an expert. 
               </DialogDescription>
            </DialogHeader>
 
@@ -141,7 +139,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
               <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-muted/50 border border-border/50">
                  <div className="flex items-center gap-3">
                     <Zap className="h-4 w-4 text-brand-500" />
-                    <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Protocol Cost</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Cost</span>
                  </div>
                  <span className="text-xs font-black text-brand-500">100 XP</span>
               </div>
@@ -159,13 +157,13 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
                 ) : isSuccess ? (
                   <CheckCircle2 className="h-5 w-5 mr-2" />
                 ) : (
-                  "Initiate Signal Dispatch"
+                  "Send Request"
                 )}
               </Button>
               
               <div className="flex items-center gap-2 justify-center opacity-30">
                  <ShieldAlert className="h-3 w-3" />
-                 <span className="text-[8px] font-black uppercase tracking-widest">Encrypted Institutional Tunnel</span>
+                 <span className="text-[8px] font-black uppercase tracking-widest">Secure Connection</span>
               </div>
            </div>
         </div>

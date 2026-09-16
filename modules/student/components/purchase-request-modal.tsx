@@ -83,14 +83,14 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
       queryClient.invalidateQueries({ queryKey: ['my-payments'] });
       toast({ 
         title: "Request Synchronized", 
-        description: "Admin protocol notified. Verify status in your ledger.",
+        description: "Admin notified. Please wait for verification.",
       });
       onOpenChange(false);
       resetForm();
     },
     onError: (error: any) => {
       toast({ 
-        title: "Uplink Failed", 
+        title: "Request Failed", 
         description: error.response?.data?.message || "Failed to submit request.", 
         variant: "destructive" 
       });
@@ -107,15 +107,15 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
 
   const handleSubmit = () => {
     if (!paymentMethod) {
-      toast({ title: "Protocol Breach", description: "Please select a Transfer Channel (Bkash/Nagad/Rocket).", variant: "destructive" });
+      toast({ title: "Missing Information", description: "Please select a Payment Method (Bkash/Nagad/Rocket).", variant: "destructive" });
       return;
     }
     if (!transactionId) {
-      toast({ title: "Incomplete Protocol", description: "Correlation Hash (TxID) is mandatory.", variant: "destructive" });
+      toast({ title: "Missing Information", description: "Transaction ID (TxID) is required.", variant: "destructive" });
       return;
     }
     if (!senderNumber) {
-      toast({ title: "Incomplete Protocol", description: "Sender Number is mandatory for manual verification.", variant: "destructive" });
+      toast({ title: "Missing Information", description: "Sender Number is required for manual verification.", variant: "destructive" });
       return;
     }
 
@@ -150,10 +150,10 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
       <DialogContent className="sm:max-w-[500px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2.5rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            Initialize <span className="text-brand-500">Uplink</span>
+            Submit <span className="text-brand-500">Payment</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
-            Commit to tactical unit: {batch.course?.title}
+            Purchasing: {batch.course?.title}
           </DialogDescription>
         </DialogHeader>
 
@@ -162,14 +162,14 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
           <div className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-4">
              <div className="flex justify-between items-end">
                 <div className="space-y-1">
-                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 block">Unit Valuation</span>
+                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 block">Course Price</span>
                    <span className={discountInfo ? "text-sm text-muted-foreground/30 line-through font-bold" : "text-2xl font-black italic text-foreground tracking-tighter"}>
                       ৳ {basePrice.toLocaleString()}
                    </span>
                 </div>
                 {discountInfo && (
                    <div className="text-right space-y-1">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/60 block">Net Settlement</span>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/60 block">Final Price</span>
                       <span className="text-3xl font-black italic text-brand-400 tracking-tighter leading-none animate-in zoom-in-50 duration-300">
                          ৳ {finalPrice.toLocaleString()}
                       </span>
@@ -179,7 +179,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
 
               {!batch.enrollmentId && (
                 <div className="pt-4 border-t border-border/50 space-y-3">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Scholarship Token</Label>
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Coupon Code</Label>
                     <div className="flex gap-2">
                       <Input 
                         placeholder="ENTER CODE..." 
@@ -204,7 +204,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
           <div className="space-y-4">
              <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                   <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Transfer Channel</Label>
+                   <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Payment Method</Label>
                    <Select onValueChange={setPaymentMethod} value={paymentMethod}>
                       <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 text-[10px] font-bold uppercase focus:border-brand-500/50">
                          <SelectValue placeholder="METHOD..." />
@@ -217,7 +217,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                    </Select>
                 </div>
                 <div className="space-y-2">
-                   <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Correlation Hash (TxID)</Label>
+                   <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Transaction ID (TxID)</Label>
                    <Input 
                      placeholder="TRX-XXXX..." 
                      value={transactionId}
@@ -252,14 +252,14 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
           >
              {requestMutation.isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : (
                 <span className="flex items-center gap-2">
-                   Confirm Tactical Uplink <ArrowRight className="h-4 w-4" />
+                   Submit Payment <ArrowRight className="h-4 w-4" />
                 </span>
              )}
           </Button>
 
           <div className="flex items-center justify-center gap-2 pt-2 opacity-40">
              <ShieldCheck className="h-3.5 w-3.5" />
-             <span className="text-[8px] font-black uppercase tracking-widest">Encrypted Transmission Protocol Active</span>
+             <span className="text-[8px] font-black uppercase tracking-widest">Secure Payment Ready</span>
           </div>
         </div>
       </DialogContent>

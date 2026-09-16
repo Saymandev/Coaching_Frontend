@@ -67,7 +67,7 @@ export const navigationItems = [
       { name: 'Coupon Registry', href: '/admin/payments/coupons', icon: Layers },
       { name: 'Live Classes', href: '/admin/live-classes', icon: Video },
       { name: 'Chat', href: '/admin/chat', icon: MessageSquare },
-      { name: 'Doubt Portal', href: '/admin/doubts', icon: Bell },
+      { name: 'Issues/Queries', href: '/admin/doubts', icon: Bell },
       { name: 'Lider Board', href: '/admin/gamification', icon: Gamepad2 },
       { name: 'Broadcast', href: '/admin/notifications', icon: Bell },
       { name: 'SMS Outbox', href: '/admin/sms', icon: MessageSquare },

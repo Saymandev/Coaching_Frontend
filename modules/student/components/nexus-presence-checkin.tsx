@@ -24,14 +24,14 @@ export function NexusPresenceCheckin({ summary, onScan }: NexusPresenceCheckinPr
                 <Activity className="h-6 w-6 text-blue-400" />
              </div>
              <div>
-                <h3 className="text-xl font-black uppercase italic tracking-tighter">Presence <span className="text-blue-400">Matrix</span></h3>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40">Engagement Telemetry</p>
+                <h3 className="text-xl font-black uppercase italic tracking-tighter">Attendance <span className="text-blue-400">Record</span></h3>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40">Engagement Tracking</p>
              </div>
           </div>
 
           <div className="text-right">
              <span className="text-4xl font-black tracking-tighter text-blue-400">{summary?.percentage || 0}%</span>
-             <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Registry Score</p>
+             <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Attendance Rate</p>
           </div>
        </div>
 
@@ -53,13 +53,13 @@ export function NexusPresenceCheckin({ summary, onScan }: NexusPresenceCheckinPr
           <div className="absolute inset-x-0 bottom-0 h-1 bg-accent transform scale-x-0 group-hover:scale-x-100 transition-transform SCHOOL-left duration-500" />
           <div className="flex items-center justify-center gap-4">
              <QrCode className="h-6 w-6" />
-             <span className="text-xs font-black uppercase tracking-[0.4em]">Initialize Check-in</span>
+             <span className="text-xs font-black uppercase tracking-[0.4em]">Check-in Now</span>
           </div>
        </Button>
 
        <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-blue-500/5 border border-blue-500/10">
           <ShieldCheck className="h-4 w-4 text-blue-400" />
-          <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-blue-400/80">Identity Persistence Active</span>
+          <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-blue-400/80">Secure Check-in Ready</span>
        </div>
     </div>
   );

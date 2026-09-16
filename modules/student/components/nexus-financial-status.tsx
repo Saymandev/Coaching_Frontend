@@ -40,8 +40,8 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
                 <Wallet className={cn("h-6 w-6", isDefaulter ? "text-red-400" : "text-blue-400")} />
              </div>
              <div>
-                <h3 className="text-xl font-black uppercase italic tracking-tighter">Financial <span className={isDefaulter ? "text-red-400" : "text-blue-400"}>Ledger</span></h3>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40">Subscription Liquidity</p>
+                <h3 className="text-xl font-black uppercase italic tracking-tighter">Financial <span className={isDefaulter ? "text-red-400" : "text-blue-400"}>Status</span></h3>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40">Your Payments</p>
              </div>
           </div>
 
@@ -55,7 +55,7 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
 
        <div className="space-y-4">
           <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-widest">
-             <span className="text-muted-foreground/40 italic">Tuition Realization</span>
+             <span className="text-muted-foreground/40 italic">Amount Paid</span>
              <span className="text-muted-foreground">{paidPercentage}%</span>
           </div>
           <Progress value={paidPercentage} className="h-1.5 bg-muted/50" />
@@ -63,11 +63,11 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
 
        <div className="grid grid-cols-2 gap-4">
           <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
-             <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Realized</span>
+             <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Paid</span>
              <p className="text-lg font-black tracking-tight text-brand-500">${summary.paidAmount}</p>
           </div>
           <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
-             <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Total Pipeline</span>
+             <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Total Amount</span>
              <p className="text-lg font-black tracking-tight text-foreground/80">${summary.totalAmount}</p>
           </div>
        </div>
@@ -76,16 +76,16 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
           <div className="flex items-center gap-3 px-4 py-4 rounded-2xl bg-red-500/5 border border-red-500/20 text-red-400">
              <AlertCircle className="h-5 w-5 shrink-0" />
              <div>
-                <p className="text-[10px] font-black uppercase tracking-widest leading-none">Subscription Terminal Pending</p>
-                <p className="text-[9px] font-medium mt-1">Payment overdue since {new Date(summary.overdueDate!).toLocaleDateString()}. Re-establish link immediately.</p>
+                <p className="text-[10px] font-black uppercase tracking-widest leading-none">Payment Overdue</p>
+                <p className="text-[9px] font-medium mt-1">Payment overdue since {new Date(summary.overdueDate!).toLocaleDateString()}. Please pay as soon as possible.</p>
              </div>
           </div>
        ) : (
           <div className="flex items-center gap-3 px-4 py-4 rounded-2xl bg-brand-500/5 border border-brand-500/20 text-brand-400">
              <CheckCircle2 className="h-5 w-5 shrink-0" />
              <div>
-                <p className="text-[10px] font-black uppercase tracking-widest leading-none">Subscription Active</p>
-                <p className="text-[9px] font-medium mt-1">Your academic modality choice is fully realized with the matrix.</p>
+                <p className="text-[10px] font-black uppercase tracking-widest leading-none">Account Active</p>
+                <p className="text-[9px] font-medium mt-1">Your payments are up to date.</p>
              </div>
           </div>
        )}
@@ -93,7 +93,7 @@ export function NexusFinancialStatus({ summary }: NexusFinancialStatusProps) {
        <Button className="w-full h-14 rounded-2xl bg-muted/10 hover:bg-muted text-foreground border border-border group transition-all">
           <div className="flex items-center justify-center gap-3">
              <History className="h-4 w-4 text-muted-foreground/60 transition-transform group-hover:rotate-[-45deg]" />
-             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Audit Full History</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.4em]">View Full History</span>
           </div>
        </Button>
     </div>
