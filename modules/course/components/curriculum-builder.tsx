@@ -381,7 +381,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
 
                                 {batches && batches.length > 0 && (
                                   <div className="space-y-2 pt-2 border-t border-border/50">
-                                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Restrict to Specific Batches (Optional)</p>
+                                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Hide From Specific Batches (Optional)</p>
                                     <div className="flex flex-wrap gap-2">
                                       {batches.map((batch: any) => {
                                         const isSelected = (lesson.allowedBatches || []).some(id => String(id) === String(batch._id));
