@@ -144,7 +144,7 @@ export default function ExplorationNexusPage() {
                        <div className="flex items-center gap-6 pt-4">
                           <div className="flex flex-col">
                              <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/30">Valuation</span>
-                             <span className="text-lg font-black italic tracking-tighter text-foreground">৳{batch.course?.price?.toLocaleString() || '0'}</span>
+                             <span className="text-lg font-black italic tracking-tighter text-foreground">৳{(batch.price ?? batch.course?.price)?.toLocaleString() || '0'}</span>
                           </div>
                           <div className="flex flex-col">
                              <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/30">Duration</span>
