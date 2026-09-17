@@ -29,7 +29,7 @@ export const CourseService = {
   },
 
   getCurriculum: async (id: string) => {
-    const { data } = await api.get<any[]>(`/course/${id}/curriculum`);
+    const { data } = await api.get<any[]>(`/content/curriculum/${id}`);
     return data;
   },
 
