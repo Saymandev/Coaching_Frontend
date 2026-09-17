@@ -90,6 +90,7 @@ export const useCourses = (params?: any) => {
       CourseService.updateCurriculum(id, modules),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['courses'] });
+      queryClient.invalidateQueries({ queryKey: ['curriculum'] });
       toast({
         title: "Matrix Synchronized",
         description: "Course curriculum successfully integrated into the database.",
