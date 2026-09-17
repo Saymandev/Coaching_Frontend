@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { 
   User, 
   Mail, 
@@ -19,7 +19,9 @@ import {
   FileBadge,
   Terminal,
   Search,
-  LayoutGrid
+  LayoutGrid,
+  UploadCloud,
+  Loader2
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -36,6 +38,8 @@ export default function StudentProfilePage() {
   const [profile, setProfile] = useState<any>(null);
   const [auditLogs, setAuditLogs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -60,6 +64,58 @@ export default function StudentProfilePage() {
 
     fetchProfileData();
   }, [toast]);
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      toast({
+        variant: "destructive",
+        title: "Invalid File",
+        description: "Please upload a valid image file."
+      });
+      return;
+    }
+
+    try {
+      setIsUploadingAvatar(true);
+      const formData = new FormData();
+      formData.append('file', file);
+
+      // 1. Upload to Cloudinary/Bucket
+      const { data: uploadData } = await api.post('/upload', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        timeout: 60000 
+      });
+
+      // 2. Patch Profile
+      await api.patch('/student/profile/me', { avatarUrl: uploadData.url });
+
+      // 3. Update Local State
+      setProfile((prev: any) => ({
+        ...prev,
+        user: {
+          ...prev.user,
+          avatarUrl: uploadData.url
+        }
+      }));
+
+      toast({
+        title: "Avatar Updated",
+        description: "Your profile picture has been successfully changed."
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Update Failed",
+        description: "Failed to upload and save your new avatar."
+      });
+    } finally {
+      setIsUploadingAvatar(false);
+      if (avatarInputRef.current) avatarInputRef.current.value = '';
+    }
+  };
 
   if (loading) {
     return (
@@ -86,18 +142,38 @@ export default function StudentProfilePage() {
            
            <div className="relative z-10 flex flex-col lg:flex-row items-center gap-10">
               {/* Profile Biometrics */}
-              <div className="relative group">
+              <div className="relative group cursor-pointer" onClick={() => !isUploadingAvatar && avatarInputRef.current?.click()}>
+                 <input 
+                   type="file" 
+                   ref={avatarInputRef} 
+                   onChange={handleAvatarUpload} 
+                   className="hidden" 
+                   accept="image/*"
+                 />
                  <div className="absolute -inset-4 bg-brand-500/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition duration-700" />
                  <div className="relative h-44 w-44 rounded-3xl p-1 bg-gradient-to-br from-brand-500/20 to-white/5">
                     <div className="absolute inset-0 rounded-[1.8rem] overflow-hidden">
-                       <Avatar className="h-full w-full border border-border relative z-10">
+                       <Avatar className={cn("h-full w-full border border-border relative z-10 transition-all duration-500", isUploadingAvatar ? "opacity-50 blur-sm scale-95" : "group-hover:scale-105")}>
                           <AvatarImage src={user.avatarUrl} className="object-cover" />
                           <AvatarFallback className="bg-background text-5xl font-black text-brand-500/20">{user.fullName?.[0]}</AvatarFallback>
                        </Avatar>
-                       <div className="absolute inset-0 bg-brand-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                       
+                       {/* Hover Overlay */}
+                       <div className="absolute inset-0 bg-background/60 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-2 z-20">
+                          {isUploadingAvatar ? (
+                             <Loader2 className="h-6 w-6 text-brand-500 animate-spin" />
+                          ) : (
+                             <>
+                               <div className="h-10 w-10 rounded-full bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/40">
+                                  <UploadCloud className="h-5 w-5 text-black" />
+                               </div>
+                               <span className="text-[10px] font-black uppercase tracking-widest text-white">Change Avatar</span>
+                             </>
+                          )}
+                       </div>
                     </div>
                  </div>
-                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-brand-500 text-black text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-[0_5px_15px_rgba(16,185,129,0.4)] z-20">
+                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-brand-500 text-black text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-[0_5px_15px_rgba(16,185,129,0.4)] z-30 whitespace-nowrap">
                     Verified Learner
                  </div>
               </div>
