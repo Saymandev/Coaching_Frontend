@@ -29,6 +29,7 @@ export interface Lesson {
   title: string;
   description?: string;
   order: number;
+  allowedBatches?: string[];
   content: Content[];
 }
 

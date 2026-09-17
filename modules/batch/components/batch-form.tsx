@@ -54,6 +54,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
       days: '',
       maxStudents: 50,
       status: 'upcoming',
+      price: undefined,
       isStudentSmsEnabled: true,
       isGuardianSmsEnabled: true,
     },
@@ -69,6 +70,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
         days: initialData.days?.join(', ') || '',
         maxStudents: initialData.maxStudents,
         status: initialData.status,
+        price: initialData.price,
         isStudentSmsEnabled: initialData.isStudentSmsEnabled ?? true,
         isGuardianSmsEnabled: initialData.isGuardianSmsEnabled ?? true,
       });
@@ -81,6 +83,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
         days: '',
         maxStudents: 50,
         status: 'upcoming',
+        price: undefined,
         isStudentSmsEnabled: true,
         isGuardianSmsEnabled: true,
       });
@@ -170,7 +173,7 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <FormField
                   control={form.control}
                   name="maxStudents"
@@ -209,6 +212,26 @@ export function BatchForm({ open, onOpenChange, onSubmit, initialData, isLoading
                           <SelectItem value="cancelled" className="text-[10px] font-bold uppercase">CANCELLED</SelectItem>
                         </SelectContent>
                       </Select>
+                      <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                    </FormItem>
+                  )}
+                />
+              <FormField
+                  control={form.control}
+                  name="price"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Price Override</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          {...field} 
+                          value={field.value ?? ''}
+                          placeholder="Default Course Price"
+                          onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)} 
+                          className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold"
+                        />
+                      </FormControl>
                       <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                     </FormItem>
                   )}

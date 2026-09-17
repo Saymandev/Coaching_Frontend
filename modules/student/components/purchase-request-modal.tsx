@@ -59,7 +59,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
     try {
       const { data } = await api.post('/payment/coupon/validate', {
         code: couponCode,
-        amount: batch.course?.price || 0,
+        amount: batch.price ?? batch.course?.price ?? 0,
         batchId: batch._id,
         courseId: batch.course?._id
       });
@@ -122,7 +122,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
     requestMutation.mutate({
       item: batch._id,
       itemModel: 'Batch',
-      amount: batch.course?.price || 0,
+      amount: batch.price ?? batch.course?.price ?? 0,
       couponCode: discountInfo ? couponCode : undefined,
       method: paymentMethod as any,
       transactionId,
@@ -133,7 +133,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
 
   if (!batch) return null;
 
-  const basePrice = batch.course?.price || 0;
+  const basePrice = batch.price ?? batch.course?.price ?? 0;
   const finalPrice = discountInfo ? discountInfo.final : basePrice;
 
   // Determine which number to display based on the selected method

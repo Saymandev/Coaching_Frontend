@@ -29,6 +29,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useCourses, useCurriculum } from '@/hooks/api/use-courses';
+import { useBatches } from '@/hooks/api/use-batches';
 import { UploadService } from '@/services/upload-service';
 import { useToast } from '@/hooks/use-toast';
 
@@ -63,6 +64,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
   
   // Lazy-load the normalized curriculum matrix
   const { data: remoteCurriculum, isLoading: isFetchingCurriculum } = useCurriculum(open ? course?._id : undefined);
+  const { batches } = useBatches(open && course ? { courseId: course._id } : undefined);
 
   useEffect(() => {
     if (remoteCurriculum) {
@@ -102,6 +104,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
       title: 'New Lesson Protocol',
       description: '',
       order: localModules[moduleIndex].lessons.length,
+      allowedBatches: [],
       content: [
         { title: 'Primary Asset', type: 'video', url: '', duration: 0, order: 0 }
       ]
@@ -375,6 +378,38 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                     />
                                   </div>
                                 </div>
+
+                                {batches && batches.length > 0 && (
+                                  <div className="space-y-2 pt-2 border-t border-border/50">
+                                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Restrict to Specific Batches (Optional)</p>
+                                    <div className="flex flex-wrap gap-2">
+                                      {batches.map((batch: any) => {
+                                        const isSelected = (lesson.allowedBatches || []).includes(batch._id);
+                                        return (
+                                          <button
+                                            key={batch._id}
+                                            onClick={() => {
+                                              const current = lesson.allowedBatches || [];
+                                              const next = isSelected 
+                                                ? current.filter(id => id !== batch._id)
+                                                : [...current, batch._id];
+                                              updateLesson(mIndex, lIndex, { allowedBatches: next });
+                                            }}
+                                            className={cn(
+                                              "px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border",
+                                              isSelected 
+                                                ? "bg-brand-500/20 border-brand-500 text-brand-500 shadow-sm shadow-brand-500/20" 
+                                                : "bg-muted/30 border-transparent text-muted-foreground hover:bg-muted/50"
+                                            )}
+                                          >
+                                            {batch.name}
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                    <p className="text-[8px] uppercase tracking-widest text-muted-foreground/60 italic">If none selected, available to all batches in course.</p>
+                                  </div>
+                                )}
                               </motion.div>
                             );
                           })}

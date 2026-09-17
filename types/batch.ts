@@ -10,6 +10,7 @@ export const batchSchema = z.object({
   status: z.union([z.literal('upcoming'), z.literal('ongoing'), z.literal('completed'), z.literal('cancelled')]),
   isStudentSmsEnabled: z.boolean(),
   isGuardianSmsEnabled: z.boolean(),
+  price: z.number().optional(),
 });
 
 export type BatchFormData = z.infer<typeof batchSchema>;
@@ -31,6 +32,7 @@ export interface Batch {
   maxStudents: number;
   studentCount?: number;
   status: 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
+  price?: number;
   isStudentSmsEnabled: boolean;
   isGuardianSmsEnabled: boolean;
   isDeleted: boolean;
