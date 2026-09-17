@@ -384,14 +384,14 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                     <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Restrict to Specific Batches (Optional)</p>
                                     <div className="flex flex-wrap gap-2">
                                       {batches.map((batch: any) => {
-                                        const isSelected = (lesson.allowedBatches || []).includes(batch._id);
+                                        const isSelected = (lesson.allowedBatches || []).some(id => String(id) === String(batch._id));
                                         return (
                                           <button
                                             key={batch._id}
                                             onClick={() => {
                                               const current = lesson.allowedBatches || [];
                                               const next = isSelected 
-                                                ? current.filter(id => id !== batch._id)
+                                                ? current.filter(id => String(id) !== String(batch._id))
                                                 : [...current, batch._id];
                                               updateLesson(mIndex, lIndex, { allowedBatches: next });
                                             }}
