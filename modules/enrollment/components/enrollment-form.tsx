@@ -214,9 +214,13 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
   useEffect(() => {
     if (selectedBatchId && !initialData) {
       const selectedBatch = batches?.find((b: any) => b._id === selectedBatchId);
-      if (selectedBatch?.course?.price) {
-        form.setValue('totalAmount', selectedBatch.course.price);
-        form.setValue('paidAmount', selectedBatch.course.price); // Default to full pay for easy entry
+      if (selectedBatch) {
+        // Use batch-specific price if set, otherwise fall back to course price
+        const effectivePrice = selectedBatch.price ?? selectedBatch.course?.price ?? 0;
+        if (effectivePrice > 0) {
+          form.setValue('totalAmount', effectivePrice);
+          form.setValue('paidAmount', effectivePrice); // Default to full pay for easy entry
+        }
       }
     }
   }, [selectedBatchId, batches, form, initialData]);
