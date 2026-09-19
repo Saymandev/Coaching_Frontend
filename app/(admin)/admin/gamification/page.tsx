@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { useGamification } from '@/hooks/api/use-gamification';
 import { 
   Trophy, 
@@ -12,13 +13,30 @@ import {
   ChevronRight,
   Flame,
   Star,
-  Plus
+  Plus,
+  Search,
+  ChevronLeft
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { useDebounce } from '@/hooks/use-debounce';
 
 export default function GamificationPage() {
-  const { leaderboard, badges, isLoading } = useGamification();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [page, setPage] = useState(1);
+  const debouncedSearch = useDebounce(searchTerm, 500);
+
+  // Reset page when search changes
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch]);
+
+  const { leaderboard, pagination, isLoading } = useGamification({
+    page,
+    limit: 50,
+    search: debouncedSearch || undefined
+  });
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -51,9 +69,20 @@ export default function GamificationPage() {
       <div className="max-w-5xl mx-auto">
          {/* Leaderboard BATCH */}
          <div className="space-y-6">
-            <div className="flex items-center justify-between px-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 gap-4">
                <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">High-Performance LIST</h3>
-               <span className="text-[10px] font-bold text-muted-foreground uppercase">{leaderboard.length} STUDENT Indexed</span>
+               <div className="flex items-center gap-4 w-full sm:w-auto">
+                 <div className="relative w-full sm:w-64">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input 
+                      placeholder="Search name or OMR roll..."
+                      className="pl-9 bg-background/50 border-border/50 rounded-full"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                 </div>
+                 <span className="text-[10px] font-bold text-muted-foreground uppercase whitespace-nowrap shrink-0">{pagination.total} Indexed</span>
+               </div>
             </div>
 
             <div className="space-y-4 overflow-hidden">
@@ -144,6 +173,35 @@ export default function GamificationPage() {
                   ))
                )}
             </div>
+
+            {/* Pagination Controls */}
+            {pagination.totalPages > 1 && (
+              <div className="flex items-center justify-between px-4 pt-4 border-t border-border/50 mt-4">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+                  Page {pagination.page} of {pagination.totalPages}
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-full px-6 bg-muted/50 border-border/50 hover:bg-muted"
+                    disabled={pagination.page <= 1}
+                    onClick={() => setPage(p => Math.max(1, p - 1))}
+                  >
+                    <ChevronLeft className="h-4 w-4 mr-2" /> Prev
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-full px-6 bg-muted/50 border-border/50 hover:bg-muted"
+                    disabled={pagination.page >= pagination.totalPages}
+                    onClick={() => setPage(p => Math.min(pagination.totalPages, p + 1))}
+                  >
+                    Next <ChevronRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
          </div>
       </div>
     </div>
