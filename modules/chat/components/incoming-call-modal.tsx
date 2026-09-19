@@ -22,7 +22,7 @@ export function IncomingCallModal({ caller, onAccept, onReject }: IncomingCallMo
     // Use the custom ringtone provided by the user
     const audio = new Audio('/ringtone.mp3');
     audio.loop = true;
-    audio.play().catch((err) => console.log('Audio autoplay prevented by browser', err));
+    audio.play().catch((err) =>'');
 
     return () => {
       audio.pause();

@@ -365,7 +365,7 @@ export default function SmsOutboxPage() {
     });
 
     nsSocket.on('connect', () => {
-      console.log('⚡ SMS Outbox Live Socket Connected');
+     
     });
 
     nsSocket.on('sms-log-updated', (updatedLog: SmsLog) => {

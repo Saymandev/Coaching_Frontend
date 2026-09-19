@@ -75,7 +75,7 @@ function GlobalCallListener() {
       // This is mostly for the caller to know if the receiver rejected, but LiveKit handles the actual connection.
       if (!data.accepted) {
         // Maybe show a toast
-        console.log('Call was rejected by', data.responderId);
+        
       }
     };
 
