@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { decryptResponse } from './encryption';
 
 const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1',
@@ -35,7 +36,13 @@ api.interceptors.request.use((config) => {
 
 // Interceptor for Error Handling & Silent Refresh
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // If the response is encrypted by the backend, decrypt it transparently
+    if (response.data && response.data._encrypted) {
+      response.data = decryptResponse(response.data);
+    }
+    return response;
+  },
   async (error) => {
     const SCHOOLalRequest = error.config;
 
