@@ -53,11 +53,6 @@ export function LandingFooter({ data }: { data: ContactData }) {
           <h4 className="text-sm font-black text-white uppercase tracking-widest mb-6">যোগাযোগ</h4>
           <ul className="space-y-3 text-sm font-medium text-white/40">
             <li>
-              <a href={`tel:+88${data.director.phone}`} className="hover:text-emerald-400 transition-colors flex items-center gap-2">
-                <span>📞</span> {data.director.phone}
-              </a>
-            </li>
-            <li>
               <a href={`https://wa.me/${data.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors flex items-center gap-2">
                 <span>💬</span> {data.whatsapp} (WhatsApp)
               </a>

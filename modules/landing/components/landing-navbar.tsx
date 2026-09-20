@@ -37,6 +37,14 @@ export function LandingNavbar() {
             </div>
           </Link>
 
+          {/* Centered Badge (hidden on mobile to save space) */}
+          <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 backdrop-blur-sm shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+            <div className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-[0.2em]">
+              ভর্তি চলছে — সীমিত আসন
+            </span>
+          </div>
+
           {/* Login Button */}
           <Link
             href="/login"

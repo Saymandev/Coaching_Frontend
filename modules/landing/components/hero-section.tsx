@@ -56,13 +56,6 @@ export function HeroSection({ data }: { data: HeroData }) {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6 sm:space-y-8 md:space-y-10 pt-20 sm:pt-24 md:pt-0">
-        <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-emerald-500/20 bg-emerald-500/5">
-          <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[10px] sm:text-xs font-bold text-emerald-400 uppercase tracking-[0.15em] sm:tracking-[0.2em]">
-            {data.badge}
-          </span>
-        </div>
-
         <div className="space-y-3 sm:space-y-4">
           <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[0.9] tracking-tighter">
             {titleParts[0]}

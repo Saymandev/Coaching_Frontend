@@ -24,6 +24,9 @@ export function LandingPage() {
     async function fetchLandingData() {
       try {
         const response = await api.get('/settings/public-landing');
+        if (response.data?.contact) {
+          response.data.contact.whatsapp = '8801331960304';
+        }
         setData(response.data);
       } catch (error) {
         console.error('Failed to fetch landing page data', error);

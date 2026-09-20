@@ -70,21 +70,6 @@ export function ContactSection({ data }: { data: ContactData }) {
               );
             })}
 
-            {/* Director Contact */}
-            <div className="mt-8 pt-8 border-t border-white/5">
-              <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
-                  <span className="text-xl">👨‍🏫</span>
-                </div>
-                <div>
-                  <p className="text-xs text-emerald-400/60 font-black uppercase tracking-widest mb-1">পরিচালক</p>
-                  <h4 className="text-lg font-black text-white/90 mb-1">{data.director.name}</h4>
-                  <a href={`tel:+88${data.director.phone}`} className="text-sm text-white/50 hover:text-white transition-colors">
-                    📞 {data.director.phone}
-                  </a>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Map Embed */}

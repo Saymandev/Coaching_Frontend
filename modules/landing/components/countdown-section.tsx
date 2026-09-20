@@ -87,9 +87,6 @@ export function CountdownSection({ data }: { data: CountdownData }) {
           </div>
 
           <div className="space-y-4 pt-4">
-            <p className="text-lg sm:text-xl font-bold text-red-400">
-              💰 {data.price}/- টাকায় বুকিং চলছে
-            </p>
             <p className="text-sm sm:text-base text-white/50 font-medium">
               {data.message}
             </p>
