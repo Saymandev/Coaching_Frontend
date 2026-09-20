@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 export default function TeacherChatPage() {
   const [selectedConversationId, setSelectedConversationId] = useState<string | undefined>(undefined);
-  const { conversations, isLoading } = useChat();
+  const { conversations, isLoading, unreadCounts } = useChat();
 
   const selectedConversation = conversations.find(c => c.id === selectedConversationId);
 
@@ -30,6 +30,7 @@ export default function TeacherChatPage() {
           selectedId={selectedConversationId}
           onSelect={setSelectedConversationId}
           isLoading={isLoading}
+          unreadCounts={unreadCounts}
         />
       </div>
 

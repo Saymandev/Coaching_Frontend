@@ -38,5 +38,10 @@ export const ChatService = {
   getParticipants: async (roomId: string) => {
     const { data } = await api.get<any[]>(`/chat/participants/${roomId}`);
     return data;
+  },
+
+  getUnreadCounts: async (): Promise<Record<string, number>> => {
+    const { data } = await api.get<Record<string, number>>('/chat/unread-counts');
+    return data;
   }
 };

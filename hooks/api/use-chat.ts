@@ -21,6 +21,13 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
       : ChatService.getConversations(),
   });
 
+  // 1b. Fetch Unread Counts
+  const unreadCountsQuery = useQuery({
+    queryKey: ['unread-counts'],
+    queryFn: () => ChatService.getUnreadCounts(),
+    refetchInterval: 30000, // Refresh every 30 seconds
+  });
+
   // 2. Fetch History via REST
   const historyQuery = useQuery({
     queryKey: ['chat-history', roomId],
@@ -41,6 +48,17 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
     }
   }, [historyQuery.data]);
 
+  // Mark conversation as read when opened
+  useEffect(() => {
+    if (!socket || !roomId) return;
+    socket.emit('mark-read', { roomId });
+    // Optimistically clear the unread count for this room
+    queryClient.setQueryData(['unread-counts'], (old: Record<string, number> | undefined) => {
+      if (!old) return old;
+      return { ...old, [roomId]: 0 };
+    });
+  }, [socket, roomId]);
+
   // 3. WebSocket Listeners
   useEffect(() => {
     if (!socket || !roomId) return;
@@ -53,10 +71,13 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
       if (message.roomId === roomId) {
         setMessages((prev) => [...prev, message]);
         playNotificationSound();
+        // Mark as read since user is viewing this room
+        socket.emit('mark-read', { roomId });
       }
       
       // Update conversations to reflect last message
       queryClient.invalidateQueries({ queryKey: ['conversations'] });
+      queryClient.invalidateQueries({ queryKey: ['unread-counts'] });
 
       toast({
         title: `New Signal: ${message.sender?.fullName}`,
@@ -83,23 +104,41 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
       });
     };
 
+    const handleReactionUpdated = (updatedMessage: ChatMessage) => {
+      queryClient.setQueryData(['chat-history', roomId], (old: ChatMessage[] | undefined) => {
+        if (!old) return old;
+        return old.map(msg => msg._id === updatedMessage._id ? updatedMessage : msg);
+      });
+    };
+
+    const handleMessageDeleted = (deletedMessage: ChatMessage) => {
+      queryClient.setQueryData(['chat-history', roomId], (old: ChatMessage[] | undefined) => {
+        if (!old) return old;
+        return old.map(msg => msg._id === deletedMessage._id ? deletedMessage : msg);
+      });
+    };
+
     socket.on('newMessage', handleNewMessage);
     socket.on('directMessage', handleNewMessage);
     socket.on('userTyping', handleTyping);
     socket.on('error', handleError);
+    socket.on('message-reaction-updated', handleReactionUpdated);
+    socket.on('message-deleted', handleMessageDeleted);
 
     return () => {
       socket.off('newMessage');
       socket.off('directMessage');
       socket.off('userTyping');
       socket.off('error');
+      socket.off('message-reaction-updated');
+      socket.off('message-deleted');
     };
   }, [socket, roomId, queryClient]);
 
   // 4. Actions
-  const sendMessage = useCallback((content: string, type: string = 'TEXT', fileUrl?: string, mentionIds?: string[]) => {
+  const sendMessage = useCallback((content: string, type: string = 'TEXT', fileUrl?: string, mentionIds?: string[], replyTo?: string) => {
     if (!socket || !roomId) return;
-    socket.emit('sendMessage', { roomId, content, type, fileUrl, mentionIds });
+    socket.emit('sendMessage', { roomId, content, type, fileUrl, mentionIds, replyTo });
   }, [socket, roomId]);
 
   const sendTyping = useCallback((isTyping: boolean) => {
@@ -107,14 +146,27 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
     socket.emit('typing', { roomId, isTyping });
   }, [socket, roomId]);
 
+  const addReaction = useCallback((messageId: string, emoji: string) => {
+    if (!socket || !roomId) return;
+    socket.emit('add-reaction', { roomId, messageId, emoji });
+  }, [socket, roomId]);
+
+  const deleteMessage = useCallback((messageId: string) => {
+    if (!socket || !roomId) return;
+    socket.emit('delete-message', { roomId, messageId });
+  }, [socket, roomId]);
+
   return {
     conversations: conversationsQuery.data || [],
     messages,
     participants: participantsQuery.data || [],
     typingUsers,
+    unreadCounts: unreadCountsQuery.data || {},
     isLoading: conversationsQuery.isLoading || (!!roomId && (historyQuery.isLoading || participantsQuery.isLoading)),
     sendMessage,
     sendTyping,
+    addReaction,
+    deleteMessage,
     isConnected,
     refetchParticipants: participantsQuery.refetch,
   };

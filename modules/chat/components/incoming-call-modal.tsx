@@ -11,11 +11,12 @@ interface IncomingCallModalProps {
     fullName: string;
     avatarUrl?: string;
   } | null;
+  callType?: 'audio' | 'video';
   onAccept: () => void;
   onReject: () => void;
 }
 
-export function IncomingCallModal({ caller, onAccept, onReject }: IncomingCallModalProps) {
+export function IncomingCallModal({ caller, callType = 'audio', onAccept, onReject }: IncomingCallModalProps) {
   useEffect(() => {
     if (!caller) return;
 
@@ -50,7 +51,7 @@ export function IncomingCallModal({ caller, onAccept, onReject }: IncomingCallMo
         <div className="text-center space-y-2">
           <div className="flex items-center justify-center gap-2 text-brand-500 mb-2">
              <div className="h-2 w-2 bg-brand-500 rounded-full animate-ping" />
-             <span className="text-[10px] font-black uppercase tracking-[0.2em]">Incoming Audio Link</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.2em]">Incoming {callType === 'video' ? 'Video' : 'Audio'} Link</span>
           </div>
           <h2 className="text-2xl font-black uppercase italic tracking-tighter truncate max-w-[280px]">
             {caller.fullName}

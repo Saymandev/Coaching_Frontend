@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft } from 'lucide-react';
 import { ChatService } from '@/services/chat-service';
+import { useChat } from '@/hooks/api/use-chat';
 import { ChatSidebar } from '@/modules/chat/components/chat-sidebar';
 import { ChatWindow } from '@/modules/chat/components/chat-window';
 import { Conversation } from '@/types/chat';
@@ -26,10 +27,7 @@ export default function StudentChatPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   // 1. Fetch Conversations (Batches + Accepted DMs)
-  const { data: conversations, isLoading: isConvLoading } = useQuery({
-    queryKey: ['conversations'],
-    queryFn: ChatService.getConversations,
-  });
+  const { conversations, isLoading: isConvLoading, unreadCounts } = useChat();
 
   // 2. Fetch Teachers for the Request Modal
   const { teachers, isLoading: isTeachersLoading } = useTeachers();
@@ -94,6 +92,7 @@ export default function StudentChatPage() {
             selectedId={selectedId || undefined} 
             onSelect={setSelectedId} 
             isLoading={isConvLoading} 
+            unreadCounts={unreadCounts}
           />
         </div>
 

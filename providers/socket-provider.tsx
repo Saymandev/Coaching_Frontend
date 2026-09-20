@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { IncomingCallModal } from '@/modules/chat/components/incoming-call-modal';
 import { AudioCallWidget } from '@/modules/chat/components/audio-call-widget';
@@ -11,11 +11,15 @@ import { playNotificationSound } from '@/lib/utils';
 interface SocketContextType {
   socket: Socket | null;
   isConnected: boolean;
+  onlineUsers: Set<string>;
+  isUserOnline: (userId: string) => boolean;
 }
 
 const SocketContext = createContext<SocketContextType>({
   socket: null,
   isConnected: false,
+  onlineUsers: new Set(),
+  isUserOnline: () => false,
 });
 
 export const useSocket = () => useContext(SocketContext);
@@ -23,6 +27,7 @@ export const useSocket = () => useContext(SocketContext);
 export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
   const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
+  const [onlineUsers, setOnlineUsers] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     const token = localStorage.getItem('auth_token');
@@ -43,6 +48,27 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
       setIsConnected(false);
     });
 
+    // --- Presence Listeners ---
+    socketInstance.on('online-users', (userIds: string[]) => {
+      setOnlineUsers(new Set(userIds));
+    });
+
+    socketInstance.on('user-online', ({ userId }: { userId: string }) => {
+      setOnlineUsers(prev => {
+        const next = new Set(prev);
+        next.add(userId);
+        return next;
+      });
+    });
+
+    socketInstance.on('user-offline', ({ userId }: { userId: string }) => {
+      setOnlineUsers(prev => {
+        const next = new Set(prev);
+        next.delete(userId);
+        return next;
+      });
+    });
+
     setSocket(socketInstance);
 
     return () => {
@@ -50,8 +76,12 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     };
   }, []);
 
+  const isUserOnline = useCallback((userId: string) => {
+    return onlineUsers.has(userId);
+  }, [onlineUsers]);
+
   return (
-    <SocketContext.Provider value={{ socket, isConnected }}>
+    <SocketContext.Provider value={{ socket, isConnected, onlineUsers, isUserOnline }}>
       {children}
       <GlobalCallListener />
     </SocketContext.Provider>
@@ -61,13 +91,40 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
 function GlobalCallListener() {
   const { socket } = useSocket();
   const queryClient = useQueryClient();
-  const [incomingCall, setIncomingCall] = useState<{ roomId: string, caller: any } | null>(null);
+  const [incomingCall, setIncomingCall] = useState<{ roomId: string; caller: any; callType?: 'audio' | 'video' } | null>(null);
   const [activeCallData, setActiveCallData] = useState<{ token: string, url: string, roomName: string } | null>(null);
+  
+  // --- Call Ringing Timeout (30 seconds) ---
+  const [callTimeoutId, setCallTimeoutId] = useState<NodeJS.Timeout | null>(null);
+
+  // Auto-reject incoming call after 30 seconds
+  useEffect(() => {
+    if (incomingCall) {
+      const timeout = setTimeout(() => {
+        // Auto-reject if not answered within 30 seconds
+        if (socket) {
+          socket.emit('call-respond', { 
+            callerId: incomingCall.caller._id, 
+            accepted: false,
+            roomId: incomingCall.roomId
+          });
+        }
+        setIncomingCall(null);
+      }, 30000);
+      setCallTimeoutId(timeout);
+      return () => clearTimeout(timeout);
+    } else {
+      if (callTimeoutId) {
+        clearTimeout(callTimeoutId);
+        setCallTimeoutId(null);
+      }
+    }
+  }, [incomingCall]);
 
   useEffect(() => {
     if (!socket) return;
 
-    const handleIncomingCall = (data: { roomId: string, caller: any }) => {
+    const handleIncomingCall = (data: { roomId: string, caller: any, callType?: 'audio' | 'video' }) => {
       setIncomingCall(data);
     };
 
@@ -82,6 +139,7 @@ function GlobalCallListener() {
     const handleDirectMessage = () => {
       // Refresh the conversations list so the new direct chat appears in the sidebar!
       queryClient.invalidateQueries({ queryKey: ['conversations'] });
+      queryClient.invalidateQueries({ queryKey: ['unread-counts'] });
       playNotificationSound();
     };
 
@@ -114,7 +172,7 @@ function GlobalCallListener() {
         url: data.url, 
         roomName: incomingCall.caller.fullName 
       });
-      socket?.emit('call-respond', { callerId: incomingCall.caller._id, accepted: true });
+      socket?.emit('call-respond', { callerId: incomingCall.caller._id, accepted: true, roomId: incomingCall.roomId });
     } catch (e) {
       console.error('Failed to join call');
     } finally {
@@ -124,7 +182,7 @@ function GlobalCallListener() {
 
   const rejectCall = () => {
     if (!incomingCall) return;
-    socket?.emit('call-respond', { callerId: incomingCall.caller._id, accepted: false });
+    socket?.emit('call-respond', { callerId: incomingCall.caller._id, accepted: false, roomId: incomingCall.roomId });
     setIncomingCall(null);
   };
 
@@ -132,6 +190,7 @@ function GlobalCallListener() {
     <>
       <IncomingCallModal 
         caller={incomingCall?.caller || null} 
+        callType={incomingCall?.callType || 'audio'}
         onAccept={acceptCall} 
         onReject={rejectCall} 
       />

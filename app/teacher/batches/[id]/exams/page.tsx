@@ -84,9 +84,16 @@ export default function BatchExamsPage() {
     }
   });
 
-  const handleEdit = (exam: Exam) => {
-    setEditingExam(exam);
-    setIsFormOpen(true);
+  const handleEdit = async (exam: Exam) => {
+    try {
+      const fullExam = await ExamService.getById(exam._id);
+      setEditingExam(fullExam);
+      setIsFormOpen(true);
+    } catch (e) {
+      console.error('Failed to fetch full exam details', e);
+      setEditingExam(exam);
+      setIsFormOpen(true);
+    }
   };
 
   const handleDelete = (id: string) => {

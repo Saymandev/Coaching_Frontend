@@ -28,6 +28,7 @@ import { MatrixPagination } from '@/components/shared/matrix-pagination';
 import { useReactToPrint } from 'react-to-print';
 import { OMRSheetGenerator } from '@/modules/exam/components/omr-sheet-generator';
 import { QuestionPaperGenerator } from '@/modules/exam/components/question-paper-generator';
+import { ExamService } from '@/services/exam-service';
 import { BulkUploadModal } from '@/modules/result/components/bulk-upload-modal';
 import { OfflineEntryModal } from '@/modules/result/components/offline-entry-modal';
 import { OmrScanModal } from '@/modules/exam/components/omr-scan-modal';
@@ -86,64 +87,94 @@ export default function OfflineExamsPage() {
     pageStyle: `@page { size: A4 portrait; margin: 0; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }`,
   });
 
-  const triggerPrintOMR = (exam: Exam) => {
-    setSelectedExam(exam);
-    setTimeout(() => {
-      if (printRef.current) {
-        const printWindow = window.open('', '_blank');
-        if (printWindow) {
-          printWindow.document.write(`
-            <!DOCTYPE html>
-            <html>
-              <head>
-                <title>OMR_Sheets_Exam_${exam._id}</title>
-                <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@100..900&display=swap" rel="stylesheet">
-                <style>
-                  @page { size: 297mm 210mm landscape; margin: 0; }
-                  body { margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: white; }
-                </style>
-              </head>
-              <body>
-                ${printRef.current.outerHTML}
-              </body>
-            </html>
-          `);
-          printWindow.document.close();
-          printWindow.focus();
-          setTimeout(() => {
-            printWindow.print();
-            printWindow.close();
-          }, 500);
+  const triggerPrintOMR = async (exam: Exam) => {
+    try {
+      const fullExam = await ExamService.getById(exam._id);
+      setSelectedExam(fullExam);
+      setTimeout(() => {
+        if (printRef.current) {
+          const printWindow = window.open('', '_blank');
+          if (printWindow) {
+            printWindow.document.write(`
+              <!DOCTYPE html>
+              <html>
+                <head>
+                  <title>OMR_Sheets_Exam_${fullExam._id}</title>
+                  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@100..900&display=swap" rel="stylesheet">
+                  <style>
+                    @page { size: 297mm 210mm landscape; margin: 0; }
+                    body { margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: white; }
+                  </style>
+                </head>
+                <body>
+                  ${printRef.current.outerHTML}
+                </body>
+              </html>
+            `);
+            printWindow.document.close();
+            printWindow.focus();
+            setTimeout(() => {
+              printWindow.print();
+              printWindow.close();
+            }, 500);
+          }
         }
-      }
-    }, 100);
+      }, 100);
+    } catch (e) {
+      console.error(e);
+    }
   };
 
-  const triggerPrintQuestionPaper = (exam: Exam) => {
-    setSelectedExam(exam);
-    setTimeout(() => {
-      if (questionPaperPrintRef.current) handlePrintQuestionPaper();
-    }, 100);
+  const triggerPrintQuestionPaper = async (exam: Exam) => {
+    try {
+      const fullExam = await ExamService.getById(exam._id);
+      setSelectedExam(fullExam);
+      setTimeout(() => {
+        if (questionPaperPrintRef.current) handlePrintQuestionPaper();
+      }, 100);
+    } catch (e) {
+      console.error(e);
+    }
   };
 
-  const openSingleEntry = (exam: Exam) => {
-    setSelectedExam(exam);
-    setIsOfflineModalOpen(true);
+  const openSingleEntry = async (exam: Exam) => {
+    try {
+      const fullExam = await ExamService.getById(exam._id);
+      setSelectedExam(fullExam);
+      setIsOfflineModalOpen(true);
+    } catch (e) {
+      console.error(e);
+    }
   };
 
-  const openBulkUpload = (exam: Exam) => {
-    setSelectedExam(exam);
-    setIsBulkModalOpen(true);
+  const openBulkUpload = async (exam: Exam) => {
+    try {
+      const fullExam = await ExamService.getById(exam._id);
+      setSelectedExam(fullExam);
+      setIsBulkModalOpen(true);
+    } catch (e) {
+      console.error(e);
+    }
   };
 
-  const openOmrScan = (exam: Exam) => {
-    setSelectedExam(exam);
-    setIsOmrScanModalOpen(true);
+  const openOmrScan = async (exam: Exam) => {
+    try {
+      const fullExam = await ExamService.getById(exam._id);
+      setSelectedExam(fullExam);
+      setIsOmrScanModalOpen(true);
+    } catch (e) {
+      console.error(e);
+    }
   };
 
-  const openBulkScan = (exam: Exam) => {
-    setSelectedExam(exam);
-    setIsBulkScanModalOpen(true);
+  const openBulkScan = async (exam: Exam) => {
+    try {
+      const fullExam = await ExamService.getById(exam._id);
+      setSelectedExam(fullExam);
+      setIsBulkScanModalOpen(true);
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   const examFilterFields: FilterField[] = [

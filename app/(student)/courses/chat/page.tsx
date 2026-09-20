@@ -26,7 +26,7 @@ export default function ChatPage() {
                       new Date(user.chatRestrictedUntil) > new Date());
   
   // 1. Fetch Conversations (Batches + Accepted DMs)
-  const { conversations, isConnected, isLoading } = useChat(selectedId || undefined);
+  const { conversations, isConnected, isLoading, unreadCounts } = useChat(selectedId || undefined);
 
    // 2. Fetch Teachers for the Request Modal
    const { teachers } = useTeachers();
@@ -75,6 +75,7 @@ export default function ChatPage() {
             onSelect={setSelectedId} 
             isLoading={isLoading} 
             teachers={teacherList}
+            unreadCounts={unreadCounts}
           />
         </div>
 

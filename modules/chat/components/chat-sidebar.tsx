@@ -28,6 +28,7 @@ interface ChatSidebarProps {
   teachers?: any[];
   surveillanceTargetId?: string;
   setSurveillanceTargetId?: (id: string | undefined) => void;
+  unreadCounts?: Record<string, number>;
 }
 
 export const ChatSidebar = ({ 
@@ -37,9 +38,11 @@ export const ChatSidebar = ({
   isLoading, 
   teachers = [],
   surveillanceTargetId,
-  setSurveillanceTargetId
+  setSurveillanceTargetId,
+  unreadCounts = {}
 }: ChatSidebarProps) => {
   const { user } = useSession();
+  const { isUserOnline } = useSocket();
   const [isRecruitOpen, setIsRecruitOpen] = useState(false);
 
   // Extract all target IDs we already have active chats with
@@ -152,16 +155,21 @@ export const ChatSidebar = ({
               </div>
 
               <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between">
-                   <span className={cn(
-                     "text-xs font-black uppercase tracking-widest truncate",
-                     selectedId === conv.id ? "text-black" : "text-foreground"
-                   )}>
-                     {conv.name}
-                   </span>
-                   {conv.unreadCount ? (
-                      <span className="bg-brand-400 text-black text-[9px] font-black h-4 w-4 rounded-full flex items-center justify-center">
-                        {conv.unreadCount}
+                <div className="flex items-center justify-between mb-1">
+                   <div className="flex items-center gap-2">
+                     <span className={cn(
+                       "text-xs font-black uppercase tracking-widest truncate",
+                       selectedId === conv.id ? "text-black" : "text-foreground"
+                     )}>
+                       {conv.name}
+                     </span>
+                     {conv.type === 'DIRECT' && (conv as any).targetUser && isUserOnline((conv as any).targetUser._id || (conv as any).targetUser) && (
+                        <div className="h-1.5 w-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)] animate-pulse" title="Online" />
+                     )}
+                   </div>
+                   {unreadCounts[conv.id] > 0 ? (
+                      <span className="bg-brand-500 text-black text-[9px] font-black h-4 px-1.5 min-w-4 rounded-full flex items-center justify-center">
+                        {unreadCounts[conv.id]}
                       </span>
                    ) : (
                       <Circle className={cn(

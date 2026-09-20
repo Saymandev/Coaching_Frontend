@@ -12,6 +12,20 @@ export interface ChatMessage {
   fileUrl?: string;
   metadata?: any;
   createdAt: string;
+  isDeleted?: boolean;
+  replyTo?: {
+    _id: string;
+    content: string;
+    type: string;
+    isDeleted: boolean;
+    sender: {
+      fullName: string;
+    }
+  };
+  reactions?: {
+    emoji: string;
+    users: string[];
+  }[];
 }
 
 export interface Conversation {

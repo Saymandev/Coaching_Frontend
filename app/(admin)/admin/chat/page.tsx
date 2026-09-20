@@ -20,25 +20,26 @@ export default function ChatPage() {
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
   const [surveillanceTargetId, setSurveillanceTargetId] = useState<string | undefined>(undefined);
 
-  const { conversations, isLoading } = useChat(selectedId, surveillanceTargetId);
+  const { conversations, isLoading, unreadCounts } = useChat(selectedId, surveillanceTargetId);
 
   const selectedConversation = conversations?.find(c => c.id === selectedId) || 
-    (selectedId ? { id: selectedId, name: 'Active Terminal', type: 'DIRECT', unreadCount: 0 } as const : undefined);
+    conversations?.find(c => (c as any).roomId === selectedId);
 
   return (
-    <div className="h-[calc(100vh-160px)] flex rounded-[2.5rem] overflow-hidden border border-border/50 bg-background/20 backdrop-blur-3xl shadow-2xl">
+    <div className="h-[calc(100vh-140px)] flex bg-background border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl relative">
       {/* Sidebar BATCH */}
       <div className={cn(
-        "md:flex w-full md:w-80 border-r border-border/50",
-        selectedId ? "hidden" : "flex"
+        "md:flex w-full md:w-80 border-r border-border/50 bg-background/40 backdrop-blur-3xl shrink-0 z-10 relative",
+        selectedId ? "hidden md:flex" : "flex"
       )}>
         <ChatSidebar 
           conversations={conversations || []} 
           selectedId={selectedId} 
-          onSelect={setSelectedId} 
+          onSelect={(id) => setSelectedId(id)}
           isLoading={isLoading}
           surveillanceTargetId={surveillanceTargetId}
           setSurveillanceTargetId={setSurveillanceTargetId}
+          unreadCounts={unreadCounts}
         />
       </div>
 

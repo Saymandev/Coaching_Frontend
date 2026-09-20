@@ -91,9 +91,18 @@ export default function ExamsPage() {
     setPage(1);
   };
 
-  const handleEdit = (exam: Exam) => {
-    setSelectedExam(exam);
-    setIsModalOpen(true);
+  const handleEdit = async (exam: Exam) => {
+    try {
+      // The list endpoint strips questions for optimization, so fetch the full exam before editing
+      const fullExam = await ExamService.getById(exam._id);
+      setSelectedExam(fullExam);
+      setIsModalOpen(true);
+    } catch (e) {
+      console.error('Failed to fetch full exam details', e);
+      // Fallback to the partial exam if fetch fails
+      setSelectedExam(exam);
+      setIsModalOpen(true);
+    }
   };
 
   const handleUnblockStudent = (exam: Exam) => {

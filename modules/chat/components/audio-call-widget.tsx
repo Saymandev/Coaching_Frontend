@@ -47,6 +47,7 @@ export function AudioCallWidget({
 function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxParticipantsRef: React.MutableRefObject<number> }) {
   const participants = useParticipants();
   const { isMicrophoneEnabled } = useLocalParticipant();
+  const [callDuration, setCallDuration] = React.useState(0);
 
   React.useEffect(() => {
     if (participants.length > maxParticipantsRef.current) {
@@ -54,6 +55,24 @@ function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxP
     }
   }, [participants.length, maxParticipantsRef]);
   
+  React.useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (participants.length > 1) {
+      interval = setInterval(() => {
+        setCallDuration((prev) => prev + 1);
+      }, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [participants.length]);
+
+  const formatDuration = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
   return (
     <div className="p-5 flex flex-col gap-4 relative">
       {/* Background Glow */}
@@ -80,7 +99,7 @@ function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxP
           {roomName}
         </h4>
         <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] mt-2">
-          {participants.length > 1 ? 'Link Established' : 'Awaiting Connection...'}
+          {participants.length > 1 ? `Link Established - ${formatDuration(callDuration)}` : 'Awaiting Connection...'}
         </p>
       </div>
 

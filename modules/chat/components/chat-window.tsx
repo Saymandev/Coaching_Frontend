@@ -21,7 +21,11 @@ import {
   Pause,
   ChevronLeft,
   Phone,
+  Video,
   Square,
+  Search,
+  X,
+  Reply,
   PhoneMissed,
   PhoneCall
 } from 'lucide-react';
@@ -58,12 +62,18 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const audioChunksRef = useRef<Blob[]>([]);
   const recordingTimerRef = useRef<NodeJS.Timeout | null>(null);
   const { toast } = useToast();
-  const { messages, participants, typingUsers, sendMessage, sendTyping, isConnected } = useChat(conversation.id);
+  const { messages, participants, typingUsers, sendMessage, sendTyping, isConnected, addReaction, deleteMessage } = useChat(conversation.id);
   const { socket } = useSocket();
   
   // Call State
   const [callData, setCallData] = useState<{ token: string; url: string } | null>(null);
   const [isCalling, setIsCalling] = useState(false);
+  
+  // Phase 2 State
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<ChatMessage[]>([]);
+  const [replyingTo, setReplyingTo] = useState<ChatMessage | null>(null);
   
   // Mention Logic
   const [mentionSearch, setMentionSearch] = useState<string | null>(null);
@@ -141,19 +151,35 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, searchResults, isSearchOpen]);
 
-  const initiateCall = async () => {
+  useEffect(() => {
+    if (searchQuery.length >= 3) {
+      const delay = setTimeout(async () => {
+        try {
+          const { data } = await api.get(`/chat/search/${conversation.id}?q=${searchQuery}`);
+          setSearchResults(data);
+        } catch (e) {
+          console.error('Search failed', e);
+        }
+      }, 500);
+      return () => clearTimeout(delay);
+    } else {
+      setSearchResults([]);
+    }
+  }, [searchQuery, conversation.id]);
+
+  const initiateCall = async (type: 'audio' | 'video' = 'audio') => {
     try {
       setIsCalling(true);
       const { data } = await api.get(`/chat/call/token?room=${conversation.id}`);
       
       // Notify the receiver
       if (socket) {
-         socket.emit('call-initiate', { roomId: conversation.id });
+         socket.emit('call-initiate', { roomId: conversation.id, callType: type });
       }
 
-      setCallData({ token: data.token, url: data.url });
+      setCallData({ token: data.token, url: data.url, callType: type } as any);
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Connection Failed', description: error.response?.data?.message || 'Could not establish secure WebRTC link.' });
     } finally {
@@ -233,10 +259,11 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       }
     });
 
-    sendMessage(inputText, 'text', undefined, mentionIds);
+    sendMessage(inputText, 'text', undefined, mentionIds, replyingTo?._id);
     setInputText('');
     sendTyping(false);
     setMentionSearch(null);
+    setReplyingTo(null);
   };
 
   const selectMention = (participant: any) => {
@@ -419,6 +446,33 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         </div>
         
         <div className="flex items-center gap-2 md:gap-4">
+           {isSearchOpen && (
+             <div className="flex items-center bg-muted/50 rounded-full px-3 py-1 animate-in fade-in slide-in-from-right-5 mr-2">
+               <Search className="h-4 w-4 text-muted-foreground mr-2" />
+               <input 
+                 autoFocus
+                 value={searchQuery}
+                 onChange={(e) => setSearchQuery(e.target.value)}
+                 placeholder="Search matrix..." 
+                 className="bg-transparent border-none outline-none text-xs w-[120px] md:w-[200px]"
+               />
+               <Button variant="ghost" size="icon" className="h-6 w-6 ml-1" onClick={() => { setIsSearchOpen(false); setSearchQuery(''); }}>
+                 <X className="h-3 w-3" />
+               </Button>
+             </div>
+           )}
+
+           {!isSearchOpen && (
+             <Button 
+               variant="ghost" 
+               size="icon" 
+               onClick={() => setIsSearchOpen(true)}
+               className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground hover:text-foreground"
+             >
+               <Search className="h-4 w-4 md:h-5 md:w-5" />
+             </Button>
+           )}
+           
            <div className="hidden xs:flex -space-x-3">
               {[1,2,3].map(i => (
                 <div key={i} className="h-6 w-6 md:h-8 md:w-8 rounded-full bg-muted/50 border-2 border-black flex items-center justify-center text-[8px] md:text-[10px] font-black">
@@ -430,11 +484,21 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
            <Button 
              variant="ghost" 
              size="icon" 
-             onClick={initiateCall} 
+             onClick={() => initiateCall('audio')} 
              disabled={isCalling || isRestricted}
              className="h-8 w-8 md:h-10 md:w-10 text-brand-500 hover:text-brand-400 hover:bg-brand-500/10 rounded-full transition-all"
            >
              {isCalling ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin" /> : <Phone className="h-4 w-4 md:h-5 md:w-5" />}
+           </Button>
+
+           <Button 
+             variant="ghost" 
+             size="icon" 
+             onClick={() => initiateCall('video')} 
+             disabled={isCalling || isRestricted}
+             className="h-8 w-8 md:h-10 md:w-10 text-brand-500 hover:text-brand-400 hover:bg-brand-500/10 rounded-full transition-all"
+           >
+             {isCalling ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin" /> : <Video className="h-4 w-4 md:h-5 md:w-5" />}
            </Button>
 
            <Button variant="ghost" size="icon" className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground hover:text-foreground">
@@ -457,7 +521,8 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
               key={msg._id || index}
               className={cn(
                 "flex gap-4 animate-in fade-in duration-500 slide-in-from-bottom-2",
-                isMe ? "flex-row-reverse" : "flex-row"
+                isMe ? "flex-row-reverse" : "flex-row",
+                searchResults.find(r => r._id === msg._id) ? "ring-2 ring-brand-500 ring-offset-4 ring-offset-background rounded-2xl" : ""
               )}
             >
               {/* Profile Avatar */}
@@ -489,17 +554,25 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                     )}>
                       {msg.sender?.fullName}
                     </DropdownMenuTrigger>
-                    {((isAdminOrTeacher) || (user?.role === 'student' && conversation.type === 'DIRECT')) && !isMe && (
-                      <DropdownMenuContent className="bg-background border-border rounded-2xl">
+                    {((isAdminOrTeacher) || (user?.role === 'student' && conversation.type === 'DIRECT') || isMe || true) && (
+                      <DropdownMenuContent className="bg-background border-border rounded-2xl min-w-[150px]">
+                        <DropdownMenuItem 
+                          onClick={() => setReplyingTo(msg)}
+                          className="text-[10px] font-black uppercase tracking-widest gap-2 cursor-pointer focus:bg-brand-500/10 focus:text-brand-500"
+                        >
+                          <Reply className="h-3 w-3" /> Reply
+                        </DropdownMenuItem>
+
                         {/* Security Protocol: Teachers only see modulation options for Students */}
-                        {(user?.role === 'admin' || (user?.role === 'teacher' && msg.sender?.role === 'student')) ? (
+                        {((user?.role === 'admin' || (user?.role === 'teacher' && msg.sender?.role === 'student')) && !isMe) && (
                           <DropdownMenuItem 
                             onClick={() => setRestrictionTarget({ id: msg.sender!._id, name: msg.sender!.fullName })}
-                            className="text-[10px] font-black uppercase tracking-widest text-red-500 gap-2 cursor-pointer focus:bg-red-500/10 focus:text-red-500"
+                            className="text-[10px] font-black uppercase tracking-widest text-orange-500 gap-2 cursor-pointer focus:bg-orange-500/10 focus:text-orange-500"
                           >
                             <ShieldX className="h-3 w-3" /> Restrict User (Modulation)
                           </DropdownMenuItem>
-                        ) : (
+                        )}
+                        {(!isAdminOrTeacher && user?.role === 'student' && conversation.type === 'DIRECT' && !isMe) && (
                           <DropdownMenuItem 
                             onClick={async () => {
                               try {
@@ -516,9 +589,18 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                                 });
                               }
                             }}
-                            className="text-[10px] font-black uppercase tracking-widest text-red-500 gap-2 cursor-pointer focus:bg-red-500/10 focus:text-red-500"
+                            className="text-[10px] font-black uppercase tracking-widest text-orange-500 gap-2 cursor-pointer focus:bg-orange-500/10 focus:text-orange-500"
                           >
                             <ShieldX className="h-3 w-3" /> Restrict Peer
+                          </DropdownMenuItem>
+                        )}
+
+                        {isMe && (
+                          <DropdownMenuItem 
+                            onClick={() => deleteMessage(msg._id)}
+                            className="text-[10px] font-black uppercase tracking-widest text-red-500 gap-2 cursor-pointer focus:bg-red-500/10 focus:text-red-500 mt-1"
+                          >
+                            <X className="h-3 w-3" /> Delete Message
                           </DropdownMenuItem>
                         )}
                       </DropdownMenuContent>
@@ -533,9 +615,22 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                 "px-4 md:px-6 py-3 md:py-4 rounded-2xl md:rounded-[1.5rem] relative group",
                 isMe 
                   ? "bg-brand-500 text-black rounded-tr-none shadow-xl shadow-brand-500/10" 
-                  : "bg-muted/50 border border-border rounded-tl-none"
+                  : "bg-muted/50 border border-border rounded-tl-none",
+                msg.isDeleted ? "opacity-50 italic" : ""
               )}>
-                 {msg.type === 'text' || !msg.type ? (
+                 {msg.replyTo && (
+                   <div className={cn(
+                     "mb-2 p-2 rounded-lg text-xs border-l-2 opacity-80 cursor-pointer",
+                     isMe ? "bg-black/10 border-black/50" : "bg-background border-brand-500"
+                   )}>
+                     <div className="font-black text-[9px] uppercase mb-1">{msg.replyTo.sender?.fullName}</div>
+                     <div className="truncate opacity-75">{msg.replyTo.isDeleted ? "This message was deleted" : msg.replyTo.content || 'Attachment'}</div>
+                   </div>
+                 )}
+
+                 {msg.isDeleted ? (
+                    <p className="text-xs font-bold leading-relaxed whitespace-pre-wrap">This message was deleted</p>
+                 ) : msg.type === 'text' || !msg.type ? (
                     renderMessageContent(msg.content, isMe)
                  ) : msg.type === 'image' ? (
                    <div className="space-y-2">
@@ -555,7 +650,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                        <audio 
                           src={msg.fileUrl} 
                           controls 
-                          className="h-10 brightness-90 contrast-125 filter invert scale-90 SCHOOL-left"
+                          className="h-10 brightness-90 contrast-125 filter invert scale-90 origin-left"
                        />
                     </div>
                  ) : msg.type === 'call' || msg.type === 'missed_call' ? (
@@ -598,15 +693,47 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                     </div>
                  )}
                  
-                 {/* Reaction Placeholder */}
-                 <div className={cn(
-                   "absolute -bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity",
-                   isMe ? "right-2" : "left-2"
-                 )}>
-                    <div className="bg-background border border-border rounded-full px-2 py-0.5 flex items-center gap-1">
-                       <Zap className="h-3 w-3 text-brand-500" />
-                    </div>
-                 </div>
+                 {/* Reaction Picker Hover & Reactions List */}
+                 {!msg.isDeleted && (
+                   <div className={cn(
+                     "absolute -bottom-3 opacity-0 group-hover:opacity-100 transition-opacity z-20 flex items-center gap-1",
+                     isMe ? "right-2" : "left-2"
+                   )}>
+                     <div className="bg-background border border-border rounded-full flex items-center shadow-lg p-0.5">
+                        {commonEmojis.slice(0, 5).map(emoji => (
+                           <button 
+                             key={emoji}
+                             className="h-6 w-6 hover:scale-125 transition-transform flex items-center justify-center text-xs"
+                             onClick={() => addReaction(msg._id, emoji)}
+                           >
+                             {emoji}
+                           </button>
+                        ))}
+                     </div>
+                   </div>
+                 )}
+
+                 {/* Display Reactions */}
+                 {msg.reactions && msg.reactions.length > 0 && (
+                   <div className={cn(
+                     "absolute -bottom-3 flex gap-1 z-10",
+                     isMe ? "left-4 flex-row-reverse" : "right-4 flex-row"
+                   )}>
+                     {msg.reactions.map((r, i) => (
+                       <div 
+                         key={i} 
+                         onClick={() => addReaction(msg._id, r.emoji)}
+                         className={cn(
+                           "bg-background border border-border rounded-full px-1.5 py-0.5 text-[10px] flex items-center gap-1 shadow-sm cursor-pointer hover:bg-muted",
+                           r.users.includes(user?.id || '') ? "border-brand-500 bg-brand-500/10" : ""
+                         )}
+                       >
+                         <span>{r.emoji}</span>
+                         <span className="font-bold opacity-70">{r.users.length}</span>
+                       </div>
+                     ))}
+                   </div>
+                 )}
               </div>
             </div>
           </div>
@@ -699,8 +826,21 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         </div>
         )}
 
+        {replyingTo && (
+           <div className="flex items-center justify-between p-3 bg-muted/30 border border-border/50 rounded-t-2xl mb-1 ml-4 mr-4 animate-in fade-in slide-in-from-bottom-2">
+             <div className="flex flex-col overflow-hidden text-left border-l-2 border-brand-500 pl-2">
+                <span className="text-[10px] font-black uppercase text-brand-500">Replying to {replyingTo.sender?.fullName}</span>
+                <span className="text-xs truncate opacity-70">{replyingTo.content || 'Attachment'}</span>
+             </div>
+             <button onClick={() => setReplyingTo(null)} className="h-6 w-6 flex items-center justify-center rounded-full hover:bg-muted text-muted-foreground transition-colors">
+               <X className="h-3 w-3" />
+             </button>
+           </div>
+        )}
+
         <div className={cn(
           "p-2 rounded-[2rem] bg-muted/50 border backdrop-blur-xl flex items-center gap-2 shadow-2xl transition-all",
+          replyingTo ? "rounded-tl-none rounded-tr-none" : "",
           isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-border/50 focus-within:border-brand-500/50 focus-within:shadow-brand-500/5",
           isRecording && "border-brand-500/50 bg-brand-500/5"
         )}>
