@@ -125,6 +125,11 @@ function GlobalCallListener() {
     if (!socket) return;
 
     const handleIncomingCall = (data: { roomId: string, caller: any, callType?: 'audio' | 'video' }) => {
+      // Prevent race conditions where User A and User B call each other at the exact same time
+      const currentActiveRoom = sessionStorage.getItem('active_call_room');
+      if (currentActiveRoom === data.roomId) {
+        return; // Already initiating a call to this room, ignore the incoming ring to avoid dual modals
+      }
       setIncomingCall(data);
     };
 
@@ -140,7 +145,7 @@ function GlobalCallListener() {
       // Refresh the conversations list so the new direct chat appears in the sidebar!
       queryClient.invalidateQueries({ queryKey: ['conversations'] });
       queryClient.invalidateQueries({ queryKey: ['unread-counts'] });
-      playNotificationSound();
+      // playNotificationSound(); // Disabled per user request
     };
 
     const handleCallCancelled = (data: { roomId: string }) => {

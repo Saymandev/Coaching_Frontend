@@ -172,6 +172,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const initiateCall = async (type: 'audio' | 'video' = 'audio') => {
     try {
       setIsCalling(true);
+      sessionStorage.setItem('active_call_room', conversation.id);
       const { data } = await api.get(`/chat/call/token?room=${conversation.id}`);
       
       // Notify the receiver
@@ -181,6 +182,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
       setCallData({ token: data.token, url: data.url, callType: type } as any);
     } catch (error: any) {
+      sessionStorage.removeItem('active_call_room');
       toast({ variant: 'destructive', title: 'Connection Failed', description: error.response?.data?.message || 'Could not establish secure WebRTC link.' });
     } finally {
       setIsCalling(false);
@@ -978,6 +980,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
           wsUrl={callData.url} 
           roomName={conversation.name}
           onDisconnect={(wasAnswered) => {
+            sessionStorage.removeItem('active_call_room');
             setCallData(null);
             if (!wasAnswered && socket) {
               socket.emit('call-cancel', { roomId: conversation.id });
