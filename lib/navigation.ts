@@ -78,6 +78,7 @@ export const navigationItems = [
     items: [
       { name: 'Active Sessions', href: '/admin/sessions', icon: Activity },
       { name: 'Audit Logs', href: '/admin/audit-logs', icon: ShieldAlert },
+      { name: 'Landing Page', href: '/admin/landing', icon: Layers },
       { name: 'Branding', href: '/admin/branding', icon: Layers },
       { name: 'Settings', href: '/admin/settings', icon: Settings },
     ],
