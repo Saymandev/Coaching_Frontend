@@ -524,7 +524,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         ref={scrollRef}
         className="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 no-scrollbar z-10"
       >
-        {messages.map((msg, index) => {
+        {((isSearchOpen && searchQuery.length >= 3) ? searchResults : messages).map((msg, index) => {
           const isMe = msg.sender?._id === user?.id;
           const senderAvatar = msg.sender.avatarUrl;
           
