@@ -40,7 +40,7 @@ export function HeroSection({ data }: { data: HeroData }) {
   const titleParts = data.title.split(data.titleHighlight);
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#030712] px-4 sm:px-6">
+    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#030712] px-4 sm:px-6 pb-24 sm:pb-32">
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-64 sm:w-96 h-64 sm:h-96 bg-emerald-500/10 rounded-full blur-[100px] sm:blur-[150px] animate-pulse" />

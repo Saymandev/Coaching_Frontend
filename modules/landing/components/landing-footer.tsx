@@ -21,8 +21,8 @@ export function LandingFooter({ data }: { data: ContactData }) {
         {/* Brand */}
         <div className="space-y-4">
           <Link href="/" className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
-              <span className="text-white font-black italic">Z</span>
+            <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center overflow-hidden">
+              <img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" />
             </div>
             <div className="flex flex-col">
               <span className="text-base font-black text-white tracking-tight leading-none">
@@ -67,7 +67,7 @@ export function LandingFooter({ data }: { data: ContactData }) {
       </div>
 
       <div className="max-w-7xl mx-auto pt-8 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-white/20">
-        <p>© {new Date().getFullYear()} জাহিদ এডমিশন কেয়ার। সর্বস্বত্ব সংরক্ষিত।</p>
+        <p>© {new Date().getFullYear()} জাহিদ এডমিশন কেয়ার। All right reserved <a href="https://www.linkedin.com/in/sayman-rabbi-5b8aa11ab/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors font-bold">sayman rabbi</a></p>
         <p>Built for Excellence</p>
       </div>
     </footer>

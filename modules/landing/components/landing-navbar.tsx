@@ -24,8 +24,8 @@ export function LandingNavbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:shadow-emerald-500/40 transition-shadow">
-              <span className="text-white font-black text-sm md:text-base italic">Z</span>
+            <div className="h-9 w-9 md:h-10 md:w-10 rounded-xl bg-white/5 flex items-center justify-center shadow-lg group-hover:shadow-emerald-500/10 transition-shadow overflow-hidden">
+              <img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" />
             </div>
             <div className="flex flex-col">
               <span className="text-sm md:text-base font-black text-white tracking-tight leading-none">
