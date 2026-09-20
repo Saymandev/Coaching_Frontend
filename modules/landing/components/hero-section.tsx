@@ -55,7 +55,7 @@ export function HeroSection({ data }: { data: HeroData }) {
         />
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6 sm:space-y-8 md:space-y-10 pt-20 sm:pt-24 md:pt-0">
+      <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6 sm:space-y-8 md:space-y-10 pt-32 sm:pt-40 md:pt-32">
         <div className="space-y-3 sm:space-y-4">
           <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[0.9] tracking-tighter">
             {titleParts[0]}
