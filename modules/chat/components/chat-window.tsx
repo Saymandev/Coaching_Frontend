@@ -43,6 +43,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { ChatRestrictionModal } from './chat-restriction-modal';
 import { ShieldX } from 'lucide-react';
 import { AudioCallWidget } from './audio-call-widget';
+import { useChatSidebarStore } from '@/store/use-chat-sidebar-store';
 
 interface ChatWindowProps {
   conversation: Conversation;
@@ -51,6 +52,7 @@ interface ChatWindowProps {
 
 export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const { user } = useSession();
+  const { toggleSidebar } = useChatSidebarStore();
   const [inputText, setInputText] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
@@ -433,6 +435,14 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
               <ChevronLeft className="h-5 w-5" />
             </Button>
           )}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleSidebar}
+            className="hidden md:flex h-8 w-8 text-muted-foreground/50 hover:text-foreground hover:bg-brand-500/10"
+          >
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="9" x2="9" y1="3" y2="21"/></svg>
+          </Button>
           <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
             <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-brand-500" />
           </div>

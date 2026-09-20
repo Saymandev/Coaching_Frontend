@@ -16,21 +16,25 @@ import { Button } from '@/components/ui/button';
 
 import { cn } from '@/lib/utils';
 
+import { useChatSidebarStore } from '@/store/use-chat-sidebar-store';
+
 export default function ChatPage() {
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
   const [surveillanceTargetId, setSurveillanceTargetId] = useState<string | undefined>(undefined);
 
   const { conversations, isLoading, unreadCounts } = useChat(selectedId, surveillanceTargetId);
+  const { isSidebarOpen } = useChatSidebarStore();
 
   const selectedConversation = conversations?.find(c => c.id === selectedId) || 
     conversations?.find(c => (c as any).roomId === selectedId);
 
   return (
-    <div className="h-[calc(100vh-140px)] flex bg-background border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl relative">
+    <div className="h-[calc(100vh-140px)] flex bg-background border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl relative transition-all duration-300">
       {/* Sidebar BATCH */}
       <div className={cn(
-        "md:flex w-full md:w-80 border-r border-border/50 bg-background/40 backdrop-blur-3xl shrink-0 z-10 relative",
-        selectedId ? "hidden md:flex" : "flex"
+        "w-full bg-background/40 backdrop-blur-3xl shrink-0 z-10 relative border-r border-border/50 transition-all duration-300",
+        selectedId ? "hidden md:flex" : "flex",
+        isSidebarOpen ? "md:w-80 md:flex" : "md:hidden"
       )}>
         <ChatSidebar 
           conversations={conversations || []} 

@@ -23,6 +23,8 @@ import { useSession } from '@/hooks/api/use-session';
 import { ShieldX } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+import { useChatSidebarStore } from '@/store/use-chat-sidebar-store';
+
 export default function StudentChatPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -33,6 +35,7 @@ export default function StudentChatPage() {
   const { teachers, isLoading: isTeachersLoading } = useTeachers();
 
   const { user } = useSession();
+  const { isSidebarOpen } = useChatSidebarStore();
   const selectedConversation = conversations?.find(c => c.id === selectedId);
 
   const isRestricted = !!(user?.isChatRestricted && 
@@ -81,11 +84,12 @@ export default function StudentChatPage() {
         </div>
       )}
 
-      <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-border/50 bg-background/20 backdrop-blur-3xl shadow-2xl">
+      <div className="flex-1 flex rounded-[3rem] overflow-hidden border border-border/50 bg-background/20 backdrop-blur-3xl shadow-2xl transition-all duration-300">
         {/* Sidebar BATCH */}
         <div className={cn(
-          "md:flex w-full md:w-80 border-r border-border/50",
-          selectedId ? "hidden" : "flex"
+          "w-full border-r border-border/50 transition-all duration-300",
+          selectedId ? "hidden md:flex" : "flex",
+          isSidebarOpen ? "md:w-80 md:flex" : "md:hidden"
         )}>
           <ChatSidebar 
             conversations={conversations || []} 

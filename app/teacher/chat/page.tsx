@@ -8,22 +8,26 @@ import { ShieldAlert, MessageSquare, Zap, ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
+import { useChatSidebarStore } from '@/store/use-chat-sidebar-store';
+
 export default function TeacherChatPage() {
   const [selectedConversationId, setSelectedConversationId] = useState<string | undefined>(undefined);
   const { conversations, isLoading, unreadCounts } = useChat();
+  const { isSidebarOpen } = useChatSidebarStore();
 
   const selectedConversation = conversations.find(c => c.id === selectedConversationId);
 
   return (
-    <div className="h-[calc(100vh-160px)] flex bg-background border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl relative">
+    <div className="h-[calc(100vh-160px)] flex bg-background border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl relative transition-all duration-300">
       {/* Background Ambience */}
       <div className="absolute inset-0 pointer-events-none opacity-20">
          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
       </div>
 
       <div className={cn(
-        "md:flex w-full md:w-80 border-r border-border/50 relative z-10",
-        selectedConversationId ? "hidden" : "flex"
+        "w-full border-r border-border/50 relative z-10 transition-all duration-300",
+        selectedConversationId ? "hidden md:flex" : "flex",
+        isSidebarOpen ? "md:w-80 md:flex" : "md:hidden"
       )}>
         <ChatSidebar 
           conversations={conversations}
