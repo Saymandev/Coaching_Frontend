@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Conversation } from '@/types/chat';
+import { useSocket } from '@/providers/socket-provider';
 import { cn } from '@/lib/utils';
 import { 
   Search, 
