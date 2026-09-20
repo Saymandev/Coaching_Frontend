@@ -64,7 +64,7 @@ export const ChatSidebar = ({
     <div className="w-full border-r border-border/50 bg-background/40 backdrop-blur-3xl flex flex-col overflow-hidden">
       {/* Search HUD */}
       <div className="p-4 md:p-6 pb-2 space-y-3">
-        {(user?.role === 'student' || user?.role === 'teacher') && (
+        {(user?.role === 'student' || user?.role === 'teacher' || user?.role === 'admin') && (
           <div className="flex flex-col gap-3">
             {user?.role === 'student' && (
               <NexusTalkRequestModal 
