@@ -11,6 +11,19 @@ interface StatItem {
   color: string;
 }
 
+// Map to ensure tailwind compiler doesn't purge these dynamic classes
+const colorMap: Record<string, string> = {
+  'from-blue-400 to-blue-600': 'from-blue-400 to-blue-600',
+  'from-green-400 to-green-600': 'from-green-400 to-green-600',
+  'from-orange-400 to-orange-600': 'from-orange-400 to-orange-600',
+  'from-purple-400 to-purple-600': 'from-purple-400 to-purple-600',
+  'from-yellow-400 to-yellow-600': 'from-yellow-400 to-yellow-600',
+  'from-cyan-400 to-cyan-600': 'from-cyan-400 to-cyan-600',
+  'from-red-400 to-red-600': 'from-red-400 to-red-600',
+  'from-pink-400 to-pink-600': 'from-pink-400 to-pink-600',
+  'from-emerald-400 to-emerald-600': 'from-emerald-400 to-emerald-600',
+};
+
 function StatCard({ uni, index, maxCount }: { uni: StatItem; index: number; maxCount: number }) {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
   const count = useCounter(uni.count, 2000, 0, isVisible);
@@ -41,7 +54,7 @@ function StatCard({ uni, index, maxCount }: { uni: StatItem; index: number; maxC
         </div>
         <div className="h-1.5 sm:h-2 rounded-full bg-white/5 overflow-hidden">
           <div
-            className={`h-full rounded-full bg-gradient-to-r ${uni.color} transition-all duration-[2000ms] ease-out`}
+            className={`h-full rounded-full bg-gradient-to-r ${colorMap[uni.color] || uni.color} transition-all duration-[2000ms] ease-out`}
             style={{ width: isVisible ? `${barWidth}%` : '0%' }}
           />
         </div>
