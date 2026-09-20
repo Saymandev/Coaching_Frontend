@@ -5,6 +5,7 @@ import { useExams } from '@/hooks/api/use-exams';
 import { ExamTable } from '@/modules/exam/components/exam-table';
 import { ExamForm } from '@/modules/exam/components/exam-form';
 import { UnblockStudentModal } from '@/modules/exam/components/unblock-student-modal';
+import { ExamService } from '@/services/exam-service';
 import { Exam, ExamFormData } from '@/types/exam';
 import { 
   Plus, 
