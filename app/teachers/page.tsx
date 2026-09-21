@@ -56,82 +56,99 @@ export default function TeachersPage() {
         </div>
 
         {/* Teachers Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
           {[
             {
               name: 'Engr. Zahid Ahmmed',
               designation: 'Director & Lead Instructor',
-              bio: 'Founding director with a passion for simplifying complex engineering concepts.',
+              bio: 'Founding director with a passion for simplifying complex engineering concepts and preparing students for top universities.',
               specialization: ['Physics', 'Higher Math'],
               educationalBackground: 'B.Sc. in Engineering, BUET',
               experienceYears: 10,
-              avatar: 'https://ui-avatars.com/api/?name=Zahid+Ahmmed&background=10b981&color=fff&size=256'
+              avatar: 'https://ui-avatars.com/api/?name=Zahid+Ahmmed&background=10b981&color=fff&size=256',
+              gradient: 'from-emerald-500 to-teal-500',
+              glow: 'bg-emerald-500/20'
             },
             {
               name: 'Dr. Sayman Rabbi',
               designation: 'Senior Biology Instructor',
-              bio: 'Specialist in medical admission preparation with proven track record.',
+              bio: 'Specialist in medical admission preparation with proven track record of helping hundreds crack medical entrance.',
               specialization: ['Biology', 'Botany', 'Zoology'],
               educationalBackground: 'MBBS, Dhaka Medical College',
               experienceYears: 7,
-              avatar: 'https://ui-avatars.com/api/?name=Sayman+Rabbi&background=0284c7&color=fff&size=256'
+              avatar: 'https://ui-avatars.com/api/?name=Sayman+Rabbi&background=0284c7&color=fff&size=256',
+              gradient: 'from-blue-500 to-cyan-500',
+              glow: 'bg-blue-500/20'
             },
             {
               name: 'Prof. Anisul Islam',
               designation: 'Chemistry Faculty',
-              bio: 'Known for making organic chemistry intuitive and easy to memorize.',
-              specialization: ['Organic Chemistry', 'Physical Chemistry'],
-              educationalBackground: 'M.Sc. in Chemistry, Dhaka University',
+              bio: 'Known for making organic chemistry intuitive and easy to memorize with practical, real-world examples.',
+              specialization: ['Organic', 'Physical'],
+              educationalBackground: 'M.Sc. in Chemistry, DU',
               experienceYears: 12,
-              avatar: 'https://ui-avatars.com/api/?name=Anisul+Islam&background=6366f1&color=fff&size=256'
+              avatar: 'https://ui-avatars.com/api/?name=Anisul+Islam&background=6366f1&color=fff&size=256',
+              gradient: 'from-indigo-500 to-purple-500',
+              glow: 'bg-indigo-500/20'
             }
           ].map((teacher, index) => (
             <div
               key={index}
-              className="group relative rounded-3xl bg-white/[0.03] border border-white/[0.06] hover:border-emerald-500/20 transition-all duration-500 hover:bg-white/[0.05] overflow-hidden flex flex-col"
+              className="group relative rounded-[2rem] bg-[#0a0f1a] border border-white/5 hover:border-white/10 transition-all duration-500 overflow-hidden flex flex-col"
+              style={{ animationDelay: `${index * 150}ms` }}
             >
-              {/* Top Accent */}
-              <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 to-cyan-500" />
+              {/* Background Glow */}
+              <div className={`absolute -inset-20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-[100px] ${teacher.glow}`} />
               
-              <div className="p-6 sm:p-8 flex-1 flex flex-col">
-                {/* Header */}
-                <div className="flex gap-5 items-center mb-6">
-                  <div className="relative">
-                    <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-emerald-500/50 transition-colors">
+              {/* Gradient Border Top */}
+              <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${teacher.gradient} opacity-80 group-hover:opacity-100 transition-opacity`} />
+              
+              <div className="relative z-10 p-8 sm:p-10 flex-1 flex flex-col">
+                {/* Header & Avatar */}
+                <div className="flex flex-col items-center text-center mb-8">
+                  <div className="relative mb-6">
+                    <div className="w-28 h-28 rounded-full overflow-hidden border-[3px] border-[#0a0f1a] shadow-[0_0_0_2px_rgba(255,255,255,0.1)] group-hover:shadow-[0_0_0_3px_rgba(16,185,129,0.5)] transition-all duration-500 transform group-hover:scale-105">
                       <img src={teacher.avatar} alt={teacher.name} className="w-full h-full object-cover" />
                     </div>
-                    <div className="absolute -bottom-1 -right-1 bg-[#030712] rounded-full p-0.5">
-                      <div className="bg-emerald-500 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-full tracking-widest shadow-lg">
-                        {teacher.experienceYears}y+ Exp
-                      </div>
+                    {/* Experience Badge */}
+                    <div className={`absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-r ${teacher.gradient} text-white text-[10px] font-black uppercase px-4 py-1.5 rounded-full tracking-widest shadow-xl whitespace-nowrap border border-[#0a0f1a]`}>
+                      {teacher.experienceYears}Y+ Exp
                     </div>
                   </div>
-                  <div>
-                    <h3 className="text-xl font-black text-white group-hover:text-emerald-400 transition-colors">{teacher.name}</h3>
-                    <p className="text-xs text-white/50 font-medium mt-1">{teacher.designation}</p>
-                  </div>
+                  
+                  <h3 className="text-2xl font-black text-white group-hover:text-emerald-400 transition-colors tracking-tight">{teacher.name}</h3>
+                  <p className="text-sm text-emerald-400/80 font-bold uppercase tracking-widest mt-2">{teacher.designation}</p>
                 </div>
 
                 {/* Educational Background */}
-                <div className="mb-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 w-fit">
-                  <span className="text-xs">🎓</span>
-                  <span className="text-[11px] font-bold text-white/70">{teacher.educationalBackground}</span>
+                <div className="flex justify-center mb-6">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.02] border border-white/5 shadow-inner">
+                    <span className="text-sm">🎓</span>
+                    <span className="text-xs font-bold text-white/80">{teacher.educationalBackground}</span>
+                  </div>
                 </div>
 
                 {/* Bio */}
-                <p className="text-sm text-white/40 leading-relaxed mb-6 flex-1">
-                  "{teacher.bio}"
-                </p>
+                <div className="relative mb-8 flex-1">
+                  <span className="absolute -top-4 -left-2 text-4xl text-white/5 font-serif">"</span>
+                  <p className="text-sm text-white/50 leading-relaxed text-center relative z-10 px-2">
+                    {teacher.bio}
+                  </p>
+                  <span className="absolute -bottom-4 -right-2 text-4xl text-white/5 font-serif rotate-180">"</span>
+                </div>
 
                 {/* Specialization Tags */}
-                <div className="flex flex-wrap gap-2 mt-auto">
+                <div className="flex flex-wrap justify-center gap-2 mt-auto pt-6 border-t border-white/5">
                   {teacher.specialization.map((spec, i) => (
-                    <span key={i} className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span key={i} className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg bg-white/[0.03] text-white/60 border border-white/10 group-hover:border-emerald-500/30 group-hover:text-white transition-colors duration-300">
                       {spec}
                     </span>
                   ))}
                 </div>
               </div>
+
+              {/* Shimmer Effect */}
+              <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent group-hover:animate-[shimmer_1.5s_infinite] pointer-events-none" />
             </div>
           ))}
         </div>
