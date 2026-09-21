@@ -49,17 +49,11 @@ export default function TeachersPage() {
       </nav>
 
       {/* Hero Header */}
-      <div className="relative z-10 pt-24 pb-8 sm:pt-32 sm:pb-12 text-center px-4">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-md shadow-2xl animate-fade-in-up">
+      <div className="relative z-10 pt-16 pb-4 sm:pt-24 sm:pb-8 text-center px-4">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl animate-fade-in-up">
           <Sparkles className="w-4 h-4 text-emerald-400" />
           <span className="text-xs font-bold uppercase tracking-widest text-white/80">World-Class Instructors</span>
         </div>
-        <h1 className="text-5xl sm:text-7xl font-black tracking-tighter mb-6 bg-gradient-to-b from-white via-white to-white/40 bg-clip-text text-transparent drop-shadow-2xl">
-          শিক্ষক পরিচিতি
-        </h1>
-        <p className="text-lg sm:text-xl text-white/50 font-medium max-w-2xl mx-auto leading-relaxed px-4">
-          দেশের সেরা বিশ্ববিদ্যালয়গুলোর মেধাবী শিক্ষার্থীদের প্রত্যক্ষ তত্ত্বাবধানে আপনার ভর্তি প্রস্তুতি হোক ১০০% নিশ্চিত।
-        </p>
       </div>
 
       {/* Ultra Premium Teachers Grid */}
