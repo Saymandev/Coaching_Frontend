@@ -113,65 +113,89 @@ export default function PublicCoursesPage() {
             <p className="text-sm text-white/30">শীঘ্রই নতুন কোর্স যোগ করা হবে</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
             {courses.map((course, index) => {
               const style = getSubjectStyle(course.category);
               return (
                 <div
                   key={course._id}
-                  className="group relative rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/[0.06] hover:border-emerald-500/20 transition-all duration-500 hover:bg-white/[0.05] overflow-hidden"
-                  style={{ animationDelay: `${index * 80}ms` }}
+                  className="group relative rounded-[2rem] bg-[#0a0f1a] border border-white/5 hover:border-white/10 transition-all duration-500 overflow-hidden flex flex-col"
+                  style={{ animationDelay: `${index * 150}ms` }}
                 >
-                  {/* Top gradient accent */}
-                  <div className={`h-1.5 bg-gradient-to-r ${style.gradient}`} />
+                  {/* Background Glow */}
+                  <div className="absolute -inset-20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-[100px] bg-emerald-500/10 pointer-events-none" />
 
-                  <div className="p-5 sm:p-6 space-y-4">
-                    {/* Subject badge + icon */}
-                    <div className="flex items-start justify-between">
-                      <div className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${style.bg} text-white/70`}>
-                        {course.category || 'General'}
+                  {/* Thumbnail Section */}
+                  <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-[#030712]">
+                    {course.thumbnail ? (
+                      <img 
+                        src={course.thumbnail} 
+                        alt={course.title} 
+                        className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out" 
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-white/[0.02] to-white/[0.05] flex items-center justify-center">
+                        <span className="text-5xl opacity-20">{style.icon}</span>
                       </div>
-                      <span className="text-2xl">{style.icon}</span>
+                    )}
+                    {/* Gradient Overlay on Thumbnail */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1a] via-[#0a0f1a]/50 to-transparent" />
+                    
+                    {/* Subject Badge */}
+                    <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white shadow-xl">
+                      <span className="text-sm">{style.icon}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest">{course.category || 'General'}</span>
                     </div>
+                  </div>
 
+                  {/* Content Section */}
+                  <div className="relative z-10 p-6 sm:p-8 flex-1 flex flex-col -mt-6">
                     {/* Title */}
-                    <h3 className="text-lg sm:text-xl font-black text-white/90 leading-tight group-hover:text-white transition-colors line-clamp-2">
+                    <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-emerald-400 transition-colors leading-tight mb-3">
                       {course.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-xs sm:text-sm text-white/30 leading-relaxed line-clamp-2">
-                      {course.description || 'বিস্তারিত তথ্যের জন্য ভর্তি হন'}
+                    <p className="text-xs sm:text-sm text-white/50 leading-relaxed line-clamp-3 mb-6 flex-1">
+                      {course.description || 'বিস্তারিত তথ্যের জন্য আমাদের সাথে যোগাযোগ করুন অথবা সরাসরি কোর্সে ভর্তি হতে পারেন।'}
                     </p>
 
-                    {/* Stats */}
-                    <div className="flex items-center gap-4 pt-2">
+                    {/* Stats Row */}
+                    <div className="flex items-center gap-4 mb-6 pt-6 border-t border-white/5">
                       {course.duration && (
-                        <div className="flex items-center gap-1.5 text-white/30">
-                          <Clock className="w-3.5 h-3.5" />
-                          <span className="text-[10px] sm:text-xs font-bold">{course.duration}</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/5">
+                            <Clock className="w-3.5 h-3.5 text-white/60" />
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-white/30">সময়কাল</span>
+                            <span className="text-xs font-bold text-white/80">{course.duration}</span>
+                          </div>
                         </div>
                       )}
                     </div>
 
-                    {/* Price + CTA */}
-                    <div className="flex items-center justify-between pt-3 border-t border-white/5">
-                      <div>
-                        <span className="text-xl sm:text-2xl font-black text-white">৳{course.price?.toLocaleString()}</span>
-                        <span className="text-[10px] text-white/30 ml-1">/কোর্স</span>
+                    {/* Bottom Action Row */}
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="flex flex-col">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-white/30 mb-0.5">কোর্স ফি</span>
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-2xl font-black text-white">৳{course.price?.toLocaleString()}</span>
+                        </div>
                       </div>
+                      
                       <Link
-                        href="/register"
-                        className={`flex items-center gap-1 px-4 py-2 rounded-full bg-gradient-to-r ${style.gradient} text-white text-xs font-black uppercase tracking-wider shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300`}
+                        href={`/register?course=${course._id}`}
+                        className={`group/btn relative flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r ${style.gradient} overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:-translate-y-0.5`}
                       >
-                        ভর্তি হন
-                        <ChevronRight className="w-3.5 h-3.5" />
+                        <span className="relative z-10 text-white text-xs font-black uppercase tracking-widest">
+                          ভর্তি হন
+                        </span>
+                        <ChevronRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-1 transition-transform" />
+                        <div className="absolute inset-0 bg-white/20 opacity-0 group-hover/btn:opacity-100 transition-opacity" />
                       </Link>
                     </div>
                   </div>
-
-                  {/* Hover glow */}
-                  <div className="absolute inset-0 rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-emerald-500/5 to-transparent pointer-events-none" />
                 </div>
               );
             })}
