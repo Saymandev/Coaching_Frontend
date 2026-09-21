@@ -53,7 +53,7 @@ export default function PublicCoursesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white selection:bg-emerald-500/30 font-sans overflow-hidden">
+    <div className="min-h-screen bg-[#030712] text-white selection:bg-emerald-500/30 font-sans">
       {/* Dynamic Deep Cinematic Background */}
       <div className="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden">
         <div className="absolute top-[-20%] right-[-10%] w-[70vw] h-[70vw] rounded-full bg-emerald-600/5 blur-[120px] mix-blend-screen animate-pulse" style={{ animationDuration: '8s' }} />
@@ -469,69 +469,7 @@ export default function PublicCoursesPage() {
 
           </div>
 
-          {/* =============================================
-              VALUE STRIP
-          ============================================== */}
-          <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-[22px] border border-white/[0.07] bg-[#080d18] sm:grid-cols-4">
 
-            {[
-              {
-                icon: GraduationCap,
-                title: "Expert Faculty",
-                text: "অভিজ্ঞ শিক্ষকদের গাইডলাইন",
-              },
-              {
-                icon: BookOpen,
-                title: "Premium Content",
-                text: "মানসম্মত নোট ও ক্লাস",
-              },
-              {
-                icon: Layers,
-                title: "Regular Tests",
-                text: "নিয়মিত মডেল টেস্ট",
-              },
-              {
-                icon: Sparkles,
-                title: "Focused Learning",
-                text: "লক্ষ্যভিত্তিক প্রস্তুতি",
-              },
-            ].map((item, index) => {
-
-              const Icon = item.icon;
-
-              return (
-                <div
-                  key={item.title}
-                  className={`
-                    flex items-center gap-3 p-4 sm:p-5
-                    ${index < 2 ? "border-b border-white/[0.06] sm:border-b-0" : ""}
-                    ${index % 2 === 0 ? "border-r border-white/[0.06]" : ""}
-                    ${index === 1 ? "sm:border-r sm:border-white/[0.06]" : ""}
-                    ${index === 2 ? "sm:border-r sm:border-white/[0.06]" : ""}
-                  `}
-                >
-
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/10 bg-emerald-400/[0.05]">
-                    <Icon className="h-4 w-4 text-emerald-400/80" />
-                  </div>
-
-                  <div className="min-w-0">
-
-                    <p className="text-[10px] font-black text-white/75 sm:text-[11px]">
-                      {item.title}
-                    </p>
-
-                    <p className="mt-0.5 line-clamp-1 text-[9px] text-white/30">
-                      {item.text}
-                    </p>
-
-                  </div>
-
-                </div>
-              );
-            })}
-
-          </div>
         </>
       )}
 

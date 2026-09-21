@@ -60,7 +60,7 @@ export default function TeachersPage() {
     fetchTeachers();
   }, []);
   return (
-    <div className="min-h-screen bg-[#030712] text-white selection:bg-emerald-500/30 font-sans overflow-hidden">
+    <div className="min-h-screen bg-[#030712] text-white selection:bg-emerald-500/30 font-sans">
       {/* Dynamic Deep Cinematic Background */}
       <div className="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden">
         <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] rounded-full bg-emerald-600/5 blur-[120px] mix-blend-screen animate-pulse" style={{ animationDuration: '8s' }} />
