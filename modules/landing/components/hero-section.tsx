@@ -4,18 +4,8 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useCounter } from '../hooks/use-counter';
 
-// University slide data with fallback gradient backgrounds
-const universitySlides = [
-  { key: 'dhaka', name: 'ঢাকা বিশ্ববিদ্যালয়', shortName: 'ঢাবি', image: '/universities/dhaka.jpg', gradient: 'from-blue-900/80 via-blue-800/60 to-slate-900/90' },
-  { key: 'krishi', name: 'কৃষি বিশ্ববিদ্যালয়', shortName: 'কৃষি', image: null, gradient: 'from-green-900/80 via-green-800/60 to-slate-900/90' },
-  { key: 'cuet', name: 'চুয়েট', shortName: 'চুয়েট', image: null, gradient: 'from-orange-900/80 via-amber-800/60 to-slate-900/90' },
-  { key: 'sust', name: 'সাস্ট', shortName: 'সাস্ট', image: null, gradient: 'from-purple-900/80 via-purple-800/60 to-slate-900/90' },
-  { key: 'kuet', name: 'কুয়েট', shortName: 'কুয়েট', image: null, gradient: 'from-yellow-900/80 via-amber-700/60 to-slate-900/90' },
-  { key: 'ruet', name: 'রুয়েট', shortName: 'রুয়েট', image: null, gradient: 'from-cyan-900/80 via-teal-800/60 to-slate-900/90' },
-  { key: 'buet', name: 'বুয়েট', shortName: 'বুয়েট', image: '/universities/buet.jpg', gradient: 'from-red-900/80 via-red-800/60 to-slate-900/90' },
-  { key: 'medical', name: 'মেডিকেল', shortName: 'মেডিকেল', image: null, gradient: 'from-pink-900/80 via-rose-800/60 to-slate-900/90' },
-  { key: 'others', name: 'অন্যান্য বিশ্ববিদ্যালয়', shortName: 'অন্যান্য', image: null, gradient: 'from-emerald-900/80 via-emerald-800/60 to-slate-900/90' },
-];
+// Default fallback gradient if none provided
+const defaultGradient = 'from-emerald-900/80 via-emerald-800/60 to-slate-900/90';
 
 function SlideCounter({ end, isActive }: { end: number; isActive: boolean }) {
   const count = useCounter(end, 2000, 0, isActive);
@@ -45,47 +35,51 @@ interface StatItem {
   count: number;
   icon: string;
   color: string;
+  image?: string | null;
+  gradient?: string;
 }
 
 export function HeroSection({ data, statsData }: { data: HeroData; statsData?: StatItem[] }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [direction, setDirection] = useState(1); // 1 = forward, -1 = backward
 
-  // Merge stats data with slide visuals
-  const slides = universitySlides.map((slide, i) => ({
-    ...slide,
-    count: statsData?.[i]?.count || 0,
-    icon: statsData?.[i]?.icon || '🎓',
+  // Build slides directly from CMS statsData
+  const slides = (statsData || []).map((stat) => ({
+    key: stat.shortName,
+    name: stat.name,
+    shortName: stat.shortName,
+    count: stat.count,
+    icon: stat.icon,
+    image: stat.image || null,
+    gradient: stat.gradient || defaultGradient,
   }));
 
   const totalSlides = slides.length;
 
   const goToSlide = useCallback((index: number) => {
-    setDirection(index > currentSlide ? 1 : -1);
     setCurrentSlide(index);
-  }, [currentSlide]);
+  }, []);
 
   const nextSlide = useCallback(() => {
-    setDirection(1);
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
   }, [totalSlides]);
 
   const prevSlide = useCallback(() => {
-    setDirection(-1);
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   }, [totalSlides]);
 
   // Auto-play
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isAutoPlaying || totalSlides === 0) return;
     const interval = setInterval(nextSlide, 5000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying, nextSlide]);
+  }, [isAutoPlaying, nextSlide, totalSlides]);
 
   // Pause on hover
   const handleMouseEnter = () => setIsAutoPlaying(false);
   const handleMouseLeave = () => setIsAutoPlaying(true);
+
+  if (totalSlides === 0) return null;
 
   const activeSlide = slides[currentSlide];
 
