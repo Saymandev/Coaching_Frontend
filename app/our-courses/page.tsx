@@ -53,174 +53,450 @@ export default function PublicCoursesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white selection:bg-emerald-500/30 font-sans overflow-hidden">
-      {/* Dynamic Deep Cinematic Background */}
-      <div className="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden">
-        <div className="absolute top-[-20%] right-[-10%] w-[70vw] h-[70vw] rounded-full bg-emerald-600/5 blur-[120px] mix-blend-screen animate-pulse" style={{ animationDuration: '8s' }} />
-        <div className="absolute bottom-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-blue-600/5 blur-[120px] mix-blend-screen animate-pulse" style={{ animationDuration: '10s' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.01)_0%,transparent_100%)] rounded-full blur-[50px]" />
-        
-        {/* Subtle noise overlay */}
-        <div className="absolute inset-0 opacity-[0.015] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+
+<main className="relative z-10">
+
+  {/* Background atmosphere */}
+  <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div className="absolute -right-40 top-32 h-[560px] w-[560px] rounded-full bg-emerald-500/[0.035] blur-[130px]" />
+    <div className="absolute -left-40 top-[45%] h-[520px] w-[520px] rounded-full bg-blue-500/[0.035] blur-[130px]" />
+  </div>
+
+  {/* =====================================================
+      HERO
+  ====================================================== */}
+  <section className="relative px-4 pb-8 pt-12 sm:px-6 sm:pb-10 sm:pt-16 lg:px-8 lg:pt-20">
+
+    <div className="mx-auto max-w-4xl text-center">
+
+      {/* Badge */}
+      <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/15 bg-emerald-400/[0.05] px-3.5 py-2 backdrop-blur-xl">
+        <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+
+        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-200/80 sm:text-[11px]">
+          Exclusive Programs
+        </span>
       </div>
 
-      {/* Navbar */}
-      <nav className="sticky top-0 z-50 bg-[#030712]/60 backdrop-blur-3xl border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            <Link href="/" className="flex items-center gap-4 group">
-              <div className="p-2 rounded-xl bg-white/5 group-hover:bg-white/10 transition-colors border border-white/5">
-                <ArrowLeft className="w-5 h-5 text-white/60 group-hover:text-white transition-colors" />
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-white/10 to-transparent border border-white/10 overflow-hidden flex items-center justify-center shadow-2xl">
-                  <img src="/logo.png" alt="Logo" className="w-8 h-8 object-contain" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-base font-black tracking-tight text-white/90">জাহিদ এডমিশন কেয়ার</span>
-                  <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-widest">Premium Courses</span>
-                </div>
-              </div>
-            </Link>
-            <Link
-              href="/teachers"
-              className="group relative px-6 py-2.5 rounded-full overflow-hidden hidden sm:block"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute inset-0 rounded-full border border-emerald-500/30 group-hover:border-emerald-500/60 transition-colors duration-500" />
-              <span className="relative z-10 text-xs font-black uppercase tracking-widest text-emerald-50 flex items-center gap-2">
-                শিক্ষক পরিচিতি <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+      {/* Heading */}
+      <h1 className="text-4xl font-black leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
+        আমাদের{" "}
+        <span className="bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-300 bg-clip-text text-transparent">
+          কোর্সসমূহ
+        </span>
+      </h1>
+
+      <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/45 sm:text-base">
+        বিশ্ববিদ্যালয় ভর্তি প্রস্তুতির জন্য বিশেষভাবে ডিজাইন করা
+        প্রিমিয়াম কোর্স। সঠিক গাইডলাইন, ধারাবাহিক অনুশীলন এবং
+        লক্ষ্যভিত্তিক প্রস্তুতি।
+      </p>
+
+    </div>
+  </section>
+
+  {/* =====================================================
+      COURSES
+  ====================================================== */}
+  <section className="relative px-4 pb-24 sm:px-6 lg:px-8 lg:pb-32">
+
+    <div className="mx-auto max-w-[1280px]">
+
+      {loading ? (
+
+        /* Loading */
+        <div className="flex min-h-[400px] items-center justify-center">
+          <div className="flex flex-col items-center gap-4">
+            <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
+              <Loader2 className="h-7 w-7 animate-spin text-emerald-400" />
+            </div>
+
+            <span className="text-xs font-medium text-white/35">
+              কোর্স লোড হচ্ছে...
+            </span>
+          </div>
+        </div>
+
+      ) : courses.length === 0 ? (
+
+        /* Empty */
+        <div className="mx-auto flex min-h-[400px] max-w-lg items-center justify-center">
+
+          <div className="w-full rounded-[26px] border border-white/[0.07] bg-[#080d18] p-8 text-center shadow-2xl sm:p-12">
+
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.025]">
+              <BookOpen className="h-7 w-7 text-white/30" />
+            </div>
+
+            <h3 className="text-xl font-black text-white/80">
+              কোনো কোর্স পাওয়া যায়নি
+            </h3>
+
+            <p className="mt-2 text-sm leading-6 text-white/35">
+              শীঘ্রই নতুন কোর্স যোগ করা হবে।
+            </p>
+
+          </div>
+        </div>
+
+      ) : (
+
+        <>
+          {/* =============================================
+              RESULT HEADER
+          ============================================== */}
+          <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-400/70">
+                Premium Courses
+              </p>
+
+              <h2 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
+                আপনার জন্য সঠিক কোর্সটি বেছে নিন
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2 self-start rounded-full border border-white/[0.07] bg-white/[0.02] px-3 py-2 sm:self-auto">
+              <Layers className="h-3.5 w-3.5 text-white/35" />
+
+              <span className="text-[10px] font-bold text-white/45">
+                {courses.length}টি কোর্স
               </span>
-            </Link>
-          </div>
-        </div>
-      </nav>
+            </div>
 
-      {/* Hero Header */}
-      <div className="relative z-10 pt-16 pb-4 sm:pt-24 sm:pb-8 text-center px-4">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl animate-fade-in-up">
-          <Sparkles className="w-4 h-4 text-emerald-400" />
-          <span className="text-xs font-bold uppercase tracking-widest text-white/80">Exclusive Programs</span>
-        </div>
-      </div>
+          </div>
 
-      {/* Ultra Premium Courses Grid */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
-        {loading ? (
-          <div className="flex justify-center py-20">
-            <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
-          </div>
-        ) : courses.length === 0 ? (
-          <div className="text-center py-20">
-            <div className="text-6xl mb-4 opacity-50">📚</div>
-            <h3 className="text-2xl font-black text-white/60 mb-2">কোনো কোর্স পাওয়া যায়নি</h3>
-            <p className="text-sm text-white/30">শীঘ্রই নতুন কোর্স যোগ করা হবে</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-8 lg:gap-12 mt-8 sm:mt-12">
-            {courses.map((course, index) => {
+          {/* =============================================
+              COURSE GRID
+          ============================================== */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+            {courses.map((course) => {
+
               const style = getSubjectStyle(course.category);
 
               return (
-                <div
+
+                <article
                   key={course._id}
-                  className="group relative rounded-[2.5rem] bg-[#080c16] border border-white/[0.08] hover:border-white/20 transition-all duration-700 flex flex-col"
-                  style={{ animationDelay: `${index * 150}ms` }}
+                  className="
+                    group relative flex h-full flex-col
+                    overflow-hidden
+                    rounded-[24px]
+                    border border-white/[0.07]
+                    bg-[#080d18]/95
+                    shadow-[0_20px_70px_rgba(0,0,0,0.22)]
+                    backdrop-blur-xl
+                    transition-all duration-500
+                    hover:-translate-y-1
+                    hover:border-white/[0.13]
+                    hover:shadow-2xl
+                  "
                 >
-                  {/* Dynamic Glow Behind Card */}
-                  <div className={`absolute -inset-1 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 blur-2xl rounded-[3rem] bg-${style.glow}-500/20 -z-10`} />
 
-                  {/* Thumbnail Section */}
-                  <div className="relative w-full aspect-video rounded-t-[2.5rem] overflow-hidden mb-6 z-10">
-                      {/* Inner Glow */}
-                      <div className={`absolute inset-0 bg-gradient-to-tr ${style.gradient} opacity-20 group-hover:opacity-40 transition-opacity duration-500 z-10 mix-blend-overlay`} />
-                      
-                      {course.thumbnail ? (
-                        <img 
-                          src={course.thumbnail} 
-                          alt={course.title} 
-                          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000 ease-out" 
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-white/[0.03] to-white/[0.08] flex items-center justify-center">
-                          <span className="text-6xl opacity-30 drop-shadow-2xl">{style.icon}</span>
-                        </div>
-                      )}
-                      
-                      {/* Subject Badge overlay */}
-                      <div className={`absolute top-3 right-3 z-20 bg-gradient-to-r ${style.gradient} px-3 py-1 rounded-xl shadow-xl flex items-center gap-1.5`}>
-                        <span className="text-white text-[10px] font-black uppercase tracking-widest">{course.category || 'General'}</span>
-                      </div>
-                  </div>
+                  {/* Accent glow */}
+                  <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-emerald-400/[0.05] blur-[60px] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-                  <div className="relative z-10 p-8 sm:p-10 pt-0 flex flex-col flex-1">
-                    {/* Content Header */}
-                    <div className="text-center mb-6">
-                      <h3 className="text-2xl sm:text-3xl font-black text-white mb-4 tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-white/60 transition-all leading-tight">
-                        {course.title}
-                      </h3>
-                      
-                      <div className="flex justify-center gap-4">
-                        {course.duration && (
-                          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.02] border border-white/[0.05] shadow-inner backdrop-blur-sm">
-                            <Clock className="w-3.5 h-3.5 text-white/50" />
-                            <span className="text-[11px] font-bold text-white/80 tracking-wide">{course.duration}</span>
-                          </div>
-                        )}
+                  {/* ===================================
+                      THUMBNAIL
+                  ==================================== */}
+                  <div className="relative aspect-[16/9] overflow-hidden border-b border-white/[0.06]">
+
+                    {course.thumbnail ? (
+
+                      <img
+                        src={course.thumbnail}
+                        alt={course.title}
+                        loading="lazy"
+                        className="
+                          h-full
+                          w-full
+                          object-cover
+                          transition-transform
+                          duration-700
+                          ease-out
+                          group-hover:scale-[1.04]
+                        "
+                      />
+
+                    ) : (
+
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-white/[0.025] to-white/[0.06]">
+
+                        <span className="text-4xl opacity-20">
+                          {style.icon}
+                        </span>
+
                       </div>
+                    )}
+
+                    {/* Image overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080d18] via-transparent to-transparent opacity-90" />
+
+                    {/* Category */}
+                    <div className="absolute right-3 top-3">
+
+                      <span
+                        className={`
+                          inline-flex
+                          rounded-full
+                          border border-white/10
+                          bg-[#070b14]/80
+                          px-2.5 py-1.5
+                          text-[8px]
+                          font-black
+                          uppercase
+                          tracking-[0.14em]
+                          text-white/85
+                          shadow-xl
+                          backdrop-blur-md
+                        `}
+                      >
+                        {course.category || "General"}
+                      </span>
+
                     </div>
 
-                    {/* Description */}
-                    <p className="text-sm text-white/50 leading-relaxed mb-8 flex-1 text-center">
-                      {course.description || 'বিস্তারিত তথ্যের জন্য আমাদের সাথে যোগাযোগ করুন অথবা সরাসরি কোর্সে ভর্তি হতে পারেন।'}
-                    </p>
+                  </div>
 
-                    {/* Outline / Syllabus Section */}
-                    {/* Course Features Section */}
-                    <div className="mb-8 pt-6 border-t border-white/5">
-                      <div className="flex items-center gap-2 mb-4 justify-center">
-                        <Sparkles className="w-4 h-4 text-emerald-400" />
-                        <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">Course Features</span>
+                  {/* ===================================
+                      CARD CONTENT
+                  ==================================== */}
+                  <div className="relative flex flex-1 flex-col p-5">
+
+                    {/* Title */}
+                    <div>
+
+                      <h3 className="line-clamp-2 text-[17px] font-black leading-snug tracking-tight text-white/95 transition-colors group-hover:text-white">
+                        {course.title}
+                      </h3>
+
+                      {course.description && (
+                        <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-white/40">
+                          {course.description}
+                        </p>
+                      )}
+
+                    </div>
+
+                    {/* =================================
+                        META
+                    ================================== */}
+                    {course.duration && (
+                      <div className="mt-5 flex items-center gap-2">
+
+                        <div className="flex min-h-[32px] items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.025] px-2.5">
+
+                          <Clock className="h-3.5 w-3.5 text-emerald-400/70" />
+
+                          <span className="text-[10px] font-semibold text-white/55">
+                            {course.duration}
+                          </span>
+
+                        </div>
+
                       </div>
-                      <ul className="space-y-3">
+                    )}
+
+                    {/* Divider */}
+                    <div className="my-5 h-px bg-white/[0.06]" />
+
+                    {/* =================================
+                        FEATURES
+                    ================================== */}
+                    <div className="flex-1">
+
+                      <div className="mb-3 flex items-center gap-2">
+
+                        <span className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-400/[0.08]">
+                          <Sparkles className="h-3 w-3 text-emerald-400" />
+                        </span>
+
+                        <span className="text-[9px] font-black uppercase tracking-[0.15em] text-white/45">
+                          Course Features
+                        </span>
+
+                      </div>
+
+                      <ul className="space-y-2.5">
+
                         {(course.features && course.features.length > 0
-                          ? course.features
+                          ? course.features.slice(0, 4)
                           : [
                               "Interactive Live Classes",
                               "Premium Lecture Notes & PDFs",
-                              "Weekly Model Tests & Quizzes"
+                              "Weekly Model Tests & Quizzes",
                             ]
                         ).map((feature, idx) => (
-                          <li key={idx} className="flex items-start gap-3">
-                            <div className={`mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${style.gradient}`} />
-                            <div className="flex-1">
-                              <p className="text-xs font-bold text-white/80 leading-tight">{feature}</p>
-                            </div>
+
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2.5"
+                          >
+
+                            <span
+                              className={`
+                                mt-0.5
+                                flex h-4 w-4 shrink-0
+                                items-center justify-center
+                                rounded-full
+                                bg-gradient-to-r
+                                ${style.gradient}
+                              `}
+                            >
+                              <svg
+                                className="h-2.5 w-2.5 text-white"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth="3"
+                                  d="M5 13l4 4L19 7"
+                                />
+                              </svg>
+                            </span>
+
+                            <span className="text-[10px] font-medium leading-4 text-white/60">
+                              {feature}
+                            </span>
+
                           </li>
+
                         ))}
+
                       </ul>
+
                     </div>
 
-                    {/* Bottom Action Row (Price Hidden) */}
-                    <div className="pt-6 border-t border-white/5 mt-auto flex justify-center">
+                    {/* =================================
+                        CTA
+                    ================================== */}
+                    <div className="mt-6">
+
                       <Link
                         href={`/register?course=${course._id}`}
-                        className={`group/btn relative flex items-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r ${style.gradient} overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:-translate-y-1 w-full justify-center`}
+                        className="
+                          group/btn
+                          flex min-h-[48px]
+                          w-full
+                          items-center
+                          justify-center
+                          gap-2
+                          rounded-xl
+                          bg-gradient-to-r
+                          from-emerald-400
+                          to-teal-500
+                          px-4
+                          text-[10px]
+                          font-black
+                          uppercase
+                          tracking-[0.14em]
+                          text-[#03120e]
+                          shadow-[0_10px_30px_rgba(16,185,129,0.12)]
+                          transition-all duration-300
+                          hover:-translate-y-0.5
+                          hover:shadow-[0_14px_40px_rgba(16,185,129,0.20)]
+                        "
                       >
-                        <span className="relative z-10 text-white text-xs font-black uppercase tracking-widest">
+
+                        <span>
                           Enroll Now
                         </span>
-                        <ChevronRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-1 transition-transform" />
-                        <div className="absolute inset-0 bg-white/20 opacity-0 group-hover/btn:opacity-100 transition-opacity" />
+
+                        <ChevronRight
+                          className="
+                            h-3.5 w-3.5
+                            transition-transform
+                            group-hover/btn:translate-x-1
+                          "
+                        />
+
                       </Link>
+
                     </div>
+
                   </div>
+                </article>
+
+              );
+            })}
+
+          </div>
+
+          {/* =============================================
+              VALUE STRIP
+          ============================================== */}
+          <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-[22px] border border-white/[0.07] bg-[#080d18] sm:grid-cols-4">
+
+            {[
+              {
+                icon: GraduationCap,
+                title: "Expert Faculty",
+                text: "অভিজ্ঞ শিক্ষকদের গাইডলাইন",
+              },
+              {
+                icon: BookOpen,
+                title: "Premium Content",
+                text: "মানসম্মত নোট ও ক্লাস",
+              },
+              {
+                icon: Layers,
+                title: "Regular Tests",
+                text: "নিয়মিত মডেল টেস্ট",
+              },
+              {
+                icon: Sparkles,
+                title: "Focused Learning",
+                text: "লক্ষ্যভিত্তিক প্রস্তুতি",
+              },
+            ].map((item, index) => {
+
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.title}
+                  className={`
+                    flex items-center gap-3 p-4 sm:p-5
+                    ${index < 2 ? "border-b border-white/[0.06] sm:border-b-0" : ""}
+                    ${index % 2 === 0 ? "border-r border-white/[0.06]" : ""}
+                    ${index === 1 ? "sm:border-r sm:border-white/[0.06]" : ""}
+                    ${index === 2 ? "sm:border-r sm:border-white/[0.06]" : ""}
+                  `}
+                >
+
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/10 bg-emerald-400/[0.05]">
+                    <Icon className="h-4 w-4 text-emerald-400/80" />
+                  </div>
+
+                  <div className="min-w-0">
+
+                    <p className="text-[10px] font-black text-white/75 sm:text-[11px]">
+                      {item.title}
+                    </p>
+
+                    <p className="mt-0.5 line-clamp-1 text-[9px] text-white/30">
+                      {item.text}
+                    </p>
+
+                  </div>
+
                 </div>
               );
             })}
+
           </div>
-        )}
-      </div>
+        </>
+      )}
+
     </div>
+
+  </section>
+
+</main>
   );
 }
