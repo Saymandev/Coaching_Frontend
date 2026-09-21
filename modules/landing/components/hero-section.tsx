@@ -223,12 +223,6 @@ export function HeroSection({ data, statsData }: { data: HeroData; statsData?: S
         {/* ---- SLIDES 1+: University Stats ---- */}
         {!isBrandingSlide && activeUniSlide && (
           <div className="text-center animate-fadeSlideUp">
-            {/* Section Badge */}
-            <div className="mb-6 sm:mb-8">
-              <span className="inline-block text-[10px] sm:text-xs font-bold text-emerald-400 uppercase tracking-[0.25em] sm:tracking-[0.3em]">
-                Admission Scoreboard
-              </span>
-            </div>
 
             {/* University Name */}
             <div className="mb-4 sm:mb-6 min-h-[2.5rem] sm:min-h-[3rem]">
