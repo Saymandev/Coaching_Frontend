@@ -7,15 +7,13 @@ import { Loader2, ArrowLeft, Clock, Users, BookOpen, ChevronRight } from 'lucide
 
 interface Course {
   _id: string;
-  name: string;
+  title: string;
   description: string;
-  subject: string;
+  category: string;
   duration: string;
-  maxStudents: number;
-  fee: number;
+  price: number;
   status: string;
   thumbnail?: string;
-  createdAt: string;
 }
 
 // Subject-based color & icon mapping
@@ -43,7 +41,7 @@ export default function PublicCoursesPage() {
       try {
         const response = await api.get('/course?limit=50');
         const data = response.data?.data || response.data || [];
-        setCourses(Array.isArray(data) ? data.filter((c: Course) => c.status === 'active') : []);
+        setCourses(Array.isArray(data) ? data.filter((c: Course) => c.status === 'published') : []);
       } catch (error) {
         console.error('Failed to fetch courses', error);
       } finally {
@@ -117,7 +115,7 @@ export default function PublicCoursesPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {courses.map((course, index) => {
-              const style = getSubjectStyle(course.subject);
+              const style = getSubjectStyle(course.category);
               return (
                 <div
                   key={course._id}
@@ -131,14 +129,14 @@ export default function PublicCoursesPage() {
                     {/* Subject badge + icon */}
                     <div className="flex items-start justify-between">
                       <div className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${style.bg} text-white/70`}>
-                        {course.subject || 'General'}
+                        {course.category || 'General'}
                       </div>
                       <span className="text-2xl">{style.icon}</span>
                     </div>
 
                     {/* Title */}
                     <h3 className="text-lg sm:text-xl font-black text-white/90 leading-tight group-hover:text-white transition-colors line-clamp-2">
-                      {course.name}
+                      {course.title}
                     </h3>
 
                     {/* Description */}
@@ -154,18 +152,12 @@ export default function PublicCoursesPage() {
                           <span className="text-[10px] sm:text-xs font-bold">{course.duration}</span>
                         </div>
                       )}
-                      {course.maxStudents && (
-                        <div className="flex items-center gap-1.5 text-white/30">
-                          <Users className="w-3.5 h-3.5" />
-                          <span className="text-[10px] sm:text-xs font-bold">{course.maxStudents} আসন</span>
-                        </div>
-                      )}
                     </div>
 
                     {/* Price + CTA */}
                     <div className="flex items-center justify-between pt-3 border-t border-white/5">
                       <div>
-                        <span className="text-xl sm:text-2xl font-black text-white">৳{course.fee?.toLocaleString()}</span>
+                        <span className="text-xl sm:text-2xl font-black text-white">৳{course.price?.toLocaleString()}</span>
                         <span className="text-[10px] text-white/30 ml-1">/কোর্স</span>
                       </div>
                       <Link
