@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Sparkles, BookOpen, GraduationCap, ChevronRight, Facebook, Linkedin, Twitter } from 'lucide-react';
+import { ArrowLeft, Sparkles, BookOpen, GraduationCap, ChevronRight, Link as LinkIcon, User, Star } from 'lucide-react';
 
 export default function TeachersPage() {
   return (
@@ -160,7 +160,7 @@ export default function TeachersPage() {
 
                     {/* Social Links */}
                     <div className="flex justify-center gap-4">
-                      {[Facebook, Twitter, Linkedin].map((Icon, i) => (
+                      {[LinkIcon, User, Star].map((Icon, i) => (
                         <a key={i} href="#" className="w-10 h-10 rounded-full bg-white/[0.02] border border-white/[0.05] flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300 transform hover:-translate-y-1">
                           <Icon className="w-4 h-4" />
                         </a>

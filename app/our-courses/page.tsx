@@ -125,8 +125,6 @@ export default function PublicCoursesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-8 lg:gap-12 mt-16">
             {courses.map((course, index) => {
               const style = getSubjectStyle(course.category);
-              const hasOutline = course.modules && course.modules.length > 0;
-              const lessonCount = course.modules?.reduce((acc, mod) => acc + (mod.lessons?.length || 0), 0) || 0;
 
               return (
                 <div
@@ -176,12 +174,6 @@ export default function PublicCoursesPage() {
                             <span className="text-[11px] font-bold text-white/80 tracking-wide">{course.duration}</span>
                           </div>
                         )}
-                        {hasOutline && (
-                          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.02] border border-white/[0.05] shadow-inner backdrop-blur-sm">
-                            <Layers className="w-3.5 h-3.5 text-white/50" />
-                            <span className="text-[11px] font-bold text-white/80 tracking-wide">{course.modules?.length} Modules</span>
-                          </div>
-                        )}
                       </div>
                     </div>
 
@@ -191,32 +183,27 @@ export default function PublicCoursesPage() {
                     </p>
 
                     {/* Outline / Syllabus Section */}
-                    {hasOutline && (
-                      <div className="mb-8 pt-6 border-t border-white/5">
-                        <div className="flex items-center gap-2 mb-4 justify-center">
-                          <BookOpen className="w-4 h-4 text-emerald-400" />
-                          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">Course Outline</span>
-                        </div>
-                        <ul className="space-y-3">
-                          {course.modules!.slice(0, 3).map((mod, idx) => (
-                            <li key={idx} className="flex items-start gap-3">
-                              <div className={`mt-1 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${style.gradient}`} />
-                              <div className="flex-1">
-                                <p className="text-xs font-bold text-white/80 leading-tight">{mod.title}</p>
-                                {mod.lessons && mod.lessons.length > 0 && (
-                                  <p className="text-[10px] text-white/40 mt-0.5">{mod.lessons.length} Lessons</p>
-                                )}
-                              </div>
-                            </li>
-                          ))}
-                          {course.modules!.length > 3 && (
-                            <li className="text-center pt-2">
-                              <span className="text-[10px] font-bold text-white/30 uppercase tracking-widest">+ {course.modules!.length - 3} More Modules</span>
-                            </li>
-                          )}
-                        </ul>
+                    {/* Course Features Section */}
+                    <div className="mb-8 pt-6 border-t border-white/5">
+                      <div className="flex items-center gap-2 mb-4 justify-center">
+                        <Sparkles className="w-4 h-4 text-emerald-400" />
+                        <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">Course Features</span>
                       </div>
-                    )}
+                      <ul className="space-y-3">
+                        {[
+                          "Interactive Live Classes",
+                          "Premium Lecture Notes & PDFs",
+                          "Weekly Model Tests & Quizzes"
+                        ].map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-3">
+                            <div className={`mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${style.gradient}`} />
+                            <div className="flex-1">
+                              <p className="text-xs font-bold text-white/80 leading-tight">{feature}</p>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
                     {/* Bottom Action Row (Price Hidden) */}
                     <div className="pt-6 border-t border-white/5 mt-auto flex justify-center">
@@ -240,19 +227,3 @@ export default function PublicCoursesPage() {
       </div>
     </div>
   );
-}               ভর্তি হন
-                        </span>
-                        <ChevronRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-1 transition-transform" />
-                        <div className="absolute inset-0 bg-white/20 opacity-0 group-hover/btn:opacity-100 transition-opacity" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
