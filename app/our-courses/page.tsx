@@ -13,6 +13,7 @@ interface Course {
   duration: string;
   status: string;
   thumbnail?: string;
+  features?: string[];
   modules?: { title: string; lessons: any[] }[];
 }
 
@@ -190,11 +191,14 @@ export default function PublicCoursesPage() {
                         <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">Course Features</span>
                       </div>
                       <ul className="space-y-3">
-                        {[
-                          "Interactive Live Classes",
-                          "Premium Lecture Notes & PDFs",
-                          "Weekly Model Tests & Quizzes"
-                        ].map((feature, idx) => (
+                        {(course.features && course.features.length > 0
+                          ? course.features
+                          : [
+                              "Interactive Live Classes",
+                              "Premium Lecture Notes & PDFs",
+                              "Weekly Model Tests & Quizzes"
+                            ]
+                        ).map((feature, idx) => (
                           <li key={idx} className="flex items-start gap-3">
                             <div className={`mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${style.gradient}`} />
                             <div className="flex-1">
@@ -227,3 +231,4 @@ export default function PublicCoursesPage() {
       </div>
     </div>
   );
+}
