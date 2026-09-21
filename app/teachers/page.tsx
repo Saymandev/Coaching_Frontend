@@ -1,9 +1,64 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Sparkles, BookOpen, GraduationCap, ChevronRight, Link as LinkIcon, User, Star } from 'lucide-react';
+import api from '@/lib/api-client';
+import { Loader2, ArrowLeft, Sparkles, BookOpen, GraduationCap, ChevronRight, Link as LinkIcon, User, Star } from 'lucide-react';
+
+interface Teacher {
+  _id: string;
+  user?: {
+    fullName: string;
+    avatarUrl?: string;
+  };
+  bio: string;
+  specialization: string[];
+  educationalBackground: string;
+  experienceYears: number;
+}
+
+const teacherStyles = [
+  {
+    accent: "emerald",
+    gradient: "from-emerald-300 via-emerald-500 to-teal-500",
+    softBg: "bg-emerald-400/[0.06]",
+    borderHover: "hover:border-emerald-400/20",
+    glow: "hover:shadow-emerald-500/[0.08]",
+  },
+  {
+    accent: "blue",
+    gradient: "from-sky-300 via-blue-500 to-indigo-500",
+    softBg: "bg-blue-400/[0.06]",
+    borderHover: "hover:border-blue-400/20",
+    glow: "hover:shadow-blue-500/[0.08]",
+  },
+  {
+    accent: "indigo",
+    gradient: "from-indigo-300 via-indigo-500 to-violet-500",
+    softBg: "bg-indigo-400/[0.06]",
+    borderHover: "hover:border-indigo-400/20",
+    glow: "hover:shadow-indigo-500/[0.08]",
+  }
+];
 
 export default function TeachersPage() {
+  const [teachers, setTeachers] = useState<Teacher[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchTeachers() {
+      try {
+        const response = await api.get('/teacher?limit=50');
+        const data = response.data?.data || response.data || [];
+        setTeachers(Array.isArray(data) ? data : []);
+      } catch (error) {
+        console.error('Failed to fetch teachers', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchTeachers();
+  }, []);
   return (
     <div className="min-h-screen bg-[#030712] text-white selection:bg-emerald-500/30 font-sans overflow-hidden">
       {/* Dynamic Deep Cinematic Background */}
@@ -99,68 +154,41 @@ export default function TeachersPage() {
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
 
-        {[
-          {
-            name: "Engr. Zahid Ahmmed",
-            designation: "Director & Lead Instructor",
-            bio: "Founding director with a passion for simplifying complex engineering concepts and preparing students for top universities.",
-            specialization: ["Physics", "Higher Math"],
-            educationalBackground: "B.Sc. in Engineering, BUET",
-            experienceYears: 10,
+        {loading ? (
+          <div className="col-span-full flex min-h-[400px] items-center justify-center">
+            <div className="flex flex-col items-center gap-4">
+              <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
+                <Loader2 className="h-7 w-7 animate-spin text-emerald-400" />
+              </div>
+              <span className="text-xs font-medium text-white/35">শিক্ষক লোড হচ্ছে...</span>
+            </div>
+          </div>
+        ) : teachers.length === 0 ? (
+          <div className="col-span-full mx-auto flex min-h-[400px] max-w-lg items-center justify-center">
+            <div className="w-full rounded-[26px] border border-white/[0.07] bg-[#080d18] p-8 text-center shadow-2xl sm:p-12">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.025]">
+                <User className="h-7 w-7 text-white/30" />
+              </div>
+              <h3 className="text-xl font-black text-white/80">কোনো শিক্ষক পাওয়া যায়নি</h3>
+              <p className="mt-2 text-sm leading-6 text-white/35">শীঘ্রই নতুন শিক্ষক যোগ করা হবে।</p>
+            </div>
+          </div>
+        ) : (
+          teachers.map((rawTeacher, index) => {
+            const style = teacherStyles[index % teacherStyles.length];
+            const name = rawTeacher.user?.fullName || "Unknown Instructor";
+            
+            const teacher = {
+              ...rawTeacher,
+              name,
+              avatar: rawTeacher.user?.avatarUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=10b981&color=fff&size=512`,
+              designation: "Lead Instructor",
+              ...style
+            };
 
-            // Replace with your real instructor image when available
-            avatar:
-              "https://ui-avatars.com/api/?name=Zahid+Ahmmed&background=10b981&color=fff&size=512",
-
-            accent: "emerald",
-            gradient:
-              "from-emerald-300 via-emerald-500 to-teal-500",
-            softBg: "bg-emerald-400/[0.06]",
-            borderHover: "hover:border-emerald-400/20",
-            glow: "hover:shadow-emerald-500/[0.08]",
-          },
-
-          {
-            name: "Dr. Sayman Rabbi",
-            designation: "Senior Biology Instructor",
-            bio: "Specialist in medical admission preparation with a proven track record of helping students crack competitive medical entrance exams.",
-            specialization: ["Biology", "Botany", "Zoology"],
-            educationalBackground: "MBBS, Dhaka Medical College",
-            experienceYears: 7,
-
-            avatar:
-              "https://ui-avatars.com/api/?name=Sayman+Rabbi&background=0284c7&color=fff&size=512",
-
-            accent: "blue",
-            gradient:
-              "from-sky-300 via-blue-500 to-indigo-500",
-            softBg: "bg-blue-400/[0.06]",
-            borderHover: "hover:border-blue-400/20",
-            glow: "hover:shadow-blue-500/[0.08]",
-          },
-
-          {
-            name: "Prof. Anisul Islam",
-            designation: "Chemistry Faculty",
-            bio: "Known for making organic chemistry intuitive and easier to remember through practical, real-world examples.",
-            specialization: ["Organic", "Physical"],
-            educationalBackground: "M.Sc. in Chemistry, DU",
-            experienceYears: 12,
-
-            avatar:
-              "https://ui-avatars.com/api/?name=Anisul+Islam&background=6366f1&color=fff&size=512",
-
-            accent: "indigo",
-            gradient:
-              "from-indigo-300 via-indigo-500 to-violet-500",
-            softBg: "bg-indigo-400/[0.06]",
-            borderHover: "hover:border-indigo-400/20",
-            glow: "hover:shadow-indigo-500/[0.08]",
-          },
-        ].map((teacher, index) => (
-
-          <article
-            key={teacher.name}
+            return (
+              <article
+                key={teacher._id || index}
             className={`
               group relative overflow-hidden
               rounded-[26px]
@@ -417,8 +445,10 @@ export default function TeachersPage() {
               </div>
 
             </div>
-          </article>
-        ))}
+              </article>
+            );
+          })
+        )}
 
       </div>
     </div>
