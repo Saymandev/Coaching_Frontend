@@ -49,7 +49,7 @@ export default function TeachersPage() {
       </nav>
 
       {/* Hero Header */}
-      <div className="relative z-10 pt-24 pb-20 sm:pt-32 sm:pb-32 text-center px-4">
+      <div className="relative z-10 pt-24 pb-8 sm:pt-32 sm:pb-12 text-center px-4">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-md shadow-2xl animate-fade-in-up">
           <Sparkles className="w-4 h-4 text-emerald-400" />
           <span className="text-xs font-bold uppercase tracking-widest text-white/80">World-Class Instructors</span>
@@ -64,7 +64,7 @@ export default function TeachersPage() {
 
       {/* Ultra Premium Teachers Grid */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-8 lg:gap-12 mt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-8 lg:gap-12 mt-8 sm:mt-12">
           {[
             {
               name: 'Engr. Zahid Ahmmed',

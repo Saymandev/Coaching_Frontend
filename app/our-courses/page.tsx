@@ -97,7 +97,7 @@ export default function PublicCoursesPage() {
       </nav>
 
       {/* Hero Header */}
-      <div className="relative z-10 pt-24 pb-20 sm:pt-32 sm:pb-32 text-center px-4">
+      <div className="relative z-10 pt-24 pb-8 sm:pt-32 sm:pb-12 text-center px-4">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-md shadow-2xl animate-fade-in-up">
           <Sparkles className="w-4 h-4 text-emerald-400" />
           <span className="text-xs font-bold uppercase tracking-widest text-white/80">Exclusive Programs</span>
@@ -123,22 +123,21 @@ export default function PublicCoursesPage() {
             <p className="text-sm text-white/30">শীঘ্রই নতুন কোর্স যোগ করা হবে</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-8 lg:gap-12 mt-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-8 lg:gap-12 mt-8 sm:mt-12">
             {courses.map((course, index) => {
               const style = getSubjectStyle(course.category);
 
               return (
                 <div
                   key={course._id}
-                  className="group relative rounded-[2.5rem] bg-[#080c16] border border-white/[0.08] hover:border-white/20 transition-all duration-700 flex flex-col mt-16 sm:mt-20"
+                  className="group relative rounded-[2.5rem] bg-[#080c16] border border-white/[0.08] hover:border-white/20 transition-all duration-700 flex flex-col"
                   style={{ animationDelay: `${index * 150}ms` }}
                 >
                   {/* Dynamic Glow Behind Card */}
                   <div className={`absolute -inset-1 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 blur-2xl rounded-[3rem] bg-${style.glow}-500/20 -z-10`} />
 
-                  {/* Pop-out Thumbnail Section */}
-                  <div className="flex justify-center -mt-16 sm:-mt-20 mb-6 px-8 z-10">
-                    <div className="relative w-full aspect-video rounded-2xl overflow-hidden border-[4px] border-[#080c16] bg-[#080c16] shadow-2xl transform group-hover:-translate-y-4 group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-700">
+                  {/* Thumbnail Section */}
+                  <div className="relative w-full aspect-video rounded-t-[2.5rem] overflow-hidden mb-6 z-10">
                       {/* Inner Glow */}
                       <div className={`absolute inset-0 bg-gradient-to-tr ${style.gradient} opacity-20 group-hover:opacity-40 transition-opacity duration-500 z-10 mix-blend-overlay`} />
                       
@@ -158,7 +157,6 @@ export default function PublicCoursesPage() {
                       <div className={`absolute top-3 right-3 z-20 bg-gradient-to-r ${style.gradient} px-3 py-1 rounded-xl shadow-xl flex items-center gap-1.5`}>
                         <span className="text-white text-[10px] font-black uppercase tracking-widest">{course.category || 'General'}</span>
                       </div>
-                    </div>
                   </div>
 
                   <div className="relative z-10 p-8 sm:p-10 pt-0 flex flex-col flex-1">
