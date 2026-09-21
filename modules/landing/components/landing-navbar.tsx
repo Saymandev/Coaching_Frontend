@@ -41,7 +41,7 @@ export function LandingNavbar() {
           {/* Center Nav Links (hidden on mobile) */}
           <div className="hidden md:flex items-center gap-2">
             <Link
-              href="/courses"
+              href="/our-courses"
               className="group relative px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-white/60 hover:text-white transition-all duration-300 overflow-hidden"
             >
               <span className="relative z-10 flex items-center gap-1.5">
@@ -105,7 +105,7 @@ export function LandingNavbar() {
       >
         <div className="bg-[#030712]/95 backdrop-blur-2xl border-t border-white/5 px-4 py-4 space-y-2">
           <Link
-            href="/courses"
+            href="/our-courses"
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-emerald-500/20 hover:bg-white/[0.06] transition-all duration-300"
           >
