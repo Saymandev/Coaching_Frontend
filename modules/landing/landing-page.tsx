@@ -52,7 +52,7 @@ export function LandingPage() {
       <LandingNavbar />
       
       <main>
-        {data.hero && <HeroSection data={data.hero} />}
+        {data.hero && <HeroSection data={data.hero} statsData={data.stats} />}
         {data.stats && <StatsSection data={data.stats} />}
         {data.comparison && <ComparisonSection data={data.comparison} />}
         {data.features && <FeaturesSection data={data.features} />}
