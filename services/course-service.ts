@@ -14,12 +14,19 @@ export const CourseService = {
   },
 
   create: async (courseData: CourseFormData) => {
-    const { data } = await api.post<Course>('/course', courseData);
+    const payload = { ...courseData, features: courseData.features ? courseData.features.split(',').map(f => f.trim()).filter(Boolean) : [] };
+    const { data } = await api.post<Course>('/course', payload);
     return data;
   },
 
   update: async (id: string, courseData: Partial<CourseFormData>) => {
-    const { data } = await api.patch<Course>(`/course/${id}`, courseData);
+    const payload: any = { ...courseData };
+    if (typeof payload.features === 'string') {
+      payload.features = payload.features.split(',').map((f: string) => f.trim()).filter(Boolean);
+    } else if (payload.features === '') {
+      payload.features = [];
+    }
+    const { data } = await api.patch<Course>(`/course/${id}`, payload);
     return data;
   },
 

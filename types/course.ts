@@ -7,6 +7,7 @@ export const courseSchema = z.object({
   thumbnail: z.string().optional(),
   duration: z.string().optional(),
   category: z.string().optional(),
+  features: z.string().optional(),
   status: z.union([z.literal('draft'), z.literal('published'), z.literal('archived')]),
 });
 
@@ -49,6 +50,7 @@ export interface Course {
   thumbnail?: string;
   duration?: string;
   category?: string;
+  features?: string[];
   status: 'draft' | 'published' | 'archived';
   modules: Module[];
   isDeleted: boolean;

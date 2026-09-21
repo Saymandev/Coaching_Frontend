@@ -42,6 +42,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
       description: '',
       price: 0,
       thumbnail: '',
+      features: '',
       status: 'draft',
     },
   });
@@ -53,6 +54,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
         description: initialData.description || '',
         price: initialData.price,
         thumbnail: initialData.thumbnail || '',
+        features: initialData.features ? initialData.features.join(', ') : '',
         status: initialData.status,
       });
     } else {
@@ -61,6 +63,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
         description: '',
         price: 0,
         thumbnail: '',
+        features: '',
         status: 'draft',
       });
     }
@@ -171,6 +174,20 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                     </FormItem>
                   )}
                 />
+
+              <FormField
+                control={form.control}
+                name="features"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Features (Comma Separated)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="E.g., Live Classes, PDF Notes..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
+                    </FormControl>
+                    <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                  </FormItem>
+                )}
+              />
 
               <FormField
                 control={form.control}
