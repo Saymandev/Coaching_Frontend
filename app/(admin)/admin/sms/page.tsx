@@ -103,28 +103,28 @@ export default function SmsOutboxPage() {
   const [isFetchingStudents, setIsFetchingStudents] = useState(false);
   const [isRecipientsModalOpen, setIsRecipientsModalOpen] = useState(false);
 
-  // Fetch SMS credentials on load
-  useEffect(() => {
-    const fetchCredentials = async () => {
-      try {
-        const { data } = await api.get('/settings');
-        const userSetting = data.find((s: any) => s.key === 'SMSGATE_USERNAME');
-        const passSetting = data.find((s: any) => s.key === 'SMSGATE_PASSWORD');
-        const deviceSetting = data.find((s: any) => s.key === 'SMSGATE_DEVICE_ID');
-        const apiKeySetting = data.find((s: any) => s.key === 'BULKSMSBD_API_KEY');
-        const senderIdSetting = data.find((s: any) => s.key === 'BULKSMSBD_SENDER_ID');
+  // Fetch SMS credentials
+  const { data: settingsResponse } = useQuery({
+    queryKey: ['sms-settings'],
+    queryFn: () => api.get('/settings')
+  });
 
-        if (userSetting?.value) setSmsGateUsername(userSetting.value);
-        if (passSetting?.value) setSmsGatePassword(passSetting.value);
-        if (deviceSetting?.value) setSmsGateDeviceId(deviceSetting.value);
-        if (apiKeySetting?.value) setBulkSmsBdApiKey(apiKeySetting.value);
-        if (senderIdSetting?.value) setBulkSmsBdSenderId(senderIdSetting.value);
-      } catch (err) {
-        console.error('Failed to load settings:', err);
-      }
-    };
-    fetchCredentials();
-  }, []);
+  useEffect(() => {
+    if (settingsResponse?.data) {
+      const data = settingsResponse.data;
+      const userSetting = data.find((s: any) => s.key === 'SMSGATE_USERNAME');
+      const passSetting = data.find((s: any) => s.key === 'SMSGATE_PASSWORD');
+      const deviceSetting = data.find((s: any) => s.key === 'SMSGATE_DEVICE_ID');
+      const apiKeySetting = data.find((s: any) => s.key === 'BULKSMSBD_API_KEY');
+      const senderIdSetting = data.find((s: any) => s.key === 'BULKSMSBD_SENDER_ID');
+
+      if (userSetting?.value) setSmsGateUsername(userSetting.value);
+      if (passSetting?.value) setSmsGatePassword(passSetting.value);
+      if (deviceSetting?.value) setSmsGateDeviceId(deviceSetting.value);
+      if (apiKeySetting?.value) setBulkSmsBdApiKey(apiKeySetting.value);
+      if (senderIdSetting?.value) setBulkSmsBdSenderId(senderIdSetting.value);
+    }
+  }, [settingsResponse]);
 
   const handleSaveCredentials = async () => {
     setIsSavingCredentials(true);

@@ -21,6 +21,8 @@ const notoBengali = Noto_Sans_Bengali({
   display: "swap",
 });
 
+import QueryProvider from "@/components/providers/query-provider";
+
 export const metadata: Metadata = {
   title: "ZAHID ADMISSION CARE",
   description: "Next-Generation Learning Platform & Institutional Management",
@@ -38,10 +40,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${notoBengali.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {children}
-          <Toaster />
-        </ThemeProvider>
+        <QueryProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+            {children}
+            <Toaster />
+          </ThemeProvider>
+        </QueryProvider>
       </body>
     </html>
   );

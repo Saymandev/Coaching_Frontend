@@ -34,36 +34,30 @@ import api from '@/lib/api-client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+
 export default function StudentProfilePage() {
-  const [profile, setProfile] = useState<any>(null);
-  const [auditLogs, setAuditLogs] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
-  useEffect(() => {
-    const fetchProfileData = async () => {
-      try {
-        const [profileRes, logsRes] = await Promise.all([
-          api.get('/student/profile/me'),
-          api.get('/audit-logs/my?limit=20')
-        ]);
-        setProfile(profileRes.data);
-        setAuditLogs(logsRes.data.items);
-      } catch (error) {
-        toast({
-          title: 'Transmission Error',
-          description: 'Failed to sync with the Nexus identity grid.',
-          variant: 'destructive',
-        });
-      } finally {
-        setLoading(false);
-      }
-    };
+  const { data, isLoading: loading, refetch } = useQuery({
+    queryKey: ['student-profile'],
+    queryFn: async () => {
+      const [profileRes, logsRes] = await Promise.all([
+        api.get('/student/profile/me'),
+        api.get('/audit-logs/my?limit=20')
+      ]);
+      return {
+        profile: profileRes.data,
+        auditLogs: logsRes.data.items
+      };
+    }
+  });
 
-    fetchProfileData();
-  }, [toast]);
+  const profile = data?.profile;
+  const auditLogs = data?.auditLogs || [];
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -93,13 +87,19 @@ export default function StudentProfilePage() {
       await api.patch('/student/profile/me', { avatarUrl: uploadData.url });
 
       // 3. Update Local State
-      setProfile((prev: any) => ({
-        ...prev,
-        user: {
-          ...prev.user,
-          avatarUrl: uploadData.url
-        }
-      }));
+      queryClient.setQueryData(['student-profile'], (oldData: any) => {
+        if (!oldData) return oldData;
+        return {
+          ...oldData,
+          profile: {
+            ...oldData.profile,
+            user: {
+              ...oldData.profile.user,
+              avatarUrl: uploadData.url
+            }
+          }
+        };
+      });
 
       toast({
         title: "Avatar Updated",
