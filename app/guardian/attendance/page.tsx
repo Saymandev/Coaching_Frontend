@@ -63,10 +63,10 @@ export default function AttendanceRegistryPage() {
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-amber-500">
            <CalendarCheck className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Attendance Registry</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Attendance Records</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-          Attendance <span className="text-amber-500 not-italic">Registry</span>
+          Attendance <span className="text-amber-500 not-italic">Overview</span>
         </h1>
       </div>
 
@@ -81,8 +81,8 @@ export default function AttendanceRegistryPage() {
               <div className="relative z-10 space-y-8">
                  <div className="flex items-center justify-between">
                     <div className="flex flex-col">
-                       <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Residency Logs</span>
-                       <h3 className="text-2xl font-black uppercase italic tracking-tighter">Live Session Feed</h3>
+                       <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Attendance Log</span>
+                       <h3 className="text-2xl font-black uppercase italic tracking-tighter">Live Classes</h3>
                     </div>
                     <Badge className="bg-muted/50 text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-border text-muted-foreground">
                        {liveClasses.length} Sessions
@@ -177,7 +177,7 @@ export default function AttendanceRegistryPage() {
               </div>
            </Card>
 
-           {/* Attendance Fidelity HUD */}
+           {/* Attendance Summary */}
            <div className="space-y-8">
               <Card className="bg-card border-border/50 rounded-[2.5rem] p-8 relative group overflow-hidden">
                  <div className="relative z-10 space-y-6">
@@ -186,14 +186,14 @@ export default function AttendanceRegistryPage() {
                           <CalendarCheck className="h-5 w-5 text-amber-500" />
                        </div>
                        <div className="flex flex-col">
-                          <span className="text-[10px] font-black uppercase tracking-widest text-amber-500">Fidelity Score</span>
-                          <h4 className="text-sm font-black uppercase italic tracking-tighter">Residency Status</h4>
+                          <span className="text-[10px] font-black uppercase tracking-widest text-amber-500">Attendance Rate</span>
+                          <h4 className="text-sm font-black uppercase italic tracking-tighter">Attendance Status</h4>
                        </div>
                     </div>
                     
                     <div className="p-6 rounded-3xl bg-muted/50 border border-border/50">
                        <div className="flex items-center justify-between mb-4">
-                          <span className="text-[10px] font-black uppercase tracking-widest opacity-40 text-muted-foreground">Overall Fidelity</span>
+                          <span className="text-[10px] font-black uppercase tracking-widest opacity-40 text-muted-foreground">Overall Rate</span>
                           <span className="text-2xl font-black italic tracking-tighter text-amber-500">{summary.metrics.attendance.liveTheater.fidelityScore}%</span>
                        </div>
                        <div className="w-full h-1.5 bg-muted/50 rounded-full overflow-hidden">
@@ -206,7 +206,7 @@ export default function AttendanceRegistryPage() {
 
                     <div className="space-y-3">
                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-3">
-                          <span className="text-muted-foreground/40 text-[9px]">Total Residency</span>
+                          <span className="text-muted-foreground/40 text-[9px]">Total Minutes</span>
                           <span>{summary.metrics.attendance.liveTheater.residency} Min</span>
                        </div>
                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-3">

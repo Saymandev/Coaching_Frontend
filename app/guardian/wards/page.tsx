@@ -29,8 +29,8 @@ export default function WardSelectionPage() {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center space-y-6">
         <Users className="h-16 w-16 text-amber-500/20" />
-        <h2 className="text-2xl font-black uppercase italic tracking-tighter">No Linked STUDENT</h2>
-        <p className="text-muted-foreground text-sm max-w-md">No student nodes have been Professionally anchored to your identity.</p>
+        <h2 className="text-2xl font-black uppercase italic tracking-tighter">No Linked Students</h2>
+        <p className="text-muted-foreground text-sm max-w-md">No students are currently linked to your account.</p>
       </div>
     );
   }
@@ -40,10 +40,10 @@ export default function WardSelectionPage() {
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-amber-500">
            <Users className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Ward Management</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Student Management</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-          Ward <span className="text-amber-500 not-italic">Matrix</span>
+          My <span className="text-amber-500 not-italic">Students</span>
         </h1>
       </div>
 
@@ -59,7 +59,7 @@ export default function WardSelectionPage() {
                       <AvatarFallback className="bg-muted/50 text-xl font-black uppercase tracking-tighter">{(ward.user as any).fullName?.[0]}</AvatarFallback>
                    </Avatar>
                    <div className="flex flex-col">
-                      <Badge className="bg-amber-500/10 text-amber-500 text-[8px] font-black uppercase tracking-widest border-none w-fit mb-2">Institutional Ward</Badge>
+                      <Badge className="bg-amber-500/10 text-amber-500 text-[8px] font-black uppercase tracking-widest border-none w-fit mb-2">Enrolled Student</Badge>
                       <h3 className="text-xl font-black uppercase italic tracking-tighter">{(ward.user as any).fullName}</h3>
                       <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-[0.2em]">{ward.studentId}</span>
                    </div>
@@ -71,8 +71,8 @@ export default function WardSelectionPage() {
                          <GraduationCap className="h-4 w-4 text-muted-foreground/40" />
                       </div>
                       <div className="flex flex-col">
-                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Institution</span>
-                         <span className="text-[11px] font-bold uppercase tracking-tight">{ward.institution || 'Institutional Node'}</span>
+                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">School/College</span>
+                         <span className="text-[11px] font-bold uppercase tracking-tight">{ward.institution || 'Not Specified'}</span>
                       </div>
                    </div>
 
@@ -91,7 +91,7 @@ export default function WardSelectionPage() {
                          <Mail className="h-4 w-4 text-muted-foreground/40" />
                       </div>
                       <div className="flex flex-col">
-                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Network Identity</span>
+                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Email</span>
                          <span className="text-[11px] font-bold tracking-tight">{(ward.user as any).email}</span>
                       </div>
                    </div>
@@ -100,10 +100,10 @@ export default function WardSelectionPage() {
                 <div className="flex items-center justify-between">
                    <div className="flex items-center gap-2">
                       <div className="h-2 w-2 rounded-full bg-brand-500 animate-pulse" />
-                      <span className="text-[9px] font-black uppercase tracking-widest text-brand-500/60">Node Active</span>
+                      <span className="text-[9px] font-black uppercase tracking-widest text-brand-500/60">Status: Active</span>
                    </div>
                    <button className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-amber-500 hover:gap-3 transition-all">
-                      Access Terminal <ArrowRight className="h-3 w-3" />
+                      View Details <ArrowRight className="h-3 w-3" />
                    </button>
                 </div>
              </div>
@@ -117,13 +117,13 @@ export default function WardSelectionPage() {
                <ShieldCheck className="h-6 w-6 text-amber-500" />
             </div>
             <div className="flex flex-col">
-               <h4 className="text-sm font-black uppercase italic tracking-tighter">Identity Protection Active</h4>
-               <p className="text-[10px] font-medium text-muted-foreground leading-relaxed">Your guardian identity PROFESSIONALLY ANCHORES these student nodes. Any identity changes must be verified by the registrar.</p>
+               <h4 className="text-sm font-black uppercase italic tracking-tighter">Security Information</h4>
+               <p className="text-[10px] font-medium text-muted-foreground leading-relaxed">These students are securely linked to your guardian account. For any changes, please contact administration.</p>
             </div>
          </div>
          <div className="flex items-center gap-2">
             <Zap className="h-4 w-4 text-amber-500 animate-pulse" />
-            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-amber-500/60">Institutional Security Protocol</span>
+            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-amber-500/60">Secure Connection</span>
          </div>
       </div>
     </div>

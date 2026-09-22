@@ -59,15 +59,15 @@ export default function GuardianDashboardPage() {
           <ShieldCheck className="h-10 w-10 text-amber-500" />
         </div>
         <div className="space-y-2">
-           <h2 className="text-2xl font-black uppercase italic tracking-tighter">No Linked Wards Detected</h2>
-           <p className="text-muted-foreground text-sm max-w-md">Your guardian identity is active, but no student nodes have been professionals synchronized with your profile. Please contact the institutional registrar.</p>
+           <h2 className="text-2xl font-black uppercase italic tracking-tighter">No Linked Students Detected</h2>
+           <p className="text-muted-foreground text-sm max-w-md">Your account is active, but no students are currently linked to your profile. Please contact the administration.</p>
         </div>
         <Button 
           onClick={() => {
             refetchWards();
             toast({
-              title: "Nexus Synchronization Initiated",
-              description: "System is scanning the institutional LIST for your ward nodes. Please wait for real-time anchoring.",
+              title: "Synchronization Initiated",
+              description: "System is scanning for your linked students. Please wait.",
               className: "bg-amber-500 text-black font-black uppercase tracking-widest border-none"
             });
           }}
@@ -86,10 +86,10 @@ export default function GuardianDashboardPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-amber-500">
              <Target className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Ward Oversight</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Guardian Dashboard</span>
           </div>
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Nexus <span className="text-amber-500 not-italic">Oversight</span>
+            Dashboard <span className="text-amber-500 not-italic">Overview</span>
           </h1>
         </div>
 
@@ -126,10 +126,10 @@ export default function GuardianDashboardPage() {
          </div>
       ) : summary && (
         <>
-          {/* Performance Diagnostic HUD */}
+          {/* Performance Summary */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             <DiagnosticCard 
-              title="Academic Mastery" 
+              title="Academic Performance" 
               value={summary.metrics.performance.status}
               label={summary.metrics.performance.label}
               icon={BarChart3}
@@ -138,7 +138,7 @@ export default function GuardianDashboardPage() {
               color="amber"
             />
             <DiagnosticCard 
-              title="Attendance Fidelity" 
+              title="Attendance Rate" 
               value={`${summary.metrics.attendance.liveTheater.fidelityScore}%`}
               label="Real-time Participation"
               icon={CalendarCheck}
@@ -146,7 +146,7 @@ export default function GuardianDashboardPage() {
               color="emerald"
             />
             <DiagnosticCard 
-              title="Fiscal Standing" 
+              title="Financial Status" 
               value={`৳${summary.metrics.totalBalance}`}
               label={summary.metrics.financialStatus}
               icon={CreditCard}
@@ -154,27 +154,27 @@ export default function GuardianDashboardPage() {
               color="blue"
             />
             <DiagnosticCard 
-              title="Merit Vault" 
+              title="Achievements" 
               value={summary.metrics.certificatesCount}
-              label="Achieved Credentials"
+              label="Certificates"
               icon={Award}
               color="purple"
             />
           </div>
 
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 md:gap-8">
-            {/* Academic Matrix Feed */}
+            {/* Recent Academic Activity */}
             <Card className="xl:col-span-2 bg-card border-border/50 rounded-[2rem] md:rounded-[2.5rem] p-5 md:p-8 overflow-hidden relative group">
                <div className="absolute top-0 right-0 p-20 -m-10 bg-amber-500/5 blur-[80px] rounded-full" />
                
                <div className="relative z-10 flex flex-col h-full">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 md:mb-8">
                      <div className="flex flex-col">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-amber-500">Academic Feed</span>
-                        <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter">Evaluation Streams</h3>
+                        <span className="text-[10px] font-black uppercase tracking-widest text-amber-500">Recent Academic Activity</span>
+                        <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter">Recent Exams</h3>
                      </div>
                      <Button variant="outline" className="w-full sm:w-auto rounded-xl border-border text-[8px] md:text-[9px] font-black uppercase tracking-widest h-10 hover:bg-amber-500 hover:text-black hover:border-amber-500 transition-all">
-                        Detailed Records
+                        View All Records
                      </Button>
                   </div>
 
@@ -215,18 +215,18 @@ export default function GuardianDashboardPage() {
                </div>
             </Card>
 
-            {/* Quick Handshake Matrix */}
+            {/* Quick Actions */}
             <div className="space-y-6">
                <Card className="bg-amber-500 text-black rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-8 shadow-2xl shadow-amber-500/10 relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-accent blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
                   <div className="relative z-10 space-y-4 md:space-y-6">
                      <div className="space-y-1 md:space-y-2">
-                        <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-60">Strategic Action</span>
-                        <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter leading-tight">Financial  Handshake</h3>
+                        <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-60">Quick Action</span>
+                        <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter leading-tight">Payment Options</h3>
                      </div>
                      <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-background/5 border border-black/10">
                         <div className="flex items-center justify-between mb-1">
-                           <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-40">Settlement</span>
+                           <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-40">Amount Due</span>
                            <CreditCard className="h-4 w-4 opacity-40" />
                         </div>
                         <span className="text-2xl md:text-3xl font-black tracking-tighter">৳{summary.metrics.totalBalance}</span>
@@ -244,28 +244,28 @@ export default function GuardianDashboardPage() {
                            <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-amber-500" />
                         </div>
                         <div className="flex flex-col">
-                           <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-amber-500">Security Node</span>
-                           <h4 className="text-xs md:text-sm font-black uppercase italic tracking-tighter">Verified Identity</h4>
+                           <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-amber-500">Linked Students</span>
+                           <h4 className="text-xs md:text-sm font-black uppercase italic tracking-tighter">Account Status</h4>
                         </div>
                      </div>
                      
                      <div className="space-y-2 md:space-y-3">
                         <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-2 md:pb-3">
-                           <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Linked Wards</span>
-                           <span>{wards.length} Nodes</span>
+                           <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Linked Students</span>
+                           <span>{wards.length} Students</span>
                         </div>
                         <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-2 md:pb-3">
-                           <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Latency</span>
+                           <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">System Status</span>
                            <span className="text-brand-500">Operational</span>
                         </div>
                         <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest">
-                           <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Last Sync</span>
+                           <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Last Update</span>
                            <span>Real-time</span>
                         </div>
                      </div>
 
                      <Button variant="ghost" className="w-full h-11 md:h-12 rounded-xl bg-muted/50 hover:bg-muted text-[8px] md:text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-all">
-                        Support Matrix
+                        Contact Support
                      </Button>
                   </div>
                </Card>
@@ -307,7 +307,7 @@ function DiagnosticCard({ title, value, label, icon: Icon, trend, subValue, stat
                    "text-[8px] font-black uppercase border-none",
                    status === 'success' ? 'bg-brand-500/10 text-brand-500' : 'bg-amber-500/10 text-amber-500'
                 )}>
-                   {status === 'success' ? 'Synchronized' : 'Action Required'}
+                   {status === 'success' ? 'Up to date' : 'Action Required'}
                 </Badge>
              )}
           </div>

@@ -40,10 +40,10 @@ export default function SupportLinkPage() {
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-amber-500">
            <MessageSquare className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Support Nexus</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Support Center</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-          Support <span className="text-amber-500 not-italic">Link</span>
+          Help & <span className="text-amber-500 not-italic">Support</span>
         </h1>
       </div>
 
@@ -54,30 +54,30 @@ export default function SupportLinkPage() {
             
             <div className="relative z-10 space-y-10">
                <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Institutional Handshake</span>
-                  <h3 className="text-2xl font-black uppercase italic tracking-tighter">Communication Channels</h3>
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Contact Methods</span>
+                  <h3 className="text-2xl font-black uppercase italic tracking-tighter">Contact Us</h3>
                </div>
 
                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <SupportChannelCard 
-                    title="Registrar Hotline" 
+                    title="Main Office" 
                     value={isSyncing ? "Syncing..." : (contactInfo?.phone || "+880 1XXX-XXXXXX")} 
                     icon={Phone} 
-                    label="Voice Connectivity"
+                    label="Phone Support"
                     color="amber"
                   />
                   <SupportChannelCard 
-                    title="Institutional Email" 
-                    value={isSyncing ? "Syncing..." : (contactInfo?.email || "nexus@zahidvaicoaching.com")} 
+                    title="Email Address" 
+                    value={isSyncing ? "Syncing..." : (contactInfo?.email || "support@zahidvaicoaching.com")} 
                     icon={Mail} 
-                    label="Digital Correspondence"
+                    label="Email Support"
                     color="emerald"
                   />
                   <SupportChannelCard 
-                    title="WhatsApp Liaison" 
-                    value={isSyncing ? "Syncing..." : "Open Liaison"} 
+                    title="WhatsApp Support" 
+                    value={isSyncing ? "Syncing..." : "Open WhatsApp"} 
                     icon={MessageCircle} 
-                    label="Real-time Assistant"
+                    label="Live Chat"
                     color="blue"
                     onClick={() => {
                        if (contactInfo?.whatsapp) {
@@ -86,10 +86,10 @@ export default function SupportLinkPage() {
                     }}
                   />
                   <SupportChannelCard 
-                    title="Help Documentation" 
-                    value="Nexus Vault" 
+                    title="Help Center" 
+                    value="Documentation" 
                     icon={HelpCircle} 
-                    label="Instructional Protocol"
+                    label="Guides & Tutorials"
                     color="purple"
                   />
                </div>
@@ -97,13 +97,13 @@ export default function SupportLinkPage() {
                <div className="p-8 rounded-[2rem] bg-muted/50 border border-border/50 space-y-4">
                   <h4 className="text-sm font-black uppercase italic tracking-tighter flex items-center gap-2">
                      <ShieldCheck className="h-4 w-4 text-amber-500" />
-                     Institutional Emergency Handshake
+                     Emergency Contact
                   </h4>
                   <p className="text-[10px] font-medium text-muted-foreground leading-relaxed">
-                     In the event of a situational identity breach or fiscal discrepancy, please initiate the situational emergency handshake PROFESSIONALLY. Our institutional security nodes are active 24/7.
+                     For urgent matters regarding your account or payments, please use the emergency contact line. Support is available 24/7.
                   </p>
                   <Button className="h-12 px-8 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 text-[9px] font-black uppercase tracking-widest border border-red-500/20 transition-all">
-                     Initiate Emergency Link
+                     Call Emergency Line
                   </Button>
                </div>
             </div>
@@ -115,10 +115,10 @@ export default function SupportLinkPage() {
                <div className="space-y-6">
                   <div className="flex items-center gap-3">
                      <Zap className="h-6 w-6" />
-                     <h4 className="text-lg font-black uppercase italic tracking-tighter">Instant Query</h4>
+                     <h4 className="text-lg font-black uppercase italic tracking-tighter">Send a Message</h4>
                   </div>
                   <p className="text-[10px] font-bold uppercase tracking-widest opacity-60 leading-relaxed">
-                     Create a direct situational message to the institutional registrar for immediate oversight.
+                     Send a direct message to our support team for quick assistance.
                   </p>
                   <Button 
                     onClick={() => {
@@ -128,20 +128,20 @@ export default function SupportLinkPage() {
                     }}
                     className="w-full h-14 rounded-2xl bg-background text-amber-500 font-black uppercase tracking-widest hover:bg-background/90 transition-all flex items-center justify-center gap-2"
                   >
-                     Open Live Link <ExternalLink className="h-4 w-4" />
+                     Open WhatsApp <ExternalLink className="h-4 w-4" />
                   </Button>
                </div>
             </Card>
 
             <Card className="bg-card border-border/50 rounded-[2.5rem] p-8 relative overflow-hidden group">
                <div className="relative z-10 space-y-4">
-                  <span className="text-[9px] font-black uppercase tracking-widest text-amber-500">System Integrity</span>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-amber-500">System Status</span>
                   <div className="flex items-center justify-between border-b border-border/50 pb-3">
-                     <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">Support Latency</span>
+                     <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">Response Time</span>
                      <span className="text-[10px] font-black text-brand-500 tracking-tighter">&lt; 15 Min</span>
                   </div>
                   <div className="flex items-center justify-between">
-                     <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">Global Status</span>
+                     <span className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">Status</span>
                      <span className="text-[10px] font-black text-amber-500 tracking-tighter uppercase">Operational</span>
                   </div>
                </div>

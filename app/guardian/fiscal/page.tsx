@@ -44,8 +44,8 @@ export default function FinancialLedgerPage() {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center space-y-6">
         <CreditCard className="h-16 w-16 text-amber-500/20" />
-        <h2 className="text-2xl font-black uppercase italic tracking-tighter">Fiscal Nexus Offline</h2>
-        <p className="text-muted-foreground text-sm max-w-md">No student nodes are Professionally linked to your identity profile.</p>
+        <h2 className="text-2xl font-black uppercase italic tracking-tighter">No Financial Data</h2>
+        <p className="text-muted-foreground text-sm max-w-md">No students are currently linked to your account.</p>
       </div>
     );
   }
@@ -77,10 +77,10 @@ export default function FinancialLedgerPage() {
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-amber-500">
            <CreditCard className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Fiscal Control</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Financial Overview</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-          Financial <span className="text-amber-500 not-italic">Ledger</span>
+          Payments & <span className="text-amber-500 not-italic">Invoices</span>
         </h1>
       </div>
 
@@ -98,8 +98,8 @@ export default function FinancialLedgerPage() {
               <div className="relative z-10 space-y-8">
                  <div className="flex items-center justify-between">
                     <div className="flex flex-col">
-                       <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Transaction History</span>
-                       <h3 className="text-2xl font-black uppercase italic tracking-tighter">Settlement Matrix</h3>
+                       <span className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500">Payment History</span>
+                       <h3 className="text-2xl font-black uppercase italic tracking-tighter">Transaction History</h3>
                     </div>
                     <Badge className="bg-muted/50 text-[9px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-border text-muted-foreground">
                        Fiscal Year 2024
@@ -110,7 +110,7 @@ export default function FinancialLedgerPage() {
                      {wardPayments.length === 0 ? (
                         <div className="py-20 text-center opacity-30 border border-dashed border-border rounded-3xl">
                            <Clock className="h-8 w-8 mx-auto mb-2" />
-                           <p className="text-[10px] font-black uppercase tracking-widest">No transaction signals detected yet</p>
+                           <p className="text-[10px] font-black uppercase tracking-widest">No payment history available</p>
                         </div>
                      ) : (
                         wardPayments.map((tx: any) => (
@@ -156,7 +156,7 @@ export default function FinancialLedgerPage() {
               </div>
            </Card>
 
-           {/* Fiscal Standing HUD */}
+           {/* Financial Status */}
            <div className="space-y-8">
               <Card className="bg-amber-500 text-black rounded-[2.5rem] p-8 shadow-2xl shadow-amber-500/10 relative overflow-hidden group">
                  <div className="absolute top-0 right-0 w-32 h-32 bg-accent blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
@@ -196,8 +196,8 @@ export default function FinancialLedgerPage() {
                           <ShieldCheck className="h-5 w-5 text-amber-500" />
                        </div>
                        <div className="flex flex-col">
-                          <span className="text-[10px] font-black uppercase tracking-widest text-amber-500">Security Gate</span>
-                          <h4 className="text-sm font-black uppercase italic tracking-tighter">Verified Billing</h4>
+                          <span className="text-[10px] font-black uppercase tracking-widest text-amber-500">Security</span>
+                          <h4 className="text-sm font-black uppercase italic tracking-tighter">Verified Account</h4>
                        </div>
                     </div>
                     
@@ -207,7 +207,7 @@ export default function FinancialLedgerPage() {
                           <span>{summary.metrics.enrollmentsCount} Active</span>
                        </div>
                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-3">
-                          <span className="text-muted-foreground/40 text-[9px]">Auto-Pay Node</span>
+                          <span className="text-muted-foreground/40 text-[9px]">Automatic Payments</span>
                           <span className="text-red-500/60 uppercase italic">Deactivated</span>
                        </div>
                        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest">

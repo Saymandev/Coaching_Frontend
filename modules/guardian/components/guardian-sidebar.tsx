@@ -23,24 +23,24 @@ import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
 
 const guardianNavItems = [
   {
-    name: 'Ward Oversight',
+    name: 'Students',
     items: [
-      { name: 'Oversight Hub', href: '/guardian/dashboard', icon: LayoutGrid },
-      { name: 'Ward Selection', href: '/guardian/wards', icon: Users },
+      { name: 'Dashboard', href: '/guardian/dashboard', icon: LayoutGrid },
+      { name: 'My Students', href: '/guardian/wards', icon: Users },
     ]
   },
   {
     name: 'Performance',
     items: [
-      { name: 'Academic Matrix', href: '/guardian/academic', icon: BarChart3 },
-      { name: 'Attendance Registry', href: '/guardian/attendance', icon: CalendarCheck },
+      { name: 'Academics', href: '/guardian/academic', icon: BarChart3 },
+      { name: 'Attendance', href: '/guardian/attendance', icon: CalendarCheck },
     ]
   },
   {
-    name: 'Fiscal Control',
+    name: 'Finance & Support',
     items: [
-      { name: 'Financial Ledger', href: '/guardian/fiscal', icon: CreditCard },
-      { name: 'Support Link', href: '/guardian/support', icon: MessageSquare },
+      { name: 'Payments', href: '/guardian/fiscal', icon: CreditCard },
+      { name: 'Support', href: '/guardian/support', icon: MessageSquare },
     ]
   }
 ];
@@ -84,7 +84,7 @@ export const GuardianSidebar = () => {
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>
               <div className="flex flex-col">
                 <span className="text-[15px] font-black tracking-tighter uppercase italic leading-none">Guardian</span>
-                <span className="text-[10px] font-bold text-amber-500 uppercase tracking-[0.2em] leading-none mt-1">Matrix</span>
+                <span className="text-[10px] font-bold text-amber-500 uppercase tracking-[0.2em] leading-none mt-1">Portal</span>
               </div>
             </motion.div>
           )}
