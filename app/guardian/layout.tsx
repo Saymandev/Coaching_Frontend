@@ -9,9 +9,19 @@ import { SocketProvider } from '@/providers/socket-provider';
 import { GuardianSidebar } from '@/modules/guardian/components/guardian-sidebar';
 import { NotificationHandler } from '@/components/providers/notification-handler';
 import { NotificationPanel } from '@/modules/notification/components/notification-panel';
-import { Menu } from 'lucide-react';
+import { Menu, ChevronDown, User, LogOut, Key } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { useAuthStore } from '@/store/use-auth-store';
+import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function GuardianLayout({
   children,
@@ -19,6 +29,7 @@ export default function GuardianLayout({
   children: React.ReactNode;
 }) {
   const { isSidebarOpen, toggleSidebar } = useUIStore();
+  const { logout } = useAuthStore();
   
   // Enforce session security (Guardian or Admin)
   const { token, user } = useSession();
@@ -62,20 +73,43 @@ export default function GuardianLayout({
                   >
                      <Menu className="h-5 w-5" />
                   </Button>
-                  <div className="flex flex-col">
-                     <span className="text-[10px] font-black uppercase tracking-widest text-amber-500/60 hidden xs:block">Guardian Command</span>
-                     <h2 className="text-xs md:text-sm font-black uppercase tracking-[0.2em] truncate">Ward Oversight Terminal</h2>
-                  </div>
+                  {/* Title removed per user request */}
                </div>
                
                <div className="flex items-center gap-4">
                   <ThemeToggle />
                   <NotificationPanel />
                   <div className="h-8 w-[1px] bg-muted mx-2 hidden sm:block" />
-                  <div className="flex flex-col items-end">
-                     <span className="text-[10px] font-black uppercase tracking-widest truncate max-w-[120px]">{user?.fullName}</span>
-                     <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest italic hidden xs:block">Institutional Guardian</span>
-                  </div>
+                  
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" className="h-10 border border-border/50 bg-muted/50 hover:bg-muted/50 rounded-xl px-3 gap-3">
+                        <div className="w-6 h-6 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center overflow-hidden">
+                          <User className="h-3 w-3 text-amber-500" />
+                        </div>
+                        <div className="flex flex-col items-start px-1 hidden sm:flex">
+                          <span className="text-[10px] font-black uppercase tracking-widest truncate max-w-[100px]">{user?.fullName || 'Guardian'}</span>
+                        </div>
+                        <ChevronDown className="h-3 w-3 text-muted-foreground" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-56 bg-background border-border rounded-xl">
+                      <DropdownMenuLabel className="text-[10px] uppercase font-black text-muted-foreground p-3 tracking-widest">Account Details</DropdownMenuLabel>
+                      <DropdownMenuSeparator className="bg-muted/50" />
+                      
+                      <DropdownMenuItem asChild className="p-0 border-none">
+                        <Link href="/profile" className="flex items-center gap-3 p-3 text-xs font-bold focus:bg-muted/50 cursor-pointer w-full">
+                          <Key className="h-4 w-4 text-amber-500" /> Change Password
+                        </Link>
+                      </DropdownMenuItem>
+                      
+                      <DropdownMenuSeparator className="bg-muted/50" />
+                      
+                      <DropdownMenuItem onClick={logout} className="p-3 gap-3 text-xs font-bold text-red-500 focus:bg-red-500/10 cursor-pointer">
+                        <LogOut className="h-4 w-4" /> Logout
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                </div>
             </div>
             
