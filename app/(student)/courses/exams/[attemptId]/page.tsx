@@ -364,6 +364,9 @@ export default function ExamCockpitPage() {
                    <h1 className="text-sm md:text-xl font-black uppercase italic tracking-tighter leading-none truncate max-w-[120px] xs:max-w-[180px] md:max-w-md">{attempt?.exam?.title}</h1>
                    <div className="flex items-center gap-2 mt-0.5 md:mt-1">
                       <Badge variant="outline" className="text-[6px] md:text-[7px] font-black tracking-widest border-red-500/20 text-red-500 uppercase h-3.5 md:h-4 px-1">Active</Badge>
+                      {attempt.isPracticeAttempt && (
+                        <Badge variant="outline" className="text-[6px] md:text-[7px] font-black tracking-widest border-blue-500/20 text-blue-500 bg-blue-500/10 uppercase h-3.5 md:h-4 px-1">PRACTICE MODE</Badge>
+                      )}
                       {isSyncing && (
                          <div className="flex items-center gap-1 animate-pulse">
                             <Network className="h-2 w-2 md:h-3 md:w-3 text-brand-500" />

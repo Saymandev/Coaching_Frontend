@@ -64,8 +64,8 @@ export default function StudentExamsPage() {
     e.status === 'completed' || e.isAttended || (e.endTime && new Date(e.endTime) <= currentTime)
   );
 
-  const handleLaunch = (examId: string) => {
-    startExam.mutate(examId, {
+  const handleLaunch = (examId: string, isPractice: boolean = false) => {
+    startExam.mutate({ id: examId, isPractice }, {
       onSuccess: (data) => {
         router.push(`/courses/exams/${data.attemptId}`);
       }
@@ -317,8 +317,15 @@ export default function StudentExamsPage() {
                       )}
 
                       {!result && (
-                        <Button variant="ghost" className="h-10 w-10 p-0 rounded-xl hover:bg-muted/50">
-                           <ChevronRight className="h-5 w-5 opacity-20" />
+                        <Button 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleLaunch(exam._id, true);
+                          }}
+                          disabled={startExam.isPending}
+                          className="h-10 px-4 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white font-black uppercase tracking-widest text-[10px] transition-all"
+                        >
+                           {startExam.isPending ? "SYNCING..." : "TAKE AS PRACTICE"}
                         </Button>
                       )}
                    </div>

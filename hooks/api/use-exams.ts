@@ -74,7 +74,7 @@ export const useExams = (params?: any) => {
   });
 
   const startExam = useMutation({
-    mutationFn: (id: string) => ExamService.startExam(id),
+    mutationFn: ({ id, isPractice }: { id: string; isPractice?: boolean }) => ExamService.startExam(id, isPractice),
     onSuccess: (data) => {
       toast({
         title: "Matrix Connection Established",
@@ -91,8 +91,8 @@ export const useExams = (params?: any) => {
   });
 
   const submitExam = useMutation({
-    mutationFn: ({ examId, attemptId, answers }: { examId: string; attemptId: string; answers: any }) =>
-      ExamService.submitExam(examId, attemptId, answers),
+    mutationFn: ({ examId, attemptId, answers, isPracticeAttempt }: { examId: string; attemptId: string; answers: any; isPracticeAttempt?: boolean }) =>
+      ExamService.submitExam(examId, attemptId, answers, isPracticeAttempt),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['exams'] });
       toast({

@@ -28,8 +28,9 @@ export const ExamService = {
     return data;
   },
 
-  startExam: async (id: string) => {
-    const { data } = await api.get<any>(`/exam/start/${id}`);
+  startExam: async (id: string, isPractice?: boolean) => {
+    const params = isPractice ? { isPractice: true } : undefined;
+    const { data } = await api.get<any>(`/exam/start/${id}`, { params });
     return data;
   },
 
@@ -38,8 +39,8 @@ export const ExamService = {
     return data;
   },
 
-  submitExam: async (examId: string, attemptId: string, answers: any) => {
-    const { data } = await api.post<any>(`/exam/submit/${examId}/${attemptId}`, { answers });
+  submitExam: async (examId: string, attemptId: string, answers: any, isPracticeAttempt?: boolean) => {
+    const { data } = await api.post<any>(`/exam/submit/${examId}/${attemptId}`, { answers, isPracticeAttempt });
     return data;
   },
 
