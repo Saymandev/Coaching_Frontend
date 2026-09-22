@@ -149,10 +149,7 @@ export default function StudentsPage() {
       delete payload.guardian;
     }
     
-    if (!payload.createGuardianProfile) {
-      delete payload.guardianEmail;
-      delete payload.guardianPassword;
-    }
+
 
     if (payload.password === '') {
       delete payload.password;

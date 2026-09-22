@@ -56,8 +56,6 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
       password: '123456',
       guardian: '',
       createGuardianProfile: false,
-      guardianEmail: '',
-      guardianPassword: '',
     },
   });
 
@@ -337,33 +335,12 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 />
 
                 {form.watch('createGuardianProfile') && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-2 duration-300">
-                    <FormField
-                      control={form.control}
-                      name="guardianEmail"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[10px] font-black uppercase tracking-widest text-amber-500/70">Guardian Email</FormLabel>
-                          <FormControl>
-                            <Input placeholder="guardian@example.com" {...field} value={field.value || ""} className="bg-amber-500/5 border-amber-500/10 rounded-xl h-11 text-xs focus:border-amber-500/50" />
-                          </FormControl>
-                          <FormMessage className="text-[9px]" />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="guardianPassword"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[10px] font-black uppercase tracking-widest text-amber-500/70">Guardian Password</FormLabel>
-                          <FormControl>
-                            <Input type="password" placeholder="Min 6 chars..." {...field} value={field.value || ""} className="bg-amber-500/5 border-amber-500/10 rounded-xl h-11 text-xs focus:border-amber-500/50" />
-                          </FormControl>
-                          <FormMessage className="text-[9px]" />
-                        </FormItem>
-                      )}
-                    />
+                  <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[10px] text-amber-600 dark:text-amber-400 font-medium leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
+                    <span className="font-bold uppercase tracking-wider block mb-1">Important:</span>
+                    The guardian will log in using the <strong>Guardian Phone Number</strong> specified below. 
+                    The default password will be <strong>123456</strong>.
+                    <br/><br/>
+                    <em>Note: The guardian phone must be different from the student's phone number.</em>
                   </div>
                 )}
               </div>

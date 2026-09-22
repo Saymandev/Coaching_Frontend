@@ -21,8 +21,22 @@ export const studentSchema = z.object({
   guardian: z.string().optional().or(z.literal('')),
   // On-the-fly Guardian Creation
   createGuardianProfile: z.boolean().optional().default(false),
-  guardianEmail: z.string().email('Invalid guardian email address').optional().or(z.literal('')),
-  guardianPassword: z.string().min(6, 'Guardian security phrase must be at least 6 characters').optional().or(z.literal('')),
+}).superRefine((val, ctx) => {
+  if (val.createGuardianProfile) {
+    if (!val.guardianPhone || val.guardianPhone.trim() === '') {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Guardian phone is required to create a profile',
+        path: ['guardianPhone'],
+      });
+    } else if (val.guardianPhone === val.phoneNumber) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Guardian phone cannot be identical to student phone',
+        path: ['guardianPhone'],
+      });
+    }
+  }
 });
 
 export type StudentFormValues = z.infer<typeof studentSchema>;
