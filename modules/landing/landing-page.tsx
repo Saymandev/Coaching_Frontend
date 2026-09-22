@@ -16,28 +16,18 @@ import { FloatingCTA } from './components/floating-cta';
 import { LandingFooter } from './components/landing-footer';
 import { Loader2 } from 'lucide-react';
 
-export function LandingPage() {
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+export function LandingPage({ initialData }: { initialData: any }) {
+  const [data, setData] = useState<any>(initialData);
 
   useEffect(() => {
-    async function fetchLandingData() {
-      try {
-        const response = await api.get('/settings/public-landing');
-        if (response.data?.contact) {
-          response.data.contact.whatsapp = '8801331960304';
-        }
-        setData(response.data);
-      } catch (error) {
-        console.error('Failed to fetch landing page data', error);
-      } finally {
-        setLoading(false);
-      }
+    // We already have initialData from Server Component, no need to fetch on mount
+    // But we keep the state in case we want to update it later on the client
+    if (initialData) {
+      setData(initialData);
     }
-    fetchLandingData();
-  }, []);
+  }, [initialData]);
 
-  if (loading) {
+  if (!data) {
     return (
       <div className="min-h-screen bg-[#030712] flex items-center justify-center">
         <Loader2 className="h-8 w-8 text-emerald-500 animate-spin" />

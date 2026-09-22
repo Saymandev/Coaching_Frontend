@@ -1,9 +1,7 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import api from '@/lib/api-client';
-import { Loader2, ArrowLeft, Sparkles, BookOpen, GraduationCap, ChevronRight, Link as LinkIcon, User, Star } from 'lucide-react';
+import { ArrowLeft, Sparkles, BookOpen, GraduationCap, ChevronRight, Link as LinkIcon, User, Star } from 'lucide-react';
+
+export const revalidate = 3600; // Cache for 1 hour
 
 interface Teacher {
   _id: string;
@@ -41,24 +39,22 @@ const teacherStyles = [
   }
 ];
 
-export default function TeachersPage() {
-  const [teachers, setTeachers] = useState<Teacher[]>([]);
-  const [loading, setLoading] = useState(true);
+async function getTeachers(): Promise<Teacher[]> {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1'}/teacher?limit=50`, {
+      next: { revalidate: 3600 }
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    return Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []);
+  } catch (error) {
+    console.error('Failed to fetch teachers:', error);
+    return [];
+  }
+}
 
-  useEffect(() => {
-    async function fetchTeachers() {
-      try {
-        const response = await api.get('/teacher?limit=50');
-        const data = response.data?.data || response.data || [];
-        setTeachers(Array.isArray(data) ? data : []);
-      } catch (error) {
-        console.error('Failed to fetch teachers', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchTeachers();
-  }, []);
+export default async function TeachersPage() {
+  const teachers = await getTeachers();
   return (
     <div className="min-h-screen bg-[#030712] text-white selection:bg-emerald-500/30 font-sans">
       {/* Dynamic Deep Cinematic Background */}
@@ -154,16 +150,7 @@ export default function TeachersPage() {
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
 
-        {loading ? (
-          <div className="col-span-full flex min-h-[400px] items-center justify-center">
-            <div className="flex flex-col items-center gap-4">
-              <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
-                <Loader2 className="h-7 w-7 animate-spin text-emerald-400" />
-              </div>
-              <span className="text-xs font-medium text-white/35">শিক্ষক লোড হচ্ছে...</span>
-            </div>
-          </div>
-        ) : teachers.length === 0 ? (
+        {teachers.length === 0 ? (
           <div className="col-span-full mx-auto flex min-h-[400px] max-w-lg items-center justify-center">
             <div className="w-full rounded-[26px] border border-white/[0.07] bg-[#080d18] p-8 text-center shadow-2xl sm:p-12">
               <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.025]">

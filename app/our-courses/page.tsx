@@ -1,9 +1,7 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import api from '@/lib/api-client';
-import { Loader2, ArrowLeft, Clock, BookOpen, ChevronRight, Sparkles, Layers, GraduationCap } from 'lucide-react';
+import { ArrowLeft, Clock, BookOpen, ChevronRight, Sparkles, Layers, GraduationCap } from 'lucide-react';
+
+export const revalidate = 3600; // Cache for 1 hour
 
 interface Course {
   _id: string;
@@ -33,24 +31,23 @@ function getSubjectStyle(subject: string) {
   return subjectStyles[key] || subjectStyles.default;
 }
 
-export default function PublicCoursesPage() {
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [loading, setLoading] = useState(true);
+async function getCourses(): Promise<Course[]> {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1'}/course?limit=50`, {
+      next: { revalidate: 3600 }
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    const data = json.data || json || [];
+    return Array.isArray(data) ? data.filter((c: Course) => c.status === 'published') : [];
+  } catch (error) {
+    console.error('Failed to fetch courses:', error);
+    return [];
+  }
+}
 
-  useEffect(() => {
-    async function fetchCourses() {
-      try {
-        const response = await api.get('/course?limit=50');
-        const data = response.data?.data || response.data || [];
-        setCourses(Array.isArray(data) ? data.filter((c: Course) => c.status === 'published') : []);
-      } catch (error) {
-        console.error('Failed to fetch courses', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchCourses();
-  }, []);
+export default async function PublicCoursesPage() {
+  const courses = await getCourses();
 
   return (
     <div className="min-h-screen bg-[#030712] text-white selection:bg-emerald-500/30 font-sans">
@@ -144,22 +141,7 @@ export default function PublicCoursesPage() {
 
     <div className="mx-auto max-w-[1280px]">
 
-      {loading ? (
-
-        /* Loading */
-        <div className="flex min-h-[400px] items-center justify-center">
-          <div className="flex flex-col items-center gap-4">
-            <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
-              <Loader2 className="h-7 w-7 animate-spin text-emerald-400" />
-            </div>
-
-            <span className="text-xs font-medium text-white/35">
-              কোর্স লোড হচ্ছে...
-            </span>
-          </div>
-        </div>
-
-      ) : courses.length === 0 ? (
+      {courses.length === 0 ? (
 
         /* Empty */
         <div className="mx-auto flex min-h-[400px] max-w-lg items-center justify-center">
