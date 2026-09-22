@@ -396,7 +396,7 @@ export default function AcademicMatrixPage() {
                        disabled={isDownloading}
                        className="w-full h-12 rounded-2xl bg-background text-amber-500 font-black uppercase tracking-widest hover:bg-background/90 transition-all"
                     >
-                       {isDownloading ? 'Generating...' : 'Download Transcript'}
+                       {isDownloading ? 'Generating...' : 'Download Report'}
                     </Button>
                  </div>
               </Card>
