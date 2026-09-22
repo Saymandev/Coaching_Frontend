@@ -373,7 +373,5 @@ export default function StudentExamsPage() {
         </div>
       )}
     </div>
-
-    </div>
   );
 }
