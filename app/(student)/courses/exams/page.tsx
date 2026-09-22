@@ -306,17 +306,17 @@ export default function StudentExamsPage() {
                          </div>
                       </div>
 
-                      {result && isGraded && (
-                        <div className="flex items-center gap-3">
-                           <div className="flex items-baseline gap-1 bg-muted/50 px-4 py-2 rounded-xl border border-border/50 group-hover:border-brand-500/20 transition-all">
-                              <span className="text-xl font-black italic text-purple-400 group-hover:text-brand-400 transition-colors">{result.totalMarksObtained}</span>
-                              <span className="text-[9px] font-black uppercase text-purple-500/30">/ {exam.totalMarks}</span>
-                           </div>
-                           <ChevronRight className="h-5 w-5 text-white/10 group-hover:text-brand-500 group-hover:translate-x-1 transition-all" />
-                        </div>
-                      )}
+                      <div className="flex items-center gap-3">
+                        {result && isGraded && (
+                           <>
+                             <div className="flex items-baseline gap-1 bg-muted/50 px-4 py-2 rounded-xl border border-border/50 group-hover:border-brand-500/20 transition-all">
+                                <span className="text-xl font-black italic text-purple-400 group-hover:text-brand-400 transition-colors">{result.totalMarksObtained}</span>
+                                <span className="text-[9px] font-black uppercase text-purple-500/30">/ {exam.totalMarks}</span>
+                             </div>
+                             <ChevronRight className="h-5 w-5 text-white/10 group-hover:text-brand-500 group-hover:translate-x-1 transition-all" />
+                           </>
+                        )}
 
-                      {!result && (
                         <Button 
                           onClick={(e) => {
                             e.stopPropagation();
@@ -327,7 +327,7 @@ export default function StudentExamsPage() {
                         >
                            {startExam.isPending ? "SYNCING..." : "TAKE AS PRACTICE"}
                         </Button>
-                      )}
+                      </div>
                    </div>
                  );
                }) : (
