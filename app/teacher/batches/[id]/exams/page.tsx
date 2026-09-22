@@ -84,8 +84,11 @@ export default function BatchExamsPage() {
     }
   });
 
+  const [isFetchingExamId, setIsFetchingExamId] = useState<string | null>(null);
+
   const handleEdit = async (exam: Exam) => {
     try {
+      setIsFetchingExamId(exam._id);
       const fullExam = await ExamService.getById(exam._id);
       setEditingExam(fullExam);
       setIsFormOpen(true);
@@ -93,6 +96,8 @@ export default function BatchExamsPage() {
       console.error('Failed to fetch full exam details', e);
       setEditingExam(exam);
       setIsFormOpen(true);
+    } finally {
+      setIsFetchingExamId(null);
     }
   };
 
@@ -188,13 +193,17 @@ export default function BatchExamsPage() {
 
       {/* Main Terminal Grid */}
       <div className="animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
-        <ExamTable 
-          exams={exams}
-          isLoading={isLoading}
-          onEdit={handleEdit}
-          onDelete={handleDelete}
-          onViewResults={(examId) => router.push(`/teacher/batches/${batchId}/exams/${examId}/results`)}
-        />
+        <div className="bg-background/40 backdrop-blur-xl border border-border/50 rounded-[2rem] overflow-hidden shadow-2xl relative z-10">
+          <ExamTable 
+            exams={exams || []}
+            isLoading={isLoading}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+            onViewResults={(examId) => router.push(`/teacher/batches/${batchId}/exams/${examId}/results`)}
+            isDeletingId={deleteMutation.isPending ? 'pending' : undefined}
+            isFetchingExamId={isFetchingExamId}
+          />
+        </div>
 
         {/* Tactical Pagination HUD */}
         {pagination && pagination.totalPages > 1 && (

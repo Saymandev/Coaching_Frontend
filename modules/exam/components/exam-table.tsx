@@ -25,7 +25,8 @@ import {
   Activity,
   CheckCircle2,
   Calendar,
-  ShieldCheck
+  ShieldCheck,
+  Loader2
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
@@ -37,9 +38,10 @@ interface ExamTableProps {
   onViewResults?: (examId: string) => void;
   onUnblockStudent?: (exam: Exam) => void;
   isDeletingId?: string;
+  isFetchingExamId?: string | null;
 }
 
-export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, onUnblockStudent, isDeletingId }: ExamTableProps) => {
+export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, onUnblockStudent, isDeletingId, isFetchingExamId }: ExamTableProps) => {
   const getStatusBadge = (status: string) => {
     const s = status.toLowerCase();
     switch (s) {
@@ -153,11 +155,21 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                         <span className="text-[10px] font-black uppercase tracking-widest">View Details</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem 
-                        onClick={() => onEdit(exam)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onEdit(exam);
+                        }}
+                        disabled={isFetchingExamId === exam._id}
                         className="rounded-xl focus:bg-brand-500 focus:text-black gap-3 cursor-pointer py-3 h-10 px-4 mt-1"
                       >
-                        <Edit2 className="h-4 w-4" />
-                        <span className="text-[10px] font-black uppercase tracking-widest">Update</span>
+                        {isFetchingExamId === exam._id ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <Edit2 className="h-4 w-4" />
+                        )}
+                        <span className="text-[10px] font-black uppercase tracking-widest">
+                          {isFetchingExamId === exam._id ? 'Fetching...' : 'Update'}
+                        </span>
                       </DropdownMenuItem>
                       <DropdownMenuItem 
                         onClick={() => onDelete(exam._id)}

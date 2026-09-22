@@ -92,8 +92,11 @@ export default function ExamsPage() {
     setPage(1);
   };
 
+  const [isFetchingExamId, setIsFetchingExamId] = useState<string | null>(null);
+
   const handleEdit = async (exam: Exam) => {
     try {
+      setIsFetchingExamId(exam._id);
       // The list endpoint strips questions for optimization, so fetch the full exam before editing
       const fullExam = await ExamService.getById(exam._id);
       setSelectedExam(fullExam);
@@ -103,6 +106,8 @@ export default function ExamsPage() {
       // Fallback to the partial exam if fetch fails
       setSelectedExam(exam);
       setIsModalOpen(true);
+    } finally {
+      setIsFetchingExamId(null);
     }
   };
 
@@ -179,6 +184,7 @@ export default function ExamsPage() {
         onDelete={handleDelete}
         onUnblockStudent={handleUnblockStudent}
         isDeletingId={deleteExam.isPending ? 'pending' : undefined} 
+        isFetchingExamId={isFetchingExamId}
       />
 
       <MatrixPagination 
