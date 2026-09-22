@@ -119,25 +119,25 @@ export default function StudentExamsPage() {
     <div className="space-y-10 animate-in fade-in duration-700">
       
       {/* Header Matrix */}
-      <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
          <div className="space-y-2">
             <div className="flex items-center gap-3">
-               <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+               <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
                   <ShieldCheck className="h-5 w-5 text-brand-500" />
                </div>
-               <h1 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Evaluation <span className="text-brand-500 text-4xl">Matrix</span></h1>
+               <h1 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter text-foreground">Evaluation <span className="text-brand-500 text-3xl md:text-4xl">Matrix</span></h1>
             </div>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60 italic">Scholarly Verification & Tactical Assessments</p>
+            <p className="text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] md:tracking-[0.25em] md:ml-12 opacity-60 italic leading-relaxed">Scholarly Verification & Tactical Assessments</p>
          </div>
 
-         <div className="flex flex-col md:flex-row items-end md:items-center gap-4">
-            <div className="flex items-center gap-4 bg-muted/50 border border-border/50 p-4 rounded-2xl">
+         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full xl:w-auto mt-2 xl:mt-0">
+            <div className="flex flex-1 sm:flex-none items-center justify-between sm:justify-start gap-4 bg-muted/50 border border-border/50 p-4 rounded-2xl">
                <div className="flex flex-col">
                   <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Engagement Rate</span>
                   <span className="text-lg font-black text-foreground italic">{(pastExams.length / (exams.length || 1) * 100).toFixed(0)}%</span>
                </div>
                <div className="h-8 w-px bg-muted/50" />
-               <div className="flex flex-col">
+               <div className="flex flex-col items-end sm:items-start">
                   <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Active Cycles</span>
                   <span className="text-lg font-black text-brand-500 italic">{activeExams.length}</span>
                </div>
@@ -146,10 +146,10 @@ export default function StudentExamsPage() {
             <Button
                variant="outline"
                onClick={() => router.push('/courses/exams/routine')}
-               className="h-16 px-6 rounded-2xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-3"
+               className="h-16 px-6 rounded-2xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-3 w-full sm:w-auto justify-center sm:justify-start"
             >
-               <Calendar className="h-5 w-5" />
-               <div className="flex flex-col items-start">
+               <Calendar className="h-5 w-5 shrink-0" />
+               <div className="flex flex-col items-start text-left">
                   <span className="text-[11px] font-black uppercase tracking-widest leading-none">Routine & Admit</span>
                   <span className="text-[8px] font-bold text-blue-500/60 uppercase tracking-[0.2em] mt-1">Download Print Copy</span>
                </div>
