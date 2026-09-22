@@ -228,41 +228,8 @@ export default function StudentExamsPage() {
         </section>
       )}
 
-      {/* 2. Scheduled/Upcoming Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-         
-         {/* Scheduled Hub */}
-         <section className="space-y-6">
-            <div className="flex items-center gap-3 px-2">
-               <Target className="h-4 w-4 text-blue-400" />
-               <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-blue-400">Scheduled Cycles</h2>
-            </div>
-            
-            <div className="space-y-4">
-               {upcomingExams.length > 0 ? upcomingExams.map((exam: any) => (
-                 <div key={exam._id} className="p-6 bg-muted/50 border border-border/50 rounded-3xl flex items-center justify-between group hover:border-blue-500/30 transition-all">
-                    <div className="flex items-center gap-4">
-                       <div className="h-12 w-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
-                          <Clock className="h-5 w-5" />
-                       </div>
-                       <div className="flex flex-col gap-1">
-                          <span className="text-sm font-black uppercase italic tracking-tighter text-foreground leading-none">{exam.title}</span>
-                          <span className="text-[9px] font-black text-muted-foreground/30 uppercase tracking-widest">{new Date(exam.startTime).toLocaleString()}</span>
-                       </div>
-                    </div>
-                    <Badge className="bg-blue-500/10 text-blue-500 border-none text-[8px] font-black uppercase tracking-widest">SCHEDULED</Badge>
-                 </div>
-               )) : (
-                 <div className="p-12 text-center border-2 border-dashed border-border/50 rounded-[2.5rem] opacity-20">
-                    <AlertCircle className="h-8 w-8 mx-auto mb-3" />
-                    <p className="text-[9px] font-black uppercase tracking-[0.25em]">No future evaluations indexed.</p>
-                 </div>
-               )}
-            </div>
-         </section>
-
-         {/* History / Past Matrix */}
-         <section className="space-y-6">
+      {/* 2. History / Past Matrix */}
+      <section className="space-y-6">
             <div className="flex items-center gap-3 px-2">
                <History className="h-4 w-4 text-purple-400" />
                <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-purple-400">Mission History</h2>
@@ -338,7 +305,8 @@ export default function StudentExamsPage() {
                )}
             </div>
          </section>
-        {/* Tactical Pagination HUD */}
+
+      {/* Tactical Pagination HUD */}
       {pagination && pagination.totalPages > 1 && (
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10 border-t border-border/50">
           <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/30 bg-muted/50 px-6 py-3 rounded-full border border-border/50">

@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useUIStore } from '@/store/use-ui-store';
 import { cn } from '@/lib/utils';
 import QueryProvider from '@/components/providers/query-provider';
@@ -13,7 +14,16 @@ import { Menu, ChevronDown, User, LogOut, Key } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { useAuthStore } from '@/store/use-auth-store';
-import Link from 'next/link';
+import { Input } from '@/components/ui/input';
+import api from '@/lib/api-client';
+import { useToast } from '@/hooks/use-toast';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,6 +40,35 @@ export default function GuardianLayout({
 }) {
   const { isSidebarOpen, toggleSidebar } = useUIStore();
   const { logout } = useAuthStore();
+  const { toast } = useToast();
+  
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [oldPassword, setOldPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
+
+  const handlePasswordChange = async () => {
+    if (!oldPassword || !newPassword) {
+      toast({ title: 'Error', description: 'Please fill in all fields.', variant: 'destructive' });
+      return;
+    }
+    setIsChangingPassword(true);
+    try {
+      await api.patch('/user/password', { oldPass: oldPassword, newPass: newPassword });
+      toast({ title: 'Success', description: 'Password updated successfully.' });
+      setIsPasswordModalOpen(false);
+      setOldPassword('');
+      setNewPassword('');
+    } catch (error: any) {
+      toast({ 
+        title: 'Error', 
+        description: error.response?.data?.message || 'Failed to change password.', 
+        variant: 'destructive' 
+      });
+    } finally {
+      setIsChangingPassword(false);
+    }
+  };
   
   // Enforce session security (Guardian or Admin)
   const { token, user } = useSession();
@@ -97,10 +136,8 @@ export default function GuardianLayout({
                       <DropdownMenuLabel className="text-[10px] uppercase font-black text-muted-foreground p-3 tracking-widest">Account Details</DropdownMenuLabel>
                       <DropdownMenuSeparator className="bg-muted/50" />
                       
-                      <DropdownMenuItem asChild className="p-0 border-none">
-                        <Link href="/profile" className="flex items-center gap-3 p-3 text-xs font-bold focus:bg-muted/50 cursor-pointer w-full">
-                          <Key className="h-4 w-4 text-amber-500" /> Change Password
-                        </Link>
+                      <DropdownMenuItem onClick={() => setIsPasswordModalOpen(true)} className="flex items-center gap-3 p-3 text-xs font-bold focus:bg-muted/50 cursor-pointer w-full">
+                        <Key className="h-4 w-4 text-amber-500" /> Change Password
                       </DropdownMenuItem>
                       
                       <DropdownMenuSeparator className="bg-muted/50" />
@@ -119,6 +156,49 @@ export default function GuardianLayout({
           </main>
           
           <Toaster />
+
+          {/* Change Password Modal */}
+          <Dialog open={isPasswordModalOpen} onOpenChange={setIsPasswordModalOpen}>
+            <DialogContent className="max-w-md bg-background border-border rounded-[1.5rem] p-8">
+              <DialogHeader className="space-y-3 mb-6">
+                <div className="flex items-center gap-2 text-amber-500">
+                  <Key className="h-5 w-5" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.4em]">Security Settings</span>
+                </div>
+                <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter">
+                  Change <span className="text-amber-500">Password</span>
+                </DialogTitle>
+                <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                  Update your account password.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4">
+                <Input
+                  type="password"
+                  placeholder="Current Password"
+                  value={oldPassword}
+                  onChange={(e) => setOldPassword(e.target.value)}
+                  className="bg-background border-amber-500/30 focus:border-amber-500 h-12"
+                />
+                <Input
+                  type="password"
+                  placeholder="New Password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="bg-background border-amber-500/30 focus:border-amber-500 h-12"
+                  onKeyDown={(e) => { if (e.key === 'Enter') handlePasswordChange(); }}
+                />
+                <Button
+                  onClick={handlePasswordChange}
+                  disabled={!oldPassword || !newPassword || isChangingPassword}
+                  className="w-full h-12 rounded-xl bg-amber-500 hover:bg-amber-600 text-black text-[11px] font-black uppercase tracking-[0.3em]"
+                >
+                  {isChangingPassword ? 'Updating...' : 'Confirm'}
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+
         </div>
       </SocketProvider>
     </QueryProvider>
