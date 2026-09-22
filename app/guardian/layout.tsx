@@ -11,6 +11,7 @@ import { NotificationHandler } from '@/components/providers/notification-handler
 import { NotificationPanel } from '@/modules/notification/components/notification-panel';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function GuardianLayout({
   children,
@@ -68,6 +69,7 @@ export default function GuardianLayout({
                </div>
                
                <div className="flex items-center gap-4">
+                  <ThemeToggle />
                   <NotificationPanel />
                   <div className="h-8 w-[1px] bg-muted mx-2 hidden sm:block" />
                   <div className="flex flex-col items-end">
