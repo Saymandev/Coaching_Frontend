@@ -41,10 +41,13 @@ const teacherStyles = [
 
 async function getTeachers(): Promise<Teacher[]> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1'}/teacher?limit=50`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1'}/teacher?limit=50&_v=2`, {
       next: { revalidate: 3600 }
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      console.error('Teacher API returned error:', res.status, res.statusText);
+      return [];
+    }
     const json = await res.json();
     return Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []);
   } catch (error) {
