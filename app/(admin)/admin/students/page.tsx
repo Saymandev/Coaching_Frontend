@@ -159,11 +159,6 @@ export default function StudentsPage() {
     }
 
     if (selectedStudent) {
-      // Strip UI-only fields for updates to satisfy strict backend DTO
-      delete payload.createGuardianProfile;
-      delete payload.guardianEmail;
-      delete payload.guardianPassword;
-
       updateStudent.mutate(
         { id: selectedStudent._id, data: payload },
         { onSuccess: () => setIsModalOpen(false) }

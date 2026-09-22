@@ -80,7 +80,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
         hscRegistration: initialData.hscRegistration,
         board: initialData.board,
         avatarUrl: initialData.user?.avatarUrl || initialData.avatarUrl,
-        guardian: (initialData as any).guardian?._id || (initialData as any).guardian || '',
+        guardian: (initialData as any).guardian?._id || (initialData as any).guardian || 'none',
       });
     }
   }, [initialData, form]);
@@ -307,7 +307,6 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
               )}
             />
 
-            {!initialData && (
               <div className="space-y-4">
                 <FormField
                   control={form.control}
@@ -368,7 +367,6 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                   </div>
                 )}
               </div>
-            )}
             <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
                <Zap className="h-5 w-5 text-amber-500 shrink-0" />
                <p className="text-[8px] md:text-[9px] font-medium text-amber-500/60 uppercase leading-relaxed">The guardian will be able to see the student's progress and results.</p>
