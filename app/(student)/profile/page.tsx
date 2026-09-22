@@ -28,6 +28,9 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import api from '@/lib/api-client';
@@ -40,6 +43,10 @@ export default function StudentProfilePage() {
   const queryClient = useQueryClient();
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement>(null);
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [passwordData, setPasswordData] = useState({ oldPass: '', newPass: '' });
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
+  
   const { toast } = useToast();
 
   const { data, isLoading: loading, refetch } = useQuery({
@@ -105,15 +112,38 @@ export default function StudentProfilePage() {
         title: "Avatar Updated",
         description: "Your profile picture has been successfully changed."
       });
-    } catch (error) {
+    } catch (error: any) {
       toast({
-        variant: "destructive",
-        title: "Update Failed",
-        description: "Failed to upload and save your new avatar."
+        variant: 'destructive',
+        title: 'Error Uploading Biometric',
+        description: error.response?.data?.message || 'Upload failed',
       });
     } finally {
       setIsUploadingAvatar(false);
       if (avatarInputRef.current) avatarInputRef.current.value = '';
+    }
+  };
+
+  const handlePasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!passwordData.oldPass || !passwordData.newPass) return;
+    setIsChangingPassword(true);
+    try {
+      await api.patch('/user/password', passwordData);
+      toast({
+        title: 'Security Protocol Updated',
+        description: 'Your password has been successfully changed.',
+      });
+      setIsPasswordModalOpen(false);
+      setPasswordData({ oldPass: '', newPass: '' });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Protocol Error',
+        description: error.response?.data?.message || 'Failed to change password.',
+      });
+    } finally {
+      setIsChangingPassword(false);
     }
   };
 
@@ -261,8 +291,12 @@ export default function StudentProfilePage() {
                           <span className="text-xs font-bold text-muted-foreground/60">Operational Protocol OK</span>
                        </div>
                     </div>
-                    <Button variant="ghost" className="w-full bg-white/[0.03] border border-border/50 hover:bg-muted text-[10px] font-black uppercase tracking-[0.3em] py-6 rounded-2xl">
-                       Update Interface
+                    <Button 
+                       variant="ghost" 
+                       onClick={() => setIsPasswordModalOpen(true)}
+                       className="w-full bg-white/[0.03] border border-border/50 hover:bg-muted text-[10px] font-black uppercase tracking-[0.3em] py-6 rounded-2xl"
+                    >
+                       Change Password
                     </Button>
                  </CardContent>
               </Card>
@@ -382,6 +416,57 @@ export default function StudentProfilePage() {
            </div>
         </div>
       </div>
+
+      <Dialog open={isPasswordModalOpen} onOpenChange={setIsPasswordModalOpen}>
+        <DialogContent className="sm:max-w-[425px] border-border/50 bg-card rounded-[2rem] overflow-hidden">
+          <DialogHeader className="p-8 pb-4">
+            <div className="flex items-center gap-3 text-brand-500 mb-2">
+              <Shield className="h-5 w-5" />
+              <span className="text-[10px] font-black uppercase tracking-[0.4em]">Security</span>
+            </div>
+            <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
+              Change <span className="text-brand-500">Password</span>
+            </DialogTitle>
+            <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+              Update your authentication credentials.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="px-8 pb-8">
+            <form onSubmit={handlePasswordChange} className="space-y-6">
+              <div className="space-y-2">
+                <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Current Password</Label>
+                <Input 
+                  type="password" 
+                  value={passwordData.oldPass}
+                  onChange={(e) => setPasswordData(prev => ({ ...prev, oldPass: e.target.value }))}
+                  className="h-14 rounded-2xl bg-muted/50 border-border/50 font-mono"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">New Password</Label>
+                <Input 
+                  type="password" 
+                  value={passwordData.newPass}
+                  onChange={(e) => setPasswordData(prev => ({ ...prev, newPass: e.target.value }))}
+                  className="h-14 rounded-2xl bg-muted/50 border-border/50 font-mono"
+                  placeholder="••••••••"
+                  minLength={6}
+                  required
+                />
+              </div>
+              <Button 
+                type="submit" 
+                disabled={isChangingPassword}
+                className="w-full h-14 rounded-2xl bg-brand-500 text-black text-[11px] font-black uppercase tracking-[0.3em] shadow-2xl shadow-brand-500/20"
+              >
+                {isChangingPassword ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Update Protocol'}
+              </Button>
+            </form>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

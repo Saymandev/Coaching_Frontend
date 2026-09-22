@@ -21,18 +21,18 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Loader2, ShieldAlert, ArrowLeft, CheckCircle2 } from 'lucide-react';
 
 const forgotSchema = z.object({
-  email: z.string().email('Please enter a valid email address.'),
+  identifier: z.string().min(3, 'Please enter a valid phone number or email.'),
 });
 
 const resetSchema = z.object({
-  email: z.string().email(),
+  identifier: z.string().min(3, 'Please enter a valid phone number or email.'),
   otp: z.string().length(6, 'Verification code must be 6 digits.'),
   newPass: z.string().min(6, 'New password must be at least 6 characters.'),
 });
 
 export default function ForgotPasswordPage() {
   const [step, setStep] = useState<'request' | 'reset' | 'success'>('request');
-  const [email, setEmail] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -42,19 +42,19 @@ export default function ForgotPasswordPage() {
 
   const resetForm = useForm<z.infer<typeof resetSchema>>({
     resolver: zodResolver(resetSchema),
-    defaultValues: { email: '', otp: '', newPass: '' },
+    defaultValues: { identifier: '', otp: '', newPass: '' },
   });
 
   const onRequest = async (data: z.infer<typeof forgotSchema>) => {
     setIsLoading(true);
     try {
-      await AuthService.forgotPassword(data.email);
-      setEmail(data.email);
-      resetForm.setValue('email', data.email);
+      await AuthService.forgotPassword(data.identifier);
+      setIdentifier(data.identifier);
+      resetForm.setValue('identifier', data.identifier);
       setStep('reset');
       toast({
         title: 'Verification Code Sent',
-        description: 'A verification code has been sent to your email.',
+        description: 'A verification code has been sent to your registered channel.',
       });
     } catch (error: any) {
       toast({
@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
   const onReset = async (data: z.infer<typeof resetSchema>) => {
     setIsLoading(true);
     try {
-      await AuthService.resetPassword(data);
+      await AuthService.resetPassword({ email: data.identifier, otp: data.otp, newPass: data.newPass });
       setStep('success');
       toast({
         title: 'Password Reset Successful',
@@ -121,7 +121,7 @@ export default function ForgotPasswordPage() {
         </CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
            {step === 'request' 
-             ? 'Enter your email address and we will send you a verification code.' 
+             ? 'Enter your phone number or email and we will send you a verification code.' 
              : 'Enter the verification code and set your new password.'}
         </CardDescription>
       </CardHeader>
@@ -131,12 +131,12 @@ export default function ForgotPasswordPage() {
             <form onSubmit={forgotForm.handleSubmit(onRequest)} className="space-y-6">
               <FormField
                 control={forgotForm.control}
-                name="email"
+                name="identifier"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email Address</FormLabel>
+                    <FormLabel>Phone Number or Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="example@email.com" {...field} />
+                      <Input placeholder="01XXX-XXXXXX or email" {...field} />
                     </FormControl>
                     <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                   </FormItem>

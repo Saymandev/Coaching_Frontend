@@ -16,8 +16,8 @@ export const AuthService = {
     return data;
   },
 
-  forgotPassword: async (email: string) => {
-    const { data } = await api.post('/auth/forgot-password', { email });
+  forgotPassword: async (identifier: string) => {
+    const { data } = await api.post('/auth/forgot-password', { identifier });
     return data;
   },
 
