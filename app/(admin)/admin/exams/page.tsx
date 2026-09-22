@@ -190,13 +190,18 @@ export default function ExamsPage() {
       />
 
       {/* Exam Configuration Modal */}
-      <ExamForm 
-        open={isModalOpen} 
-        onOpenChange={setIsModalOpen} 
-        onSubmit={handleFormSubmit}
-        initialData={selectedExam}
-        isLoading={createExam.isPending || updateExam.isPending}
-      />
+      {isModalOpen && (
+        <ExamForm 
+          open={isModalOpen} 
+          onOpenChange={(open) => {
+            setIsModalOpen(open);
+            if (!open) setSelectedExam(null);
+          }} 
+          onSubmit={handleFormSubmit}
+          initialData={selectedExam}
+          isLoading={createExam.isPending || updateExam.isPending}
+        />
+      )}
 
       <UnblockStudentModal 
         isOpen={isUnblockModalOpen}

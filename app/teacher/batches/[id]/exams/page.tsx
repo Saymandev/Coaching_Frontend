@@ -264,14 +264,19 @@ export default function BatchExamsPage() {
         )}
       </div>
 
-      {/* Tactical Modals */}
-      <ExamForm 
-        open={isFormOpen}
-        onOpenChange={setIsFormOpen}
-        onSubmit={(data) => editingExam ? updateMutation.mutate(data) : createMutation.mutate(data)}
-        initialData={editingExam}
-        isLoading={createMutation.isPending || updateMutation.isPending}
-      />
+      {/* Modal is mounted conditionally to ensure form state is fully wiped when closed */}
+      {isFormOpen && (
+        <ExamForm 
+          open={isFormOpen}
+          onOpenChange={(open) => {
+            setIsFormOpen(open);
+            if (!open) setEditingExam(undefined);
+          }}
+          onSubmit={(data) => editingExam ? updateMutation.mutate(data) : createMutation.mutate(data)}
+          initialData={editingExam}
+          isLoading={createMutation.isPending || updateMutation.isPending}
+        />
+      )}
     </div>
   );
 }
