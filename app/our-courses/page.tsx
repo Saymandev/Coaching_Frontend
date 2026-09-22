@@ -107,7 +107,7 @@ export default function PublicCoursesPage() {
   {/* =====================================================
       HERO
   ====================================================== */}
-  <section className="relative px-4 pb-8 pt-12 sm:px-6 sm:pb-10 sm:pt-16 lg:px-8 lg:pt-20">
+  <section className="relative px-4 pb-8 pt-12 sm:px-6 sm:pb-10 sm:pt-16 lg:px-8">
 
     <div className="mx-auto max-w-4xl text-center">
 
