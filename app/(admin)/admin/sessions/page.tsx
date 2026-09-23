@@ -18,6 +18,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
 import { 
   Table, 
   TableBody, 
@@ -30,12 +31,11 @@ import { formatDistanceToNow } from 'date-fns';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { MatrixFilter, FilterField } from '@/components/admin/matrix-filter';
 
 export default function ActiveSessionsPage() {
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
-  const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [viewMode, setViewMode] = useState<'grid' | 'table'>('table');
   type DateRangePreset = 'live' | 'yesterday' | '3days';
   const [timeRange, setTimeRange] = useState<DateRangePreset>('live');
 
@@ -55,9 +55,9 @@ export default function ActiveSessionsPage() {
   };
 
   const filteredSessions = sessions.filter((s: any) => 
-    s.fullName.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    s.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    s.role.toLowerCase().includes(searchTerm.toLowerCase())
+    s.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    s.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    s.role?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -82,15 +82,13 @@ export default function ActiveSessionsPage() {
         </div>
 
         <div className="w-full md:w-[600px] flex items-center gap-4">
-           <div className="flex-1">
-             <MatrixFilter 
-              onSearch={setSearchTerm}
-              onFilterChange={() => {}}
-              onClear={() => setSearchTerm('')}
-              filters={[]} // Simple search for now
-              currentValues={{}}
-              placeholder="Search active STUDENT..."
-              searchValue={searchTerm}
+           <div className="relative flex-1">
+             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50" />
+             <Input 
+               placeholder="Search active STUDENT..."
+               value={searchTerm}
+               onChange={(e) => setSearchTerm(e.target.value)}
+               className="pl-10 h-10 rounded-xl bg-muted/30 border-border/50 text-xs font-bold"
              />
            </div>
            <div className="flex items-center gap-1 bg-muted/30 border border-border/50 rounded-xl p-1 shrink-0">
