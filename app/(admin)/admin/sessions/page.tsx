@@ -35,6 +35,7 @@ import { MatrixFilter, FilterField } from '@/components/admin/matrix-filter';
 export default function ActiveSessionsPage() {
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
+  const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   type DateRangePreset = 'live' | 'yesterday' | '3days';
   const [timeRange, setTimeRange] = useState<DateRangePreset>('live');
 
