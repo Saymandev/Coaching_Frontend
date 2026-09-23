@@ -284,16 +284,18 @@ export default function StudentExamsPage() {
                            </>
                         )}
 
-                        <Button 
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleLaunch(exam._id || exam.id, true);
-                          }}
-                          disabled={startExam.isPending}
-                          className="h-10 px-4 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white font-black uppercase tracking-widest text-[10px] transition-all"
-                        >
-                           {startExam.isPending ? "SYNCING..." : "TAKE AS PRACTICE"}
-                        </Button>
+                        {(!exam.endTime || new Date(exam.endTime) <= currentTime || exam.status === 'completed') && (
+                          <Button 
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleLaunch(exam._id || exam.id, true);
+                            }}
+                            disabled={startExam.isPending}
+                            className="h-10 px-4 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white font-black uppercase tracking-widest text-[10px] transition-all"
+                          >
+                             {startExam.isPending ? "SYNCING..." : "TAKE AS PRACTICE"}
+                          </Button>
+                        )}
                       </div>
                    </div>
                  );
