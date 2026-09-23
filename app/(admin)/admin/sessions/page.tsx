@@ -35,8 +35,24 @@ import { MatrixFilter, FilterField } from '@/components/admin/matrix-filter';
 export default function ActiveSessionsPage() {
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
-  const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
-  const { sessions, isLoading, terminateSession, isTerminating } = useActiveSessions();
+  type DateRangePreset = 'live' | 'yesterday' | '3days';
+  const [timeRange, setTimeRange] = useState<DateRangePreset>('live');
+
+  let dateRangeParams = undefined;
+  if (timeRange === 'yesterday') {
+    const start = new Date();
+    start.setDate(start.getDate() - 1);
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start);
+    end.setHours(23, 59, 59, 999);
+    dateRangeParams = { startDate: start, endDate: end };
+  } else if (timeRange === '3days') {
+    const start = new Date();
+    start.setDate(start.getDate() - 3);
+    dateRangeParams = { startDate: start, endDate: new Date() };
+  }
+
+  const { sessions, isLoading, terminateSession, isTerminating } = useActiveSessions(dateRangeParams);
 
   const handleTerminate = (userId: string, name: string) => {
     if (confirm(`Are you sure you want to LOGOUT for ${name}? They will be forced to log in again.`)) {
@@ -90,7 +106,33 @@ export default function ActiveSessionsPage() {
               searchValue={searchTerm}
              />
            </div>
-           <div className="flex items-center gap-1 bg-muted/30 border border-border/50 rounded-xl p-1">
+           <div className="flex items-center gap-1 bg-muted/30 border border-border/50 rounded-xl p-1 shrink-0">
+             <Button
+               variant={timeRange === 'live' ? 'default' : 'ghost'}
+               size="sm"
+               className={`h-8 px-3 rounded-lg text-[10px] font-black tracking-widest uppercase ${timeRange === 'live' ? 'bg-brand-500 text-black' : 'text-muted-foreground hover:text-brand-500'}`}
+               onClick={() => setTimeRange('live')}
+             >
+               Live
+             </Button>
+             <Button
+               variant={timeRange === 'yesterday' ? 'default' : 'ghost'}
+               size="sm"
+               className={`h-8 px-3 rounded-lg text-[10px] font-black tracking-widest uppercase ${timeRange === 'yesterday' ? 'bg-brand-500 text-black' : 'text-muted-foreground hover:text-brand-500'}`}
+               onClick={() => setTimeRange('yesterday')}
+             >
+               Yesterday
+             </Button>
+             <Button
+               variant={timeRange === '3days' ? 'default' : 'ghost'}
+               size="sm"
+               className={`h-8 px-3 rounded-lg text-[10px] font-black tracking-widest uppercase ${timeRange === '3days' ? 'bg-brand-500 text-black' : 'text-muted-foreground hover:text-brand-500'}`}
+               onClick={() => setTimeRange('3days')}
+             >
+               Last 3 Days
+             </Button>
+           </div>
+           <div className="flex items-center gap-1 bg-muted/30 border border-border/50 rounded-xl p-1 shrink-0">
              <Button
                variant={viewMode === 'grid' ? 'default' : 'ghost'}
                size="icon"
@@ -115,7 +157,7 @@ export default function ActiveSessionsPage() {
       {isLoading ? (
         <div className="p-20 text-center">
           <Loader2 className="h-12 w-12 animate-spin text-brand-500 mx-auto mb-4 opacity-20" />
-          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Synchronizing Live Feed...</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Synchronizing Session Feed...</p>
         </div>
       ) : viewMode === 'grid' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -130,7 +172,9 @@ export default function ActiveSessionsPage() {
                        ) : (
                          <UserIcon className="h-6 w-6 text-muted-foreground/20" />
                        )}
-                       <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-brand-500 border-4 border-[#0a0a0a]" />
+                       {session.currentSessionId && timeRange === 'live' && (
+                         <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-brand-500 border-4 border-[#0a0a0a]" />
+                       )}
                     </div>
                     <div className="flex flex-col">
                       <span className="text-sm font-black text-foreground">{session.fullName}</span>
@@ -205,7 +249,9 @@ export default function ActiveSessionsPage() {
                            ) : (
                              <UserIcon className="h-5 w-5 text-muted-foreground/20" />
                            )}
-                           <div className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-brand-500 border-2 border-[#0a0a0a]" />
+                           {session.currentSessionId && timeRange === 'live' && (
+                             <div className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-brand-500 border-2 border-[#0a0a0a]" />
+                           )}
                         </div>
                         <span className="text-sm font-black text-foreground">{session.fullName}</span>
                       </div>
@@ -221,20 +267,24 @@ export default function ActiveSessionsPage() {
                     <TableCell className="px-8 py-5">
                       <div className="flex flex-col">
                         <span className="text-[11px] font-black text-foreground">{formatDistanceToNow(new Date(session.lastActivity))} ago</span>
-                        <div className="h-1 w-20 bg-muted/50 rounded-full overflow-hidden mt-2">
-                           <div className="h-full bg-brand-500 w-full animate-pulse opacity-40" />
-                        </div>
+                        {session.currentSessionId && timeRange === 'live' && (
+                          <div className="h-1 w-20 bg-muted/50 rounded-full overflow-hidden mt-2">
+                             <div className="h-full bg-brand-500 w-full animate-pulse opacity-40" />
+                          </div>
+                        )}
                       </div>
                     </TableCell>
                     <TableCell className="px-8 py-5 text-right">
-                      <Button 
-                        variant="ghost" 
-                        size="icon" 
-                        onClick={() => handleTerminate(session._id, session.fullName)}
-                        className="h-10 w-10 text-muted-foreground/40 hover:text-red-500 hover:bg-red-500/10 transition-all rounded-xl"
-                      >
-                        <XCircle className="h-5 w-5" />
-                      </Button>
+                      {timeRange === 'live' && (
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          onClick={() => handleTerminate(session._id, session.fullName)}
+                          className="h-10 w-10 text-muted-foreground/40 hover:text-red-500 hover:bg-red-500/10 transition-all rounded-xl"
+                        >
+                          <XCircle className="h-5 w-5" />
+                        </Button>
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}

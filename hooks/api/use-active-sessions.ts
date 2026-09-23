@@ -1,16 +1,28 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api-client';
 
-export const useActiveSessions = () => {
+export const useActiveSessions = (dateRange?: { startDate: Date; endDate: Date }) => {
   const queryClient = useQueryClient();
 
+  const isHistorical = !!dateRange;
+
   const activeSessionsQuery = useQuery({
-    queryKey: ['active-sessions'],
+    queryKey: ['active-sessions', dateRange],
     queryFn: async () => {
-      const { data } = await api.get('/user/active-sessions');
-      return data;
+      if (isHistorical) {
+        const { data } = await api.get('/user/historical-active-sessions', {
+          params: {
+            startDate: dateRange.startDate.toISOString(),
+            endDate: dateRange.endDate.toISOString(),
+          }
+        });
+        return data;
+      } else {
+        const { data } = await api.get('/user/active-sessions');
+        return data;
+      }
     },
-    refetchInterval: 30000, // Sync every 30 seconds
+    refetchInterval: isHistorical ? false : 30000, // Disable auto-refetch for historical data
   });
 
   const terminateSessionMutation = useMutation({
