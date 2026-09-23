@@ -39,21 +39,7 @@ export default function ActiveSessionsPage() {
   type DateRangePreset = 'live' | 'yesterday' | '3days';
   const [timeRange, setTimeRange] = useState<DateRangePreset>('live');
 
-  let dateRangeParams = undefined;
-  if (timeRange === 'yesterday') {
-    const start = new Date();
-    start.setDate(start.getDate() - 1);
-    start.setHours(0, 0, 0, 0);
-    const end = new Date(start);
-    end.setHours(23, 59, 59, 999);
-    dateRangeParams = { startDate: start, endDate: end };
-  } else if (timeRange === '3days') {
-    const start = new Date();
-    start.setDate(start.getDate() - 3);
-    dateRangeParams = { startDate: start, endDate: new Date() };
-  }
-
-  const { sessions, isLoading, terminateSession, isTerminating } = useActiveSessions(dateRangeParams);
+  const { sessions, isLoading, terminateSession, isTerminating } = useActiveSessions(timeRange);
 
   const handleTerminate = (userId: string, name: string) => {
     if (confirm(`Are you sure you want to LOGOUT for ${name}? They will be forced to log in again.`)) {
