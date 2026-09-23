@@ -94,7 +94,7 @@ export default function StudentDashboard() {
 
   // Shared Exam Launch Handler
   const handleExamLaunch = (examId: string) => {
-    startExam.mutate(examId, {
+    startExam.mutate({ id: examId }, {
       onSuccess: (data) => {
         router.push(`/courses/exams/${data.attemptId}`);
       }
