@@ -110,7 +110,7 @@ export default function RoutinePage() {
                 </thead>
                 <tbody className="divide-y divide-white/5">
                   {upcomingExams.map((exam: any) => (
-                    <tr key={exam._id} className="hover:bg-muted/50 transition-colors group">
+                    <tr key={exam._id || exam.id} className="hover:bg-muted/50 transition-colors group">
                       <td className="px-8 py-6 whitespace-nowrap">
                         <div className="font-bold text-blue-400 text-lg">{format(new Date(exam.startTime), 'dd MMM yyyy')}</div>
                         <div className="text-[10px] text-muted-foreground font-black tracking-widest uppercase mt-1">
@@ -144,11 +144,11 @@ export default function RoutinePage() {
                           <Button 
                             variant="outline"
                             size="sm"
-                            disabled={downloadingId === exam._id}
-                            onClick={() => handleDownloadAdmitCard(exam._id, exam.title)}
+                            disabled={downloadingId === (exam._id || exam.id)}
+                            onClick={() => handleDownloadAdmitCard(exam._id || exam.id, exam.title)}
                             className="h-9 px-4 rounded-xl border-border bg-muted/50 hover:bg-muted text-[10px] font-black uppercase tracking-widest gap-2"
                           >
-                             {downloadingId === exam._id ? (
+                             {downloadingId === (exam._id || exam.id) ? (
                                <Loader2 className="h-3 w-3 animate-spin" />
                              ) : (
                                <Printer className="h-3 w-3" />

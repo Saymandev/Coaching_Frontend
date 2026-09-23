@@ -47,11 +47,11 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
              </div>
           ) : (
              activeExams.map((exam) => {
-               const result = results?.find(r => (r.exam?._id || r.exam) === exam._id);
+               const result = results?.find(r => (r.exam?._id || r.exam) === (exam._id || (exam as any).id));
                const isGraded = result?.isGraded;
 
                return (
-                 <div key={exam._id} className={cn(
+                 <div key={exam._id || (exam as any).id} className={cn(
                    "p-4 sm:p-5 rounded-2xl sm:rounded-[1.8rem] bg-muted/50 border transition-all space-y-3 sm:space-y-4 group/item relative overflow-hidden",
                    result ? "border-border/50 hover:border-brand-500/30" : "border-red-500/30 hover:border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.1)] animate-pulse hover:animate-none"
                  )}>
@@ -98,7 +98,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                       </div>
                     ) : (
                       <Button 
-                        onClick={() => onLaunch(exam._id)}
+                        onClick={() => onLaunch(exam._id || (exam as any).id)}
                         className="w-full h-10 sm:h-12 rounded-lg sm:rounded-xl bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/10 group/btn"
                       >
                          <div className="flex items-center justify-center gap-2 sm:gap-3">

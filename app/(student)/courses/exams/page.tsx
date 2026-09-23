@@ -178,7 +178,7 @@ export default function StudentExamsPage() {
            </div>
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {activeExams.map((exam: any) => (
-                <div key={exam._id} className="group relative overflow-hidden rounded-[2.5rem] border border-brand-500/20 bg-background p-8 hover:border-brand-500/40 transition-all shadow-2xl shadow-brand-500/5">
+                <div key={exam._id || exam.id} className="group relative overflow-hidden rounded-[2.5rem] border border-brand-500/20 bg-background p-8 hover:border-brand-500/40 transition-all shadow-2xl shadow-brand-500/5">
                    <div className="absolute top-0 right-0 p-12 -m-6 bg-brand-500/5 blur-3xl rounded-full group-hover:scale-150 transition-all" />
                    
                    <div className="relative z-10 space-y-6">
@@ -215,7 +215,7 @@ export default function StudentExamsPage() {
                       </div>
 
                       <Button 
-                        onClick={() => handleLaunch(exam._id)}
+                        onClick={() => handleLaunch(exam._id || exam.id)}
                         className="w-full h-12 bg-white hover:bg-brand-500 text-black font-black uppercase tracking-widest text-[10px] rounded-xl shadow-xl shadow-white/5 transition-all"
                         disabled={startExam.isPending}
                       >
@@ -237,12 +237,12 @@ export default function StudentExamsPage() {
             
             <div className="space-y-4">
                {pastExams.length > 0 ? pastExams.map((exam: any) => {
-                 const result = results.find((r: any) => (r.exam?._id || r.exam) === exam._id);
+                 const result = results.find((r: any) => (r.exam?._id || r.exam) === (exam._id || exam.id));
                  const isGraded = result?.isGraded;
 
                  return (
                     <div 
-                      key={exam._id} 
+                      key={exam._id || exam.id} 
                       className={cn(
                         "p-6 bg-muted/50 border border-border/50 rounded-3xl flex items-center justify-between group transition-all",
                         result && isGraded ? "hover:border-brand-500/30 cursor-pointer" : "hover:border-purple-500/20"
@@ -287,7 +287,7 @@ export default function StudentExamsPage() {
                         <Button 
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleLaunch(exam._id, true);
+                            handleLaunch(exam._id || exam.id, true);
                           }}
                           disabled={startExam.isPending}
                           className="h-10 px-4 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white font-black uppercase tracking-widest text-[10px] transition-all"
