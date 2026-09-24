@@ -509,6 +509,15 @@ export default function ResultsPage() {
   };
 
   const handleViewDetails = async (result: Result) => {
+    if (isCombinedMode) {
+      toast({
+        title: "Details Not Available",
+        description: "Question breakdown is only available for individual exams, not combined rankings.",
+        variant: "default"
+      });
+      return;
+    }
+
     setSelectedResult(result);
     setIsDetailOpen(true);
     setIsLoadingDetail(true);
@@ -528,7 +537,7 @@ export default function ResultsPage() {
       // Fallback to list data
       setFullResult(result);
       const initialMarks: Record<string, { marks: number; feedback: string }> = {};
-      result.answers.forEach(ans => {
+      (result.answers || []).forEach((ans: any) => {
         initialMarks[ans.questionId] = {
           marks: ans.marksObtained,
           feedback: ans.teacherFeedback || ''
