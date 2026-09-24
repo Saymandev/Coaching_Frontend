@@ -171,8 +171,6 @@ export default function ResultsPage() {
 
       const printWindow = window.open('', '_blank');
       if (printWindow) {
-      const printWindow = window.open('', '_blank');
-      if (printWindow) {
         let examTitle = "Academic Examination";
         let examBatch = "General Batch";
         
