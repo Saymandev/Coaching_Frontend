@@ -35,7 +35,7 @@ interface ResultTableProps {
   selectedIds?: string[];
   onSelect?: (id: string) => void;
   onSelectAll?: (ids: string[]) => void;
-  examTitle?: string;
+  availableExams?: any[];
 }
 
 export const ResultTable = ({ 
@@ -47,7 +47,7 @@ export const ResultTable = ({
   selectedIds = [],
   onSelect,
   onSelectAll,
-  examTitle
+  availableExams
 }: ResultTableProps) => {
   if (isLoading) {
     return (
@@ -149,7 +149,9 @@ export const ResultTable = ({
                     <BookOpen className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                     <span className="text-xs font-black uppercase italic tracking-tight truncate max-w-[200px]">
                       {(result as any).examsTakenCount 
-                        ? (examTitle || `Mega Ranking (${(result as any).examsTakenCount} Exams)`) 
+                        ? (availableExams 
+                           ? ((result as any).examsTakenRaw || []).map((id: any) => availableExams.find((e: any) => String(e._id) === String(id))?.title).filter(Boolean).join(' + ')
+                           : `Mega Ranking (${(result as any).examsTakenCount} Exams)`)
                         : ((result as any).exam?.title || 'Untitled Exam')}
                     </span>
                   </div>
