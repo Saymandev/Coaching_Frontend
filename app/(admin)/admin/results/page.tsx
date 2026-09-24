@@ -721,6 +721,20 @@ export default function ResultsPage() {
                 Mega Combined Ranking Active
              </div>
           )}
+
+          {(selectedBatchIds.length > 0 || selectedExamIds.length > 0) && (
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setSelectedBatchIds([]);
+                setSelectedExamIds([]);
+                setSelectedIds([]);
+              }}
+              className="text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-red-500"
+            >
+              Clear Selections
+            </Button>
+          )}
         </div>
       </div>
 
