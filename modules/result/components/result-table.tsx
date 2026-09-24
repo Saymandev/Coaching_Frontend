@@ -19,7 +19,8 @@ import {
   ShieldCheck,
   Monitor,
   ScanLine,
-  BookOpen
+  BookOpen,
+  Layers
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -112,7 +113,11 @@ export const ResultTable = ({
                         <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">
                           {result.student?.user?.fullName}
                         </span>
-                        {result.submissionSource === 'omr' ? (
+                        {(result as any).examsTakenCount ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-500/10 border border-brand-500/20 text-[8px] font-black uppercase tracking-wider text-brand-500">
+                            <Layers className="h-2.5 w-2.5" /> Combined
+                          </span>
+                        ) : result.submissionSource === 'omr' ? (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/20 text-[8px] font-black uppercase tracking-wider text-purple-400">
                             <ScanLine className="h-2.5 w-2.5" /> OMR
                           </span>
@@ -158,10 +163,10 @@ export const ResultTable = ({
                 </TableCell>
                 <TableCell className="text-center">
                    <div className="text-[10px] font-bold text-muted-foreground">
-                      {result.submittedAt ? new Date(result.submittedAt).toLocaleDateString() : 'N/A'}
+                      {(result as any).examsTakenCount ? 'Mega Result' : (result.submittedAt ? new Date(result.submittedAt).toLocaleDateString() : '-')}
                    </div>
                    <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest mt-1">
-                      {result.submittedAt ? new Date(result.submittedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Combined Data'}
+                      {(result as any).examsTakenCount ? 'Cross-Exam' : (result.submittedAt ? new Date(result.submittedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '')}
                    </div>
                 </TableCell>
                 <TableCell className="text-right pr-8">

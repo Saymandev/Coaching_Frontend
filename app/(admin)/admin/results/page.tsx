@@ -584,7 +584,7 @@ export default function ResultsPage() {
             Results <ChevronRight className="h-3 w-3" /> Result Analytics
           </div>
         </div>
-        {selectedExamId && (
+        {(selectedExamId || isCombinedMode) && (
           <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 md:mt-0 relative z-10 w-full md:w-auto">
             <Button
               onClick={() => setIsPrintConfigOpen(true)}
@@ -599,7 +599,7 @@ export default function ResultsPage() {
               Board Publication Print
             </Button>
 
-            {(!selectedExam?.batch || (selectedExam.batch as any).isStudentSmsEnabled !== false || (selectedExam.batch as any).isGuardianSmsEnabled !== false) && (
+            {(isCombinedMode || !selectedExam?.batch || (selectedExam.batch as any).isStudentSmsEnabled !== false || (selectedExam.batch as any).isGuardianSmsEnabled !== false) && (
               <Button
                 onClick={() => {
                   if (window.confirm('Are you sure you want to broadcast SMS to all students in this selected batch/exam? This will send their scores and ranks.')) {
