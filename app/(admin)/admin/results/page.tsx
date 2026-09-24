@@ -820,6 +820,7 @@ export default function ResultsPage() {
               selectedIds={selectedIds}
               onSelect={handleSelectResult}
               onSelectAll={handleSelectAllResults}
+              examTitle={isCombinedMode ? exams?.filter((e: any) => selectedExamIds.includes(e._id)).map((e: any) => e.title).join(' + ') : undefined}
             />
 
             {!isCombinedMode && (
