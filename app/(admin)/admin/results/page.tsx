@@ -509,15 +509,6 @@ export default function ResultsPage() {
   };
 
   const handleViewDetails = async (result: Result) => {
-    if (isCombinedMode) {
-      toast({
-        title: "Details Not Available",
-        description: "Question breakdown is only available for individual exams, not combined rankings.",
-        variant: "default"
-      });
-      return;
-    }
-
     setSelectedResult(result);
     setIsDetailOpen(true);
     setIsLoadingDetail(true);
