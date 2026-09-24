@@ -248,12 +248,8 @@ export default function ResultsPage() {
              let graceCorrect = 0;
              if (graceQuestions.length > 0 && res.answers) {
                graceQuestions.forEach((gq: any) => {
-                 const ans = res.answers?.find((a: any) => String(a.questionId) === String(gq._id));
-                 const hasAnswered = ans && ans.studentAnswer && ans.studentAnswer !== '' && ans.studentAnswer !== '-';
-                 if (hasAnswered) {
-                   graceMarks += gq.marks || 1;
-                   graceCorrect += 1;
-                 }
+                 graceMarks += Number(gq.marks || 1);
+                 graceCorrect += 1;
                });
              }
              correct = Math.max(0, (res.totalCorrect ?? 0) - graceCorrect);
