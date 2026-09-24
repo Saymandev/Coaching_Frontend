@@ -684,6 +684,7 @@ export default function ResultsPage() {
                     </label>
                   </div>
                 ))}
+                </div>
               </div>
             </PopoverContent>
           </Popover>
@@ -731,6 +732,7 @@ export default function ResultsPage() {
                     </label>
                   </div>
                 ))}
+                </div>
               </div>
             </PopoverContent>
           </Popover>
