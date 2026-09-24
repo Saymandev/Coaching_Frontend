@@ -602,11 +602,9 @@ export default function ResultsPage() {
             {(isCombinedMode || !selectedExam?.batch || (selectedExam.batch as any).isStudentSmsEnabled !== false || (selectedExam.batch as any).isGuardianSmsEnabled !== false) && (
               <Button
                 onClick={() => {
-                  if (window.confirm('Are you sure you want to broadcast SMS to all students in this selected batch/exam? This will send their scores and ranks.')) {
-                    const text = window.prompt('Optional: Enter any additional text to append to the SMS (leave blank for none):', '');
-                    if (text !== null) {
-                      publishMutation.mutate(text);
-                    }
+                  const text = window.prompt('Are you sure you want to broadcast SMS to all students in this selected batch/exam? This will send their scores and ranks.\n\nOptional: Enter any additional text to append to the end of the SMS (leave blank for none):', '');
+                  if (text !== null) {
+                    publishMutation.mutate(text);
                   }
                 }}
                 disabled={publishMutation.isPending || !results || results.length === 0}
