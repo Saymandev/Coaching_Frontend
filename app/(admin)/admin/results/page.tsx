@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useExams } from '@/hooks/api/use-exams';
-import { useResults } from '@/hooks/api/use-results';
+import { useResults, useCombinedResults } from '@/hooks/api/use-results';
 import { ResultTable } from '@/modules/result/components/result-table';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Result } from '@/types/result';
@@ -41,6 +41,8 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useDebounce } from '@/hooks/use-debounce';
 import { useCourses } from '@/hooks/api/use-courses';
 import { useBatches } from '@/hooks/api/use-batches';
@@ -55,9 +57,13 @@ import { BulkUploadModal } from '@/modules/result/components/bulk-upload-modal';
 import { OfflineEntryModal } from '@/modules/result/components/offline-entry-modal';
 
 export default function ResultsPage() {
-  const [selectedExamId, setSelectedExamId] = useState<string | null>(null);
+  const [selectedExamIds, setSelectedExamIds] = useState<string[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
-  const [selectedBatchId, setSelectedBatchId] = useState<string | null>(null);
+  const [selectedBatchIds, setSelectedBatchIds] = useState<string[]>([]);
+  
+  const selectedExamId = selectedExamIds.length === 1 ? selectedExamIds[0] : null;
+  const selectedBatchId = selectedBatchIds.length === 1 ? selectedBatchIds[0] : null;
+  const isCombinedMode = selectedExamIds.length > 1 || selectedBatchIds.length > 1;
   const [searchTerm, setSearchTerm] = useState('');
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(searchTerm, 500);
@@ -103,13 +109,15 @@ export default function ResultsPage() {
 
   const queryClient = useQueryClient();
   const publishMutation = useMutation({
-    mutationFn: () => ResultService.publishResultsAndSendSms(selectedExamId as string, selectedBatchId || undefined),
+    mutationFn: () => isCombinedMode 
+      ? ResultService.publishCombinedResultsAndSendSms(selectedExamIds, selectedBatchIds.length > 0 ? selectedBatchIds : undefined)
+      : ResultService.publishResultsAndSendSms(selectedExamId as string, selectedBatchId || undefined),
     onSuccess: (data) => {
       toast({
         title: 'SMS Broadcast Complete',
         description: data.message || 'Results published and SMS sent successfully.',
       });
-      if (selectedExamId) {
+      if (selectedExamId && !isCombinedMode) {
         queryClient.invalidateQueries({ queryKey: ['exam', selectedExamId] });
       }
     },
@@ -123,17 +131,25 @@ export default function ResultsPage() {
   });
 
   const handlePrintNoticeBoard = async () => {
-    if (!selectedExamId) return;
+    if (selectedExamIds.length === 0) return;
     setIsPrintingNoticeBoard(true);
     try {
-      const allResultsReq = await ResultService.getAllResults({
-        examId: selectedExamId,
-        batchId: selectedBatchId || undefined,
-        courseId: selectedCourseId || undefined,
-        limit: 10000
-      });
-      const allResults = allResultsReq.data || [];
-      const fullExam = await ExamService.getById(selectedExamId);
+      let allResults = [];
+      let fullExam = null;
+
+      if (isCombinedMode) {
+        const combined = await ResultService.getCombinedResults(selectedExamIds, selectedBatchIds);
+        allResults = combined;
+      } else {
+        const allResultsReq = await ResultService.getAllResults({
+          examId: selectedExamId,
+          batchId: selectedBatchId || undefined,
+          courseId: selectedCourseId || undefined,
+          limit: 10000
+        });
+        allResults = allResultsReq.data || [];
+        fullExam = await ExamService.getById(selectedExamId as string);
+      }
 
       if (!allResults || allResults.length === 0) {
         toast({
@@ -155,8 +171,43 @@ export default function ResultsPage() {
 
       const printWindow = window.open('', '_blank');
       if (printWindow) {
-        const examTitle = selectedExam?.title || "Academic Examination";
-        const totalMarks = selectedExam?.totalMarks || 100;
+      const printWindow = window.open('', '_blank');
+      if (printWindow) {
+        let examTitle = "Academic Examination";
+        let examBatch = "General Batch";
+        
+        if (isCombinedMode) {
+           const selectedExams = exams?.filter((e: any) => selectedExamIds.includes(e._id)) || [];
+           examTitle = selectedExams.map((e: any) => e.title).join(' + ');
+           
+           if (selectedBatchIds.length > 0) {
+             const selectedBatches = batches?.filter((b: any) => selectedBatchIds.includes(b._id)) || [];
+             examBatch = selectedBatches.map((b: any) => b.name).join(', ');
+           } else {
+             // Fallback to exam batches
+             const bNames = Array.from(new Set(selectedExams.map((e: any) => (e.batch as any)?.name).filter(Boolean)));
+             if (bNames.length > 0) examBatch = bNames.join(', ');
+           }
+        } else {
+           examTitle = selectedExam?.title || "Academic Examination";
+           let filteredBatchName = null;
+           if (selectedBatchId && batches) {
+             const b = batches.find((b: any) => b._id === selectedBatchId);
+             if (b) filteredBatchName = b.name;
+           }
+
+           examBatch = filteredBatchName as string;
+           if (!examBatch) {
+             if (selectedExam?.batches && Array.isArray(selectedExam.batches) && selectedExam.batches.length > 0) {
+               examBatch = selectedExam.batches.map((b: any) => b.name || b).join(', ');
+             } else if (selectedExam?.batch) {
+               examBatch = selectedExam.batch.name || selectedExam.batch;
+             } else {
+               examBatch = "General Batch";
+             }
+           }
+        }
+
         const examDate = selectedExam?.createdAt ? new Date(selectedExam.createdAt).toLocaleDateString('en-US', {
           year: 'numeric',
           month: 'long',
@@ -167,25 +218,13 @@ export default function ResultsPage() {
         const selectedCourse = courses?.find((c: any) => c._id === actualCourseId);
         const logoImgTag = `<img src="https://res.cloudinary.com/dy9yjhmex/image/upload/v1785080222/curriculum_assets/uagp7axt6xh4jkkcxnmh.jpg" style="height: 60px; width: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;" alt="Logo" />`;
 
-        let filteredBatchName = null;
-        if (selectedBatchId && batches) {
-          const b = batches.find((b: any) => b._id === selectedBatchId);
-          if (b) filteredBatchName = b.name;
-        }
-
-        let examBatch = filteredBatchName;
-        if (!examBatch) {
-          if (selectedExam?.batches && Array.isArray(selectedExam.batches) && selectedExam.batches.length > 0) {
-            examBatch = selectedExam.batches.map((b: any) => b.name || b).join(', ');
-          } else if (selectedExam?.batch) {
-            examBatch = selectedExam.batch.name || selectedExam.batch;
-          } else {
-            examBatch = "General Batch";
-          }
-        }
-
-        const hasGrace = (fullExam?.questions?.filter((q: any) => q.isGraceMark) || []).length > 0;
-        const hasWritten = (fullExam?.globalBonusMarks || 0) > 0;
+        const hasGrace = isCombinedMode 
+           ? allResults.some(r => (r.graceMarks || 0) > 0) 
+           : (fullExam?.questions?.filter((q: any) => q.isGraceMark) || []).length > 0;
+           
+        const hasWritten = isCombinedMode 
+           ? allResults.some(r => (r.writtenMarks || 0) > 0) 
+           : (fullExam?.globalBonusMarks || 0) > 0;
 
         let currentRank = 1;
         let previousScore: number | null = null;
@@ -195,27 +234,39 @@ export default function ResultsPage() {
           const score = res.totalMarksObtained ?? 0;
           
           // Calculate true "Right" count excluding grace marks that were answered
-          const graceQuestions = fullExam?.questions?.filter((q: any) => q.isGraceMark) || [];
           let graceMarks = 0;
-          let graceCorrect = 0;
-          if (graceQuestions.length > 0 && res.answers) {
-            graceQuestions.forEach((gq: any) => {
-              const ans = res.answers?.find((a: any) => String(a.questionId) === String(gq._id));
-              const hasAnswered = ans && ans.studentAnswer && ans.studentAnswer !== '' && ans.studentAnswer !== '-';
-              if (hasAnswered) {
-                graceMarks += gq.marks || 1;
-                graceCorrect += 1;
-              }
-            });
+          let correct = 0;
+          
+          if (isCombinedMode) {
+             graceMarks = res.graceMarks || 0;
+             correct = Math.max(0, (res.totalCorrect ?? 0) - graceMarks);
+          } else {
+             const graceQuestions = fullExam?.questions?.filter((q: any) => q.isGraceMark) || [];
+             let graceCorrect = 0;
+             if (graceQuestions.length > 0 && res.answers) {
+               graceQuestions.forEach((gq: any) => {
+                 const ans = res.answers?.find((a: any) => String(a.questionId) === String(gq._id));
+                 const hasAnswered = ans && ans.studentAnswer && ans.studentAnswer !== '' && ans.studentAnswer !== '-';
+                 if (hasAnswered) {
+                   graceMarks += gq.marks || 1;
+                   graceCorrect += 1;
+                 }
+               });
+             }
+             correct = Math.max(0, (res.totalCorrect ?? 0) - graceCorrect);
           }
-          const correct = Math.max(0, (res.totalCorrect ?? 0) - graceCorrect);
 
           // Tie-handling logic for DENSE ranking (Primary: Score only)
-          if (previousScore !== null) {
-            if (score < previousScore) {
-              currentRank = currentRank + 1;
+          if (isCombinedMode) {
+            currentRank = res.rank;
+          } else {
+            if (previousScore !== null) {
+              if (score < previousScore) {
+                currentRank = currentRank + 1;
+              }
             }
           }
+          
           previousScore = score;
           previousCorrect = correct;
 
@@ -226,9 +277,9 @@ export default function ResultsPage() {
           const wrong = res.totalWrong ?? 0;
           const skipped = res.totalSkipped ?? 0;
           const penalty = res.totalNegativeMarks ?? 0;
-          const examTotalMarks = res.totalMarks || totalMarks || 100;
+          const examTotalMarks = res.totalMarks || (selectedExam?.totalMarks || 100);
 
-          const writtenMarks = fullExam?.globalBonusMarks || 0;
+          const writtenMarks = isCombinedMode ? (res.writtenMarks || 0) : (fullExam?.globalBonusMarks || 0);
 
           return `
             <tr>
@@ -393,14 +444,22 @@ export default function ResultsPage() {
       setIsPrintingNoticeBoard(false);
     }
   };
-  const { results, pagination, isLoading: isResultsLoading, gradeResult, deleteResult, bulkDeleteResults, sendIndividualSms } = useResults({
+  const { results: normalResults, pagination, isLoading: isNormalLoading, gradeResult, deleteResult, bulkDeleteResults, sendIndividualSms } = useResults({
     page,
     limit: 50,
-    examId: selectedExamId || undefined,
+    examId: !isCombinedMode ? (selectedExamId || undefined) : undefined,
     courseId: selectedCourseId || undefined,
-    batchId: selectedBatchId || undefined,
+    batchId: !isCombinedMode ? (selectedBatchId || undefined) : undefined,
     search: debouncedSearch
   });
+
+  const { combinedResults, isLoading: isCombinedLoading } = useCombinedResults(
+    isCombinedMode ? selectedExamIds : [],
+    isCombinedMode ? selectedBatchIds : []
+  );
+
+  const results = isCombinedMode ? combinedResults : normalResults;
+  const isResultsLoading = isCombinedMode ? isCombinedLoading : isNormalLoading;
 
   const handleSelectResult = (id: string) => {
     setSelectedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
@@ -432,31 +491,16 @@ export default function ResultsPage() {
       type: 'select',
       icon: BookOpen,
       options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
-    },
-    {
-      id: 'batchId',
-      label: 'Batch',
-      type: 'select',
-      icon: LayoutGrid,
-      options: batches?.filter((b: any) => !selectedCourseId || (b.course?._id || b.course) === selectedCourseId).map((b: any) => ({ label: b.name, value: b._id })) || []
-    },
-    {
-      id: 'examId',
-      label: 'Examination',
-      type: 'select',
-      icon: FileText,
-      options: exams?.filter((e: any) => 
-        (!selectedCourseId || (e.course?._id || e.course) === selectedCourseId) &&
-        (!selectedBatchId || (e.batch?._id || e.batch) === selectedBatchId || e.batches?.some((b: any) => (b._id || b) === selectedBatchId))
-      ).map((e: any) => ({ label: e.title, value: e._id })) || []
     }
   ];
 
   const handleFilterChange = (newFilters: Record<string, any>) => {
     if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
-    if (newFilters.courseId !== undefined) setSelectedCourseId(newFilters.courseId);
-    if (newFilters.batchId !== undefined) setSelectedBatchId(newFilters.batchId);
-    if (newFilters.examId !== undefined) setSelectedExamId(newFilters.examId);
+    if (newFilters.courseId !== undefined) {
+       setSelectedCourseId(newFilters.courseId);
+       setSelectedBatchIds([]); // Reset on course change
+       setSelectedExamIds([]);
+    }
     setPage(1);
     setSelectedIds([]); // Reset selection on filter change
   };
@@ -585,17 +629,102 @@ export default function ResultsPage() {
         )}
       </div>
 
-      <MatrixFilter
-        fields={resultFilterFields}
-        onFilterChange={handleFilterChange}
-        initialFilters={{
-          search: searchTerm,
-          courseId: selectedCourseId,
-          batchId: selectedBatchId,
-          examId: selectedExamId
-        }}
-        placeholder="SEARCH RESULTS..."
-      />
+      <div className="flex flex-col gap-4">
+        <MatrixFilter
+          fields={resultFilterFields}
+          onFilterChange={handleFilterChange}
+          initialFilters={{
+            search: searchTerm,
+            courseId: selectedCourseId,
+          }}
+          placeholder="SEARCH RESULTS..."
+        />
+
+        <div className="flex flex-wrap gap-4 items-center">
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="outline" className="h-11 md:h-12 rounded-xl md:rounded-2xl border-border bg-muted/50 text-[9px] font-black uppercase tracking-widest px-6 gap-3">
+                <LayoutGrid className="h-4 w-4" />
+                Select Batches ({selectedBatchIds.length})
+                {selectedBatchIds.length > 0 && (
+                  <span className="bg-brand-500 text-black px-2 py-0.5 rounded-full ml-2">Active</span>
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 bg-background border-border p-4 rounded-2xl max-h-96 overflow-y-auto">
+              <div className="space-y-2">
+                {batches?.filter((b: any) => !selectedCourseId || (b.course?._id || b.course) === selectedCourseId).map((batch: any) => (
+                  <div key={batch._id} className="flex items-center space-x-2 p-2 hover:bg-muted/50 rounded-lg cursor-pointer">
+                    <Checkbox
+                      id={`batch-${batch._id}`}
+                      checked={selectedBatchIds.includes(batch._id)}
+                      onCheckedChange={(checked) => {
+                        if (checked) {
+                          setSelectedBatchIds(prev => [...prev, batch._id]);
+                        } else {
+                          setSelectedBatchIds(prev => prev.filter(id => id !== batch._id));
+                        }
+                      }}
+                    />
+                    <label
+                      htmlFor={`batch-${batch._id}`}
+                      className="text-xs font-bold leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                    >
+                      {batch.name}
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </PopoverContent>
+          </Popover>
+
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="outline" className="h-11 md:h-12 rounded-xl md:rounded-2xl border-border bg-muted/50 text-[9px] font-black uppercase tracking-widest px-6 gap-3">
+                <FileText className="h-4 w-4" />
+                Select Exams ({selectedExamIds.length})
+                {selectedExamIds.length > 0 && (
+                  <span className="bg-brand-500 text-black px-2 py-0.5 rounded-full ml-2">Active</span>
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 bg-background border-border p-4 rounded-2xl max-h-96 overflow-y-auto">
+              <div className="space-y-2">
+                {exams?.filter((e: any) => 
+                  (!selectedCourseId || (e.course?._id || e.course) === selectedCourseId) &&
+                  (selectedBatchIds.length === 0 || selectedBatchIds.includes(e.batch?._id || e.batch) || e.batches?.some((b: any) => selectedBatchIds.includes(b._id || b)))
+                ).map((exam: any) => (
+                  <div key={exam._id} className="flex items-center space-x-2 p-2 hover:bg-muted/50 rounded-lg cursor-pointer">
+                    <Checkbox
+                      id={`exam-${exam._id}`}
+                      checked={selectedExamIds.includes(exam._id)}
+                      onCheckedChange={(checked) => {
+                        if (checked) {
+                          setSelectedExamIds(prev => [...prev, exam._id]);
+                        } else {
+                          setSelectedExamIds(prev => prev.filter(id => id !== exam._id));
+                        }
+                      }}
+                    />
+                    <label
+                      htmlFor={`exam-${exam._id}`}
+                      className="text-xs font-bold leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer line-clamp-2"
+                    >
+                      {exam.title}
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </PopoverContent>
+          </Popover>
+          
+          {isCombinedMode && (
+             <div className="text-[9px] font-black uppercase tracking-widest text-brand-500 bg-brand-500/10 px-3 py-1.5 rounded-full">
+                Mega Combined Ranking Active
+             </div>
+          )}
+        </div>
+      </div>
 
       {results.length === 0 && !isResultsLoading ? (
         <div className="h-96 flex flex-col items-center justify-center border border-dashed border-border/50 rounded-[3rem] bg-muted/30 gap-6 text-center px-8">
@@ -660,13 +789,15 @@ export default function ResultsPage() {
               onSelectAll={handleSelectAllResults}
             />
 
-            <MatrixPagination
-              page={pagination?.page || 1}
-              totalPages={pagination?.totalPages || 1}
-              total={pagination?.total || 0}
-              onPageChange={setPage}
-              label="Results"
-            />
+            {!isCombinedMode && (
+              <MatrixPagination
+                page={pagination?.page || 1}
+                totalPages={pagination?.totalPages || 1}
+                total={pagination?.total || 0}
+                onPageChange={setPage}
+                label="Results"
+              />
+            )}
           </div>
         </div>
       )}

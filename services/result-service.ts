@@ -61,6 +61,16 @@ export const ResultService = {
     return data;
   },
 
+  getCombinedResults: async (examIds: string[], batchIds?: string[]) => {
+    const { data } = await api.post('/result/combined', { examIds, batchIds });
+    return data;
+  },
+
+  publishCombinedResultsAndSendSms: async (examIds: string[], batchIds?: string[]) => {
+    const { data } = await api.post('/result/publish-combined', { examIds, batchIds });
+    return data;
+  },
+
   deleteResult: async (id: string) => {
     const { data } = await api.delete(`/result/${id}`);
     return data;

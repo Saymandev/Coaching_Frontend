@@ -121,3 +121,17 @@ export const useResults = (params?: {
     sendIndividualSms,
   };
 };
+
+export const useCombinedResults = (examIds: string[], batchIds?: string[]) => {
+  const combinedResultsQuery = useQuery({
+    queryKey: ['results', 'combined', examIds, batchIds],
+    queryFn: () => ResultService.getCombinedResults(examIds, batchIds),
+    enabled: examIds.length > 0,
+  });
+
+  return {
+    combinedResults: combinedResultsQuery.data || [],
+    isLoading: combinedResultsQuery.isLoading,
+    refetch: combinedResultsQuery.refetch,
+  };
+};

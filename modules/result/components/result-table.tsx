@@ -145,7 +145,9 @@ export const ResultTable = ({
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/50 border border-border/50">
                     <BookOpen className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                     <span className="text-xs font-black uppercase italic tracking-tight truncate max-w-[200px]">
-                      {(result as any).exam?.title || 'Untitled Exam'}
+                      {(result as any).examsTakenCount 
+                        ? `Mega Ranking (${(result as any).examsTakenCount} Exams)` 
+                        : ((result as any).exam?.title || 'Untitled Exam')}
                     </span>
                   </div>
                   {result.isFlagged && (
@@ -156,10 +158,10 @@ export const ResultTable = ({
                 </TableCell>
                 <TableCell className="text-center">
                    <div className="text-[10px] font-bold text-muted-foreground">
-                      {new Date(result.submittedAt).toLocaleDateString()}
+                      {result.submittedAt ? new Date(result.submittedAt).toLocaleDateString() : 'N/A'}
                    </div>
                    <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest mt-1">
-                      {new Date(result.submittedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      {result.submittedAt ? new Date(result.submittedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Combined Data'}
                    </div>
                 </TableCell>
                 <TableCell className="text-right pr-8">
