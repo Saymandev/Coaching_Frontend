@@ -97,12 +97,17 @@ export default function ResultsPage() {
     documentTitle: `Question_Papers_Exam_${selectedExamId}`,
   });
 
+  const [batchSearchTerm, setBatchSearchTerm] = useState('');
+  const [examSearchTerm, setExamSearchTerm] = useState('');
+  const debouncedBatchSearch = useDebounce(batchSearchTerm, 500);
+  const debouncedExamSearch = useDebounce(examSearchTerm, 500);
+
   const { courses } = useCourses({ limit: 1000 });
-  const { batches } = useBatches({ limit: 1000 });
+  const { batches } = useBatches({ limit: 1000, search: debouncedBatchSearch });
   const { exams, isLoading: isExamsLoading } = useExams({ 
     limit: 1000,
     course: selectedCourseId || undefined,
-    batch: selectedBatchId || undefined
+    search: debouncedExamSearch
   });
 
   const selectedExam = exams?.find((e: any) => e._id === selectedExamId);
@@ -650,8 +655,15 @@ export default function ResultsPage() {
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-72 bg-background border-border p-4 rounded-2xl max-h-96 overflow-y-auto">
-              <div className="space-y-2">
-                {batches?.filter((b: any) => !selectedCourseId || (b.course?._id || b.course) === selectedCourseId).map((batch: any) => (
+              <div className="space-y-4">
+                <Input 
+                  placeholder="Search batches..." 
+                  value={batchSearchTerm}
+                  onChange={(e) => setBatchSearchTerm(e.target.value)}
+                  className="h-8 text-xs rounded-lg bg-muted/50 border-border"
+                />
+                <div className="space-y-2">
+                  {batches?.filter((b: any) => !selectedCourseId || (b.course?._id || b.course) === selectedCourseId).map((batch: any) => (
                   <div key={batch._id} className="flex items-center space-x-2 p-2 hover:bg-muted/50 rounded-lg cursor-pointer">
                     <Checkbox
                       id={`batch-${batch._id}`}
@@ -687,11 +699,18 @@ export default function ResultsPage() {
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-72 bg-background border-border p-4 rounded-2xl max-h-96 overflow-y-auto">
-              <div className="space-y-2">
-                {exams?.filter((e: any) => 
-                  (!selectedCourseId || (e.course?._id || e.course) === selectedCourseId) &&
-                  (selectedBatchIds.length === 0 || selectedBatchIds.includes(e.batch?._id || e.batch) || e.batches?.some((b: any) => selectedBatchIds.includes(b._id || b)))
-                ).map((exam: any) => (
+              <div className="space-y-4">
+                <Input 
+                  placeholder="Search exams..." 
+                  value={examSearchTerm}
+                  onChange={(e) => setExamSearchTerm(e.target.value)}
+                  className="h-8 text-xs rounded-lg bg-muted/50 border-border"
+                />
+                <div className="space-y-2">
+                  {exams?.filter((e: any) => 
+                    (!selectedCourseId || (e.course?._id || e.course) === selectedCourseId) &&
+                    (selectedBatchIds.length === 0 || selectedBatchIds.includes(e.batch?._id || e.batch) || e.batches?.some((b: any) => selectedBatchIds.includes(b._id || b)))
+                  ).map((exam: any) => (
                   <div key={exam._id} className="flex items-center space-x-2 p-2 hover:bg-muted/50 rounded-lg cursor-pointer">
                     <Checkbox
                       id={`exam-${exam._id}`}
