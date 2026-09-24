@@ -88,7 +88,7 @@ export default function ExamResultsPage() {
 
   const queryClient = useQueryClient();
   const publishMutation = useMutation({
-    mutationFn: () => ResultService.publishResultsAndSendSms(examId),
+    mutationFn: (customText?: string) => ResultService.publishResultsAndSendSms(examId, undefined, customText),
     onSuccess: (data) => {
       toast({
         title: 'SMS Broadcast Complete',
@@ -174,7 +174,10 @@ export default function ExamResultsPage() {
               <Button 
                 onClick={() => {
                   if (window.confirm('Are you sure you want to broadcast SMS to all students in this exam? This will send their scores and ranks.')) {
-                    publishMutation.mutate();
+                    const text = window.prompt('Optional: Enter any additional text to append to the SMS (leave blank for none):', '');
+                    if (text !== null) {
+                      publishMutation.mutate(text);
+                    }
                   }
                 }}
                 disabled={publishMutation.isPending || results.length === 0}

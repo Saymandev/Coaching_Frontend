@@ -114,9 +114,9 @@ export default function ResultsPage() {
 
   const queryClient = useQueryClient();
   const publishMutation = useMutation({
-    mutationFn: () => isCombinedMode 
-      ? ResultService.publishCombinedResultsAndSendSms(selectedExamIds, selectedBatchIds.length > 0 ? selectedBatchIds : undefined)
-      : ResultService.publishResultsAndSendSms(selectedExamId as string, selectedBatchId || undefined),
+    mutationFn: (customText?: string) => isCombinedMode 
+      ? ResultService.publishCombinedResultsAndSendSms(selectedExamIds, selectedBatchIds.length > 0 ? selectedBatchIds : undefined, customText)
+      : ResultService.publishResultsAndSendSms(selectedExamId as string, selectedBatchId || undefined, customText),
     onSuccess: (data) => {
       toast({
         title: 'SMS Broadcast Complete',
@@ -248,8 +248,12 @@ export default function ResultsPage() {
              let graceCorrect = 0;
              if (graceQuestions.length > 0 && res.answers) {
                graceQuestions.forEach((gq: any) => {
-                 graceMarks += Number(gq.marks || 1);
-                 graceCorrect += 1;
+                 const ans = res.answers?.find((a: any) => String(a.questionId) === String(gq._id));
+                 const hasAnswered = ans && ans.studentAnswer && ans.studentAnswer !== '' && ans.studentAnswer !== '-';
+                 if (hasAnswered) {
+                   graceMarks += Number(gq.marks || 1);
+                   graceCorrect += 1;
+                 }
                });
              }
              correct = Math.max(0, (res.totalCorrect ?? 0) - graceCorrect);
@@ -599,7 +603,10 @@ export default function ResultsPage() {
               <Button
                 onClick={() => {
                   if (window.confirm('Are you sure you want to broadcast SMS to all students in this selected batch/exam? This will send their scores and ranks.')) {
-                    publishMutation.mutate();
+                    const text = window.prompt('Optional: Enter any additional text to append to the SMS (leave blank for none):', '');
+                    if (text !== null) {
+                      publishMutation.mutate(text);
+                    }
                   }
                 }}
                 disabled={publishMutation.isPending || !results || results.length === 0}

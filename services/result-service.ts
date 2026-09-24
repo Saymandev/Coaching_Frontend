@@ -56,8 +56,8 @@ export const ResultService = {
     return data;
   },
 
-  publishResultsAndSendSms: async (examId: string, batchId?: string) => {
-    const { data } = await api.post(`/result/exam/${examId}/publish-results`, { batchId });
+  publishResultsAndSendSms: async (examId: string, batchId?: string, additionalText?: string) => {
+    const { data } = await api.post(`/result/exam/${examId}/publish-results`, { batchId, additionalText });
     return data;
   },
 
@@ -66,8 +66,8 @@ export const ResultService = {
     return data;
   },
 
-  publishCombinedResultsAndSendSms: async (examIds: string[], batchIds?: string[]) => {
-    const { data } = await api.post('/result/publish-combined', { examIds, batchIds });
+  publishCombinedResultsAndSendSms: async (examIds: string[], batchIds?: string[], additionalText?: string) => {
+    const { data } = await api.post('/result/publish-combined', { examIds, batchIds, additionalText });
     return data;
   },
 
