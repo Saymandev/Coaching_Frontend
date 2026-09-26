@@ -134,9 +134,36 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
   }
   html {
     @apply font-sans;
+    overflow-x: clip;
+  }
+}
+
+/* Mobile guardrails: a long identifier, data table, or chart must never widen
+   the page beyond the viewport. Components that need horizontal space keep it
+   inside their own scroll container instead. */
+@media (max-width: 639px) {
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  [data-radix-popper-content-wrapper] {
+    max-width: calc(100vw - 1rem) !important;
+  }
+
+  /* Dense institutional tables remain readable on a phone by scrolling inside
+     the card; this also prevents a wide table from moving the whole page. */
+  [data-slot="table-container"],
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
   }
 }
 

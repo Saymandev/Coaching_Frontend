@@ -57,7 +57,7 @@ export default function StudentLayout({
             
             <div className={cn(
               "mx-auto",
-              isImmersive ? "max-w-none p-0" : "p-4 lg:p-8 pb-24 lg:pb-8 max-w-[1700px]"
+              isImmersive ? "max-w-none p-0" : "w-full min-w-0 p-3 pb-28 sm:p-4 lg:p-8 lg:pb-8 max-w-[1700px]"
             )}>
               {children}
             </div>

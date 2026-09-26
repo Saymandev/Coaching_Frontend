@@ -107,13 +107,13 @@ export const MatrixFilter = ({
           </div>
         )}
 
-        <div className="flex gap-2">
+        <div className="flex w-full gap-2 md:w-auto">
           <Popover open={isAdvancedOpen} onOpenChange={setIsAdvancedOpen}>
             <PopoverTrigger asChild>
               <Button 
                 variant="outline" 
                 className={cn(
-                  "h-11 md:h-12 rounded-xl md:rounded-2xl border-border bg-muted/50 text-[9px] font-black uppercase tracking-widest px-6 gap-3 transition-all",
+                  "h-11 w-full md:w-auto md:h-12 rounded-xl md:rounded-2xl border-border bg-muted/50 text-[9px] font-black uppercase tracking-widest px-4 md:px-6 gap-2 md:gap-3 transition-all",
                   activeFiltersCount > 0 ? "border-brand-500/50 text-brand-500 bg-brand-500/5" : "hover:bg-muted"
                 )}
               >
@@ -126,7 +126,7 @@ export const MatrixFilter = ({
                 )}
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-[320px] bg-background border-border p-6 rounded-2xl shadow-2xl z-50">
+            <PopoverContent className="w-[calc(100vw-1rem)] max-w-[320px] bg-background border-border p-4 sm:p-6 rounded-2xl shadow-2xl z-50">
               <div className="space-y-6">
                 <div className="flex items-center justify-between border-b border-border/50 pb-4">
                   <div className="flex items-center gap-2 text-brand-500">

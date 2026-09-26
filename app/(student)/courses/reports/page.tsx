@@ -40,7 +40,7 @@ export default function ReportsPage() {
 
   if (isLoading) {
     return (
-      <div className="space-y-12 p-4">
+      <div className="space-y-6 sm:space-y-12 p-1 sm:p-4">
         <div className="h-48 w-full bg-muted/50 rounded-[2.5rem] animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
            {[1,2,3].map(i => <Skeleton key={i} className="h-32 rounded-3xl bg-muted/50" />)}
@@ -57,11 +57,11 @@ export default function ReportsPage() {
   ];
 
   return (
-    <div className="space-y-12 pb-20 animate-in fade-in duration-1000 pt-8">
+    <div className="space-y-7 sm:space-y-12 pb-20 animate-in fade-in duration-1000 pt-3 sm:pt-8">
       
       {/* Primary KPI Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-         <div className="p-8 rounded-[2.5rem] bg-background/40 border border-border/50 space-y-4 relative overflow-hidden group hover:border-brand-500/20 transition-all shadow-xl">
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
+         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-brand-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-brand-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
@@ -77,7 +77,7 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="p-8 rounded-[2.5rem] bg-background/40 border border-border/50 space-y-4 relative overflow-hidden group hover:border-blue-500/20 transition-all shadow-xl">
+         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-blue-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-blue-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
@@ -93,7 +93,7 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="p-8 rounded-[2.5rem] bg-background/40 border border-border/50 space-y-4 relative overflow-hidden group hover:border-purple-500/20 transition-all shadow-xl">
+         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-purple-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-purple-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
@@ -107,7 +107,7 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="p-8 rounded-[2.5rem] bg-background/40 border border-border/50 space-y-4 relative overflow-hidden group hover:border-orange-500/20 transition-all shadow-xl">
+         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-orange-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-orange-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
@@ -177,8 +177,8 @@ export default function ReportsPage() {
       </section>
 
       {/* Visualization Matrix */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-         <div className="lg:col-span-8 p-10 lg:p-12 rounded-[3.5rem] bg-background border border-border/50 relative overflow-hidden group shadow-2xl">
+      <div className="grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12">
+         <div className="lg:col-span-8 p-5 sm:p-8 lg:p-12 rounded-[1.75rem] sm:rounded-[3.5rem] bg-background border border-border/50 relative overflow-hidden group shadow-2xl">
             <div className="relative z-10 space-y-8 h-full flex flex-col">
                <div className="flex items-center justify-between">
                   <div className="space-y-1">
@@ -188,7 +188,7 @@ export default function ReportsPage() {
                   <Calendar className="h-6 w-6 text-muted-foreground/50" />
                </div>
 
-               <div className="flex-1 w-full min-h-[300px]">
+               <div className="flex-1 w-full min-h-[220px] sm:min-h-[300px]">
                   <ResponsiveContainer width="100%" height="100%">
                      <AreaChart data={pulse?.trend || []}>
                         <defs>
@@ -211,7 +211,7 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="lg:col-span-4 p-10 lg:p-12 rounded-[3.5rem] bg-background border border-border/50 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
+         <div className="lg:col-span-4 p-5 sm:p-8 lg:p-12 rounded-[1.75rem] sm:rounded-[3.5rem] bg-background border border-border/50 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
             <div className="relative z-10 w-full space-y-8">
                <div className="space-y-1">
                   <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Engagement <span className="text-brand-500">Pulse</span></h2>

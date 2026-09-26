@@ -60,7 +60,7 @@ export default function RoutinePage() {
 
   if (isLoading) {
     return (
-      <div className="space-y-8 p-4">
+      <div className="space-y-6 sm:space-y-8 p-1 sm:p-4">
         <div className="h-20 w-1/3 bg-muted/50 rounded-2xl animate-pulse" />
         <Skeleton className="h-64 rounded-3xl bg-muted/50 w-full" />
       </div>
@@ -68,19 +68,19 @@ export default function RoutinePage() {
   }
 
   return (
-    <div className="space-y-10 animate-in fade-in duration-700 max-w-6xl mx-auto">
+    <div className="space-y-6 sm:space-y-10 animate-in fade-in duration-700 max-w-6xl mx-auto">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
          <div className="space-y-2">
             <div className="flex items-center gap-3">
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                   <Calendar className="h-5 w-5 text-blue-500" />
                </div>
-               <h1 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Exam <span className="text-blue-500 text-4xl">Routine</span></h1>
+               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Exam <span className="text-blue-500 text-3xl sm:text-4xl">Routine</span></h1>
             </div>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60 italic">Hybrid Assessments & Admit Card Protocol</p>
+            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60 italic">Hybrid Assessments & Admit Card Protocol</p>
          </div>
 
-         <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 flex items-center gap-4">
+         <div className="p-3 sm:p-4 rounded-2xl bg-muted/50 border border-border/50 flex items-center gap-3 sm:gap-4">
             <div className="h-8 w-8 rounded-full bg-brand-500/10 flex items-center justify-center">
                <AlertCircle className="h-4 w-4 text-brand-500" />
             </div>
@@ -99,7 +99,8 @@ export default function RoutinePage() {
             </div>
          ) : (
             <div className="bg-muted/50 border border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl">
-              <table className="w-full text-left text-sm">
+              <div className="overflow-x-auto overscroll-x-contain custom-scrollbar-brand">
+              <table className="w-full min-w-[620px] text-left text-sm">
                 <thead className="bg-muted/50 uppercase text-[10px] tracking-widest font-black text-muted-foreground">
                   <tr>
                     <th className="px-8 py-5">Date & Time</th>
@@ -161,11 +162,12 @@ export default function RoutinePage() {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
          )}
       </section>
 
-      <div className="p-8 rounded-[2rem] border border-border/50 bg-gradient-to-br from-blue-500/5 to-transparent flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-border/50 bg-gradient-to-br from-blue-500/5 to-transparent flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
          <div className="space-y-1">
             <h4 className="text-sm font-black uppercase tracking-widest text-foreground">Need Technical Support?</h4>
             <p className="text-xs text-muted-foreground">If you cannot find your exam or have issues with the admit card, contact the administration portal.</p>

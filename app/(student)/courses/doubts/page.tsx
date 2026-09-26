@@ -169,7 +169,7 @@ export default function DoubtsPage() {
 
   if (isLoading) {
     return (
-      <div className="space-y-8 p-4">
+      <div className="space-y-6 sm:space-y-8 p-1 sm:p-4">
         <div className="h-20 w-1/3 bg-muted/50 rounded-2xl animate-pulse" />
         <div className="space-y-4">
            {[1,2,3].map(i => <Skeleton key={i} className="h-32 rounded-3xl bg-muted/50 w-full" />)}
@@ -179,7 +179,7 @@ export default function DoubtsPage() {
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-700">
+    <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-700">
       <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
          <div className="flex flex-col gap-2">
             <div className="flex items-center gap-3">
@@ -188,7 +188,7 @@ export default function DoubtsPage() {
                </div>
                <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Query <span className="text-blue-500 text-3xl sm:text-4xl">Matrix</span></h1>
             </div>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60">Academic Support & Neural Hub</p>
+            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60">Academic Support & Neural Hub</p>
          </div>
 
          <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
@@ -199,9 +199,9 @@ export default function DoubtsPage() {
                   <span className="sm:hidden">New Query</span>
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[500px] bg-background/90 backdrop-blur-2xl border-border p-0 overflow-hidden rounded-[2rem]">
+            <DialogContent className="sm:max-w-[500px] bg-background/90 backdrop-blur-2xl border-border p-0 overflow-hidden rounded-[1.5rem] sm:rounded-[2rem]">
               <div className="h-2 w-full bg-blue-600 animate-pulse" />
-              <div className="p-8 space-y-6">
+              <div className="p-5 sm:p-8 space-y-5 sm:space-y-6">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter text-foreground">New <span className="text-blue-500">Query Signal</span></DialogTitle>
                   <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">
@@ -314,19 +314,19 @@ export default function DoubtsPage() {
 
         <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
           {/* Status Tabs */}
-          <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border">
+          <div className="flex w-full sm:w-auto items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border">
             {(['all', 'open', 'resolved'] as const).map((s) => (
               <Button key={s} variant="ghost" onClick={() => { setFilterStatus(s); setCurrentPage(1); }}
-                className={cn("h-8 px-4 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all",
+                className={cn("h-8 flex-1 sm:flex-none px-2 sm:px-4 rounded-lg text-[8px] sm:text-[9px] font-black uppercase tracking-[0.08em] sm:tracking-widest transition-all",
                   filterStatus === s ? "bg-blue-600 text-white shadow-lg" : "text-muted-foreground hover:text-foreground"
                 )}>{s}</Button>
             ))}
           </div>
 
-          <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex w-full sm:w-auto items-center gap-2 sm:gap-3 flex-wrap">
             {/* My Doubts Toggle */}
             <Button variant="ghost" onClick={() => { setShowMyDoubts(!showMyDoubts); setCurrentPage(1); }}
-              className={cn("h-8 px-4 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-all",
+              className={cn("h-8 px-3 sm:px-4 rounded-lg text-[8px] sm:text-[9px] font-black uppercase tracking-[0.08em] sm:tracking-widest border transition-all",
                 showMyDoubts ? "bg-blue-500/20 text-blue-400 border-blue-500/30" : "border-border text-muted-foreground"
               )}>
               <User className="h-3 w-3 mr-1.5" /> My Doubts
@@ -397,7 +397,7 @@ export default function DoubtsPage() {
                   </div>
                 )}
 
-               <div className="flex items-center gap-6 mt-2">
+               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-6 mt-2">
                   <div className="flex items-center gap-2">
                      <MessageSquare className="h-3 w-3 text-muted-foreground/40" />
                      <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{doubt.replies?.length || 0} Responses</span>
@@ -424,8 +424,8 @@ export default function DoubtsPage() {
 
         {/* Thread Dialog */}
         <Dialog open={!!selectedDoubt} onOpenChange={(open) => !open && setSelectedDoubt(null)}>
-          <DialogContent className="sm:max-w-[700px] bg-background/90 backdrop-blur-3xl border-border p-0 overflow-hidden rounded-[2.5rem] max-h-[85vh] flex flex-col">
-            <div className="p-8 space-y-6 overflow-y-auto flex-1 custom-scrollbar">
+          <DialogContent className="sm:max-w-[700px] bg-background/90 backdrop-blur-3xl border-border p-0 overflow-hidden rounded-[1.5rem] sm:rounded-[2.5rem] max-h-[85vh] flex flex-col">
+            <div className="p-5 sm:p-8 space-y-5 sm:space-y-6 overflow-y-auto flex-1 custom-scrollbar">
                <DialogHeader className="space-y-4 text-left">
                   <div className="flex items-center justify-between">
                      <Badge className={cn("text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-lg", 
@@ -435,7 +435,7 @@ export default function DoubtsPage() {
                      </Badge>
                      <span className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">Signal Hash: {currentDoubt?._id.slice(-8)}</span>
                   </div>
-                  <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground leading-none underline decoration-blue-500/30 underline-offset-8 decoration-4">
+                  <DialogTitle className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground leading-none underline decoration-blue-500/30 underline-offset-8 decoration-4">
                      {currentDoubt?.title}
                   </DialogTitle>
                   <DialogDescription className="sr-only">
@@ -534,7 +534,7 @@ export default function DoubtsPage() {
             </div>
 
             {currentDoubt?.status !== 'resolved' ? (
-              <footer className="p-6 bg-background border-t border-border/50 space-y-4">
+              <footer className="p-4 sm:p-6 bg-background border-t border-border/50 space-y-4">
                 {replyFile && (
                    <div className="flex items-center gap-3 p-2 rounded-xl bg-blue-500/5 border border-blue-500/10">
                       <FileIcon className="h-4 w-4 text-blue-500" />
@@ -580,7 +580,7 @@ export default function DoubtsPage() {
                 </form>
               </footer>
             ) : (
-              <footer className="p-8 bg-brand-500/5 border-t border-brand-500/10 flex items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
+              <footer className="p-5 sm:p-8 bg-brand-500/5 border-t border-brand-500/10 flex items-center justify-center gap-3 sm:gap-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <div className="h-10 w-10 rounded-full bg-brand-500/10 flex items-center justify-center">
                    <ShieldCheck className="h-5 w-5 text-brand-500" />
                 </div>

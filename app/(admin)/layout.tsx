@@ -80,7 +80,7 @@ export default function AdminLayout({
           >
             <Navbar />
             
-            <div className="p-4 md:p-8 max-w-[1600px] mx-auto">
+            <div className="w-full min-w-0 p-3 sm:p-4 md:p-8 max-w-[1600px] mx-auto">
               {children}
             </div>
           </main>

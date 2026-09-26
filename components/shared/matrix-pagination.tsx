@@ -29,14 +29,15 @@ export function MatrixPagination({
         Total {label}: <span className="text-brand-500">{total}</span>
       </div>
       
-      <div className="flex items-center gap-2">
+      <div className="flex w-full items-center justify-center gap-1.5 sm:w-auto sm:gap-2">
         <Button
           variant="ghost"
           onClick={() => onPageChange(Math.max(1, page - 1))}
           disabled={page === 1}
-          className="h-10 px-6 rounded-xl border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95"
+          aria-label="Previous page"
+          className="h-10 px-3 sm:px-6 rounded-xl border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95"
         >
-          <ChevronLeft className="mr-2 h-3 w-3" /> Previous
+          <ChevronLeft className="sm:mr-2 h-3 w-3" /> <span className="hidden sm:inline">Previous</span>
         </Button>
 
         <div className="flex items-center gap-1">
@@ -71,9 +72,10 @@ export function MatrixPagination({
           variant="ghost"
           onClick={() => onPageChange(Math.min(totalPages, page + 1))}
           disabled={page === totalPages}
-          className="h-10 px-6 rounded-xl border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95"
+          aria-label="Next page"
+          className="h-10 px-3 sm:px-6 rounded-xl border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95"
         >
-          Next <ChevronRight className="ml-2 h-3 w-3" />
+          <span className="hidden sm:inline">Next</span><ChevronRight className="sm:ml-2 h-3 w-3" />
         </Button>
       </div>
     </div>

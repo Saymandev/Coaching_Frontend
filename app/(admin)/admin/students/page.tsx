@@ -518,7 +518,7 @@ export default function StudentsPage() {
             STUDENTS <ChevronRight className="h-3 w-3" /> List
           </div>
         </div>
-        <div className="flex items-center gap-4 w-full md:w-auto">
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:gap-4 md:w-auto">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button 

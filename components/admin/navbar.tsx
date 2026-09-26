@@ -30,8 +30,8 @@ export const Navbar = () => {
   const { setSearchOpen, toggleSidebar } = useUIStore();
 
   return (
-    <header className="h-20 border-b border-border/50 bg-background/50 backdrop-blur-xl sticky top-0 z-40 px-4 md:px-8 flex items-center justify-between">
-      <div className="flex items-center gap-4 md:gap-6">
+    <header className="h-16 sm:h-20 border-b border-border/50 bg-background/50 backdrop-blur-xl sticky top-0 z-40 px-3 sm:px-4 md:px-8 flex items-center justify-between gap-2">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-4 md:gap-6">
          {/* Mobile Trigger */}
          <Button 
            variant="ghost" 
@@ -39,7 +39,17 @@ export const Navbar = () => {
            onClick={toggleSidebar}
            className="h-10 w-10 rounded-xl hover:bg-muted/50 lg:hidden"
          >
-            <Menu className="h-5 w-5" />
+           <Menu className="h-5 w-5" />
+         </Button>
+
+         <Button
+           variant="ghost"
+           size="icon"
+           onClick={() => setSearchOpen(true)}
+           aria-label="Open global search"
+           className="h-10 w-10 rounded-xl hover:bg-muted/50 md:hidden"
+         >
+           <Search className="h-4 w-4" />
          </Button>
 
          {/* Identification Pulse */}
@@ -49,7 +59,7 @@ export const Navbar = () => {
          </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:gap-4">
         {/* Global Intelligence Search Trigger */}
         <div 
           onClick={() => setSearchOpen(true)}
@@ -66,7 +76,7 @@ export const Navbar = () => {
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-12 border border-border/50 bg-muted/50 hover:bg-muted/50 rounded-xl px-3 gap-3">
+            <Button variant="ghost" aria-label="Open account menu" className="h-10 sm:h-12 border border-border/50 bg-muted/50 hover:bg-muted/50 rounded-xl px-2 sm:px-3 gap-2 sm:gap-3">
               <div className="w-8 h-8 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center overflow-hidden">
                 {user?.avatarUrl ? (
                   <img src={user.avatarUrl} alt="" className="w-full h-full object-cover" />
@@ -78,7 +88,7 @@ export const Navbar = () => {
                 <span className="text-[10px] font-black uppercase tracking-widest">{user?.fullName || 'Institutional Admin'}</span>
                 <span className="text-[8px] font-bold text-muted-foreground uppercase">{user?.role || 'Overseer'}</span>
               </div>
-              <ChevronDown className="h-3 w-3 text-muted-foreground" />
+              <ChevronDown className="hidden sm:block h-3 w-3 text-muted-foreground" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56 bg-background border-border rounded-xl">
