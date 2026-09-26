@@ -20,6 +20,7 @@ import { PeerRecruitModal } from './peer-recruit-modal';
 import { PendingRequests } from './pending-requests';
 import { NexusTalkRequestModal } from '../../student/components/nexus-talk-request-modal';
 import { AdminInitChatModal } from './admin-init-chat-modal';
+import { CreateStudyGroupModal } from './create-study-group-modal';
 
 interface ChatSidebarProps {
   conversations: Conversation[];
@@ -45,6 +46,7 @@ export const ChatSidebar = ({
   const { user } = useSession();
   const { isUserOnline } = useSocket();
   const [isRecruitOpen, setIsRecruitOpen] = useState(false);
+  const [isCreateGroupOpen, setIsCreateGroupOpen] = useState(false);
 
   // Extract all target IDs we already have active chats with
   const activeTargetIds = conversations
@@ -79,6 +81,11 @@ export const ChatSidebar = ({
               <UserPlus className="h-4 w-4" /> 
               {user?.role === 'student' ? 'ADD STUDENT' : 'Initialize Handshake'}
             </Button>
+            {user?.role === 'student' && (
+              <Button onClick={() => setIsCreateGroupOpen(true)} variant="outline" className="w-full border-border/50 font-black text-[10px] uppercase tracking-[0.16em]">
+                <Users className="mr-2 h-4 w-4" /> Create study group
+              </Button>
+            )}
           </div>
         )}
 
@@ -121,6 +128,12 @@ export const ChatSidebar = ({
         isOpen={isRecruitOpen}
         onClose={() => setIsRecruitOpen(false)}
         activeTargetIds={activeTargetIds}
+      />
+      <CreateStudyGroupModal
+        conversations={conversations}
+        open={isCreateGroupOpen}
+        onOpenChange={setIsCreateGroupOpen}
+        onCreated={onSelect}
       />
 
       {/* Conversation Matrix */}
