@@ -434,7 +434,7 @@ export default function StudentChatPage() {
                   MESSAGE WINDOW
               --------------------------------------------- */}
 
-              <div className="min-h-0 flex-1">
+              <div className="min-h-0 flex-1 flex flex-col">
                 <ChatWindow
                   conversation={
                     selectedConversation
