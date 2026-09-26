@@ -140,11 +140,17 @@ export default function ResultsPage() {
     setIsPrintingNoticeBoard(true);
     try {
       let allResults = [];
+      let globalResults = [];
       let fullExam = null;
 
       if (isCombinedMode) {
         const combined = await ResultService.getCombinedResults(selectedExamIds, selectedBatchIds);
         allResults = combined;
+        // The selected batch list scopes the printout, but Global Rank must
+        // always be calculated from every participant in the combined exams.
+        globalResults = selectedBatchIds.length > 0
+          ? await ResultService.getCombinedResults(selectedExamIds)
+          : combined;
       } else {
         const allResultsReq = await ResultService.getAllResults({
           examId: selectedExamId,
@@ -153,6 +159,17 @@ export default function ResultsPage() {
           limit: 10000
         });
         allResults = allResultsReq.data || [];
+        // Fetch the complete exam result set separately when printing a batch.
+        // This makes the Global Rank match the value sent in SMS.
+        if (selectedBatchId) {
+          const globalResultsReq = await ResultService.getAllResults({
+            examId: selectedExamId,
+            limit: 10000
+          });
+          globalResults = globalResultsReq.data || [];
+        } else {
+          globalResults = allResults;
+        }
         fullExam = await ExamService.getById(selectedExamId as string);
       }
 
@@ -173,6 +190,26 @@ export default function ResultsPage() {
         }
         return (a.student?.omrRoll || '').localeCompare(b.student?.omrRoll || '');
       });
+
+      const buildDenseRankByResultId = (source: any[]) => {
+        const ranks = new Map<string, number>();
+        const sorted = [...source].sort((a: any, b: any) =>
+          (b.totalMarksObtained ?? 0) - (a.totalMarksObtained ?? 0),
+        );
+        let rank = 0;
+        let previousScore: number | undefined;
+        sorted.forEach((result: any) => {
+          const score = result.totalMarksObtained ?? 0;
+          if (previousScore === undefined || score < previousScore) rank += 1;
+          ranks.set(String(result._id), rank);
+          previousScore = score;
+        });
+        return ranks;
+      };
+
+      const globalRankByResultId = buildDenseRankByResultId(globalResults);
+      // A Batch Rank is meaningful only when exactly one batch is selected.
+      const showBatchRank = selectedBatchIds.length === 1;
 
       const printWindow = window.open('', '_blank');
       if (printWindow) {
@@ -273,7 +310,8 @@ export default function ResultsPage() {
           previousScore = score;
           previousCorrect = correct;
 
-          const rank = currentRank;
+          const batchRank = showBatchRank ? currentRank : '—';
+          const globalRank = globalRankByResultId.get(String(res._id)) ?? currentRank;
           const serial = index + 1;
           const name = res.student?.user?.fullName || "N/A";
           const omrRoll = res.student?.omrRoll || "N/A";
@@ -297,7 +335,8 @@ export default function ResultsPage() {
               ${(printCols.grace && hasGrace) ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${graceMarks}</td>` : ''}
               ${printCols.total ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${examTotalMarks}</td>` : ''}
               ${printCols.score ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000;">${score}</td>` : ''}
-              ${printCols.merit ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000; background-color: #f8f8f8;">${rank}</td>` : ''}
+              ${printCols.merit ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000; background-color: #f8f8f8;">${batchRank}</td>` : ''}
+              ${printCols.merit ? `<td style="text-align: center; font-weight: bold; border: 1px solid #000000; padding: 6px; font-size: 12px; color: #000000; background-color: #f8f8f8;">${globalRank}</td>` : ''}
             </tr>
           `;
         }).join('');
@@ -409,7 +448,8 @@ export default function ResultsPage() {
                       ${(printCols.grace && hasGrace) ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Grace</th>' : ''}
                       ${printCols.total ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Total</th>' : ''}
                       ${printCols.score ? '<th style="width: 60px; border: 1px solid #000000; text-align: center;">Score</th>' : ''}
-                      ${printCols.merit ? '<th style="width: 50px; border: 1px solid #000000; text-align: center; background-color: #f8f8f8;">Merit</th>' : ''}
+                      ${printCols.merit ? '<th style="width: 70px; border: 1px solid #000000; text-align: center; background-color: #f8f8f8;">Batch Rank</th>' : ''}
+                      ${printCols.merit ? '<th style="width: 70px; border: 1px solid #000000; text-align: center; background-color: #f8f8f8;">Global Rank</th>' : ''}
                     </tr>
                   </thead>
                   <tbody>
