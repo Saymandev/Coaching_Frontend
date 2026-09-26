@@ -475,26 +475,32 @@ export default function ExamResultPage() {
 
                {/* 4. Detailed Answers Section (Only in student version) */}
                <h3 style={{ fontSize: '14px', fontWeight: '900', textTransform: 'uppercase', margin: '40px 0 10px 0', borderBottom: '2px solid black', paddingBottom: '5px' }}>Question-by-Question Analysis</h3>
-               <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #e2e8f0' }}>
-                  <thead>
-                     <tr style={{ background: '#f8fafc' }}>
-                        <th style={{ padding: '10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold', textAlign: 'left', width: '10%' }}>Q. No</th>
-                        <th style={{ padding: '10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold', textAlign: 'center', width: '20%' }}>Result</th>
-                        <th style={{ padding: '10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold', textAlign: 'center', width: '20%' }}>Marks</th>
-                     </tr>
-                  </thead>
-                  <tbody>
-                     {result.answers?.map((answer: any, idx: number) => (
-                        <tr key={idx} style={{ background: answer.isCorrect ? '#f0fdf4' : '#fef2f2' }}>
-                           <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold' }}>Question {idx + 1}</td>
-                           <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', textAlign: 'center', color: answer.isCorrect ? '#16a34a' : '#dc2626', fontWeight: 'bold' }}>
-                              {answer.isCorrect ? "Correct" : "Wrong"}
-                           </td>
-                           <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', textAlign: 'center', fontWeight: 'bold' }}>{answer.marksObtained}</td>
+               {!isExamCompleted ? (
+                  <p style={{ fontSize: '11px', color: '#64748b', textAlign: 'center', margin: '20px 0', fontStyle: 'italic' }}>
+                     The full result transcript and detailed solutions will be available after the exam period has ended.
+                  </p>
+               ) : (
+                  <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #e2e8f0' }}>
+                     <thead>
+                        <tr style={{ background: '#f8fafc' }}>
+                           <th style={{ padding: '10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold', textAlign: 'left', width: '10%' }}>Q. No</th>
+                           <th style={{ padding: '10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold', textAlign: 'center', width: '20%' }}>Result</th>
+                           <th style={{ padding: '10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold', textAlign: 'center', width: '20%' }}>Marks</th>
                         </tr>
-                     ))}
-                  </tbody>
-               </table>
+                     </thead>
+                     <tbody>
+                        {result.answers?.map((answer: any, idx: number) => (
+                           <tr key={idx} style={{ background: answer.isCorrect ? '#f0fdf4' : '#fef2f2' }}>
+                              <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold' }}>Question {idx + 1}</td>
+                              <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', textAlign: 'center', color: answer.isCorrect ? '#16a34a' : '#dc2626', fontWeight: 'bold' }}>
+                                 {answer.isCorrect ? "Correct" : "Wrong"}
+                              </td>
+                              <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', textAlign: 'center', fontWeight: 'bold' }}>{answer.marksObtained}</td>
+                           </tr>
+                        ))}
+                     </tbody>
+                  </table>
+               )}
 
                {/* 5. Signature Section */}
                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '150px', marginTop: '80px', padding: '0 50px' }}>
