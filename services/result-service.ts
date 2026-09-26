@@ -86,6 +86,11 @@ export const ResultService = {
     return data;
   },
 
+  getAcademicLeaderboard: async (courseId: string) => {
+    const { data } = await api.get('/result/academic-leaderboard', { params: { courseId } });
+    return data;
+  },
+
   sendIndividualSms: async (id: string) => {
     const { data } = await api.post(`/result/${id}/send-sms`);
     return data;

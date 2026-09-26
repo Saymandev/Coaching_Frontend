@@ -1,0 +1,119 @@
+'use client';
+
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { BookOpen, Medal, Trophy } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useCourses } from '@/hooks/api/use-courses';
+import { ResultService } from '@/services/result-service';
+
+type AcademicEntry = {
+  studentId: string;
+  fullName: string;
+  omrRoll?: string;
+  totalObtained: number;
+  totalMarks: number;
+  examsTaken: number;
+  percentage: number;
+  rank: number;
+};
+
+export default function AcademicLeaderboardPage() {
+  const { courses, isLoading: coursesLoading } = useCourses({ limit: 100 });
+  const [courseId, setCourseId] = useState<string>('');
+  const activeCourseId = courseId || courses?.[0]?._id || '';
+  const activeCourse = courses?.find((course) => course._id === activeCourseId);
+
+  const { data, isLoading } = useQuery({
+    queryKey: ['academic-leaderboard', activeCourseId],
+    queryFn: () => ResultService.getAcademicLeaderboard(activeCourseId),
+    enabled: Boolean(activeCourseId),
+  });
+  const entries: AcademicEntry[] = data?.data || [];
+
+  return (
+    <div className="space-y-6 sm:space-y-10 pb-20">
+      <section className="rounded-[2rem] sm:rounded-[3rem] border border-border bg-background p-6 sm:p-10 shadow-xl">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 text-brand-500">
+              <Trophy className="h-6 w-6" />
+              <span className="text-[10px] font-black uppercase tracking-[0.25em]">Academic performance</span>
+            </div>
+            <h1 className="text-3xl sm:text-5xl font-black uppercase italic tracking-tight">Course Academic Leaderboard</h1>
+            <p className="max-w-2xl text-sm text-muted-foreground">
+              Weighted result percentage from published exams. Students appear after completing at least three exams in this course.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-muted px-4 py-3 text-xs font-bold text-muted-foreground">
+            XP points are not used here.
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-[2rem] border border-border bg-card p-4 sm:p-6">
+        <div className="mb-5 flex items-center gap-2 text-sm font-black uppercase tracking-wider">
+          <BookOpen className="h-4 w-4 text-brand-500" /> Select course
+        </div>
+        {coursesLoading ? (
+          <Skeleton className="h-11 w-full rounded-xl" />
+        ) : courses.length === 0 ? (
+          <p className="text-sm text-muted-foreground">No courses are available.</p>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {courses.map((course) => (
+              <Button
+                key={course._id}
+                type="button"
+                variant={course._id === activeCourseId ? 'default' : 'outline'}
+                onClick={() => setCourseId(course._id)}
+                className="h-auto min-h-10 whitespace-normal text-left text-xs font-bold"
+              >
+                {course.title}
+              </Button>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-lg">
+        <div className="border-b border-border px-5 py-5 sm:px-7">
+          <h2 className="text-lg font-black">{activeCourse?.title || 'Academic ranking'}</h2>
+          <p className="mt-1 text-xs text-muted-foreground">Ranked by total obtained marks divided by total full marks.</p>
+        </div>
+
+        {!activeCourseId || isLoading ? (
+          <div className="space-y-3 p-5 sm:p-7">
+            {[1, 2, 3].map((item) => <Skeleton key={item} className="h-16 w-full rounded-xl" />)}
+          </div>
+        ) : entries.length === 0 ? (
+          <div className="p-8 text-center text-sm text-muted-foreground">
+            No eligible students yet. A student needs three published, graded exams in this course.
+          </div>
+        ) : (
+          <div className="divide-y divide-border">
+            {entries.map((entry) => (
+              <div key={entry.studentId} className="flex items-center gap-3 px-4 py-4 sm:gap-5 sm:px-7">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-500/10 font-black text-brand-500">
+                  #{entry.rank}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-bold">{entry.fullName || 'Student'}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {entry.examsTaken} exams · {entry.totalObtained}/{entry.totalMarks}
+                    {entry.omrRoll ? ` · Roll ${entry.omrRoll}` : ''}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 text-right">
+                  <Medal className="hidden h-4 w-4 text-amber-500 sm:block" />
+                  <span className="text-lg font-black text-brand-500">{entry.percentage.toFixed(2)}%</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

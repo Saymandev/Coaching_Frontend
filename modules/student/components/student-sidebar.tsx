@@ -15,6 +15,7 @@ import {
   FileText, 
   HelpCircle, 
   Award,
+  Trophy,
   ChevronLeft, 
   LogOut, 
   ShieldCheck,
@@ -49,6 +50,7 @@ const studentNavItems = [
     name: 'Reports',
     items: [
       { name: 'Achievements', href: '/courses/achievements', icon: Award },
+      { name: 'Academic Rank', href: '/courses/academic-leaderboard', icon: Trophy },
       { name: 'Reports', href: '/courses/reports', icon: BarChart3 },
     ]
   },
