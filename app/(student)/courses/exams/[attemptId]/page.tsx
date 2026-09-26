@@ -38,6 +38,7 @@ export default function ExamCockpitPage() {
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
   const [mobileOmrTab, setMobileOmrTab] = useState<'omr' | 'pdf'>('omr');
+  const [showSubmitReview, setShowSubmitReview] = useState(false);
 
   // 2. Synchronization & Hydration
   useEffect(() => {
@@ -268,7 +269,9 @@ export default function ExamCockpitPage() {
   );
 
   const currentQuestion = attempt.exam.questions[currentQuestionIndex];
-  const progress = (Object.keys(answers).length / attempt.exam.questions.length) * 100;
+  const answeredCount = Object.keys(answers).length;
+  const unansweredCount = Math.max(0, attempt.exam.questions.length - answeredCount);
+  const progress = (answeredCount / attempt.exam.questions.length) * 100;
   
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -367,8 +370,61 @@ export default function ExamCockpitPage() {
         )}
       </AnimatePresence>
 
+      <AnimatePresence>
+        {showSubmitReview && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-background/85 backdrop-blur-md p-3 sm:p-6"
+          >
+            <motion.div
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 30, opacity: 0 }}
+              className="w-full max-w-md rounded-3xl border border-border bg-card p-5 sm:p-7 shadow-2xl space-y-5"
+            >
+              <div className="space-y-1">
+                <h2 className="text-xl font-black tracking-tight">Review before submitting</h2>
+                <p className="text-sm text-muted-foreground">Once submitted, you cannot change your answers.</p>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-center">
+                  <p className="text-lg font-black text-emerald-500">{answeredCount}</p>
+                  <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Answered</p>
+                </div>
+                <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-center">
+                  <p className="text-lg font-black text-amber-500">{unansweredCount}</p>
+                  <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Unanswered</p>
+                </div>
+                <div className="rounded-xl border border-orange-500/20 bg-orange-500/10 p-3 text-center">
+                  <p className="text-lg font-black text-orange-500">{flaggedQuestions.length}</p>
+                  <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Flagged</p>
+                </div>
+              </div>
+              {unansweredCount > 0 && (
+                <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">You still have unanswered questions. You can return and answer them first.</p>
+              )}
+              <div className="flex gap-3">
+                <Button variant="outline" onClick={() => setShowSubmitReview(false)} className="flex-1 h-11 rounded-xl">Continue exam</Button>
+                <Button
+                  onClick={() => {
+                    setShowSubmitReview(false);
+                    handleFinalSubmission();
+                  }}
+                  disabled={submitExam.isPending}
+                  className="flex-1 h-11 rounded-xl bg-red-600 hover:bg-red-700"
+                >
+                  Submit now
+                </Button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* 1. Tactical HUD (Top Bar) */}
-      <header className="h-20 border-b border-border/50 bg-background/40 backdrop-blur-xl px-8 flex items-center justify-between sticky top-0 z-50">
+      <header className="h-16 md:h-20 border-b border-border/50 bg-background/40 backdrop-blur-xl px-3 md:px-8 flex items-center justify-between sticky top-0 z-50">
           <div className="flex items-center gap-2 md:gap-6 min-w-0">
              <div className="flex items-center gap-2 md:gap-3">
                 <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
@@ -405,7 +461,7 @@ export default function ExamCockpitPage() {
              </div>
 
              <Button 
-                onClick={handleFinalSubmission}
+                onClick={() => setShowSubmitReview(true)}
                 disabled={submitExam.isPending}
                 className="h-9 md:h-12 px-3 md:px-8 bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-[0.1em] md:tracking-[0.2em] rounded-lg md:rounded-xl text-[9px] md:text-xs shadow-2xl shadow-red-600/20"
              >

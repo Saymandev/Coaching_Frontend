@@ -497,6 +497,12 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
     }
   }, [isLoading]);
 
+  const draftQuestions = form.watch('questions') || [];
+  const draftMarks = draftQuestions.reduce((total, question) => total + (Number(question.marks) || 0), 0);
+  const missingAnswerKeys = draftQuestions.filter((question) =>
+    ['mcq', 'true_false'].includes(question.type) && !question.correctAnswer,
+  ).length;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
@@ -569,6 +575,21 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               setIsSubmitting(true);
               onSubmit(payload as any);
             })} className="space-y-8 pt-4">
+              <div className="grid grid-cols-3 gap-2 rounded-2xl border border-border/50 bg-muted/30 p-3 text-center">
+                <div className="rounded-xl bg-background/60 p-2">
+                  <p className="text-[9px] font-black uppercase tracking-wider text-brand-500">1. Setup</p>
+                  <p className="mt-1 text-[10px] text-muted-foreground">Title, batch, time</p>
+                </div>
+                <div className="rounded-xl bg-background/60 p-2">
+                  <p className="text-[9px] font-black uppercase tracking-wider text-brand-500">2. Questions</p>
+                  <p className="mt-1 text-[10px] text-muted-foreground">{draftQuestions.length} added · {draftMarks} marks</p>
+                </div>
+                <div className="rounded-xl bg-background/60 p-2">
+                  <p className="text-[9px] font-black uppercase tracking-wider text-brand-500">3. Review</p>
+                  <p className={`mt-1 text-[10px] ${missingAnswerKeys ? 'text-amber-500' : 'text-muted-foreground'}`}>{missingAnswerKeys ? `${missingAnswerKeys} answer key missing` : 'Ready to save'}</p>
+                </div>
+              </div>
+
               {/* Metadata Cluster */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 rounded-3xl border border-border/50 bg-muted/50">
                 <div className="space-y-4">
@@ -956,7 +977,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 <div className="flex justify-between items-end border-b border-border/50 pb-4">
                   <div>
                     <h3 className="text-xl font-black uppercase italic tracking-tight">Questions</h3>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Add questions for the exam.</p>
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Add manually, extract from a PDF, or import verified JSON.</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <input
