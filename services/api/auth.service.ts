@@ -7,7 +7,7 @@ export const AuthService = {
   },
 
   register: async (userData: any) => {
-    const { data } = await api.post('/auth/register', userData);
+    const { data } = await api.post('/auth/register-public', userData);
     return data;
   },
 
