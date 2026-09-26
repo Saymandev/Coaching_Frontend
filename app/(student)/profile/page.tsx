@@ -755,7 +755,7 @@ export default function StudentProfilePage() {
                       variant="outline"
                       className="h-11 w-full rounded-xl border-brand-500/20 px-5 text-[9px] font-black uppercase tracking-[0.18em] text-brand-500 transition-all hover:bg-brand-500 hover:text-black sm:w-auto sm:px-6 sm:text-[10px] sm:tracking-[0.2em]"
                     >
-                      Edit Credentials
+                      Edit Academic Info
                     </Button>
                   </div>
 
