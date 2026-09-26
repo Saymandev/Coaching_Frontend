@@ -200,194 +200,203 @@ export default function ExamResultPage() {
                   <div className="h-20 w-20 rounded-full bg-brand-500/10 flex items-center justify-center mb-2">
                      <Lock className="h-8 w-8 text-brand-500" />
                   </div>
-                  <div className="space-y-2 max-w-lg">
+                  <div className="space-y-4 max-w-lg">
                      <h3 className="text-xl sm:text-2xl font-black italic uppercase text-foreground">Analysis Locked</h3>
-                     <p className="text-sm font-medium text-muted-foreground leading-relaxed">
+                     
+                     <div className="py-4 border-y border-border/50">
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 block mb-2">Your Score</span>
+                        <div className="flex items-baseline justify-center gap-1">
+                           <span className={cn("text-4xl font-black italic", result.isPassed ? "text-brand-500" : "text-red-500")}>{result.totalMarksObtained}</span>
+                           <span className="text-sm font-bold text-muted-foreground/50">/ {result.totalMarks}</span>
+                        </div>
+                     </div>
+
+                     <p className="text-sm font-medium text-muted-foreground leading-relaxed mt-4">
                         The full result transcript and detailed solutions will be available after the exam period has ended. Please check back later.
                      </p>
                   </div>
                </div>
             ) : (
-               <div className="grid gap-6">
-                  {result.answers.map((answer: any, idx: number) => {
-                    const examQuestion = result.exam?.questions?.find((q: any) => String(q._id) === String(answer.questionId));
-                    const isUnattempted = !answer.studentAnswer || answer.studentAnswer.trim() === '';
-                    
-                    // Determine the correct answer text
-                    let correctAnswerText = '';
-                    let correctOptionIndex = -1;
-                    if (examQuestion) {
-                       if (examQuestion.type === 'mcq' || examQuestion.type === 'true_false') {
-                           correctOptionIndex = String(examQuestion.correctAnswer || '').trim().toUpperCase().charCodeAt(0) - 65;
-                           correctAnswerText = String(examQuestion.options?.[correctOptionIndex] || examQuestion.correctAnswer || '').trim();
-                       } else {
-                           correctAnswerText = String(examQuestion.correctAnswer || '').trim();
-                       }
+            <div className="grid gap-6">
+               {result.answers.map((answer: any, idx: number) => {
+                 const examQuestion = result.exam?.questions?.find((q: any) => String(q._id) === String(answer.questionId));
+                 const isUnattempted = !answer.studentAnswer || answer.studentAnswer.trim() === '';
+                 
+                 // Determine the correct answer text
+                 let correctAnswerText = '';
+                 let correctOptionIndex = -1;
+                 if (examQuestion) {
+                    if (examQuestion.type === 'mcq' || examQuestion.type === 'true_false') {
+                        correctOptionIndex = String(examQuestion.correctAnswer || '').trim().toUpperCase().charCodeAt(0) - 65;
+                        correctAnswerText = String(examQuestion.options?.[correctOptionIndex] || examQuestion.correctAnswer || '').trim();
+                    } else {
+                        correctAnswerText = String(examQuestion.correctAnswer || '').trim();
                     }
-                    
-                    // Status styling
-                    let statusColor = "border-border bg-muted/50";
-                    let statusBadge = "bg-muted text-muted-foreground/50";
-                    let statusText = "Skipped";
-                    let StatusIcon = Binary;
-                    
-                    if (!isUnattempted) {
-                        if (answer.isCorrect) {
-                            statusColor = "border-brand-500/20 bg-brand-500/[0.03]";
-                            statusBadge = "bg-brand-500/10 text-brand-500";
-                            statusText = "Correct";
-                            StatusIcon = CheckCircle2;
-                        } else {
-                            statusColor = "border-red-500/20 bg-red-500/[0.03]";
-                            statusBadge = "bg-red-500/10 text-red-500";
-                            statusText = "Wrong";
-                            StatusIcon = XCircle;
-                        }
-                    }
-                    
-                    const isMcqType = examQuestion?.type === 'mcq' || examQuestion?.type === 'true_false';
-                    
-                    return (
-                    <div key={idx} className={cn("rounded-2xl sm:rounded-3xl border p-3 sm:p-5 md:p-8 transition-all space-y-3 sm:space-y-5", statusColor)}>
-                       {/* Question Header */}
-                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                          <div className="flex items-start gap-3 md:gap-4 min-w-0 flex-1">
-                             <div className="flex items-center gap-2 shrink-0 mt-1">
-                                <span className="text-[10px] font-black text-muted-foreground/50 tabular-nums w-6">Q{idx + 1}</span>
-                                <div className={cn("h-7 w-7 rounded-lg flex items-center justify-center shrink-0", statusBadge)}>
-                                   <StatusIcon className="h-3.5 w-3.5" />
-                                </div>
-                             </div>
-                             <div className="min-w-0 flex-1">
-                                {/* Question Text */}
-                                {examQuestion?.questionText && (
-                                   <p className="text-sm md:text-base font-semibold text-foreground/90 leading-relaxed mb-1">
-                                      <MathRenderer content={examQuestion.questionText} />
-                                   </p>
-                                )}
-                                {examQuestion?.questionImageUrl && (
-                                   <div className="mt-2 mb-4 rounded-xl overflow-hidden bg-background/50 p-2 border border-border">
-                                      <img 
-                                         src={examQuestion.questionImageUrl} 
-                                         alt="Question Illustration" 
-                                         className="max-w-full max-h-[250px] object-contain mx-auto"
-                                      />
-                                   </div>
-                                )}
-                                <div className="flex items-center gap-3 mt-1">
-                                   <Badge variant="outline" className={cn("text-[8px] font-black uppercase tracking-widest border-none h-5 px-2", statusBadge)}>
-                                      {statusText}
-                                   </Badge>
-                                   {examQuestion?.marks && (
-                                      <span className="text-[9px] font-bold text-muted-foreground/40">{examQuestion.marks} marks</span>
-                                   )}
-                                </div>
+                 }
+                 
+                 // Status styling
+                 let statusColor = "border-border bg-muted/50";
+                 let statusBadge = "bg-muted text-muted-foreground/50";
+                 let statusText = "Skipped";
+                 let StatusIcon = Binary;
+                 
+                 if (!isUnattempted) {
+                     if (answer.isCorrect) {
+                         statusColor = "border-brand-500/20 bg-brand-500/[0.03]";
+                         statusBadge = "bg-brand-500/10 text-brand-500";
+                         statusText = "Correct";
+                         StatusIcon = CheckCircle2;
+                     } else {
+                         statusColor = "border-red-500/20 bg-red-500/[0.03]";
+                         statusBadge = "bg-red-500/10 text-red-500";
+                         statusText = "Wrong";
+                         StatusIcon = XCircle;
+                     }
+                 }
+                 
+                 const isMcqType = examQuestion?.type === 'mcq' || examQuestion?.type === 'true_false';
+                 
+                 return (
+                 <div key={idx} className={cn("rounded-2xl sm:rounded-3xl border p-3 sm:p-5 md:p-8 transition-all space-y-3 sm:space-y-5", statusColor)}>
+                    {/* Question Header */}
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                       <div className="flex items-start gap-3 md:gap-4 min-w-0 flex-1">
+                          <div className="flex items-center gap-2 shrink-0 mt-1">
+                             <span className="text-[10px] font-black text-muted-foreground/50 tabular-nums w-6">Q{idx + 1}</span>
+                             <div className={cn("h-7 w-7 rounded-lg flex items-center justify-center shrink-0", statusBadge)}>
+                                <StatusIcon className="h-3.5 w-3.5" />
                              </div>
                           </div>
-                          <div className="text-left sm:text-right shrink-0 pl-10 sm:pl-0 mt-2 sm:mt-0">
-                             <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-500" : answer.marksObtained > 0 ? "text-brand-500" : "text-muted-foreground/50")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
+                          <div className="min-w-0 flex-1">
+                             {/* Question Text */}
+                             {examQuestion?.questionText && (
+                                <p className="text-sm md:text-base font-semibold text-foreground/90 leading-relaxed mb-1">
+                                   <MathRenderer content={examQuestion.questionText} />
+                                </p>
+                             )}
+                             {examQuestion?.questionImageUrl && (
+                                <div className="mt-2 mb-4 rounded-xl overflow-hidden bg-background/50 p-2 border border-border">
+                                   <img 
+                                      src={examQuestion.questionImageUrl} 
+                                      alt="Question Illustration" 
+                                      className="max-w-full max-h-[250px] object-contain mx-auto"
+                                   />
+                                </div>
+                             )}
+                             <div className="flex items-center gap-3 mt-1">
+                                <Badge variant="outline" className={cn("text-[8px] font-black uppercase tracking-widest border-none h-5 px-2", statusBadge)}>
+                                   {statusText}
+                                </Badge>
+                                {examQuestion?.marks && (
+                                   <span className="text-[9px] font-bold text-muted-foreground/40">{examQuestion.marks} marks</span>
+                                )}
+                             </div>
                           </div>
                        </div>
-
-                       {/* MCQ Options Grid */}
-                       {isMcqType && examQuestion?.options && examQuestion.options.length > 0 && (
-                          <div className="grid gap-2.5 ml-0 md:ml-[3.5rem]">
-                             {examQuestion.options.map((option: string, optIdx: number) => {
-                                const optionLabel = String.fromCharCode(65 + optIdx);
-                                const isCorrectOption = optIdx === correctOptionIndex;
-                                const studentAnsClean = String(answer.studentAnswer || '').trim().toUpperCase();
-                                const isStudentPick = studentAnsClean === String(option).trim().toUpperCase() || studentAnsClean === optionLabel;
-                                const isWrongPick = isStudentPick && !answer.isCorrect;
-                                
-                                let optionStyle = "border-border/50 bg-muted/50 text-muted-foreground/80";
-                                let labelStyle = "border-border text-muted-foreground/50";
-                                let iconEl = null;
-                                
-                                if (isCorrectOption) {
-                                   optionStyle = "border-brand-500/30 bg-brand-500/[0.06] text-brand-400";
-                                   labelStyle = "border-brand-500/40 text-brand-500 bg-brand-500/10";
-                                   iconEl = <CheckCircle2 className="h-4 w-4 text-brand-500 shrink-0" />;
-                                }
-                                if (isWrongPick) {
-                                   optionStyle = "border-red-500/30 bg-red-500/[0.06] text-red-400";
-                                   labelStyle = "border-red-500/40 text-red-500 bg-red-500/10";
-                                   iconEl = <XCircle className="h-4 w-4 text-red-500 shrink-0" />;
-                                }
-                                // If student picked the correct one
-                                if (isStudentPick && answer.isCorrect) {
-                                   optionStyle = "border-brand-500/40 bg-brand-500/10 text-brand-300 shadow-[0_0_20px_rgba(16,185,129,0.05)]";
-                                   labelStyle = "border-brand-500 text-foreground bg-brand-600";
-                                   iconEl = <CheckCircle2 className="h-4 w-4 text-brand-400 shrink-0" />;
-                                }
-                                
-                                return (
-                                   <div key={optIdx} className={cn("flex items-center gap-2 sm:gap-3 p-2 sm:p-3 md:p-4 rounded-2xl border transition-all", optionStyle)}>
-                                      <div className={cn("h-7 w-7 rounded-full border-2 flex items-center justify-center text-[10px] font-black shrink-0", labelStyle)}>
-                                         {optionLabel}
-                                      </div>
-                                      <span className="text-sm font-medium leading-relaxed flex-1 break-words">
-                                         {option && <MathRenderer content={option} />}
-                                         {examQuestion.optionImageUrls && examQuestion.optionImageUrls[optIdx] && (
-                                            <div className="mt-2">
-                                               <img 
-                                                  src={examQuestion.optionImageUrls[optIdx]} 
-                                                  alt={`Option ${optionLabel}`} 
-                                                  className="max-h-[100px] object-contain rounded-md border border-border/50"
-                                               />
-                                            </div>
-                                         )}
-                                      </span>
-                                      {iconEl}
-                                      {isStudentPick && (
-                                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/50 shrink-0 hidden sm:inline-block">Your Pick</span>
-                                      )}
-                                   </div>
-                                );
-                             })}
-                          </div>
-                       )}
-
-                       {/* Non-MCQ Answer Display */}
-                       {!isMcqType && (
-                          <div className="ml-0 md:ml-[3.5rem] space-y-3">
-                             {!isUnattempted && (
-                                <div className={cn("p-4 rounded-2xl border", answer.isCorrect ? "border-brand-500/20 bg-brand-500/5" : "border-red-500/20 bg-red-500/5")}>
-                                   <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-1">Your Answer</span>
-                                   <p className={cn("text-sm font-semibold leading-relaxed", answer.isCorrect ? "text-brand-400" : "text-red-400")}>{answer.studentAnswer}</p>
-                                </div>
-                             )}
-                             {(!answer.isCorrect || isUnattempted) && correctAnswerText && (
-                                <div className="p-4 rounded-2xl border border-brand-500/20 bg-brand-500/5">
-                                   <span className="text-[9px] font-black uppercase tracking-widest text-brand-500/60 block mb-1">Correct Answer</span>
-                                   <p className="text-sm font-semibold text-brand-400 leading-relaxed">{correctAnswerText}</p>
-                                </div>
-                             )}
-                          </div>
-                       )}
-
-                       {/* Solution / Explanation */}
-                       {(examQuestion?.explanation || examQuestion?.explanationImageUrl) && (
-                          <div className="ml-0 md:ml-[3.5rem] p-5 rounded-2xl bg-blue-500/[0.04] border border-blue-500/10">
-                             <div className="flex items-center gap-2 mb-3">
-                                <Zap className="h-3.5 w-3.5 text-blue-500" />
-                                <span className="text-[9px] font-black uppercase tracking-widest text-blue-500">Solution</span>
-                             </div>
-                             {examQuestion?.explanation && (
-                               <p className="text-sm font-medium text-foreground/90 whitespace-pre-wrap leading-relaxed">
-                                  <MathRenderer content={examQuestion.explanation} />
-                               </p>
-                             )}
-                             {examQuestion?.explanationImageUrl && (
-                               <div className="mt-3 rounded-xl overflow-hidden border border-blue-500/20 max-w-2xl bg-white">
-                                  <img src={examQuestion.explanationImageUrl} alt="Solution" className="w-full h-auto object-contain" />
-                               </div>
-                             )}
-                          </div>
-                       )}
+                       <div className="text-left sm:text-right shrink-0 pl-10 sm:pl-0 mt-2 sm:mt-0">
+                          <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-500" : answer.marksObtained > 0 ? "text-brand-500" : "text-muted-foreground/50")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
+                       </div>
                     </div>
-                    );
-                  })}
-               </div>
+
+                    {/* MCQ Options Grid */}
+                    {isMcqType && examQuestion?.options && examQuestion.options.length > 0 && (
+                       <div className="grid gap-2.5 ml-0 md:ml-[3.5rem]">
+                          {examQuestion.options.map((option: string, optIdx: number) => {
+                             const optionLabel = String.fromCharCode(65 + optIdx);
+                             const isCorrectOption = optIdx === correctOptionIndex;
+                             const studentAnsClean = String(answer.studentAnswer || '').trim().toUpperCase();
+                             const isStudentPick = studentAnsClean === String(option).trim().toUpperCase() || studentAnsClean === optionLabel;
+                             const isWrongPick = isStudentPick && !answer.isCorrect;
+                             
+                             let optionStyle = "border-border/50 bg-muted/50 text-muted-foreground/80";
+                             let labelStyle = "border-border text-muted-foreground/50";
+                             let iconEl = null;
+                             
+                             if (isCorrectOption) {
+                                optionStyle = "border-brand-500/30 bg-brand-500/[0.06] text-brand-400";
+                                labelStyle = "border-brand-500/40 text-brand-500 bg-brand-500/10";
+                                iconEl = <CheckCircle2 className="h-4 w-4 text-brand-500 shrink-0" />;
+                             }
+                             if (isWrongPick) {
+                                optionStyle = "border-red-500/30 bg-red-500/[0.06] text-red-400";
+                                labelStyle = "border-red-500/40 text-red-500 bg-red-500/10";
+                                iconEl = <XCircle className="h-4 w-4 text-red-500 shrink-0" />;
+                             }
+                             // If student picked the correct one
+                             if (isStudentPick && answer.isCorrect) {
+                                optionStyle = "border-brand-500/40 bg-brand-500/10 text-brand-300 shadow-[0_0_20px_rgba(16,185,129,0.05)]";
+                                labelStyle = "border-brand-500 text-foreground bg-brand-600";
+                                iconEl = <CheckCircle2 className="h-4 w-4 text-brand-400 shrink-0" />;
+                             }
+                             
+                             return (
+                                <div key={optIdx} className={cn("flex items-center gap-2 sm:gap-3 p-2 sm:p-3 md:p-4 rounded-2xl border transition-all", optionStyle)}>
+                                   <div className={cn("h-7 w-7 rounded-full border-2 flex items-center justify-center text-[10px] font-black shrink-0", labelStyle)}>
+                                      {optionLabel}
+                                   </div>
+                                   <span className="text-sm font-medium leading-relaxed flex-1 break-words">
+                                      {option && <MathRenderer content={option} />}
+                                      {examQuestion.optionImageUrls && examQuestion.optionImageUrls[optIdx] && (
+                                         <div className="mt-2">
+                                            <img 
+                                               src={examQuestion.optionImageUrls[optIdx]} 
+                                               alt={`Option ${optionLabel}`} 
+                                               className="max-h-[100px] object-contain rounded-md border border-border/50"
+                                            />
+                                         </div>
+                                      )}
+                                   </span>
+                                   {iconEl}
+                                   {isStudentPick && (
+                                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/50 shrink-0 hidden sm:inline-block">Your Pick</span>
+                                   )}
+                                </div>
+                             );
+                          })}
+                       </div>
+                    )}
+
+                    {/* Non-MCQ Answer Display */}
+                    {!isMcqType && (
+                       <div className="ml-0 md:ml-[3.5rem] space-y-3">
+                          {!isUnattempted && (
+                             <div className={cn("p-4 rounded-2xl border", answer.isCorrect ? "border-brand-500/20 bg-brand-500/5" : "border-red-500/20 bg-red-500/5")}>
+                                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-1">Your Answer</span>
+                                <p className={cn("text-sm font-semibold leading-relaxed", answer.isCorrect ? "text-brand-400" : "text-red-400")}>{answer.studentAnswer}</p>
+                             </div>
+                          )}
+                          {(!answer.isCorrect || isUnattempted) && correctAnswerText && (
+                             <div className="p-4 rounded-2xl border border-brand-500/20 bg-brand-500/5">
+                                <span className="text-[9px] font-black uppercase tracking-widest text-brand-500/60 block mb-1">Correct Answer</span>
+                                <p className="text-sm font-semibold text-brand-400 leading-relaxed">{correctAnswerText}</p>
+                             </div>
+                          )}
+                       </div>
+                    )}
+
+                    {/* Solution / Explanation */}
+                    {(examQuestion?.explanation || examQuestion?.explanationImageUrl) && (
+                       <div className="ml-0 md:ml-[3.5rem] p-5 rounded-2xl bg-blue-500/[0.04] border border-blue-500/10">
+                          <div className="flex items-center gap-2 mb-3">
+                             <Zap className="h-3.5 w-3.5 text-blue-500" />
+                             <span className="text-[9px] font-black uppercase tracking-widest text-blue-500">Solution</span>
+                          </div>
+                          {examQuestion?.explanation && (
+                            <p className="text-sm font-medium text-foreground/90 whitespace-pre-wrap leading-relaxed">
+                               <MathRenderer content={examQuestion.explanation} />
+                            </p>
+                          )}
+                          {examQuestion?.explanationImageUrl && (
+                            <div className="mt-3 rounded-xl overflow-hidden border border-blue-500/20 max-w-2xl bg-white">
+                               <img src={examQuestion.explanationImageUrl} alt="Solution" className="w-full h-auto object-contain" />
+                            </div>
+                          )}
+                       </div>
+                    )}
+                 </div>
+                 );
+               })}
+            </div>
             )}
          </div>
 
