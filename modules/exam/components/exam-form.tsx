@@ -58,7 +58,6 @@ import {
   BookOpen,
   Languages,
   Upload,
-  Copy,
   AlertTriangle
 } from 'lucide-react';
 import { PdfUpload } from '@/components/pdf-upload';
@@ -89,47 +88,6 @@ interface ImportedQuestion {
   extractionNotes?: unknown;
 }
 
-const CHATGPT_PDF_EXTRACTION_PROMPT = `Extract the attached exam PDF into JSON for a web exam system. Read EVERY page visually, including answer/solution pages. Return ONLY one valid JSON object—no markdown or commentary.
-
-SOURCE RULES
-- Copy Bengali/English wording, punctuation, numbers, units, question order, and A/B/C/D option order exactly as printed.
-- Never solve, infer, repair, translate, paraphrase, or silently omit source content.
-- Set correctAnswer only when the PDF explicitly supplies an answer key or solution. Otherwise use "".
-- Attach an answer/solution only to its matching question number. Do not duplicate question text from a solution page.
-
-MATH AND SCIENCE RULES (VISUALLY VERIFY THESE)
-- Every formula, vector, fraction, root, power, subscript, charge, matrix, Greek symbol, and unit with a power MUST be inside $...$ as valid LaTeX.
-- Preserve vertical position: $ms^{-1}$, $kg\\,m^2\\,s^{-1}$, $SO_4^{2-}$, $\\frac{\\pi}{2}$, $\\sqrt{2}$, $\\vec{r}$, $|\\vec{r}\\times\\vec{F}|$.
-- Use braces for multi-character superscripts/subscripts and LaTeX arguments: $x^{n+1}$, $a_{ij}$, $\\frac{a}{b}$, $\\sqrt{u}$, $\\vec{F}$.
-- For a matrix, use $\\begin{bmatrix}a & b\\\\ c & d\\end{bmatrix}$ only if that is visibly present. Do not reconstruct a diagram or formula from subject knowledge.
-- NEVER flatten a visible exponent/subscript into ordinary text such as ms-1, H2O, or x2.
-
-JSON ESCAPING (CRITICAL)
-- The response must parse with JSON.parse.
-- In the JSON FILE, every LaTeX backslash must be doubled. Example JSON source: "questionText": "$\\\\frac{1}{2}$". After JSON.parse, the runtime value must be $\\frac{1}{2}$.
-- Do not output a single unescaped backslash in JSON. It corrupts commands such as \\frac into control characters.
-
-UNCERTAINTY RULE
-- If any formula, diagram, table, superscript, subscript, or character cannot be read with complete confidence, do not guess and do not drop it. Preserve only what is visible, set needsReview to true, and describe the exact problem in extractionNotes.
-
-Return exactly this shape:
-{
-  "title": "",
-  "questions": [
-    {
-      "type": "mcq",
-      "sourcePage": 1,
-      "questionText": "",
-      "options": ["", "", "", ""],
-      "correctAnswer": "",
-      "marks": 1,
-      "explanation": "",
-      "needsReview": false,
-      "extractionNotes": ""
-    }
-  ]
-}`;
-
 interface ExamFormProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -145,15 +103,6 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const [isSynthesizing, setIsSynthesizing] = useState(false);
   const [importReviewWarnings, setImportReviewWarnings] = useState<string[]>([]);
-
-  const copyExtractionPrompt = async () => {
-    try {
-      await navigator.clipboard.writeText(CHATGPT_PDF_EXTRACTION_PROMPT);
-      toast({ title: 'Prompt copied', description: 'Attach the PDF in ChatGPT, paste the prompt, then import its JSON here.' });
-    } catch {
-      toast({ variant: 'destructive', title: 'Could not copy prompt', description: 'Please allow clipboard access and try again.' });
-    }
-  };
 
   const handlePdfSynthesis = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -1046,14 +995,6 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
                       >
                         <Upload className="h-4 w-4" /> Import JSON
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={copyExtractionPrompt}
-                        className="h-10 px-4 rounded-xl border-violet-500/20 bg-violet-500/5 hover:bg-violet-500/10 text-violet-500 gap-2 text-[10px] font-black uppercase tracking-widest"
-                      >
-                        <Copy className="h-4 w-4" /> Copy PDF Prompt
                       </Button>
                     </div>
                   </div>
