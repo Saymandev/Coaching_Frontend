@@ -749,7 +749,7 @@ export default function StudentDashboard() {
                 </span>
 
                 <span className="text-[6px] font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
-                  Academy Rank
+                  XP Rank
                 </span>
               </div>
 

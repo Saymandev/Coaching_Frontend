@@ -288,7 +288,7 @@ export default function SyndicateLeaderboardPage() {
                 md:tracking-[0.4em]
               "
             >
-              High-Performance LIST
+              XP Activity Leaderboard
             </h3>
 
             <span

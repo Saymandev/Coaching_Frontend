@@ -125,7 +125,7 @@ export const StudentSidebar = () => {
         </Button>
       </div>
 
-      {/* Student Rank HUD */}
+      {/* Student XP HUD */}
       <AnimatePresence>
         {isSidebarOpen && (
           <motion.div
@@ -140,7 +140,7 @@ export const StudentSidebar = () => {
                <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
                      <div className="flex flex-col">
-                        <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mb-1">Student Rank</span>
+                        <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40 mb-1">XP Level</span>
                         <span className="text-xl font-black italic text-foreground tracking-tighter">Level {currentLevel}</span>
                      </div>
                      <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-muted/30"><img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" /></div>

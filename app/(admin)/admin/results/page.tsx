@@ -602,9 +602,16 @@ export default function ResultsPage() {
             {(isCombinedMode || !selectedExam?.batch || (selectedExam.batch as any).isStudentSmsEnabled !== false || (selectedExam.batch as any).isGuardianSmsEnabled !== false) && (
               <Button
                 onClick={() => {
-                  const text = window.prompt('Are you sure you want to broadcast SMS to all students in this selected batch/exam? This will send their scores and ranks.\n\nOptional: Enter any additional text to append to the end of the SMS (leave blank for none):', '');
-                  if (text !== null) {
-                    publishMutation.mutate(text);
+                  if (isCombinedMode) {
+                    const text = window.prompt('Are you sure you want to broadcast the combined-result SMS? This sends each student their combined score and rank.\n\nOptional: enter additional text to append (leave blank for none):', '');
+                    if (text !== null) {
+                      publishMutation.mutate(text);
+                    }
+                    return;
+                  }
+
+                  if (window.confirm('Publish results and send the compact SMS to all selected students? The rank is calculated across every student who took this same exam.')) {
+                    publishMutation.mutate();
                   }
                 }}
                 disabled={publishMutation.isPending || !results || results.length === 0}

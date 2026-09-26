@@ -23,7 +23,7 @@ export function NexusStatsHeader({ profile, isLoading }: NexusStatsHeaderProps) 
   const stats = [
     { label: 'Level', value: profile?.level || 1, icon: Cpu, color: 'text-blue-500', bg: 'bg-blue-500/10' },
     { label: 'XP Points', value: profile?.xp || 0, icon: Zap, color: 'text-amber-500', bg: 'bg-amber-500/10' },
-    { label: 'Academy Rank', value: `#${profile?.globalRank || 'N/A'}`, icon: Trophy, color: 'text-brand-500', bg: 'bg-brand-500/10' },
+    { label: 'XP Rank', value: `#${profile?.globalRank || 'N/A'}`, icon: Trophy, color: 'text-brand-500', bg: 'bg-brand-500/10' },
     { label: 'Badges earned', value: profile?.badges?.length || 0, icon: Award, color: 'text-purple-500', bg: 'bg-purple-500/10' },
   ];
 

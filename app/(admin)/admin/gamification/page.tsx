@@ -70,7 +70,10 @@ export default function GamificationPage() {
          {/* Leaderboard BATCH */}
          <div className="space-y-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 gap-4">
-               <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">High-Performance LIST</h3>
+               <div>
+                 <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">XP Activity Leaderboard</h3>
+                 <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Ranked by learning activity XP, not exam marks.</p>
+               </div>
                <div className="flex items-center gap-4 w-full sm:w-auto">
                  <div className="relative w-full sm:w-64">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -106,7 +109,7 @@ export default function GamificationPage() {
                          "h-12 w-12 rounded-2xl flex items-center justify-center font-black italic text-2xl transition-colors shrink-0",
                          index === 0 ? "bg-background/20" : "bg-muted/50 text-brand-500"
                        )}>
-                          #{index + 1}
+                          #{entry.rank}
                        </div>
 
                        {/* STUDENT Avatar */}

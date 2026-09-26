@@ -78,7 +78,7 @@ export default function AchievementsPage() {
                      <p className="text-3xl font-black italic tracking-tighter text-brand-400">{xp} <span className="text-[10px] font-black uppercase">pts</span></p>
                   </div>
                   <div className="space-y-1">
-                     <span className="text-[10px] font-black uppercase tracking-widest text-white/20">Global Rank</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-white/20">Global XP Rank</span>
                      <p className="text-3xl font-black italic tracking-tighter text-foreground">#{syndicate?.globalRank || '--'}</p>
                   </div>
                   <div className="space-y-1">
@@ -112,9 +112,9 @@ export default function AchievementsPage() {
                   <div className="p-3 rounded-2xl bg-blue-600/10 text-blue-500">
                      <Trophy className="h-8 w-8" />
                   </div>
-                  <h3 className="text-2xl sm:text-4xl font-black uppercase italic tracking-tighter text-foreground">Global <span className="text-blue-500">Leaderboard</span></h3>
+                  <h3 className="text-2xl sm:text-4xl font-black uppercase italic tracking-tighter text-foreground">XP <span className="text-blue-500">Leaderboard</span></h3>
                </div>
-               <p className="text-[9px] sm:text-xs font-bold text-muted-foreground/40 uppercase tracking-[0.15em] sm:tracking-[0.4em] italic">Synchronize your cognitive signature with the elite collective.</p>
+               <p className="text-[9px] sm:text-xs font-bold text-muted-foreground/40 uppercase tracking-[0.15em] sm:tracking-[0.4em] italic">Ranked by learning activity XP, not exam marks.</p>
             </div>
             <Link href="/syndicate">
               <Button className="h-12 sm:h-16 px-6 sm:px-14 rounded-xl sm:rounded-[2rem] bg-white text-black hover:bg-blue-600 hover:text-white transition-all duration-500 font-black uppercase tracking-[0.15em] sm:tracking-[0.25em] text-[9px] sm:text-[11px] shadow-2xl flex items-center gap-3">
