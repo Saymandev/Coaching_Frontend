@@ -2,61 +2,280 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { 
-  LayoutGrid, 
-  Rocket, 
-  BarChart3, 
-  User 
+
+import {
+  LayoutGrid,
+  Rocket,
+  BarChart3,
+  User,
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+
 import { motion } from 'framer-motion';
 
+import { cn } from '@/lib/utils';
+
 const navItems = [
-  { name: 'Home', href: '/dashboard', icon: LayoutGrid },
-  { name: 'Classes', href: '/courses', icon: Rocket },
-  { name: 'Exams', href: '/courses/exams', icon: BarChart3 },
-  { name: 'Profile', href: '/profile', icon: User },
+  {
+    name: 'Home',
+    href: '/dashboard',
+    icon: LayoutGrid,
+  },
+  {
+    name: 'Classes',
+    href: '/courses',
+    icon: Rocket,
+  },
+  {
+    name: 'Exams',
+    href: '/courses/exams',
+    icon: BarChart3,
+  },
+  {
+    name: 'Profile',
+    href: '/profile',
+    icon: User,
+  },
 ];
 
 export const StudentBottomNav = () => {
   const pathname = usePathname();
 
+  const getIsActive = (href: string) => {
+    /* Home */
+
+    if (href === '/dashboard') {
+      return pathname === '/dashboard';
+    }
+
+    /* Classes
+       Do not highlight Classes while inside Exams */
+    if (href === '/courses') {
+      return (
+        pathname === '/courses' ||
+        (
+          pathname.startsWith('/courses/') &&
+          !pathname.startsWith('/courses/exams')
+        )
+      );
+    }
+
+    /* Exams */
+
+    if (href === '/courses/exams') {
+      return (
+        pathname === '/courses/exams' ||
+        pathname.startsWith('/courses/exams/')
+      );
+    }
+
+    /* Profile */
+
+    if (href === '/profile') {
+      return (
+        pathname === '/profile' ||
+        pathname.startsWith('/profile/')
+      );
+    }
+
+    return false;
+  };
+
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 lg:hidden">
-      {/* Premium Glassmorphism background */}
-      <div className="absolute inset-0 bg-background/80 backdrop-blur-xl border-t border-border/50" />
-      
-      <div className="relative flex items-center justify-around px-2 py-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+    <nav
+      aria-label="Student navigation"
+      className="
+        fixed
+        inset-x-0
+        bottom-0
+        z-50
+        lg:hidden
+      "
+    >
+      {/* Glass background */}
+
+      <div
+        className="
+          absolute
+          inset-0
+          border-t
+          border-border/50
+          bg-background/85
+          shadow-[0_-10px_30px_rgba(0,0,0,0.18)]
+          backdrop-blur-2xl
+        "
+      />
+
+      {/* Optional top glow */}
+
+      <div
+        className="
+          pointer-events-none
+          absolute
+          -top-px
+          left-1/2
+          h-px
+          w-1/2
+          -translate-x-1/2
+          bg-brand-500/20
+          blur-sm
+        "
+      />
+
+      <div
+        className="
+          relative
+          mx-auto
+          flex
+          w-full
+          max-w-md
+          items-center
+          justify-between
+          gap-1
+          px-2
+          pt-2
+          pb-[calc(0.5rem+env(safe-area-inset-bottom))]
+          sm:max-w-lg
+          sm:px-4
+        "
+      >
         {navItems.map((item) => {
-          // Special logic for classes to not highlight when on exams
-          const isActive = pathname === item.href || 
-            (item.href !== '/courses' && item.href !== '/dashboard' && pathname.startsWith(item.href)) ||
-            (item.href === '/courses' && pathname.startsWith('/courses') && !pathname.includes('exams'));
+          const isActive = getIsActive(item.href);
+
+          const Icon = item.icon;
 
           return (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={
+                isActive
+                  ? 'page'
+                  : undefined
+              }
               className={cn(
-                "relative flex flex-col items-center justify-center w-16 h-12 gap-1 rounded-xl transition-all",
-                isActive ? "text-brand-500" : "text-muted-foreground hover:text-foreground"
+                `
+                  relative
+                  flex
+                  min-w-0
+                  flex-1
+                  items-center
+                  justify-center
+                  rounded-2xl
+                  px-1
+                  py-2
+                  transition-all
+                  duration-200
+                  active:scale-95
+                `,
+                isActive
+                  ? 'text-brand-500'
+                  : 'text-muted-foreground hover:text-foreground',
               )}
             >
+              {/* Active background */}
+
               {isActive && (
-                <motion.div 
-                  layoutId="bottom-nav-active"
-                  className="absolute inset-0 bg-brand-500/10 rounded-xl"
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                <motion.div
+                  layoutId="student-bottom-nav-active"
+                  className="
+                    absolute
+                    inset-0
+                    rounded-2xl
+                    border
+                    border-brand-500/10
+                    bg-brand-500/10
+                  "
+                  transition={{
+                    type: 'spring',
+                    stiffness: 350,
+                    damping: 28,
+                  }}
                 />
               )}
-              <item.icon className={cn("h-5 w-5 relative z-10 transition-transform", isActive && "scale-110")} />
-              <span className="text-[9px] font-black uppercase tracking-widest relative z-10 mt-0.5">
-                {item.name}
+
+              {/* Active top indicator */}
+
+              {isActive && (
+                <motion.div
+                  layoutId="student-bottom-nav-indicator"
+                  className="
+                    absolute
+                    left-1/2
+                    top-0
+                    h-0.5
+                    w-7
+                    -translate-x-1/2
+                    rounded-full
+                    bg-brand-500
+                    shadow-[0_0_10px_rgba(16,185,129,0.5)]
+                  "
+                  transition={{
+                    type: 'spring',
+                    stiffness: 350,
+                    damping: 28,
+                  }}
+                />
+              )}
+
+              {/* Content */}
+
+              <span
+                className="
+                  relative
+                  z-10
+                  flex
+                  min-h-[42px]
+                  w-full
+                  flex-col
+                  items-center
+                  justify-center
+                  gap-1
+                "
+              >
+                <Icon
+                  className={cn(
+                    `
+                      h-5
+                      w-5
+                      shrink-0
+                      transition-transform
+                      duration-200
+                      sm:h-5
+                      sm:w-5
+                    `,
+                    isActive &&
+                      'scale-110',
+                  )}
+                  strokeWidth={
+                    isActive ? 2.5 : 2
+                  }
+                />
+
+                <span
+                  className={cn(
+                    `
+                      max-w-full
+                      truncate
+                      text-[7px]
+                      font-black
+                      uppercase
+                      leading-none
+                      tracking-[0.12em]
+                      sm:text-[8px]
+                      sm:tracking-widest
+                    `,
+                    isActive
+                      ? 'text-brand-500'
+                      : 'text-muted-foreground/70',
+                  )}
+                >
+                  {item.name}
+                </span>
               </span>
             </Link>
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 };
