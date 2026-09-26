@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { BookOpen, Medal, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useCourses } from '@/hooks/api/use-courses';
 import { ResultService } from '@/services/result-service';
@@ -22,12 +23,13 @@ type AcademicEntry = {
 export default function AcademicLeaderboardPage() {
   const { courses, isLoading: coursesLoading } = useCourses({ limit: 100 });
   const [courseId, setCourseId] = useState<string>('');
+  const [search, setSearch] = useState('');
   const activeCourseId = courseId || courses?.[0]?._id || '';
   const activeCourse = courses?.find((course) => course._id === activeCourseId);
 
   const { data, isLoading } = useQuery({
-    queryKey: ['academic-leaderboard', activeCourseId],
-    queryFn: () => ResultService.getAcademicLeaderboard(activeCourseId),
+    queryKey: ['academic-leaderboard', activeCourseId, search],
+    queryFn: () => ResultService.getAcademicLeaderboard(activeCourseId, search),
     enabled: Boolean(activeCourseId),
   });
   const entries: AcademicEntry[] = data?.data || [];
@@ -75,6 +77,15 @@ export default function AcademicLeaderboardPage() {
             ))}
           </div>
         )}
+        <div className="mt-5">
+          <Input
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search by OMR roll, student name, or phone number"
+            aria-label="Search academic leaderboard"
+            className="h-11 rounded-xl"
+          />
+        </div>
       </section>
 
       <section className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-lg">
