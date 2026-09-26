@@ -610,7 +610,7 @@ export default function ResultsPage() {
                     return;
                   }
 
-                  const text = window.prompt('Publish results and send the compact SMS? The rank is calculated across every student who took this same exam.\n\nOptional correction note (it will be shortened as needed to keep one SMS):', '');
+                  const text = window.prompt(`Publish results and send the compact SMS? GR is the rank across every student who took this exam.${selectedBatchId ? ' BR is the rank within the selected batch.' : ''}\n\nOptional correction note (it will be shortened as needed to keep one SMS):`, '');
                   if (text !== null) {
                     publishMutation.mutate(text);
                   }

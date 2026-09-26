@@ -88,7 +88,7 @@ export default function ExamResultsPage() {
 
   const queryClient = useQueryClient();
   const publishMutation = useMutation({
-    mutationFn: (customText?: string) => ResultService.publishResultsAndSendSms(examId, undefined, customText),
+    mutationFn: (customText?: string) => ResultService.publishResultsAndSendSms(examId, batchId, customText),
     onSuccess: (data) => {
       toast({
         title: 'SMS Broadcast Complete',
@@ -173,7 +173,7 @@ export default function ExamResultsPage() {
             {(!exam?.batch || (exam.batch as any).isStudentSmsEnabled !== false || (exam.batch as any).isGuardianSmsEnabled !== false) && (
               <Button 
                 onClick={() => {
-                  const text = window.prompt('Publish results and send the compact SMS? The rank is calculated across every student who took this same exam.\n\nOptional correction note (it will be shortened as needed to keep one SMS):', '');
+                  const text = window.prompt('Publish results and send the compact SMS? GR is the rank across every student who took this exam. BR is the rank within this batch.\n\nOptional correction note (it will be shortened as needed to keep one SMS):', '');
                   if (text !== null) {
                     publishMutation.mutate(text);
                   }
