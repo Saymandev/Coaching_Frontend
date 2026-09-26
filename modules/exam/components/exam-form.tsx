@@ -89,33 +89,46 @@ interface ImportedQuestion {
   extractionNotes?: unknown;
 }
 
-const CHATGPT_PDF_EXTRACTION_PROMPT = `You are extracting an exam paper from the PDF I attached. Read every page visually and return ONLY a valid JSON array—no markdown and no explanation.
+const CHATGPT_PDF_EXTRACTION_PROMPT = `Extract the attached exam PDF into JSON for a web exam system. Read EVERY page visually, including answer/solution pages. Return ONLY one valid JSON object—no markdown or commentary.
 
-SOURCE FIDELITY
-- Copy the question wording, Bengali/English text, numbers, punctuation, units, tables, and option order exactly as shown.
-- Never solve, infer, repair, translate, or silently omit anything. Leave correctAnswer empty unless an answer key is explicitly present in the PDF.
-- Keep each question's sourcePage. Do not merge questions or duplicate a question from an answer/solution page.
+SOURCE RULES
+- Copy Bengali/English wording, punctuation, numbers, units, question order, and A/B/C/D option order exactly as printed.
+- Never solve, infer, repair, translate, paraphrase, or silently omit source content.
+- Set correctAnswer only when the PDF explicitly supplies an answer key or solution. Otherwise use "".
+- Attach an answer/solution only to its matching question number. Do not duplicate question text from a solution page.
 
-MATH (CRITICAL)
-- Transcribe every formula exactly as LaTeX, wrapped in $...$ (inline) or $$...$$ (display).
-- Use LaTeX for fractions, roots, powers, subscripts, vectors, Greek letters, relations, and scientific units: $\\frac{a}{b}$, $x^2$, $v_{\\text{avg}}$, $ms^{-1}$.
-- In JSON, escape every LaTeX backslash. For example, write "\\\\frac{1}{2}", not "\\frac{1}{2}".
-- If any formula, diagram, table, superscript, subscript, or character cannot be read with complete confidence, do NOT guess or drop it. Preserve what is visible, set needsReview to true, and explain the issue in extractionNotes.
+MATH AND SCIENCE RULES (VISUALLY VERIFY THESE)
+- Every formula, vector, fraction, root, power, subscript, charge, matrix, Greek symbol, and unit with a power MUST be inside $...$ as valid LaTeX.
+- Preserve vertical position: $ms^{-1}$, $kg\\,m^2\\,s^{-1}$, $SO_4^{2-}$, $\\frac{\\pi}{2}$, $\\sqrt{2}$, $\\vec{r}$, $|\\vec{r}\\times\\vec{F}|$.
+- Use braces for multi-character superscripts/subscripts and LaTeX arguments: $x^{n+1}$, $a_{ij}$, $\\frac{a}{b}$, $\\sqrt{u}$, $\\vec{F}$.
+- For a matrix, use $\\begin{bmatrix}a & b\\\\ c & d\\end{bmatrix}$ only if that is visibly present. Do not reconstruct a diagram or formula from subject knowledge.
+- NEVER flatten a visible exponent/subscript into ordinary text such as ms-1, H2O, or x2.
 
-Return this exact schema for every question:
-[
-  {
-    "type": "mcq",
-    "sourcePage": 1,
-    "questionText": "...",
-    "options": ["...", "...", "...", "..."],
-    "correctAnswer": "A",
-    "marks": 1,
-    "explanation": "",
-    "needsReview": false,
-    "extractionNotes": ""
-  }
-]`;
+JSON ESCAPING (CRITICAL)
+- The response must parse with JSON.parse.
+- In the JSON FILE, every LaTeX backslash must be doubled. Example JSON source: "questionText": "$\\\\frac{1}{2}$". After JSON.parse, the runtime value must be $\\frac{1}{2}$.
+- Do not output a single unescaped backslash in JSON. It corrupts commands such as \\frac into control characters.
+
+UNCERTAINTY RULE
+- If any formula, diagram, table, superscript, subscript, or character cannot be read with complete confidence, do not guess and do not drop it. Preserve only what is visible, set needsReview to true, and describe the exact problem in extractionNotes.
+
+Return exactly this shape:
+{
+  "title": "",
+  "questions": [
+    {
+      "type": "mcq",
+      "sourcePage": 1,
+      "questionText": "",
+      "options": ["", "", "", ""],
+      "correctAnswer": "",
+      "marks": 1,
+      "explanation": "",
+      "needsReview": false,
+      "extractionNotes": ""
+    }
+  ]
+}`;
 
 interface ExamFormProps {
   open: boolean;
