@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, Clock, BookOpen, ChevronRight, Sparkles, Layers, GraduationCap } from 'lucide-react';
 
-export const revalidate = 3600; // Cache for 1 hour
+export const revalidate = 60; // Cache for 1 minute
 
 interface Course {
   _id: string;
@@ -34,7 +34,7 @@ function getSubjectStyle(subject: string) {
 async function getCourses(): Promise<Course[]> {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1'}/course?limit=50`, {
-      next: { revalidate: 3600 }
+      next: { revalidate: 60 }
     });
     if (!res.ok) return [];
     const json = await res.json();
