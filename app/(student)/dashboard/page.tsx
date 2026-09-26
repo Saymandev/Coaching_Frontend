@@ -7,6 +7,7 @@ import { useLiveClasses } from '@/hooks/api/use-live-classes';
 import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
 import { useResults } from '@/hooks/api/use-results';
 import { useAssignments } from '@/hooks/api/use-assignments';
+import { useExams } from '@/hooks/api/use-exams';
 import { useAuthStore } from '@/store/use-auth-store';
 
 import { NexusStatsHeader } from '@/modules/student/components/nexus-stats-header';
