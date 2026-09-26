@@ -36,6 +36,7 @@ export const examSchema = z.object({
   negativeMarking: z.boolean(),
   negativeMarkPerQuestion: z.number(),
   isPracticeMode: z.boolean(),
+  isPublic: z.boolean().optional().default(false),
   shuffleQuestions: z.boolean(),
   shuffleOptions: z.boolean(),
   questionsToShow: z.number(),
@@ -76,6 +77,7 @@ export interface Exam {
   negativeMarking: boolean;
   negativeMarkPerQuestion: number;
   isPracticeMode: boolean;
+  isPublic?: boolean;
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   questionsToShow: number;

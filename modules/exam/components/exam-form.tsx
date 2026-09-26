@@ -348,6 +348,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       negativeMarking: true,
       negativeMarkPerQuestion: 0.25,
       isPracticeMode: false,
+      isPublic: false,
       shuffleQuestions: false,
       shuffleOptions: false,
       questionsToShow: 0,
@@ -383,6 +384,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         negativeMarking: initialData.negativeMarking || false,
         negativeMarkPerQuestion: initialData.negativeMarkPerQuestion || 0,
         isPracticeMode: initialData.isPracticeMode || false,
+        isPublic: initialData.isPublic || false,
         shuffleQuestions: initialData.shuffleQuestions ?? false,
         shuffleOptions: initialData.shuffleOptions ?? false,
         questionsToShow: initialData.questionsToShow ?? 0,
@@ -408,6 +410,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         negativeMarking: true,
         negativeMarkPerQuestion: 0.25,
         isPracticeMode: false,
+        isPublic: false,
         shuffleQuestions: false,
         shuffleOptions: false,
         questionsToShow: 0,
@@ -581,7 +584,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-border/50">
+                <div className="pt-4 border-t border-border/50 grid grid-cols-1 md:grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
                     name="examVisibility"
@@ -597,6 +600,28 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                           <SelectContent className="bg-background border-border">
                             <SelectItem value="online_and_offline">Fully Published (Online & Offline)</SelectItem>
                             <SelectItem value="offline_only">Offline Only (Hidden from Students)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage className="text-[9px] uppercase font-bold text-red-500" />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="isPublic"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/80">Public Exam (Free for all)</FormLabel>
+                        <Select onValueChange={(v) => field.onChange(v === 'true')} value={field.value ? 'true' : 'false'}>
+                          <FormControl>
+                            <SelectTrigger className="bg-background/40 border-blue-500/20">
+                              <SelectValue placeholder="Select type..." />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="bg-background border-border">
+                            <SelectItem value="false">Private (Enrolled students only)</SelectItem>
+                            <SelectItem value="true" className="text-blue-500 font-bold">Public (All registered students)</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage className="text-[9px] uppercase font-bold text-red-500" />
