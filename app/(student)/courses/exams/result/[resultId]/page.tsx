@@ -106,6 +106,8 @@ export default function ExamResultPage() {
   const isPerfect = percentage === 100;
 
   const isExamCompleted = 
+    result?.isPracticeAttempt || 
+    result?.exam?.isPracticeMode ||
     result?.exam?.status === 'completed' || 
     result?.exam?.status === 'published' || 
     (result?.exam?.endTime && new Date(result.exam.endTime) <= new Date());
