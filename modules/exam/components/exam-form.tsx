@@ -57,7 +57,9 @@ import {
   Zap,
   BookOpen,
   Languages,
-  Upload
+  Upload,
+  Copy,
+  AlertTriangle
 } from 'lucide-react';
 import { PdfUpload } from '@/components/pdf-upload';
 import { ImageUpload } from '@/components/image-upload';
@@ -82,7 +84,38 @@ interface ImportedQuestion {
   solution_text?: unknown;
   solution_raw_text?: unknown;
   solution?: { text?: unknown; raw_text?: unknown };
+  sourcePage?: unknown;
+  needsReview?: unknown;
+  extractionNotes?: unknown;
 }
+
+const CHATGPT_PDF_EXTRACTION_PROMPT = `You are extracting an exam paper from the PDF I attached. Read every page visually and return ONLY a valid JSON array—no markdown and no explanation.
+
+SOURCE FIDELITY
+- Copy the question wording, Bengali/English text, numbers, punctuation, units, tables, and option order exactly as shown.
+- Never solve, infer, repair, translate, or silently omit anything. Leave correctAnswer empty unless an answer key is explicitly present in the PDF.
+- Keep each question's sourcePage. Do not merge questions or duplicate a question from an answer/solution page.
+
+MATH (CRITICAL)
+- Transcribe every formula exactly as LaTeX, wrapped in $...$ (inline) or $$...$$ (display).
+- Use LaTeX for fractions, roots, powers, subscripts, vectors, Greek letters, relations, and scientific units: $\\frac{a}{b}$, $x^2$, $v_{\\text{avg}}$, $ms^{-1}$.
+- In JSON, escape every LaTeX backslash. For example, write "\\\\frac{1}{2}", not "\\frac{1}{2}".
+- If any formula, diagram, table, superscript, subscript, or character cannot be read with complete confidence, do NOT guess or drop it. Preserve what is visible, set needsReview to true, and explain the issue in extractionNotes.
+
+Return this exact schema for every question:
+[
+  {
+    "type": "mcq",
+    "sourcePage": 1,
+    "questionText": "...",
+    "options": ["...", "...", "...", "..."],
+    "correctAnswer": "A",
+    "marks": 1,
+    "explanation": "",
+    "needsReview": false,
+    "extractionNotes": ""
+  }
+]`;
 
 interface ExamFormProps {
   open: boolean;
@@ -98,6 +131,16 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
   const { batches, isLoading: isBatchesLoading } = useBatches();
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const [isSynthesizing, setIsSynthesizing] = useState(false);
+  const [importReviewWarnings, setImportReviewWarnings] = useState<string[]>([]);
+
+  const copyExtractionPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(CHATGPT_PDF_EXTRACTION_PROMPT);
+      toast({ title: 'Prompt copied', description: 'Attach the PDF in ChatGPT, paste the prompt, then import its JSON here.' });
+    } catch {
+      toast({ variant: 'destructive', title: 'Could not copy prompt', description: 'Please allow clipboard access and try again.' });
+    }
+  };
 
   const handlePdfSynthesis = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -260,14 +303,36 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         };
       });
 
+      const reviewWarnings = rawQuestions.flatMap((rawQuestion, index) => {
+        const q = rawQuestion as ImportedQuestion;
+        const label = `Question ${index + 1}${q.sourcePage ? ` (PDF page ${q.sourcePage})` : ''}`;
+        const content = [
+          importedQuestions[index].questionText,
+          ...importedQuestions[index].options,
+          importedQuestions[index].explanation,
+        ].join(' ');
+        const warnings: string[] = [];
+        const dollarCount = (content.match(/(?<!\\)\$/g) || []).length;
+        const openBraces = (content.match(/(?<!\\)\{/g) || []).length;
+        const closeBraces = (content.match(/(?<!\\)\}/g) || []).length;
+
+        if (Boolean(q.needsReview)) warnings.push(`${label}: ${String(q.extractionNotes || 'ChatGPT marked this extraction as uncertain.')}`);
+        if (content.includes('\uFFFD')) warnings.push(`${label}: contains an unreadable replacement character.`);
+        if (dollarCount % 2 !== 0 || openBraces !== closeBraces) warnings.push(`${label}: has incomplete LaTeX delimiters or braces.`);
+        return warnings;
+      });
+
       append(importedQuestions);
+      setImportReviewWarnings(reviewWarnings);
 
       // Switch to Traditional mode so question text/options are visible in the form.
       form.setValue('examMode', 'traditional');
 
       toast({
-        title: 'JSON Imported',
-        description: `${importedQuestions.length} question${importedQuestions.length === 1 ? '' : 's'} imported successfully.`,
+        title: reviewWarnings.length ? 'JSON imported — review required' : 'JSON Imported',
+        description: reviewWarnings.length
+          ? `${reviewWarnings.length} item${reviewWarnings.length === 1 ? '' : 's'} need formula/source review before this exam can be saved.`
+          : `${importedQuestions.length} question${importedQuestions.length === 1 ? '' : 's'} imported successfully.`,
         duration: 5000,
       });
     } catch (error) {
@@ -455,6 +520,15 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
           <Form {...form}>
             <form onSubmit={form.handleSubmit((data) => {
               if (isSubmitting) return; // Prevent double submission
+              if (importReviewWarnings.length > 0) {
+                toast({
+                  variant: 'destructive',
+                  title: 'Review imported questions first',
+                  description: 'Check the highlighted PDF/LaTeX issues, then confirm the review before saving.',
+                  duration: 8000,
+                });
+                return;
+              }
               // Validate each question for missing fields
               const issues: string[] = [];
               data.questions.forEach((q, i) => {
@@ -884,7 +958,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     <h3 className="text-xl font-black uppercase italic tracking-tight">Questions</h3>
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Add questions for the exam.</p>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <input
                       type="file"
                       id="pdf-upload"
@@ -939,9 +1013,36 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       >
                         <Upload className="h-4 w-4" /> Import JSON
                       </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={copyExtractionPrompt}
+                        className="h-10 px-4 rounded-xl border-violet-500/20 bg-violet-500/5 hover:bg-violet-500/10 text-violet-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                      >
+                        <Copy className="h-4 w-4" /> Copy PDF Prompt
+                      </Button>
                     </div>
                   </div>
                 </div>
+
+                {importReviewWarnings.length > 0 && (
+                  <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 space-y-3">
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
+                      <div className="space-y-1">
+                        <h4 className="text-[10px] font-black uppercase tracking-widest text-amber-500">Imported PDF needs review</h4>
+                        <p className="text-xs text-muted-foreground">Open the matching PDF page and correct every formula or source-text issue below. Saving is locked until you confirm this review.</p>
+                      </div>
+                    </div>
+                    <ul className="space-y-1 text-xs text-amber-600 dark:text-amber-400">
+                      {importReviewWarnings.slice(0, 8).map((warning, index) => <li key={`${warning}-${index}`}>• {warning}</li>)}
+                      {importReviewWarnings.length > 8 && <li>• And {importReviewWarnings.length - 8} more items.</li>}
+                    </ul>
+                    <Button type="button" size="sm" onClick={() => setImportReviewWarnings([])} className="bg-amber-500 hover:bg-amber-600 text-black text-[10px] font-black uppercase tracking-widest">
+                      I reviewed and corrected these questions
+                    </Button>
+                  </div>
+                )}
 
                 <div className="space-y-6">
                   {fields.map((field, index) => (

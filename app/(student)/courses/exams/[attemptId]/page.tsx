@@ -190,6 +190,20 @@ export default function ExamCockpitPage() {
 
   // 5. Telemetry Pulse (Auto-save)
   useEffect(() => {
+    if (!attempt || attempt.isCompleted) return;
+
+    const saveTimer = setTimeout(() => {
+      setIsSyncing(true);
+      autosave.mutate(
+        { attemptId: attemptId as string, payload: { answers, flaggedQuestions } },
+        { onSettled: () => setTimeout(() => setIsSyncing(false), 700) },
+      );
+    }, 1200);
+
+    return () => clearTimeout(saveTimer);
+  }, [attemptId, attempt?.isCompleted, answers, flaggedQuestions, autosave.mutate]);
+
+  useEffect(() => {
     const interval = setInterval(() => {
       if (attempt && !attempt.isCompleted) {
          setIsSyncing(true);
@@ -240,7 +254,7 @@ export default function ExamCockpitPage() {
   if (isLoading) return (
      <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
         <Binary className="h-12 w-12 text-red-500 animate-pulse" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Synchronizing Exam System...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Loading your exam...</p>
      </div>
   );
 
@@ -370,7 +384,7 @@ export default function ExamCockpitPage() {
                       {isSyncing && (
                          <div className="flex items-center gap-1 animate-pulse">
                             <Network className="h-2 w-2 md:h-3 md:w-3 text-brand-500" />
-                            <span className="hidden xs:inline text-[6px] md:text-[7px] font-black uppercase tracking-widest text-brand-500">Link</span>
+                <span className="hidden xs:inline text-[6px] md:text-[7px] font-black uppercase tracking-widest text-brand-500">Saving</span>
                          </div>
                       )}
                    </div>
@@ -531,7 +545,7 @@ export default function ExamCockpitPage() {
                {/* Progress Module */}
                <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Progress: Question {currentQuestionIndex + 1}/{attempt.exam.questions.length}</span>
+                     <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Question {currentQuestionIndex + 1} of {attempt.exam.questions.length}</span>
                      <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">{Math.round(progress)}% Completed</span>
                   </div>
                   <div className="h-1.5 w-full bg-muted/50 rounded-full overflow-hidden">
@@ -668,7 +682,7 @@ export default function ExamCockpitPage() {
                         disabled={currentQuestionIndex === attempt.exam.questions.length - 1}
                         className="h-12 md:h-14 px-6 md:px-12 bg-white hover:bg-white/90 text-black font-black uppercase tracking-[0.1em] md:tracking-[0.2em] rounded-xl md:rounded-2xl text-[8px] md:text-[10px] shadow-2xl"
                      >
-                        <span className="hidden xs:inline">Forward</span> Vector <ChevronRight className="ml-1 md:ml-2 h-3 w-3 md:h-4 md:w-4" />
+                        <span>Next</span> <ChevronRight className="ml-1 md:ml-2 h-3 w-3 md:h-4 md:w-4" />
                      </Button>
                   </div>
                </div>
