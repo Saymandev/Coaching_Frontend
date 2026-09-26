@@ -91,19 +91,19 @@ export default function StudentChatPage() {
     <div
       className="
         flex
-        min-h-[calc(100dvh-100px)]
+        h-[calc(100dvh-100px)]
         w-full
         flex-col
         gap-3
         overflow-hidden
         px-2
         pb-3
-        sm:min-h-[calc(100dvh-110px)]
+        sm:h-[calc(100dvh-110px)]
         sm:gap-5
         sm:px-3
         sm:pb-5
         md:px-4
-        lg:min-h-[calc(100dvh-140px)]
+        lg:h-[calc(100dvh-140px)]
         lg:gap-6
         lg:px-0
       "
