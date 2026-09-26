@@ -1,330 +1,1360 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
-import { motion } from 'framer-motion';
 import { useGamification } from '@/hooks/api/use-gamification';
 import { useLiveClasses } from '@/hooks/api/use-live-classes';
 import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
-import { useExams } from '@/hooks/api/use-exams';
 import { useResults } from '@/hooks/api/use-results';
 import { useAssignments } from '@/hooks/api/use-assignments';
 import { useAuthStore } from '@/store/use-auth-store';
+
 import { NexusStatsHeader } from '@/modules/student/components/nexus-stats-header';
 import { NexusUpcomingSessions } from '@/modules/student/components/nexus-upcoming-sessions';
 import { NexusAchievementVault } from '@/modules/student/components/nexus-achievement-vault';
 import { NexusWeeklyTimeline } from '@/modules/student/components/nexus-weekly-timeline';
 import { NexusResumeEngine } from '@/modules/student/components/nexus-resume-engine';
 import { NexusExamProtocol } from '@/modules/student/components/nexus-exam-protocol';
+
 import { useRouter } from 'next/navigation';
-import { 
-  ShieldCheck, 
-  Zap, 
-  ChevronRight,
-  LayoutGrid,
-  History,
+
+import {
+  Activity,
   FileText,
+  History,
   Rocket,
-  Search,
-  ArrowRight,
-  Target
+  Target,
+  ChevronRight,
 } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+
 import Link from 'next/link';
+
 import { cn } from '@/lib/utils';
 
 export default function StudentDashboard() {
   const { user } = useAuthStore();
   const router = useRouter();
-  const { syndicate, isLoading: isGamificationLoading } = useGamification();
-  const { upcomingSessions, studentSessions, isStudentSessionsLoading } = useLiveClasses();
-  const { enrollments, isLoading: isNexusLoading } = useLearnerNexus();
-  const { assignments, isLoading: isAssignmentsLoading } = useAssignments();
-  const { exams, ongoingExams, startExam, isLoading: isExamsLoading } = useExams({ excludeAttended: true });
-  const { results, certificates, isLoading: isResultsLoading } = useResults();
-  const [tacticalTip, setTacticalTip] = useState("");
 
-  const isLoading = isGamificationLoading || isStudentSessionsLoading || isNexusLoading || isResultsLoading || isAssignmentsLoading;
+  const {
+    syndicate,
+    isLoading: isGamificationLoading,
+  } = useGamification();
 
-  // 1. Dynamic Institutional Intelligence
-  useEffect(() => {
-    const tips = [
-      "Accelerate your cognitive journey by synchronizing with daily curriculum streams.",
-      "Peak performance detected. Maintain neural sync for maximum rewards.",
-      "Institutional archives show 85% success for students submitting assignments within 48h.",
-      "Advanced modules unlocked. Update your learning trajectory for higher XP gain.",
-      "Neural link warning: Unallocated skill points detected. Optimize your talent tree."
-    ];
-    setTacticalTip(tips[Math.floor(Math.random() * tips.length)]);
-  }, []);
+  const {
+    upcomingSessions,
+    studentSessions,
+    isStudentSessionsLoading,
+  } = useLiveClasses();
 
-  // 2. Tactical Subtitle Logic
+  const {
+    enrollments,
+    isLoading: isNexusLoading,
+  } = useLearnerNexus();
+
+  const {
+    assignments,
+    isLoading: isAssignmentsLoading,
+  } = useAssignments();
+
+  const {
+    ongoingExams,
+    startExam,
+  } = useExams({
+    excludeAttended: true,
+  });
+
+  const {
+    results,
+    certificates,
+    isLoading: isResultsLoading,
+  } = useResults();
+
+  const [page] = useState(1);
+
+  const isLoading =
+    isGamificationLoading ||
+    isStudentSessionsLoading ||
+    isNexusLoading ||
+    isResultsLoading ||
+    isAssignmentsLoading;
+
+  /* ============================================================
+     TACTICAL SUBTITLE
+  ============================================================ */
+
   const getTacticalSubtitle = () => {
     const level = syndicate?.level || 1;
-    if (level > 10) return "Strategic Commander: Neural link optimized. Elite BATCH clearance authorized.";
-    if (level > 5) return "Tactical Officer: Synchronization active. Standard orbital protocols engaged.";
-    return "Authorized access granted to institutional matrix. Tactical protocols are operational within your BATCH.";
+
+    if (level > 10) {
+      return 'Strategic Commander: Neural link optimized. Elite BATCH clearance authorized.';
+    }
+
+    if (level > 5) {
+      return 'Tactical Officer: Synchronization active. Standard orbital protocols engaged.';
+    }
+
+    return 'Authorized access granted to institutional matrix. Tactical protocols are operational within your BATCH.';
   };
 
-  // 3. Temporal Grid Mapping (Weekly Timeline) — Use ALL sessions for this week
+  /* ============================================================
+     WEEK RANGE
+  ============================================================ */
+
   const getWeekRange = () => {
     const now = new Date();
-    const dayOfWeek = now.getDay();
-    const startOfWeek = new Date(now);
-    startOfWeek.setDate(now.getDate() - (dayOfWeek === 0 ? 6 : dayOfWeek - 1));
-    startOfWeek.setHours(0, 0, 0, 0);
-    const endOfWeek = new Date(startOfWeek);
-    endOfWeek.setDate(startOfWeek.getDate() + 6);
-    endOfWeek.setHours(23, 59, 59, 999);
-    return { startOfWeek, endOfWeek };
-  };
-  const { startOfWeek, endOfWeek } = getWeekRange();
-  const allSessions = studentSessions || [];
-  const thisWeekSessions = allSessions.filter((session: any) => {
-    const d = new Date(session.scheduledAt);
-    return d >= startOfWeek && d <= endOfWeek;
-  });
-  const mappedSchedules = thisWeekSessions.map((session: any) => ({
-    day: new Date(session.scheduledAt).toLocaleDateString('en-US', { weekday: 'long' }),
-    time: new Date(session.scheduledAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false }),
-    courseTitle: session.title,
-    batchName: session.batch?.name || 'Class Segment'
-  }));
 
-  // Shared Exam Launch Handler
-  const handleExamLaunch = (examId: string) => {
-    startExam.mutate({ id: examId }, {
-      onSuccess: (data) => {
-        router.push(`/courses/exams/${data.attemptId}`);
-      }
-    });
+    const dayOfWeek = now.getDay();
+
+    const startOfWeek = new Date(now);
+
+    startOfWeek.setDate(
+      now.getDate() -
+        (dayOfWeek === 0 ? 6 : dayOfWeek - 1),
+    );
+
+    startOfWeek.setHours(
+      0,
+      0,
+      0,
+      0,
+    );
+
+    const endOfWeek = new Date(
+      startOfWeek,
+    );
+
+    endOfWeek.setDate(
+      startOfWeek.getDate() + 6,
+    );
+
+    endOfWeek.setHours(
+      23,
+      59,
+      59,
+      999,
+    );
+
+    return {
+      startOfWeek,
+      endOfWeek,
+    };
+  };
+
+  const {
+    startOfWeek,
+    endOfWeek,
+  } = getWeekRange();
+
+  /* ============================================================
+     WEEKLY SESSION MAPPING
+  ============================================================ */
+
+  const allSessions =
+    studentSessions || [];
+
+  const thisWeekSessions =
+    allSessions.filter(
+      (session: any) => {
+        const date = new Date(
+          session.scheduledAt,
+        );
+
+        return (
+          date >= startOfWeek &&
+          date <= endOfWeek
+        );
+      },
+    );
+
+  const mappedSchedules =
+    thisWeekSessions.map(
+      (session: any) => {
+        const date = new Date(
+          session.scheduledAt,
+        );
+
+        return {
+          day: date.toLocaleDateString(
+            'en-US',
+            {
+              weekday: 'long',
+            },
+          ),
+          time: date.toLocaleTimeString(
+            'en-US',
+            {
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false,
+            },
+          ),
+          courseTitle:
+            session.title,
+          batchName:
+            session.batch?.name ||
+            'Class Segment',
+        };
+      },
+    );
+
+  /* ============================================================
+     EXAM LAUNCH
+  ============================================================ */
+
+  const handleExamLaunch = (
+    examId: string,
+  ) => {
+    startExam.mutate(
+      {
+        id: examId,
+      },
+      {
+        onSuccess: (data) => {
+          router.push(
+            `/courses/exams/${data.attemptId}`,
+          );
+        },
+      },
+    );
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-8 md:space-y-12 pb-20 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-      
-      {/* ════════════════════════════════════════════════════════════════ */}
-      {/* 1. HERO: Tactical Command Center */}
-      {/* ════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-[2.5rem] lg:rounded-[3.5rem] border border-border/50 bg-background shadow-2xl p-1 sm:p-1.5 group">
-         {/* Dynamic Grid Background with Glows */}
-         <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-10 pointer-events-none" />
-         <div className="absolute top-0 right-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-brand-500/10 blur-[100px] sm:blur-[140px] rounded-full animate-pulse transition-all duration-[3000ms]" />
-         <div className="absolute bottom-0 left-0 p-24 sm:p-48 -m-12 sm:-m-24 bg-blue-500/5 blur-[80px] sm:blur-[120px] rounded-full" />
-         
-         <div className="relative rounded-2xl sm:rounded-[2rem] lg:rounded-[3.4rem] bg-muted/50 backdrop-blur-xl md:backdrop-blur-3xl p-4 sm:p-6 md:p-10 lg:p-14 border border-border/50">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
-               
-               {/* Left: Tactical Identity */}
-               <div className="space-y-5 sm:space-y-6 md:space-y-8 relative z-10">
-                   <div className="space-y-3 md:space-y-4">
-                     <div className="flex items-center gap-2 md:gap-3">
-                        <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-ping" />
-                        <span className="text-[8px] sm:text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] md:tracking-[0.6em] text-brand-500/80 italic">Phone Number: Synchronized</span>
-                     </div>
-                     <div className="space-y-0.5 md:space-y-1">
-                        <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-black uppercase italic tracking-tighter leading-[0.9]">
-                          
-                          <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent drop-shadow-2xl">{user?.fullName?.split(' ')[0]}</span>
-                        </h1>
-                     </div>
-                      <p className="text-[8px] sm:text-[9px] md:text-[11px] font-bold text-muted-foreground leading-relaxed max-w-sm uppercase tracking-wider italic decoration-brand-500/20 underline underline-offset-8 hidden sm:block">
-                        {getTacticalSubtitle()}
-                      </p>
-                  </div>
+    <div
+      className="
+        mx-auto
+        w-full
+        max-w-[1400px]
+        overflow-x-hidden
+        space-y-6
+        pb-10
+        animate-in
+        fade-in
+        slide-in-from-bottom-4
+        duration-1000
+        sm:space-y-8
+        sm:pb-14
+        md:space-y-10
+        lg:space-y-12
+        lg:pb-20
+      "
+    >
+      {/* ========================================================
+          HERO
+      ======================================================== */}
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 md:gap-4 pt-2 md:pt-4">
-                     <Link href="/courses" className="w-full sm:w-auto">
-                        <Button className="h-10 sm:h-12 md:h-14 px-4 sm:px-6 md:px-10 rounded-xl md:rounded-2xl bg-foreground text-background hover:bg-brand-500 hover:text-black transition-all duration-500 font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 group shadow-xl shadow-foreground/5 w-full sm:w-auto">
-                           Enter Study Matrix <Rocket className="h-3 w-3 md:h-4 md:w-4 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
-                        </Button>
-                     </Link>
-                     <div className="flex gap-2.5 sm:gap-3">
-                       <Link href="/courses/live" className="flex-1 sm:flex-none">
-                          <Button variant="outline" className="h-11 sm:h-12 md:h-14 px-5 sm:px-6 md:px-10 rounded-xl md:rounded-2xl border-border bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 w-full sm:w-auto">
-                             Live Academy
-                          </Button>
-                       </Link>
-                       <Link href="/courses/exams/routine" className="flex-1 sm:flex-none">
-                          <Button variant="outline" className="h-11 sm:h-12 md:h-14 px-5 sm:px-6 md:px-10 rounded-xl md:rounded-2xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[9px] md:text-[10px] gap-2 w-full sm:w-auto">
-                             Admit & Routine
-                          </Button>
-                       </Link>
-                     </div>
-                  </div>
-               </div>
+      <section
+        className="
+          group
+          relative
+          overflow-hidden
+          rounded-[1.25rem]
+          border
+          border-border/50
+          bg-background
+          p-1
+          shadow-2xl
+          sm:rounded-[1.75rem]
+          sm:p-1.5
+          md:rounded-[2.5rem]
+          lg:rounded-[3.5rem]
+        "
+      >
+        {/* Grid */}
 
-               {/* Right: Integrated Sync Modules (Stats Grid) */}
-               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 sm:gap-3 md:gap-4 relative">
-                  <div className="absolute inset-0 bg-brand-500/5 blur-3xl rounded-full hidden lg:block" />
-                  
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/30 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-brand-500/30 transition-all duration-500">
-                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-brand-500/40 uppercase tracking-widest">IQ Index</div>
-                     <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]">{syndicate?.level || 1}</span>
-                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Intelligence</span>
-                  </div>
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            bg-[url('/grid.svg')]
+            bg-center
+            opacity-[0.07]
+            [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]
+            sm:opacity-10
+          "
+        />
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/30 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-amber-500/30 transition-all duration-500">
-                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-amber-500/40 uppercase tracking-widest">Cognitive</div>
-                     <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]">{syndicate?.totalXP || syndicate?.xp || 0}</span>
-                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Neural XP</span>
-                  </div>
+        {/* Brand glow */}
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/30 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-blue-500/30 transition-all duration-500">
-                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-blue-500/40 uppercase tracking-widest">Position</div>
-                     <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">#{syndicate?.globalRank || 'N/A'}</span>
-                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Academy Rank</span>
-                  </div>
+        <div
+          className="
+            pointer-events-none
+            absolute
+            right-0
+            top-0
+            h-48
+            w-48
+            -translate-y-1/4
+            translate-x-1/4
+            rounded-full
+            bg-brand-500/10
+            blur-[80px]
+            animate-pulse
+            sm:h-72
+            sm:w-72
+            sm:blur-[110px]
+            md:h-[400px]
+            md:w-[400px]
+            md:blur-[130px]
+            lg:h-[500px]
+            lg:w-[500px]
+            lg:blur-[140px]
+          "
+        />
 
-                  <div className="relative group p-4 sm:p-5 md:p-8 rounded-2xl sm:rounded-[1.5rem] md:rounded-[2.5rem] bg-muted/30 border border-border/50 flex flex-col items-center justify-center gap-1 md:gap-2 hover:border-purple-500/30 transition-all duration-500">
-                     <div className="absolute top-1.5 md:top-2 right-2.5 sm:right-3 md:right-4 text-[7px] md:text-[8px] font-black text-purple-500/40 uppercase tracking-widest">Merit</div>
-                     <span className="text-xl sm:text-2xl md:text-4xl font-black italic text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)]">{syndicate?.badges?.length || 0}</span>
-                     <span className="text-[7px] sm:text-[7px] md:text-[8px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/40">Badges</span>
-                  </div>
-               </div>
+        {/* Blue glow */}
 
+        <div
+          className="
+            pointer-events-none
+            absolute
+            bottom-0
+            left-0
+            h-40
+            w-40
+            -translate-x-1/4
+            translate-y-1/4
+            rounded-full
+            bg-blue-500/5
+            blur-[70px]
+            sm:h-64
+            sm:w-64
+            sm:blur-[100px]
+            lg:h-[400px]
+            lg:w-[400px]
+            lg:blur-[120px]
+          "
+        />
+
+        <div
+          className="
+            relative
+            rounded-[1.15rem]
+            border
+            border-border/50
+            bg-muted/50
+            p-4
+            backdrop-blur-xl
+            sm:rounded-[1.5rem]
+            sm:p-6
+            md:rounded-[2rem]
+            md:p-8
+            lg:rounded-[3.4rem]
+            lg:p-14
+            lg:backdrop-blur-3xl
+          "
+        >
+          <div
+            className="
+              grid
+              grid-cols-1
+              items-center
+              gap-6
+              lg:grid-cols-2
+              lg:gap-12
+            "
+          >
+            {/* ==================================================
+                HERO LEFT
+            ================================================== */}
+
+            <div
+              className="
+                relative
+                z-10
+                min-w-0
+                space-y-5
+                sm:space-y-6
+                md:space-y-7
+                lg:space-y-8
+              "
+            >
+              <div className="space-y-3 md:space-y-4">
+                {/* Status */}
+
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="h-1.5 w-1.5 shrink-0 animate-ping rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] sm:h-2 sm:w-2" />
+
+                  <span
+                    className="
+                      truncate
+                      text-[7px]
+                      font-black
+                      uppercase
+                      italic
+                      tracking-[0.2em]
+                      text-brand-500/80
+                      sm:text-[8px]
+                      sm:tracking-[0.3em]
+                      md:text-[10px]
+                      md:tracking-[0.5em]
+                    "
+                  >
+                    Phone Number: Synchronized
+                  </span>
+                </div>
+
+                {/* Name */}
+
+                <div className="space-y-1">
+                  <h1
+                    className="
+                      break-words
+                      text-3xl
+                      font-black
+                      uppercase
+                      italic
+                      leading-[0.9]
+                      tracking-tighter
+                      sm:text-4xl
+                      md:text-5xl
+                      lg:text-7xl
+                    "
+                  >
+                    <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent drop-shadow-2xl">
+                      {user?.fullName?.split(
+                        ' ',
+                      )[0] || 'STUDENT'}
+                    </span>
+                  </h1>
+                </div>
+
+                {/* Subtitle */}
+
+                <p
+                  className="
+                    hidden
+                    max-w-sm
+                    text-[8px]
+                    font-bold
+                    uppercase
+                    italic
+                    leading-relaxed
+                    tracking-[0.08em]
+                    text-muted-foreground
+                    decoration-brand-500/20
+                    underline
+                    underline-offset-8
+                    sm:block
+                    sm:text-[9px]
+                    md:text-[11px]
+                    md:tracking-wider
+                  "
+                >
+                  {getTacticalSubtitle()}
+                </p>
+
+                {/* Mobile subtitle */}
+
+                <p
+                  className="
+                    max-w-xl
+                    text-[8px]
+                    font-bold
+                    uppercase
+                    leading-[1.7]
+                    tracking-[0.08em]
+                    text-muted-foreground/70
+                    sm:hidden
+                  "
+                >
+                  {getTacticalSubtitle()}
+                </p>
+              </div>
+
+              {/* =================================================
+                  HERO ACTIONS
+              ================================================= */}
+
+              <div
+                className="
+                  flex
+                  flex-col
+                  gap-2.5
+                  pt-1
+                  sm:flex-row
+                  sm:items-center
+                  sm:gap-3
+                  md:gap-4
+                  md:pt-3
+                "
+              >
+                {/* Primary */}
+
+                <Link
+                  href="/courses"
+                  className="w-full sm:w-auto"
+                >
+                  <Button
+                    className="
+                      h-11
+                      w-full
+                      rounded-xl
+                      bg-foreground
+                      px-4
+                      text-[8px]
+                      font-black
+                      uppercase
+                      tracking-[0.12em]
+                      text-background
+                      shadow-xl
+                      shadow-foreground/5
+                      transition-all
+                      duration-500
+                      hover:bg-brand-500
+                      hover:text-black
+                      sm:h-12
+                      sm:w-auto
+                      sm:px-6
+                      sm:text-[9px]
+                      md:h-14
+                      md:px-10
+                      md:text-[10px]
+                      md:tracking-[0.2em]
+                      lg:rounded-2xl
+                    "
+                  >
+                    Enter Study Matrix
+
+                    <Rocket className="ml-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  </Button>
+                </Link>
+
+                {/* Secondary actions */}
+
+                <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+                  <Link
+                    href="/courses/live"
+                    className="min-w-0"
+                  >
+                    <Button
+                      variant="outline"
+                      className="
+                        h-11
+                        w-full
+                        rounded-xl
+                        border-border
+                        bg-muted/50
+                        px-3
+                        text-[7px]
+                        font-black
+                        uppercase
+                        tracking-[0.1em]
+                        text-foreground
+                        hover:bg-muted
+                        sm:h-12
+                        sm:w-auto
+                        sm:px-5
+                        sm:text-[8px]
+                        md:h-14
+                        md:px-7
+                        md:text-[10px]
+                        md:tracking-[0.15em]
+                        lg:rounded-2xl
+                        xl:px-10
+                      "
+                    >
+                      Live Academy
+                    </Button>
+                  </Link>
+
+                  <Link
+                    href="/courses/exams/routine"
+                    className="min-w-0"
+                  >
+                    <Button
+                      variant="outline"
+                      className="
+                        h-11
+                        w-full
+                        rounded-xl
+                        border-blue-500/20
+                        bg-blue-500/5
+                        px-3
+                        text-[7px]
+                        font-black
+                        uppercase
+                        tracking-[0.1em]
+                        text-blue-500
+                        hover:bg-blue-500/10
+                        sm:h-12
+                        sm:w-auto
+                        sm:px-5
+                        sm:text-[8px]
+                        md:h-14
+                        md:px-7
+                        md:text-[10px]
+                        md:tracking-[0.15em]
+                        lg:rounded-2xl
+                        xl:px-10
+                      "
+                    >
+                      Admit & Routine
+                    </Button>
+                  </Link>
+                </div>
+              </div>
             </div>
-         </div>
+
+            {/* ==================================================
+                HERO STATS
+            ================================================== */}
+
+            <div className="relative grid grid-cols-2 gap-2.5 sm:grid-cols-2 sm:gap-3 md:gap-4">
+              {/* Background */}
+
+              <div
+                className="
+                  pointer-events-none
+                  absolute
+                  inset-0
+                  hidden
+                  rounded-full
+                  bg-brand-500/5
+                  blur-3xl
+                  lg:block
+                "
+              />
+
+              {/* IQ */}
+
+              <div
+                className="
+                  relative
+                  flex
+                  min-h-[100px]
+                  flex-col
+                  items-center
+                  justify-center
+                  gap-1
+                  rounded-[1.1rem]
+                  border
+                  border-border/50
+                  bg-muted/30
+                  p-3
+                  transition-all
+                  duration-500
+                  hover:border-brand-500/30
+                  sm:min-h-[120px]
+                  sm:rounded-[1.5rem]
+                  sm:p-5
+                  md:min-h-[150px]
+                  md:rounded-[2rem]
+                  md:p-7
+                  lg:min-h-[170px]
+                  lg:rounded-[2.5rem]
+                  lg:p-8
+                "
+              >
+                <div className="absolute right-2 top-1.5 text-[6px] font-black uppercase tracking-widest text-brand-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                  IQ Index
+                </div>
+
+                <span className="text-2xl font-black italic text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)] sm:text-3xl md:text-4xl">
+                  {syndicate?.level ||
+                    1}
+                </span>
+
+                <span className="text-[6px] font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                  Intelligence
+                </span>
+              </div>
+
+              {/* XP */}
+
+              <div
+                className="
+                  relative
+                  flex
+                  min-h-[100px]
+                  flex-col
+                  items-center
+                  justify-center
+                  gap-1
+                  rounded-[1.1rem]
+                  border
+                  border-border/50
+                  bg-muted/30
+                  p-3
+                  transition-all
+                  duration-500
+                  hover:border-amber-500/30
+                  sm:min-h-[120px]
+                  sm:rounded-[1.5rem]
+                  sm:p-5
+                  md:min-h-[150px]
+                  md:rounded-[2rem]
+                  md:p-7
+                  lg:min-h-[170px]
+                  lg:rounded-[2.5rem]
+                  lg:p-8
+                "
+              >
+                <div className="absolute right-2 top-1.5 text-[6px] font-black uppercase tracking-widest text-amber-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                  Cognitive
+                </div>
+
+                <span className="max-w-full truncate text-2xl font-black italic text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)] sm:text-3xl md:text-4xl">
+                  {syndicate?.totalXP ||
+                    syndicate?.xp ||
+                    0}
+                </span>
+
+                <span className="text-[6px] font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                  Neural XP
+                </span>
+              </div>
+
+              {/* Rank */}
+
+              <div
+                className="
+                  relative
+                  flex
+                  min-h-[100px]
+                  flex-col
+                  items-center
+                  justify-center
+                  gap-1
+                  rounded-[1.1rem]
+                  border
+                  border-border/50
+                  bg-muted/30
+                  p-3
+                  transition-all
+                  duration-500
+                  hover:border-blue-500/30
+                  sm:min-h-[120px]
+                  sm:rounded-[1.5rem]
+                  sm:p-5
+                  md:min-h-[150px]
+                  md:rounded-[2rem]
+                  md:p-7
+                  lg:min-h-[170px]
+                  lg:rounded-[2.5rem]
+                  lg:p-8
+                "
+              >
+                <div className="absolute right-2 top-1.5 text-[6px] font-black uppercase tracking-widest text-blue-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                  Position
+                </div>
+
+                <span className="text-2xl font-black italic text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)] sm:text-3xl md:text-4xl">
+                  #{syndicate?.globalRank ||
+                    'N/A'}
+                </span>
+
+                <span className="text-[6px] font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                  Academy Rank
+                </span>
+              </div>
+
+              {/* Badges */}
+
+              <div
+                className="
+                  relative
+                  flex
+                  min-h-[100px]
+                  flex-col
+                  items-center
+                  justify-center
+                  gap-1
+                  rounded-[1.1rem]
+                  border
+                  border-border/50
+                  bg-muted/30
+                  p-3
+                  transition-all
+                  duration-500
+                  hover:border-purple-500/30
+                  sm:min-h-[120px]
+                  sm:rounded-[1.5rem]
+                  sm:p-5
+                  md:min-h-[150px]
+                  md:rounded-[2rem]
+                  md:p-7
+                  lg:min-h-[170px]
+                  lg:rounded-[2.5rem]
+                  lg:p-8
+                "
+              >
+                <div className="absolute right-2 top-1.5 text-[6px] font-black uppercase tracking-widest text-purple-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                  Merit
+                </div>
+
+                <span className="text-2xl font-black italic text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)] sm:text-3xl md:text-4xl">
+                  {syndicate?.badges
+                    ?.length || 0}
+                </span>
+
+                <span className="text-[6px] font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                  Badges
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* ════════════════════════════════════════════════════════════════ */}
-      {/* MOBILE ONLY: Exam Protocol (Promoted for Mobile UX) */}
-      {/* On mobile, exams should be immediately visible — not buried at the bottom */}
-      {/* ════════════════════════════════════════════════════════════════ */}
+      {/* ==========================================================
+          MOBILE EXAMS
+      ========================================================== */}
+
       {ongoingExams.length > 0 && (
-        <div className="lg:hidden">
-          <NexusExamProtocol 
-            activeExams={ongoingExams.slice(0, 5)} 
+        <div className="block lg:hidden">
+          <NexusExamProtocol
+            activeExams={ongoingExams.slice(
+              0,
+              5,
+            )}
             results={results}
             onLaunch={handleExamLaunch}
           />
         </div>
       )}
 
-      {/* ════════════════════════════════════════════════════════════════ */}
-      {/* 2. BODY: Main Content + Sidebar */}
-      {/* ════════════════════════════════════════════════════════════════ */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_360px] gap-6 md:gap-8">
-        
-        {/* Left: Tactical Mission Control (Main Content) */}
-        <div className="space-y-8 md:space-y-10 min-w-0">
-           
-           {/* Section 1: Active Protocols Grid (Enrolled Courses) */}
-           <div className="space-y-4 sm:space-y-6">
-              <div className="flex items-center justify-between px-1 sm:px-2">
-                 <div className="flex items-center gap-2 sm:gap-3">
-                    <Target className="h-4 w-4 sm:h-5 sm:w-5 text-brand-500" />
-                    <h2 className="text-base sm:text-lg font-black uppercase italic tracking-tighter">Current <span className="text-brand-500">Operation Pulse</span></h2>
-                 </div>
-                 <Link href="/courses" className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 hover:text-brand-500 transition-colors">Tactical Overview</Link>
+      {/* ==========================================================
+          MAIN BODY
+      ========================================================== */}
+
+      <div
+        className="
+          grid
+          grid-cols-1
+          gap-6
+          md:gap-8
+          lg:grid-cols-[minmax(0,1fr)_320px]
+          xl:grid-cols-[minmax(0,1fr)_360px]
+        "
+      >
+        {/* ========================================================
+            LEFT MAIN
+        ======================================================== */}
+
+        <main
+          className="
+            min-w-0
+            space-y-6
+            sm:space-y-8
+            md:space-y-10
+          "
+        >
+          {/* ======================================================
+              CURRENT OPERATION PULSE
+          ====================================================== */}
+
+          <section className="space-y-4 sm:space-y-6">
+            <div className="flex items-center justify-between gap-3 px-1 sm:px-2">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                <Target className="h-4 w-4 shrink-0 text-brand-500 sm:h-5 sm:w-5" />
+
+                <h2
+                  className="
+                    truncate
+                    text-sm
+                    font-black
+                    uppercase
+                    italic
+                    tracking-tighter
+                    sm:text-base
+                    md:text-lg
+                  "
+                >
+                  Current{' '}
+                  <span className="text-brand-500">
+                    Operation Pulse
+                  </span>
+                </h2>
               </div>
 
-              {!isLoading && enrollments.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
-                  {enrollments.slice(0, 3).map((enrollment: any) => (
-                    <Link 
-                      key={enrollment._id}
-                      href={`/courses/watch/${(enrollment.batch as any)?.course?._id}`}
-                      className="group relative min-h-[140px] sm:min-h-[160px] md:min-h-[180px] rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] border border-border/50 bg-card p-5 sm:p-6 hover:border-brand-500/40 transition-all shadow-xl overflow-hidden flex flex-col justify-between"
-                    >
-                       <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-5 transition-all scale-150 transform">
+              <Link
+                href="/courses"
+                className="
+                  shrink-0
+                  text-[7px]
+                  font-black
+                  uppercase
+                  tracking-widest
+                  text-muted-foreground/40
+                  transition-colors
+                  hover:text-brand-500
+                  sm:text-[8px]
+                  md:text-[10px]
+                "
+              >
+                Tactical Overview
+              </Link>
+            </div>
+
+            {!isLoading &&
+            enrollments.length > 0 ? (
+              <div
+                className="
+                  grid
+                  grid-cols-1
+                  gap-3
+                  sm:grid-cols-2
+                  sm:gap-4
+                  xl:grid-cols-3
+                  xl:gap-5
+                "
+              >
+                {enrollments
+                  .slice(0, 3)
+                  .map(
+                    (
+                      enrollment: any,
+                    ) => (
+                      <Link
+                        key={
+                          enrollment._id
+                        }
+                        href={`/courses/watch/${
+                          (
+                            enrollment.batch as any
+                          )?.course?._id
+                        }`}
+                        className="
+                          group
+                          relative
+                          flex
+                          min-h-[145px]
+                          min-w-0
+                          flex-col
+                          justify-between
+                          overflow-hidden
+                          rounded-[1.25rem]
+                          border
+                          border-border/50
+                          bg-card
+                          p-4
+                          shadow-xl
+                          transition-all
+                          hover:border-brand-500/40
+                          sm:min-h-[160px]
+                          sm:rounded-[1.75rem]
+                          sm:p-5
+                          md:min-h-[180px]
+                          md:rounded-[2.25rem]
+                          md:p-6
+                        "
+                      >
+                        <div className="pointer-events-none absolute right-0 top-0 scale-150 p-8 opacity-0 transition-all group-hover:opacity-5">
                           <Rocket className="h-24 w-24 text-brand-500" />
-                       </div>
-                       <div className="space-y-3 sm:space-y-4 relative z-10">
-                          <div className="flex items-start justify-between">
-                             <div className="space-y-1 min-w-0 flex-1 mr-2">
-                                <h4 className="text-xs sm:text-sm font-black tracking-tight leading-tight uppercase group-hover:text-brand-400 transition-colors line-clamp-2">{(enrollment.batch as any)?.course?.title}</h4>
-                                <p className="text-[8px] sm:text-[9px] font-black text-muted-foreground/20 uppercase tracking-widest italic">{(enrollment.batch as any)?.name}</p>
-                             </div>
-                             <ChevronRight className="h-4 w-4 text-muted-foreground/50 group-hover:text-brand-500 flex-shrink-0 mt-0.5" />
-                          </div>
-                          <div className="space-y-1.5 sm:space-y-2">
-                             <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-black tracking-widest uppercase">
-                                <span className="text-muted-foreground/30">Curriculum Sync</span>
-                                <span className="text-brand-500">{Math.min(100, enrollment.progressPercentage || 0)}%</span>
-                             </div>
-                             <Progress value={Math.min(100, enrollment.progressPercentage || 0)} className="h-1 bg-muted/50" />
-                          </div>
-                       </div>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <NexusResumeEngine enrollments={enrollments} isLoading={isLoading} />
-              )}
-           </div>
-
-           {/* Section 2: Upcoming Sessions + Mission Log (Assignments) */}
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
-              {/* Upcoming Segments */}
-              <div className="space-y-6 bg-muted/30 border border-border/50 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8">
-                 <NexusUpcomingSessions sessions={upcomingSessions} isLoading={isLoading} />
-              </div>
-
-              {/* Mission Archive (Assignments) */}
-              <div className="space-y-6 bg-muted/30 border border-border/50 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8">
-                 <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 sm:gap-3">
-                       <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-blue-500/10 border border-blue-500/20">
-                          <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-400" />
-                       </div>
-                       <h3 className="text-xs sm:text-sm font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] italic">Mission <span className="text-blue-400">Log</span></h3>
-                    </div>
-                 </div>
-                 
-                 <div className="space-y-2.5 sm:space-y-3">
-                    {assignments.length > 0 ? assignments.slice(0, 3).map((a:any) => (
-                      <div key={a._id} className="flex items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-muted/50 border border-border/50 hover:border-blue-500/30 transition-all gap-3">
-                        <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0 flex-1">
-                          <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-tight truncate">{a.title}</span>
-                          <span className="text-[7px] sm:text-[8px] font-black text-muted-foreground/40 uppercase">DUE: {new Date(a.dueDate).toLocaleDateString()}</span>
                         </div>
-                        <Button className="h-6 sm:h-7 px-2.5 sm:px-3 text-[7px] sm:text-[8px] font-black uppercase tracking-widest bg-blue-500 hover:bg-blue-600 text-white rounded-md sm:rounded-lg flex-shrink-0">Deploy</Button>
-                      </div>
-                    )) : (
-                      <div className="h-20 sm:h-24 flex flex-col items-center justify-center text-[8px] sm:text-[9px] font-black text-muted-foreground/20 italic uppercase tracking-widest">No active segments.</div>
-                    )}
-                 </div>
+
+                        <div className="relative z-10 min-w-0 space-y-4">
+                          <div className="flex min-w-0 items-start justify-between gap-3">
+                            <div className="min-w-0 flex-1">
+                              <h4
+                                className="
+                                  line-clamp-2
+                                  break-words
+                                  text-[11px]
+                                  font-black
+                                  uppercase
+                                  leading-tight
+                                  tracking-tight
+                                  transition-colors
+                                  group-hover:text-brand-400
+                                  sm:text-xs
+                                  md:text-sm
+                                "
+                              >
+                                {
+                                  (
+                                    enrollment.batch as any
+                                  )?.course
+                                    ?.title
+                                }
+                              </h4>
+
+                              <p
+                                className="
+                                  mt-1
+                                  truncate
+                                  text-[7px]
+                                  font-black
+                                  uppercase
+                                  italic
+                                  tracking-widest
+                                  text-muted-foreground/20
+                                  sm:text-[8px]
+                                  md:text-[9px]
+                                "
+                              >
+                                {
+                                  (
+                                    enrollment.batch as any
+                                  )?.name
+                                }
+                              </p>
+                            </div>
+
+                            <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-brand-500" />
+                          </div>
+
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between gap-3 text-[7px] font-black uppercase tracking-widest sm:text-[8px] md:text-[9px]">
+                              <span className="truncate text-muted-foreground/30">
+                                Curriculum Sync
+                              </span>
+
+                              <span className="shrink-0 text-brand-500">
+                                {Math.min(
+                                  100,
+                                  enrollment.progressPercentage ||
+                                    0,
+                                )}
+                                %
+                              </span>
+                            </div>
+
+                            <Progress
+                              value={Math.min(
+                                100,
+                                enrollment.progressPercentage ||
+                                  0,
+                              )}
+                              className="h-1 bg-muted/50"
+                            />
+                          </div>
+                        </div>
+                      </Link>
+                    ),
+                  )}
               </div>
-           </div>
+            ) : (
+              <NexusResumeEngine
+                enrollments={
+                  enrollments
+                }
+                isLoading={
+                  isLoading
+                }
+              />
+            )}
+          </section>
 
-           {/* Section 3: Achievements Row */}
-           <NexusAchievementVault 
-             badges={syndicate?.badges || []} 
-             achievements={certificates}
-             isLoading={isLoading} 
-           />
-        </div>
+          {/* ======================================================
+              SESSIONS + ASSIGNMENTS
+          ====================================================== */}
 
-        {/* ════════════════════════════════════════════════════════════════ */}
-        {/* Right: Operational Status Sidebar */}
-        {/* On mobile, this stacks below. On desktop, it's the right column */}
-        {/* ════════════════════════════════════════════════════════════════ */}
-        <div className="space-y-6 md:space-y-8">
-           {/* Exam Rules (Desktop version — hidden on mobile where it's promoted above) */}
-           <div className={cn(ongoingExams.length > 0 ? "hidden lg:block" : "block")}>
-             <NexusExamProtocol 
-               activeExams={ongoingExams.slice(0, 5)} 
-               results={results}
-               onLaunch={handleExamLaunch}
-             />
-           </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:gap-8">
+            {/* Upcoming */}
 
-           {/* Tactical Weekly Timeline */}
-           <div className="bg-muted/30 border border-border/50 rounded-2xl sm:rounded-[2rem] md:rounded-[3rem] p-5 sm:p-6 md:p-8 relative overflow-hidden">
-              <div className="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
-                 <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-orange-500/10 border border-orange-500/20">
-                    <History className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-orange-500" />
-                 </div>
-                 <h3 className="text-xs sm:text-sm font-black uppercase italic tracking-[0.15em] sm:tracking-[0.2em]">Growth <span className="text-orange-500">Vector</span></h3>
+            <section
+              className="
+                min-w-0
+                space-y-5
+                overflow-hidden
+                rounded-[1.25rem]
+                border
+                border-border/50
+                bg-muted/30
+                p-4
+                sm:space-y-6
+                sm:rounded-[1.75rem]
+                sm:p-5
+                md:rounded-[2.25rem]
+                md:p-7
+                lg:rounded-[3rem]
+                lg:p-8
+              "
+            >
+              <NexusUpcomingSessions
+                sessions={
+                  upcomingSessions
+                }
+                isLoading={
+                  isLoading
+                }
+              />
+            </section>
+
+            {/* Assignments */}
+
+            <section
+              className="
+                min-w-0
+                space-y-5
+                overflow-hidden
+                rounded-[1.25rem]
+                border
+                border-border/50
+                bg-muted/30
+                p-4
+                sm:space-y-6
+                sm:rounded-[1.75rem]
+                sm:p-5
+                md:rounded-[2.25rem]
+                md:p-7
+                lg:rounded-[3rem]
+                lg:p-8
+              "
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-500/20 bg-blue-500/10 sm:h-9 sm:w-9 sm:rounded-xl">
+                    <FileText className="h-3.5 w-3.5 text-blue-400 sm:h-4 sm:w-4" />
+                  </div>
+
+                  <h3
+                    className="
+                      truncate
+                      text-[10px]
+                      font-black
+                      uppercase
+                      italic
+                      tracking-[0.12em]
+                      sm:text-xs
+                      sm:tracking-[0.15em]
+                      md:text-sm
+                      md:tracking-[0.2em]
+                    "
+                  >
+                    Mission{' '}
+                    <span className="text-blue-400">
+                      Log
+                    </span>
+                  </h3>
+                </div>
               </div>
-               <NexusWeeklyTimeline schedules={mappedSchedules} />
-           </div>
 
-           {/* Operational Broadcaster (Tip Card) REMOVED */}
-        </div>
+              <div className="space-y-2.5 sm:space-y-3">
+                {assignments.length >
+                0 ? (
+                  assignments
+                    .slice(0, 3)
+                    .map(
+                      (assignment: any) => (
+                        <div
+                          key={
+                            assignment._id
+                          }
+                          className="
+                            flex
+                            min-w-0
+                            items-center
+                            justify-between
+                            gap-2
+                            rounded-xl
+                            border
+                            border-border/50
+                            bg-muted/50
+                            p-3
+                            transition-all
+                            hover:border-blue-500/30
+                            sm:rounded-2xl
+                            sm:p-4
+                          "
+                        >
+                          <div className="min-w-0 flex-1">
+                            <span
+                              className="
+                                block
+                                truncate
+                                text-[8px]
+                                font-black
+                                uppercase
+                                tracking-tight
+                                sm:text-[9px]
+                                md:text-[10px]
+                              "
+                            >
+                              {
+                                assignment.title
+                              }
+                            </span>
 
+                            <span
+                              className="
+                                mt-0.5
+                                block
+                                text-[6px]
+                                font-black
+                                uppercase
+                                text-muted-foreground/40
+                                sm:text-[7px]
+                                md:text-[8px]
+                              "
+                            >
+                              DUE:{' '}
+                              {new Date(
+                                assignment.dueDate,
+                              ).toLocaleDateString()}
+                            </span>
+                          </div>
+
+                          <Button
+                            type="button"
+                            className="
+                              h-7
+                              shrink-0
+                              rounded-md
+                              bg-blue-500
+                              px-2
+                              text-[6px]
+                              font-black
+                              uppercase
+                              tracking-widest
+                              text-white
+                              hover:bg-blue-600
+                              sm:h-8
+                              sm:rounded-lg
+                              sm:px-3
+                              sm:text-[7px]
+                              md:text-[8px]
+                            "
+                          >
+                            Deploy
+                          </Button>
+                        </div>
+                      ),
+                    )
+                ) : (
+                  <div
+                    className="
+                      flex
+                      h-20
+                      flex-col
+                      items-center
+                      justify-center
+                      text-center
+                      text-[7px]
+                      font-black
+                      uppercase
+                      italic
+                      tracking-widest
+                      text-muted-foreground/20
+                      sm:h-24
+                      sm:text-[8px]
+                      md:text-[9px]
+                    "
+                  >
+                    No active segments.
+                  </div>
+                )}
+              </div>
+            </section>
+          </div>
+
+          {/* ======================================================
+              ACHIEVEMENTS
+          ====================================================== */}
+
+          <div className="min-w-0">
+            <NexusAchievementVault
+              badges={
+                syndicate?.badges || []
+              }
+              achievements={
+                certificates
+              }
+              isLoading={
+                isLoading
+              }
+            />
+          </div>
+        </main>
+
+        {/* ========================================================
+            RIGHT SIDEBAR
+        ======================================================== */}
+
+        <aside
+          className="
+            min-w-0
+            space-y-5
+            md:space-y-6
+            lg:space-y-8
+          "
+        >
+          {/* ======================================================
+              DESKTOP EXAM PROTOCOL
+          ====================================================== */}
+
+          <div
+            className={cn(
+              ongoingExams.length >
+                0
+                ? 'hidden lg:block'
+                : 'block',
+            )}
+          >
+            <NexusExamProtocol
+              activeExams={ongoingExams.slice(
+                0,
+                5,
+              )}
+              results={results}
+              onLaunch={
+                handleExamLaunch
+              }
+            />
+          </div>
+
+          {/* ======================================================
+              WEEKLY TIMELINE
+          ====================================================== */}
+
+          <section
+            className="
+              relative
+              min-w-0
+              overflow-hidden
+              rounded-[1.25rem]
+              border
+              border-border/50
+              bg-muted/30
+              p-4
+              sm:rounded-[1.75rem]
+              sm:p-5
+              md:rounded-[2.25rem]
+              md:p-7
+              lg:rounded-[3rem]
+              lg:p-8
+            "
+          >
+            <div className="mb-5 flex items-center gap-2 sm:mb-6 sm:gap-3 md:mb-8">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-orange-500/20 bg-orange-500/10 sm:h-9 sm:w-9 sm:rounded-xl">
+                <History className="h-3.5 w-3.5 text-orange-500 sm:h-4 sm:w-4" />
+              </div>
+
+              <h3
+                className="
+                  truncate
+                  text-[10px]
+                  font-black
+                  uppercase
+                  italic
+                  tracking-[0.12em]
+                  sm:text-xs
+                  sm:tracking-[0.15em]
+                  md:text-sm
+                  md:tracking-[0.2em]
+                "
+              >
+                Growth{' '}
+                <span className="text-orange-500">
+                  Vector
+                </span>
+              </h3>
+            </div>
+
+            <div className="min-w-0 overflow-hidden">
+              <NexusWeeklyTimeline
+                schedules={
+                  mappedSchedules
+                }
+              />
+            </div>
+          </section>
+        </aside>
       </div>
     </div>
   );
