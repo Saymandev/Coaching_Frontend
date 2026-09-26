@@ -512,9 +512,7 @@ export default function StudentProfilePage() {
                 </div>
               </div>
 
-              {/* Status cards */}
-
-              <div className="grid w-full grid-cols-2 gap-3 sm:max-w-sm lg:max-w-none lg:grid-cols-2">
+              <div className="grid w-full grid-cols-2 gap-3 sm:max-w-sm lg:w-auto lg:shrink-0 lg:max-w-none lg:grid-cols-2">
                 <div className="rounded-2xl border border-border/50 bg-muted/50 p-4 text-center transition-all hover:bg-white/[0.04] sm:rounded-[1.75rem] sm:p-5 lg:min-w-[130px] lg:p-6">
                   <p className="mb-1 text-[8px] font-black uppercase tracking-[0.15em] text-muted-foreground/30 sm:text-[10px] sm:tracking-[0.2em]">
                     Cognitive LV
