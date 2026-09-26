@@ -610,8 +610,9 @@ export default function ResultsPage() {
                     return;
                   }
 
-                  if (window.confirm('Publish results and send the compact SMS to all selected students? The rank is calculated across every student who took this same exam.')) {
-                    publishMutation.mutate();
+                  const text = window.prompt('Publish results and send the compact SMS? The rank is calculated across every student who took this same exam.\n\nOptional correction note (it will be shortened as needed to keep one SMS):', '');
+                  if (text !== null) {
+                    publishMutation.mutate(text);
                   }
                 }}
                 disabled={publishMutation.isPending || !results || results.length === 0}

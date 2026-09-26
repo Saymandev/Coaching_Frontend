@@ -173,8 +173,9 @@ export default function ExamResultsPage() {
             {(!exam?.batch || (exam.batch as any).isStudentSmsEnabled !== false || (exam.batch as any).isGuardianSmsEnabled !== false) && (
               <Button 
                 onClick={() => {
-                  if (window.confirm('Publish results and send the compact SMS to all students? The rank is calculated across every student who took this same exam.')) {
-                    publishMutation.mutate();
+                  const text = window.prompt('Publish results and send the compact SMS? The rank is calculated across every student who took this same exam.\n\nOptional correction note (it will be shortened as needed to keep one SMS):', '');
+                  if (text !== null) {
+                    publishMutation.mutate(text);
                   }
                 }}
                 disabled={publishMutation.isPending || results.length === 0}
