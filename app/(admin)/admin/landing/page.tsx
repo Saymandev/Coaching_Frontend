@@ -1,113 +1,73 @@
 'use client';
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import api from '@/lib/api-client';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Loader2, Save } from 'lucide-react';
+import { ImageUpload } from '@/components/image-upload';
+import { UploadService } from '@/services/upload-service';
+import { ChevronDown, ChevronUp, Loader2, Plus, Save, Trash2, UploadCloud, Video } from 'lucide-react';
+
+const labels: Record<string, string> = {
+  LANDING_HERO: 'Hero', LANDING_STATS: 'Success Statistics', LANDING_COMPARISON: 'Why We Are Different',
+  LANDING_FEATURES: 'Our Advantages', LANDING_JOURNEY: 'Student Journey', LANDING_TESTIMONIALS: 'Student Reviews',
+  LANDING_FAQ: 'Frequently Asked Questions', LANDING_COUNTDOWN: 'Admission Countdown', LANDING_CONTACT: 'Contact Information',
+};
+
+function Field({ label, value, onChange, multiline = false, type = 'text' }: { label: string; value?: unknown; onChange: (value: string) => void; multiline?: boolean; type?: string }) {
+  const props = { value: String(value ?? ''), onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(e.target.value) };
+  return <label className="grid gap-1.5 text-xs font-semibold text-muted-foreground"><span>{label}</span>{multiline ? <Textarea {...props} className="min-h-20 bg-muted/30" /> : <Input {...props} type={type} className="bg-muted/30" />}</label>;
+}
+
+function SectionSave({ label, saving, onSave }: { label: string; saving: boolean; onSave: () => void }) { return <Button onClick={onSave} disabled={saving} className="w-full sm:w-auto"><Save className="mr-2 h-4 w-4" />{saving ? 'Saving…' : `Save ${label}`}</Button>; }
+function ItemButtons({ index, total, onMove, onRemove }: { index: number; total: number; onMove: (direction: number) => void; onRemove: () => void }) { return <div className="flex items-center gap-1 self-end"><Button type="button" variant="outline" size="icon" disabled={!index} onClick={() => onMove(-1)} title="Move up"><ChevronUp className="h-4 w-4" /></Button><Button type="button" variant="outline" size="icon" disabled={index === total - 1} onClick={() => onMove(1)} title="Move down"><ChevronDown className="h-4 w-4" /></Button><Button type="button" variant="destructive" size="icon" onClick={onRemove} title="Delete"><Trash2 className="h-4 w-4" /></Button></div>; }
+function ListCard({ title, description, items, onAdd, onSave, saving, children }: any) { return <Card><CardHeader><CardTitle>{title}</CardTitle><CardDescription>{description}</CardDescription></CardHeader><CardContent className="space-y-4"><div className="space-y-3">{items.map(children)}</div><div className="flex flex-wrap gap-3 border-t pt-4"><Button type="button" variant="outline" onClick={onAdd}><Plus className="mr-2 h-4 w-4" />Add item</Button><SectionSave label={title} saving={saving} onSave={onSave} /></div></CardContent></Card>; }
+function SimpleObjectCard({ title, description, fields, data, change, onSave, saving }: any) { return <Card><CardHeader><CardTitle>{title}</CardTitle><CardDescription>{description}</CardDescription></CardHeader><CardContent className="grid gap-4 md:grid-cols-2">{fields.map((field: string) => <Field key={field} label={field} value={data[field]} onChange={value => change({ ...data, [field]: value })} />)}<div className="md:col-span-2"><SectionSave label={title} saving={saving} onSave={onSave} /></div></CardContent></Card>; }
+function VideoUpload({ value, onChange }: { value?: string; onChange: (url: string) => void }) {
+  const inputRef = useRef<HTMLInputElement>(null); const [uploading, setUploading] = useState(false); const { toast } = useToast();
+  const upload = async (event: React.ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; if (!file.type.startsWith('video/')) { toast({ title: 'Please select a video file', variant: 'destructive' }); return; } setUploading(true); try { const uploaded = await UploadService.uploadFile(file); onChange(uploaded.url); toast({ title: 'Video uploaded successfully' }); } catch { toast({ title: 'Video upload failed', variant: 'destructive' }); } finally { setUploading(false); if (inputRef.current) inputRef.current.value = ''; } };
+  return <div className="rounded-xl border border-dashed bg-muted/30 p-3"><input ref={inputRef} type="file" accept="video/mp4,video/webm,video/quicktime,video/x-msvideo" className="hidden" onChange={upload} />{value ? <div className="space-y-2"><video src={value} controls className="aspect-video w-full rounded-lg bg-black" /><div className="flex gap-2"><Button type="button" size="sm" variant="outline" onClick={() => inputRef.current?.click()}><UploadCloud className="mr-2 h-3.5 w-3.5" />Replace</Button><Button type="button" size="sm" variant="destructive" onClick={() => onChange('')}><Trash2 className="mr-2 h-3.5 w-3.5" />Remove</Button></div></div> : <Button type="button" variant="outline" disabled={uploading} onClick={() => inputRef.current?.click()} className="w-full">{uploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Video className="mr-2 h-4 w-4" />}{uploading ? 'Uploading video…' : 'Upload student review video'}</Button>}</div>;
+}
 
 export default function LandingManagerPage() {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const { toast } = useToast();
+  const fetchData = async () => { try { const response = await api.get('/settings'); setData(response.data.filter((s: any) => s.category === 'LANDING').reduce((all: any, s: any) => ({ ...all, [s.key]: s.value }), {})); } catch { toast({ title: 'Failed to load landing settings', variant: 'destructive' }); } finally { setLoading(false); } };
+  // The initial request intentionally runs once when this admin page opens.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { fetchData(); }, []);
+  const change = (key: string, value: any) => setData((current: any) => ({ ...current, [key]: value }));
+  const collection = (key: string) => Array.isArray(data?.[key]) ? data[key] : [];
+  const changeItem = (key: string, index: number, patch: any) => change(key, collection(key).map((item: any, i: number) => i === index ? { ...item, ...patch } : item));
+  const removeItem = (key: string, index: number) => change(key, collection(key).filter((_: any, i: number) => i !== index));
+  const moveItem = (key: string, index: number, direction: number) => { const items = [...collection(key)], target = index + direction; if (target < 0 || target >= items.length) return; [items[index], items[target]] = [items[target], items[index]]; change(key, items); };
+  const save = async (key: string) => { setSaving(true); try { await api.post('/settings/update-bulk', { [key]: data[key] }); toast({ title: `${labels[key]} saved`, className: 'bg-emerald-500 text-white' }); } catch { toast({ title: 'Could not save changes', variant: 'destructive' }); } finally { setSaving(false); } };
+  if (loading) return <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-brand-500" /></div>;
+  if (!data) return null;
+  return <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6"><div><h1 className="text-3xl font-black">Landing Page Manager</h1><p className="mt-1 text-muted-foreground">Update every public section using simple fields, uploads, and preview cards. No JSON editing is needed.</p></div><Tabs defaultValue="LANDING_HERO"><TabsList className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-xl border bg-card p-1">{Object.keys(labels).map(key => <TabsTrigger key={key} value={key} className="whitespace-nowrap text-xs">{labels[key]}</TabsTrigger>)}</TabsList>
 
-  useEffect(() => {
-    fetchData();
-  }, []);
+    <TabsContent value="LANDING_HERO" className="mt-6"><Card><CardHeader><CardTitle>Hero section</CardTitle><CardDescription>The first message visitors see.</CardDescription></CardHeader><CardContent className="grid gap-4 md:grid-cols-2">{['badge', 'title', 'titleHighlight', 'subtitle', 'ctaText', 'ctaPhone'].map(field => <Field key={field} label={field} value={data.LANDING_HERO?.[field]} onChange={value => change('LANDING_HERO', { ...data.LANDING_HERO, [field]: value })} />)}<div className="md:col-span-2"><Field label="Description" multiline value={data.LANDING_HERO?.description} onChange={value => change('LANDING_HERO', { ...data.LANDING_HERO, description: value })} /></div>{['counterAdmission', 'counterUniversity', 'counterExperience'].map(field => <Field key={field} label={field} type="number" value={data.LANDING_HERO?.[field]} onChange={value => change('LANDING_HERO', { ...data.LANDING_HERO, [field]: Number(value) || 0 })} />)}<div className="md:col-span-2"><SectionSave label="Hero" saving={saving} onSave={() => save('LANDING_HERO')} /></div></CardContent></Card></TabsContent>
 
-  const fetchData = async () => {
-    try {
-      const response = await api.get('/settings');
-      const settings = response.data.filter((s: any) => s.category === 'LANDING');
-      
-      const formattedData: any = {};
-      settings.forEach((s: any) => {
-        formattedData[s.key] = s.value;
-      });
-      
-      setData(formattedData);
-    } catch (error) {
-      toast({ title: 'Failed to load landing settings', variant: 'destructive' });
-    } finally {
-      setLoading(false);
-    }
-  };
+    <TabsContent value="LANDING_STATS" className="mt-6"><ListCard title="Success statistics" description="Add university achievements. Upload a background image if you have one." items={collection('LANDING_STATS')} onAdd={() => change('LANDING_STATS', [...collection('LANDING_STATS'), { name: '', shortName: '', count: 0, icon: '🎓', image: null, gradient: '' }])} onSave={() => save('LANDING_STATS')} saving={saving}>{(item: any, index: number) => <div className="grid gap-4 rounded-xl border bg-muted/20 p-4 md:grid-cols-[130px_1fr_1fr]" key={index}><div className="aspect-video"><ImageUpload value={item.image || ''} onChange={image => changeItem('LANDING_STATS', index, { image: image || null })} /></div><div className="grid gap-3"><Field label="University name" value={item.name} onChange={name => changeItem('LANDING_STATS', index, { name })} /><Field label="Short name" value={item.shortName} onChange={shortName => changeItem('LANDING_STATS', index, { shortName })} /><Field label="Icon (emoji)" value={item.icon} onChange={icon => changeItem('LANDING_STATS', index, { icon })} /></div><div className="grid gap-3"><Field label="Successful students" type="number" value={item.count} onChange={count => changeItem('LANDING_STATS', index, { count: Number(count) || 0 })} /><Field label="Gradient class" value={item.gradient} onChange={gradient => changeItem('LANDING_STATS', index, { gradient })} /><ItemButtons index={index} total={collection('LANDING_STATS').length} onMove={d => moveItem('LANDING_STATS', index, d)} onRemove={() => removeItem('LANDING_STATS', index)} /></div></div>}</ListCard></TabsContent>
 
-  const handleSave = async (key: string, value: any) => {
-    setSaving(true);
-    try {
-      await api.post('/settings/update-bulk', { [key]: value });
-      toast({ title: 'Section updated successfully', className: 'bg-emerald-500 text-white' });
-      await fetchData();
-    } catch (error) {
-      toast({ title: 'Failed to update section', variant: 'destructive' });
-    } finally {
-      setSaving(false);
-    }
-  };
+    <TabsContent value="LANDING_COMPARISON" className="mt-6"><ListCard title="Comparison" description="Write the benefit comparison in plain language." items={collection('LANDING_COMPARISON')} onAdd={() => change('LANDING_COMPARISON', [...collection('LANDING_COMPARISON'), { coaching: '', private: '' }])} onSave={() => save('LANDING_COMPARISON')} saving={saving}>{(item: any, index: number) => <div className="grid gap-3 rounded-xl border p-4 md:grid-cols-[1fr_1fr_auto]" key={index}><Field label="সাধারণ কোচিং" multiline value={item.coaching} onChange={coaching => changeItem('LANDING_COMPARISON', index, { coaching })} /><Field label="জাহিদ এডমিশন কেয়ার" multiline value={item.private} onChange={privateValue => changeItem('LANDING_COMPARISON', index, { private: privateValue })} /><ItemButtons index={index} total={collection('LANDING_COMPARISON').length} onMove={d => moveItem('LANDING_COMPARISON', index, d)} onRemove={() => removeItem('LANDING_COMPARISON', index)} /></div>}</ListCard></TabsContent>
 
-  if (loading) {
-    return <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-brand-500" /></div>;
-  }
+    <TabsContent value="LANDING_FEATURES" className="mt-6"><ListCard title="Advantages" description="Manage cards such as পরিচালকের নিজস্ব ক্লাস." items={collection('LANDING_FEATURES')} onAdd={() => change('LANDING_FEATURES', [...collection('LANDING_FEATURES'), { icon: '✨', title: '', description: '', highlight: false }])} onSave={() => save('LANDING_FEATURES')} saving={saving}>{(item: any, index: number) => <div className="grid gap-3 rounded-xl border p-4 md:grid-cols-[100px_1fr_1fr_auto]" key={index}><Field label="Icon" value={item.icon} onChange={icon => changeItem('LANDING_FEATURES', index, { icon })} /><Field label="Title" value={item.title} onChange={title => changeItem('LANDING_FEATURES', index, { title })} /><Field label="Description" multiline value={item.description} onChange={description => changeItem('LANDING_FEATURES', index, { description })} /><div className="space-y-3"><label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" checked={Boolean(item.highlight)} onChange={e => changeItem('LANDING_FEATURES', index, { highlight: e.target.checked })} /> Highlight card</label><ItemButtons index={index} total={collection('LANDING_FEATURES').length} onMove={d => moveItem('LANDING_FEATURES', index, d)} onRemove={() => removeItem('LANDING_FEATURES', index)} /></div></div>}</ListCard></TabsContent>
 
-  return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto">
-      <div>
-        <h1 className="text-3xl font-black">Landing Page Manager</h1>
-        <p className="text-muted-foreground mt-1">Manage all public website content dynamically.</p>
-      </div>
+    <TabsContent value="LANDING_JOURNEY" className="mt-6"><ListCard title="Student journey" description="Create the step-by-step admission journey." items={collection('LANDING_JOURNEY')} onAdd={() => change('LANDING_JOURNEY', [...collection('LANDING_JOURNEY'), { step: collection('LANDING_JOURNEY').length + 1, title: '', description: '' }])} onSave={() => save('LANDING_JOURNEY')} saving={saving}>{(item: any, index: number) => <div className="grid gap-3 rounded-xl border p-4 md:grid-cols-[100px_1fr_1fr_auto]" key={index}><Field label="Step" type="number" value={item.step} onChange={step => changeItem('LANDING_JOURNEY', index, { step: Number(step) || 0 })} /><Field label="Title" value={item.title} onChange={title => changeItem('LANDING_JOURNEY', index, { title })} /><Field label="Description" multiline value={item.description} onChange={description => changeItem('LANDING_JOURNEY', index, { description })} /><ItemButtons index={index} total={collection('LANDING_JOURNEY').length} onMove={d => moveItem('LANDING_JOURNEY', index, d)} onRemove={() => removeItem('LANDING_JOURNEY', index)} /></div>}</ListCard></TabsContent>
 
-      <Tabs defaultValue="LANDING_HERO" className="w-full">
-        <TabsList className="w-full justify-start overflow-x-auto bg-card border">
-          <TabsTrigger value="LANDING_HERO">Hero</TabsTrigger>
-          <TabsTrigger value="LANDING_STATS">Stats</TabsTrigger>
-          <TabsTrigger value="LANDING_COMPARISON">Comparison</TabsTrigger>
-          <TabsTrigger value="LANDING_FEATURES">Features</TabsTrigger>
-          <TabsTrigger value="LANDING_JOURNEY">Journey</TabsTrigger>
-          <TabsTrigger value="LANDING_TESTIMONIALS">Testimonials</TabsTrigger>
-          <TabsTrigger value="LANDING_FAQ">FAQ</TabsTrigger>
-          <TabsTrigger value="LANDING_COUNTDOWN">Countdown</TabsTrigger>
-          <TabsTrigger value="LANDING_CONTACT">Contact</TabsTrigger>
-        </TabsList>
+    <TabsContent value="LANDING_TESTIMONIALS" className="mt-6"><ListCard title="Student reviews" description="Add written reviews and optionally upload a real student video review. A video automatically appears on the public card." items={collection('LANDING_TESTIMONIALS')} onAdd={() => change('LANDING_TESTIMONIALS', [...collection('LANDING_TESTIMONIALS'), { name: '', college: '', rank: '', quote: '', videoUrl: '', avatar: '' }])} onSave={() => save('LANDING_TESTIMONIALS')} saving={saving}>{(item: any, index: number) => <div className="grid gap-3 rounded-xl border p-4 md:grid-cols-[160px_1fr_1fr_auto]" key={index}><div className="space-y-2"><div className="aspect-square"><ImageUpload value={item.avatar || ''} onChange={avatar => changeItem('LANDING_TESTIMONIALS', index, { avatar })} /></div><p className="text-center text-[10px] text-muted-foreground">Student photo / video poster</p></div><div className="space-y-3"><Field label="Student name" value={item.name} onChange={name => changeItem('LANDING_TESTIMONIALS', index, { name })} /><Field label="College" value={item.college} onChange={college => changeItem('LANDING_TESTIMONIALS', index, { college })} /><Field label="Admission result" value={item.rank} onChange={rank => changeItem('LANDING_TESTIMONIALS', index, { rank })} /></div><div className="space-y-3"><Field label="Review quote" multiline value={item.quote} onChange={quote => changeItem('LANDING_TESTIMONIALS', index, { quote })} /><VideoUpload value={item.videoUrl} onChange={videoUrl => changeItem('LANDING_TESTIMONIALS', index, { videoUrl })} /></div><ItemButtons index={index} total={collection('LANDING_TESTIMONIALS').length} onMove={d => moveItem('LANDING_TESTIMONIALS', index, d)} onRemove={() => removeItem('LANDING_TESTIMONIALS', index)} /></div>}</ListCard></TabsContent>
 
-        {Object.keys(data).map((key) => (
-          <TabsContent key={key} value={key} className="mt-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>{key.replace('LANDING_', '')} Configuration</CardTitle>
-                <CardDescription>Edit the raw JSON configuration for this section. Be careful with formatting.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <Textarea 
-                  defaultValue={JSON.stringify(data[key], null, 2)}
-                  className="font-mono text-xs h-[400px] bg-muted/30"
-                  onChange={(e) => {
-                    try {
-                      const parsed = JSON.parse(e.target.value);
-                      data[key] = parsed;
-                    } catch (err) {
-                      // Invalid JSON, ignore until valid
-                    }
-                  }}
-                />
-                <Button 
-                  onClick={() => handleSave(key, data[key])} 
-                  disabled={saving}
-                  className="w-full"
-                >
-                  {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
-                  Save {key.replace('LANDING_', '')} Settings
-                </Button>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        ))}
-      </Tabs>
-    </div>
-  );
+    <TabsContent value="LANDING_FAQ" className="mt-6"><ListCard title="Frequently asked questions" description="Add the questions parents and students ask most." items={collection('LANDING_FAQ')} onAdd={() => change('LANDING_FAQ', [...collection('LANDING_FAQ'), { question: '', answer: '' }])} onSave={() => save('LANDING_FAQ')} saving={saving}>{(item: any, index: number) => <div className="grid gap-3 rounded-xl border p-4 md:grid-cols-[1fr_1fr_auto]" key={index}><Field label="Question" multiline value={item.question} onChange={question => changeItem('LANDING_FAQ', index, { question })} /><Field label="Answer" multiline value={item.answer} onChange={answer => changeItem('LANDING_FAQ', index, { answer })} /><ItemButtons index={index} total={collection('LANDING_FAQ').length} onMove={d => moveItem('LANDING_FAQ', index, d)} onRemove={() => removeItem('LANDING_FAQ', index)} /></div>}</ListCard></TabsContent>
+
+    <TabsContent value="LANDING_COUNTDOWN" className="mt-6"><SimpleObjectCard title="Admission countdown" description="Set the public admission deadline and call-to-action." fields={['title', 'subtitle', 'targetDate', 'ctaText', 'ctaUrl']} data={data.LANDING_COUNTDOWN || {}} change={(value: any) => change('LANDING_COUNTDOWN', value)} onSave={() => save('LANDING_COUNTDOWN')} saving={saving} /></TabsContent>
+    <TabsContent value="LANDING_CONTACT" className="mt-6"><SimpleObjectCard title="Contact information" description="Update public support links and office information." fields={['whatsapp', 'facebook', 'youtube', 'address', 'email', 'phone']} data={data.LANDING_CONTACT || {}} change={(value: any) => change('LANDING_CONTACT', value)} onSave={() => save('LANDING_CONTACT')} saving={saving} /></TabsContent>
+  </Tabs></div>;
 }
