@@ -25,7 +25,8 @@ import QueryProvider from "@/components/providers/query-provider";
 
 export const metadata: Metadata = {
   title: "ZAHID ADMISSION CARE",
-  description: "Next-Generation Learning Platform & Institutional Management",
+  description: "University admission coaching in Rangpur for SSC and HSC students.",
+  metadataBase: new URL("https://www.zahidadmission-care.com"),
 };
 
 export default function RootLayout({

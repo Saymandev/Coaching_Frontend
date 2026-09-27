@@ -192,6 +192,10 @@ export function HeroSection({ data, statsData }: { data: HeroData; statsData?: S
               {data.description}
             </p>
 
+            <p className="text-xs sm:text-sm font-semibold text-emerald-200/70">
+              University admission coaching in Rangpur for SSC and HSC students
+            </p>
+
             <div className="flex items-center justify-center gap-6 sm:gap-10 md:gap-16 pt-4 sm:pt-6 md:pt-8">
               <AnimatedCounter end={data.counterAdmission} suffix="+" label="ভর্তি সাফল্য" />
               <div className="h-12 sm:h-16 md:h-20 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent" />

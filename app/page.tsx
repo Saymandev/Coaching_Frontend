@@ -6,8 +6,17 @@ import { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'জাহিদ এডমিশন কেয়ার | Zahid Admission Care',
-  description: 'কোচিং নয়, প্রাইভেট প্রোগ্রাম। বিশ্ববিদ্যালয় কিংবা ইঞ্জিনিয়ারিং — শুধু এসএসসি/এইচএসসি সাবজেক্ট সেমিস্টার শিক্ষার্থীদের জন্য সম্পূর্ণ ব্যক্তিগত ভর্তি প্রস্তুতি প্রোগ্রাম।',
+  title: 'Admission Coaching in Rangpur | Zahid Admission Care',
+  description: 'Zahid Admission Care is a university admission coaching program in Rangpur for SSC and HSC students preparing for university and engineering admission.',
+  keywords: [
+    'admission coaching rangpur',
+    'university admission coaching',
+    'best admission coaching rangpur',
+    'Zahid Admission Care',
+  ],
+  alternates: {
+    canonical: '/',
+  },
 };
 
 async function getLandingData() {

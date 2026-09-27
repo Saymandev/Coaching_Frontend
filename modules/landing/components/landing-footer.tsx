@@ -34,7 +34,7 @@ export function LandingFooter({ data }: { data: ContactData }) {
             </div>
           </Link>
           <p className="text-sm text-white/40 font-medium max-w-xs leading-relaxed">
-            বিশ্ববিদ্যালয় কিংবা ইঞ্জিনিয়ারিং — শুধু এসএসসি/এইচএসসি সাবজেক্ট সেমিস্টার শিক্ষার্থীদের জন্য সম্পূর্ণ ব্যক্তিগত ভর্তি প্রস্তুতি প্রোগ্রাম।
+            Rangpur-based university admission coaching for SSC and HSC students, with focused preparation for university and engineering admission.
           </p>
         </div>
 
@@ -43,6 +43,7 @@ export function LandingFooter({ data }: { data: ContactData }) {
           <h4 className="text-sm font-black text-white uppercase tracking-widest mb-6">কুইক লিংকস</h4>
           <ul className="space-y-3 text-sm font-medium text-white/40">
             <li><Link href="/" className="hover:text-emerald-400 transition-colors">হোম</Link></li>
+            <li><Link href="/our-courses" className="hover:text-emerald-400 transition-colors">University admission courses</Link></li>
             <li><Link href="/login" className="hover:text-emerald-400 transition-colors">লগইন</Link></li>
             <li><Link href="/register" className="hover:text-emerald-400 transition-colors">রেজিস্টার</Link></li>
           </ul>
