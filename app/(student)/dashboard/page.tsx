@@ -801,6 +801,25 @@ export default function StudentDashboard() {
         </div>
       </section>
 
+      {/* Priority information: the actions a student needs to see first. */}
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        <Link href="/courses/exams" className="rounded-2xl border border-brand-500/20 bg-brand-500/5 p-4 transition-colors hover:bg-brand-500/10">
+          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Exams to take</p>
+          <p className="mt-2 text-3xl font-black text-brand-500">{ongoingExams.length}</p>
+          <p className="mt-1 text-xs text-muted-foreground">Open assessments</p>
+        </Link>
+        <Link href="/courses/assignments" className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4 transition-colors hover:bg-blue-500/10">
+          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Assignments</p>
+          <p className="mt-2 text-3xl font-black text-blue-500">{assignments.length}</p>
+          <p className="mt-1 text-xs text-muted-foreground">Tasks to review</p>
+        </Link>
+        <Link href="/courses" className="rounded-2xl border border-purple-500/20 bg-purple-500/5 p-4 transition-colors hover:bg-purple-500/10">
+          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">My courses</p>
+          <p className="mt-2 text-3xl font-black text-purple-500">{enrollments.length}</p>
+          <p className="mt-1 text-xs text-muted-foreground">Continue learning</p>
+        </Link>
+      </section>
+
       {/* ==========================================================
           MOBILE EXAMS
       ========================================================== */}

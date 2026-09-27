@@ -293,7 +293,7 @@ export default function StudentExamsPage() {
                             disabled={startExam.isPending}
                             className="h-10 px-3 sm:px-4 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white font-black uppercase tracking-[0.08em] sm:tracking-widest text-[9px] sm:text-[10px] transition-all"
                           >
-                             {startExam.isPending ? "SYNCING..." : "TAKE AS PRACTICE"}
+                             {startExam.isPending ? "SYNCING..." : "PRACTICE — OFFICIAL SCORE SAFE"}
                           </Button>
                         )}
                       </div>

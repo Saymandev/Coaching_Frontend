@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useCourses } from '@/hooks/api/use-courses';
+import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
 import { ResultService } from '@/services/result-service';
 
 type AcademicEntry = {
@@ -22,9 +23,14 @@ type AcademicEntry = {
 
 export default function AcademicLeaderboardPage() {
   const { courses, isLoading: coursesLoading } = useCourses({ limit: 100 });
+  const { enrollments, isLoading: enrollmentsLoading } = useLearnerNexus();
   const [courseId, setCourseId] = useState<string>('');
   const [search, setSearch] = useState('');
-  const activeCourseId = courseId || courses?.[0]?._id || '';
+  const enrolledCourseIds = new Set(enrollments.map((enrollment: any) => String(
+    enrollment.course?._id || enrollment.batch?.course?._id || enrollment.batch?.course || '',
+  )));
+  const enrolledCourses = courses.filter((course) => enrolledCourseIds.has(String(course._id)));
+  const activeCourseId = courseId || enrolledCourses?.[0]?._id || '';
   const activeCourse = courses?.find((course) => course._id === activeCourseId);
 
   const { data, isLoading } = useQuery({
@@ -58,13 +64,13 @@ export default function AcademicLeaderboardPage() {
         <div className="mb-5 flex items-center gap-2 text-sm font-black uppercase tracking-wider">
           <BookOpen className="h-4 w-4 text-brand-500" /> Select course
         </div>
-        {coursesLoading ? (
+        {coursesLoading || enrollmentsLoading ? (
           <Skeleton className="h-11 w-full rounded-xl" />
-        ) : courses.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No courses are available.</p>
+        ) : enrolledCourses.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Enroll in a course to view its academic rank.</p>
         ) : (
           <div className="flex flex-wrap gap-2">
-            {courses.map((course) => (
+            {enrolledCourses.map((course) => (
               <Button
                 key={course._id}
                 type="button"
@@ -81,7 +87,7 @@ export default function AcademicLeaderboardPage() {
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search by OMR roll, student name, or phone number"
+            placeholder="Search by OMR roll or student name"
             aria-label="Search academic leaderboard"
             className="h-11 rounded-xl"
           />

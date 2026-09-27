@@ -41,6 +41,11 @@ export const ResultService = {
     return data;
   },
 
+  downloadCertificate: async (id: string) => {
+    const response = await api.get(`/result/certificates/${id}/download`, { responseType: 'blob' });
+    return response.data as Blob;
+  },
+
   getById: async (id: string) => {
     const { data } = await api.get(`/result/${id}`);
     return data;

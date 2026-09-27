@@ -1,8 +1,10 @@
 'use client';
 
-import { Award, ShieldCheck, ExternalLink, Download, Trophy, Star } from 'lucide-react';
+import { Award, Download, Trophy } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { ResultService } from '@/services/result-service';
+import { useToast } from '@/hooks/use-toast';
 
 interface Achievement {
   _id: string;
@@ -30,6 +32,23 @@ interface NexusAchievementVaultProps {
 }
 
 export function NexusAchievementVault({ achievements = [], badges = [], isLoading }: NexusAchievementVaultProps) {
+  const { toast } = useToast();
+
+  const downloadCertificate = async (certificate: Achievement) => {
+    try {
+      const blob = await ResultService.downloadCertificate(certificate._id);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `certificate-${certificate.certificateSerial}.pdf`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      toast({ title: 'Certificate download failed', description: 'Please try again in a moment.', variant: 'destructive' });
+    }
+  };
   if (isLoading) {
     return (
       <div className="h-48 sm:h-64 w-full bg-muted/50 border border-border/50 rounded-2xl sm:rounded-[2.5rem] animate-pulse" />
@@ -103,7 +122,7 @@ export function NexusAchievementVault({ achievements = [], badges = [], isLoadin
                           <p className="text-[7px] sm:text-[8px] font-bold text-muted-foreground/40 uppercase tracking-widest truncate">{cert.certificateSerial}</p>
                         </div>
                       </div>
-                      <Button variant="ghost" size="icon" className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg bg-muted/50 hover:bg-purple-500/10 hover:text-purple-400 flex-shrink-0">
+                      <Button onClick={() => downloadCertificate(cert)} aria-label={`Download ${cert.exam?.title || 'certificate'}`} variant="ghost" size="icon" className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg bg-muted/50 hover:bg-purple-500/10 hover:text-purple-400 flex-shrink-0">
                          <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                       </Button>
                    </div>
