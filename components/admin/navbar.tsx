@@ -91,7 +91,13 @@ export const Navbar = () => {
               <ChevronDown className="hidden sm:block h-3 w-3 text-muted-foreground" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56 bg-background border-border rounded-xl">
+          <DropdownMenuContent
+            side="bottom"
+            align="end"
+            sideOffset={8}
+            collisionPadding={12}
+            className="w-[calc(100vw-1.5rem)] max-w-56 bg-background border-border rounded-xl"
+          >
             <DropdownMenuLabel className="text-[10px] uppercase font-black text-muted-foreground p-3 tracking-widest">Account Matrix</DropdownMenuLabel>
             <DropdownMenuSeparator className="bg-muted/50" />
             <DropdownMenuItem asChild className="p-0 border-none">

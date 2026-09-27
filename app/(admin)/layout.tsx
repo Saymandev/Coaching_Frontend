@@ -23,10 +23,13 @@ export default function AdminLayout({
   const { isSidebarOpen, toggleSidebar } = useUIStore();
   
   // Enforce session security
-  const { token, user } = useSession();
+  // Middleware checks for a session cookie; this client check verifies the
+  // actual role after the fresh identity request completes.
+  const { token, user } = useSession('admin');
   const isAdmin = user?.role === 'admin';
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 

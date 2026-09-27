@@ -40,6 +40,13 @@ import {
 
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme-toggle';
+import type { Notification } from '@/services/notification-service';
+
+type StudentNavbarUser = {
+  fullName?: string;
+  email?: string;
+  avatarUrl?: string;
+};
 
 export const StudentNavbar = () => {
   const { studentMe, isMeLoading } = useStudents();
@@ -60,7 +67,7 @@ export const StudentNavbar = () => {
     toggleSidebar,
   } = useUIStore();
 
-  const user = studentMe?.user as any;
+  const user = studentMe?.user as StudentNavbarUser | undefined;
 
   const firstName =
     user?.fullName?.split(' ')[0] ||
@@ -470,7 +477,7 @@ export const StudentNavbar = () => {
                 ) : (
                   notifications
                     .slice(0, 5)
-                    .map((notif: any) => (
+                    .map((notif: Notification) => (
                       <DropdownMenuItem
                         key={notif._id}
                         className="
@@ -702,10 +709,12 @@ export const StudentNavbar = () => {
             </DropdownMenuTrigger>
 
             <DropdownMenuContent
+              side="bottom"
               align="end"
               sideOffset={8}
+              collisionPadding={12}
               className="
-                w-[calc(100vw-1rem)]
+                w-[calc(100vw-1.5rem)]
                 max-w-60
                 overflow-hidden
                 rounded-2xl
