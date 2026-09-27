@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useScrollAnimation } from '../hooks/use-scroll-animation';
 
 interface Testimonial {
@@ -49,9 +50,11 @@ function TestimonialCard({ item, index }: { item: Testimonial; index: number }) 
         </div>
 
         {/* Quote */}
-        <p className="text-sm sm:text-base text-white/50 font-medium leading-relaxed mb-6 sm:mb-8 italic">
-          &ldquo;{item.quote}&rdquo;
-        </p>
+        {item.quote?.trim() && (
+          <p className="text-sm sm:text-base text-white/50 font-medium leading-relaxed mb-6 sm:mb-8 italic">
+            &ldquo;{item.quote}&rdquo;
+          </p>
+        )}
 
         {/* Author */}
         <div className="flex items-center gap-3 sm:gap-4">
@@ -70,6 +73,20 @@ function TestimonialCard({ item, index }: { item: Testimonial; index: number }) 
 
 export function TestimonialsSection({ data }: { data: Testimonial[] }) {
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation();
+  const [cardsPerSlide, setCardsPerSlide] = useState(2);
+  const [page, setPage] = useState(0);
+
+  useEffect(() => {
+    const updateCardsPerSlide = () => setCardsPerSlide(window.innerWidth < 768 ? 1 : 2);
+    updateCardsPerSlide();
+    window.addEventListener('resize', updateCardsPerSlide);
+    return () => window.removeEventListener('resize', updateCardsPerSlide);
+  }, []);
+
+  const totalPages = Math.max(1, Math.ceil(data.length / cardsPerSlide));
+  const currentPage = Math.min(page, totalPages - 1);
+  const visibleReviews = data.slice(currentPage * cardsPerSlide, (currentPage + 1) * cardsPerSlide);
+  const changePage = (nextPage: number) => setPage((nextPage + totalPages) % totalPages);
 
   return (
     <section className="relative py-16 sm:py-20 md:py-32 bg-[#030712] overflow-hidden px-4 sm:px-6">
@@ -89,10 +106,50 @@ export function TestimonialsSection({ data }: { data: Testimonial[] }) {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          {data.map((item, index) => (
-            <TestimonialCard key={index} item={item} index={index} />
-          ))}
+        <div className="relative">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 sm:gap-6">
+            {visibleReviews.map((item, index) => (
+              <TestimonialCard key={`${currentPage}-${index}-${item.name}`} item={item} index={index} />
+            ))}
+          </div>
+
+          {totalPages > 1 && (
+            <div className="mt-6 flex items-center justify-center gap-4 sm:mt-8">
+              <button
+                type="button"
+                onClick={() => changePage(currentPage - 1)}
+                aria-label="Previous student reviews"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-white"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+
+              <div className="flex items-center gap-2" aria-label="Review pages">
+                {Array.from({ length: totalPages }).map((_, index) => (
+                  <button
+                    type="button"
+                    key={index}
+                    onClick={() => setPage(index)}
+                    aria-label={`Show review page ${index + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${index === currentPage ? 'w-7 bg-emerald-400' : 'w-2 bg-white/20 hover:bg-white/40'}`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => changePage(currentPage + 1)}
+                aria-label="Next student reviews"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-white"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>
