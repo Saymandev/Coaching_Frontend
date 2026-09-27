@@ -6,11 +6,10 @@ import {
   RoomAudioRenderer,
   useParticipants,
   useLocalParticipant,
-  DisconnectButton,
-  TrackToggle,
+  useRoomContext,
   VideoConference,
 } from '@livekit/components-react';
-import { Track } from 'livekit-client';
+import { Track, RoomEvent } from 'livekit-client';
 import { PhoneOff, Mic, MicOff, MonitorUp, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -57,14 +56,49 @@ export function AudioCallWidget({
 
 function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxParticipantsRef: React.MutableRefObject<number> }) {
   const participants = useParticipants();
-  const { isMicrophoneEnabled } = useLocalParticipant();
+  const { localParticipant, isMicrophoneEnabled } = useLocalParticipant();
+  const room = useRoomContext();
   const [callDuration, setCallDuration] = React.useState(0);
+  const hadRemoteRef = React.useRef(false);
 
   React.useEffect(() => {
     if (participants.length > maxParticipantsRef.current) {
       maxParticipantsRef.current = participants.length;
     }
   }, [participants.length, maxParticipantsRef]);
+
+  // Track if remote participants ever joined, and auto-disconnect when they all leave
+  React.useEffect(() => {
+    if (participants.length > 1) {
+      hadRemoteRef.current = true;
+    }
+
+    // If we previously had remote participants and now we're alone, end the call
+    if (hadRemoteRef.current && participants.length <= 1) {
+      const timeout = setTimeout(() => {
+        room.disconnect();
+      }, 1500); // Small delay to avoid race conditions during brief reconnects
+      return () => clearTimeout(timeout);
+    }
+  }, [participants.length, room]);
+
+  // Also listen for the ParticipantDisconnected event as a backup
+  React.useEffect(() => {
+    const handleParticipantDisconnected = () => {
+      // Check if we're the only one left after the event
+      const remoteCount = room.remoteParticipants.size;
+      if (hadRemoteRef.current && remoteCount === 0) {
+        setTimeout(() => {
+          room.disconnect();
+        }, 1500);
+      }
+    };
+
+    room.on(RoomEvent.ParticipantDisconnected, handleParticipantDisconnected);
+    return () => {
+      room.off(RoomEvent.ParticipantDisconnected, handleParticipantDisconnected);
+    };
+  }, [room]);
   
   React.useEffect(() => {
     let interval: NodeJS.Timeout;
@@ -82,6 +116,30 @@ function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxP
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  // Direct mic toggle — works reliably on all devices including mobile
+  const toggleMic = async () => {
+    try {
+      await localParticipant.setMicrophoneEnabled(!isMicrophoneEnabled);
+    } catch (err) {
+      console.error('[Call] Failed to toggle microphone:', err);
+    }
+  };
+
+  // Direct screen share toggle
+  const toggleScreenShare = async () => {
+    try {
+      const isScreenSharing = localParticipant.isScreenShareEnabled;
+      await localParticipant.setScreenShareEnabled(!isScreenSharing);
+    } catch (err) {
+      console.error('[Call] Failed to toggle screen share:', err);
+    }
+  };
+
+  // Direct disconnect
+  const handleDisconnect = () => {
+    room.disconnect();
   };
 
   return (
@@ -115,27 +173,37 @@ function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxP
       </div>
 
       <div className="relative z-10 flex items-center justify-center gap-5 pt-2 pb-1">
-         <TrackToggle source={Track.Source.Microphone}>
-           <Button variant={isMicrophoneEnabled ? "outline" : "destructive"} size="icon" className="rounded-2xl h-14 w-14 border border-border/50 shadow-xl transition-all duration-300 hover:scale-105 group bg-background/50 backdrop-blur-sm">
-             {isMicrophoneEnabled ? (
-                <Mic className="h-6 w-6 text-brand-500 group-hover:text-brand-400" />
-             ) : (
-                <MicOff className="h-6 w-6 text-foreground" />
-             )}
-           </Button>
-         </TrackToggle>
+         <Button 
+           onClick={toggleMic}
+           variant={isMicrophoneEnabled ? "outline" : "destructive"} 
+           size="icon" 
+           className="rounded-2xl h-14 w-14 border border-border/50 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 group bg-background/50 backdrop-blur-sm"
+         >
+           {isMicrophoneEnabled ? (
+              <Mic className="h-6 w-6 text-brand-500 group-hover:text-brand-400" />
+           ) : (
+              <MicOff className="h-6 w-6 text-foreground" />
+           )}
+         </Button>
 
-         <TrackToggle source={Track.Source.ScreenShare}>
-           <Button variant="outline" size="icon" aria-label="Share screen" className="rounded-2xl h-14 w-14 border border-border/50 shadow-xl transition-all duration-300 hover:scale-105 bg-background/50 backdrop-blur-sm">
-             <MonitorUp className="h-6 w-6 text-blue-400" />
-           </Button>
-         </TrackToggle>
+         <Button 
+           onClick={toggleScreenShare}
+           variant="outline" 
+           size="icon" 
+           aria-label="Share screen" 
+           className="rounded-2xl h-14 w-14 border border-border/50 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 bg-background/50 backdrop-blur-sm"
+         >
+           <MonitorUp className="h-6 w-6 text-blue-400" />
+         </Button>
          
-         <DisconnectButton>
-           <Button variant="destructive" size="icon" className="rounded-2xl h-14 w-14 shadow-[0_0_30px_rgba(239,68,68,0.2)] hover:shadow-[0_0_40px_rgba(239,68,68,0.4)] transition-all duration-300 hover:scale-110">
-             <PhoneOff className="h-6 w-6" />
-           </Button>
-         </DisconnectButton>
+         <Button 
+           onClick={handleDisconnect}
+           variant="destructive" 
+           size="icon" 
+           className="rounded-2xl h-14 w-14 shadow-[0_0_30px_rgba(239,68,68,0.2)] hover:shadow-[0_0_40px_rgba(239,68,68,0.4)] transition-all duration-300 hover:scale-110 active:scale-95"
+         >
+           <PhoneOff className="h-6 w-6" />
+         </Button>
       </div>
     </div>
   );

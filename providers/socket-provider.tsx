@@ -178,11 +178,23 @@ function GlobalCallListener() {
       toast({ title: 'Call unavailable', description: data.message || 'This person is already in another call.', variant: 'destructive' });
     };
 
+    const handleCallEnded = (data: { roomId: string }) => {
+      // The other participant ended the call — close our call widget
+      setActiveCallData((prev) => {
+        if (prev?.roomId === data.roomId) {
+          sessionStorage.removeItem('active_call_room');
+          return null;
+        }
+        return prev;
+      });
+    };
+
     socket.on('incoming-call', handleIncomingCall);
     socket.on('call-response', handleCallResponse);
     socket.on('directMessage', handleDirectMessage);
     socket.on('call-cancelled', handleCallCancelled);
     socket.on('call-busy', handleCallBusy);
+    socket.on('call-ended', handleCallEnded);
 
     return () => {
       socket.off('incoming-call', handleIncomingCall);
@@ -190,6 +202,7 @@ function GlobalCallListener() {
       socket.off('directMessage', handleDirectMessage);
       socket.off('call-cancelled', handleCallCancelled);
       socket.off('call-busy', handleCallBusy);
+      socket.off('call-ended', handleCallEnded);
     };
   }, [socket, queryClient, toast, activeCallData]);
 
