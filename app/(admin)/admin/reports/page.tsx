@@ -193,24 +193,24 @@ export default function ReportsPage() {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-1000 pb-20">
+    <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-1000 pb-12 sm:pb-20">
       {/* BATCH Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8 no-print">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5 sm:gap-6 border-b border-border/50 pb-6 sm:pb-8 no-print">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Intelligence</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none text-foreground">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none text-foreground">
             Institutional  <span className="text-brand-500 not-italic">Reports</span>
           </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
+          <div className="max-w-full flex items-center gap-2 text-[9px] sm:text-xs font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Audit Engine <ChevronRight className="h-3 w-3" /> STUDENT Diagnostics
           </div>
         </div>
 
-        <div className="flex gap-4">
-           <div className="relative w-72 group">
+        <div className="w-full md:w-auto">
+           <div className="relative w-full md:w-72 group">
               <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
                 <Search className="h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
               </div>
@@ -248,8 +248,8 @@ export default function ReportsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 no-print">
-         <div className="p-8 rounded-[2.5rem] bg-brand-500 text-black space-y-4 relative overflow-hidden group shadow-2xl shadow-brand-500/10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 no-print">
+         <div className="p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-brand-500 text-black space-y-4 relative overflow-hidden group shadow-2xl shadow-brand-500/10">
             <div className="absolute top-0 right-0 p-16 bg-muted/50 rounded-full blur-2xl group-hover:scale-125 transition-transform" />
             <div className="flex justify-between items-start relative z-10">
                <div className="h-10 w-10 rounded-xl bg-background/10 flex items-center justify-center">
@@ -265,7 +265,7 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 space-y-4 shadow-xl">
+         <div className="p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-white/[0.03] border border-border/50 space-y-4 shadow-xl">
             <div className="flex justify-between items-start">
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                   <ArrowUpRightIcon className="h-5 w-5 text-blue-500" />
@@ -280,7 +280,7 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="p-8 rounded-[2.5rem] bg-white/[0.03] border border-border/50 space-y-4 shadow-xl">
+         <div className="p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-white/[0.03] border border-border/50 space-y-4 shadow-xl">
             <div className="flex justify-between items-start">
                <div className="h-10 w-10 rounded-xl bg-red-500/10 flex items-center justify-center border border-red-500/20">
                   <TrendingDown className="h-5 w-5 text-red-500" />
@@ -295,7 +295,7 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="p-8 rounded-[2.5rem] bg-white text-black space-y-4 shadow-xl shadow-white/5">
+         <div className="p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-white text-black space-y-4 shadow-xl shadow-white/5">
             <div className="flex justify-between items-start">
                <div className="h-10 w-10 rounded-xl bg-background/5 flex items-center justify-center border border-black/10">
                   <Wallet className="h-5 w-5" />
@@ -311,25 +311,25 @@ export default function ReportsPage() {
          </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 no-print">
-         <div className="lg:col-span-2 p-10 rounded-[3rem] bg-muted/50 border border-border/50 space-y-8 min-h-[600px] flex flex-col shadow-2xl">
-            <div className="flex justify-between items-center shrink-0">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8 no-print">
+         <div className="lg:col-span-2 p-4 sm:p-8 lg:p-10 rounded-[2rem] sm:rounded-[3rem] bg-muted/50 border border-border/50 space-y-6 sm:space-y-8 min-h-[480px] sm:min-h-[600px] flex flex-col shadow-2xl">
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center shrink-0">
                <div className="space-y-1">
-                 <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">Unified Tactical Ledger</h3>
+                 <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-brand-500">Unified Tactical Ledger</h3>
                  <p className="text-[9px] font-bold text-muted-foreground uppercase">Income, Costs & Withdrawals Matrix</p>
                </div>
-               <div className="flex gap-2">
-                 <button onClick={() => setIsExpenseModalOpen(true)} className="h-10 px-4 rounded-xl bg-red-500/10 text-red-500 text-[9px] font-black uppercase tracking-widest border border-red-500/20 hover:bg-red-500 hover:text-white transition-all flex items-center gap-2 shadow-lg shadow-red-500/5">
+               <div className="grid grid-cols-2 gap-2 sm:flex">
+                 <button onClick={() => setIsExpenseModalOpen(true)} className="h-10 px-3 sm:px-4 rounded-xl bg-red-500/10 text-red-500 text-[8px] sm:text-[9px] font-black uppercase tracking-[0.06em] sm:tracking-widest border border-red-500/20 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center gap-2 shadow-lg shadow-red-500/5">
                     <Minus className="h-3 w-3" /> Record Expense
                  </button>
-                 <button onClick={() => setIsWithdrawModalOpen(true)} className="h-10 px-4 rounded-xl bg-muted text-foreground text-[9px] font-black uppercase tracking-widest border border-border hover:bg-accent transition-all flex items-center gap-2">
+                 <button onClick={() => setIsWithdrawModalOpen(true)} className="h-10 px-3 sm:px-4 rounded-xl bg-muted text-foreground text-[8px] sm:text-[9px] font-black uppercase tracking-[0.06em] sm:tracking-widest border border-border hover:bg-accent transition-all flex items-center justify-center gap-2">
                     <ArrowDownRight className="h-3 w-3" /> Withdraw
                  </button>
                </div>
             </div>
 
             <div className="flex-1 overflow-x-auto custom-scrollbar">
-               <table className="w-full text-left border-collapse text-foreground">
+               <table className="min-w-[700px] w-full text-left border-collapse text-foreground">
                   <thead className="bg-muted/50 sticky top-0 z-20">
                      <tr>
                         <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground rounded-tl-2xl">Ledger Date</th>
@@ -421,7 +421,7 @@ export default function ReportsPage() {
           </div>
 
          <div className="space-y-6">
-            <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between min-h-[300px] relative overflow-hidden group shadow-2xl">
+            <div className="p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between min-h-[280px] sm:min-h-[300px] relative overflow-hidden group shadow-2xl">
                <div className="absolute top-0 right-0 p-24 bg-muted rounded-full blur-2xl group-hover:scale-110 transition-transform" />
                <div className="space-y-4 relative z-10">
                   <div className="h-10 w-10 rounded-xl bg-background/20 flex items-center justify-center">
@@ -443,7 +443,7 @@ export default function ReportsPage() {
                </div>
             </div>
 
-            <div className="p-10 rounded-[3rem] bg-white/[0.03] border border-border/50 space-y-6 shadow-xl text-foreground">
+            <div className="p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] bg-white/[0.03] border border-border/50 space-y-6 shadow-xl text-foreground">
                <div className="flex items-center gap-3">
                   <History className="h-5 w-5 text-brand-500" />
                   <h3 className="text-xs font-black uppercase tracking-widest">Rapid Analytics</h3>
@@ -458,12 +458,12 @@ export default function ReportsPage() {
                      <div className="h-2 w-full bg-muted/50 rounded-full overflow-hidden text-foreground">
                         <div 
                           className="h-full bg-white transition-all duration-1000" 
-                          style={{ width: profitability ? `${(profitability.totalWithdrawals / profitability.netProfit) * 100}%` : '0%' }}
+                          style={{ width: profitability?.netProfit > 0 ? `${Math.min(100, (profitability.totalWithdrawals / profitability.netProfit) * 100)}%` : '0%' }}
                         />
                      </div>
                      <div className="flex justify-between text-[9px] font-black uppercase text-muted-foreground/50">
                         <span>Reinvested Portfolio</span>
-                        <span>{profitability ? ((profitability.totalWithdrawals / profitability.netProfit) * 100).toFixed(1) : 0}% Withdrawn</span>
+                        <span>{profitability?.netProfit > 0 ? ((profitability.totalWithdrawals / profitability.netProfit) * 100).toFixed(1) : 0}% Withdrawn</span>
                      </div>
                   </div>
                </div>
@@ -472,9 +472,9 @@ export default function ReportsPage() {
       </div>
 
       <Dialog open={!!selectedStudentId} onOpenChange={() => setSelectedStudentId(null)}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col bg-background border-border p-0 rounded-[2.5rem]">
-          <DialogHeader className="p-8 border-b border-border shrink-0">
-             <div className="flex justify-between items-center">
+        <DialogContent className="w-[calc(100%-1rem)] sm:w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col bg-background border-border p-0 rounded-[1.5rem] sm:rounded-[2.5rem]">
+          <DialogHeader className="p-5 sm:p-8 border-b border-border shrink-0">
+             <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
                 <div className="space-y-1">
                    <DialogTitle className="text-2xl font-black uppercase tracking-tighter italic text-foreground">
                      Student <span className="text-brand-500">Profile Report</span>
@@ -493,39 +493,39 @@ export default function ReportsPage() {
           </DialogHeader>
 
           {/* SCREEN VIEW: PREMIUM DARK UI */}
-          <div className="flex-1 overflow-y-auto p-8 bg-background custom-scrollbar text-foreground">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-background custom-scrollbar text-foreground">
             {isReportLoading ? (
               <div className="h-full flex items-center justify-center">
                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-500"></div>
               </div>
             ) : report && (
               <div className="space-y-10">
-                  <div className="flex justify-between items-center bg-muted/50 p-8 rounded-[2rem] border border-border">
-                     <div className="flex gap-6 items-center">
-                        <div className="h-20 w-20 rounded-[2rem] bg-brand-500 flex items-center justify-center text-black">
+                  <div className="flex flex-col gap-5 sm:flex-row sm:justify-between sm:items-center bg-muted/50 p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-border">
+                     <div className="flex gap-4 sm:gap-6 items-center min-w-0">
+                        <div className="h-14 w-14 sm:h-20 sm:w-20 shrink-0 rounded-2xl sm:rounded-[2rem] bg-brand-500 flex items-center justify-center text-black">
                            <UserIcon className="h-10 w-10" />
                         </div>
                         <div className="space-y-1">
-                           <h2 className="text-3xl font-black uppercase tracking-tighter italic text-foreground">{report.profile.fullName}</h2>
-                           <div className="flex gap-3">
+                           <h2 className="text-xl sm:text-3xl break-words font-black uppercase tracking-tighter italic text-foreground">{report.profile.fullName}</h2>
+                           <div className="flex flex-wrap gap-2 sm:gap-3">
                               <span className="text-[10px] font-black text-brand-500 uppercase bg-brand-500/10 py-1 px-3 rounded-full border border-brand-500/20">{report.profile.batch}</span>
                               <span className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest">{report.profile.studentId}</span>
                            </div>
                         </div>
                      </div>
-                     <div className="text-right">
+                     <div className="text-left sm:text-right">
                         <div className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest mb-1">Intelligence XP</div>
                         <div className="text-4xl font-black text-brand-500 italic">{report.academic.totalXP || 0}</div>
                      </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6">
                      {[
                        { label: "Global Rank", value: `#${report.academic.globalRank || 'N/A'}`, icon: Award, color: "text-amber-500" },
                        { label: "Avg Marks", value: `${(report.academic.averagePercentage || 0).toFixed(2)}%`, icon: Zap, color: "text-blue-500" },
                        { label: "Current Tier", value: report.academic.tier || 'PROBATION', icon: ShieldCheck, color: "text-brand-500" }
                      ].map((stat, i) => (
-                       <div key={i} className="p-6 rounded-[2rem] bg-white/[0.03] border border-border/50 space-y-3">
+                       <div key={i} className="p-4 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] bg-white/[0.03] border border-border/50 space-y-3">
                           <div className="flex justify-between items-center">
                              <stat.icon className={cn("h-4 w-4", stat.color)} />
                              <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">{stat.label}</span>
@@ -537,8 +537,8 @@ export default function ReportsPage() {
 
                   <div className="space-y-6">
                      <h3 className="text-xs font-black uppercase tracking-[0.3em] text-brand-500">Academic History</h3>
-                     <div className="overflow-hidden rounded-[2rem] border border-border/50">
-                        <table className="w-full text-left border-collapse">
+                     <div className="overflow-x-auto rounded-[1.5rem] sm:rounded-[2rem] border border-border/50">
+                        <table className="min-w-[620px] w-full text-left border-collapse">
                            <thead className="bg-muted/50">
                               <tr>
                                  <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground">Exam Name</th>
@@ -661,9 +661,9 @@ export default function ReportsPage() {
 
       {/* EXPENSE COMMAND MODAL */}
       <Dialog open={isExpenseModalOpen} onOpenChange={setIsExpenseModalOpen}>
-        <DialogContent className="max-w-md bg-background border-border rounded-[2.5rem] p-10">
+        <DialogContent className="w-[calc(100%-1rem)] sm:w-full max-w-md bg-background border-border rounded-[1.5rem] sm:rounded-[2.5rem] p-5 sm:p-10">
           <DialogHeader className="space-y-2">
-            <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">
+            <DialogTitle className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">
               Record <span className="text-red-500">Expenditure</span>
             </DialogTitle>
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Financial Outflow Protocol</p>
@@ -681,7 +681,7 @@ export default function ReportsPage() {
                  />
                </div>
 
-               <div className="grid grid-cols-2 gap-4">
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                  <div className="space-y-1">
                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Remittance Value</label>
                    <input 
@@ -752,9 +752,9 @@ export default function ReportsPage() {
 
       {/* WITHDRAWAL COMMAND MODAL */}
       <Dialog open={isWithdrawModalOpen} onOpenChange={setIsWithdrawModalOpen}>
-        <DialogContent className="max-w-md bg-background border-border rounded-[2.5rem] p-10">
+        <DialogContent className="w-[calc(100%-1rem)] sm:w-full max-w-md bg-background border-border rounded-[1.5rem] sm:rounded-[2.5rem] p-5 sm:p-10">
           <DialogHeader className="space-y-2">
-            <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">
+            <DialogTitle className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">
               Profit <span className="text-foreground">Withdrawal</span>
             </DialogTitle>
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Equity Retrieval Protocol</p>
