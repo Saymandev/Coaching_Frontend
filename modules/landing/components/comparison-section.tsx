@@ -54,7 +54,7 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
             The Difference
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter">
-            কোচিং{' '}
+            সাধারণ কোচিং{' '}
             <span className="text-white/20">vs</span>{' '}
             <span className="bg-gradient-to-r from-emerald-300 to-emerald-500 bg-clip-text text-transparent">
               প্রাইভেট প্রোগ্রাম
