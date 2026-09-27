@@ -441,6 +441,17 @@ export default async function TeachersPage() {
         )}
 
       </div>
+
+      <div className="mt-10 overflow-hidden rounded-[28px] border border-emerald-400/15 bg-gradient-to-r from-emerald-500/[0.12] via-[#0b1720] to-cyan-500/[0.08] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:mt-14 sm:p-9 lg:flex lg:items-center lg:justify-between lg:gap-8">
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-300">Guidance that stays with you</p>
+          <h2 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">সঠিক শিক্ষক, সঠিক পরিকল্পনা, আত্মবিশ্বাসী প্রস্তুতি।</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/50">আমাদের কোর্সগুলো দেখুন এবং আপনার লক্ষ্য অনুযায়ী প্রস্তুতি শুরু করুন।</p>
+        </div>
+        <Link href="/our-courses" className="mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-xs font-black uppercase tracking-widest text-[#03120e] transition-transform hover:scale-[1.03] lg:mt-0">
+          কোর্সসমূহ দেখুন <ChevronRight className="h-4 w-4" />
+        </Link>
+      </div>
     </div>
   </section>
 
@@ -448,4 +459,3 @@ export default async function TeachersPage() {
     </div>
   );
 }
-

@@ -21,6 +21,7 @@ const spanClasses = [
 function FeatureCard({ feature, index }: { feature: FeatureItem; index: number }) {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
   const span = spanClasses[index] || 'col-span-1';
+  const isDirectorClass = feature.highlight;
 
   return (
     <div
@@ -32,15 +33,20 @@ function FeatureCard({ feature, index }: { feature: FeatureItem; index: number }
       } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       style={{ transitionDelay: `${index * 80}ms` }}
     >
-      {feature.highlight && (
+      {isDirectorClass && (
         <>
           <div className="absolute inset-0 rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-br from-emerald-500/10 to-transparent" />
-          <div className="absolute bottom-4 right-4 md:bottom-8 md:right-8 w-32 h-32 md:w-48 md:h-48 opacity-10 pointer-events-none transition-transform duration-700 group-hover:scale-110 group-hover:opacity-20">
-            <img src="/logo.png" alt="" className="w-full h-full object-contain filter grayscale" />
+          <div className="absolute -right-8 -bottom-8 md:right-2 md:bottom-2 w-36 h-36 md:w-56 md:h-56 opacity-20 pointer-events-none transition-all duration-700 group-hover:scale-110 group-hover:opacity-35">
+            <img src="/logo.png" alt="" className="w-full h-full object-contain" />
           </div>
         </>
       )}
       <div className="relative z-10 h-full flex flex-col">
+        {isDirectorClass && (
+          <span className="mb-3 inline-flex w-fit items-center rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-emerald-200">
+            Direct mentorship
+          </span>
+        )}
         <span className="text-3xl sm:text-4xl md:text-5xl block mb-3 sm:mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
           {feature.icon}
         </span>
@@ -50,6 +56,12 @@ function FeatureCard({ feature, index }: { feature: FeatureItem; index: number }
         <p className="text-xs sm:text-sm text-white/40 font-medium leading-relaxed max-w-[80%]">
           {feature.description}
         </p>
+        {isDirectorClass && (
+          <div className="mt-auto pt-5 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-300/80">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            ব্যক্তিগত গাইডলাইন
+          </div>
+        )}
       </div>
     </div>
   );
