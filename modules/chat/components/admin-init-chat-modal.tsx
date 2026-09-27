@@ -22,17 +22,23 @@ import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api-client';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useSession } from '@/hooks/api/use-session';
+import { useToast } from '@/hooks/use-toast';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface AdminInitChatModalProps {
   onSelectUser: (roomId: string) => void;
   buttonText?: string;
   icon?: React.ReactNode;
+  mode?: 'request' | 'surveillance';
 }
 
-export function AdminInitChatModal({ onSelectUser, buttonText = "Initialize Override Link", icon = <MessageSquare className="h-4 w-4" /> }: AdminInitChatModalProps) {
+export function AdminInitChatModal({ onSelectUser, buttonText = "Send Contact Request", icon = <MessageSquare className="h-4 w-4" />, mode = 'request' }: AdminInitChatModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const { user } = useSession();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [isSending, setIsSending] = useState<string | null>(null);
 
   // Simple query to search users directly for admin
   const { data: users, isLoading } = useQuery({
@@ -45,14 +51,26 @@ export function AdminInitChatModal({ onSelectUser, buttonText = "Initialize Over
     enabled: searchTerm.length > 2 && isOpen,
   });
 
-  const handleStartChat = (targetUserId: string) => {
-    const adminId = user?.id || (user as any)?._id;
-    if (!adminId) return;
-    // Generate deterministic ID
-    const [id1, id2] = [adminId, targetUserId].sort();
-    const roomId = `DIRECT-${id1}-${id2}`;
-    onSelectUser(roomId);
-    setIsOpen(false);
+  const handleStartChat = async (targetUserId: string) => {
+    if (mode === 'surveillance') {
+      const adminId = user?.id || (user as any)?._id;
+      if (!adminId) return;
+      const [id1, id2] = [adminId, targetUserId].sort();
+      onSelectUser(`DIRECT-${id1}-${id2}`);
+      setIsOpen(false);
+      return;
+    }
+    try {
+      setIsSending(targetUserId);
+      await api.post('/chat/talk-requests', { targetId: targetUserId });
+      await queryClient.invalidateQueries({ queryKey: ['talk-requests-sent'] });
+      toast({ title: 'Contact request sent', description: 'The recipient can accept or reject it from their chat panel.' });
+      setIsOpen(false);
+    } catch (error: any) {
+      toast({ title: 'Could not send request', description: error.response?.data?.message || 'Please try again.', variant: 'destructive' });
+    } finally {
+      setIsSending(null);
+    }
   };
 
   return (
@@ -71,10 +89,10 @@ export function AdminInitChatModal({ onSelectUser, buttonText = "Initialize Over
         <DialogHeader className="relative z-10">
           <DialogTitle className="text-xl font-black uppercase italic tracking-tighter flex items-center gap-3">
              <ShieldAlert className="h-5 w-5 text-brand-500" />
-             Admin Override Chat
+             {mode === 'surveillance' ? 'Surveillance Mode' : 'Official Contact Request'}
           </DialogTitle>
           <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">
-             Directly initiate communication with any registered STUDENT.
+             {mode === 'surveillance' ? 'Review authorised communication records.' : 'Send a consent-based chat request to any registered user.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -118,7 +136,7 @@ export function AdminInitChatModal({ onSelectUser, buttonText = "Initialize Over
                       <span className="text-[9px] font-bold text-brand-500 uppercase tracking-widest">{u.role}</span>
                     </div>
                   </div>
-                  <UserPlus className="h-4 w-4 text-muted-foreground/50 group-hover:text-brand-500 transition-colors" />
+                  {isSending === u._id ? <Loader2 className="h-4 w-4 text-brand-500 animate-spin" /> : <UserPlus className="h-4 w-4 text-muted-foreground/50 group-hover:text-brand-500 transition-colors" />}
                 </div>
               ))
             )}

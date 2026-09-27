@@ -87,6 +87,11 @@ export const useNotifications = () => {
 
       // If this is a chat restriction alert, sync the identity matrix immediately
       if (data.category === 'CHAT_SYSTEM') {
+        // A contact request can be received while the chat page is already
+        // open. Refresh the request and conversation data immediately.
+        queryClient.invalidateQueries({ queryKey: ['talk-requests-incoming'] });
+        queryClient.invalidateQueries({ queryKey: ['talk-requests-sent'] });
+        queryClient.invalidateQueries({ queryKey: ['conversations'] });
         process.nextTick(async () => {
           const { refreshUser } = useAuthStore.getState();
           await refreshUser();

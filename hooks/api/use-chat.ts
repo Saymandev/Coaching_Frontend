@@ -69,8 +69,15 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
     // Listen for new messages
     const handleNewMessage = (message: ChatMessage) => {
       if (message.roomId === roomId) {
-        setMessages((prev) => [...prev, message]);
-        playNotificationSound();
+        // Direct messages arrive on both the conversation room and the
+        // recipient's personal socket room. Keep one copy by message ID.
+        let wasAdded = false;
+        setMessages((prev) => {
+          if (prev.some((item) => item._id === message._id)) return prev;
+          wasAdded = true;
+          return [...prev, message];
+        });
+        if (wasAdded) playNotificationSound();
         // Mark as read since user is viewing this room
         socket.emit('mark-read', { roomId });
       }
@@ -79,11 +86,13 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
       queryClient.invalidateQueries({ queryKey: ['conversations'] });
       queryClient.invalidateQueries({ queryKey: ['unread-counts'] });
 
-      toast({
-        title: `New Signal: ${message.sender?.fullName}`,
-        description: message.content.substring(0, 50) + (message.content.length > 50 ? '...' : ''),
-        variant: "default",
-      });
+      if (message.roomId !== roomId) {
+        toast({
+          title: `New Signal: ${message.sender?.fullName}`,
+          description: message.content.substring(0, 50) + (message.content.length > 50 ? '...' : ''),
+          variant: "default",
+        });
+      }
     };
 
     const handleTyping = ({ userId, fullName, isTyping }: any) => {

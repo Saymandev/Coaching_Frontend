@@ -111,6 +111,7 @@ export const ChatSidebar = ({
                   }}
                   buttonText="Surveillance Mode"
                   icon={<ShieldAlert className="h-4 w-4" />}
+                  mode="surveillance"
                 />
              )}
           </div>
