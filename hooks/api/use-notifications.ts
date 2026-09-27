@@ -12,6 +12,35 @@ export const useNotifications = () => {
   const { toast } = useToast();
   const { user, token } = useSession();
   const [socket, setSocket] = useState<Socket | null>(null);
+  const [isEnablingPush, setIsEnablingPush] = useState(false);
+
+  const enableBrowserAlerts = async () => {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+      toast({ title: 'Browser alerts unavailable', description: 'Use a current version of Chrome, Edge, or another supported browser.', variant: 'destructive' });
+      return;
+    }
+    setIsEnablingPush(true);
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') {
+        toast({ title: 'Browser alerts are off', description: 'Allow notifications in your browser settings to receive calls after closing the portal.', variant: 'destructive' });
+        return;
+      }
+      const registration = await navigator.serviceWorker.register('/push-sw.js');
+      const publicKey = await NotificationService.getPushPublicKey();
+      const existing = await registration.pushManager.getSubscription();
+      const subscription = existing || await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicKey) as unknown as BufferSource,
+      });
+      await NotificationService.subscribePush(subscription.toJSON());
+      toast({ title: 'Browser alerts enabled', description: 'Incoming calls and important notifications can now reach this device even when the portal is closed.' });
+    } catch (error: any) {
+      toast({ title: 'Could not enable browser alerts', description: error.response?.data?.message || 'Please try again after the system is deployed with its Web Push keys.', variant: 'destructive' });
+    } finally {
+      setIsEnablingPush(false);
+    }
+  };
 
   const notificationsQuery = useQuery({
     queryKey: ['notifications'],
@@ -128,5 +157,14 @@ export const useNotifications = () => {
     isLoading: notificationsQuery.isLoading,
     broadcast: broadcastMutation,
     markAllRead,
+    enableBrowserAlerts,
+    isEnablingPush,
   };
 };
+
+function urlBase64ToUint8Array(value: string): Uint8Array {
+  const padding = '='.repeat((4 - value.length % 4) % 4);
+  const base64 = (value + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = window.atob(base64);
+  return Uint8Array.from(raw, (character) => character.charCodeAt(0));
+}

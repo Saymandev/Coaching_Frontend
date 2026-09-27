@@ -68,7 +68,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const { socket } = useSocket();
   
   // Call State
-  const [callData, setCallData] = useState<{ token: string; url: string } | null>(null);
+  const [callData, setCallData] = useState<{ token: string; url: string; callType: 'audio' | 'video' } | null>(null);
   const [isCalling, setIsCalling] = useState(false);
   
   // Phase 2 State
@@ -989,9 +989,11 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
           token={callData.token} 
           wsUrl={callData.url} 
           roomName={conversation.name}
+          callType={callData.callType}
           onDisconnect={(wasAnswered) => {
             sessionStorage.removeItem('active_call_room');
             setCallData(null);
+            socket?.emit('call-ended', { roomId: conversation.id });
             if (!wasAnswered && socket) {
               socket.emit('call-cancel', { roomId: conversation.id });
             }

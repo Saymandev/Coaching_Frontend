@@ -34,5 +34,7 @@ export const NotificationService = {
   broadcast: async (payload: { title: string; message: string; category?: string }) => {
     const { data } = await api.post('/notification/broadcast', payload);
     return data;
-  }
+  },
+  getPushPublicKey: async () => (await api.get<{ publicKey: string }>('/notification/push/public-key')).data.publicKey,
+  subscribePush: async (subscription: PushSubscriptionJSON) => api.post('/notification/push/subscribe', subscription),
 };

@@ -36,7 +36,7 @@ function formatRelativeTime(date: Date) {
 }
 
 export function NotificationPanel() {
-  const { notifications, unreadCount, markAllRead, isLoading } = useNotifications();
+  const { notifications, unreadCount, markAllRead, enableBrowserAlerts, isEnablingPush } = useNotifications();
 
   return (
     <DropdownMenu>
@@ -128,6 +128,14 @@ export function NotificationPanel() {
         </div>
 
         <DropdownMenuSeparator className="bg-muted/50" />
+        <Button
+          variant="ghost"
+          onClick={enableBrowserAlerts}
+          disabled={isEnablingPush}
+          className="w-full h-10 text-[9px] font-black uppercase tracking-widest text-blue-500 hover:text-blue-400 hover:bg-blue-500/5 rounded-none"
+        >
+          {isEnablingPush ? 'Enabling browser alerts...' : 'Enable browser call alerts'}
+        </Button>
         <Button 
           variant="ghost" 
           className="w-full h-10 text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-none"

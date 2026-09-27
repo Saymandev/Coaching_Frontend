@@ -7,6 +7,7 @@ import { AudioCallWidget } from '@/modules/chat/components/audio-call-widget';
 import api from '@/lib/api-client';
 import { useQueryClient } from '@tanstack/react-query';
 import { playNotificationSound } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 interface SocketContextType {
   socket: Socket | null;
@@ -91,8 +92,9 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
 function GlobalCallListener() {
   const { socket } = useSocket();
   const queryClient = useQueryClient();
+  const { toast } = useToast();
   const [incomingCall, setIncomingCall] = useState<{ roomId: string; caller: any; callType?: 'audio' | 'video' } | null>(null);
-  const [activeCallData, setActiveCallData] = useState<{ token: string, url: string, roomName: string } | null>(null);
+  const [activeCallData, setActiveCallData] = useState<{ token: string, url: string, roomId: string, roomName: string, callType: 'audio' | 'video' } | null>(null);
   
   // --- Call Ringing Timeout (30 seconds) ---
   const [callTimeoutId, setCallTimeoutId] = useState<NodeJS.Timeout | null>(null);
@@ -130,6 +132,23 @@ function GlobalCallListener() {
       if (currentActiveRoom === data.roomId) {
         return; // Already initiating a call to this room, ignore the incoming ring to avoid dual modals
       }
+      if (currentActiveRoom || activeCallData) {
+        socket.emit('call-respond', { callerId: data.caller._id, accepted: false, roomId: data.roomId });
+        return;
+      }
+      // Browser notifications keep an incoming call visible when this portal
+      // tab is in the background. Permission is deliberately user-controlled.
+      if (document.visibilityState !== 'visible' && 'Notification' in window && Notification.permission === 'granted') {
+        const notification = new Notification(`Incoming ${data.callType === 'video' ? 'video' : 'audio'} call`, {
+          body: `${data.caller.fullName} is calling you.`,
+          icon: data.caller.avatarUrl || '/logo.png',
+          tag: `call-${data.roomId}`,
+        });
+        notification.onclick = () => {
+          window.focus();
+          notification.close();
+        };
+      }
       setIncomingCall(data);
     };
 
@@ -155,18 +174,24 @@ function GlobalCallListener() {
       });
     };
 
+    const handleCallBusy = (data: { message?: string }) => {
+      toast({ title: 'Call unavailable', description: data.message || 'This person is already in another call.', variant: 'destructive' });
+    };
+
     socket.on('incoming-call', handleIncomingCall);
     socket.on('call-response', handleCallResponse);
     socket.on('directMessage', handleDirectMessage);
     socket.on('call-cancelled', handleCallCancelled);
+    socket.on('call-busy', handleCallBusy);
 
     return () => {
       socket.off('incoming-call', handleIncomingCall);
       socket.off('call-response', handleCallResponse);
       socket.off('directMessage', handleDirectMessage);
       socket.off('call-cancelled', handleCallCancelled);
+      socket.off('call-busy', handleCallBusy);
     };
-  }, [socket, queryClient]);
+  }, [socket, queryClient, toast, activeCallData]);
 
   const acceptCall = async () => {
     if (!incomingCall) return;
@@ -175,7 +200,9 @@ function GlobalCallListener() {
       setActiveCallData({ 
         token: data.token, 
         url: data.url, 
-        roomName: incomingCall.caller.fullName 
+        roomId: incomingCall.roomId,
+        roomName: incomingCall.caller.fullName,
+        callType: incomingCall.callType || 'audio',
       });
       socket?.emit('call-respond', { callerId: incomingCall.caller._id, accepted: true, roomId: incomingCall.roomId });
     } catch (e) {
@@ -204,8 +231,11 @@ function GlobalCallListener() {
           token={activeCallData.token} 
           wsUrl={activeCallData.url} 
           roomName={activeCallData.roomName}
+          callType={activeCallData.callType}
           onDisconnect={(wasAnswered) => {
             setActiveCallData(null);
+            socket?.emit('call-ended', { roomId: activeCallData.roomId });
+            sessionStorage.removeItem('active_call_room');
             // Receiver disconnecting. We don't need to send call-cancel since the caller handles it if missed, 
             // and if answered, we're just leaving the room.
           }} 

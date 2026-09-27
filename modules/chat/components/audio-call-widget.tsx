@@ -8,20 +8,23 @@ import {
   useLocalParticipant,
   DisconnectButton,
   TrackToggle,
+  VideoConference,
 } from '@livekit/components-react';
 import { Track } from 'livekit-client';
-import { PhoneOff, Mic, MicOff, Users } from 'lucide-react';
+import { PhoneOff, Mic, MicOff, MonitorUp, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function AudioCallWidget({ 
   token, 
   wsUrl, 
   roomName, 
+  callType = 'audio',
   onDisconnect 
 }: { 
   token: string, 
   wsUrl: string, 
   roomName: string, 
+  callType?: 'audio' | 'video',
   onDisconnect: (wasAnswered: boolean) => void 
 }) {
   const maxParticipantsRef = React.useRef(0);
@@ -32,14 +35,22 @@ export function AudioCallWidget({
       token={token}
       serverUrl={wsUrl}
       connect={true}
+      audio={true}
+      video={callType === 'video'}
       onDisconnected={() => onDisconnect(maxParticipantsRef.current > 1)}
-      className="fixed bottom-6 right-6 w-80 bg-background/90 backdrop-blur-3xl border border-border/50 shadow-2xl rounded-[2.5rem] overflow-hidden z-[100] animate-in slide-in-from-bottom-10 fade-in duration-500"
+      className={callType === 'video'
+        ? 'fixed inset-3 sm:inset-6 bg-background border border-border/50 shadow-2xl rounded-[2rem] overflow-hidden z-[100] animate-in fade-in duration-300'
+        : 'fixed bottom-6 right-6 w-80 bg-background/90 backdrop-blur-3xl border border-border/50 shadow-2xl rounded-[2.5rem] overflow-hidden z-[100] animate-in slide-in-from-bottom-10 fade-in duration-500'}
     >
       {/* Invisible component that plays all incoming audio tracks */}
       <RoomAudioRenderer />
       
       {/* Custom UI for the call */}
-      <ActiveCallUI roomName={roomName} maxParticipantsRef={maxParticipantsRef} />
+      {callType === 'video' ? (
+        <VideoConference />
+      ) : (
+        <ActiveCallUI roomName={roomName} maxParticipantsRef={maxParticipantsRef} />
+      )}
     </LiveKitRoom>
   );
 }
@@ -111,6 +122,12 @@ function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxP
              ) : (
                 <MicOff className="h-6 w-6 text-foreground" />
              )}
+           </Button>
+         </TrackToggle>
+
+         <TrackToggle source={Track.Source.ScreenShare}>
+           <Button variant="outline" size="icon" aria-label="Share screen" className="rounded-2xl h-14 w-14 border border-border/50 shadow-xl transition-all duration-300 hover:scale-105 bg-background/50 backdrop-blur-sm">
+             <MonitorUp className="h-6 w-6 text-blue-400" />
            </Button>
          </TrackToggle>
          
