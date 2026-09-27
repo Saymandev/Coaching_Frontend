@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChatService } from '@/services/chat-service';
 import { useSocket } from '@/providers/socket-provider';
@@ -12,6 +12,22 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
   const { toast } = useToast();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [typingUsers, setTypingUsers] = useState<string[]>([]);
+  const typingUsersRef = useRef(new Map<string, string>());
+  const typingTimersRef = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+
+  const publishTypingUsers = useCallback(() => {
+    setTypingUsers([...new Set(typingUsersRef.current.values())]);
+  }, []);
+
+  useEffect(() => {
+    // Typing is deliberately ephemeral. A browser can close or change rooms
+    // without sending the final "false" event, so never keep stale presence.
+    return () => {
+      typingTimersRef.current.forEach((timer) => clearTimeout(timer));
+      typingTimersRef.current.clear();
+      typingUsersRef.current.clear();
+    };
+  }, [roomId]);
 
   // 1. Fetch Conversations
   const conversationsQuery = useQuery({
@@ -96,13 +112,25 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
     };
 
     const handleTyping = ({ userId, fullName, isTyping }: any) => {
-      setTypingUsers((prev) => {
-        if (isTyping) {
-          return prev.includes(fullName) ? prev : [...prev, fullName];
-        } else {
-          return prev.filter(u => u !== fullName);
-        }
-      });
+      const existingTimer = typingTimersRef.current.get(userId);
+      if (existingTimer) clearTimeout(existingTimer);
+
+      if (!isTyping) {
+        typingTimersRef.current.delete(userId);
+        typingUsersRef.current.delete(userId);
+        publishTypingUsers();
+        return;
+      }
+
+      typingUsersRef.current.set(userId, fullName);
+      publishTypingUsers();
+      // If the sender disappears, their indicator vanishes in five seconds.
+      const timer = setTimeout(() => {
+        typingTimersRef.current.delete(userId);
+        typingUsersRef.current.delete(userId);
+        publishTypingUsers();
+      }, 5000);
+      typingTimersRef.current.set(userId, timer);
     };
 
     const handleError = (error: any) => {
@@ -142,7 +170,7 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
       socket.off('message-reaction-updated');
       socket.off('message-deleted');
     };
-  }, [socket, roomId, queryClient]);
+  }, [socket, roomId, queryClient, publishTypingUsers]);
 
   // 4. Actions
   const sendMessage = useCallback((content: string, type: string = 'TEXT', fileUrl?: string, mentionIds?: string[], replyTo?: string) => {

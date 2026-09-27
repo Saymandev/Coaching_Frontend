@@ -63,9 +63,17 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const recordingTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const typingStopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { toast } = useToast();
   const { messages, participants, typingUsers, sendMessage, sendTyping, isConnected, addReaction, deleteMessage } = useChat(conversation.id);
   const { socket } = useSocket();
+
+  useEffect(() => {
+    return () => {
+      if (typingStopTimerRef.current) clearTimeout(typingStopTimerRef.current);
+      sendTyping(false);
+    };
+  }, [conversation.id, sendTyping]);
   
   // Call State
   const [callData, setCallData] = useState<{ token: string; url: string; callType: 'audio' | 'video' } | null>(null);
@@ -265,6 +273,8 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
     sendMessage(inputText, 'text', undefined, mentionIds, replyingTo?._id);
     setInputText('');
+    if (typingStopTimerRef.current) clearTimeout(typingStopTimerRef.current);
+    typingStopTimerRef.current = null;
     sendTyping(false);
     setMentionSearch(null);
     setReplyingTo(null);
@@ -286,6 +296,21 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;
     setInputText(value);
+
+    if (!value.trim()) {
+      if (typingStopTimerRef.current) clearTimeout(typingStopTimerRef.current);
+      typingStopTimerRef.current = null;
+      sendTyping(false);
+    } else {
+      // Start once and stop shortly after the final keystroke. This prevents
+      // one Socket.IO event per key press while preserving a responsive UI.
+      if (!typingStopTimerRef.current) sendTyping(true);
+      if (typingStopTimerRef.current) clearTimeout(typingStopTimerRef.current);
+      typingStopTimerRef.current = setTimeout(() => {
+        sendTyping(false);
+        typingStopTimerRef.current = null;
+      }, 1500);
+    }
     
     const cursorPosition = e.target.selectionStart;
     const lastAt = value.lastIndexOf('@', cursorPosition - 1);
@@ -383,8 +408,6 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleSend();
-    } else {
-      sendTyping(true);
     }
   };
 
