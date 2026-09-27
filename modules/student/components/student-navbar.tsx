@@ -292,7 +292,7 @@ export const StudentNavbar = () => {
               NOTIFICATIONS
           ==================================================== */}
 
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button
                 type="button"
@@ -615,7 +615,7 @@ export const StudentNavbar = () => {
               PROFILE
           ==================================================== */}
 
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button
                 type="button"

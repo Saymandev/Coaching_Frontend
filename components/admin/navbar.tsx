@@ -74,7 +74,7 @@ export const Navbar = () => {
         <ThemeToggle />
         <NotificationPanel />
 
-        <DropdownMenu>
+        <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" aria-label="Open account menu" className="h-10 sm:h-12 border border-border/50 bg-muted/50 hover:bg-muted/50 rounded-xl px-2 sm:px-3 gap-2 sm:gap-3">
               <div className="w-8 h-8 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center overflow-hidden">
