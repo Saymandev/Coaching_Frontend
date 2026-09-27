@@ -1,7 +1,9 @@
 import { LandingPage } from '@/modules/landing/landing-page';
 import { Metadata } from 'next';
 
-export const revalidate = 3600; // Cache for 1 hour
+// Landing content is managed from the admin panel and must reflect edits
+// immediately instead of waiting for a deployment or cache interval.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'জাহিদ এডমিশন কেয়ার | Zahid Admission Care',
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 async function getLandingData() {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1'}/settings/public-landing`, {
-      next: { revalidate: 3600 }
+      cache: 'no-store',
     });
     if (!res.ok) return null;
     const json = await res.json();
