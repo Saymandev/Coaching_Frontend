@@ -7,7 +7,9 @@ import {
   useParticipants,
   useLocalParticipant,
   useRoomContext,
+  useTracks,
   VideoConference,
+  VideoTrack,
 } from '@livekit/components-react';
 import { Track, RoomEvent } from 'livekit-client';
 import { PhoneOff, Mic, MicOff, MonitorUp, Users } from 'lucide-react';
@@ -58,6 +60,7 @@ function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxP
   const participants = useParticipants();
   const { localParticipant, isMicrophoneEnabled } = useLocalParticipant();
   const room = useRoomContext();
+  const screenShareTracks = useTracks([Track.Source.ScreenShare]);
   const [callDuration, setCallDuration] = React.useState(0);
   const hadRemoteRef = React.useRef(false);
 
@@ -171,6 +174,18 @@ function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxP
           {participants.length > 1 ? `Link Established - ${formatDuration(callDuration)}` : 'Awaiting Connection...'}
         </p>
       </div>
+
+      {screenShareTracks.length > 0 && (
+        <div className="relative z-10 overflow-hidden rounded-2xl border border-blue-400/30 bg-black shadow-xl">
+          <VideoTrack
+            trackRef={screenShareTracks[0]}
+            className="block max-h-[52vh] w-full object-contain"
+          />
+          <div className="absolute left-3 top-3 rounded-full bg-blue-500 px-3 py-1 text-[8px] font-black uppercase tracking-widest text-white shadow-lg">
+            Screen share live
+          </div>
+        </div>
+      )}
 
       <div className="relative z-10 flex items-center justify-center gap-5 pt-2 pb-1">
          <Button 
