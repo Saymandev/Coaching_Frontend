@@ -49,6 +49,7 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
     queryKey: ['chat-history', roomId],
     queryFn: () => roomId ? ChatService.getMessageHistory(roomId) : Promise.resolve([]),
     enabled: !!roomId && isConnected,
+    refetchOnMount: 'always',
   });
 
   const participantsQuery = useQuery({
@@ -63,6 +64,16 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
       setMessages(historyQuery.data);
     }
   }, [historyQuery.data]);
+
+  useEffect(() => {
+    if (!historyQuery.isError) return;
+    console.error('[Chat] History request failed:', historyQuery.error);
+    toast({
+      variant: 'destructive',
+      title: 'Conversation history unavailable',
+      description: 'Please refresh once. If it continues, the server history request needs attention.',
+    });
+  }, [historyQuery.isError, historyQuery.error, toast]);
 
   // Mark conversation as read when opened
   useEffect(() => {
