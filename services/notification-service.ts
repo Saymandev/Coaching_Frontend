@@ -6,6 +6,7 @@ export interface Notification {
   message: string;
   type: string;
   category: string;
+  actionUrl?: string;
   isRead: boolean;
   createdAt: string;
 }

@@ -2,6 +2,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { useStudents } from '@/hooks/api/use-students';
 import { useNotifications } from '@/hooks/api/use-notifications';
@@ -60,7 +61,14 @@ export const StudentNavbar = () => {
     notifications,
     unreadCount,
     markAllRead,
+    markRead,
   } = useNotifications();
+  const router = useRouter();
+
+  const openNotification = (notification: Notification) => {
+    if (!notification.isRead) markRead.mutate(notification._id);
+    if (notification.actionUrl?.startsWith('/')) router.push(notification.actionUrl);
+  };
 
   const {
     isSidebarOpen,
@@ -480,6 +488,10 @@ export const StudentNavbar = () => {
                     .map((notif: Notification) => (
                       <DropdownMenuItem
                         key={notif._id}
+                        onSelect={(event) => {
+                          event.preventDefault();
+                          openNotification(notif);
+                        }}
                         className="
                           mb-1
                           flex

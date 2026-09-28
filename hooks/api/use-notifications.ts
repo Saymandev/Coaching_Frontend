@@ -156,12 +156,21 @@ export const useNotifications = () => {
     },
   });
 
+  const markRead = useMutation({
+    mutationFn: NotificationService.markAsRead,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] });
+    },
+  });
+
   return {
     notifications: notificationsQuery.data || [],
     unreadCount: unreadCountQuery.data || 0,
     isLoading: notificationsQuery.isLoading,
     broadcast: broadcastMutation,
     markAllRead,
+    markRead,
     enableBrowserAlerts,
     isEnablingPush,
   };

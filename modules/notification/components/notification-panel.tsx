@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 
 function formatRelativeTime(date: Date) {
   const now = new Date();
@@ -36,10 +37,17 @@ function formatRelativeTime(date: Date) {
 }
 
 export function NotificationPanel() {
-  const { notifications, unreadCount, markAllRead, enableBrowserAlerts, isEnablingPush } = useNotifications();
+  const { notifications, unreadCount, markAllRead, markRead, enableBrowserAlerts, isEnablingPush } = useNotifications();
+  const router = useRouter();
+
+  const openNotification = (notification: any) => {
+    if (!notification.isRead) markRead.mutate(notification._id);
+    // Notifications only navigate inside this portal; never trust an external URL.
+    if (notification.actionUrl?.startsWith('/')) router.push(notification.actionUrl);
+  };
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-muted/50 relative group">
           <Bell className={cn(
@@ -86,6 +94,10 @@ export function NotificationPanel() {
             notifications.map((notif: any) => (
               <DropdownMenuItem 
                 key={notif._id} 
+                onSelect={(event) => {
+                  event.preventDefault();
+                  openNotification(notif);
+                }}
                 className={cn(
                   "p-4 flex flex-col items-start gap-2 border-b border-border/50 last:border-0 focus:bg-muted/50 cursor-pointer relative group",
                   !notif.isRead && "bg-brand-500/[0.02]"
