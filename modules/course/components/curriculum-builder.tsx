@@ -192,7 +192,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[calc(100%-1rem)] sm:w-full max-w-5xl h-[92dvh] sm:h-[90vh] bg-background border-border/50 rounded-[1.5rem] sm:rounded-[3rem] p-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
-        <DialogHeader className="p-5 sm:p-8 lg:p-10 pb-5 sm:pb-6 border-b border-border/50 relative bg-background/40 backdrop-blur-3xl z-20">
+        <DialogHeader className="p-4 sm:p-5 lg:px-6 lg:py-5 border-b border-border/50 relative bg-background/40 backdrop-blur-3xl z-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-brand-500/80 animate-pulse">
@@ -216,7 +216,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                 </Button>
             </div>
           </div>
-          <div className="mt-5 flex flex-wrap gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+          <div className="mt-3 flex flex-wrap gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
             <span className="rounded-full border border-border bg-muted/40 px-3 py-1.5">{localModules.length} modules</span>
             <span className="rounded-full border border-border bg-muted/40 px-3 py-1.5">{lessonCount} lessons</span>
             <span className="rounded-full border border-brand-500/20 bg-brand-500/5 px-3 py-1.5 text-brand-500">Changes save only when you press Save</span>
@@ -440,18 +440,18 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
           </AnimatePresence>
         </div>
 
-        <DialogFooter className="p-4 sm:p-6 lg:p-10 border-t border-border bg-background/50 backdrop-blur-xl relative z-20 flex-col-reverse sm:flex-row gap-2 sm:gap-0">
+        <DialogFooter className="p-3 sm:p-4 lg:px-6 lg:py-4 border-t border-border bg-background/50 backdrop-blur-xl relative z-20 flex-col-reverse sm:flex-row gap-2 sm:gap-0">
           <Button 
             onClick={() => onOpenChange(false)}
             variant="ghost"
-            className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-muted/50"
+            className="w-full sm:w-auto h-11 sm:h-12 px-6 sm:px-8 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-muted/50"
           >
             Abort Synch
           </Button>
           <Button 
             onClick={handleSave}
             disabled={updateCurriculum.isPending || isFetchingCurriculum}
-            className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] sm:tracking-[0.3em] shadow-2xl shadow-brand-500/20 gap-3 sm:gap-4"
+            className="w-full sm:w-auto h-11 sm:h-12 px-6 sm:px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] sm:tracking-[0.3em] shadow-2xl shadow-brand-500/20 gap-3 sm:gap-4"
           >
             {updateCurriculum.isPending ? (
               <Loader2 className="h-5 w-5 animate-spin" />
