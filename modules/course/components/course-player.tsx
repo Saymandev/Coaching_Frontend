@@ -937,7 +937,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 20 }}
-                          className="absolute inset-x-0 bottom-0 z-40 p-6 bg-gradient-to-t from-black via-black/60 to-transparent pt-20"
+                          className="absolute inset-x-0 bottom-0 z-40 p-4 sm:p-6 bg-gradient-to-t from-black via-black/60 to-transparent pt-16 sm:pt-20"
                         >
                           {/* Progress Scrubber Container */}
                           <div className="group/scrub mb-4 relative flex items-center h-4">
@@ -947,13 +947,13 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                             {/* Buffered Track (Chunk Load Indicator) */}
                             <div 
                               className="absolute h-1.5 bg-accent rounded-full transition-all duration-300"
-                              style={{ width: `${(buffered / duration) * 100}%` }}
+                              style={{ width: `${duration ? (buffered / duration) * 100 : 0}%` }}
                             />
 
                             {/* Active Playback Track */}
                             <div 
                               className="absolute h-1.5 bg-brand-500 rounded-full z-10 shadow-[0_0_10px_rgba(16,185,129,0.5)]"
-                              style={{ width: `${(currentTime / duration) * 100}%` }}
+                              style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }}
                             />
 
                             {/* Transparent Interaction Range */}
@@ -969,36 +969,35 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                             {/* Visual Handle (Thumb Indicator) */}
                             <div 
                               className="absolute h-4 w-4 bg-white rounded-full border-2 border-brand-500 z-30 shadow-xl opacity-0 group-hover/scrub:opacity-100 transition-opacity pointer-events-none"
-                              style={{ left: `calc(${(currentTime / duration) * 100}% - 8px)` }}
+                              style={{ left: `calc(${duration ? (currentTime / duration) * 100 : 0}% - 8px)` }}
                             />
                           </div>
 
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-6">
-                              <button onClick={togglePlay} className="text-white hover:text-brand-500 transition-all">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 sm:gap-6">
+                              <button aria-label={isPlaying ? 'Pause lesson' : 'Play lesson'} onClick={togglePlay} className="flex h-10 w-10 sm:h-auto sm:w-auto items-center justify-center rounded-full bg-white/10 text-white hover:text-brand-500 transition-all">
                                 {isPlaying ? <Pause className="h-6 w-6 fill-current" /> : <Play className="h-6 w-6 fill-current" />}
                               </button>
-                              
-                              <div className="flex items-center gap-3">
-                                <button onClick={handlePrevLesson} className="text-white/50 hover:text-white transition-all p-1">
-                                  <ChevronLeft className="h-5 w-5" />
+                              <div className="flex items-center gap-1 sm:gap-3">
+                                <button aria-label="Rewind 10 seconds" onClick={() => skip(-10)} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/90 hover:text-white transition-all">
+                                  <RotateCcw className="h-4 w-4" />
                                 </button>
-                                <button onClick={handleNextLesson} className="text-white/50 hover:text-white transition-all p-1">
+                                <button aria-label="Forward 10 seconds" onClick={() => skip(10)} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/90 hover:text-white transition-all">
                                   <ChevronRight className="h-5 w-5" />
                                 </button>
                               </div>
-
-                              <div className="flex items-center gap-4 ml-2">
-                                <button onClick={() => skip(-10)} className="hidden xs:block text-white/70 hover:text-white transition-all">
-                                  <RotateCcw className="h-4 w-4" />
-                                </button>
+                              <div className="hidden sm:flex items-center gap-3">
+                                <button aria-label="Previous lesson" onClick={handlePrevLesson} className="text-white/50 hover:text-white transition-all p-1"><ChevronLeft className="h-5 w-5" /></button>
+                                <button aria-label="Next lesson" onClick={handleNextLesson} className="text-white/50 hover:text-white transition-all p-1"><ChevronRight className="h-5 w-5" /></button>
+                              </div>
+                              <div className="hidden xs:flex items-center gap-2 sm:gap-4 ml-1">
                                 <span className="text-[9px] md:text-[10px] font-black text-white/90 font-mono tracking-widest whitespace-nowrap">
                                   {Math.floor(currentTime / 60)}:{Math.floor(currentTime % 60).toString().padStart(2, '0')} <span className="text-white/20">/</span> {Math.floor(duration / 60)}:{Math.floor(duration % 60).toString().padStart(2, '0')}
                                 </span>
                               </div>
                             </div>
 
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-2 sm:gap-4">
                               <div className="flex items-center gap-2 group/volume relative">
                                 <button onClick={() => setIsMuted(!isMuted)} className="text-white/70 hover:text-white transition-all">
                                   {isMuted || volume === 0 ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
@@ -1010,13 +1009,15 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                                   step={0.1}
                                   value={volume}
                                   onChange={(e) => setVolume(Number(e.target.value))}
-                                  className="w-0 overflow-hidden group-hover/volume:w-20 transition-all accent-brand-500 h-1"
+                                  aria-label="Volume"
+                                  className="w-12 sm:w-0 overflow-hidden sm:group-hover/volume:w-20 transition-all accent-brand-500 h-1"
                                 />
                               </div>
                               <select 
                                 value={playbackSpeed}
                                 onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
-                                className="bg-transparent text-[9px] font-black text-white/70 hover:text-white outline-none cursor-pointer uppercase tracking-tighter"
+                                aria-label="Playback speed"
+                                className="hidden xs:block bg-transparent text-[9px] font-black text-white/70 hover:text-white outline-none cursor-pointer uppercase tracking-tighter"
                               >
                                 {[0.5, 0.75, 1, 1.25, 1.5, 2].map(speed => (
                                   <option key={speed} value={speed} className="bg-[#050505] text-white">{speed}x Speed</option>

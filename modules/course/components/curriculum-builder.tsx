@@ -87,6 +87,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
       lessons: []
     };
     setLocalModules([...localModules, newModule]);
+    setExpandedModules(prev => ({ ...prev, [localModules.length]: true }));
   };
 
   const removeModule = (index: number) => {
@@ -186,36 +187,43 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
     });
   };
 
+  const lessonCount = localModules.reduce((total, module) => total + (module.lessons?.length || 0), 0);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl h-[90vh] bg-background border-border/50 rounded-[3rem] p-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
-        <DialogHeader className="p-10 pb-6 border-b border-border/50 relative bg-background/40 backdrop-blur-3xl z-20">
-          <div className="flex justify-between items-center">
+      <DialogContent className="w-[calc(100%-1rem)] sm:w-full max-w-5xl h-[92dvh] sm:h-[90vh] bg-background border-border/50 rounded-[1.5rem] sm:rounded-[3rem] p-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
+        <DialogHeader className="p-5 sm:p-8 lg:p-10 pb-5 sm:pb-6 border-b border-border/50 relative bg-background/40 backdrop-blur-3xl z-20">
+          <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-brand-500/80 animate-pulse">
                 <Layers className="h-3 w-3" />
                 <span className="text-[9px] font-black uppercase tracking-[0.5em] mb-0.5">Academic Matrix Synchronizer</span>
               </div>
-              <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter leading-none">
+              <DialogTitle className="text-3xl sm:text-4xl font-black uppercase italic tracking-tighter leading-none">
                 Curriculum <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent">Matrix</span>
               </DialogTitle>
               <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40 mt-1">
                 Structural Hub: {course?.title}
               </DialogDescription>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
                {isFetchingCurriculum && <Loader2 className="h-4 w-4 animate-spin text-brand-500" />}
                <Button 
                   onClick={addModule}
-                  className="h-11 px-6 rounded-xl bg-brand-500/5 hover:bg-brand-500/10 border border-brand-500/20 text-[10px] font-black uppercase tracking-widest transition-all gap-3 text-brand-500 shadow-lg shadow-brand-500/5"
+                  className="w-full sm:w-auto h-11 px-5 sm:px-6 rounded-xl bg-brand-500/5 hover:bg-brand-500/10 border border-brand-500/20 text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all gap-3 text-brand-500 shadow-lg shadow-brand-500/5"
                 >
                   <Plus className="h-4 w-4" /> Integrate Module
                 </Button>
             </div>
           </div>
+          <div className="mt-5 flex flex-wrap gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+            <span className="rounded-full border border-border bg-muted/40 px-3 py-1.5">{localModules.length} modules</span>
+            <span className="rounded-full border border-border bg-muted/40 px-3 py-1.5">{lessonCount} lessons</span>
+            <span className="rounded-full border border-brand-500/20 bg-brand-500/5 px-3 py-1.5 text-brand-500">Changes save only when you press Save</span>
+          </div>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto p-10 space-y-6 custom-scrollbar-emerald relative z-10">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-10 space-y-4 sm:space-y-6 custom-scrollbar-emerald relative z-10">
           <AnimatePresence mode="popLayout">
             {isFetchingCurriculum ? (
                <div className="space-y-6">
@@ -250,22 +258,23 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     className={cn(
-                      "rounded-[2.5rem] border transition-all overflow-hidden",
+                      "rounded-[1.5rem] sm:rounded-[2.5rem] border transition-all overflow-hidden",
                       isExpanded ? "bg-white/[0.04] border-brand-500/30 shadow-2xl shadow-brand-500/5" : "bg-muted/30 border-border"
                     )}
                   >
                     {/* Module Header */}
-                    <div className="p-6 flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-4 flex-1">
-                        <GripVertical className="h-4 w-4 text-muted-foreground/30 cursor-grab active:cursor-grabbing" />
+                    <div className="p-4 sm:p-6 flex items-center justify-between gap-3 sm:gap-4">
+                      <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                        <div className="hidden sm:flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-500/10 text-[9px] font-black text-brand-500">{mIndex + 1}</div>
+                        <GripVertical className="hidden sm:block h-4 w-4 text-muted-foreground/30 cursor-grab active:cursor-grabbing" />
                         <Input 
                           value={module.title}
                           onChange={(e) => updateModuleTitle(mIndex, e.target.value)}
-                          className="bg-transparent border-none text-lg font-black uppercase italic p-0 h-auto focus-visible:ring-0 placeholder:text-muted-foreground/20 w-full"
+                          className="min-w-0 bg-transparent border-none text-sm sm:text-lg font-black uppercase italic p-0 h-auto focus-visible:ring-0 placeholder:text-muted-foreground/20 w-full"
                         />
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold text-muted-foreground uppercase mr-4">
+                        <span className="hidden sm:inline text-[10px] font-bold text-muted-foreground uppercase mr-2">
                           {(module.lessons || []).length} LESSONS
                         </span>
                         <Button 
@@ -293,7 +302,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        className="px-6 pb-6 space-y-4"
+                        className="px-4 sm:px-6 pb-4 sm:pb-6 space-y-3 sm:space-y-4"
                       >
                         <div className="space-y-3">
                           {(module.lessons || []).map((lesson: any, lIndex: number) => {
@@ -307,7 +316,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                 key={lesson._id || `lesson-${mIndex}-${lIndex}`}
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
-                                className="p-5 rounded-2xl bg-background border border-border flex flex-col gap-4 group hover:border-brand-500/20 transition-all shadow-lg hover:shadow-brand-500/5"
+                                className="p-4 sm:p-5 rounded-2xl bg-background border border-border flex flex-col gap-3 sm:gap-4 group hover:border-brand-500/20 transition-all shadow-lg hover:shadow-brand-500/5"
                               >
                                 <div className="flex items-center justify-between gap-4">
                                   <div className="flex items-center gap-4 flex-1">
@@ -324,7 +333,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                       variant="ghost" 
                                       size="icon" 
                                       onClick={() => removeLesson(mIndex, lIndex)}
-                                      className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-all text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
+                                      className="h-8 w-8 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
                                     >
                                       <Trash2 className="h-3 w-3" />
                                     </Button>
@@ -332,7 +341,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
 
                                   <div className="space-y-4">
                                      <Textarea 
-                                        placeholder="LESSON BRIEFING / OVERVIEW PROTOCOL..."
+                                        placeholder="What will students learn in this lesson? (optional)"
                                         value={lesson.description || ''}
                                         onChange={(e) => updateLesson(mIndex, lIndex, { description: e.target.value })}
                                         className="bg-muted border-border text-[9px] font-bold uppercase tracking-widest min-h-[80px] rounded-xl focus-visible:ring-brand-500/30 placeholder:text-white/10"
@@ -343,7 +352,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                   <div className="relative group/input">
                                     <Video className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-brand-500/50" />
                                     <input 
-                                      placeholder="PASTE ASSET URL OR CLICK UPLOAD..."
+                                      placeholder="Paste video link or use Upload"
                                       value={primaryContent.url || ''}
                                       onChange={(e) => updateLessonContent(mIndex, lIndex, { url: e.target.value })}
                                       className="w-full bg-white/[0.08] border border-white/15 rounded-xl h-11 pl-10 pr-12 text-[10px] font-black tracking-widest outline-none focus:border-brand-500/50 transition-all text-foreground placeholder:text-white/20"
@@ -371,7 +380,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                   <div className="relative">
                                     <input 
                                       type="number"
-                                      placeholder="DURATION (SEC)..."
+                                      placeholder="Duration (seconds)"
                                       value={primaryContent.duration || ''}
                                       onChange={(e) => updateLessonContent(mIndex, lIndex, { duration: Number(e.target.value) })}
                                       className="w-full bg-white/[0.08] border border-white/15 rounded-xl h-11 px-6 text-[10px] font-black tracking-widest focus:border-brand-500/50 transition-all outline-none text-foreground placeholder:text-white/20"
@@ -384,14 +393,14 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                     <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Hide From Specific Batches (Optional)</p>
                                     <div className="flex flex-wrap gap-2">
                                       {batches.map((batch: any) => {
-                                        const isSelected = (lesson.allowedBatches || []).some(id => String(id) === String(batch._id));
+                                        const isSelected = (lesson.allowedBatches || []).some((id: any) => String(id) === String(batch._id));
                                         return (
                                           <button
                                             key={batch._id}
                                             onClick={() => {
                                               const current = lesson.allowedBatches || [];
                                               const next = isSelected 
-                                                ? current.filter(id => String(id) !== String(batch._id))
+                                                ? current.filter((id: any) => String(id) !== String(batch._id))
                                                 : [...current, batch._id];
                                               updateLesson(mIndex, lIndex, { allowedBatches: next });
                                             }}
@@ -418,7 +427,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                         <Button 
                           onClick={() => addLesson(mIndex)}
                           variant="ghost"
-                          className="w-full h-12 rounded-2xl border-2 border-dashed border-border hover:border-brand-500/30 hover:bg-brand-500/5 text-[9px] font-black uppercase tracking-[0.3em] gap-3"
+                          className="w-full h-12 rounded-2xl border-2 border-dashed border-border hover:border-brand-500/30 hover:bg-brand-500/5 text-[9px] font-black uppercase tracking-[0.18em] sm:tracking-[0.3em] gap-3"
                         >
                           <Plus className="h-3 w-3 text-brand-500" /> Integrate Lesson Protocol
                         </Button>
@@ -431,18 +440,18 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
           </AnimatePresence>
         </div>
 
-        <DialogFooter className="p-10 border-t border-border bg-background/50 backdrop-blur-xl relative z-20">
+        <DialogFooter className="p-4 sm:p-6 lg:p-10 border-t border-border bg-background/50 backdrop-blur-xl relative z-20 flex-col-reverse sm:flex-row gap-2 sm:gap-0">
           <Button 
             onClick={() => onOpenChange(false)}
             variant="ghost"
-            className="h-14 px-8 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-muted/50"
+            className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-muted/50"
           >
             Abort Synch
           </Button>
           <Button 
             onClick={handleSave}
             disabled={updateCurriculum.isPending || isFetchingCurriculum}
-            className="h-14 px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] font-black uppercase tracking-[0.3em] shadow-2xl shadow-brand-500/20 gap-4"
+            className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[9px] sm:text-[10px] font-black uppercase tracking-[0.18em] sm:tracking-[0.3em] shadow-2xl shadow-brand-500/20 gap-3 sm:gap-4"
           >
             {updateCurriculum.isPending ? (
               <Loader2 className="h-5 w-5 animate-spin" />
