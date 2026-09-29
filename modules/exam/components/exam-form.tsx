@@ -541,12 +541,27 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               const totalMarks = data.questions.reduce((acc, q) => acc + q.marks, 0);
 
               // Convert local datetime strings to full UTC ISO strings before sending to backend
-              const payload = {
+              const payload: any = {
                 ...data,
                 totalMarks,
                 startTime: data.startTime ? new Date(data.startTime).toISOString() : data.startTime,
                 endTime: data.endTime ? new Date(data.endTime).toISOString() : data.endTime,
               };
+
+              // Clean up empty relation IDs so class-validator @IsMongoId doesn't fail
+              if (!payload.course) delete payload.course;
+              if (!payload.batch) delete payload.batch;
+              if (payload.batches && payload.batches.length === 0) delete payload.batches;
+
+              // Map frontend properties to backend DTO
+              if (payload.sendSmsToPublicParticipants !== undefined) {
+                payload.isPublicStudentSmsEnabled = payload.sendSmsToPublicParticipants;
+                delete payload.sendSmsToPublicParticipants;
+              }
+              if (payload.sendSmsToPublicGuardians !== undefined) {
+                payload.isPublicGuardianSmsEnabled = payload.sendSmsToPublicGuardians;
+                delete payload.sendSmsToPublicGuardians;
+              }
 
               setIsSubmitting(true);
               onSubmit(payload as any);
