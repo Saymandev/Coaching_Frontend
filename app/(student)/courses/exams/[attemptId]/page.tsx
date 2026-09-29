@@ -315,12 +315,24 @@ export default function ExamCockpitPage() {
         }
         router.push(`/courses/exams/result/${data._id}`);
       },
-      onError: () => {
+      onError: (error: any) => {
         persistDraft();
-        setSyncStatus(timeLeft === 0 ? 'expired' : 'offline');
+        if (error?.response?.data?.message === 'Exam time has expired' || error?.response?.data?.message === 'This attempt has already been submitted') {
+           if (document.fullscreenElement) {
+             document.exitFullscreen?.().catch(() => {});
+           }
+           router.push(`/courses/exams/result/${attemptId}`);
+        } else {
+           setSyncStatus(timeLeft === 0 ? 'expired' : 'offline');
+        }
       }
     });
-  }, [answers, attempt, attemptId, persistDraft, router, submitExam, timeLeft]);
+  }, [answers, attempt, attemptId, persistDraft, router, submitExam.mutate, timeLeft]);
+
+  const handleFinalSubmissionRef = useRef(handleFinalSubmission);
+  useEffect(() => {
+    handleFinalSubmissionRef.current = handleFinalSubmission;
+  }, [handleFinalSubmission]);
 
   // 6. Tactical timer controller
   useEffect(() => {
@@ -350,7 +362,7 @@ export default function ExamCockpitPage() {
 
       if (remainingSeconds === 0) {
         if (navigator.onLine) {
-          handleFinalSubmission();
+          handleFinalSubmissionRef.current();
         } else {
           persistDraft();
           setSyncStatus('expired');
@@ -374,7 +386,7 @@ export default function ExamCockpitPage() {
         window.clearInterval(timerId);
       }
     };
-  }, [attempt, handleFinalSubmission, persistDraft]);
+  }, [attempt, persistDraft]);
 
   if (isLoading) return (
      <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
