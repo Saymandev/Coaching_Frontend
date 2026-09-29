@@ -58,6 +58,7 @@ export default function ExamCockpitPage() {
   const [isOnline, setIsOnline] = useState(true);
   const [hasSavedDraft, setHasSavedDraft] = useState(false);
   const hasHydratedAttempt = useRef(false);
+  const attemptExpiresAtRef = useRef<number | null>(null);
   const [mobileOmrTab, setMobileOmrTab] = useState<'omr' | 'pdf'>('omr');
   const [showSubmitReview, setShowSubmitReview] = useState(false);
 
@@ -84,14 +85,25 @@ export default function ExamCockpitPage() {
     setIsOnline(navigator.onLine);
     setSyncStatus(navigator.onLine ? 'saved' : 'offline');
 
-    const startedAt = new Date(attempt.startTime).getTime();
-    const durationMs = (attempt.exam?.durationMinutes || 0) * 60000;
-    const elapsedMs = Date.now() - startedAt;
-    setTimeLeft(Math.max(0, Math.floor((durationMs - elapsedMs) / 1000)));
+    // SERVER-AUTHORITATIVE TIMER
+    const expiresAtMs = attempt.expiresAt
+      ? new Date(attempt.expiresAt).getTime()
+      : new Date(attempt.startTime).getTime() +
+        (attempt.exam?.durationMinutes || 0) * 60000;
+
+    attemptExpiresAtRef.current = expiresAtMs;
+
+    setTimeLeft(
+      Math.max(
+        0,
+        Math.floor((expiresAtMs - Date.now()) / 1000),
+      ),
+    );
   }, [attempt, attemptId, router]);
 
   useEffect(() => {
     hasHydratedAttempt.current = false;
+    attemptExpiresAtRef.current = null;
   }, [attemptId]);
 
   // 3. Proctoring & Security HUD
@@ -312,22 +324,57 @@ export default function ExamCockpitPage() {
 
   // 6. Tactical timer controller
   useEffect(() => {
-    if (!attempt || attempt.isCompleted || timeLeft === null) return;
-    if (timeLeft === 0) {
-      if (navigator.onLine) {
-        handleFinalSubmission();
-      } else {
-        persistDraft();
-        setSyncStatus('expired');
-      }
+    if (
+      !attempt ||
+      attempt.isCompleted ||
+      attemptExpiresAtRef.current === null
+    ) {
       return;
     }
 
-    const timer = window.setInterval(() => {
-      setTimeLeft((previous) => previous !== null ? Math.max(0, previous - 1) : 0);
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [attempt, handleFinalSubmission, persistDraft, timeLeft]);
+    let timerId: number | null = null;
+
+    const updateTimer = () => {
+      const expiresAt = attemptExpiresAtRef.current;
+
+      if (expiresAt === null) {
+        return;
+      }
+
+      const remainingSeconds = Math.max(
+        0,
+        Math.floor((expiresAt - Date.now()) / 1000),
+      );
+
+      setTimeLeft(remainingSeconds);
+
+      if (remainingSeconds === 0) {
+        if (navigator.onLine) {
+          handleFinalSubmission();
+        } else {
+          persistDraft();
+          setSyncStatus('expired');
+          setIsOnline(false);
+        }
+        
+        // Stop checking once time is up
+        if (timerId !== null) {
+          window.clearInterval(timerId);
+        }
+      }
+    };
+
+    // Run immediately
+    updateTimer();
+
+    timerId = window.setInterval(updateTimer, 1000);
+
+    return () => {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+      }
+    };
+  }, [attempt, handleFinalSubmission, persistDraft]);
 
   if (isLoading) return (
      <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
