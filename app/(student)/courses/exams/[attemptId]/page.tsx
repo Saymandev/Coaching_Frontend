@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useExams } from '@/hooks/api/use-exams';
 import { 
@@ -8,16 +8,15 @@ import {
   Timer, 
   ChevronLeft, 
   ChevronRight, 
-  CheckCircle2, 
   Binary, 
   Zap, 
   Target,
-  Menu,
   Terminal,
   Flag,
-  RotateCcw,
   Network,
-  Activity
+  Activity,
+  WifiOff,
+  CloudCheck
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -25,46 +24,75 @@ import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MathRenderer } from '@/components/ui/math-renderer';
 
+type LocalExamDraft = {
+  answers: Record<string, string>;
+  flaggedQuestions: string[];
+  savedAt: number;
+};
+
+const getDraftStorageKey = (attemptId: string) => `exam-attempt-draft:${attemptId}`;
+
+const readLocalDraft = (attemptId: string): LocalExamDraft | null => {
+  try {
+    const rawDraft = window.localStorage.getItem(getDraftStorageKey(attemptId));
+    if (!rawDraft) return null;
+    const draft = JSON.parse(rawDraft) as LocalExamDraft;
+    return draft && typeof draft === 'object' ? draft : null;
+  } catch {
+    return null;
+  }
+};
+
 export default function ExamCockpitPage() {
   const { attemptId } = useParams();
   const router = useRouter();
-  const { startExam, submitExam, autosave, reportViolation, useAttemptQuery } = useExams();
+  const { submitExam, autosave, reportViolation, useAttemptQuery } = useExams();
   
   // 1. Core State
-  const { data: attempt, isLoading, error } = useAttemptQuery(attemptId as string);
+  const { data: attempt, isLoading } = useAttemptQuery(attemptId as string);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [flaggedQuestions, setFlaggedQuestions] = useState<string[]>([]);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
-  const [isSyncing, setIsSyncing] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<'saved' | 'saving' | 'offline' | 'expired'>('saved');
+  const [isOnline, setIsOnline] = useState(true);
+  const [hasSavedDraft, setHasSavedDraft] = useState(false);
+  const hasHydratedAttempt = useRef(false);
   const [mobileOmrTab, setMobileOmrTab] = useState<'omr' | 'pdf'>('omr');
   const [showSubmitReview, setShowSubmitReview] = useState(false);
 
   // 2. Synchronization & Hydration
   useEffect(() => {
-    if (attempt) {
-      // Redirect if already completed to avoid collision
-      if (attempt.isCompleted) {
-         router.push(`/courses/exams/result/${attemptId}`);
-         return;
-      }
+    if (!attempt || hasHydratedAttempt.current) return;
+    hasHydratedAttempt.current = true;
 
-      // Hydrate answers from backend on first load / refresh
-      if (attempt.answers) {
-         const initialAnswers: Record<string, string> = {};
-         Object.entries(attempt.answers).forEach(([k, v]) => initialAnswers[k] = v as string);
-         setAnswers(prev => ({ ...prev, ...initialAnswers }));
-      }
-      setFlaggedQuestions(attempt.flaggedQuestions || []);
-      
-      // Calculate remaining time
-      const start = new Date(attempt.startTime).getTime();
-      const durationMs = (attempt.exam?.durationMinutes || 0) * 60000;
-      const elapsed = Date.now() - start;
-      const remaining = Math.max(0, Math.floor((durationMs - elapsed) / 1000));
-      setTimeLeft(remaining);
+    if (attempt.isCompleted) {
+      router.push(`/courses/exams/result/${attemptId}`);
+      return;
     }
-  }, [attempt]);
+
+    const serverAnswers = Object.entries(attempt.answers || {}).reduce<Record<string, string>>((next, [key, value]) => {
+      next[key] = String(value);
+      return next;
+    }, {});
+    const localDraft = readLocalDraft(attemptId as string);
+    setHasSavedDraft(Boolean(localDraft));
+
+    // A local draft is newer than the last confirmed server response during a reconnect.
+    setAnswers({ ...serverAnswers, ...(localDraft?.answers || {}) });
+    setFlaggedQuestions(localDraft?.flaggedQuestions || attempt.flaggedQuestions || []);
+    setIsOnline(navigator.onLine);
+    setSyncStatus(navigator.onLine ? 'saved' : 'offline');
+
+    const startedAt = new Date(attempt.startTime).getTime();
+    const durationMs = (attempt.exam?.durationMinutes || 0) * 60000;
+    const elapsedMs = Date.now() - startedAt;
+    setTimeLeft(Math.max(0, Math.floor((durationMs - elapsedMs) / 1000)));
+  }, [attempt, attemptId, router]);
+
+  useEffect(() => {
+    hasHydratedAttempt.current = false;
+  }, [attemptId]);
 
   // 3. Proctoring & Security HUD
   const [showViolationWarning, setShowViolationWarning] = useState(false);
@@ -104,7 +132,7 @@ export default function ExamCockpitPage() {
         }
       }
     });
-  }, [attempt, attemptId, reportViolation, isFullscreenReady, router, answers]);
+  }, [attempt, attemptId, reportViolation, isFullscreenReady, router, answers, submitExam.isPending]);
 
 
   useEffect(() => {
@@ -171,56 +199,75 @@ export default function ExamCockpitPage() {
     };
   }, [attemptId, attempt, triggerViolation, isFullscreenReady]);
 
-  // 4. Tactical Timer Controller
-  useEffect(() => {
-    // Only trigger if attempt is loaded and not completed and time is initialized
-    if (attempt && !attempt.isCompleted && timeLeft !== null) {
-      if (timeLeft === 0) {
-        // AUTO-SUBMIT: When time hits zero, trigger the final uplink
-        handleFinalSubmission();
-        return;
-      }
 
-      const timer = setInterval(() => {
-        setTimeLeft(prev => prev !== null ? Math.max(0, prev - 1) : 0);
-      }, 1000);
-
-      return () => clearInterval(timer);
+  // 4. Local-first autosave and reconnect synchronization
+  const persistDraft = useCallback((nextAnswers = answers, nextFlags = flaggedQuestions) => {
+    try {
+      window.localStorage.setItem(getDraftStorageKey(attemptId as string), JSON.stringify({
+        answers: nextAnswers,
+        flaggedQuestions: nextFlags,
+        savedAt: Date.now(),
+      } satisfies LocalExamDraft));
+    } catch {
+      // Saving remotely still protects the attempt when browser storage is unavailable.
     }
-  }, [timeLeft, attempt]);
+  }, [answers, attemptId, flaggedQuestions]);
 
-  // 5. Telemetry Pulse (Auto-save)
+  const syncAttempt = useCallback(() => {
+    if (!attempt || attempt.isCompleted) return;
+    persistDraft();
+    if (!navigator.onLine) {
+      setIsOnline(false);
+      setSyncStatus('offline');
+      return;
+    }
+
+    setIsOnline(true);
+    setSyncStatus('saving');
+    autosave.mutate(
+      { attemptId: attemptId as string, payload: { answers, flaggedQuestions } },
+      {
+        onSuccess: () => {
+          window.localStorage.removeItem(getDraftStorageKey(attemptId as string));
+          setSyncStatus('saved');
+        },
+        onError: () => setSyncStatus('offline'),
+      },
+    );
+  }, [answers, attempt, attemptId, autosave, flaggedQuestions, persistDraft]);
+
   useEffect(() => {
     if (!attempt || attempt.isCompleted) return;
-
-    const saveTimer = setTimeout(() => {
-      setIsSyncing(true);
-      autosave.mutate(
-        { attemptId: attemptId as string, payload: { answers, flaggedQuestions } },
-        { onSettled: () => setTimeout(() => setIsSyncing(false), 700) },
-      );
-    }, 1200);
-
-    return () => clearTimeout(saveTimer);
-  }, [attemptId, attempt?.isCompleted, answers, flaggedQuestions, autosave.mutate]);
+    persistDraft();
+    const saveTimer = window.setTimeout(syncAttempt, 1200);
+    return () => window.clearTimeout(saveTimer);
+  }, [answers, attempt, flaggedQuestions, persistDraft, syncAttempt]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (attempt && !attempt.isCompleted) {
-         setIsSyncing(true);
-         autosave.mutate({ 
-            attemptId: attemptId as string, 
-            payload: { answers, flaggedQuestions } 
-         }, {
-            onSettled: () => setTimeout(() => setIsSyncing(false), 1000)
-         });
-      }
-    }, 60000); // Pulse every 60s
+    const goOffline = () => {
+      setIsOnline(false);
+      setSyncStatus('offline');
+      persistDraft();
+    };
+    const goOnline = () => {
+      setIsOnline(true);
+      syncAttempt();
+    };
+    const saveBeforeExit = () => persistDraft();
 
-    return () => clearInterval(interval);
-  }, [attemptId, attempt, answers, flaggedQuestions, autosave]);
+    window.addEventListener('offline', goOffline);
+    window.addEventListener('online', goOnline);
+    window.addEventListener('pagehide', saveBeforeExit);
+    const interval = window.setInterval(syncAttempt, 45000);
+    return () => {
+      window.removeEventListener('offline', goOffline);
+      window.removeEventListener('online', goOnline);
+      window.removeEventListener('pagehide', saveBeforeExit);
+      window.clearInterval(interval);
+    };
+  }, [persistDraft, syncAttempt]);
 
-  // 6. Action Handlers
+  // 5. Action Handlers
   const handleSelectAnswer = (questionId: string, value: string) => {
     setAnswers(prev => ({ ...prev, [questionId]: value }));
   };
@@ -231,8 +278,14 @@ export default function ExamCockpitPage() {
     );
   };
 
-  const handleFinalSubmission = () => {
+  const handleFinalSubmission = useCallback(() => {
     if (!attempt) return;
+    if (!navigator.onLine) {
+      persistDraft();
+      setIsOnline(false);
+      setSyncStatus(timeLeft === 0 ? 'expired' : 'offline');
+      return;
+    }
     const submissionAnswers = Object.entries(answers).map(([id, val]) => {
       return { questionId: id, selectedValue: val };
     });
@@ -243,14 +296,38 @@ export default function ExamCockpitPage() {
       answers: submissionAnswers
     }, {
       onSuccess: (data) => {
+        window.localStorage.removeItem(getDraftStorageKey(attemptId as string));
         // Exit fullscreen before navigating away
         if (document.fullscreenElement) {
           document.exitFullscreen?.().catch(() => {});
         }
         router.push(`/courses/exams/result/${data._id}`);
+      },
+      onError: () => {
+        persistDraft();
+        setSyncStatus(timeLeft === 0 ? 'expired' : 'offline');
       }
     });
-  };
+  }, [answers, attempt, attemptId, persistDraft, router, submitExam, timeLeft]);
+
+  // 6. Tactical timer controller
+  useEffect(() => {
+    if (!attempt || attempt.isCompleted || timeLeft === null) return;
+    if (timeLeft === 0) {
+      if (navigator.onLine) {
+        handleFinalSubmission();
+      } else {
+        persistDraft();
+        setSyncStatus('expired');
+      }
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setTimeLeft((previous) => previous !== null ? Math.max(0, previous - 1) : 0);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [attempt, handleFinalSubmission, persistDraft, timeLeft]);
 
   if (isLoading) return (
      <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
@@ -303,7 +380,7 @@ export default function ExamCockpitPage() {
               <span className="w-2 h-2 rounded-full bg-amber-500"></span> 3-Strike Policy Active
             </div>
             <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-brand-400">
-              <span className="w-2 h-2 rounded-full bg-brand-500"></span> Auto-Save Every 60s
+              <span className="w-2 h-2 rounded-full bg-brand-500"></span> Saved answers will resume after a refresh
             </div>
           </div>
           <button
@@ -315,7 +392,7 @@ export default function ExamCockpitPage() {
             }}
             className="w-full py-4 px-8 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-2xl shadow-red-500/20 hover:shadow-red-500/40"
           >
-            ⚡ Start Exam
+            ⚡ {hasSavedDraft ? 'Resume Saved Exam' : 'Start Exam'}
           </button>
           <p className="text-[8px] font-bold text-white/20 uppercase tracking-widest">
             Time: {attempt.exam.durationMinutes} Minutes • Questions: {attempt.exam.questions.length}
@@ -423,6 +500,17 @@ export default function ExamCockpitPage() {
         )}
       </AnimatePresence>
 
+      {(!isOnline || syncStatus === 'expired') && (
+        <div className={cn(
+          "px-4 py-2 text-center text-xs font-semibold",
+          syncStatus === 'expired' ? 'bg-red-500/15 text-red-400' : 'bg-amber-500/15 text-amber-400'
+        )}>
+          {syncStatus === 'expired'
+            ? 'Time has expired. Your answers are saved on this device; reconnect to submit them for review.'
+            : 'You are offline. Keep this page open—your answers are saved on this device and will sync when the connection returns.'}
+        </div>
+      )}
+
       {/* 1. Tactical HUD (Top Bar) */}
       <header className="h-16 md:h-20 border-b border-border/50 bg-background/40 backdrop-blur-xl px-3 md:px-8 flex items-center justify-between sticky top-0 z-50">
           <div className="flex items-center gap-2 md:gap-6 min-w-0">
@@ -437,12 +525,15 @@ export default function ExamCockpitPage() {
                       {attempt.isPracticeAttempt && (
                         <Badge variant="outline" className="text-[6px] md:text-[7px] font-black tracking-widest border-blue-500/20 text-blue-500 bg-blue-500/10 uppercase h-3.5 md:h-4 px-1">PRACTICE MODE</Badge>
                       )}
-                      {isSyncing && (
-                         <div className="flex items-center gap-1 animate-pulse">
-                            <Network className="h-2 w-2 md:h-3 md:w-3 text-brand-500" />
-                <span className="hidden xs:inline text-[6px] md:text-[7px] font-black uppercase tracking-widest text-brand-500">Saving</span>
-                         </div>
-                      )}
+                      <div className={cn(
+                        "flex items-center gap-1 text-[6px] md:text-[7px] font-black uppercase tracking-widest",
+                        syncStatus === 'saved' ? 'text-emerald-500' : syncStatus === 'saving' ? 'text-brand-500 animate-pulse' : 'text-amber-500'
+                      )}>
+                        {syncStatus === 'saved' ? <CloudCheck className="h-2 w-2 md:h-3 md:w-3" /> : syncStatus === 'saving' ? <Network className="h-2 w-2 md:h-3 md:w-3" /> : <WifiOff className="h-2 w-2 md:h-3 md:w-3" />}
+                        <span className="hidden xs:inline">
+                          {syncStatus === 'saved' ? 'Saved' : syncStatus === 'saving' ? 'Saving' : syncStatus === 'expired' ? 'Time expired — reconnect' : 'Offline — saved on device'}
+                        </span>
+                      </div>
                    </div>
                 </div>
              </div>

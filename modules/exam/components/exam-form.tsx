@@ -376,6 +376,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       negativeMarkPerQuestion: 0.25,
       isPracticeMode: false,
       isPublic: false,
+      sendSmsToPublicParticipants: false,
+      sendSmsToPublicGuardians: false,
       shuffleQuestions: false,
       shuffleOptions: false,
       questionsToShow: 0,
@@ -412,6 +414,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
         negativeMarkPerQuestion: initialData.negativeMarkPerQuestion || 0,
         isPracticeMode: initialData.isPracticeMode || false,
         isPublic: initialData.isPublic || false,
+        sendSmsToPublicParticipants: initialData.sendSmsToPublicParticipants || false,
+        sendSmsToPublicGuardians: initialData.sendSmsToPublicGuardians || false,
         shuffleQuestions: initialData.shuffleQuestions ?? false,
         shuffleOptions: initialData.shuffleOptions ?? false,
         questionsToShow: initialData.questionsToShow ?? 0,
@@ -458,6 +462,16 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
       setIsSubmitting(false);
     }
   }, [isLoading]);
+
+  const isPublicExam = form.watch('isPublic');
+
+  useEffect(() => {
+    if (!isPublicExam) return;
+    // Public exams are intentionally detached from curriculum and cohort access rules.
+    form.setValue('course', '', { shouldValidate: true, shouldDirty: true });
+    form.setValue('batch', '', { shouldValidate: true, shouldDirty: true });
+    form.setValue('batches', [], { shouldValidate: true, shouldDirty: true });
+  }, [form, isPublicExam]);
 
   const draftQuestions = form.watch('questions') || [];
   const draftMarks = draftQuestions.reduce((total, question) => total + (Number(question.marks) || 0), 0);
@@ -569,12 +583,19 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     )}
                   />
 
-                  <CourseBatchSelector
-                    control={form.control}
-                    setValue={form.setValue}
-                    batchFieldName="batches"
-                    isMultiBatch={true}
-                  />
+                  {isPublicExam ? (
+                    <div className="rounded-xl border border-blue-500/20 bg-blue-500/5 p-4 text-xs leading-relaxed text-muted-foreground">
+                      <p className="font-black uppercase tracking-widest text-blue-500">Public access enabled</p>
+                      <p className="mt-1">Course and batch restrictions have been cleared. Every registered student can access this exam.</p>
+                    </div>
+                  ) : (
+                    <CourseBatchSelector
+                      control={form.control}
+                      setValue={form.setValue}
+                      batchFieldName="batches"
+                      isMultiBatch={true}
+                    />
+                  )}
                 </div>
 
                 <div className="space-y-4">
@@ -685,6 +706,37 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                       </FormItem>
                     )}
                   />
+
+                  {isPublicExam && (
+                    <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4">
+                      <FormField
+                        control={form.control}
+                        name="sendSmsToPublicParticipants"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/80">Notify public participants by SMS</FormLabel>
+                            <Select onValueChange={(value) => field.onChange(value === 'true')} value={field.value ? 'true' : 'false'}>
+                              <FormControl><SelectTrigger className="bg-background/40 border-blue-500/20"><SelectValue /></SelectTrigger></FormControl>
+                              <SelectContent className="bg-background border-border"><SelectItem value="false">Do not send participant SMS</SelectItem><SelectItem value="true">Send participant SMS updates</SelectItem></SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="sendSmsToPublicGuardians"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-blue-500/80">Notify guardians by SMS</FormLabel>
+                            <Select onValueChange={(value) => field.onChange(value === 'true')} value={field.value ? 'true' : 'false'}>
+                              <FormControl><SelectTrigger className="bg-background/40 border-blue-500/20"><SelectValue /></SelectTrigger></FormControl>
+                              <SelectContent className="bg-background border-border"><SelectItem value="false">Do not send guardian SMS</SelectItem><SelectItem value="true">Send guardian SMS updates</SelectItem></SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
 
