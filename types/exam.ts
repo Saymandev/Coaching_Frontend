@@ -17,9 +17,9 @@ export const questionSchema = z.object({
 
 export const examSchema = z.object({
   title: z.string().min(5, "Exam title must be at least 5 characters"),
-  course: z.string().min(1, "Course framework must be selected"),
+  course: z.string().optional().default(''),
   batch: z.string().optional(),
-  batches: z.array(z.string()).min(1, "At least one batch must be selected"),
+  batches: z.array(z.string()).optional().default([]),
   examVisibility: z.union([z.literal('offline_only'), z.literal('online_and_offline')]).default('online_and_offline'),
   questions: z.array(questionSchema).min(1, "At least one question is required"),
   durationMinutes: z.number().min(1, "Duration must be at least 1 minute"),
@@ -37,6 +37,8 @@ export const examSchema = z.object({
   negativeMarkPerQuestion: z.number(),
   isPracticeMode: z.boolean(),
   isPublic: z.boolean().optional().default(false),
+  sendSmsToPublicParticipants: z.boolean().optional().default(false),
+  sendSmsToPublicGuardians: z.boolean().optional().default(false),
   shuffleQuestions: z.boolean(),
   shuffleOptions: z.boolean(),
   questionsToShow: z.number(),
@@ -45,6 +47,13 @@ export const examSchema = z.object({
   paper: z.string().optional(),
   chapters: z.array(z.string()).optional(),
   globalBonusMarks: z.number().optional(),
+}).superRefine((exam, ctx) => {
+  if (!exam.isPublic && !exam.course) {
+    ctx.addIssue({ code: 'custom', path: ['course'], message: 'Course framework must be selected for a private exam' });
+  }
+  if (!exam.isPublic && (!exam.batches || exam.batches.length === 0)) {
+    ctx.addIssue({ code: 'custom', path: ['batches'], message: 'At least one batch must be selected for a private exam' });
+  }
 });
 
 export type ExamFormData = z.infer<typeof examSchema>;
@@ -78,6 +87,8 @@ export interface Exam {
   negativeMarkPerQuestion: number;
   isPracticeMode: boolean;
   isPublic?: boolean;
+  sendSmsToPublicParticipants?: boolean;
+  sendSmsToPublicGuardians?: boolean;
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   questionsToShow: number;
