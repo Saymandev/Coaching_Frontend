@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { BookOpen, Medal, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useCourses } from '@/hooks/api/use-courses';
 import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
@@ -19,13 +18,13 @@ type AcademicEntry = {
   examsTaken: number;
   percentage: number;
   rank: number;
+  isMe?: boolean;
 };
 
 export default function AcademicLeaderboardPage() {
   const { courses, isLoading: coursesLoading } = useCourses({ limit: 100 });
   const { enrollments, isLoading: enrollmentsLoading } = useLearnerNexus();
   const [courseId, setCourseId] = useState<string>('');
-  const [search, setSearch] = useState('');
   const enrolledCourseIds = new Set(enrollments.map((enrollment: any) => String(
     enrollment.course?._id || enrollment.batch?.course?._id || enrollment.batch?.course || '',
   )));
@@ -34,8 +33,8 @@ export default function AcademicLeaderboardPage() {
   const activeCourse = courses?.find((course) => course._id === activeCourseId);
 
   const { data, isLoading } = useQuery({
-    queryKey: ['academic-leaderboard', activeCourseId, search],
-    queryFn: () => ResultService.getAcademicLeaderboard(activeCourseId, search),
+    queryKey: ['academic-leaderboard', activeCourseId],
+    queryFn: () => ResultService.getAcademicLeaderboard(activeCourseId),
     enabled: Boolean(activeCourseId),
   });
   const entries: AcademicEntry[] = data?.data || [];
@@ -83,15 +82,6 @@ export default function AcademicLeaderboardPage() {
             ))}
           </div>
         )}
-        <div className="mt-5">
-          <Input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search by OMR roll or student name"
-            aria-label="Search academic leaderboard"
-            className="h-11 rounded-xl"
-          />
-        </div>
       </section>
 
       <section className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-lg">
@@ -111,12 +101,18 @@ export default function AcademicLeaderboardPage() {
         ) : (
           <div className="divide-y divide-border">
             {entries.map((entry) => (
-              <div key={entry.studentId} className="flex items-center gap-3 px-4 py-4 sm:gap-5 sm:px-7">
+              <div 
+                key={entry.studentId} 
+                className={`flex items-center gap-3 px-4 py-4 sm:gap-5 sm:px-7 ${entry.isMe ? 'bg-brand-50/50 dark:bg-brand-500/10' : ''}`}
+              >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-500/10 font-black text-brand-500">
                   #{entry.rank}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-bold">{entry.fullName || 'Student'}</p>
+                  <p className="truncate font-bold">
+                    {entry.fullName || 'Student'}
+                    {entry.isMe && <span className="ml-2 text-[10px] uppercase tracking-wider text-brand-500 font-black rounded-md bg-brand-500/10 px-2 py-0.5">You</span>}
+                  </p>
                   <p className="text-xs text-muted-foreground">
                     {entry.examsTaken} exams · {entry.totalObtained}/{entry.totalMarks}
                     {entry.omrRoll ? ` · Roll ${entry.omrRoll}` : ''}
