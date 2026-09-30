@@ -96,6 +96,18 @@ export const ResultService = {
     return data;
   },
 
+  getAdminAcademicLeaderboard: async (payload: {
+    batchIds?: string[];
+    examIds?: string[];
+    from?: string;
+    to?: string;
+    limit?: number;
+    search?: string;
+  }) => {
+    const { data } = await api.post('/result/admin-academic-leaderboard', payload);
+    return data;
+  },
+
   sendIndividualSms: async (id: string) => {
     const { data } = await api.post(`/result/${id}/send-sms`);
     return data;

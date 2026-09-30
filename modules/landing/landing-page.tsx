@@ -15,6 +15,7 @@ import { ContactSection } from './components/contact-section';
 import { FloatingCTA } from './components/floating-cta';
 import { LandingFooter } from './components/landing-footer';
 import { Loader2 } from 'lucide-react';
+import { PromotionModal } from '@/components/providers/promotion-modal';
 
 export function LandingPage({ initialData }: { initialData: any }) {
   const [data, setData] = useState<any>(initialData);
@@ -55,6 +56,7 @@ export function LandingPage({ initialData }: { initialData: any }) {
 
       {data.contact && <LandingFooter data={data.contact} />}
       {data.contact?.whatsapp && <FloatingCTA whatsapp={data.contact.whatsapp} />}
+      <PromotionModal />
     </div>
   );
 }

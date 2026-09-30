@@ -1,0 +1,410 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import {
+  Trophy,
+  ShieldCheck,
+  Download,
+  Search,
+  Medal,
+  RotateCcw,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useBatches } from '@/hooks/api/use-batches';
+import { useExams } from '@/hooks/api/use-exams';
+import { useDebounce } from '@/hooks/use-debounce';
+import { ResultService } from '@/services/result-service';
+import { cn } from '@/lib/utils';
+
+type AcademicEntry = {
+  studentId: string;
+  coachingId?: string;
+  fullName: string;
+  omrRoll?: string;
+  batchNames?: string[];
+  totalObtained: number;
+  totalMarks: number;
+  examsTaken: number;
+  percentage: number;
+  rank: number;
+};
+
+const LIMIT_OPTIONS = [25, 50, 100, 200, 500];
+
+function toDateInput(date: Date) {
+  return date.toISOString().slice(0, 10);
+}
+
+function toggleValue(list: string[], value: string) {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}
+
+export default function AdminAcademicLeaderboardPage() {
+  const [selectedBatchIds, setSelectedBatchIds] = useState<string[]>([]);
+  const [selectedExamIds, setSelectedExamIds] = useState<string[]>([]);
+  const [limit, setLimit] = useState(50);
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const [search, setSearch] = useState('');
+  const [batchQuery, setBatchQuery] = useState('');
+  const [examQuery, setExamQuery] = useState('');
+  const [isDownloading, setIsDownloading] = useState(false);
+  const debouncedSearch = useDebounce(search, 400);
+
+  const { batches, isLoading: batchesLoading } = useBatches();
+  const { exams, isLoading: examsLoading } = useExams({ limit: 500 });
+
+  const batchList = Array.isArray(batches) ? batches : (batches as any)?.data || [];
+  const examList = Array.isArray(exams) ? exams : [];
+
+  const filteredBatches = batchList.filter((batch: any) =>
+    String(batch.name || '').toLowerCase().includes(batchQuery.toLowerCase()),
+  );
+
+  const filteredExams = examList.filter((exam: any) => {
+    const matchesSearch = String(exam.title || '').toLowerCase().includes(examQuery.toLowerCase());
+    if (!matchesSearch) return false;
+    if (!selectedBatchIds.length) return true;
+    const examBatchIds = [
+      exam.batch?._id || exam.batch,
+      ...(exam.batches || []).map((batch: any) => batch?._id || batch),
+    ]
+      .filter(Boolean)
+      .map(String);
+    return selectedBatchIds.some((id) => examBatchIds.includes(id));
+  });
+
+  const payload = {
+    batchIds: selectedBatchIds,
+    examIds: selectedExamIds,
+    from: from || undefined,
+    to: to || undefined,
+    limit,
+    search: debouncedSearch || undefined,
+  };
+
+  const { data, isFetching } = useQuery({
+    queryKey: ['admin-academic-leaderboard', payload],
+    queryFn: () => ResultService.getAdminAcademicLeaderboard(payload),
+  });
+
+  const entries: AcademicEntry[] = data?.data || [];
+
+  const filterSummary = useMemo(() => {
+    const batchNames = batchList
+      .filter((batch: any) => selectedBatchIds.includes(String(batch._id)))
+      .map((batch: any) => batch.name);
+    const examTitles = examList
+      .filter((exam: any) => selectedExamIds.includes(String(exam._id)))
+      .map((exam: any) => exam.title);
+    return {
+      batches: batchNames.length ? batchNames.join(', ') : 'All batches',
+      exams: examTitles.length ? examTitles.join(', ') : 'All published exams',
+      dates: from || to ? `${from || 'start'} to ${to || 'today'}` : 'All dates',
+      limit: `Top ${limit}`,
+    };
+  }, [batchList, examList, selectedBatchIds, selectedExamIds, from, to, limit]);
+
+  const applyPreset = (preset: 'week' | 'month' | 'quarter') => {
+    const now = new Date();
+    if (preset === 'week') {
+      const start = new Date(now);
+      start.setDate(now.getDate() - 7);
+      setFrom(toDateInput(start));
+      setTo(toDateInput(now));
+      return;
+    }
+    if (preset === 'month') {
+      const start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const end = new Date(now.getFullYear(), now.getMonth(), 0);
+      setFrom(toDateInput(start));
+      setTo(toDateInput(end));
+      return;
+    }
+    const start = new Date(now.getFullYear(), now.getMonth() - 3, 1);
+    setFrom(toDateInput(start));
+    setTo(toDateInput(now));
+  };
+
+  const resetFilters = () => {
+    setSelectedBatchIds([]);
+    setSelectedExamIds([]);
+    setLimit(50);
+    setFrom('');
+    setTo('');
+    setSearch('');
+  };
+
+  const downloadPdf = async () => {
+    if (!entries.length) return;
+    setIsDownloading(true);
+    try {
+      const { jsPDF } = await import('jspdf');
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const margin = 14;
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      let y = 18;
+
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(16);
+      pdf.text('Academic Leaderboard', margin, y);
+      y += 8;
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(9);
+      const meta = [
+        `Batches: ${filterSummary.batches}`,
+        `Exams: ${filterSummary.exams}`,
+        `Date: ${filterSummary.dates}`,
+        `${filterSummary.limit}  |  Generated: ${new Date().toLocaleString()}`,
+      ];
+      meta.forEach((line) => {
+        const wrapped = pdf.splitTextToSize(line, pageWidth - margin * 2);
+        pdf.text(wrapped, margin, y);
+        y += wrapped.length * 4.2;
+      });
+      y += 4;
+
+      const headers = ['Rank', 'Name', 'ID / Roll', 'Batches', 'Exams', 'Score', '%'];
+      const widths = [14, 42, 28, 38, 16, 26, 16];
+      const drawHeader = () => {
+        pdf.setFillColor(16, 185, 129);
+        pdf.rect(margin, y - 5, pageWidth - margin * 2, 8, 'F');
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(8);
+        let x = margin + 1;
+        headers.forEach((header, index) => {
+          pdf.text(header, x, y);
+          x += widths[index];
+        });
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFont('helvetica', 'normal');
+        y += 6;
+      };
+
+      drawHeader();
+      entries.forEach((entry) => {
+        if (y > pageHeight - 16) {
+          pdf.addPage();
+          y = 18;
+          drawHeader();
+        }
+        const row = [
+          `#${entry.rank}`,
+          entry.fullName || 'Student',
+          [entry.coachingId, entry.omrRoll].filter(Boolean).join(' / ') || '-',
+          (entry.batchNames || []).join(', ') || '-',
+          String(entry.examsTaken),
+          `${entry.totalObtained}/${entry.totalMarks}`,
+          `${Number(entry.percentage).toFixed(2)}%`,
+        ];
+        let x = margin + 1;
+        let rowHeight = 5;
+        row.forEach((cell, index) => {
+          const wrapped = pdf.splitTextToSize(String(cell), widths[index] - 1);
+          rowHeight = Math.max(rowHeight, wrapped.length * 4);
+          pdf.text(wrapped, x, y);
+          x += widths[index];
+        });
+        y += rowHeight + 1.5;
+      });
+
+      pdf.save('academic-leaderboard.pdf');
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="flex flex-col gap-6 border-b border-border/50 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 text-brand-500">
+            <ShieldCheck className="h-4 w-4" />
+            <span className="text-[10px] font-black uppercase tracking-[0.3em]">Evaluations</span>
+          </div>
+          <h1 className="text-4xl font-black uppercase italic leading-none tracking-tighter md:text-6xl">
+            Academic <span className="text-brand-500">Rank</span>
+          </h1>
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            Rank students by published exam percentage. Filter by multiple batches, selected exams, date range, and result count.
+          </p>
+        </div>
+        <Button onClick={downloadPdf} disabled={!entries.length || isDownloading} className="h-11 gap-2">
+          <Download className="h-4 w-4" />
+          {isDownloading ? 'Preparing PDF...' : 'Download PDF'}
+        </Button>
+      </div>
+
+      <section className="grid gap-4 xl:grid-cols-[1.1fr_1.1fr_0.8fr]">
+        <div className="rounded-2xl border border-border bg-card p-4">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <Label>Batches</Label>
+            <button type="button" className="text-[10px] font-bold uppercase tracking-widest text-brand-500" onClick={() => setSelectedBatchIds([])}>
+              Clear
+            </button>
+          </div>
+          <Input value={batchQuery} onChange={(event) => setBatchQuery(event.target.value)} placeholder="Search batches" className="mb-3 h-10" />
+          <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
+            {batchesLoading ? (
+              <Skeleton className="h-24 w-full" />
+            ) : filteredBatches.length === 0 ? (
+              <p className="text-xs text-muted-foreground">No batches found.</p>
+            ) : (
+              filteredBatches.map((batch: any) => (
+                <label key={batch._id} className="flex cursor-pointer items-start gap-2 rounded-xl border border-border/60 px-3 py-2 text-sm">
+                  <Checkbox
+                    checked={selectedBatchIds.includes(String(batch._id))}
+                    onCheckedChange={() => setSelectedBatchIds((current) => toggleValue(current, String(batch._id)))}
+                  />
+                  <span className="leading-tight">
+                    {batch.name}
+                    {batch.course?.title ? (
+                      <span className="mt-0.5 block text-[11px] text-muted-foreground">{batch.course.title}</span>
+                    ) : null}
+                  </span>
+                </label>
+              ))
+            )}
+          </div>
+          <p className="mt-2 text-[11px] text-muted-foreground">{selectedBatchIds.length} selected</p>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-card p-4">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <Label>Exams</Label>
+            <button type="button" className="text-[10px] font-bold uppercase tracking-widest text-brand-500" onClick={() => setSelectedExamIds([])}>
+              Clear
+            </button>
+          </div>
+          <Input value={examQuery} onChange={(event) => setExamQuery(event.target.value)} placeholder="Search exams" className="mb-3 h-10" />
+          <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
+            {examsLoading ? (
+              <Skeleton className="h-24 w-full" />
+            ) : filteredExams.length === 0 ? (
+              <p className="text-xs text-muted-foreground">No exams found for this filter.</p>
+            ) : (
+              filteredExams.map((exam: any) => (
+                <label key={exam._id} className="flex cursor-pointer items-start gap-2 rounded-xl border border-border/60 px-3 py-2 text-sm">
+                  <Checkbox
+                    checked={selectedExamIds.includes(String(exam._id))}
+                    onCheckedChange={() => setSelectedExamIds((current) => toggleValue(current, String(exam._id)))}
+                  />
+                  <span className="leading-tight">
+                    {exam.title}
+                    <span className="mt-0.5 block text-[11px] text-muted-foreground">
+                      {exam.status} {exam.isResultPublished ? '· published' : ''}
+                    </span>
+                  </span>
+                </label>
+              ))
+            )}
+          </div>
+          <p className="mt-2 text-[11px] text-muted-foreground">{selectedExamIds.length} selected</p>
+        </div>
+
+        <div className="space-y-4 rounded-2xl border border-border bg-card p-4">
+          <div>
+            <Label>Date range</Label>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button type="button" variant="outline" size="sm" onClick={() => applyPreset('week')}>Last 7 days</Button>
+              <Button type="button" variant="outline" size="sm" onClick={() => applyPreset('month')}>Last month</Button>
+              <Button type="button" variant="outline" size="sm" onClick={() => applyPreset('quarter')}>Last 3 months</Button>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <Input type="date" value={from} onChange={(event) => setFrom(event.target.value)} />
+              <Input type="date" value={to} onChange={(event) => setTo(event.target.value)} />
+            </div>
+          </div>
+          <div>
+            <Label>Limit</Label>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {LIMIT_OPTIONS.map((option) => (
+                <Button
+                  key={option}
+                  type="button"
+                  size="sm"
+                  variant={limit === option ? 'default' : 'outline'}
+                  onClick={() => setLimit(option)}
+                >
+                  {option}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <Button type="button" variant="ghost" className="w-full gap-2" onClick={resetFilters}>
+            <RotateCcw className="h-4 w-4" />
+            Reset filters
+          </Button>
+        </div>
+      </section>
+
+      <section className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-lg">
+        <div className="flex flex-col gap-4 border-b border-border px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <div>
+            <h2 className="flex items-center gap-2 text-lg font-black">
+              <Trophy className="h-5 w-5 text-brand-500" />
+              Ranked students
+            </h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {filterSummary.batches} · {filterSummary.dates} · {data?.showing || 0} of {data?.total || 0}
+            </p>
+          </div>
+          <div className="relative w-full sm:max-w-xs">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search name, roll, or ID"
+              className="h-11 pl-9"
+            />
+          </div>
+        </div>
+
+        {isFetching ? (
+          <div className="space-y-3 p-5 sm:p-7">
+            {[1, 2, 3, 4].map((item) => <Skeleton key={item} className="h-16 w-full rounded-xl" />)}
+          </div>
+        ) : entries.length === 0 ? (
+          <div className="p-10 text-center text-sm text-muted-foreground">
+            No students match these filters. Published, graded, non-practice results are required.
+          </div>
+        ) : (
+          <div className="divide-y divide-border">
+            {entries.map((entry) => (
+              <div key={String(entry.studentId)} className="flex items-center gap-3 px-4 py-4 sm:gap-5 sm:px-7">
+                <div className={cn(
+                  'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl font-black',
+                  entry.rank === 1 ? 'bg-amber-500/15 text-amber-500' : 'bg-brand-500/10 text-brand-500',
+                )}>
+                  #{entry.rank}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-bold">{entry.fullName || 'Student'}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {entry.examsTaken} exams · {entry.totalObtained}/{entry.totalMarks}
+                    {entry.omrRoll ? ` · Roll ${entry.omrRoll}` : ''}
+                    {entry.coachingId ? ` · ${entry.coachingId}` : ''}
+                  </p>
+                  {entry.batchNames?.length ? (
+                    <p className="mt-1 truncate text-[11px] text-muted-foreground">{entry.batchNames.join(', ')}</p>
+                  ) : null}
+                </div>
+                <div className="flex items-center gap-2 text-right">
+                  <Medal className="hidden h-4 w-4 text-amber-500 sm:block" />
+                  <span className="text-lg font-black text-brand-500">{Number(entry.percentage).toFixed(2)}%</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
