@@ -540,7 +540,7 @@ export default function AdminAcademicLeaderboardPage() {
       </div>
 
       {/* Filters */}
-      <section className="grid gap-4 xl:grid-cols-[1.1fr_1.1fr_0.8fr]">
+      <section className="grid items-start gap-4 xl:grid-cols-[1.1fr_1.1fr_0.8fr]">
         {/* Batches */}
         <div className="rounded-2xl border border-border bg-card p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
