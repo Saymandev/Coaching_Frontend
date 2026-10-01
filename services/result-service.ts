@@ -103,6 +103,8 @@ export const ResultService = {
     to?: string;
     limit?: number;
     search?: string;
+    minExams?: number;
+    maxExams?: number;
   }) => {
     const { data } = await api.post('/result/admin-academic-leaderboard', payload);
     return data;
