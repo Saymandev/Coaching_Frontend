@@ -67,6 +67,7 @@ export default function StudentLayout({
 
         <div
           className="
+            dashboard-shell
             min-h-dvh
             w-full
             overflow-x-hidden

@@ -271,8 +271,9 @@
   }
 }
 
-/* Admin dashboard: keep card/panel corners at most 5px */
-.admin-shell {
+/* Dashboards: cap card/panel corners at 10px */
+.admin-shell,
+.dashboard-shell {
   --radius: 10px;
   --radius-sm: 10px;
   --radius-md: 10px;
@@ -283,7 +284,8 @@
   --radius-4xl: 10px;
 }
 
-.admin-shell [class*="rounded-"]:not([class*="rounded-full"]):not([class*="rounded-none"]) {
+.admin-shell [class*="rounded-"]:not([class*="rounded-full"]):not([class*="rounded-none"]),
+.dashboard-shell [class*="rounded-"]:not([class*="rounded-full"]):not([class*="rounded-none"]) {
   border-radius: 10px !important;
 }
 

@@ -82,7 +82,7 @@ export default function GuardianLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
-        <div className="min-h-screen bg-background text-foreground selection:bg-amber-500/30 font-sans">
+        <div className="dashboard-shell min-h-screen bg-background text-foreground selection:bg-amber-500/30 font-sans">
           <GuardianSidebar />
           
           {/* Mobile Overlay for Sidebar */}

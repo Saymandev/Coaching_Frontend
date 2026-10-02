@@ -30,7 +30,7 @@ export default function AccountantLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
-        <div className="min-h-screen bg-background text-foreground selection:bg-blue-500/30 font-sans">
+        <div className="dashboard-shell min-h-screen bg-background text-foreground selection:bg-blue-500/30 font-sans">
           <AccountantSidebar />
           
           {/* Mobile Overlay for Sidebar */}
