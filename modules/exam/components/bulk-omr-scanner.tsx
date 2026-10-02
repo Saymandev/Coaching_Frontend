@@ -426,12 +426,17 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                   <div className="max-h-40 overflow-y-auto space-y-1 pr-2 custom-scrollbar">
                     {autoSaved.map((item, i) => (
                       <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-brand-500/5 border border-brand-500/10">
-                        <div className="flex items-center gap-3">
-                          <CheckCircle2 className="h-4 w-4 text-brand-500" />
-                          <span className="text-xs font-bold">{item.studentName}</span>
-                          <span className="text-[10px] text-muted-foreground">{item.regNo}</span>
+                        <div className="flex items-center gap-3 min-w-0">
+                          <CheckCircle2 className="h-4 w-4 text-brand-500 shrink-0" />
+                          <div className="min-w-0">
+                            <span className="text-xs font-bold block truncate">{item.filename || 'scan'}</span>
+                            <p className="text-[10px] text-muted-foreground truncate">
+                              {item.studentName}
+                              {item.regNo ? ` · ${item.regNo}` : ''}
+                            </p>
+                          </div>
                         </div>
-                        <span className="text-xs font-black text-brand-500">{item.score}/{item.maxScore}</span>
+                        <span className="text-xs font-black text-brand-500 shrink-0 ml-3">{item.score}/{item.maxScore}</span>
                       </div>
                     ))}
                   </div>

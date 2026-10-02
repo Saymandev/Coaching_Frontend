@@ -61,7 +61,7 @@ import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
 import { MatrixPagination } from '@/components/shared/matrix-pagination';
 
 export default function StudentsPage() {
-  const { user } = useSession('admin');
+  const { user } = useSession();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
   const [isBulkEnrollModalOpen, setIsBulkEnrollModalOpen] = useState(false);

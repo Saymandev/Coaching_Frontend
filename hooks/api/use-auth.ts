@@ -3,6 +3,7 @@ import { AuthService } from '@/services/api/auth.service';
 import { useAuthStore } from '@/store/use-auth-store';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import { resolvePostAuthPath } from '@/lib/auth-redirect';
 
 export const useAuth = () => {
   const router = useRouter();
@@ -18,19 +19,12 @@ export const useAuth = () => {
         title: 'Identity Verified',
         description: 'Access granted to the institutional command center.',
       });
-      
-      // Dynamic Redirection Protocol
-      if (data.user.role === 'admin') {
-        router.push('/admin');
-      } else if (data.user.role === 'teacher') {
-        router.push('/teacher/dashboard');
-      } else if (data.user.role === 'guardian') {
-        router.push('/guardian/dashboard');
-      } else if (data.user.role === 'accountant') {
-        router.push('/accountant/dashboard');
-      } else {
-        router.push('/dashboard');
-      }
+
+      const next =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('next')
+          : null;
+      router.push(resolvePostAuthPath(data.user.role, next));
     },
     onError: (error: any) => {
       toast({

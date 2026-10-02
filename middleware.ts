@@ -1,88 +1,73 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { resolvePostAuthPath } from '@/lib/auth-redirect';
+
+function hasSession(request: NextRequest) {
+  return Boolean(
+    request.cookies.get('auth_token')?.value || request.cookies.get('auth_ok')?.value,
+  );
+}
+
+function redirectToLogin(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  const loginUrl = new URL('/login', request.url);
+  if (pathname !== '/login' && pathname !== '/register') {
+    loginUrl.searchParams.set('next', `${pathname}${search}`);
+  }
+  return NextResponse.redirect(loginUrl);
+}
+
+function redirectAfterAuth(request: NextRequest, role?: string) {
+  const next = request.nextUrl.searchParams.get('next');
+  return NextResponse.redirect(new URL(resolvePostAuthPath(role, next), request.url));
+}
 
 export function middleware(request: NextRequest) {
-  const token = request.cookies.get('auth_token')?.value;
-  // Normalize cookie values to avoid a formatting/case difference causing a
-  // valid session to be treated as the wrong account type on refresh.
+  const signedIn = hasSession(request);
   const role = request.cookies.get('user_role')?.value?.toLowerCase();
   const { pathname } = request.nextUrl;
 
-  // 1. Protect Admin Routes
   if (pathname.startsWith('/admin')) {
-    if (!token) {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
-    if (role !== 'admin') {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
+    if (!signedIn) return redirectToLogin(request);
+    if (role !== 'admin') return redirectToLogin(request);
   }
 
-  // 2. Protect Teacher Routes
   if (pathname.startsWith('/teacher')) {
-    if (!token) {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
-    if (role !== 'teacher' && role !== 'admin') {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
+    if (!signedIn) return redirectToLogin(request);
+    if (role !== 'teacher' && role !== 'admin') return redirectToLogin(request);
   }
 
-  // 3. Protect Guardian Routes
   if (pathname.startsWith('/guardian')) {
-    if (!token) {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
-    if (role !== 'guardian' && role !== 'admin') {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
+    if (!signedIn) return redirectToLogin(request);
+    if (role !== 'guardian' && role !== 'admin') return redirectToLogin(request);
   }
 
-  // 4. Protect Accountant Routes
   if (pathname.startsWith('/accountant')) {
-    if (!token) {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
-    if (role !== 'accountant' && role !== 'admin') {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
+    if (!signedIn) return redirectToLogin(request);
+    if (role !== 'accountant' && role !== 'admin') return redirectToLogin(request);
   }
 
-  // 5. Protect Student Routes
   if (pathname.startsWith('/courses') || pathname.startsWith('/dashboard')) {
-    if (!token) {
-      return NextResponse.redirect(new URL('/login', request.url));
-    }
-    
-    // Only redirect if accessing the main student dashboard
-    // Admins/Teachers should be allowed to view /courses for oversight
+    if (!signedIn) return redirectToLogin(request);
+
     if (pathname === '/dashboard') {
       if (role === 'admin') {
         return NextResponse.redirect(new URL('/admin', request.url));
-      } else if (role === 'teacher') {
+      }
+      if (role === 'teacher') {
         return NextResponse.redirect(new URL('/teacher/dashboard', request.url));
-      } else if (role === 'guardian') {
+      }
+      if (role === 'guardian') {
         return NextResponse.redirect(new URL('/guardian/dashboard', request.url));
-      } else if (role === 'accountant') {
+      }
+      if (role === 'accountant') {
         return NextResponse.redirect(new URL('/accountant/dashboard', request.url));
       }
     }
-    // Students continue...
   }
 
-  // 6. Protect Auth Routes (Login/Register)
-  if (token && (pathname === '/login' || pathname === '/register')) {
-    if (role === 'admin') {
-      return NextResponse.redirect(new URL('/admin', request.url));
-    } else if (role === 'teacher') {
-      return NextResponse.redirect(new URL('/teacher/dashboard', request.url));
-    } else if (role === 'guardian') {
-      return NextResponse.redirect(new URL('/guardian/dashboard', request.url));
-    } else if (role === 'accountant') {
-      return NextResponse.redirect(new URL('/accountant/dashboard', request.url));
-    } else {
-      return NextResponse.redirect(new URL('/dashboard', request.url));
-    }
+  if (signedIn && (pathname === '/login' || pathname === '/register')) {
+    return redirectAfterAuth(request, role);
   }
 
   return NextResponse.next();
@@ -97,6 +82,6 @@ export const config = {
     '/login',
     '/register',
     '/courses/:path*',
-    '/dashboard/:path*'
+    '/dashboard/:path*',
   ],
 };

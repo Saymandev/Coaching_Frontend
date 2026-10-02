@@ -75,11 +75,8 @@ api.interceptors.response.use(
         if (currentState.user) {
           currentState.setAuth(currentState.user, access_token);
         } else {
-          // If user is null, still sync the token to cookies so middleware is happy
-          if (typeof window !== 'undefined') {
-            document.cookie = `auth_token=${access_token}; path=/; max-age=86400; SameSite=Lax`;
-          }
           useAuthStore.setState({ token: access_token });
+          useAuthStore.getState().syncCookies();
         }
 
         api.defaults.headers.common.Authorization = `Bearer ${access_token}`;
@@ -101,12 +98,16 @@ api.interceptors.response.use(
           if (typeof window !== 'undefined') {
             document.cookie = 'auth_token=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
             document.cookie = 'user_role=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+            document.cookie = 'auth_ok=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
           }
         }
         
         if (typeof window !== 'undefined') {
           const isSecurityBreach = refreshError.response?.data?.message?.includes('Security Breach');
-          const redirectUrl = isSecurityBreach ? '/login?error=security_breach' : '/login';
+          const next = encodeURIComponent(window.location.pathname + window.location.search);
+          const redirectUrl = isSecurityBreach
+            ? `/login?error=security_breach&next=${next}`
+            : `/login?next=${next}`;
           window.location.href = redirectUrl;
         }
         return Promise.reject(refreshError);

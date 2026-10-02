@@ -19,8 +19,29 @@ interface AuthState {
   token: string | null;
   setAuth: (user: User, token: string) => void;
   updateUser: (user: Partial<User>) => void;
+  syncCookies: () => void;
   refreshUser: () => Promise<void>;
   logout: () => void;
+}
+
+const COOKIE_MAX_AGE = 7 * 24 * 60 * 60;
+
+function writeSessionCookies(token: string, role?: string) {
+  if (typeof document === 'undefined') return;
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `auth_ok=1; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
+  if (role) {
+    document.cookie = `user_role=${encodeURIComponent(role)}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
+  }
+  document.cookie = `auth_token=${token}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
+}
+
+function clearSessionCookies() {
+  if (typeof document === 'undefined') return;
+  const expired = 'expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+  document.cookie = `auth_token=; ${expired}`;
+  document.cookie = `user_role=; ${expired}`;
+  document.cookie = `auth_ok=; ${expired}`;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -31,9 +52,7 @@ export const useAuthStore = create<AuthState>()(
       setAuth: (user, token) => {
         if (typeof window !== 'undefined') {
           localStorage.setItem('auth_token', token);
-          // Set cookies for middleware access
-          document.cookie = `auth_token=${token}; path=/; max-age=86400; SameSite=Lax`;
-          document.cookie = `user_role=${user.role}; path=/; max-age=86400; SameSite=Lax`;
+          writeSessionCookies(token, user.role);
         }
         set({ user, token });
       },
@@ -43,22 +62,23 @@ export const useAuthStore = create<AuthState>()(
           set({ user: { ...currentUser, ...userData } });
         }
       },
+      syncCookies: () => {
+        const { token, user } = get();
+        if (token) writeSessionCookies(token, user?.role);
+      },
       refreshUser: async () => {
         try {
           const { data } = await api.get('/user/me');
           const currentState = get();
-          
-          // Ensure id is correctly mapped from Mongoose _id or the API response
-          const updatedUser = { 
-            ...currentState.user, 
+
+          const updatedUser = {
+            ...currentState.user,
             ...data,
-            id: data.id || data._id || (currentState.user ? currentState.user.id : null) 
+            id: data.id || data._id || (currentState.user ? currentState.user.id : null),
           };
-          
-          // Re-sync cookies to ensure middleware doesn't trigger a redirect loop
+
           if (typeof window !== 'undefined' && currentState.token) {
-            document.cookie = `auth_token=${currentState.token}; path=/; max-age=86400; SameSite=Lax`;
-            document.cookie = `user_role=${updatedUser.role}; path=/; max-age=86400; SameSite=Lax`;
+            writeSessionCookies(currentState.token, updatedUser.role);
           }
 
           set({ user: updatedUser });
@@ -69,9 +89,7 @@ export const useAuthStore = create<AuthState>()(
       logout: () => {
         if (typeof window !== 'undefined') {
           localStorage.removeItem('auth_token');
-          // Clear cookies
-          document.cookie = 'auth_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
-          document.cookie = 'user_role=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+          clearSessionCookies();
         }
         set({ user: null, token: null });
       },
