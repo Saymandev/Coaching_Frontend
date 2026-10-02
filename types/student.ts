@@ -1,14 +1,31 @@
 import { z } from 'zod';
+import { BD_MOBILE_MESSAGE, isLocalBdMobile, toLocalBdMobile } from '@/lib/bd-phone';
+
+const bdMobileField = z
+  .string()
+  .min(1, 'Phone number is required')
+  .transform((value) => toLocalBdMobile(value) || value)
+  .refine((value) => isLocalBdMobile(value), BD_MOBILE_MESSAGE);
+
+const optionalBdMobileField = z
+  .string()
+  .optional()
+  .or(z.literal(''))
+  .transform((value) => {
+    if (!value || value.trim() === '') return '';
+    return toLocalBdMobile(value) || value;
+  })
+  .refine((value) => value === '' || isLocalBdMobile(value), BD_MOBILE_MESSAGE);
 
 export const studentSchema = z.object({
   fullName: z.string().min(3, 'Identity name requires at least 3 characters'),
   email: z.string().email('Invalid email address').optional().or(z.literal('')),
-  phoneNumber: z.string().min(10, 'Contact sequence too short'),
+  phoneNumber: bdMobileField,
   studentId: z.string().min(2, 'Student ID must be explicit').optional().or(z.literal('')),
   type: z.enum(['school', 'college', 'university', 'online', 'offline', 'other']),
   institutionName: z.string().optional().or(z.literal('')),
   guardianName: z.string().optional().or(z.literal('')),
-  guardianPhone: z.string().optional().or(z.literal('')),
+  guardianPhone: optionalBdMobileField,
   guardianRelation: z.string().optional().or(z.literal('')),
   sscRoll: z.string().optional(),
   sscRegistration: z.string().optional(),

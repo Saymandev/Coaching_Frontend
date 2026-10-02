@@ -25,7 +25,7 @@ export default function AdminLayout({
   // Enforce session security
   // Middleware checks for a session cookie; this client check verifies the
   // actual role after the fresh identity request completes.
-  const { token, user } = useSession('admin');
+  const { token, user, isHydrated } = useSession('admin');
   const isAdmin = user?.role === 'admin';
 
   useEffect(() => {
@@ -33,8 +33,13 @@ export default function AdminLayout({
     setMounted(true);
   }, []);
 
-  // Prevent flash of unstyled/unauthorized content
-  if (!mounted || !token) {
+  // Wait for persisted session restore. Treating a missing token as logged-out
+  // before hydration sends /login, and middleware then bounces admins to /admin.
+  if (!mounted || !isHydrated) {
+    return null;
+  }
+
+  if (!token) {
     return null;
   }
 

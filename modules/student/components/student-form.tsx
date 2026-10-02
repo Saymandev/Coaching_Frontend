@@ -25,6 +25,7 @@ import { Loader2, Save, Zap, Shield, UserPlus } from 'lucide-react';
 import { useEffect } from 'react';
 
 import { useGuardians } from '@/hooks/api/use-guardians';
+import { toLocalBdMobile } from '@/lib/bd-phone';
 
 interface StudentFormProps {
   initialData?: Student | null;
@@ -143,7 +144,10 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem>
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Phone Number</FormLabel>
                   <FormControl>
-                    <Input placeholder="+880..." {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50" />
+                    <Input placeholder="01XXXXXXXXX" {...field} value={field.value || ""} onBlur={(event) => {
+                      field.onBlur();
+                      field.onChange(toLocalBdMobile(event.target.value) || event.target.value);
+                    }} className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50" />
                   </FormControl>
                   <FormMessage className="text-[10px] uppercase font-bold" />
                 </FormItem>
@@ -384,7 +388,11 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                 <FormItem className="sm:col-span-2 md:col-span-1">
                   <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Guardian Phone</FormLabel>
                   <FormControl>
-                    <Input placeholder="+880..." {...field} value={field.value || ""} className="bg-muted/50 border-border rounded-xl h-12 focus:border-amber-500/50" />
+                    <Input placeholder="01XXXXXXXXX" {...field} value={field.value || ""} onBlur={(event) => {
+                      field.onBlur();
+                      if (!event.target.value.trim()) return;
+                      field.onChange(toLocalBdMobile(event.target.value) || event.target.value);
+                    }} className="bg-muted/50 border-border rounded-xl h-12 focus:border-amber-500/50" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

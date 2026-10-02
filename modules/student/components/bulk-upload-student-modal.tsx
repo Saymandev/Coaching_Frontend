@@ -13,6 +13,7 @@ import { StudentService } from '@/services/student-service';
 import { useQueryClient } from '@tanstack/react-query';
 import { Progress } from '@/components/ui/progress';
 import * as XLSX from 'xlsx';
+import { isLocalBdMobile, toLocalBdMobile } from '@/lib/bd-phone';
 
 interface BulkUploadStudentModalProps {
   open: boolean;
@@ -52,12 +53,8 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
       
       let name = row[nameIdx]?.toString().trim() || '';
       let roll = row[rollIdx]?.toString().trim() || '';
-      let phone = row[phoneIdx]?.toString().trim() || '';
-      let guardianPhone = row[guardianIdx]?.toString().trim() || '';
-      
-      // Excel might drop leading zeros for phones
-      if (phone && !phone.startsWith('0') && phone.length > 8) phone = '0' + phone;
-      if (guardianPhone && !guardianPhone.startsWith('0') && guardianPhone.length > 8) guardianPhone = '0' + guardianPhone;
+      let phone = toLocalBdMobile(row[phoneIdx]?.toString().trim() || '') || '';
+      let guardianPhone = toLocalBdMobile(row[guardianIdx]?.toString().trim() || '') || '';
       
       if (name && roll) {
         // Pad roll to 4 digits if it is 3 digits
@@ -65,10 +62,12 @@ export function BulkUploadStudentModal({ open, onOpenChange, onSuccess }: BulkUp
           roll = '0' + roll;
         }
 
-        // If guardian phone is missing or empty, use student phone
+        if (!isLocalBdMobile(phone)) continue;
+
         if (!guardianPhone) {
           guardianPhone = phone;
         }
+        if (!isLocalBdMobile(guardianPhone)) continue;
 
         parsedData.push({
           fullName: name,

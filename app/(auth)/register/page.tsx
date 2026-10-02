@@ -19,9 +19,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Loader2, UserPlus } from 'lucide-react';
 
+import { BD_MOBILE_MESSAGE, isLocalBdMobile, toLocalBdMobile } from '@/lib/bd-phone';
+
 const registerSchema = z.object({
   fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
-  phoneNumber: z.string().min(11, 'Valid phone number is required.'),
+  phoneNumber: z
+    .string()
+    .min(1, 'Phone number is required.')
+    .transform((value) => toLocalBdMobile(value) || value)
+    .refine((value) => isLocalBdMobile(value), BD_MOBILE_MESSAGE),
   email: z.string().email('Invalid email address.').optional().or(z.literal('')),
   password: z.string().min(6, 'Password must be at least 6 characters.'),
   confirmPassword: z.string()
