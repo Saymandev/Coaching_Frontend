@@ -24,7 +24,8 @@ import {
   Save,
   Loader2,
   GripVertical,
-  UploadCloud
+  UploadCloud,
+  Eye
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -106,6 +107,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
       description: '',
       order: localModules[moduleIndex].lessons.length,
       allowedBatches: [],
+      isPreview: false,
       content: [
         { title: 'Primary Asset', type: 'video', url: '', duration: 0, order: 0 }
       ]
@@ -348,6 +350,17 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                                      />
                                   </div>
                                 
+                                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-brand-500/20 bg-brand-500/5 px-4 py-3 text-xs font-bold text-foreground">
+                                  <span className="flex items-center gap-2"><Eye className="h-4 w-4 text-brand-500" />Free Preview</span>
+                                  <input
+                                    type="checkbox"
+                                    checked={Boolean(lesson.isPreview)}
+                                    onChange={(event) => updateLesson(mIndex, lIndex, { isPreview: event.target.checked })}
+                                    className="h-4 w-4 accent-emerald-500"
+                                  />
+                                </label>
+                                <p className="-mt-2 text-[9px] font-medium text-muted-foreground">Anyone can play this lesson&apos;s video from the public course page.</p>
+
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                   <div className="relative group/input">
                                     <Video className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-brand-500/50" />
