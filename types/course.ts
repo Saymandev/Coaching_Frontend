@@ -31,6 +31,8 @@ export interface Lesson {
   description?: string;
   order: number;
   allowedBatches?: string[];
+  /** Allows this lesson's video to be watched before enrollment. */
+  isPreview?: boolean;
   content: Content[];
 }
 

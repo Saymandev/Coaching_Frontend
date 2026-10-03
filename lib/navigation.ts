@@ -21,7 +21,8 @@ import {
   ShieldAlert,
   Printer,
   Trophy,
-  Gift
+  Gift,
+  MessageSquareHeart
 } from 'lucide-react';
 
 export const navigationItems = [
@@ -82,6 +83,7 @@ export const navigationItems = [
       { name: 'Active Sessions', href: '/admin/sessions', icon: Activity },
       { name: 'Audit Logs', href: '/admin/audit-logs', icon: ShieldAlert },
       { name: 'Landing Page', href: '/admin/landing', icon: Layers },
+      { name: 'Review moderation', href: '/admin/reviews', icon: MessageSquareHeart },
       { name: 'Promotion', href: '/admin/promotion', icon: Gift },
       { name: 'Branding', href: '/admin/branding', icon: Layers },
       { name: 'Settings', href: '/admin/settings', icon: Settings },

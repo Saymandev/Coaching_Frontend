@@ -23,7 +23,8 @@ import {
   MessageSquare,
   BarChart3,
   Rocket,
-  CreditCard
+  CreditCard,
+  MessageSquareHeart
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -32,6 +33,7 @@ const studentNavItems = [
     name: 'Study',
     items: [
       { name: 'Dashboard', href: '/dashboard', icon: LayoutGrid },
+      { name: 'My review', href: '/dashboard/reviews', icon: MessageSquareHeart },
       { name: 'Classes', href: '/courses', icon: BookOpen },
       { name: 'Study Material', href: '/explore', icon: Rocket },
       { name: 'Live classes', href: '/courses/live', icon: Video },

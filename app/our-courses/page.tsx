@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { ArrowLeft, Clock, BookOpen, ChevronRight, Sparkles, Layers, GraduationCap } from 'lucide-react';
 
-export const revalidate = 60; // Cache for 1 minute
+// Newly published courses must be visible immediately.
+export const dynamic = 'force-dynamic';
 
 interface Course {
   _id: string;
@@ -34,7 +35,7 @@ function getSubjectStyle(subject: string) {
 async function getCourses(): Promise<Course[]> {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1'}/course?limit=50`, {
-      next: { revalidate: 60 }
+      cache: 'no-store'
     });
     if (!res.ok) return [];
     const json = await res.json();
@@ -396,10 +397,12 @@ export default async function PublicCoursesPage() {
 
                     </div>
 
+                    <Link href={`/our-courses/${course._id}`} className="mt-5 inline-flex text-xs font-bold text-emerald-300 hover:text-emerald-200">View curriculum <ChevronRight className="ml-1 h-4 w-4" /></Link>
+
                     {/* =================================
                         CTA
                     ================================== */}
-                    <div className="mt-6">
+                    <div className="mt-4">
 
                       <Link
                         href={`/register?course=${course._id}`}
