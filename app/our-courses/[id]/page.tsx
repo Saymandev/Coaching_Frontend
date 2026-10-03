@@ -29,7 +29,6 @@ type Course = {
   thumbnail?: string;
   modules?: { _id: string; title: string; lessons?: Lesson[] }[];
 };
-type Module = NonNullable<Course['modules']>[number];
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 
@@ -41,21 +40,6 @@ async function getCourse(id: string): Promise<Course | null> {
     return json.data || json;
   } catch {
     return null;
-  }
-}
-
-async function getCurriculum(courseId: string): Promise<Module[]> {
-  try {
-    const res = await fetch(`${apiUrl}/content/curriculum/${courseId}`, { cache: 'no-store' });
-    if (!res.ok) return [];
-
-    const json = await res.json();
-    const data = json.data || json;
-
-    if (Array.isArray(data)) return data;
-    return Array.isArray(data.modules) ? data.modules : [];
-  } catch {
-    return [];
   }
 }
 
@@ -77,14 +61,11 @@ function PreviewVideo({ lesson }: { lesson: Lesson }) {
 
 export default async function CourseDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [course, curriculum] = await Promise.all([getCourse(id), getCurriculum(id)]);
+  const course = await getCourse(id);
 
   if (!course) notFound();
 
-  // The public course endpoint only returns course metadata. Lessons and their
-  // preview flags are provided by the curriculum endpoint, which is why the
-  // previous page always showed "0 free previews" and an empty outline.
-  const modules = curriculum.length > 0 ? curriculum : course.modules || [];
+  const modules = course.modules || [];
   const previewCount = modules
     .flatMap((module) => module.lessons || [])
     .filter((lesson) => lesson.isPreview).length;
