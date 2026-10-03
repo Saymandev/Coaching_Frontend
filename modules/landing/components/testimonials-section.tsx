@@ -9,6 +9,7 @@ interface Testimonial {
   rank: string;
   quote: string;
   avatar?: string;
+  photoUrl?: string;
   videoUrl?: string;
 }
 
@@ -33,7 +34,7 @@ function TestimonialCard({ item, index }: { item: Testimonial; index: number }) 
           <div className="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
             <video
               src={item.videoUrl}
-              poster={item.avatar}
+              poster={item.photoUrl || item.avatar}
               controls
               preload="metadata"
               className="aspect-video w-full"
@@ -59,7 +60,7 @@ function TestimonialCard({ item, index }: { item: Testimonial; index: number }) 
         {/* Author */}
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center overflow-hidden">
-            {item.avatar ? <img src={item.avatar} alt={item.name} className="h-full w-full object-cover" /> : <span className="text-white font-black text-sm sm:text-base">{item.name.charAt(0)}</span>}
+            {(item.photoUrl || item.avatar) ? <img src={item.photoUrl || item.avatar} alt={item.name} className="h-full w-full object-cover" /> : <span className="text-white font-black text-sm sm:text-base">{item.name.charAt(0)}</span>}
           </div>
           <div>
             <h4 className="text-sm sm:text-base font-black text-white/90">{item.name}</h4>

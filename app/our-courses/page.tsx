@@ -396,10 +396,12 @@ export default async function PublicCoursesPage() {
 
                     </div>
 
+                    <Link href={`/our-courses/${course._id}`} className="mt-5 inline-flex text-xs font-bold text-emerald-300 hover:text-emerald-200">View curriculum <ChevronRight className="ml-1 h-4 w-4" /></Link>
+
                     {/* =================================
                         CTA
                     ================================== */}
-                    <div className="mt-6">
+                    <div className="mt-4">
 
                       <Link
                         href={`/register?course=${course._id}`}
