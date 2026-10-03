@@ -20,6 +20,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Loader2, KeyRound, Eye, EyeOff } from 'lucide-react';
+import { isLocalBdMobile, toLocalBdMobile } from '@/lib/bd-phone';
 
 const loginSchema = z.object({
   email: z.string().min(1, 'Email or phone number is required.'),
@@ -52,7 +53,12 @@ function LoginForm() {
   });
 
   const onSubmit = (data: z.infer<typeof loginSchema>) => {
-    login(data);
+    const raw = data.email.trim();
+    const localPhone = toLocalBdMobile(raw);
+    login({
+      ...data,
+      email: localPhone && isLocalBdMobile(localPhone) ? localPhone : raw,
+    });
   };
 
   return (
