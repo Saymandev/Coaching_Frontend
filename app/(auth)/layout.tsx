@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { useSession } from '@/hooks/api/use-session';
 import QueryProvider from '@/components/providers/query-provider';
 
@@ -10,11 +11,13 @@ export default function AuthLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Prevent flicker during redirect, but allow rendering if needed
+  const pathname = usePathname();
   const { token, user } = useSession();
-  
-  // Only return null if we are authenticated and about to be redirected
-  if (token && user) return null;
+  const isSetPassword = pathname === '/set-password';
+
+  if (token && user && !user.mustChangePassword && !isSetPassword) {
+    return null;
+  }
 
   return (
     <QueryProvider>
@@ -25,17 +28,19 @@ export default function AuthLayout({
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
       </div>
 
-      <Link
-        href="/"
-        className="absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground backdrop-blur-xl transition-colors hover:border-brand-500/40 hover:text-brand-500 sm:left-6 sm:top-6"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        হোমে ফিরে যান
-      </Link>
+      {!isSetPassword && (
+        <Link
+          href="/"
+          className="absolute left-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground backdrop-blur-xl transition-colors hover:border-brand-500/40 hover:text-brand-500 sm:left-6 sm:top-6"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to home
+        </Link>
+      )}
 
       <div className="mb-10 flex flex-col items-center gap-5 relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
         <div className="w-20 h-20 rounded-[2rem] border border-brand-500/30 bg-background/80 p-2 shadow-2xl shadow-brand-500/20">
-          <img src="/logo.png" alt="জাহিদ এডমিশন কেয়ার" className="h-full w-full object-contain" />
+          <img src="/logo.png" alt="Zahid Admission Care" className="h-full w-full object-contain" />
         </div>
         <div className="flex flex-col items-center text-center">
           <span className="text-3xl font-black tracking-tighter uppercase italic leading-none">ZAHID ADMISSION</span>
@@ -43,7 +48,6 @@ export default function AuthLayout({
         </div>
       </div>
 
-      {/* Form Section */}
       <div className="w-full px-4 sm:px-6 relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-1000">
          {children}
       </div>

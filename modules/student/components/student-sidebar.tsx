@@ -29,20 +29,20 @@ import { Button } from '@/components/ui/button';
 
 const studentNavItems = [
   {
-    name: 'Academic Core',
+    name: 'Study',
     items: [
       { name: 'Dashboard', href: '/dashboard', icon: LayoutGrid },
       { name: 'Classes', href: '/courses', icon: BookOpen },
       { name: 'Study Material', href: '/explore', icon: Rocket },
-      { name: 'Live Academy', href: '/courses/live', icon: Video },
+      { name: 'Live classes', href: '/courses/live', icon: Video },
     ]
   },
   {
-    name: 'Engagement',
+    name: 'Work',
     items: [
       { name: 'Exams', href: '/courses/exams', icon: BarChart3 },
       { name: 'Assignments', href: '/courses/assignments', icon: FileText },
-      { name: 'Add Issues/Quires', href: '/courses/doubts', icon: HelpCircle },
+      { name: 'Questions', href: '/courses/doubts', icon: HelpCircle },
       { name: 'Chat', href: '/chat', icon: MessageSquare },
     ]
   },
@@ -50,7 +50,7 @@ const studentNavItems = [
     name: 'Reports',
     items: [
       { name: 'Achievements', href: '/courses/achievements', icon: Award },
-      { name: 'Academic Rank', href: '/courses/academic-leaderboard', icon: Trophy },
+      { name: 'Rank', href: '/courses/academic-leaderboard', icon: Trophy },
       { name: 'Reports', href: '/courses/reports', icon: BarChart3 },
     ]
   },

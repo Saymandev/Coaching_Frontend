@@ -5,6 +5,7 @@ import { NotificationService } from '@/services/notification-service';
 import { useToast } from '@/hooks/use-toast';
 import { useSession } from './use-session';
 import { useAuthStore } from '@/store/use-auth-store';
+import { readJwtSid } from '@/lib/jwt-sid';
 import { playNotificationSound } from '@/lib/utils';
 
 export const useNotifications = () => {
@@ -26,7 +27,7 @@ export const useNotifications = () => {
         toast({ title: 'Browser alerts are off', description: 'Allow notifications in your browser settings to receive calls after closing the portal.', variant: 'destructive' });
         return;
       }
-      const registration = await navigator.serviceWorker.register('/push-sw.js');
+      const registration = await navigator.serviceWorker.register('/sw.js');
       const publicKey = await NotificationService.getPushPublicKey();
       const existing = await registration.pushManager.getSubscription();
       const subscription = existing || await registration.pushManager.subscribe({
@@ -113,10 +114,13 @@ export const useNotifications = () => {
 
     // --- Institutional Security Handshake: Force Logout ---
     nsSocket.on('FORCE_LOGOUT', (data) => {
-       console.warn('FORCE_LOGOUT Signal Intercepted:', data);
-       const { logout } = useAuthStore.getState();
-       logout();
-       window.location.href = '/login?error=multi_device';
+      const currentSid = readJwtSid(useAuthStore.getState().token);
+      if (data?.sid && currentSid && data.sid !== currentSid) {
+        return;
+      }
+      const { logout } = useAuthStore.getState();
+      logout();
+      window.location.href = '/login?error=signed_out';
     });
 
     setSocket(nsSocket);

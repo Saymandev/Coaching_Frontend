@@ -9,7 +9,7 @@ export function homeForRole(role?: string | null) {
 
 export function isSafeReturnPath(next: string | null | undefined, role?: string | null) {
   if (!next || !next.startsWith('/') || next.startsWith('//')) return false;
-  if (next.startsWith('/login') || next.startsWith('/register')) return false;
+  if (next.startsWith('/login') || next.startsWith('/register') || next.startsWith('/set-password')) return false;
 
   const path = next.split('?')[0];
   const r = role?.toLowerCase();

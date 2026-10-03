@@ -12,6 +12,7 @@ interface User {
   chatRestrictionReason?: string;
   avatarUrl?: string;
   phoneNumber?: string;
+  mustChangePassword?: boolean;
 }
 
 interface AuthState {
@@ -26,7 +27,7 @@ interface AuthState {
 
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60;
 
-function writeSessionCookies(token: string, role?: string) {
+function writeSessionCookies(token: string, role?: string, mustChangePassword?: boolean) {
   if (typeof document === 'undefined') return;
   const secure = window.location.protocol === 'https:' ? '; Secure' : '';
   document.cookie = `auth_ok=1; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
@@ -34,6 +35,11 @@ function writeSessionCookies(token: string, role?: string) {
     document.cookie = `user_role=${encodeURIComponent(role)}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
   }
   document.cookie = `auth_token=${token}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
+  if (mustChangePassword) {
+    document.cookie = `must_change_password=1; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
+  } else {
+    document.cookie = `must_change_password=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+  }
 }
 
 function clearSessionCookies() {
@@ -41,7 +47,8 @@ function clearSessionCookies() {
   const expired = 'expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
   document.cookie = `auth_token=; ${expired}`;
   document.cookie = `user_role=; ${expired}`;
-  document.cookie = `auth_ok=; ${expired}`;
+          document.cookie = `auth_ok=; ${expired}`;
+          document.cookie = `must_change_password=; ${expired}`;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -52,7 +59,7 @@ export const useAuthStore = create<AuthState>()(
       setAuth: (user, token) => {
         if (typeof window !== 'undefined') {
           localStorage.setItem('auth_token', token);
-          writeSessionCookies(token, user.role);
+          writeSessionCookies(token, user.role, user.mustChangePassword);
         }
         set({ user, token });
       },
@@ -64,7 +71,7 @@ export const useAuthStore = create<AuthState>()(
       },
       syncCookies: () => {
         const { token, user } = get();
-        if (token) writeSessionCookies(token, user?.role);
+        if (token) writeSessionCookies(token, user?.role, user?.mustChangePassword);
       },
       refreshUser: async () => {
         try {
@@ -78,12 +85,12 @@ export const useAuthStore = create<AuthState>()(
           };
 
           if (typeof window !== 'undefined' && currentState.token) {
-            writeSessionCookies(currentState.token, updatedUser.role);
+            writeSessionCookies(currentState.token, updatedUser.role, updatedUser.mustChangePassword);
           }
 
           set({ user: updatedUser });
         } catch (error) {
-          console.error('[Auth Store] Failed to refresh identity matrix:', error);
+          console.error('[Auth] Failed to refresh account:', error);
         }
       },
       logout: () => {

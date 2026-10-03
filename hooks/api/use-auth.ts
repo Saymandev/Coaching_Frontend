@@ -16,9 +16,16 @@ export const useAuth = () => {
     onSuccess: (data) => {
       setAuth(data.user, data.access_token);
       toast({
-        title: 'Identity Verified',
-        description: 'Access granted to the institutional command center.',
+        title: 'Signed in',
+        description: data.user.mustChangePassword
+          ? 'Please set a new password to continue.'
+          : 'Welcome back.',
       });
+
+      if (data.user.mustChangePassword) {
+        router.push('/set-password');
+        return;
+      }
 
       const next =
         typeof window !== 'undefined'
@@ -28,8 +35,8 @@ export const useAuth = () => {
     },
     onError: (error: any) => {
       toast({
-        title: 'Verification Failed',
-        description: error.response?.data?.message || 'Invalid institutional credentials.',
+        title: 'Could not sign in',
+        description: error.response?.data?.message || 'Wrong phone or password.',
         variant: 'destructive',
       });
     },
@@ -59,8 +66,8 @@ export const useAuth = () => {
     },
     onError: (error: any) => {
       toast({
-        title: 'Enrollment Terminated',
-        description: error.response?.data?.message || 'STUDENT IDentity conflict detected.',
+        title: 'Could not create account',
+        description: error.response?.data?.message || 'That phone or email is already in use.',
         variant: 'destructive',
       });
     },
@@ -72,8 +79,8 @@ export const useAuth = () => {
       clearStore();
       queryClient.clear();
       toast({
-        title: 'Session Terminated',
-        description: 'You have safely disconnected from the academy nexus.',
+        title: 'Signed out',
+        description: 'You have been signed out.',
       });
       router.push('/login');
     },

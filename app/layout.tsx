@@ -22,11 +22,17 @@ const notoBengali = Noto_Sans_Bengali({
 });
 
 import QueryProvider from "@/components/providers/query-provider";
+import { PwaProvider } from "@/components/providers/pwa-provider";
 
 export const metadata: Metadata = {
-  title: "ZAHID ADMISSION CARE",
+  title: "Zahid Admission Care",
   description: "University admission coaching in Rangpur for SSC and HSC students.",
   metadataBase: new URL("https://www.zahidadmission-care.com"),
+  appleWebApp: {
+    capable: true,
+    title: "Zahid Admission Care",
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export default function RootLayout({
@@ -43,8 +49,10 @@ export default function RootLayout({
       <body suppressHydrationWarning className="min-h-full flex flex-col">
         <QueryProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-            {children}
-            <Toaster />
+            <PwaProvider>
+              {children}
+              <Toaster />
+            </PwaProvider>
           </ThemeProvider>
         </QueryProvider>
       </body>

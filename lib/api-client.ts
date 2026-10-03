@@ -103,7 +103,9 @@ api.interceptors.response.use(
         }
         
         if (typeof window !== 'undefined') {
-          const isSecurityBreach = refreshError.response?.data?.message?.includes('Security Breach');
+          const isSecurityBreach = /signed out|no longer signed in|session expired/i.test(
+            refreshError.response?.data?.message || '',
+          );
           const next = encodeURIComponent(window.location.pathname + window.location.search);
           const redirectUrl = isSecurityBreach
             ? `/login?error=security_breach&next=${next}`

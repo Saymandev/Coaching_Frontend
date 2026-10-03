@@ -35,11 +35,11 @@ function LoginForm() {
 
   useEffect(() => {
     const error = searchParams.get('error');
-    if (error === 'security_breach') {
+    if (error === 'security_breach' || error === 'signed_out' || error === 'multi_device') {
       toast({
         variant: 'destructive',
-        title: '🛡️ Session Expired',
-        description: 'You have been logged out because another session was detected. Please log in again.',
+        title: 'Signed out',
+        description: 'Please sign in again. You can use two devices except while an exam is running.',
       });
     }
   }, [searchParams, toast]);
@@ -71,7 +71,7 @@ function LoginForm() {
         </div>
         <CardTitle className="text-4xl">Welcome <span className="text-brand-500">Back</span></CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
-           Enter your email and password to access your account.
+           Enter your phone number or email, and your password.
         </CardDescription>
       </CardHeader>
       <CardContent>

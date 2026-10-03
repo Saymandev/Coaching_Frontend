@@ -18,6 +18,9 @@ function redirectToLogin(request: NextRequest) {
 }
 
 function redirectAfterAuth(request: NextRequest, role?: string) {
+  if (request.cookies.get('must_change_password')?.value === '1') {
+    return NextResponse.redirect(new URL('/set-password', request.url));
+  }
   const next = request.nextUrl.searchParams.get('next');
   return NextResponse.redirect(new URL(resolvePostAuthPath(role, next), request.url));
 }
@@ -26,6 +29,16 @@ export function middleware(request: NextRequest) {
   const signedIn = hasSession(request);
   const role = request.cookies.get('user_role')?.value?.toLowerCase();
   const { pathname } = request.nextUrl;
+  const mustChangePassword = request.cookies.get('must_change_password')?.value === '1';
+
+  if (signedIn && mustChangePassword && pathname !== '/set-password') {
+    return NextResponse.redirect(new URL('/set-password', request.url));
+  }
+
+  if (pathname === '/set-password') {
+    if (!signedIn) return redirectToLogin(request);
+    return NextResponse.next();
+  }
 
   if (pathname.startsWith('/admin')) {
     if (!signedIn) return redirectToLogin(request);
@@ -79,6 +92,7 @@ export const config = {
     '/teacher/:path*',
     '/guardian/:path*',
     '/accountant/:path*',
+    '/set-password',
     '/login',
     '/register',
     '/courses/:path*',

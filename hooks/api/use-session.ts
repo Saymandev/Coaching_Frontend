@@ -44,11 +44,25 @@ export const useSession = (requiredRole?: string) => {
       token &&
       user
     ) {
+      if (user.mustChangePassword) {
+        router.replace('/set-password');
+        return;
+      }
       const next =
         typeof window !== 'undefined'
           ? new URLSearchParams(window.location.search).get('next')
           : null;
       router.replace(resolvePostAuthPath(user.role, next));
+      return;
+    }
+
+    if (token && user?.mustChangePassword && pathname !== '/set-password') {
+      router.replace('/set-password');
+      return;
+    }
+
+    if (pathname === '/set-password' && token && user && !user.mustChangePassword) {
+      router.replace(homeForRole(user.role));
       return;
     }
 

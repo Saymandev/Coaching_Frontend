@@ -26,6 +26,11 @@ export const AuthService = {
     return data;
   },
 
+  setPassword: async (newPass: string) => {
+    const { data } = await api.post('/auth/set-password', { newPass });
+    return data;
+  },
+
   refresh: async () => {
     const { data } = await api.post('/auth/refresh');
     return data;

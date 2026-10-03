@@ -53,8 +53,8 @@ export default function AdminLayout({
           <ShieldCheck className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-brand-500" />
         </div>
         <div className="text-center space-y-2">
-           <h2 className="text-sm font-black uppercase tracking-[0.5em] text-brand-500">Recalibrating Identity</h2>
-           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40 animate-pulse">Synchronizing with Institutional Matrix...</p>
+           <h2 className="text-sm font-black uppercase tracking-[0.3em] text-brand-500">Loading</h2>
+           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Please wait...</p>
         </div>
       </div>
     );

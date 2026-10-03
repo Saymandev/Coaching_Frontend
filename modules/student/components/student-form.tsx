@@ -342,7 +342,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
                   <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[10px] text-amber-600 dark:text-amber-400 font-medium leading-relaxed animate-in fade-in slide-in-from-top-2 duration-300">
                     <span className="font-bold uppercase tracking-wider block mb-1">Important:</span>
                     The guardian will log in using the <strong>Guardian Phone Number</strong> specified below. 
-                    The default password will be <strong>123456</strong>.
+                    The default password is <strong>123456</strong>. They must set a new password after the first sign-in.
                     <br/><br/>
                     <em>Note: The guardian phone must be different from the student's phone number.</em>
                   </div>
