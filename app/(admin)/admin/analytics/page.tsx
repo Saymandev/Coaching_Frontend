@@ -325,10 +325,10 @@ export default function AnalyticsPage() {
                      <AlertTriangle className="h-7 w-7 text-rose-500 shrink-0" />
                   </div>
                   <div className="flex-1">
-                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Risk Assessment</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Inactivity Risk</span>
                      <div className="flex items-baseline gap-2">
                         <h4 className="text-4xl font-black italic tracking-tighter leading-none mt-1 text-foreground">{stats?.dropoutRiskCount || '0'}</h4>
-                        <span className="text-[10px] font-black uppercase text-rose-500/60 tracking-widest">In-Active</span>
+                        <span className="text-[10px] font-black uppercase text-rose-500/60 tracking-widest">14-Day Inactive</span>
                      </div>
                   </div>
                </div>
