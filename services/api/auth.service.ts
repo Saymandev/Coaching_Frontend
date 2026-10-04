@@ -11,8 +11,12 @@ export const AuthService = {
     return data;
   },
 
-  logout: async () => {
-    const { data } = await api.post('/auth/logout');
+  logout: async (token?: string | null) => {
+    const { data } = await api.post(
+      '/auth/logout',
+      {},
+      token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
+    );
     return data;
   },
 
