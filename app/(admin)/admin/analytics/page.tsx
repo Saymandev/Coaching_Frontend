@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAnalytics } from '@/hooks/api/use-analytics';
+import { useBatches } from '@/hooks/api/use-batches';
 import { AnalyticsService } from '@/services/analytics-service';
 import { 
   Activity, 
@@ -18,8 +19,16 @@ import {
   ExternalLink,
   Mail,
   Phone,
+  PhoneCall,
+  CalendarDays,
+  Filter,
   Search,
-  Users
+  Users,
+  Clock3,
+  CheckCircle2,
+  MessageSquareText,
+  UserRoundCheck,
+  RefreshCw
 } from 'lucide-react';
 import { 
   CartesianGrid, 
@@ -51,20 +60,127 @@ import { format } from 'date-fns';
 
 export default function AnalyticsPage() {
   const { revenueTrends, stats, isLoading } = useAnalytics();
+  const { batches } = useBatches();
   const [isRiskModalOpen, setIsRiskModalOpen] = useState(false);
-  const [atRiskStudents, setAtRiskStudents] = useState<any[]>([]);
   const [isFetchingRisk, setIsFetchingRisk] = useState(false);
+  const [riskDate, setRiskDate] = useState('');
+  const [riskBatchId, setRiskBatchId] = useState('all');
+  const [riskExamId, setRiskExamId] = useState('all');
+  const [riskInquiryStatus, setRiskInquiryStatus] = useState('ALL');
+  const [riskSearch, setRiskSearch] = useState('');
+  const [riskPage, setRiskPage] = useState(1);
+  const [riskRefreshKey, setRiskRefreshKey] = useState(0);
+  const [riskRegistry, setRiskRegistry] = useState<any>({
+    data: [],
+    total: 0,
+    totalPages: 0,
+    summary: { total: 0, contacted: 0, noAnswer: 0, followUp: 0, resolved: 0, notContacted: 0 },
+    exams: [],
+  });
+  const [riskExams, setRiskExams] = useState<any[]>([]);
+  const [riskNotice, setRiskNotice] = useState('');
+  const [inquiryTarget, setInquiryTarget] = useState<any | null>(null);
+  const [inquiryStatus, setInquiryStatus] = useState<'CONTACTED' | 'NO_ANSWER' | 'FOLLOW_UP' | 'RESOLVED' | 'NOT_INTERESTED'>('CONTACTED');
+  const [inquiryNote, setInquiryNote] = useState('');
+  const [inquiryFollowUp, setInquiryFollowUp] = useState('');
+  const [isSavingInquiry, setIsSavingInquiry] = useState(false);
 
-  const fetchRiskStudents = async () => {
+  const getLocalDateKey = (value: Date) => {
+    const offset = value.getTimezoneOffset();
+    return new Date(value.getTime() - offset * 60000).toISOString().slice(0, 10);
+  };
+
+  const fetchRiskStudents = () => {
+    setRiskDate(getLocalDateKey(new Date()));
+    setRiskBatchId('all');
+    setRiskExamId('all');
+    setRiskInquiryStatus('ALL');
+    setRiskSearch('');
+    setRiskPage(1);
+    setRiskNotice('');
+    setIsRiskModalOpen(true);
+  };
+
+  useEffect(() => {
+    if (!isRiskModalOpen || !riskDate) return;
+    let cancelled = false;
+
+    AnalyticsService.getRiskAssessmentExams({
+      date: riskDate,
+      batchId: riskBatchId === 'all' ? undefined : riskBatchId,
+    })
+      .then((items) => {
+        if (cancelled) return;
+        setRiskExams(items || []);
+        if (riskExamId !== 'all' && !(items || []).some((exam: any) => exam._id === riskExamId)) {
+          setRiskExamId('all');
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setRiskExams([]);
+      });
+
+    return () => { cancelled = true; };
+  }, [isRiskModalOpen, riskDate, riskBatchId, riskExamId]);
+
+  useEffect(() => {
+    if (!isRiskModalOpen || !riskDate) return;
+    let cancelled = false;
     setIsFetchingRisk(true);
+
+    AnalyticsService.getRiskAssessment({
+      date: riskDate,
+      batchId: riskBatchId === 'all' ? undefined : riskBatchId,
+      examId: riskExamId === 'all' ? undefined : riskExamId,
+      inquiryStatus: riskInquiryStatus,
+      search: riskSearch || undefined,
+      page: riskPage,
+      limit: 20,
+    })
+      .then((data) => {
+        if (cancelled) return;
+        setRiskRegistry(data || { data: [], summary: {} });
+        setRiskNotice(data?.notice || '');
+      })
+      .catch((error) => {
+        console.error('Failed to fetch risk assessment:', error);
+        if (!cancelled) {
+          setRiskRegistry({ data: [], total: 0, totalPages: 0, summary: {} });
+          setRiskNotice('Risk assessment could not be loaded. Please try again.');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setIsFetchingRisk(false);
+      });
+
+    return () => { cancelled = true; };
+  }, [isRiskModalOpen, riskDate, riskBatchId, riskExamId, riskInquiryStatus, riskSearch, riskPage, riskRefreshKey]);
+
+  const openInquiryDialog = (student: any) => {
+    setInquiryTarget(student);
+    setInquiryStatus(student.inquiry?.status || 'CONTACTED');
+    setInquiryNote(student.inquiry?.note || '');
+    setInquiryFollowUp(student.inquiry?.nextFollowUpAt ? new Date(student.inquiry.nextFollowUpAt).toISOString().slice(0, 16) : '');
+  };
+
+  const saveInquiry = async () => {
+    if (!inquiryTarget) return;
+    setIsSavingInquiry(true);
     try {
-      const data = await AnalyticsService.getAtRiskStudents();
-      setAtRiskStudents(data);
-      setIsRiskModalOpen(true);
+      await AnalyticsService.updateRiskInquiry(inquiryTarget._id, {
+        batchId: inquiryTarget.batch._id,
+        examId: inquiryTarget.exam._id,
+        date: riskDate,
+        status: inquiryStatus,
+        note: inquiryNote,
+        nextFollowUpAt: inquiryFollowUp || undefined,
+      });
+      setInquiryTarget(null);
+      setRiskRefreshKey((value) => value + 1);
     } catch (error) {
-      console.error('Failed to fetch at-risk students:', error);
+      console.error('Failed to save risk inquiry:', error);
     } finally {
-      setIsFetchingRisk(false);
+      setIsSavingInquiry(false);
     }
   };
 
@@ -252,99 +368,386 @@ export default function AnalyticsPage() {
 
       {/* Risk Discovery Dialog */}
       <Dialog open={isRiskModalOpen} onOpenChange={setIsRiskModalOpen}>
-        <DialogContent className="w-[calc(100%-1rem)] sm:w-full max-w-4xl bg-card border-border text-foreground rounded-[1.5rem] sm:rounded-[2rem] p-0 overflow-hidden shadow-2xl">
-          <div className="p-5 sm:p-8 border-b border-border/50 bg-muted/50">
+        <DialogContent className="w-[calc(100%-0.75rem)] sm:w-full max-w-7xl bg-card border-border text-foreground rounded-[1.25rem] sm:rounded-[2rem] p-0 overflow-hidden shadow-2xl">
+          <div className="p-4 sm:p-6 lg:p-8 border-b border-border/50 bg-muted/40">
             <DialogHeader>
-               <div className="flex items-center gap-3 text-rose-500 mb-2">
-                  <AlertTriangle className="h-5 w-5" />
-                  <span className="text-[10px] font-black uppercase tracking-[0.3em]">Diagnostic Alert: Dropout Vector</span>
-               </div>
-               <DialogTitle className="text-2xl sm:text-3xl font-black italic tracking-tighter uppercase">At-Risk Student Registry</DialogTitle>
-               <DialogDescription className="text-[10px] sm:text-xs font-bold text-muted-foreground uppercase tracking-widest">
-                  The following students have demonstrated 0% active engagement across all tactical units for more than 14 cycles.
-               </DialogDescription>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <div className="flex items-center gap-3 text-rose-500 mb-2">
+                    <AlertTriangle className="h-5 w-5" />
+                    <span className="text-[10px] font-black uppercase tracking-[0.3em]">Risk Assessment</span>
+                  </div>
+                  <DialogTitle className="text-xl sm:text-3xl font-black italic tracking-tighter uppercase">Missed Exam Registry</DialogTitle>
+                  <DialogDescription className="mt-2 max-w-3xl text-[9px] sm:text-xs font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">
+                    Find students who were enrolled in the selected batch and did not start or submit the selected exam after it finished.
+                  </DialogDescription>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setRiskRefreshKey((value) => value + 1)}
+                  className="h-10 rounded-xl border-border text-[9px] font-black uppercase tracking-widest"
+                >
+                  <RefreshCw className="mr-2 h-3.5 w-3.5" />
+                  Refresh
+                </Button>
+              </div>
             </DialogHeader>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+              <div className="space-y-1.5">
+                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                  <CalendarDays className="h-3.5 w-3.5" /> Date
+                </label>
+                <Input
+                  type="date"
+                  value={riskDate}
+                  onChange={(event) => { setRiskDate(event.target.value); setRiskExamId('all'); setRiskPage(1); }}
+                  className="h-11 rounded-xl bg-background border-border text-xs font-bold"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                  <LayoutGrid className="h-3.5 w-3.5" /> Batch
+                </label>
+                <Select value={riskBatchId} onValueChange={(value) => { setRiskBatchId(value); setRiskExamId('all'); setRiskPage(1); }}>
+                  <SelectTrigger className="h-11 rounded-xl bg-background border-border text-xs font-bold">
+                    <SelectValue placeholder="All batches" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All batches</SelectItem>
+                    {(batches || []).map((batch: any) => (
+                      <SelectItem key={batch._id} value={batch._id}>{batch.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                  <Filter className="h-3.5 w-3.5" /> Exam
+                </label>
+                <Select value={riskExamId} onValueChange={(value) => { setRiskExamId(value); setRiskPage(1); }}>
+                  <SelectTrigger className="h-11 rounded-xl bg-background border-border text-xs font-bold">
+                    <SelectValue placeholder="All exams" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All exams</SelectItem>
+                    {riskExams.map((exam: any) => (
+                      <SelectItem key={exam._id} value={exam._id}>{exam.title}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                  <UserRoundCheck className="h-3.5 w-3.5" /> Inquiry
+                </label>
+                <Select value={riskInquiryStatus} onValueChange={(value) => { setRiskInquiryStatus(value); setRiskPage(1); }}>
+                  <SelectTrigger className="h-11 rounded-xl bg-background border-border text-xs font-bold">
+                    <SelectValue placeholder="Any inquiry state" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ALL">All students</SelectItem>
+                    <SelectItem value="NOT_CONTACTED">Not contacted</SelectItem>
+                    <SelectItem value="CONTACTED">Contacted</SelectItem>
+                    <SelectItem value="NO_ANSWER">No answer</SelectItem>
+                    <SelectItem value="FOLLOW_UP">Follow-up</SelectItem>
+                    <SelectItem value="RESOLVED">Resolved</SelectItem>
+                    <SelectItem value="NOT_INTERESTED">Not interested</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                  <Search className="h-3.5 w-3.5" /> Search
+                </label>
+                <Input
+                  value={riskSearch}
+                  onChange={(event) => { setRiskSearch(event.target.value); setRiskPage(1); }}
+                  placeholder="Name / roll / phone"
+                  className="h-11 rounded-xl bg-background border-border text-xs font-bold"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+              {[
+                ['Total', riskRegistry.summary?.total || 0, 'text-foreground'],
+                ['Not Contacted', riskRegistry.summary?.notContacted || 0, 'text-rose-500'],
+                ['Contacted', riskRegistry.summary?.contacted || 0, 'text-emerald-500'],
+                ['No Answer', riskRegistry.summary?.noAnswer || 0, 'text-amber-500'],
+                ['Follow-up', riskRegistry.summary?.followUp || 0, 'text-blue-500'],
+                ['Resolved', riskRegistry.summary?.resolved || 0, 'text-cyan-500'],
+              ].map(([label, value, tone]) => (
+                <div key={String(label)} className="rounded-xl border border-border/60 bg-background/60 px-3 py-2.5">
+                  <div className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">{label}</div>
+                  <div className={cn("mt-1 text-xl font-black italic tracking-tight", tone as string)}>{String(value)}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="p-4 sm:p-8 max-h-[60vh] overflow-auto">
-            <Table className="min-w-[680px]">
-              <TableHeader>
-                <TableRow className="border-border/50 hover:bg-transparent">
-                  <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Student Identity</TableHead>
-                  <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Contact Channel</TableHead>
-                  <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Last Presence</TableHead>
-                  <TableHead className="text-right text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Intervention</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {atRiskStudents.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={4} className="h-32 text-center">
-                       <div className="flex flex-col items-center gap-2 opacity-20">
-                          <Users className="h-8 w-8" />
-                          <p className="text-[10px] font-black uppercase tracking-widest">All student vectors are active</p>
-                       </div>
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  atRiskStudents.map((student) => (
-                    <TableRow key={student._id} className="border-border/50 hover:bg-muted/50 group transition-colors">
-                      <TableCell>
-                        <div className="flex items-center gap-3">
-                           <div className="h-10 w-10 rounded-xl bg-muted/50 border border-border flex items-center justify-center text-xs font-black">
-                              {student.fullName.charAt(0)}
-                           </div>
-                           <div className="space-y-0.5">
+          {riskNotice && (
+            <div className="mx-4 mt-4 sm:mx-6 lg:mx-8 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-[9px] font-bold uppercase tracking-widest text-amber-500">
+              {riskNotice}
+            </div>
+          )}
+
+          <div className="p-3 sm:p-5 lg:p-8 max-h-[56vh] overflow-auto">
+            {isFetchingRisk ? (
+              <div className="flex min-h-48 items-center justify-center">
+                <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                  <RefreshCw className="h-4 w-4 animate-spin" /> Analyzing attendance...
+                </div>
+              </div>
+            ) : riskRegistry.data?.length === 0 ? (
+              <div className="min-h-48 flex flex-col items-center justify-center text-center">
+                <CheckCircle2 className="h-10 w-10 text-emerald-500/50" />
+                <p className="mt-3 text-xs font-black uppercase tracking-widest">No missed students match these filters</p>
+                <p className="mt-1 max-w-md text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
+                  Try another date, batch, exam, inquiry status, or search term.
+                </p>
+              </div>
+            ) : (
+              <>
+                <div className="hidden md:block overflow-x-auto">
+                  <Table className="min-w-[1000px]">
+                    <TableHeader>
+                      <TableRow className="border-border/50 hover:bg-transparent">
+                        <TableHead className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Student</TableHead>
+                        <TableHead className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Batch / Exam</TableHead>
+                        <TableHead className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Guardian</TableHead>
+                        <TableHead className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Inquiry</TableHead>
+                        <TableHead className="text-right text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Action</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {riskRegistry.data.map((student: any) => (
+                        <TableRow key={student._id + student.exam._id} className="border-border/50 hover:bg-muted/50">
+                          <TableCell>
+                            <div className="space-y-1">
                               <p className="font-black italic tracking-tight">{student.fullName}</p>
-                              <p className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">ID: {student._id.toString().slice(-6)}</p>
-                           </div>
+                              <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
+                                OMR {student.omrRoll || '—'} · ID {student.studentId || '—'}
+                              </p>
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <div className="space-y-1.5">
+                              <Badge variant="outline" className="text-[8px] font-black uppercase">{student.batch?.name || '—'}</Badge>
+                              <p className="max-w-[250px] text-[9px] font-black uppercase tracking-wide text-muted-foreground">{student.exam?.title || '—'}</p>
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <div className="min-w-[180px] space-y-1">
+                              <p className="text-[10px] font-black">{student.guardianName || 'Guardian'}</p>
+                              {student.guardianPhone ? (
+                                <a href={'tel:' + student.guardianPhone} className="inline-flex items-center gap-2 text-[10px] font-black text-emerald-500 hover:underline">
+                                  <PhoneCall className="h-3.5 w-3.5" /> {student.guardianPhone}
+                                </a>
+                              ) : (
+                                <span className="text-[9px] font-bold uppercase text-muted-foreground">No guardian number</span>
+                              )}
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <div className="min-w-[160px] space-y-1.5">
+                              <Badge variant="outline" className={cn(
+                                "text-[8px] font-black uppercase",
+                                !student.inquiry && "border-rose-500/20 bg-rose-500/5 text-rose-500",
+                                student.inquiry?.status === 'CONTACTED' && "border-emerald-500/20 bg-emerald-500/5 text-emerald-500",
+                                student.inquiry?.status === 'FOLLOW_UP' && "border-blue-500/20 bg-blue-500/5 text-blue-500",
+                                student.inquiry?.status === 'NO_ANSWER' && "border-amber-500/20 bg-amber-500/5 text-amber-500",
+                                student.inquiry?.status === 'RESOLVED' && "border-cyan-500/20 bg-cyan-500/5 text-cyan-500"
+                              )}>
+                                {student.inquiry?.status?.replace(/_/g, ' ') || 'NOT CONTACTED'}
+                              </Badge>
+                              {student.inquiry?.nextFollowUpAt && (
+                                <div className="flex items-center gap-1 text-[8px] font-bold uppercase text-muted-foreground">
+                                  <Clock3 className="h-3 w-3" />
+                                  {format(new Date(student.inquiry.nextFollowUpAt), 'MMM dd, p')}
+                                </div>
+                              )}
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <div className="flex justify-end gap-2">
+                              {student.guardianPhone && (
+                                <Button asChild size="icon" variant="ghost" className="h-9 w-9 rounded-lg hover:bg-emerald-500 hover:text-white">
+                                  <a href={'tel:' + student.guardianPhone} aria-label="Call guardian"><PhoneCall className="h-4 w-4" /></a>
+                                </Button>
+                              )}
+                              <Button size="sm" onClick={() => openInquiryDialog(student)} className="h-9 rounded-lg bg-foreground text-background text-[9px] font-black uppercase tracking-widest">
+                                <MessageSquareText className="mr-2 h-3.5 w-3.5" />
+                                {student.inquiry ? 'Update Inquiry' : 'Add Inquiry'}
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+
+                <div className="grid gap-3 md:hidden">
+                  {riskRegistry.data.map((student: any) => (
+                    <div key={student._id + student.exam._id} className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-black italic tracking-tight truncate">{student.fullName}</p>
+                          <p className="mt-1 text-[8px] font-bold uppercase tracking-widest text-muted-foreground">
+                            OMR {student.omrRoll || '—'} · {student.batch?.name || '—'}
+                          </p>
                         </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="space-y-1">
-                           <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground group-hover:text-foreground transition-colors uppercase tracking-tight">
-                              <Mail className="h-3 w-3 text-rose-500/40" />
-                              {student.email}
-                           </div>
-                           <div className="flex items-center gap-2 text-[10px] font-black text-muted-foreground group-hover:text-foreground transition-colors uppercase tracking-tight">
-                              <Phone className="h-3 w-3 text-rose-500/40" />
-                              {student.phoneNumber}
-                           </div>
+                        <Badge variant="outline" className="shrink-0 border-rose-500/20 bg-rose-500/5 text-rose-500 text-[8px] font-black uppercase">MISSED</Badge>
+                      </div>
+
+                      <div className="mt-4 space-y-2.5 text-[9px]">
+                        <div>
+                          <div className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">Exam</div>
+                          <div className="mt-0.5 font-black uppercase">{student.exam?.title || '—'}</div>
                         </div>
-                      </TableCell>
-                      <TableCell>
-                         <Badge variant="outline" className="bg-rose-500/5 text-rose-500 border-rose-500/20 text-[8px] font-black uppercase">
-                            {student.lastActive ? format(new Date(student.lastActive), 'MMM dd, yyyy') : 'Never Active'}
-                         </Badge>
-                      </TableCell>
-                      <TableCell className="text-right">
-                         <div className="flex justify-end gap-2 text-rose-500">
-                            <Button size="icon" variant="ghost" className="h-8 w-8 hover:bg-rose-500 hover:text-white rounded-lg">
-                               <Mail className="h-4 w-4" />
-                            </Button>
-                            <Button size="icon" variant="ghost" className="h-8 w-8 hover:bg-rose-500 hover:text-white rounded-lg">
-                               <ExternalLink className="h-4 w-4" />
-                            </Button>
-                         </div>
-                      </TableCell>
-                    </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
+                        <div className="rounded-xl border border-border/60 bg-background/60 p-3">
+                          <div className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">Guardian</div>
+                          <div className="mt-1 font-black">{student.guardianName || 'Guardian'}</div>
+                          {student.guardianPhone ? (
+                            <a href={'tel:' + student.guardianPhone} className="mt-1 inline-flex items-center gap-2 font-black text-emerald-500">
+                              <PhoneCall className="h-3.5 w-3.5" /> {student.guardianPhone}
+                            </a>
+                          ) : (
+                            <div className="mt-1 font-bold uppercase text-muted-foreground">No phone saved</div>
+                          )}
+                        </div>
+                        <div className="flex items-center justify-between gap-3">
+                          <div>
+                            <div className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">Inquiry</div>
+                            <div className="mt-1 font-black uppercase">{student.inquiry?.status?.replace(/_/g, ' ') || 'NOT CONTACTED'}</div>
+                          </div>
+                          <Button size="sm" onClick={() => openInquiryDialog(student)} className="h-9 rounded-lg bg-foreground text-background text-[9px] font-black uppercase tracking-widest">
+                            <MessageSquareText className="mr-2 h-3.5 w-3.5" />
+                            Inquiry
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
 
-          <div className="p-5 sm:p-8 border-t border-border/50 bg-muted/30 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
-             <div className="flex items-center gap-2 text-rose-500">
-                <AlertTriangle className="h-4 w-4" />
-                <span className="text-[10px] font-black uppercase tracking-widest">Proactive Intervention Recommended</span>
-             </div>
-             <Button 
-                onClick={() => setIsRiskModalOpen(false)}
-                className="bg-white text-black text-[10px] font-black uppercase tracking-widest h-10 px-8 rounded-xl hover:bg-white/90"
-             >
-                Close Registry
-             </Button>
+          <div className="border-t border-border/50 bg-muted/30 px-4 py-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                {riskRegistry.total || 0} missed student record{riskRegistry.total === 1 ? '' : 's'}
+              </div>
+              <div className="flex items-center justify-between gap-2 sm:justify-end">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={!riskRegistry.totalPages || riskPage <= 1}
+                  onClick={() => setRiskPage((value) => Math.max(1, value - 1))}
+                  className="h-9 rounded-lg text-[9px] font-black uppercase tracking-widest"
+                >
+                  Previous
+                </Button>
+                <div className="px-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                  {riskPage} / {Math.max(1, riskRegistry.totalPages || 1)}
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={!riskRegistry.totalPages || riskPage >= riskRegistry.totalPages}
+                  onClick={() => setRiskPage((value) => value + 1)}
+                  className="h-9 rounded-lg text-[9px] font-black uppercase tracking-widest"
+                >
+                  Next
+                </Button>
+                <Button
+                  onClick={() => setIsRiskModalOpen(false)}
+                  className="h-9 rounded-lg bg-white text-black text-[9px] font-black uppercase tracking-widest hover:bg-white/90"
+                >
+                  Close
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!inquiryTarget} onOpenChange={(open) => { if (!open) setInquiryTarget(null); }}>
+        <DialogContent className="w-[calc(100%-1rem)] max-w-lg rounded-2xl border-border bg-card">
+          <DialogHeader>
+            <div className="flex items-center gap-3 text-brand-500">
+              <MessageSquareText className="h-5 w-5" />
+              <span className="text-[9px] font-black uppercase tracking-[0.3em]">Follow-up Record</span>
+            </div>
+            <DialogTitle className="text-xl sm:text-2xl font-black italic tracking-tighter uppercase">
+              {inquiryTarget?.fullName}
+            </DialogTitle>
+            <DialogDescription className="text-[9px] font-bold uppercase tracking-widest">
+              Save the latest guardian/student inquiry result for this missed exam.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">Status</label>
+                <Select value={inquiryStatus} onValueChange={(value: any) => setInquiryStatus(value)}>
+                  <SelectTrigger className="h-11 rounded-xl"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="CONTACTED">Contacted</SelectItem>
+                    <SelectItem value="NO_ANSWER">No answer</SelectItem>
+                    <SelectItem value="FOLLOW_UP">Follow-up needed</SelectItem>
+                    <SelectItem value="RESOLVED">Resolved</SelectItem>
+                    <SelectItem value="NOT_INTERESTED">Not interested</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">Next Follow-up</label>
+                <Input
+                  type="datetime-local"
+                  value={inquiryFollowUp}
+                  onChange={(event) => setInquiryFollowUp(event.target.value)}
+                  className="h-11 rounded-xl"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">Note</label>
+              <textarea
+                value={inquiryNote}
+                onChange={(event) => setInquiryNote(event.target.value)}
+                rows={5}
+                placeholder="Example: Guardian said the student was sick; call again tomorrow."
+                className="w-full resize-none rounded-xl border border-border bg-background px-3 py-3 text-xs font-medium outline-none focus:border-brand-500"
+              />
+            </div>
+
+            {inquiryTarget?.guardianPhone && (
+              <a
+                href={'tel:' + inquiryTarget.guardianPhone}
+                className="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-[10px] font-black uppercase tracking-widest text-emerald-500"
+              >
+                <PhoneCall className="h-4 w-4" />
+                Call Guardian {inquiryTarget.guardianPhone}
+              </a>
+            )}
+
+            <Button
+              onClick={saveInquiry}
+              disabled={isSavingInquiry}
+              className="w-full h-11 rounded-xl bg-brand-500 text-black text-[10px] font-black uppercase tracking-widest"
+            >
+              {isSavingInquiry ? 'Saving...' : 'Save Inquiry'}
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
