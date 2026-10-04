@@ -26,7 +26,15 @@ const processQueue = (error: any, token: string | null = null) => {
 api.interceptors.request.use((config) => {
   if (typeof window !== 'undefined') {
     const token = localStorage.getItem('auth_token');
-    if (token) {
+    const requestUrl = config.url || '';
+    const isPublicAuthRequest =
+      requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/register-public') ||
+      requestUrl.includes('/auth/refresh');
+
+    // Fresh login/register/refresh requests must never inherit a stale access
+    // token from a previous browser session.
+    if (token && !isPublicAuthRequest) {
       config.headers.Authorization = `Bearer ${token}`;
     }
   }
@@ -47,7 +55,12 @@ api.interceptors.response.use(
     // Logout is intentionally allowed to fail after local cleanup. Never turn
     // a logout 401 into a refresh request, or the old session can be resurrected.
     const requestUrl = SCHOOLalRequest?.url || '';
-    if (requestUrl.includes('/auth/logout')) {
+    const isPublicAuthRequest =
+      requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/register-public') ||
+      requestUrl.includes('/auth/refresh');
+
+    if (requestUrl.includes('/auth/logout') || isPublicAuthRequest) {
       return Promise.reject(error);
     }
 
