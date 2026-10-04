@@ -35,17 +35,17 @@ export default function AdminLayout({
     setMounted(true);
   }, []);
 
-  // Wait for persisted session restore. Treating a missing token as logged-out
-  // before hydration sends /login, and middleware then bounces admins to /admin.
-  if (!mounted || !isHydrated) {
-    return null;
-  }
-
   useEffect(() => {
     if (mounted && isHydrated && !token) {
       router.replace('/login?error=signed_out');
     }
   }, [mounted, isHydrated, token, router]);
+
+  // Wait for persisted session restore. Treating a missing token as logged-out
+  // before hydration sends /login, and middleware then bounces admins to /admin.
+  if (!mounted || !isHydrated) {
+    return null;
+  }
 
   if (!token) {
     return null;
