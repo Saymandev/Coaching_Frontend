@@ -59,7 +59,8 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const onPrompt = (event: Event) => {
-      event.preventDefault();
+      // Let Chrome manage its native install banner. We still retain the
+      // event so the in-app Add button can trigger prompt() from a user click.
       setInstallEvent(event);
       setVisible(true);
     };
