@@ -1,6 +1,7 @@
 'use client';
 
 import { useAuthStore } from '@/store/use-auth-store';
+import { useAuth } from '@/hooks/api/use-auth';
 import { useUIStore } from '@/store/use-ui-store';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -26,7 +27,8 @@ import {
 import { ThemeToggle } from '@/components/theme-toggle';
 
 export const Navbar = () => {
-  const { user, logout } = useAuthStore();
+  const { user } = useAuthStore();
+  const { logout, isLoggingOut } = useAuth();
   const { setSearchOpen, toggleSidebar } = useUIStore();
 
   return (
@@ -116,8 +118,12 @@ export const Navbar = () => {
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator className="bg-muted/50" />
-            <DropdownMenuItem onClick={logout} className="p-3 gap-3 text-xs font-bold text-red-500 focus:bg-red-500/10 cursor-pointer">
-              Decommission Identity
+            <DropdownMenuItem
+              onClick={() => logout()}
+              disabled={isLoggingOut}
+              className="p-3 gap-3 text-xs font-bold text-red-500 focus:bg-red-500/10 cursor-pointer"
+            >
+              {isLoggingOut ? 'Terminating...' : 'Decommission Identity'}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

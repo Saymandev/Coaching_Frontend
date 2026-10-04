@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 import { Sidebar } from '@/components/admin/sidebar';
 import { Navbar } from '@/components/admin/navbar';
@@ -21,6 +22,7 @@ export default function AdminLayout({
 }) {
   const [mounted, setMounted] = useState(false);
   const { isSidebarOpen, toggleSidebar } = useUIStore();
+  const router = useRouter();
   
   // Enforce session security
   // Middleware checks for a session cookie; this client check verifies the
@@ -38,6 +40,12 @@ export default function AdminLayout({
   if (!mounted || !isHydrated) {
     return null;
   }
+
+  useEffect(() => {
+    if (mounted && isHydrated && !token) {
+      router.replace('/login?error=signed_out');
+    }
+  }, [mounted, isHydrated, token, router]);
 
   if (!token) {
     return null;
