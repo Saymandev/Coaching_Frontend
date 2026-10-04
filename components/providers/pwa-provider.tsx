@@ -86,7 +86,10 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
             <Button size="sm" className="bg-brand-500 text-black h-8" onClick={install}>
               Add
             </Button>
-            <button type="button" onClick={() => setVisible(false)} aria-label="Dismiss">
+            <button type="button" onClick={() => {
+              setVisible(false);
+              setInstallEvent(null);
+            }} aria-label="Dismiss">
               <X className="h-4 w-4" />
             </button>
           </div>
