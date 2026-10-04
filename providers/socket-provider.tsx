@@ -8,6 +8,8 @@ import api from '@/lib/api-client';
 import { useQueryClient } from '@tanstack/react-query';
 import { playNotificationSound } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { useAuthStore } from '@/store/use-auth-store';
+import { readJwtSid } from '@/lib/jwt-sid';
 
 interface SocketContextType {
   socket: Socket | null;
@@ -29,12 +31,25 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
   const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
   const [onlineUsers, setOnlineUsers] = useState<Set<string>>(new Set());
+  const authToken = useAuthStore((state) => state.token);
+  const authUserId = useAuthStore((state) => state.user?.id);
 
   useEffect(() => {
-    const token = localStorage.getItem('auth_token');
+    const token =
+      authToken ||
+      (typeof window !== 'undefined'
+        ? localStorage.getItem('auth_token')
+        : null);
+
+    if (!token || !authUserId) return;
+
     const socketInstance = io(process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:5000', {
       auth: {
-        token: token,
+        token,
+      },
+      // The backend uses this room to target FORCE_LOGOUT events to this user.
+      query: {
+        userId: authUserId,
       },
       transports: ['websocket'],
     });
@@ -75,7 +90,7 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     return () => {
       socketInstance.disconnect();
     };
-  }, []);
+  }, [authToken, authUserId]);
 
   const isUserOnline = useCallback((userId: string) => {
     return onlineUsers.has(userId);
@@ -189,12 +204,35 @@ function GlobalCallListener() {
       });
     };
 
+    const handleForceLogout = (data: { sid?: string; reason?: string }) => {
+      const currentToken = useAuthStore.getState().token;
+      const currentSid = readJwtSid(currentToken);
+
+      // A normal device replacement sends the kicked session id. Only that
+      // browser should be logged out. An event without sid means invalidate all.
+      if (data.sid && data.sid !== currentSid) return;
+
+      useAuthStore.getState().logout();
+      queryClient.clear();
+
+      toast({
+        title: 'Signed out',
+        description:
+          data.reason ||
+          'This device is no longer authorized for this account.',
+        variant: 'destructive',
+      });
+
+      window.location.replace('/login?error=security_breach');
+    };
+
     socket.on('incoming-call', handleIncomingCall);
     socket.on('call-response', handleCallResponse);
     socket.on('directMessage', handleDirectMessage);
     socket.on('call-cancelled', handleCallCancelled);
     socket.on('call-busy', handleCallBusy);
     socket.on('call-ended', handleCallEnded);
+    socket.on('FORCE_LOGOUT', handleForceLogout);
 
     return () => {
       socket.off('incoming-call', handleIncomingCall);
@@ -203,6 +241,7 @@ function GlobalCallListener() {
       socket.off('call-cancelled', handleCallCancelled);
       socket.off('call-busy', handleCallBusy);
       socket.off('call-ended', handleCallEnded);
+      socket.off('FORCE_LOGOUT', handleForceLogout);
     };
   }, [socket, queryClient, toast, activeCallData]);
 

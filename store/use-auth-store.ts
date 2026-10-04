@@ -97,6 +97,9 @@ export const useAuthStore = create<AuthState>()(
         if (typeof window !== 'undefined') {
           localStorage.removeItem('auth_token');
           clearSessionCookies();
+          // Clear Zustand's persisted copy too, otherwise rehydration can
+          // briefly restore the previous authenticated state after logout.
+          useAuthStore.persist.clearStorage();
         }
         set({ user: null, token: null });
       },

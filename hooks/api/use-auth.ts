@@ -74,20 +74,27 @@ export const useAuth = () => {
   });
 
   const logout = useMutation({
-    mutationFn: () => AuthService.logout(),
-    // Clear client and proxy-visible session state before waiting for the API.
-    // Otherwise a failed/slow logout leaves /login blank while the auth layout
-    // still sees the persisted token and the proxy redirects back to the app.
+    mutationFn: (token: string | null) => AuthService.logout(token),
+    // Clear client state immediately, but pass the pre-clear token to the
+    // backend so this exact session is revoked instead of losing Authorization.
     onMutate: () => {
+      const token =
+        useAuthStore.getState().token ||
+        (typeof window !== 'undefined'
+          ? localStorage.getItem('auth_token')
+          : null);
+
       clearStore();
       queryClient.clear();
+
+      return { token };
     },
     onSettled: () => {
       toast({
         title: 'Signed out',
         description: 'You have been signed out.',
       });
-      window.location.assign('/login');
+      window.location.replace('/login?error=signed_out');
     },
   });
 
@@ -96,7 +103,14 @@ export const useAuth = () => {
     isLoggingIn: login.isPending,
     register: register.mutate,
     isRegistering: register.isPending,
-    logout: logout.mutate,
+    logout: () => {
+      const token =
+        useAuthStore.getState().token ||
+        (typeof window !== 'undefined'
+          ? localStorage.getItem('auth_token')
+          : null);
+      logout.mutate(token);
+    },
     isLoggingOut: logout.isPending,
     error: login.error || register.error,
   };
