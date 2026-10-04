@@ -300,7 +300,8 @@ function SystemParamsTab() {
 
   const sections = [
     { title: 'Institutional Identity', description: 'Manage core branding.', icon: Building2, keys: ['INSTITUTION_NAME'], labels: { INSTITUTION_NAME: 'Institution Name' } },
-    { title: 'Support Matrix', description: 'Configure active communication channels.', icon: MessageSquare, keys: ['SUPPORT_PHONE', 'SUPPORT_EMAIL', 'WHATSAPP_LINK'], labels: { SUPPORT_PHONE: 'Support Hotline', SUPPORT_EMAIL: 'Official Support Email', WHATSAPP_LINK: 'WhatsApp Liaison Number' } }
+    { title: 'Support Matrix', description: 'Configure active communication channels.', icon: MessageSquare, keys: ['SUPPORT_PHONE', 'SUPPORT_EMAIL', 'WHATSAPP_LINK'], labels: { SUPPORT_PHONE: 'Support Hotline', SUPPORT_EMAIL: 'Official Support Email', WHATSAPP_LINK: 'WhatsApp Liaison Number' } },
+    { title: 'Password Recovery Policy', description: 'Control student self-service recovery limits.', icon: ShieldAlert, keys: ['AUTH_FORGOT_PASSWORD_MAX_REQUESTS', 'AUTH_FORGOT_PASSWORD_WINDOW_HOURS', 'AUTH_PASSWORD_RESET_COOLDOWN_DAYS'], labels: { AUTH_FORGOT_PASSWORD_MAX_REQUESTS: 'Max recovery requests', AUTH_FORGOT_PASSWORD_WINDOW_HOURS: 'Recovery window (hours)', AUTH_PASSWORD_RESET_COOLDOWN_DAYS: 'Reset cooldown (days)' } }
   ];
 
   return (

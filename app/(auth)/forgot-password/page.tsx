@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
   const onReset = async (data: z.infer<typeof resetSchema>) => {
     setIsLoading(true);
     try {
-      await AuthService.resetPassword({ email: data.identifier, otp: data.otp, newPass: data.newPass });
+      await AuthService.resetPassword({ identifier: data.identifier, otp: data.otp, newPass: data.newPass });
       setStep('success');
       toast({
         title: 'Password Reset Successful',
@@ -121,7 +121,7 @@ export default function ForgotPasswordPage() {
         </CardTitle>
         <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
            {step === 'request' 
-             ? 'Enter your phone number or email and we will send you a verification code.' 
+             ? 'Enter your phone number or email. Recovery requests are protected by the academy security policy.' 
              : 'Enter the verification code and set your new password.'}
         </CardDescription>
       </CardHeader>
