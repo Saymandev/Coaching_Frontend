@@ -39,8 +39,15 @@ api.interceptors.response.use(
   async (error) => {
     const SCHOOLalRequest = error.config;
 
-    // Do not attempt to refresh tokens during Server-Side Rendering
+    // Do not attempt to refresh tokens during Server-Side Rendering.
     if (typeof window === 'undefined') {
+      return Promise.reject(error);
+    }
+
+    // Logout is intentionally allowed to fail after local cleanup. Never turn
+    // a logout 401 into a refresh request, or the old session can be resurrected.
+    const requestUrl = SCHOOLalRequest?.url || '';
+    if (requestUrl.includes('/auth/logout')) {
       return Promise.reject(error);
     }
 
@@ -59,6 +66,19 @@ api.interceptors.response.use(
       SCHOOLalRequest._retry = true;
       isRefreshing = true;
 
+      // Remember which client access token triggered this refresh. If logout
+      // or another login changes it while refresh is in flight, do not restore
+      // the stale session into the browser.
+      const refreshStartedWithToken =
+        typeof window !== 'undefined'
+          ? localStorage.getItem('auth_token')
+          : null;
+
+      if (!refreshStartedWithToken) {
+        isRefreshing = false;
+        return Promise.reject(error);
+      }
+
       try {
         const { data } = await axios.post(
           `${api.defaults.baseURL}/auth/refresh`,
@@ -67,6 +87,18 @@ api.interceptors.response.use(
         );
 
         const { access_token } = data;
+
+        if (
+          !localStorage.getItem('auth_token') ||
+          localStorage.getItem('auth_token') !== refreshStartedWithToken
+        ) {
+          const authChangedError = new axios.CanceledError(
+            'Authentication state changed while refreshing the session.',
+          );
+          processQueue(authChangedError, null);
+          return Promise.reject(authChangedError);
+        }
+
         localStorage.setItem('auth_token', access_token);
         
         // Sync the Zustand store state so the whole app knows we have a new token
