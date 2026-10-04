@@ -47,6 +47,12 @@ export default function AdminLayout({
     return null;
   }
 
+  useEffect(() => {
+    if (mounted && isHydrated && !token) {
+      router.replace('/login?error=signed_out');
+    }
+  }, [mounted, isHydrated, token, router]);
+
   if (!token) {
     return null;
   }
