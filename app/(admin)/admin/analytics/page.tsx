@@ -63,6 +63,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
 
 export default function AnalyticsPage() {
   const { revenueTrends, stats, isLoading } = useAnalytics();
