@@ -16,9 +16,7 @@ import {
   LayoutGrid,
   Zap,
   BarChart3,
-  ExternalLink,
-  Mail,
-  Phone,
+  
   PhoneCall,
   CalendarDays,
   Filter,
@@ -56,6 +54,14 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { format } from 'date-fns';
 
 export default function AnalyticsPage() {
