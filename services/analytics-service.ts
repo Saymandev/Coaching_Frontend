@@ -22,6 +22,29 @@ export const AnalyticsService = {
     return data;
   },
 
+
+  getRiskAssessmentExams: async (params?: { date?: string; batchId?: string }) => {
+    const { data } = await api.get<any[]>('/analytics/risk-assessment/exams', { params });
+    return data;
+  },
+
+  getRiskAssessment: async (params?: any) => {
+    const { data } = await api.get<any>('/analytics/risk-assessment', { params });
+    return data;
+  },
+
+  updateRiskInquiry: async (studentId: string, payload: {
+    batchId: string;
+    examId: string;
+    date?: string;
+    status: 'CONTACTED' | 'NO_ANSWER' | 'FOLLOW_UP' | 'RESOLVED' | 'NOT_INTERESTED';
+    note?: string;
+    nextFollowUpAt?: string;
+  }) => {
+    const { data } = await api.patch<any>('/analytics/risk-assessment/student/' + studentId + '/inquiry', payload);
+    return data;
+  },
+
   getStudentReport: async (studentId: string) => {
     const { data } = await api.get<any>(`/analytics/student-report/${studentId}`);
     return data;
