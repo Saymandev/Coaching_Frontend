@@ -11,8 +11,53 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
 
-    navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+    let disposed = false;
+    const hadController = Boolean(navigator.serviceWorker.controller);
 
+    const registerAndCheckForUpdates = async () => {
+      try {
+        const registration = await navigator.serviceWorker.register('/sw.js');
+
+        // Explicitly check on app startup so an installed PWA does not stay on
+        // an old frontend longer than the browser's normal update interval.
+        await registration.update();
+
+        if (!hadController || disposed) return;
+
+        const onControllerChange = () => {
+          if (disposed) return;
+
+          // Avoid an update -> reload -> update loop in the same page session.
+          const reloadKey = 'pwa-update-reloaded';
+          if (sessionStorage.getItem(reloadKey) === '1') return;
+
+          sessionStorage.setItem(reloadKey, '1');
+          window.location.reload();
+        };
+
+        navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
+
+        return () => {
+          disposed = true;
+          navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange);
+        };
+      } catch {
+        // PWA support must never block the normal web application.
+      }
+    };
+
+    let cleanup: (() => void) | undefined;
+    void registerAndCheckForUpdates().then((fn) => {
+      cleanup = fn;
+    });
+
+    return () => {
+      disposed = true;
+      cleanup?.();
+    };
+  }, []);
+
+  useEffect(() => {
     const onPrompt = (event: Event) => {
       event.preventDefault();
       setInstallEvent(event);
