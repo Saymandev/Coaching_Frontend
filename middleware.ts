@@ -31,6 +31,12 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const mustChangePassword = request.cookies.get('must_change_password')?.value === '1';
 
+  // Always allow the login page to render. A stale auth cookie must never
+  // trap a student away from a fresh login attempt.
+  if (pathname === '/login') {
+    return NextResponse.next();
+  }
+
   if (signedIn && mustChangePassword && pathname !== '/set-password') {
     return NextResponse.redirect(new URL('/set-password', request.url));
   }
@@ -79,7 +85,7 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  if (signedIn && (pathname === '/login' || pathname === '/register')) {
+  if (signedIn && pathname === '/register') {
     return redirectAfterAuth(request, role);
   }
 
