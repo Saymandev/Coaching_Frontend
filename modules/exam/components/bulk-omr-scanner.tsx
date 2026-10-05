@@ -150,7 +150,9 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
           setProgressLabel(
             status.status === 'queued'
               ? `Queued — ${total} scan records...`
-              : `Processing ${processed} / ${total}`
+              : processed === total && status.status === 'processing'
+                ? 'Checking duplicate rolls and saving unique sheets...'
+                : `Processing ${processed} / ${total}`
           );
 
           if (status.status === 'complete') {
@@ -227,7 +229,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
 
     setIsSaving(true);
     try {
-      await api.post('/omr/scan/confirm-flagged', {
+      const { data } = await api.post('/omr/scan/confirm-flagged', {
         examId,
         studentId,
         totalScore: flagItem.scanResult.totalScore,
@@ -240,6 +242,15 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
           confidence: r.confidence,
         })),
       });
+
+      if (data.processed?.length !== 1) {
+        toast({
+          title: 'Result Needs Review',
+          description: data.skipped?.[0]?.reason || 'This sheet was not saved.',
+          variant: 'destructive',
+        });
+        return;
+      }
 
       // Move from flagged to autoSaved
       setAutoSaved(prev => [...prev, {
@@ -548,7 +559,9 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                 <div className="p-4 rounded-2xl bg-muted/50 border border-border space-y-3">
                   <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">
                     {item.flagType === 'duplicate'
-                      ? `⚠️ DUPLICATE ROLL: Detected as ${item.detectedStudent?.name} (${item.detectedStudent?.regNo}) who is already graded. Search & Select the correct student below:`
+                      ? item.duplicateScope === 'upload'
+                        ? `⚠️ DUPLICATE ROLL: ${item.duplicateCount} sheets share roll ${sr.detectedRegNumber} in this upload. All are held for review; none were auto-saved. Verify each sheet and select the correct student below:`
+                        : `⚠️ DUPLICATE ROLL: Detected as ${item.detectedStudent?.name} (${item.detectedStudent?.regNo}) who is already graded. Search & Select the correct student below:`
                       : item.detectedStudent 
                         ? `Detected: ${item.detectedStudent.name} (${item.detectedStudent.regNo})` 
                         : 'Search by Roll / Select Student'}
@@ -670,3 +683,4 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
     </Dialog>
   );
 }
+
