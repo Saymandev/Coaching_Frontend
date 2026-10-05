@@ -248,14 +248,12 @@ export default function ResultsPage() {
            }
         }
 
-        const examDate = selectedExam?.createdAt ? new Date(selectedExam.createdAt).toLocaleDateString('en-US', {
+        const publicationDate = new Date().toLocaleDateString('en-US', {
+          timeZone: 'Asia/Dhaka',
           year: 'numeric',
           month: 'long',
-          day: 'numeric'
-        }) : new Date().toLocaleDateString();
-
-        const actualCourseId = selectedCourseId || selectedExam?.course?._id || selectedExam?.course;
-        const selectedCourse = courses?.find((c: any) => c._id === actualCourseId);
+          day: 'numeric',
+        });
         const logoImgTag = `<img src="https://res.cloudinary.com/dy9yjhmex/image/upload/v1785080222/curriculum_assets/uagp7axt6xh4jkkcxnmh.jpg" style="height: 60px; width: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;" alt="Logo" />`;
 
         const hasGrace = isCombinedMode 
@@ -265,6 +263,11 @@ export default function ResultsPage() {
         const hasWritten = isCombinedMode 
            ? allResults.some(r => (r.writtenMarks || 0) > 0) 
            : (fullExam?.globalBonusMarks || 0) > 0;
+
+        const columnCount = Object.entries(printCols).reduce((count, [column, enabled]) => {
+          if (!enabled || (column === 'written' && !hasWritten) || (column === 'grace' && !hasGrace)) return count;
+          return count + (column === 'merit' ? 2 : 1);
+        }, 0);
 
         let currentRank = 1;
         let previousScore: number | null = null;
@@ -387,26 +390,55 @@ export default function ResultsPage() {
                 .result-table {
                   width: 100%;
                   border-collapse: collapse;
-                  margin-top: 15px;
+                  margin-top: 0;
                   font-size: 12px;
                   border: 1px solid #000000;
                 }
+                .result-table thead {
+                  display: table-header-group;
+                  break-inside: avoid;
+                }
+                .result-table tr {
+                  break-inside: avoid;
+                  page-break-inside: avoid;
+                }
+                .result-table .publication-heading {
+                  border: 0;
+                  padding: 0;
+                }
+                .result-table tfoot {
+                  display: table-footer-group;
+                }
+                .result-table .footer-space {
+                  height: 15mm;
+                  border: 0;
+                  padding: 0;
+                }
                 .result-table th {
+                  width: auto !important;
                   background-color: #ffffff;
                   color: #000000;
                   font-weight: bold;
                   text-transform: uppercase;
                   padding: 8px 6px;
                   border: 1px solid #000000;
-                  font-size: 11px;
+                  font-size: 9px;
+                  padding: 6px 3px;
+                }
+                .result-table th.student-name-column {
+                  width: 20% !important;
                 }
                 .result-table td {
+                  font-size: 11px !important;
                   padding: 6px 6px;
                   border: 1px solid #000000;
                   color: #000000;
                 }
                 .footer {
-                  margin-top: 60px;
+                  position: fixed;
+                  bottom: 0;
+                  left: 0;
+                  right: 0;
                   display: flex;
                   justify-content: space-between;
                   font-size: 12px;
@@ -426,6 +458,10 @@ export default function ResultsPage() {
             </head>
             <body>
               <div class="container">
+                <table class="result-table">
+                  <thead>
+                    <tr>
+                      <td colspan="${Math.max(1, columnCount)}" class="publication-heading">
                 <div class="header-wrapper">
                   ${logoImgTag}
                     <h1 class="institution-title">Zahid Admission Care</h1>
@@ -433,13 +469,12 @@ export default function ResultsPage() {
                     <strong>Batch:</strong> ${examBatch} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Exam:</strong> ${examTitle}
                   </div>
                 </div>
-
-                <table class="result-table">
-                  <thead>
+                      </td>
+                    </tr>
                     <tr>
                       ${printCols.sl ? '<th style="width: 40px; border: 1px solid #000000; text-align: center;">SL</th>' : ''}
                       ${printCols.roll ? '<th style="width: 80px; border: 1px solid #000000; text-align: center;">Roll</th>' : ''}
-                      ${printCols.name ? '<th style="border: 1px solid #000000; text-align: left; padding-left: 8px;">Student Name</th>' : ''}
+                      ${printCols.name ? '<th class="student-name-column" style="border: 1px solid #000000; text-align: left; padding-left: 8px;">Student Name</th>' : ''}
                       ${printCols.right ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Right</th>' : ''}
                       ${printCols.wrong ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Wrong</th>' : ''}
                       ${printCols.skip ? '<th style="width: 50px; border: 1px solid #000000; text-align: center;">Skip</th>' : ''}
@@ -455,11 +490,14 @@ export default function ResultsPage() {
                   <tbody>
                     ${rowsHtml}
                   </tbody>
+                  <tfoot>
+                    <tr><td colspan="${Math.max(1, columnCount)}" class="footer-space"></td></tr>
+                  </tfoot>
                 </table>
 
                 <div class="footer">
                   <div class="signature-box" style="border-top: none;">
-                    Date of Publication: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    Date of Publication: ${publicationDate}
                   </div>
                   <div class="signature-box">
                     Academic Director
@@ -471,10 +509,15 @@ export default function ResultsPage() {
         `);
         printWindow.document.close();
         printWindow.focus();
-        setTimeout(() => {
-          printWindow.print();
-          printWindow.close();
-        }, 500);
+        // Wait for the logo and fonts before the browser calculates page breaks.
+        await Promise.all([
+          printWindow.document.fonts.ready,
+          ...Array.from(printWindow.document.images).map(image =>
+            image.decode().catch(() => undefined),
+          ),
+        ]);
+        printWindow.print();
+        printWindow.close();
       }
     } catch (err: any) {
       console.error(err);
