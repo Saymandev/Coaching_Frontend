@@ -2,7 +2,9 @@
 
 export function toLocalBdMobile(input?: string | null): string | undefined {
   if (input == null) return undefined;
-  let value = String(input).trim();
+  let value = String(input).trim().replace(/[০-৯]/g, (digit) =>
+    String(digit.charCodeAt(0) - '০'.charCodeAt(0)),
+  );
   if (!value) return undefined;
 
   value = value.replace(/[\s\-()]/g, '');
