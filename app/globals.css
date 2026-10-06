@@ -365,6 +365,13 @@ textarea {
 
 @media screen {
   .admin-shell, .dashboard-shell, [data-slot="dialog-content"] { overflow-wrap: anywhere; }
+
+  /* Tables retain intrinsic word widths; the surrounding scroll region handles
+     narrow screens. Inherited anywhere wrapping otherwise crushes columns. */
+  :is(.admin-shell, .dashboard-shell, [data-slot="dialog-content"]) table {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
 }
 @media screen and (max-width: 639px) {
   [data-slot="dialog-content"] .flex:has(> [data-slot="button"]) { flex-wrap: wrap; }
