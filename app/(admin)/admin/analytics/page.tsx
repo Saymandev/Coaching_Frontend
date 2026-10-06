@@ -26,7 +26,8 @@ import {
   CheckCircle2,
   MessageSquareText,
   UserRoundCheck,
-  RefreshCw
+  RefreshCw,
+  Download
 } from 'lucide-react';
 import { 
   CartesianGrid, 
@@ -64,10 +65,14 @@ import {
 } from "@/components/ui/select";
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { collectRiskRegistry, riskRegistryCsv } from '@/lib/risk-registry-export';
+import { useToast } from '@/hooks/use-toast';
 
 export default function AnalyticsPage() {
   const { revenueTrends, stats, isLoading } = useAnalytics();
   const { batches } = useBatches();
+  const { toast } = useToast();
+  const [isDownloadingRisk, setIsDownloadingRisk] = useState(false);
   const [isRiskModalOpen, setIsRiskModalOpen] = useState(false);
   const [isFetchingRisk, setIsFetchingRisk] = useState(false);
   const [riskDate, setRiskDate] = useState('');
@@ -162,6 +167,32 @@ export default function AnalyticsPage() {
 
     return () => { cancelled = true; };
   }, [isRiskModalOpen, riskDate, riskBatchId, riskExamId, riskInquiryStatus, riskSearch, riskPage, riskRefreshKey]);
+
+  const downloadRiskRegistry = async () => {
+    setIsDownloadingRisk(true);
+    const date = riskDate;
+    try {
+      const rows = await collectRiskRegistry(AnalyticsService.getRiskAssessment, {
+        date,
+        batchId: riskBatchId === 'all' ? undefined : riskBatchId,
+        examId: riskExamId === 'all' ? undefined : riskExamId,
+        inquiryStatus: riskInquiryStatus,
+        search: riskSearch || undefined,
+      });
+      const url = URL.createObjectURL(new Blob([riskRegistryCsv(rows, date)], { type: 'text/csv;charset=utf-8;' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'missed-exam-registry-' + date + '.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      toast({ title: 'Download failed', description: error instanceof Error ? error.message : 'Please try again.', variant: 'destructive' });
+    } finally {
+      setIsDownloadingRisk(false);
+    }
+  };
 
   const openInquiryDialog = (student: any) => {
     setInquiryTarget(student);
@@ -375,35 +406,45 @@ export default function AnalyticsPage() {
 
       {/* Risk Discovery Dialog */}
       <Dialog open={isRiskModalOpen} onOpenChange={setIsRiskModalOpen}>
-        <DialogContent className="w-[calc(100%-0.75rem)] sm:w-full max-w-7xl bg-card border-border text-foreground rounded-[1.25rem] sm:rounded-[2rem] p-0 overflow-hidden shadow-2xl">
+        <DialogContent className="block gap-0 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-7xl max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] bg-card border-border text-foreground rounded-[1.25rem] sm:rounded-[2rem] p-0 overflow-y-auto overflow-x-hidden shadow-2xl">
           <div className="p-4 sm:p-6 lg:p-8 border-b border-border/50 bg-muted/40">
-            <DialogHeader>
+            <DialogHeader className="text-left pr-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex items-center gap-3 text-rose-500 mb-2">
                     <AlertTriangle className="h-5 w-5" />
-                    <span className="text-[10px] font-black uppercase tracking-[0.3em]">Risk Assessment</span>
+                    <span className="text-xs font-black uppercase tracking-[0.3em]">Risk Assessment</span>
                   </div>
                   <DialogTitle className="text-xl sm:text-3xl font-black italic tracking-tighter uppercase">Missed Exam Registry</DialogTitle>
-                  <DialogDescription className="mt-2 max-w-3xl text-[9px] sm:text-xs font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">
+                  <DialogDescription className="mt-2 max-w-3xl text-xs sm:text-xs font-bold text-muted-foreground uppercase tracking-wide leading-relaxed">
                     Find students who were enrolled in the selected batch and did not start or submit the selected exam after it finished.
                   </DialogDescription>
                 </div>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 shrink-0">
+                <Button
+                  onClick={downloadRiskRegistry}
+                  disabled={isDownloadingRisk || isFetchingRisk || !riskDate || !riskRegistry.total}
+                  className="h-11 rounded-xl text-xs font-bold"
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  {isDownloadingRisk ? 'Downloading...' : 'Download CSV'}
+                </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setRiskRefreshKey((value) => value + 1)}
-                  className="h-10 rounded-xl border-border text-[9px] font-black uppercase tracking-widest"
+                  className="h-11 rounded-xl border-border text-xs font-black uppercase tracking-widest"
                 >
                   <RefreshCw className="mr-2 h-3.5 w-3.5" />
                   Refresh
                 </Button>
+                </div>
               </div>
             </DialogHeader>
 
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
               <div className="space-y-1.5">
-                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                <label className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
                   <CalendarDays className="h-3.5 w-3.5" /> Date
                 </label>
                 <Input
@@ -415,7 +456,7 @@ export default function AnalyticsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                <label className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
                   <LayoutGrid className="h-3.5 w-3.5" /> Batch
                 </label>
                 <Select value={riskBatchId} onValueChange={(value) => { setRiskBatchId(value); setRiskExamId('all'); setRiskPage(1); }}>
@@ -432,7 +473,7 @@ export default function AnalyticsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                <label className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
                   <Filter className="h-3.5 w-3.5" /> Exam
                 </label>
                 <Select value={riskExamId} onValueChange={(value) => { setRiskExamId(value); setRiskPage(1); }}>
@@ -449,7 +490,7 @@ export default function AnalyticsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                <label className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
                   <UserRoundCheck className="h-3.5 w-3.5" /> Inquiry
                 </label>
                 <Select value={riskInquiryStatus} onValueChange={(value) => { setRiskInquiryStatus(value); setRiskPage(1); }}>
@@ -469,7 +510,7 @@ export default function AnalyticsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                <label className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
                   <Search className="h-3.5 w-3.5" /> Search
                 </label>
                 <Input
@@ -491,7 +532,7 @@ export default function AnalyticsPage() {
                 ['Resolved', riskRegistry.summary?.resolved || 0, 'text-cyan-500'],
               ].map(([label, value, tone]) => (
                 <div key={String(label)} className="rounded-xl border border-border/60 bg-background/60 px-3 py-2.5">
-                  <div className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">{label}</div>
+                  <div className="text-xs font-black uppercase tracking-widest text-muted-foreground">{label}</div>
                   <div className={cn("mt-1 text-xl font-black italic tracking-tight", tone as string)}>{String(value)}</div>
                 </div>
               ))}
@@ -499,15 +540,15 @@ export default function AnalyticsPage() {
           </div>
 
           {riskNotice && (
-            <div className="mx-4 mt-4 sm:mx-6 lg:mx-8 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-[9px] font-bold uppercase tracking-widest text-amber-500">
+            <div className="mx-4 mt-4 sm:mx-6 lg:mx-8 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-xs font-bold uppercase tracking-widest text-amber-500">
               {riskNotice}
             </div>
           )}
 
-          <div className="p-3 sm:p-5 lg:p-8 max-h-[56vh] overflow-auto">
+          <div className="p-3 sm:p-5 lg:p-8">
             {isFetchingRisk ? (
               <div className="flex min-h-48 items-center justify-center">
-                <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                <div className="flex items-center gap-3 text-xs font-black uppercase tracking-widest text-muted-foreground">
                   <RefreshCw className="h-4 w-4 animate-spin" /> Analyzing attendance...
                 </div>
               </div>
@@ -515,7 +556,7 @@ export default function AnalyticsPage() {
               <div className="min-h-48 flex flex-col items-center justify-center text-center">
                 <CheckCircle2 className="h-10 w-10 text-emerald-500/50" />
                 <p className="mt-3 text-xs font-black uppercase tracking-widest">No missed students match these filters</p>
-                <p className="mt-1 max-w-md text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
+                <p className="mt-1 max-w-md text-xs font-bold uppercase tracking-widest text-muted-foreground">
                   Try another date, batch, exam, inquiry status, or search term.
                 </p>
               </div>
@@ -525,11 +566,11 @@ export default function AnalyticsPage() {
                   <Table className="min-w-[1000px]">
                     <TableHeader>
                       <TableRow className="border-border/50 hover:bg-transparent">
-                        <TableHead className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Student</TableHead>
-                        <TableHead className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Batch / Exam</TableHead>
-                        <TableHead className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Guardian</TableHead>
-                        <TableHead className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Inquiry</TableHead>
-                        <TableHead className="text-right text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Action</TableHead>
+                        <TableHead className="text-xs font-black uppercase tracking-widest text-muted-foreground">Student</TableHead>
+                        <TableHead className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">Batch / Exam</TableHead>
+                        <TableHead className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">Guardian</TableHead>
+                        <TableHead className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">Inquiry</TableHead>
+                        <TableHead className="text-right text-xs font-black uppercase tracking-widest text-muted-foreground/40">Action</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -538,33 +579,33 @@ export default function AnalyticsPage() {
                           <TableCell>
                             <div className="space-y-1">
                               <p className="font-black italic tracking-tight">{student.fullName}</p>
-                              <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
+                              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                                 OMR {student.omrRoll || '—'} · ID {student.studentId || '—'}
                               </p>
                             </div>
                           </TableCell>
                           <TableCell>
                             <div className="space-y-1.5">
-                              <Badge variant="outline" className="text-[8px] font-black uppercase">{student.batch?.name || '—'}</Badge>
-                              <p className="max-w-[250px] text-[9px] font-black uppercase tracking-wide text-muted-foreground">{student.exam?.title || '—'}</p>
+                              <Badge variant="outline" className="text-xs font-black uppercase">{student.batch?.name || '—'}</Badge>
+                              <p className="max-w-[250px] text-xs font-black uppercase tracking-wide text-muted-foreground">{student.exam?.title || '—'}</p>
                             </div>
                           </TableCell>
                           <TableCell>
                             <div className="min-w-[180px] space-y-1">
-                              <p className="text-[10px] font-black">{student.guardianName || 'Guardian'}</p>
+                              <p className="text-xs font-black">{student.guardianName || 'Guardian'}</p>
                               {student.guardianPhone ? (
-                                <a href={'tel:' + student.guardianPhone} className="inline-flex items-center gap-2 text-[10px] font-black text-emerald-500 hover:underline">
+                                <a href={'tel:' + student.guardianPhone} className="inline-flex items-center gap-2 text-xs font-black text-emerald-500 hover:underline">
                                   <PhoneCall className="h-3.5 w-3.5" /> {student.guardianPhone}
                                 </a>
                               ) : (
-                                <span className="text-[9px] font-bold uppercase text-muted-foreground">No guardian number</span>
+                                <span className="text-xs font-bold uppercase text-muted-foreground">No guardian number</span>
                               )}
                             </div>
                           </TableCell>
                           <TableCell>
                             <div className="min-w-[160px] space-y-1.5">
                               <Badge variant="outline" className={cn(
-                                "text-[8px] font-black uppercase",
+                                "text-xs font-black uppercase",
                                 !student.inquiry && "border-rose-500/20 bg-rose-500/5 text-rose-500",
                                 student.inquiry?.status === 'CONTACTED' && "border-emerald-500/20 bg-emerald-500/5 text-emerald-500",
                                 student.inquiry?.status === 'FOLLOW_UP' && "border-blue-500/20 bg-blue-500/5 text-blue-500",
@@ -574,7 +615,7 @@ export default function AnalyticsPage() {
                                 {student.inquiry?.status?.replace(/_/g, ' ') || 'NOT CONTACTED'}
                               </Badge>
                               {student.inquiry?.nextFollowUpAt && (
-                                <div className="flex items-center gap-1 text-[8px] font-bold uppercase text-muted-foreground">
+                                <div className="flex items-center gap-1 text-xs font-bold uppercase text-muted-foreground">
                                   <Clock3 className="h-3 w-3" />
                                   {format(new Date(student.inquiry.nextFollowUpAt), 'MMM dd, p')}
                                 </div>
@@ -584,11 +625,11 @@ export default function AnalyticsPage() {
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-2">
                               {student.guardianPhone && (
-                                <Button asChild size="icon" variant="ghost" className="h-9 w-9 rounded-lg hover:bg-emerald-500 hover:text-white">
+                                <Button asChild size="icon" variant="ghost" className="h-11 w-9 rounded-lg hover:bg-emerald-500 hover:text-white">
                                   <a href={'tel:' + student.guardianPhone} aria-label="Call guardian"><PhoneCall className="h-4 w-4" /></a>
                                 </Button>
                               )}
-                              <Button size="sm" onClick={() => openInquiryDialog(student)} className="h-9 rounded-lg bg-foreground text-background text-[9px] font-black uppercase tracking-widest">
+                              <Button size="sm" onClick={() => openInquiryDialog(student)} className="h-11 rounded-lg bg-foreground text-background text-xs font-black uppercase tracking-widest">
                                 <MessageSquareText className="mr-2 h-3.5 w-3.5" />
                                 {student.inquiry ? 'Update Inquiry' : 'Add Inquiry'}
                               </Button>
@@ -602,24 +643,24 @@ export default function AnalyticsPage() {
 
                 <div className="grid gap-3 md:hidden">
                   {riskRegistry.data.map((student: any) => (
-                    <div key={student._id + student.exam._id} className="rounded-2xl border border-border/60 bg-muted/20 p-4">
+                    <div key={student._id + student.exam._id} className="min-w-0 break-words rounded-2xl border border-border/60 bg-muted/20 p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="font-black italic tracking-tight truncate">{student.fullName}</p>
-                          <p className="mt-1 text-[8px] font-bold uppercase tracking-widest text-muted-foreground">
+                          <p className="font-black italic tracking-tight break-words">{student.fullName}</p>
+                          <p className="mt-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">
                             OMR {student.omrRoll || '—'} · {student.batch?.name || '—'}
                           </p>
                         </div>
-                        <Badge variant="outline" className="shrink-0 border-rose-500/20 bg-rose-500/5 text-rose-500 text-[8px] font-black uppercase">MISSED</Badge>
+                        <Badge variant="outline" className="shrink-0 border-rose-500/20 bg-rose-500/5 text-rose-500 text-xs font-black uppercase">MISSED</Badge>
                       </div>
 
-                      <div className="mt-4 space-y-2.5 text-[9px]">
+                      <div className="mt-4 space-y-2.5 text-xs">
                         <div>
-                          <div className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">Exam</div>
+                          <div className="text-xs font-black uppercase tracking-widest text-muted-foreground/60">Exam</div>
                           <div className="mt-0.5 font-black uppercase">{student.exam?.title || '—'}</div>
                         </div>
                         <div className="rounded-xl border border-border/60 bg-background/60 p-3">
-                          <div className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">Guardian</div>
+                          <div className="text-xs font-black uppercase tracking-widest text-muted-foreground/60">Guardian</div>
                           <div className="mt-1 font-black">{student.guardianName || 'Guardian'}</div>
                           {student.guardianPhone ? (
                             <a href={'tel:' + student.guardianPhone} className="mt-1 inline-flex items-center gap-2 font-black text-emerald-500">
@@ -631,10 +672,10 @@ export default function AnalyticsPage() {
                         </div>
                         <div className="flex items-center justify-between gap-3">
                           <div>
-                            <div className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/60">Inquiry</div>
+                            <div className="text-xs font-black uppercase tracking-widest text-muted-foreground/60">Inquiry</div>
                             <div className="mt-1 font-black uppercase">{student.inquiry?.status?.replace(/_/g, ' ') || 'NOT CONTACTED'}</div>
                           </div>
-                          <Button size="sm" onClick={() => openInquiryDialog(student)} className="h-9 rounded-lg bg-foreground text-background text-[9px] font-black uppercase tracking-widest">
+                          <Button size="sm" onClick={() => openInquiryDialog(student)} className="h-11 rounded-lg bg-foreground text-background text-xs font-black uppercase tracking-widest">
                             <MessageSquareText className="mr-2 h-3.5 w-3.5" />
                             Inquiry
                           </Button>
@@ -649,7 +690,7 @@ export default function AnalyticsPage() {
 
           <div className="border-t border-border/50 bg-muted/30 px-4 py-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+              <div className="text-xs font-black uppercase tracking-widest text-muted-foreground">
                 {riskRegistry.total || 0} missed student record{riskRegistry.total === 1 ? '' : 's'}
               </div>
               <div className="flex items-center justify-between gap-2 sm:justify-end">
@@ -658,11 +699,11 @@ export default function AnalyticsPage() {
                   size="sm"
                   disabled={!riskRegistry.totalPages || riskPage <= 1}
                   onClick={() => setRiskPage((value) => Math.max(1, value - 1))}
-                  className="h-9 rounded-lg text-[9px] font-black uppercase tracking-widest"
+                  className="h-11 rounded-lg text-xs font-black uppercase tracking-widest"
                 >
                   Previous
                 </Button>
-                <div className="px-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                <div className="px-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
                   {riskPage} / {Math.max(1, riskRegistry.totalPages || 1)}
                 </div>
                 <Button
@@ -670,13 +711,13 @@ export default function AnalyticsPage() {
                   size="sm"
                   disabled={!riskRegistry.totalPages || riskPage >= riskRegistry.totalPages}
                   onClick={() => setRiskPage((value) => value + 1)}
-                  className="h-9 rounded-lg text-[9px] font-black uppercase tracking-widest"
+                  className="h-11 rounded-lg text-xs font-black uppercase tracking-widest"
                 >
                   Next
                 </Button>
                 <Button
                   onClick={() => setIsRiskModalOpen(false)}
-                  className="h-9 rounded-lg bg-white text-black text-[9px] font-black uppercase tracking-widest hover:bg-white/90"
+                  className="h-11 rounded-lg bg-white text-black text-xs font-black uppercase tracking-widest hover:bg-white/90"
                 >
                   Close
                 </Button>
