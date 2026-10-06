@@ -601,6 +601,13 @@ export default function AnalyticsPage() {
                               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                                 OMR {student.omrRoll || '—'} · ID {student.studentId || '—'}
                               </p>
+                              {student.phoneNumber ? (
+                                <a href={'tel:' + student.phoneNumber} className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-emerald-500 hover:underline" aria-label={'Call student ' + student.fullName}>
+                                  <PhoneCall className="h-3.5 w-3.5" /> Student: {student.phoneNumber}
+                                </a>
+                              ) : (
+                                <p className="text-xs text-muted-foreground">No student phone saved</p>
+                              )}
                             </div>
                           </TableCell>
                           <TableCell>
@@ -674,6 +681,15 @@ export default function AnalyticsPage() {
                       </div>
 
                       <div className="mt-4 space-y-2.5 text-xs">
+                        <div>
+                          {student.phoneNumber ? (
+                                <a href={'tel:' + student.phoneNumber} className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-emerald-500 hover:underline" aria-label={'Call student ' + student.fullName}>
+                                  <PhoneCall className="h-3.5 w-3.5" /> Student: {student.phoneNumber}
+                                </a>
+                              ) : (
+                                <p className="text-xs text-muted-foreground">No student phone saved</p>
+                              )}
+                        </div>
                         <div>
                           <div className="text-xs font-black uppercase tracking-widest text-muted-foreground/60">Exam</div>
                           <div className="mt-0.5 font-black uppercase">{student.exam?.title || '—'}</div>
@@ -797,6 +813,13 @@ export default function AnalyticsPage() {
                 className="w-full resize-none rounded-xl border border-border bg-background px-3 py-3 text-xs font-medium outline-none focus:border-brand-500"
               />
             </div>
+
+            {inquiryTarget?.phoneNumber && (
+              <a href={'tel:' + inquiryTarget.phoneNumber}
+                className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border px-4 py-3 text-xs font-bold text-emerald-500">
+                <PhoneCall className="h-4 w-4" /> Call Student {inquiryTarget.phoneNumber}
+              </a>
+            )}
 
             {inquiryTarget?.guardianPhone && (
               <a

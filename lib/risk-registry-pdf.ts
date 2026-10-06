@@ -36,7 +36,7 @@ export async function downloadRiskRegistryPdf(rows: any[], options: RegistryPdfO
     return lines.length ? lines : [''];
   };
   const columns = [238, 270, 218, 322];
-  const headings = ['Student / roll', 'Batch / exam', 'Guardian / phone', 'Inquiry / note / follow-up'];
+  const headings = ['Student / phone / roll', 'Batch / exam', 'Guardian / phone', 'Inquiry / note / follow-up'];
   const filterText = 'Batch: ' + options.batch + ' · Exam: ' + options.exam + ' · Inquiry: ' + options.inquiry +
     (options.search ? ' · Search: ' + options.search : '');
   let y = 0, pageCount = 0;
@@ -69,7 +69,7 @@ export async function downloadRiskRegistryPdf(rows: any[], options: RegistryPdfO
   for (const student of rows) {
     font();
     const values = [
-      (student.fullName || '—') + '\nID: ' + (student.studentId || '—') + ' · OMR: ' + (student.omrRoll || '—'),
+      (student.fullName || '—') + '\nPhone: ' + (student.phoneNumber || '—') + '\nID: ' + (student.studentId || '—') + ' · OMR: ' + (student.omrRoll || '—'),
       (student.batch?.name || '—') + '\n' + (student.exam?.title || '—'),
       (student.guardianName || '—') + '\n' + (student.guardianPhone || '—'),
       (student.inquiry?.status || 'NOT_CONTACTED').replace(/_/g, ' ') + '\n' +
