@@ -5,9 +5,9 @@ export function riskRegistryCsv(rows: any[], date: string): string {
     if (/^[\s]*[=+\-@]/.test(text)) text = "'" + text;
     return '"' + text.replace(/"/g, '""') + '"';
   };
-  const header = ['Date', 'Student', 'Student ID', 'OMR Roll', 'Batch', 'Exam', 'Guardian', 'Guardian Phone', 'Inquiry Status', 'Note', 'Next Follow-up'];
+  const header = ['Date', 'Student', 'Student Phone', 'Student ID', 'OMR Roll', 'Batch', 'Exam', 'Guardian', 'Guardian Phone', 'Inquiry Status', 'Note', 'Next Follow-up'];
   const records = rows.map((s) => [
-    date, s.fullName, s.studentId, s.omrRoll, s.batch?.name, s.exam?.title,
+    date, s.fullName, s.phoneNumber, s.studentId, s.omrRoll, s.batch?.name, s.exam?.title,
     s.guardianName, s.guardianPhone, s.inquiry?.status || 'NOT_CONTACTED',
     s.inquiry?.note, s.inquiry?.nextFollowUpAt,
   ]);
