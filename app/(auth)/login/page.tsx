@@ -23,7 +23,12 @@ import { Loader2, KeyRound, Eye, EyeOff } from 'lucide-react';
 import { isLocalBdMobile, toLocalBdMobile } from '@/lib/bd-phone';
 
 const loginSchema = z.object({
-  email: z.string().min(1, 'Email or phone number is required.'),
+  email: z.string().trim().min(1, 'Email or phone number is required.').refine(
+    (value) => value.includes('@') || (
+      /^[+০-৯0-9\s()\-]+$/.test(value) && isLocalBdMobile(value)
+    ),
+    'Check your phone number. Use an 11-digit Bangladeshi mobile (01XXXXXXXXX). Bengali digits are accepted.',
+  ),
   password: z.string().min(6, 'Password must be at least 6 characters.'),
 });
 
@@ -51,6 +56,8 @@ function LoginForm() {
       password: '',
     },
   });
+
+  const password = form.watch('password');
 
   const onSubmit = (data: z.infer<typeof loginSchema>) => {
     const raw = data.email.trim();
@@ -84,7 +91,7 @@ function LoginForm() {
                 <FormItem>
                   <FormLabel>Email or Phone</FormLabel>
                   <FormControl>
-                    <Input placeholder="example@email.com or 01XXXXXXXXX" {...field} />
+                    <Input autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="example@email.com or 01XXXXXXXXX" {...field} />
                   </FormControl>
                   <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                 </FormItem>
@@ -105,6 +112,7 @@ function LoginForm() {
                     <div className="relative">
                       <Input 
                         type={showPassword ? "text" : "password"} 
+                        autoComplete="current-password"
                         placeholder="••••••••" 
                         {...field} 
                       />
@@ -125,6 +133,16 @@ function LoginForm() {
                     </div>
                   </FormControl>
                   <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
+                  {password !== password.trim() && (
+                    <p role="status" className="text-xs text-amber-600">
+                      Your password starts or ends with spaces. Check that these are intentional.
+                    </p>
+                  )}
+                  {/[০-৯]/.test(password) && (
+                    <p role="status" className="text-xs text-amber-600">
+                      Your password contains Bengali digits. They differ from English digits; use the exact characters you registered with.
+                    </p>
+                  )}
                 </FormItem>
               )}
             />

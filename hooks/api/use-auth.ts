@@ -36,7 +36,12 @@ export const useAuth = () => {
     onError: (error: any) => {
       toast({
         title: 'Could not sign in',
-        description: error.response?.data?.message || 'Wrong phone or password.',
+        description:
+        error.response?.status === 401 &&
+        /wrong phone or password|invalid credentials/i.test(error.response?.data?.message || '')
+          ? 'Phone number or password is incorrect. Check English password digits, spaces, and saved autofill details.'
+          : error.response?.data?.message ||
+            'Could not reach the server. Check your connection and try again.',
         variant: 'destructive',
       });
     },
