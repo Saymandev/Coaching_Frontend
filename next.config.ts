@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  async redirects() {
+    return [{
+      source: '/:path*',
+      has: [{ type: 'host', value: 'www.zahidadmission-care.com' }],
+      destination: 'https://zahidadmission-care.com/:path*',
+      permanent: true,
+    }];
+  },
   async headers() {
     const noStore = [
       { key: 'Cache-Control', value: 'no-store, max-age=0' },
