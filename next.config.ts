@@ -2,6 +2,24 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  async headers() {
+    const noStore = [
+      { key: 'Cache-Control', value: 'no-store, max-age=0' },
+      { key: 'CDN-Cache-Control', value: 'no-store' },
+      { key: 'Surrogate-Control', value: 'no-store' },
+    ];
+    return [
+      ...['/login', '/forgot-password', '/reset-password', '/set-password', '/register']
+        .map((source) => ({ source, headers: noStore })),
+      ...['/sw.js', '/push-sw.js'].map((source) => ({
+        source,
+        headers: [
+          ...noStore,
+          { key: 'Service-Worker-Allowed', value: '/' },
+        ],
+      })),
+    ];
+  },
   eslint: {
     // Warning: This allows production builds to successfully complete even if
     // your project has ESLint errors.
