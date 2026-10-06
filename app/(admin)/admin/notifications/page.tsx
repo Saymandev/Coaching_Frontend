@@ -73,7 +73,7 @@ export default function NotificationsPage() {
                     <Megaphone className="h-4 w-4" /> Initialize Broadcast
                  </Button>
               </DialogTrigger>
-              <DialogContent className="bg-background border-border rounded-[2.5rem] p-8 max-w-lg">
+              <DialogContent className="bg-background border-border rounded-[2.5rem] p-4 sm:p-8 max-w-lg">
                  <DialogHeader className="mb-6">
                     <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter">Transmission <span className="text-brand-500">Protocol</span></DialogTitle>
                     <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-2">

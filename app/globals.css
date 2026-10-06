@@ -311,3 +311,61 @@ textarea {
   letter-spacing: normal !important;
   font-feature-settings: "liga" 1, "calt" 1;
 }
+
+/* Dashboard sizing applies to layout containers; wide datasets scroll locally. */
+@media screen {
+  :is(.admin-shell, .dashboard-shell) main,
+  :is(.admin-shell, .dashboard-shell) [class~="grid"] > *,
+  :is(.admin-shell, .dashboard-shell) [class~="flex"] > *,
+  [data-slot="dialog-content"] [class~="grid"] > *,
+  [data-slot="dialog-content"] [class~="flex"] > * {
+    min-width: 0;
+  }
+  [data-slot="dialog-content"] {
+    max-width: calc(100vw - 1rem);
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+}
+@media screen and (max-width: 639px) {
+  [data-slot="dialog-content"] {
+    width: calc(100vw - 1rem) !important;
+    max-height: calc(100vh - 1rem) !important;
+    max-height: calc(100dvh - 1rem) !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+  }
+  :is(.admin-shell, .dashboard-shell, [data-slot="dialog-content"])
+  :is(button:not([role="checkbox"]), a[role="button"], input:not([type="checkbox"]):not([type="radio"]), select, [role="combobox"]) {
+    min-height: 44px;
+  }
+  :is(.admin-shell, .dashboard-shell, [data-slot="dialog-content"])
+  :is([class~="text-[8px]"], [class~="text-[9px]"], [class~="text-[10px]"]) {
+    font-size: 12px !important;
+    letter-spacing: .04em;
+  }
+  [data-slot="dialog-content"] :is(input, textarea, [role="combobox"]) {
+    font-size: 16px;
+  }
+  [data-slot="card-footer"] > * { max-width: 100%; }
+}
+
+@media screen and (max-width: 639px) {
+  [data-slot="dialog-content"] > * { flex-shrink: 0; }
+  [data-slot="dialog-content"] :is([class~="p-8"], [class~="p-10"]) { padding: 1rem; }
+  :is(.admin-shell, .dashboard-shell, [data-slot="dialog-content"]) [data-slot="button"] {
+    white-space: normal;
+    height: auto;
+    min-height: 44px;
+  }
+  :is(.admin-shell, .dashboard-shell, [data-slot="dialog-content"]) [data-slot="button"][data-size^="icon"] {
+    min-width: 44px;
+  }
+}
+
+@media screen {
+  .admin-shell, .dashboard-shell, [data-slot="dialog-content"] { overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 639px) {
+  [data-slot="dialog-content"] .flex:has(> [data-slot="button"]) { flex-wrap: wrap; }
+}

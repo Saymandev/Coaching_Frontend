@@ -168,7 +168,7 @@ export default function AnalyticsPage() {
     return () => { cancelled = true; };
   }, [isRiskModalOpen, riskDate, riskBatchId, riskExamId, riskInquiryStatus, riskSearch, riskPage, riskRefreshKey]);
 
-  const downloadRiskRegistry = async () => {
+  const downloadRiskRegistry = async (fileType: 'csv' | 'pdf' = 'csv') => {
     setIsDownloadingRisk(true);
     const date = riskDate;
     try {
@@ -179,6 +179,17 @@ export default function AnalyticsPage() {
         inquiryStatus: riskInquiryStatus,
         search: riskSearch || undefined,
       });
+      if (fileType === 'pdf') {
+        const { downloadRiskRegistryPdf } = await import('@/lib/risk-registry-pdf');
+        await downloadRiskRegistryPdf(rows, {
+          date,
+          batch: riskBatchId === 'all' ? 'All batches' : batches?.find((batch: any) => batch._id === riskBatchId)?.name || riskBatchId,
+          exam: riskExamId === 'all' ? 'All exams' : riskExams.find((exam: any) => exam._id === riskExamId)?.title || riskExamId,
+          inquiry: riskInquiryStatus.replace(/_/g, ' '),
+          search: riskSearch,
+        });
+        return;
+      }
       const url = URL.createObjectURL(new Blob([riskRegistryCsv(rows, date)], { type: 'text/csv;charset=utf-8;' }));
       const link = document.createElement('a');
       link.href = url;
@@ -420,14 +431,22 @@ export default function AnalyticsPage() {
                     Find students who were enrolled in the selected batch and did not start or submit the selected exam after it finished.
                   </DialogDescription>
                 </div>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 shrink-0">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 shrink-0">
                 <Button
-                  onClick={downloadRiskRegistry}
+                  onClick={() => downloadRiskRegistry('csv')}
                   disabled={isDownloadingRisk || isFetchingRisk || !riskDate || !riskRegistry.total}
                   className="h-11 rounded-xl text-xs font-bold"
                 >
                   <Download className="mr-2 h-4 w-4" />
                   {isDownloadingRisk ? 'Downloading...' : 'Download CSV'}
+                </Button>
+                <Button
+                  onClick={() => downloadRiskRegistry('pdf')}
+                  disabled={isDownloadingRisk || isFetchingRisk || !riskDate || !riskRegistry.total}
+                  className="h-11 rounded-xl text-xs font-bold"
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  Download PDF
                 </Button>
                 <Button
                   variant="outline"

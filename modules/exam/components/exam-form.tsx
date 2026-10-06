@@ -614,7 +614,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 </div>
 
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
                       name="startTime"
@@ -641,7 +641,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
                       name="durationMinutes"
@@ -756,7 +756,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               </div>
 
               {/* Configuration Sections — Full Width */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-background/20 border border-border/50">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-background/20 border border-border/50">
                 <FormField
                   control={form.control}
                   name="examMode"
@@ -840,7 +840,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-4 mt-4 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10">
                 <FormField
                   control={form.control}
                   name="shuffleQuestions"
@@ -879,7 +879,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4 mt-4 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10">
                 <FormField
                   control={form.control}
                   name="questionsToShow"
