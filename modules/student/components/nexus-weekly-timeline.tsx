@@ -28,11 +28,11 @@ export function NexusWeeklyTimeline({ schedules = [] }: NexusWeeklyTimelineProps
     return (
       <div className="p-6 sm:p-8 rounded-2xl sm:rounded-[2.5rem] border border-border/50 bg-muted/30 flex flex-col items-center justify-center text-center gap-3 sm:gap-4 group">
          <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-muted/50 border border-border group-hover:border-brand-500/20 transition-all">
-            <Target className="h-6 w-6 sm:h-8 sm:w-8 text-muted-foreground/20 group-hover:text-brand-500/40 transition-all" />
+            <Target className="h-6 w-6 sm:h-8 sm:w-8 text-muted-foreground/20 max-sm:text-muted-foreground group-hover:text-brand-500/40 transition-all" />
          </div>
          <div className="space-y-1">
-            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-muted-foreground/40 italic">Temporal Grid Empty</p>
-            <p className="text-[7px] sm:text-[8px] font-bold text-muted-foreground/20 uppercase tracking-widest leading-relaxed max-w-[200px]">No operational segments scheduled for this cycle.</p>
+            <p className="text-[9px] max-sm:text-xs sm:text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-muted-foreground/40 max-sm:text-muted-foreground italic">Temporal Grid Empty</p>
+            <p className="text-[7px] max-sm:text-xs sm:text-[8px] font-bold text-muted-foreground/20 max-sm:text-muted-foreground uppercase tracking-widest leading-relaxed max-w-[200px]">No operational segments scheduled for this cycle.</p>
          </div>
       </div>
     );
@@ -63,8 +63,8 @@ export function NexusWeeklyTimeline({ schedules = [] }: NexusWeeklyTimelineProps
             >
               <div className="w-8 sm:w-10 flex flex-col items-center flex-shrink-0">
                  <span className={cn(
-                   "text-[8px] sm:text-[9px] font-black uppercase tracking-tighter",
-                   isToday ? "text-brand-500" : hasEvents ? "text-muted-foreground" : "text-muted-foreground/30"
+                   "text-[8px] max-sm:text-xs sm:text-[9px] font-black uppercase tracking-tighter",
+                   isToday ? "text-brand-500" : hasEvents ? "text-muted-foreground" : "text-muted-foreground/30 max-sm:text-muted-foreground"
                  )}>{day.substring(0, 3)}</span>
                  {isToday && <Zap className="h-2 w-2 sm:h-2.5 sm:w-2.5 text-brand-500 animate-pulse mt-0.5" />}
               </div>
@@ -75,12 +75,12 @@ export function NexusWeeklyTimeline({ schedules = [] }: NexusWeeklyTimelineProps
                  {hasEvents ? (
                     daySchedules.map((s, i) => (
                       <div key={i} className="flex items-center gap-1.5 min-w-0">
-                         <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-tight text-foreground/80 truncate flex-1">{s.courseTitle}</span>
-                         <span className="text-[7px] sm:text-[8px] font-black text-brand-500/60 flex-shrink-0">{s.time}</span>
+                         <span className="text-[9px] max-sm:text-xs sm:text-[10px] font-black uppercase tracking-tight text-foreground/80 truncate flex-1">{s.courseTitle}</span>
+                         <span className="text-[7px] max-sm:text-xs sm:text-[8px] font-black text-brand-500/60 flex-shrink-0">{s.time}</span>
                       </div>
                     ))
                  ) : (
-                    <span className="text-[7px] sm:text-[8px] font-bold text-muted-foreground/20 italic">—</span>
+                    <span className="text-[7px] max-sm:text-xs sm:text-[8px] font-bold text-muted-foreground/20 max-sm:text-muted-foreground italic">—</span>
                  )}
               </div>
               

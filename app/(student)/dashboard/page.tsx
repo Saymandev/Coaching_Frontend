@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { MobileDashboardWelcome } from '@/modules/student/components/mobile-dashboard-welcome';
 
 import { useGamification } from '@/hooks/api/use-gamification';
 import { useLiveClasses } from '@/hooks/api/use-live-classes';
@@ -246,8 +247,11 @@ export default function StudentDashboard() {
           HERO
       ======================================================== */}
 
+      <MobileDashboardWelcome name={user?.fullName} level={syndicate?.level || 1} xp={syndicate?.totalXP || syndicate?.xp || 0} />
+
       <section
         className="
+          hidden sm:block
           group
           relative
           overflow-hidden
@@ -382,7 +386,7 @@ export default function StudentDashboard() {
                   <span
                     className="
                       truncate
-                      text-[7px]
+                      text-[7px] max-sm:text-xs
                       font-black
                       uppercase
                       italic
@@ -429,7 +433,7 @@ export default function StudentDashboard() {
                   className="
                     hidden
                     max-w-sm
-                    text-[8px]
+                    text-[8px] max-sm:text-xs
                     font-bold
                     uppercase
                     italic
@@ -453,7 +457,7 @@ export default function StudentDashboard() {
                 <p
                   className="
                     max-w-xl
-                    text-[8px]
+                    text-[8px] max-sm:text-xs
                     font-bold
                     uppercase
                     leading-[1.7]
@@ -496,7 +500,7 @@ export default function StudentDashboard() {
                       rounded-xl
                       bg-foreground
                       px-4
-                      text-[8px]
+                      text-[8px] max-sm:text-xs
                       font-black
                       uppercase
                       tracking-[0.12em]
@@ -540,7 +544,7 @@ export default function StudentDashboard() {
                         border-border
                         bg-muted/50
                         px-3
-                        text-[7px]
+                        text-[7px] max-sm:text-xs
                         font-black
                         uppercase
                         tracking-[0.1em]
@@ -575,7 +579,7 @@ export default function StudentDashboard() {
                         border-blue-500/20
                         bg-blue-500/5
                         px-3
-                        text-[7px]
+                        text-[7px] max-sm:text-xs
                         font-black
                         uppercase
                         tracking-[0.1em]
@@ -650,7 +654,7 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] font-black uppercase tracking-widest text-brand-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-brand-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
                   IQ Index
                 </div>
 
@@ -659,7 +663,7 @@ export default function StudentDashboard() {
                     1}
                 </span>
 
-                <span className="text-[6px] font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
                   Intelligence
                 </span>
               </div>
@@ -694,7 +698,7 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] font-black uppercase tracking-widest text-amber-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-amber-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
                   Cognitive
                 </div>
 
@@ -704,7 +708,7 @@ export default function StudentDashboard() {
                     0}
                 </span>
 
-                <span className="text-[6px] font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
                   Neural XP
                 </span>
               </div>
@@ -739,7 +743,7 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] font-black uppercase tracking-widest text-blue-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-blue-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
                   Position
                 </div>
 
@@ -748,7 +752,7 @@ export default function StudentDashboard() {
                     'N/A'}
                 </span>
 
-                <span className="text-[6px] font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
                   XP Rank
                 </span>
               </div>
@@ -783,7 +787,7 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] font-black uppercase tracking-widest text-purple-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-purple-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
                   Merit
                 </div>
 
@@ -792,7 +796,7 @@ export default function StudentDashboard() {
                     ?.length || 0}
                 </span>
 
-                <span className="text-[6px] font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
                   Badges
                 </span>
               </div>
@@ -801,23 +805,17 @@ export default function StudentDashboard() {
         </div>
       </section>
 
-      {/* Priority information: the actions a student needs to see first. */}
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-        <Link href="/courses/exams" className="rounded-2xl border border-brand-500/20 bg-brand-500/5 p-4 transition-colors hover:bg-brand-500/10">
-          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Exams to take</p>
-          <p className="mt-2 text-3xl font-black text-brand-500">{ongoingExams.length}</p>
-          <p className="mt-1 text-xs text-muted-foreground">Open assessments</p>
-        </Link>
-        <Link href="/courses/assignments" className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4 transition-colors hover:bg-blue-500/10">
-          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Assignments</p>
-          <p className="mt-2 text-3xl font-black text-blue-500">{assignments.length}</p>
-          <p className="mt-1 text-xs text-muted-foreground">Tasks to review</p>
-        </Link>
-        <Link href="/courses" className="rounded-2xl border border-purple-500/20 bg-purple-500/5 p-4 transition-colors hover:bg-purple-500/10">
-          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">My courses</p>
-          <p className="mt-2 text-3xl font-black text-purple-500">{enrollments.length}</p>
-          <p className="mt-1 text-xs text-muted-foreground">Continue learning</p>
-        </Link>
+      <section aria-label="Learning overview" className="grid grid-cols-3 gap-2 sm:gap-4">
+        {[
+          { label: 'Exams', value: ongoingExams.length, href: '/courses/exams', color: 'text-brand-500' },
+          { label: 'Assignments', value: assignments.length, href: '/courses/assignments', color: 'text-blue-500' },
+          { label: 'Courses', value: enrollments.length, href: '/courses', color: 'text-purple-500' },
+        ].map((item) => (
+          <Link key={item.href} href={item.href} className="min-w-0 rounded-2xl border border-border bg-card px-2 py-4 text-center transition-colors hover:bg-muted sm:p-5">
+            <p className={cn('text-2xl font-bold sm:text-3xl', item.color)}>{isLoading ? '—' : item.value}</p>
+            <p className="mt-1 break-words text-xs font-medium text-muted-foreground sm:text-sm">{item.label}</p>
+          </Link>
+        ))}
       </section>
 
       {/* ==========================================================
@@ -884,9 +882,9 @@ export default function StudentDashboard() {
                     md:text-lg
                   "
                 >
-                  Current{' '}
+                  Continue{' '}
                   <span className="text-brand-500">
-                    Operation Pulse
+                    learning
                   </span>
                 </h2>
               </div>
@@ -895,18 +893,18 @@ export default function StudentDashboard() {
                 href="/courses"
                 className="
                   shrink-0
-                  text-[7px]
+                  text-[7px] max-sm:text-xs
                   font-black
                   uppercase
                   tracking-widest
-                  text-muted-foreground/40
+                  text-muted-foreground/40 max-sm:text-muted-foreground
                   transition-colors
                   hover:text-brand-500
                   sm:text-[8px]
                   md:text-[10px]
                 "
               >
-                Tactical Overview
+                View courses
               </Link>
             </div>
 
@@ -974,7 +972,7 @@ export default function StudentDashboard() {
                                 className="
                                   line-clamp-2
                                   break-words
-                                  text-[11px]
+                                  text-[11px] max-sm:text-xs
                                   font-black
                                   uppercase
                                   leading-tight
@@ -997,12 +995,12 @@ export default function StudentDashboard() {
                                 className="
                                   mt-1
                                   truncate
-                                  text-[7px]
+                                  text-[7px] max-sm:text-xs
                                   font-black
                                   uppercase
                                   italic
                                   tracking-widest
-                                  text-muted-foreground/20
+                                  text-muted-foreground/20 max-sm:text-muted-foreground
                                   sm:text-[8px]
                                   md:text-[9px]
                                 "
@@ -1019,8 +1017,8 @@ export default function StudentDashboard() {
                           </div>
 
                           <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-3 text-[7px] font-black uppercase tracking-widest sm:text-[8px] md:text-[9px]">
-                              <span className="truncate text-muted-foreground/30">
+                            <div className="flex items-center justify-between gap-3 text-[7px] max-sm:text-xs font-black uppercase tracking-widest sm:text-[8px] md:text-[9px]">
+                              <span className="truncate text-muted-foreground/30 max-sm:text-muted-foreground">
                                 Curriculum Sync
                               </span>
 
@@ -1126,7 +1124,7 @@ export default function StudentDashboard() {
                   <h3
                     className="
                       truncate
-                      text-[10px]
+                      text-[10px] max-sm:text-xs
                       font-black
                       uppercase
                       italic
@@ -1137,9 +1135,9 @@ export default function StudentDashboard() {
                       md:tracking-[0.2em]
                     "
                   >
-                    Mission{' '}
+                    Your{' '}
                     <span className="text-blue-400">
-                      Log
+                      assignments
                     </span>
                   </h3>
                 </div>
@@ -1178,7 +1176,7 @@ export default function StudentDashboard() {
                               className="
                                 block
                                 truncate
-                                text-[8px]
+                                text-[8px] max-sm:text-xs
                                 font-black
                                 uppercase
                                 tracking-tight
@@ -1195,10 +1193,10 @@ export default function StudentDashboard() {
                               className="
                                 mt-0.5
                                 block
-                                text-[6px]
+                                text-[6px] max-sm:text-xs
                                 font-black
                                 uppercase
-                                text-muted-foreground/40
+                                text-muted-foreground/40 max-sm:text-muted-foreground
                                 sm:text-[7px]
                                 md:text-[8px]
                               "
@@ -1213,12 +1211,12 @@ export default function StudentDashboard() {
                           <Button
                             type="button"
                             className="
-                              h-7
+                              h-7 max-sm:h-11
                               shrink-0
                               rounded-md
                               bg-blue-500
                               px-2
-                              text-[6px]
+                              text-[6px] max-sm:text-xs
                               font-black
                               uppercase
                               tracking-widest
@@ -1245,18 +1243,18 @@ export default function StudentDashboard() {
                       items-center
                       justify-center
                       text-center
-                      text-[7px]
+                      text-[7px] max-sm:text-xs
                       font-black
                       uppercase
                       italic
                       tracking-widest
-                      text-muted-foreground/20
+                      text-muted-foreground/20 max-sm:text-muted-foreground
                       sm:h-24
                       sm:text-[8px]
                       md:text-[9px]
                     "
                   >
-                    No active segments.
+                    No assignments yet.
                   </div>
                 )}
               </div>
@@ -1348,7 +1346,7 @@ export default function StudentDashboard() {
               <h3
                 className="
                   truncate
-                  text-[10px]
+                  text-[10px] max-sm:text-xs
                   font-black
                   uppercase
                   italic
@@ -1359,9 +1357,9 @@ export default function StudentDashboard() {
                   md:tracking-[0.2em]
                 "
               >
-                Growth{' '}
+                Weekly{' '}
                 <span className="text-orange-500">
-                  Vector
+                  schedule
                 </span>
               </h3>
             </div>

@@ -256,13 +256,13 @@ export const StudentBottomNav = () => {
                     `
                       max-w-full
                       truncate
-                      text-[7px]
+                      text-xs
                       font-black
                       uppercase
                       leading-none
-                      tracking-[0.12em]
-                      sm:text-[8px]
-                      sm:tracking-widest
+                      tracking-normal
+                      sm:text-xs
+                      sm:tracking-normal
                     `,
                     isActive
                       ? 'text-brand-500'

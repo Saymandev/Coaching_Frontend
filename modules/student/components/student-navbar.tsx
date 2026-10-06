@@ -152,8 +152,7 @@ export const StudentNavbar = () => {
                 : 'Open navigation menu'
             }
             className="
-              h-10
-              w-10
+              h-11 w-11
               shrink-0
               rounded-xl
               border
@@ -211,27 +210,7 @@ export const StudentNavbar = () => {
             />
           </div>
 
-          {/* Mobile search button */}
-
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Search"
-            className="
-              h-10
-              w-10
-              shrink-0
-              rounded-xl
-              border
-              border-border/40
-              bg-muted/20
-              hover:bg-muted/50
-              sm:hidden
-            "
-          >
-            <Search className="h-4 w-4" />
-          </Button>
+          <Link href="/dashboard" className="min-w-0 truncate text-sm font-semibold sm:hidden">Student dashboard</Link>
         </div>
 
         {/* ======================================================
@@ -309,8 +288,7 @@ export const StudentNavbar = () => {
                 aria-label="Notifications"
                 className="
                   relative
-                  h-10
-                  w-10
+                  h-11 w-11
                   shrink-0
                   rounded-xl
                   border
@@ -633,7 +611,7 @@ export const StudentNavbar = () => {
                 type="button"
                 variant="ghost"
                 className="
-                  h-auto
+                  h-11 sm:h-auto
                   shrink-0
                   rounded-xl
                   p-1
