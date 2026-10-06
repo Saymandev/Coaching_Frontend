@@ -77,7 +77,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
         <div className="px-8 pb-8 space-y-6">
           {/* Financial Breakdown Matrix */}
           <div className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-4">
-             <div className="grid grid-cols-2 gap-8">
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div className="space-y-1">
                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 block">Base Valuation</span>
                    <span className="text-xl font-black italic text-foreground/80 tracking-tighter">৳ {payment.amount.toLocaleString()}</span>
@@ -107,7 +107,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
           </div>
 
           {/* Audit Protocol Data */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
              <div className="p-4 rounded-2xl bg-muted/30 border border-border/50 space-y-3">
                 <div className="flex items-center gap-2 opacity-40">
                    <User className="h-3.5 w-3.5" />

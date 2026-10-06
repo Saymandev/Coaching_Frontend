@@ -58,7 +58,7 @@ export function AssignmentSubmissionModal({
           <DialogTitle>{assignment.title}</DialogTitle>
           <DialogDescription>Submit your tactical artifacts for {assignment.title}</DialogDescription>
         </DialogHeader>
-        <div className="grid grid-cols-1 md:grid-cols-5 h-[600px]">
+        <div className="grid grid-cols-1 md:grid-cols-5 md:h-[600px]">
           {/* Left Side: Mission Briefing */}
           <div className="col-span-2 bg-muted/50 border-r border-border/50 p-8 flex flex-col gap-6">
             <div className="space-y-4">

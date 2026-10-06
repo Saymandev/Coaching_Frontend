@@ -929,7 +929,7 @@ export default function ResultsPage() {
       )}
 
       <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
-        <DialogContent className="max-w-4xl bg-background border-border rounded-[2.5rem] p-8 overflow-hidden h-[85vh] flex flex-col">
+        <DialogContent className="max-w-4xl bg-background border-border rounded-[2.5rem] p-4 sm:p-8 overflow-hidden h-[85vh] flex flex-col">
           <div className="absolute top-0 right-0 p-24 -m-12 bg-brand-500/5 rounded-full blur-[100px] pointer-events-none" />
 
           <DialogTitle className="sr-only">Student Result</DialogTitle>
