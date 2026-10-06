@@ -59,6 +59,12 @@ function LoginForm() {
 
   const password = form.watch('password');
 
+  const refreshLoginPage = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('_refresh', Date.now().toString());
+    window.location.replace(url.toString());
+  };
+
   const onSubmit = (data: z.infer<typeof loginSchema>) => {
     const raw = data.email.trim();
     const localPhone = toLocalBdMobile(raw);
@@ -154,6 +160,13 @@ function LoginForm() {
             >
               {isLoggingIn ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Sign In'}
             </Button>
+
+            <div className="text-center text-sm text-muted-foreground">
+              <p>Still unable to sign in?</p>
+              <Button type="button" variant="link" disabled={isLoggingIn} onClick={refreshLoginPage}>
+                Refresh login page
+              </Button>
+            </div>
 
             <div className="pt-4 text-center">
               <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
