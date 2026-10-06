@@ -1,6 +1,6 @@
 type RegistryPdfOptions = { date: string; batch: string; exam: string; inquiry: string; search?: string };
 
-export async function downloadRiskRegistryPdf(rows: any[], options: RegistryPdfOptions) {
+export async function downloadRiskRegistryPdf(rows: any[], options: RegistryPdfOptions, onProgress?: (pages: number) => void) {
   const { jsPDF } = await import('jspdf');
   await document.fonts.ready;
   const width = 1120, height = 792, margin = 36, lineHeight = 20;
@@ -57,14 +57,24 @@ export async function downloadRiskRegistryPdf(rows: any[], options: RegistryPdfO
     headings.forEach((title, i) => { ctx.fillText(title, x + 8, y + 20); x += columns[i]; });
     y += 30; font();
   };
-  const finishPage = () => {
+  const finishPage = async () => {
     font(false, 12); ctx.fillStyle = '#374151';
     ctx.fillText('Date: ' + options.date, margin, height - 20);
     ctx.fillText('Page ' + (pageCount + 1), width - margin - 90, height - 20);
     if (pageCount > 0) pdf.addPage();
-    pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 297, 210, undefined, 'FAST');
+    // Encode outside the uninterrupted rendering loop; avoid a base64 PNG copy
+    // and jsPDF's expensive PNG decoding/compression for every report page.
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((value) => value ? resolve(value) : reject(new Error('Could not render the PDF page.')), 'image/jpeg', 0.9);
+    });
+    const image = new Uint8Array(await blob.arrayBuffer());
+    pdf.addImage(image, 'JPEG', 0, 0, 297, 210);
     pageCount++;
+    onProgress?.(pageCount);
+    // Allow progress, input and paint events between pages on slower devices.
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
   };
+  try {
   beginPage();
   for (const student of rows) {
     font();
@@ -80,12 +90,12 @@ export async function downloadRiskRegistryPdf(rows: any[], options: RegistryPdfO
     const fullRowHeight = count * lineHeight + 16;
     const freshCapacity = height - 46 - (130 + (wrap(filterText, width - margin * 2).length - 1) * 18);
     if (fullRowHeight <= freshCapacity && y + fullRowHeight > height - 46) {
-      finishPage(); beginPage();
+      await finishPage(); beginPage();
     }
     let offset = 0;
     while (offset < count) {
       let capacity = Math.floor((height - 46 - y - 16) / lineHeight);
-      if (capacity < 1) { finishPage(); beginPage(); capacity = Math.floor((height - 46 - y - 16) / lineHeight); }
+      if (capacity < 1) { await finishPage(); beginPage(); capacity = Math.floor((height - 46 - y - 16) / lineHeight); }
       const take = Math.min(capacity, count - offset);
       const rowHeight = take * lineHeight + 16;
       let x = margin;
@@ -98,10 +108,15 @@ export async function downloadRiskRegistryPdf(rows: any[], options: RegistryPdfO
         x += columns[i];
       });
       y += rowHeight; offset += take;
-      if (offset < count) { finishPage(); beginPage(); }
+      if (offset < count) { await finishPage(); beginPage(); }
     }
   }
   if (!rows.length) { ctx.fillStyle = '#111827'; ctx.fillText('No missed students match these filters.', margin + 8, y + 30); }
-  finishPage();
-  pdf.save('missed-exam-registry-' + options.date + '.pdf');
+  await finishPage();
+  await pdf.save('missed-exam-registry-' + options.date + '.pdf', { returnPromise: true });
+  } finally {
+    // Release the backing bitmap after success or any rendering/download error.
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 }

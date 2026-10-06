@@ -73,6 +73,7 @@ export default function AnalyticsPage() {
   const { batches } = useBatches();
   const { toast } = useToast();
   const [isDownloadingRisk, setIsDownloadingRisk] = useState(false);
+  const [riskDownloadProgress, setRiskDownloadProgress] = useState('');
   const [isRiskModalOpen, setIsRiskModalOpen] = useState(false);
   const [isFetchingRisk, setIsFetchingRisk] = useState(false);
   const [riskDate, setRiskDate] = useState('');
@@ -170,6 +171,7 @@ export default function AnalyticsPage() {
 
   const downloadRiskRegistry = async (fileType: 'csv' | 'pdf' = 'csv') => {
     setIsDownloadingRisk(true);
+    setRiskDownloadProgress('Fetching records...');
     const date = riskDate;
     try {
       const rows = await collectRiskRegistry(AnalyticsService.getRiskAssessment, {
@@ -181,13 +183,14 @@ export default function AnalyticsPage() {
       });
       if (fileType === 'pdf') {
         const { downloadRiskRegistryPdf } = await import('@/lib/risk-registry-pdf');
+        setRiskDownloadProgress('Preparing PDF...');
         await downloadRiskRegistryPdf(rows, {
           date,
           batch: riskBatchId === 'all' ? 'All batches' : batches?.find((batch: any) => batch._id === riskBatchId)?.name || riskBatchId,
           exam: riskExamId === 'all' ? 'All exams' : riskExams.find((exam: any) => exam._id === riskExamId)?.title || riskExamId,
           inquiry: riskInquiryStatus.replace(/_/g, ' '),
           search: riskSearch,
-        });
+        }, (pages) => setRiskDownloadProgress('Preparing PDF: ' + pages + ' page' + (pages === 1 ? '' : 's')));
         return;
       }
       const url = URL.createObjectURL(new Blob([riskRegistryCsv(rows, date)], { type: 'text/csv;charset=utf-8;' }));
@@ -202,6 +205,7 @@ export default function AnalyticsPage() {
       toast({ title: 'Download failed', description: error instanceof Error ? error.message : 'Please try again.', variant: 'destructive' });
     } finally {
       setIsDownloadingRisk(false);
+      setRiskDownloadProgress('');
     }
   };
 
@@ -460,6 +464,10 @@ export default function AnalyticsPage() {
                 </div>
               </div>
             </DialogHeader>
+
+            {isDownloadingRisk && (
+              <p role="status" aria-live="polite" className="mt-3 text-sm text-muted-foreground">{riskDownloadProgress}</p>
+            )}
 
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
               <div className="space-y-1.5">
