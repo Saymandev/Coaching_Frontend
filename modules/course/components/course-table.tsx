@@ -56,7 +56,7 @@ export function CourseTable({
       </div>
 
       <div className="rounded-[var(--radius-xl)] border border-border/50 bg-muted/30 overflow-x-auto no-scrollbar">
-        <Table className="min-w-[600px] md:min-w-full">
+        <Table className="min-w-[600px]">
           <TableHeader className="bg-background/40">
             <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Course Title</TableHead>
@@ -86,7 +86,7 @@ export function CourseTable({
             ) : (
               filteredCourses.map((course) => (
                 <TableRow key={course._id} className="border-border/50 hover:bg-muted/50 transition-colors group">
-                  <TableCell className="py-4 md:py-5">
+                  <TableCell className="w-[55%] min-w-[280px] py-4 md:py-5">
                     <div className="flex items-center gap-4">
                       <div className="h-10 w-16 md:h-12 md:w-20 rounded-lg overflow-hidden border border-border/50 bg-muted/50 shrink-0 flex items-center justify-center">
                         {course.thumbnail ? (
@@ -95,16 +95,16 @@ export function CourseTable({
                           <LibraryBig className="h-4 w-4 md:h-5 md:w-5 text-white/20" />
                         )}
                       </div>
-                      <div className="flex flex-col overflow-hidden">
+                      <div className="min-w-0 max-w-[400px] flex flex-col overflow-hidden">
                         <span className="font-black uppercase tracking-tight text-[11px] md:text-sm truncate">{course.title}</span>
                         <span className="text-[9px] md:text-[10px] text-muted-foreground line-clamp-1 uppercase font-medium">{course.description || "NO METADATA"}</span>
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="hidden sm:table-cell py-4 md:py-5">
+                  <TableCell className="whitespace-nowrap hidden sm:table-cell py-4 md:py-5">
                     <span className="font-mono text-[10px] md:text-sm tracking-tight text-brand-500 font-black">৳{course.price.toLocaleString()}</span>
                   </TableCell>
-                  <TableCell className="hidden md:table-cell py-4 md:py-5">
+                  <TableCell className="whitespace-nowrap hidden md:table-cell py-4 md:py-5">
                     <Badge variant="outline" className={`text-[8px] md:text-[9px] uppercase tracking-wider border-border px-1 py-0 ${
                       course.status === 'published' ? 'text-brand-400 bg-brand-400/10' : 
                       course.status === 'draft' ? 'text-amber-400 bg-amber-400/10' : 
