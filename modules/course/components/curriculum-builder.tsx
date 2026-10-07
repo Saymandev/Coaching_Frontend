@@ -193,15 +193,15 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-1rem)] sm:w-full max-w-5xl h-[92dvh] sm:h-[90vh] bg-background border-border/50 rounded-[1.5rem] sm:rounded-[3rem] p-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
-        <DialogHeader className="p-4 sm:p-5 lg:px-6 lg:py-5 border-b border-border/50 relative bg-background/40 backdrop-blur-3xl z-20">
+      <DialogContent className="w-[calc(100%-1rem)] max-w-5xl h-[92dvh] sm:h-[90vh] bg-background border-border/50 rounded-[1.5rem] sm:rounded-[3rem] p-0 gap-0 flex flex-col overflow-hidden shadow-2xl shadow-brand-500/10">
+        <DialogHeader className="p-4 sm:px-5 sm:py-4 border-b border-border/50 relative bg-background/40 backdrop-blur-3xl z-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-brand-500/80 animate-pulse">
                 <Layers className="h-3 w-3" />
                 <span className="text-[9px] font-black uppercase tracking-[0.5em] mb-0.5">Academic Matrix Synchronizer</span>
               </div>
-              <DialogTitle className="text-3xl sm:text-4xl font-black uppercase italic tracking-tighter leading-none">
+              <DialogTitle className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter leading-none">
                 Curriculum <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent">Matrix</span>
               </DialogTitle>
               <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40 mt-1">
@@ -225,7 +225,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
           </div>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-10 space-y-4 sm:space-y-6 custom-scrollbar-emerald relative z-10">
+        <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4 custom-scrollbar-emerald relative z-10">
           <AnimatePresence mode="popLayout">
             {isFetchingCurriculum ? (
                <div className="space-y-6">

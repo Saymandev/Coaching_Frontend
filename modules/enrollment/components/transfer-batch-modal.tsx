@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Enrollment } from '@/types/enrollment';
@@ -20,35 +21,44 @@ interface TransferBatchModalProps {
 export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer, isTransferring }: TransferBatchModalProps) {
   const [batches, setBatches] = useState<Batch[]>([]);
   const [selectedBatchId, setSelectedBatchId] = useState<string>('');
+  const [batchSearch, setBatchSearch] = useState('');
+  const [batchError, setBatchError] = useState(false);
   const [isLoadingBatches, setIsLoadingBatches] = useState(false);
 
   useEffect(() => {
-    if (open && enrollment) {
-      fetchBatches();
-      setSelectedBatchId('');
-    }
-  }, [open, enrollment]);
-
-  const fetchBatches = async () => {
+    if (!open || !enrollment) return;
+    let active = true;
+    setSelectedBatchId('');
+    setBatchSearch('');
+    setBatches([]);
+    setBatchError(false);
     setIsLoadingBatches(true);
-    try {
-      // Fetch active batches, possibly filtering by course if needed, but for now fetch all to allow cross-course transfers
-      const allBatches = await BatchService.getAll();
-      setBatches(allBatches);
-    } catch (error) {
-      console.error('Failed to fetch batches:', error);
-    } finally {
-      setIsLoadingBatches(false);
-    }
-  };
+    BatchService.getAll()
+      .then((items) => { if (active) setBatches(items); })
+      .catch(() => { if (active) setBatchError(true); })
+      .finally(() => { if (active) setIsLoadingBatches(false); });
+    return () => { active = false; };
+  }, [open, enrollment]);
 
   const handleTransfer = async () => {
     if (!enrollment || !selectedBatchId) return;
+    if (isTransferring) return;
     await onTransfer(enrollment._id, selectedBatchId);
     onOpenChange(false);
   };
 
   if (!enrollment) return null;
+
+  const currentBatchId = typeof enrollment.batch === 'object' ? enrollment.batch?._id : enrollment.batch;
+  const availableBatches = batches.filter((batch) => batch._id !== currentBatchId);
+  const query = batchSearch.trim().toLocaleLowerCase();
+  const matchingBatches = availableBatches.filter((batch) =>
+    `${batch.name} ${batch.course?.title || ''}`.toLocaleLowerCase().includes(query)
+  );
+  // Keep the selected value visible when the user changes the search.
+  const selectedBatch = availableBatches.find((batch) => batch._id === selectedBatchId);
+  const options = selectedBatch && !matchingBatches.some((batch) => batch._id === selectedBatchId)
+    ? [selectedBatch, ...matchingBatches] : matchingBatches;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -62,7 +72,7 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
           </DialogDescription>
         </DialogHeader>
         
-        <div className="grid gap-6 py-4">
+        <div className="grid gap-4 py-2">
           <div className="space-y-2 p-4 bg-muted/50 rounded-xl border border-border/50">
             <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Current Status</h4>
             <div className="flex flex-col gap-1">
@@ -71,16 +81,26 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
             </div>
           </div>
 
-          <div className="space-y-3">
-            <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Target Batch</label>
+          <div className="space-y-2">
+            <label htmlFor="transfer-batch-search" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Target Batch</label>
+            <Input
+              id="transfer-batch-search"
+              placeholder="Search by batch or course name..."
+              value={batchSearch}
+              onChange={(event) => setBatchSearch(event.target.value)}
+              disabled={isLoadingBatches || isTransferring}
+              className="h-11"
+            />
+            {batchError && <p role="alert" className="text-sm text-red-400">Could not load batches. Close and reopen to try again.</p>}
+            {!isLoadingBatches && !batchError && matchingBatches.length === 0 && (
+              <p role="status" className="text-sm text-muted-foreground">No matching batches.</p>
+            )}
             <Select value={selectedBatchId} onValueChange={setSelectedBatchId} disabled={isLoadingBatches || isTransferring}>
               <SelectTrigger className="bg-background/50 border-border h-12 rounded-xl focus:ring-blue-500/50">
                 <SelectValue placeholder={isLoadingBatches ? "Scanning cohorts..." : "Select target cohort"} />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border text-foreground max-h-[200px]">
-                {batches
-                  .filter(b => b._id !== (typeof enrollment.batch === 'object' ? enrollment.batch?._id : enrollment.batch))
-                  .map((batch) => (
+                {options.map((batch) => (
                   <SelectItem key={batch._id} value={batch._id} className="focus:bg-muted focus:text-blue-400">
                     <div className="flex flex-col gap-1">
                        <span className="font-bold">{batch.name}</span>
