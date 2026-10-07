@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { ChevronLeft, ChevronRight, Clock, Loader2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, List, Loader2, X } from 'lucide-react';
 import { MathRenderer } from '@/components/ui/math-renderer';
 import { practiceError, practiceService } from '@/services/practice-service';
 import type { PracticeAttempt, PracticeQuestion } from '@/types/practice';
@@ -36,6 +36,8 @@ export default function SelfPracticePage() {
   const submittingRef = useRef(false);
   const loadedId = useRef('');
   const nextAutoSubmit = useRef(0);
+  const questionList = useRef<HTMLDialogElement>(null);
+  const questionPanel = useRef<HTMLElement>(null);
 
   const persist = useCallback(() => {
     try { localStorage.setItem(draftKey(attemptId), JSON.stringify(draft.current)); } catch { /* Server autosave still works without local storage. */ }
@@ -132,6 +134,15 @@ export default function SelfPracticePage() {
     setAnswers(next); persist(); save();
   }
 
+  function navigateToQuestion(index: number) {
+    setActiveQuestion(index);
+    questionList.current?.close();
+    requestAnimationFrame(() => {
+      questionPanel.current?.focus({ preventScroll: true });
+      questionPanel.current?.scrollIntoView({ block: 'start' });
+    });
+  }
+
   if (loading) return <div className="flex min-h-60 items-center justify-center gap-2"><Loader2 className="animate-spin" /> Loading practice…</div>;
   if (!attempt) return <div className="space-y-4"><p role="alert" className="text-red-500">{error}</p><button className={buttonClass} onClick={() => setReload((n) => n + 1)}>Retry</button><Link className={`${buttonClass} ml-3`} href="/courses/practice">Back to practice</Link></div>;
 
@@ -146,12 +157,20 @@ export default function SelfPracticePage() {
     </header>
     {error && <p role="alert" className="rounded-xl border border-red-500/30 p-3 text-sm text-red-500">{error}{!complete && <button className="ml-2 underline" disabled={submitting} onClick={() => void submit()}>Retry submit</button>}</p>}
     {complete && summary && <section className="space-y-4 rounded-2xl border border-brand-500/30 bg-brand-500/5 p-5"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">Score: {summary.score} / {summary.total}</h2><span className="text-sm capitalize">{attempt.mode} practice</span></div><div className="grid grid-cols-3 gap-3 text-center">{[['Correct', summary.correct], ['Wrong', summary.wrong], ['Skipped', summary.skipped]].map(([label, value]) => <div key={label} className="rounded-xl bg-background p-3"><p className="text-2xl font-bold">{value}</p><p className="text-xs text-muted-foreground">{label}</p></div>)}</div><p className="text-sm text-muted-foreground">This is your personal practice score. Your official result and rank are unchanged.</p><Link className={buttonClass} href="/courses/practice">Create another practice</Link></section>}
-    {!complete && <p aria-live="polite" className="text-xs text-muted-foreground">{Object.keys(answers).length} / {attempt.questions.length} answered · {saveStatus || 'Select an option to answer'}</p>}
-    <nav aria-label="Question navigation" className="flex flex-wrap gap-2">{attempt.questions.map((q, index) => {
-      const answered = answers[q.id] !== undefined;
-      return <button key={q.id} aria-label={`Question ${index + 1}${answered ? ', answered' : ', unanswered'}`} aria-current={index === activeQuestion ? 'step' : undefined} onClick={() => setActiveQuestion(index)} className={`h-11 min-w-11 rounded-lg border px-2 text-sm ${index === activeQuestion ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-border'} ${answered ? 'bg-brand-500/15' : 'bg-card'}`}>{index + 1}</button>;
-    })}</nav>
-    {question && <section className="min-w-0 space-y-5 rounded-2xl border border-border bg-card p-4 sm:p-6">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <p aria-live="polite" className="min-w-0 flex-1 text-xs text-muted-foreground">{Object.keys(answers).length} / {attempt.questions.length} answered{!complete && ` · ${saveStatus || 'Select an option to answer'}`}</p>
+      <button className={`${buttonClass} shrink-0`} aria-haspopup="dialog" onClick={() => questionList.current?.showModal()}><List size={16} /> Question list</button>
+    </div>
+    <dialog ref={questionList} aria-labelledby="question-list-title" onClick={(event) => { if (event.target === event.currentTarget) questionList.current?.close(); }} className="fixed left-1/2 top-1/2 m-0 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-card p-0 text-foreground backdrop:bg-black/60">
+      <div className="flex max-h-[85dvh] flex-col">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border p-4"><div><h2 id="question-list-title" className="font-semibold">Question list</h2><p className="mt-1 text-xs text-muted-foreground">{Object.keys(answers).length} answered · {attempt.questions.length - Object.keys(answers).length} unanswered</p></div><button aria-label="Close question list" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border" onClick={() => questionList.current?.close()}><X size={18} /></button></div>
+        <nav aria-label="Question navigation" className="grid min-h-0 grid-cols-5 gap-2 overflow-y-auto overscroll-contain p-4 sm:grid-cols-8">{attempt.questions.map((q, index) => {
+          const answered = answers[q.id] !== undefined;
+          return <button key={q.id} aria-label={`Question ${index + 1}${answered ? ', answered' : ', unanswered'}`} aria-current={index === activeQuestion ? 'step' : undefined} onClick={() => navigateToQuestion(index)} className={`h-11 min-w-0 rounded-lg border px-2 text-sm ${index === activeQuestion ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-border'} ${answered ? 'bg-brand-500/15' : 'bg-card'}`}>{index + 1}</button>;
+        })}</nav>
+      </div>
+    </dialog>
+    {question && <section ref={questionPanel} tabIndex={-1} className="min-w-0 scroll-mt-24 space-y-5 rounded-2xl border border-border bg-card p-4 outline-none sm:p-6">
       <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-semibold">Question {activeQuestion + 1} of {attempt.questions.length}</h2><span className="text-xs capitalize text-muted-foreground">{question.difficulty}</span></div>
       <QuestionContent question={question} />
       <div role="group" aria-label="Answer options" className="space-y-3">{question.options.map((option, index) => {
@@ -161,7 +180,7 @@ export default function SelfPracticePage() {
       })}</div>
       {!complete && <button className="min-h-10 text-sm text-muted-foreground underline" disabled={submitting || remaining === 0 || answers[question.id] === undefined} onClick={() => choose(question.id)}>Clear answer</button>}
       {complete && <div className="space-y-3 rounded-xl bg-muted/50 p-4"><p className="text-sm font-semibold">{answers[question.id] === undefined ? 'You skipped this question.' : answers[question.id] === question.correctIndex ? 'Your answer is correct.' : 'Your answer is incorrect.'}</p>{question.explanation ? <div className="overflow-x-auto break-words text-sm"><MathRenderer content={question.explanation} /></div> : <p className="text-xs text-muted-foreground">No explanation is available for this question.</p>}{question.explanationImageUrl && <img src={question.explanationImageUrl} alt="Answer explanation" className="max-h-80 max-w-full object-contain" />}</div>}
-      <div className="flex justify-between gap-2"><button className={buttonClass} disabled={activeQuestion === 0} onClick={() => setActiveQuestion((n) => n - 1)}><ChevronLeft size={16} /> Previous</button><button className={buttonClass} disabled={activeQuestion >= attempt.questions.length - 1} onClick={() => setActiveQuestion((n) => n + 1)}>Next <ChevronRight size={16} /></button></div>
+      <div className="flex justify-between gap-2"><button className={buttonClass} disabled={activeQuestion === 0} onClick={() => navigateToQuestion(activeQuestion - 1)}><ChevronLeft size={16} /> Previous</button><button className={buttonClass} disabled={activeQuestion >= attempt.questions.length - 1} onClick={() => navigateToQuestion(activeQuestion + 1)}>Next <ChevronRight size={16} /></button></div>
     </section>}
     {!complete && <div className="rounded-2xl border border-border bg-card p-4">{confirming ? <div className="space-y-3"><p className="text-sm">Submit now? {attempt.questions.length - Object.keys(answers).length} questions are unanswered.</p><div className="flex flex-wrap gap-3"><button className={`${buttonClass} border-brand-500 bg-brand-500 text-black`} onClick={() => void submit()} disabled={submitting}>Confirm submit</button><button className={buttonClass} onClick={() => setConfirming(false)}>Keep practising</button></div></div> : <button className={`${buttonClass} w-full border-brand-500 bg-brand-500 text-black sm:w-auto`} disabled={submitting} onClick={() => remaining === 0 ? void submit() : setConfirming(true)}>{submitting && <Loader2 size={16} className="animate-spin" />}{submitting ? 'Submitting…' : remaining === 0 ? 'Time ended — submit saved answers' : 'Submit practice'}</button>}</div>}
   </div>;
