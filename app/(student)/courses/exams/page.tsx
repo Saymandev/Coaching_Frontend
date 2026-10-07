@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useExams } from '@/hooks/api/use-exams';
 import { useResults } from '@/hooks/api/use-results';
 import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
@@ -119,6 +120,9 @@ export default function StudentExamsPage() {
     <div className="space-y-7 sm:space-y-10 animate-in fade-in duration-700">
       
       {/* Header Matrix */}
+      <Link href="/courses/practice" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-brand-500/30 bg-brand-500/10 px-4 py-3 text-sm font-semibold text-brand-500">
+        <BookOpen className="h-4 w-4" /> Create your practice exam
+      </Link>
       <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
          <div className="min-w-0 space-y-2">
             <div className="flex items-center gap-3">
@@ -379,3 +383,4 @@ export default function StudentExamsPage() {
     </div>
   );
 }
+

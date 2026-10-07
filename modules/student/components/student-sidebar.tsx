@@ -43,6 +43,7 @@ const studentNavItems = [
     name: 'Work',
     items: [
       { name: 'Exams', href: '/courses/exams', icon: BarChart3 },
+      { name: 'Practice exams', href: '/courses/practice', icon: BookOpen },
       { name: 'Assignments', href: '/courses/assignments', icon: FileText },
       { name: 'Questions', href: '/courses/doubts', icon: HelpCircle },
       { name: 'Chat', href: '/chat', icon: MessageSquare },
@@ -263,3 +264,4 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
     </Link>
   );
 };
+
