@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
+import { preserveUneditedExamQuestions } from '@/lib/exam-update-payload';
 import api from '@/lib/api-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Exam, ExamFormData, examSchema, Question } from '@/types/exam';
@@ -392,6 +393,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
     },
   });
 
+  const questionEdits = form.formState.dirtyFields.questions;
+
   const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: "questions",
@@ -564,7 +567,9 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               }
 
               setIsSubmitting(true);
-              onSubmit(payload as any);
+              onSubmit(initialData
+                ? preserveUneditedExamQuestions(payload, questionEdits) as any
+                : payload as any);
             })} className="space-y-8 pt-4">
               <div className="grid grid-cols-3 gap-2 rounded-2xl border border-border/50 bg-muted/30 p-3 text-center">
                 <div className="rounded-xl bg-background/60 p-2">
