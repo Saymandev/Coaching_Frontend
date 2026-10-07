@@ -322,7 +322,6 @@ textarea {
     min-width: 0;
   }
   [data-slot="dialog-content"] {
-    max-width: calc(100vw - 1rem);
     max-height: calc(100vh - 1rem);
     max-height: calc(100dvh - 1rem);
   }
