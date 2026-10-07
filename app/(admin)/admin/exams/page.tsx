@@ -1,5 +1,6 @@
 'use client';
 
+import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { useExams } from '@/hooks/api/use-exams';
 import { ExamTable } from '@/modules/exam/components/exam-table';
@@ -27,6 +28,7 @@ import { MatrixPagination } from '@/components/shared/matrix-pagination';
 import { BookOpen, LayoutGrid, FileText, Calendar } from 'lucide-react';
 
 export default function ExamsPage() {
+  const { toast } = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isUnblockModalOpen, setIsUnblockModalOpen] = useState(false);
   const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
@@ -103,9 +105,11 @@ export default function ExamsPage() {
       setIsModalOpen(true);
     } catch (e) {
       console.error('Failed to fetch full exam details', e);
-      // Fallback to the partial exam if fetch fails
-      setSelectedExam(exam);
-      setIsModalOpen(true);
+      toast({
+        title: 'Could not load the latest exam',
+        description: 'Editing is blocked to protect saved questions and answers. Please try again.',
+        variant: 'destructive',
+      });
     } finally {
       setIsFetchingExamId(null);
     }

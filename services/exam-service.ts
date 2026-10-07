@@ -9,7 +9,7 @@ export const ExamService = {
   },
 
   getById: async (id: string) => {
-    const { data } = await api.get<Exam>(`/exam/${id}`);
+    const { data } = await api.get<Exam>(`/exam/${id}`, { params: { _fresh: Date.now() } });
     return data;
   },
 
