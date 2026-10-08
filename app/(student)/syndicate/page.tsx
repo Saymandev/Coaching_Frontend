@@ -32,6 +32,9 @@ export default function SyndicateLeaderboardPage() {
     limit: 5,
   });
 
+  const rank = Number(syndicate?.globalRank);
+  const hasRank = Number.isInteger(rank) && rank > 0;
+
   return (
     <div
       className="
@@ -52,192 +55,38 @@ export default function SyndicateLeaderboardPage() {
           SYNDICATE HEADER
       ========================================================== */}
 
-      <section
-        className="
-          relative
-          overflow-hidden
-          rounded-[1.5rem]
-          border
-          border-border/50
-          bg-background
-          p-5
-          shadow-2xl
-          sm:rounded-[2rem]
-          sm:p-7
-          md:rounded-[2.5rem]
-          md:p-9
-          lg:rounded-[4rem]
-          lg:p-14
-        "
-      >
-        {/* Background glow */}
+      <section className="relative p-5 sm:p-8 rounded-3xl bg-background border border-border/50 overflow-hidden shadow-xl">
+         <div className="absolute inset-0 pointer-events-none opacity-20">
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[140px] translate-x-1/4 -translate-y-1/4" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-500 rounded-full blur-[120px] -translate-x-1/4 translate-y-1/4" />
+         </div>
 
-        <div className="pointer-events-none absolute inset-0 opacity-15 sm:opacity-20">
-          <div
-            className="
-              absolute
-              right-0
-              top-0
-              h-48
-              w-48
-              translate-x-1/4
-              -translate-y-1/4
-              rounded-full
-              bg-blue-600
-              blur-[80px]
-              sm:h-[350px]
-              sm:w-[350px]
-              sm:blur-[110px]
-              lg:h-[500px]
-              lg:w-[500px]
-              lg:blur-[140px]
-            "
-          />
-
-          <div
-            className="
-              absolute
-              bottom-0
-              left-0
-              h-40
-              w-40
-              -translate-x-1/4
-              translate-y-1/4
-              rounded-full
-              bg-brand-500
-              blur-[70px]
-              sm:h-[280px]
-              sm:w-[280px]
-              sm:blur-[100px]
-              lg:h-[400px]
-              lg:w-[400px]
-              lg:blur-[120px]
-            "
-          />
-        </div>
-
-        <div
-          className="
-            relative
-            z-10
-            mx-auto
-            flex
-            max-w-3xl
-            flex-col
-            items-center
-            gap-4
-            text-center
-            sm:gap-5
-            md:gap-6
-          "
-        >
-          {/* Status */}
-
-          <div className="flex items-center gap-2">
-            <div className="h-1.5 w-1.5 animate-ping rounded-full bg-blue-500 sm:h-2 sm:w-2" />
-
-            <span
-              className="
-                text-[7px]
-                font-black
-                uppercase
-                italic
-                tracking-[0.3em]
-                text-blue-500/60
-                sm:text-[8px]
-                sm:tracking-[0.45em]
-                md:text-[10px]
-                md:tracking-[0.6em]
-              "
-            >
-              Global Sync Active
-            </span>
-          </div>
-
-          {/* Crown */}
-
-          <div
-            className="
-              flex
-              h-16
-              w-16
-              items-center
-              justify-center
-              rounded-[1.25rem]
-              border
-              border-border
-              bg-gradient-to-br
-              from-blue-500/20
-              to-brand-500/20
-              shadow-[0_0_40px_rgba(59,130,246,0.18)]
-              sm:h-20
-              sm:w-20
-              sm:rounded-[1.5rem]
-              md:h-24
-              md:w-24
-              md:rounded-[2rem]
-            "
-          >
-            <Crown
-              className="
-                h-7
-                w-7
-                text-foreground
-                drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]
-                sm:h-8
-                sm:w-8
-                md:h-10
-                md:w-10
-              "
-            />
-          </div>
-
-          {/* Heading */}
-
-          <h1
-            className="
-              text-3xl
-              font-black
-              uppercase
-              italic
-              leading-[0.95]
-              tracking-tighter
-              text-foreground
-              sm:text-4xl
-              md:text-5xl
-              lg:text-7xl
-            "
-          >
-            The{' '}
-            <span className="bg-gradient-to-r from-blue-400 to-brand-400 bg-clip-text text-transparent">
-              Syndicate
-            </span>
-          </h1>
-
-          {/* Description */}
-
-          <p
-            className="
-              max-w-xl
-              text-[8px]
-              font-bold
-              uppercase
-              leading-[1.8]
-              tracking-[0.15em]
-              text-muted-foreground
-              sm:text-[9px]
-              sm:tracking-[0.18em]
-              md:text-[10px]
-              md:tracking-[0.2em]
-              lg:text-xs
-            "
-          >
-            The official institutional LIST.
-            Synchronize your cognitive signature
-            and climb the ranks. Only the elite
-            survive the matrix.
-          </p>
-        </div>
+         <div className="relative z-10 flex flex-col items-center gap-6 text-center">
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-foreground">
+              Student rankings
+            </h1>
+            <p className="max-w-xl text-sm text-muted-foreground leading-relaxed">
+              See your position and compare your progress with other students.
+            </p>
+            <div className="w-full max-w-xl rounded-3xl border border-blue-500/30 bg-blue-500/10 p-6 sm:p-8" aria-live="polite" aria-busy={isLoading}>
+               <h2 className="text-base font-semibold text-foreground">Your rank</h2>
+               {isLoading ? (
+                  <Skeleton className="mx-auto my-4 h-16 w-32 rounded-xl" />
+               ) : hasRank ? (
+                  <>
+                     <p className="my-3 break-all text-5xl sm:text-6xl font-black tabular-nums text-blue-500">#{rank.toLocaleString()}</p>
+                     <p className="text-sm text-muted-foreground">
+                        {pagination.total >= rank
+                           ? `Among ${pagination.total.toLocaleString()} students on the leaderboard`
+                           : 'Your position on the global leaderboard'}
+                     </p>
+                     <p className="mt-3 text-sm font-medium text-foreground">{(syndicate?.xp ?? 0).toLocaleString()} XP earned</p>
+                  </>
+               ) : (
+                  <p className="mt-3 text-sm text-muted-foreground">Your rank is not available yet. Check back after your progress is updated.</p>
+               )}
+            </div>
+         </div>
       </section>
 
       {/* ==========================================================
