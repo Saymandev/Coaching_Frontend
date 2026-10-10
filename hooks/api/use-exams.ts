@@ -136,11 +136,15 @@ export const useExams = (params?: any) => {
   const unblockStudentAttempt = useMutation({
     mutationFn: ({ examId, studentId }: { examId: string; studentId: string }) => 
       ExamService.unblockStudentAttempt(examId, studentId),
-    onSuccess: () => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['exams'] });
+      queryClient.invalidateQueries({ queryKey: ['exam-attempt'] });
+      queryClient.invalidateQueries({ queryKey: ['results'] });
       toast({
-        title: "Block Reverted",
-        description: "The student's attempt has been unblocked. They can resume the exam.",
+        title: "Attempt approved",
+        description: typeof data?.message === 'string' && data.message.trim()
+          ? data.message
+          : "The student can open the exam list to continue their approved attempt.",
       });
     },
     onError: (error: any) => {
@@ -173,3 +177,4 @@ export const useExams = (params?: any) => {
     useAttemptQuery,
   };
 };
+

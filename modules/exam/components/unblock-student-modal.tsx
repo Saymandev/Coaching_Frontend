@@ -53,11 +53,12 @@ export function UnblockStudentModal({ isOpen, onClose, examId, examTitle }: Unbl
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-brand-500 font-black uppercase tracking-widest">
             <ShieldCheck className="h-5 w-5" />
-            Unblock Student Attempt
+            Unblock or Approve Retry
           </DialogTitle>
           <DialogDescription className="text-xs">
-            Revert an anti-cheat block for <span className="font-bold text-foreground">{examTitle}</span>. 
-            This will reset their violations and allow them to resume the exam.
+            Approve access for <span className="font-bold text-foreground">{examTitle}</span>.
+            An unfinished blocked attempt resumes. A finalized attempt receives a linked replacement with its saved answers;
+            the earlier result stays in history and is removed from active scoring. The exam end time still applies.
           </DialogDescription>
         </DialogHeader>
 
@@ -146,7 +147,7 @@ export function UnblockStudentModal({ isOpen, onClose, examId, examTitle }: Unbl
             {unblockStudentAttempt.isPending ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              'Revert Block'
+              'Approve Access'
             )}
           </Button>
         </DialogFooter>
@@ -154,3 +155,4 @@ export function UnblockStudentModal({ isOpen, onClose, examId, examTitle }: Unbl
     </Dialog>
   );
 }
+
