@@ -69,6 +69,7 @@ export default function StudentsPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [courseId, setCourseId] = useState<string>('all');
   const [batchId, setBatchId] = useState<string>('all');
+  const [omrRollStatus, setOmrRollStatus] = useState<string>('all');
   const [isRestricted, setIsRestricted] = useState<string>('all');
   
   const [page, setPage] = useState(1);
@@ -97,6 +98,7 @@ export default function StudentsPage() {
     search: debouncedSearch,
     courseId: courseId === 'all' ? undefined : courseId,
     batchId: batchId === 'all' ? undefined : batchId,
+    omrRollStatus: omrRollStatus === 'all' ? undefined : omrRollStatus,
     isRestricted: isRestricted === 'all' ? undefined : isRestricted === 'true'
   });
 
@@ -182,7 +184,8 @@ export default function StudentsPage() {
           search: debouncedSearch || undefined,
           courseId: courseId === 'all' ? undefined : courseId,
           batchId: batchId === 'all' ? undefined : batchId,
-          isRestricted: isRestricted === 'all' ? undefined : isRestricted === 'true'
+          omrRollStatus: omrRollStatus === 'all' ? undefined : omrRollStatus,
+      isRestricted: isRestricted === 'all' ? undefined : isRestricted === 'true'
         });
         
         if (allStudentsRes?.data) {
@@ -469,6 +472,16 @@ export default function StudentsPage() {
 
   const studentFilterFields: FilterField[] = [
     {
+      id: 'omrRollStatus',
+      label: 'OMR Roll',
+      type: 'select',
+      icon: ShieldCheck,
+      options: [
+        { label: 'Without OMR roll', value: 'missing' },
+        { label: 'With OMR roll', value: 'assigned' }
+      ]
+    },
+    {
       id: 'courseId',
       label: 'Course',
       type: 'select',
@@ -498,6 +511,7 @@ export default function StudentsPage() {
     setSearchTerm(newFilters.search !== undefined ? newFilters.search : '');
     setCourseId(newFilters.courseId !== undefined ? newFilters.courseId : 'all');
     setBatchId(newFilters.batchId !== undefined ? newFilters.batchId : 'all');
+    setOmrRollStatus(newFilters.omrRollStatus !== undefined ? newFilters.omrRollStatus : 'all');
     setIsRestricted(newFilters.isRestricted !== undefined ? newFilters.isRestricted : 'all');
     setPage(1);
   };
@@ -571,7 +585,8 @@ export default function StudentsPage() {
           search: searchTerm,
           courseId,
           batchId,
-          isRestricted
+          isRestricted,
+          omrRollStatus
         }}
         placeholder="Search students..."
       />
