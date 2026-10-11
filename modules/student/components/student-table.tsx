@@ -48,8 +48,8 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
           <TableRow className="border-border/50 hover:bg-transparent">
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT ID</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 hidden sm:table-cell">BATCH</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 hidden md:table-cell">SCHOOL</TableHead>
+            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT PHONE</TableHead>
+            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">GUARDIAN PHONE</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
@@ -83,13 +83,11 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                   <div className="text-[9px] md:text-[10px] font-black text-brand-500 uppercase tracking-widest">{student.studentId}</div>
                   <div className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">OMR: {student.omrRoll || 'N/A'}</div>
                 </TableCell>
-                <TableCell className="py-4 md:py-5 hidden sm:table-cell">
-                  <Badge variant="outline" className="bg-brand-500/5 text-brand-500 border-brand-500/20 text-[8px] font-black uppercase tracking-[0.2em] rounded-lg">
-                    {student.type}
-                  </Badge>
+                <TableCell className="py-4 md:py-5">
+                  <span className="text-[11px] md:text-xs font-medium tabular-nums whitespace-nowrap">{student.user?.phoneNumber || student.phoneNumber || 'N/A'}</span>
                 </TableCell>
-                <TableCell className="py-4 md:py-5 hidden md:table-cell">
-                  <span className="text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{student.institution || student.institutionName}</span>
+                <TableCell className="py-4 md:py-5">
+                  <span className="text-[11px] md:text-xs font-medium tabular-nums whitespace-nowrap">{student.guardianPhone || 'N/A'}</span>
                 </TableCell>
                 <TableCell className="text-right py-4 md:py-5">
                   <DropdownMenu>
