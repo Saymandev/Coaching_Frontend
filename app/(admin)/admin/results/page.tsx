@@ -120,7 +120,7 @@ export default function ResultsPage() {
     onSuccess: (data) => {
       toast({
         title: 'SMS Broadcast Complete',
-        description: data.message || 'Results published and SMS sent successfully.',
+        description: data.message || 'Result SMS queued for delivery.',
       });
       if (selectedExamId && !isCombinedMode) {
         queryClient.invalidateQueries({ queryKey: ['exam', selectedExamId] });
@@ -908,6 +908,7 @@ export default function ResultsPage() {
               isLoading={isResultsLoading}
               onViewDetails={handleViewDetails}
               onDelete={handleDeleteResult}
+              isSendingSms={sendIndividualSms.isPending}
               onSendSms={(id) => sendIndividualSms.mutate(id)}
               selectedIds={selectedIds}
               onSelect={handleSelectResult}
