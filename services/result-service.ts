@@ -1,3 +1,4 @@
+import { sendResultSms } from './result-sms-action';
 import api from '@/lib/api-client';
 import { Result } from '@/types/result';
 
@@ -62,8 +63,7 @@ export const ResultService = {
   },
 
   publishResultsAndSendSms: async (examId: string, batchId?: string, additionalText?: string) => {
-    const { data } = await api.post(`/result/exam/${examId}/publish-results`, { batchId, additionalText });
-    return data;
+    return sendResultSms(`/result/exam/${examId}/publish-results`, { batchId, additionalText });
   },
 
   getCombinedResults: async (examIds: string[], batchIds?: string[]) => {
@@ -72,8 +72,7 @@ export const ResultService = {
   },
 
   publishCombinedResultsAndSendSms: async (examIds: string[], batchIds?: string[], additionalText?: string) => {
-    const { data } = await api.post('/result/publish-combined', { examIds, batchIds, additionalText });
-    return data;
+    return sendResultSms('/result/publish-combined', { examIds: [...examIds].sort(), batchIds: batchIds ? [...batchIds].sort() : undefined, additionalText });
   },
 
   deleteResult: async (id: string) => {
@@ -111,7 +110,6 @@ export const ResultService = {
   },
 
   sendIndividualSms: async (id: string) => {
-    const { data } = await api.post(`/result/${id}/send-sms`);
-    return data;
+    return sendResultSms(`/result/${id}/send-sms`);
   }
 };

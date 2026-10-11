@@ -32,6 +32,7 @@ interface ResultTableProps {
   onViewDetails: (result: Result) => void;
   onDelete?: (id: string) => void;
   onSendSms?: (id: string) => void;
+  isSendingSms?: boolean;
   selectedIds?: string[];
   onSelect?: (id: string) => void;
   onSelectAll?: (ids: string[]) => void;
@@ -44,6 +45,7 @@ export const ResultTable = ({
   onViewDetails, 
   onDelete,
   onSendSms,
+  isSendingSms = false,
   selectedIds = [],
   onSelect,
   onSelectAll,
@@ -180,10 +182,11 @@ export const ResultTable = ({
                     </Button>
                     {onSendSms && (
                       <Button 
+                        disabled={isSendingSms}
                         onClick={() => onSendSms(result._id)}
                         variant="ghost" 
                         className="h-10 w-10 p-0 hover:bg-blue-500 hover:text-black rounded-xl transition-all text-blue-500"
-                        title="Resend SMS"
+                        title={isSendingSms ? "Queueing SMS..." : "Resend SMS"}
                       >
                         <Send className="h-4 w-4" />
                       </Button>

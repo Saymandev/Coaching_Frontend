@@ -1,0 +1,13 @@
+# Result SMS duplicate-action protection — 11 October 2026
+
+Normal exam publish, combined publish and individual resend are guarded by a MongoDB result_sms_actions ledger using MongoDB's existing unique _id index. No live migration or SMS was run. Updated coaching frontend creates an action key, shares in-flight requests and retains the key in sessionStorage after a timeout; successful deliberate resend requires confirmation and a new key. Results-table resend buttons disable while their mutation is pending. Bulk publish already has a pending button state.
+
+Same key + same request: at most one dispatch function execution, completed response replayed. Same key + changed request: conflict. In-progress or uncertain/partial action: conflict, never automatically reopened. Fresh confirmed key: new action, allowing corrected results or intentional resend immediately. Old clients without a key have a 60-second identical-request cooldown; they must wait after a successful send. Uncertain old-client sends require review rather than automatic retry. No permanent exam lock.
+
+Validation: four backend action tests pass (concurrency, replay, corrected resend, payload conflict, uncertain failure, legacy cooldown, invalid key). Frontend behavior test passes (double-click, timeout/retry same key, confirmed resend new key); modified frontend TS/TSX syntax passes. Full frontend build/browser SMS test not run: sparse local checkout lacks Next dependencies. Backend default full compiler reports existing decorator-property initialization errors with available TS6; compiler passes with legacy decorator-property/catch-variable compatibility flags (--strictPropertyInitialization false --useUnknownInCatchVariables false, plus TS6 ignoreDeprecations). No compiler config changed. Existing combined-SMS regressions also passed: 10 backend tests total.
+
+Boundaries: action-level queue deduplication is NOT exactly-once handset delivery. Existing gateway/Bull retry behavior remains. Separate confirmed actions (including different admins/tabs) can intentionally send again. Corrected result text uses current existing result builder; an automatic 'corrected result' prefix has not been added. Per-recipient failed-only retry is NOT implemented in this slice: after a partial/uncertain batch check SMS logs and avoid whole-batch resend unless explicitly intended. Ledger must be retained for retry identity; no TTL cleanup is installed. Live deployment and isolated real-Mongo concurrency/Redis verification pending.
+
+Deploy backend and frontend together. Backend retains old-client compatibility with the documented cooldown. Never publish stale local result service wholesale; integrate only the new runSmsAction wrapper into latest main.
+
+

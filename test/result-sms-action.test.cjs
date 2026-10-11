@@ -1,0 +1,8 @@
+const {test}=require('node:test'), assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),ts=require(process.env.SMS_TEST_TYPESCRIPT || 'typescript');
+function setup(){const values=new Map(), calls=[];let confirm=0, uuid=0, next;
+ const api={post:(...args)=>{calls.push(args);return new Promise((resolve,reject)=>{next={resolve,reject};});}};
+ const context={exports:{},require:()=>api,Map,TextEncoder,Uint8Array,Array,JSON,Promise,Error,String,crypto:{subtle:{digest:async()=>new Uint8Array([1,2]).buffer},randomUUID:()=>`action_123456789${++uuid}`},sessionStorage:{getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)},window:{confirm:()=>{confirm++;return true;}}};
+ vm.runInNewContext(ts.transpileModule(fs.readFileSync('services/result-sms-action.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText,context);
+ return {send:context.exports.sendResultSms,calls,values,confirm:()=>confirm,next:()=>next};}
+test('frontend double-click shares request; lost response retains key; deliberate resend gets new key',async()=>{const s=setup();const p=s.send('/result/x',{}),q=s.send('/result/x',{});await new Promise(setImmediate);assert.equal(s.calls.length,1);const key=s.calls[0][2].headers['Idempotency-Key'];s.next().reject(Error('timeout'));await Promise.allSettled([p,q]);const retry=s.send('/result/x',{});await new Promise(setImmediate);assert.equal(s.calls[1][2].headers['Idempotency-Key'],key);s.next().resolve({data:{sentCount:1}});await retry;const resend=s.send('/result/x',{});await new Promise(setImmediate);assert.notEqual(s.calls[2][2].headers['Idempotency-Key'],key);assert.equal(s.confirm(),2);s.next().resolve({data:{sentCount:1}});await resend;});
+
