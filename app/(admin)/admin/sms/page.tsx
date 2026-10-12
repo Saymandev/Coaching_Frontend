@@ -155,6 +155,7 @@ export default function SmsOutboxPage() {
 
   const handleBatchSelect = async (batchId: string, audience = recipientAudience) => {
     setSelectedBatchId(batchId);
+    setIsTargetingAll(false);
     if (!batchId) {
       setRecipients([]);
       setRawNumbers('');
@@ -460,6 +461,7 @@ export default function SmsOutboxPage() {
         });
         setMessage('');
         setSelectedBatchId('');
+        setIsTargetingAll(false);
         setRecipients([]);
         setRawNumbers('');
         refetchLogs();
