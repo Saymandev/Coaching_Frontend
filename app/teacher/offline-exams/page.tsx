@@ -28,8 +28,6 @@ import { useReactToPrint } from 'react-to-print';
 import { OMRSheetGenerator } from '@/modules/exam/components/omr-sheet-generator';
 import { QuestionPaperGenerator } from '@/modules/exam/components/question-paper-generator';
 import { ExamService } from '@/services/exam-service';
-import { BulkUploadModal } from '@/modules/result/components/bulk-upload-modal';
-import { OfflineEntryModal } from '@/modules/result/components/offline-entry-modal';
 import { OmrScanModal } from '@/modules/exam/components/omr-scan-modal';
 import { BulkOmrScanner } from '@/modules/exam/components/bulk-omr-scanner';
 import { 
@@ -71,8 +69,6 @@ export default function OfflineExamsPage() {
 
   // Modal States
   const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
-  const [isOfflineModalOpen, setIsOfflineModalOpen] = useState(false);
-  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
   const [isOmrScanModalOpen, setIsOmrScanModalOpen] = useState(false);
   const [isBulkOmrOpen, setIsBulkOmrOpen] = useState(false);
   
@@ -132,26 +128,6 @@ export default function OfflineExamsPage() {
       setTimeout(() => {
         if (questionPaperPrintRef.current) handlePrintQuestionPaper();
       }, 100);
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
-  const openSingleEntry = async (exam: Exam) => {
-    try {
-      const fullExam = await ExamService.getById(exam._id);
-      setSelectedExam(fullExam);
-      setIsOfflineModalOpen(true);
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
-  const openBulkUpload = async (exam: Exam) => {
-    try {
-      const fullExam = await ExamService.getById(exam._id);
-      setSelectedExam(fullExam);
-      setIsBulkModalOpen(true);
     } catch (e) {
       console.error(e);
     }
@@ -334,23 +310,15 @@ export default function OfflineExamsPage() {
                           <DropdownMenuContent align="end" className="w-56 bg-background border-border rounded-2xl p-2 shadow-2xl">
                             <DropdownMenuLabel className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground">Entry Mode</DropdownMenuLabel>
                             <DropdownMenuSeparator className="bg-muted/50" />
-                            <DropdownMenuItem onClick={() => openSingleEntry(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 focus:bg-brand-500/10 focus:text-brand-500">
-                              <CheckCircle2 className="mr-2 h-4 w-4" />
-                              Manual Single Entry
-                            </DropdownMenuItem>
-                            <DropdownMenuItem onClick={() => openBulkUpload(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-brand-500/10 focus:text-brand-500">
-                              <UploadCloud className="mr-2 h-4 w-4" />
-                              Bulk CSV Upload
-                            </DropdownMenuItem>
                             {(!exam.questions || exam.questions.length === 0 || exam.questions.some((q: any) => q.type === 'mcq')) && (
                               <>
                                <DropdownMenuItem onClick={() => openBulkOmrScan(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-brand-500/10 focus:text-brand-500">
                                  <Activity className="mr-2 h-4 w-4" />
-                                 Bulk OMR Scan (Batch)
+                                 JSON File Upload
                                </DropdownMenuItem>
                                <DropdownMenuItem onClick={() => openOmrScan(exam)} className="text-xs font-bold uppercase cursor-pointer rounded-xl py-3 mt-1 focus:bg-muted/50 focus:text-foreground">
                                  <Activity className="mr-2 h-4 w-4" />
-                                 Single OMR Scan
+                                 Online Scan / Camera
                                </DropdownMenuItem>
                               </>
                              )}
@@ -396,25 +364,6 @@ export default function OfflineExamsPage() {
 
       {selectedExam && (
         <>
-          <OfflineEntryModal 
-            open={isOfflineModalOpen}
-            onOpenChange={setIsOfflineModalOpen}
-            examId={selectedExam._id}
-            totalMarks={selectedExam.totalMarks}
-            existingResults={[]} // Simplified for offline mass entry page
-            batchId={typeof selectedExam.batch === 'string' ? selectedExam.batch : selectedExam.batch?._id || ''}
-            examTitle={selectedExam.title || 'Exam'}
-          />
-          <BulkUploadModal 
-            open={isBulkModalOpen}
-            onOpenChange={setIsBulkModalOpen}
-            examId={selectedExam._id}
-            isMCQ={!selectedExam.questions || selectedExam.questions.length === 0 || selectedExam.questions.some((q: any) => q.type === 'mcq')}
-            onSuccess={() => {
-               // Usually would trigger a toast or navigate to results page
-               window.location.reload();
-            }}
-          />
           <OmrScanModal 
             open={isOmrScanModalOpen}
             onOpenChange={setIsOmrScanModalOpen}
@@ -432,3 +381,4 @@ export default function OfflineExamsPage() {
     </div>
   );
 }
+
