@@ -139,7 +139,7 @@ export default function ResultsPage() {
     if (selectedExamIds.length === 0) return;
     setIsPrintingNoticeBoard(true);
     try {
-      let allResults = [];
+      let allResults: any[] = [];
       let globalResults = [];
       let fullExam = null;
 
@@ -241,7 +241,9 @@ export default function ResultsPage() {
              if (selectedExam?.batches && Array.isArray(selectedExam.batches) && selectedExam.batches.length > 0) {
                examBatch = selectedExam.batches.map((b: any) => b.name || b).join(', ');
              } else if (selectedExam?.batch) {
-               examBatch = selectedExam.batch.name || selectedExam.batch;
+               examBatch = typeof selectedExam.batch === 'string'
+                 ? selectedExam.batch
+                 : selectedExam.batch.name;
              } else {
                examBatch = "General Batch";
              }

@@ -25,7 +25,7 @@ export async function collectRiskRegistry(
     if (!Array.isArray(result?.data) || !Number.isInteger(result?.total) || result.total < 0) {
       throw new Error('Invalid registry response. Please refresh and try again.');
     }
-    if (expectedTotal === undefined) expectedTotal = result.total;
+    if (expectedTotal === undefined) expectedTotal = Number(result.total);
     if (result.total !== expectedTotal) throw new Error('Registry changed during download. Please try again.');
     rows.push(...result.data);
     if (rows.length === expectedTotal) break;
