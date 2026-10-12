@@ -58,6 +58,7 @@ export const SmsService = {
   sendBulk: async (payload: {
     message: string;
     batchId?: string;
+    audience?: 'student' | 'guardian' | 'both';
     rawNumbers?: string;
     recipients?: { phone: string; name?: string; role?: string }[];
   }) => {
