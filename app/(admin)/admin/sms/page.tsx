@@ -890,10 +890,11 @@ export default function SmsOutboxPage() {
                       <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Send to</label>
                       <Select
                         value={recipientAudience}
-                        onValueChange={(value: 'student' | 'guardian' | 'both') => {
-                          setRecipientAudience(value);
-                          if (selectedBatchId) void handleBatchSelect(selectedBatchId, value);
-                          else if (isTargetingAll) void handleTargetAllStudents(value);
+                        onValueChange={(value) => {
+                          const audience = value as 'student' | 'guardian' | 'both';
+                          setRecipientAudience(audience);
+                          if (selectedBatchId) void handleBatchSelect(selectedBatchId, audience);
+                          else if (isTargetingAll) void handleTargetAllStudents(audience);
                         }}
                       >
                         <SelectTrigger className="bg-muted/50 border-border/50 rounded-xl text-xs py-5">
