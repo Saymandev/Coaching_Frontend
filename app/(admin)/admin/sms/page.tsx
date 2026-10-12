@@ -75,6 +75,7 @@ export default function SmsOutboxPage() {
   // Manual Broadcaster Form state
   const [message, setMessage] = useState('');
   const [selectedBatchId, setSelectedBatchId] = useState('');
+  const [recipientAudience, setRecipientAudience] = useState<'student' | 'guardian' | 'both'>('both');
   const [rawNumbers, setRawNumbers] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [isRegisteringWebhook, setIsRegisteringWebhook] = useState(false);
@@ -152,7 +153,7 @@ export default function SmsOutboxPage() {
     }
   };
 
-  const handleBatchSelect = async (batchId: string) => {
+  const handleBatchSelect = async (batchId: string, audience = recipientAudience) => {
     setSelectedBatchId(batchId);
     if (!batchId) {
       setRecipients([]);
@@ -160,8 +161,8 @@ export default function SmsOutboxPage() {
       return;
     }
     const targetBatch = batches.find((b: any) => b._id === batchId);
-    const isStudentEnabled = targetBatch?.isStudentSmsEnabled !== false;
-    const isGuardianEnabled = targetBatch?.isGuardianSmsEnabled !== false;
+    const isStudentEnabled = audience !== 'guardian' && targetBatch?.isStudentSmsEnabled !== false;
+    const isGuardianEnabled = audience !== 'student' && targetBatch?.isGuardianSmsEnabled !== false;
 
     setIsFetchingStudents(true);
     try {
@@ -212,7 +213,7 @@ export default function SmsOutboxPage() {
     }
   };
 
-  const handleTargetAllStudents = async () => {
+  const handleTargetAllStudents = async (audience = recipientAudience) => {
     setSelectedBatchId('');
     setIsTargetingAll(true);
     try {
@@ -221,7 +222,7 @@ export default function SmsOutboxPage() {
       data.data.forEach((student: any) => {
         const studentName = student.user?.fullName || 'Student';
         const roll = student.omrRoll || 'N/A';
-        if (student.user?.phoneNumber) {
+        if (audience !== 'guardian' && student.user?.phoneNumber) {
           list.push({
             id: `${student._id}-student`,
             studentId: student._id,
@@ -231,7 +232,7 @@ export default function SmsOutboxPage() {
             role: `Student (Roll: ${roll})` as any,
           });
         }
-        if (student.guardianPhone && student.guardianPhone !== student.user?.phoneNumber) {
+        if (audience !== 'student' && student.guardianPhone && student.guardianPhone !== student.user?.phoneNumber) {
           list.push({
             id: `${student._id}-guardian`,
             studentId: student._id,
@@ -438,7 +439,7 @@ export default function SmsOutboxPage() {
 
     setIsSending(true);
     try {
-      const payload: any = { message };
+      const payload: any = { message, audience: recipientAudience };
       if (recipients.length > 0) {
         payload.recipients = recipients.map((r) => ({
           phone: r.phone,
@@ -881,6 +882,28 @@ export default function SmsOutboxPage() {
                           )}
                         </Button>
                       </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Send to</label>
+                      <Select
+                        value={recipientAudience}
+                        onValueChange={(value: 'student' | 'guardian' | 'both') => {
+                          setRecipientAudience(value);
+                          if (selectedBatchId) void handleBatchSelect(selectedBatchId, value);
+                          else if (isTargetingAll) void handleTargetAllStudents(value);
+                        }}
+                      >
+                        <SelectTrigger className="bg-muted/50 border-border/50 rounded-xl text-xs py-5">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-neutral-900 border-border/50 rounded-xl">
+                          <SelectItem value="both" className="text-xs">Students and guardians</SelectItem>
+                          <SelectItem value="student" className="text-xs">Students only</SelectItem>
+                          <SelectItem value="guardian" className="text-xs">Guardians only</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-wider">Changing this refreshes the selected batch or whole-system recipient list.</p>
                     </div>
 
                     {/* Recipient custom contacts and management modal button */}
