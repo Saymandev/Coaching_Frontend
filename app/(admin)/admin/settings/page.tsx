@@ -325,6 +325,30 @@ function SystemParamsTab() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <Card className="rounded-3xl border-border/50 bg-card lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Automatic SMS</CardTitle>
+            <CardDescription>All three are OFF by default. Enabling sends paid SMS for future events only. Exam/result SMS is unchanged; already queued messages are not cancelled.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {[
+              { key: 'PAYMENT_SMS_ENABLED', label: 'Payment Received SMS', description: 'Confirmation after a payment is approved.' },
+              { key: 'REFUND_SMS_ENABLED', label: 'Refund SMS', description: 'Confirmation when a payment is refunded.' },
+              { key: 'BATCH_TRANSFER_SMS_ENABLED', label: 'Batch Transfer SMS', description: 'Confirmation after a successful batch transfer.' },
+            ].map(({ key, label, description }) => (
+              <div key={key} className="flex items-center justify-between gap-4">
+                <div><Label htmlFor={key}>{label}</Label><p className="text-sm text-muted-foreground">{description}</p></div>
+                <div className="flex items-center gap-3">
+                  <span className="text-sm">{formData[key] === true || formData[key] === 'true' ? 'ON' : 'OFF'}</span>
+                  <input type="checkbox" role="switch" id={key} className="h-6 w-6 accent-emerald-500 cursor-pointer"
+                    checked={formData[key] === true || formData[key] === 'true'}
+                    onChange={event => handleChange(key, event.target.checked)} disabled={updateBulkSettings.isPending} />
+                </div>
+              </div>
+            ))}
+            <p className="text-sm text-muted-foreground">Click Commit Changes to save these switches.</p>
+          </CardContent>
+        </Card>
          {sections.map((section, idx) => (
            <motion.div key={section.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.1 }}>
              <Card className="rounded-[2.5rem] border-border/50 bg-card shadow-2xl overflow-hidden h-full">
