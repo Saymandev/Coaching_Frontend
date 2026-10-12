@@ -60,6 +60,7 @@ export default function ResultsPage() {
   const [selectedExamIds, setSelectedExamIds] = useState<string[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
   const [selectedBatchIds, setSelectedBatchIds] = useState<string[]>([]);
+  const [resultSource, setResultSource] = useState<'all' | 'online' | 'omr'>('all');
   
   const selectedExamId = selectedExamIds.length === 1 ? selectedExamIds[0] : null;
   const selectedBatchId = selectedBatchIds.length === 1 ? selectedBatchIds[0] : null;
@@ -538,6 +539,7 @@ export default function ResultsPage() {
     examId: !isCombinedMode ? (selectedExamId || undefined) : undefined,
     courseId: selectedCourseId || undefined,
     batchId: !isCombinedMode ? (selectedBatchId || undefined) : undefined,
+    source: !isCombinedMode && resultSource !== 'all' ? resultSource : undefined,
     search: debouncedSearch
   });
 
@@ -546,7 +548,10 @@ export default function ResultsPage() {
     isCombinedMode ? selectedBatchIds : []
   );
 
-  const results = isCombinedMode ? combinedResults : normalResults;
+  const unfilteredResults = isCombinedMode ? combinedResults : normalResults;
+  const results = resultSource === 'all'
+    ? unfilteredResults
+    : unfilteredResults.filter((result: any) => (result.submissionSource || 'online') === resultSource);
   const isResultsLoading = isCombinedMode ? isCombinedLoading : isNormalLoading;
 
   const handleSelectResult = (id: string) => {
@@ -579,6 +584,16 @@ export default function ResultsPage() {
       type: 'select',
       icon: BookOpen,
       options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
+    },
+    {
+      id: 'source',
+      label: 'Exam type',
+      type: 'select',
+      icon: Activity,
+      options: [
+        { label: 'Online exam', value: 'online' },
+        { label: 'OMR exam', value: 'omr' },
+      ]
     }
   ];
 
@@ -589,6 +604,7 @@ export default function ResultsPage() {
        setSelectedBatchIds([]); // Reset on course change
        setSelectedExamIds([]);
     }
+    setResultSource(newFilters.source === 'omr' || newFilters.source === 'online' ? newFilters.source : 'all');
     setPage(1);
     setSelectedIds([]); // Reset selection on filter change
   };
@@ -733,6 +749,7 @@ export default function ResultsPage() {
           initialFilters={{
             search: searchTerm,
             courseId: selectedCourseId,
+            source: resultSource,
           }}
           placeholder="SEARCH RESULTS..."
         />

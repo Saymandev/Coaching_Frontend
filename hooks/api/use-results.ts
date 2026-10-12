@@ -6,6 +6,7 @@ export const useResults = (params?: {
   examId?: string; 
   courseId?: string; 
   batchId?: string; 
+  source?: 'online' | 'omr';
   search?: string;
   page?: number;
   limit?: number;
