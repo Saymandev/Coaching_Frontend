@@ -23,7 +23,7 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
 
   const myEnrollment = courseId ? enrollmentsList.find((e: any) => {
     const eCourseId = e.course?._id || e.batch?.course?._id || e.batch?.course;
-    return String(eCourseId) === String(courseId);
+    return String(eCourseId) === String(courseId) && ['ACTIVE', 'PAID_IN_FULL'].includes(e.status);
   }) : null;
 
   const finalizeLesson = useMutation({
@@ -115,9 +115,19 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
   });
 
   const updateActivity = useMutation({
-    mutationFn: ({ lId, time }: { lId: string; time: number }) => {
+    mutationFn: ({ lId, time, keepalive }: { lId: string; time: number; keepalive?: boolean }) => {
       if (isAdmin || !myEnrollment) return Promise.resolve();
-      return EnrollmentService.updateActivity(myEnrollment._id, lId, time);
+      return EnrollmentService.updateActivity(myEnrollment._id, lId, time, keepalive);
+    },
+    onSuccess: (data) => {
+      if (!data) return;
+      queryClient.setQueryData(['my-enrollments'], (previous: any) => {
+        const merge = (rows: any[]) => rows.map(e => e._id === data._id ? {
+          ...e, lastWatchedLesson: data.lastWatchedLesson, lastWatchedTime: data.lastWatchedTime,
+          lessonWatchPositions: data.lessonWatchPositions,
+        } : e);
+        return Array.isArray(previous) ? merge(previous) : previous?.data ? { ...previous, data: merge(previous.data) } : previous;
+      });
     },
   });
 

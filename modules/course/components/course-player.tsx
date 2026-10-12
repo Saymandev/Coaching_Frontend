@@ -45,6 +45,7 @@ import {
 import { useRef } from 'react';
 import { useAuthStore } from '@/store/use-auth-store';
 import { UploadService } from '@/services/upload-service';
+import { playbackPosition } from '@/lib/learning-progress';
 
 interface CoursePlayerProps {
   courseId: string;
@@ -66,6 +67,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
   };
   
   const setActiveLesson = (lesson: Lesson | null) => {
+    savePlaybackRef.current();
     setActiveLessonState(lesson);
     if (lesson) {
       const params = new URLSearchParams(searchParams.toString());
@@ -86,6 +88,9 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
   // Custom Player State
   const videoRef = useRef<HTMLVideoElement>(null);
   const hasResumed = useRef(false);
+  const pendingResume = useRef<{ lessonId: string; time: number } | null>(null);
+  const loadedLessonId = useRef('');
+  const savePlaybackRef = useRef<(keepalive?: boolean) => void>(() => {});
   const stringifyId = (id: any) => {
     if (!id) return '';
     if (typeof id === 'string') return id;
@@ -394,7 +399,19 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
   };
 
   const handleLoadedMetadata = () => {
-    if (videoRef.current) setDuration(videoRef.current.duration);
+    const video = videoRef.current;
+    if (!video) return;
+    setDuration(video.duration);
+    const lessonId = stringifyId(activeLesson?._id);
+    loadedLessonId.current = lessonId;
+    const pending = pendingResume.current;
+    const saved = pending && pending.lessonId === lessonId ? pending.time : playbackPosition(enrollment, lessonId);
+    if (typeof saved === 'number' && Number.isFinite(saved) && saved >= 0) {
+      const position = Number.isFinite(video.duration) ? Math.min(saved, video.duration) : saved;
+      video.currentTime = position;
+      setCurrentTime(position);
+      pendingResume.current = null;
+    }
   };
 
   const handleScrub = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -407,15 +424,29 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
     if (videoRef.current) videoRef.current.currentTime += amount;
   };
 
+  savePlaybackRef.current = (keepalive = false) => {
+    if (activeLesson && enrollment && videoRef.current?.readyState && loadedLessonId.current === stringifyId(activeLesson._id)) {
+      updateActivity.mutate({ lId: stringifyId(activeLesson._id), time: Math.floor(videoRef.current.currentTime), keepalive });
+    }
+  };
+  useEffect(() => {
+    const saveWhenHidden = () => { if (document.visibilityState === 'hidden') savePlaybackRef.current(); };
+    const save = () => savePlaybackRef.current(true);
+    document.addEventListener('visibilitychange', saveWhenHidden);
+    window.addEventListener('pagehide', save);
+    return () => {
+      save();
+      document.removeEventListener('visibilitychange', saveWhenHidden);
+      window.removeEventListener('pagehide', save);
+    };
+  }, []);
+
   // Heartbeat: Synchronize Playback Offset with Institutional Matrix
   useEffect(() => {
     let interval: NodeJS.Timeout;
     if (isPlaying && activeLesson && enrollment) {
       interval = setInterval(() => {
-        updateActivity.mutate({ 
-          lId: stringifyId(activeLesson._id), 
-          time: Math.floor(videoRef.current?.currentTime || 0) 
-        });
+        savePlaybackRef.current();
       }, 20000); // 20-second heartbeat
     }
     return () => clearInterval(interval);
@@ -531,7 +562,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
     if (Array.isArray(curriculum) && curriculum.length > 0 && enrollment) {
       const urlLessonId = searchParams.get('v');
       const lastLessonId = urlLessonId || stringifyId(enrollment?.lastWatchedLesson);
-      const lastLessonTime = urlLessonId ? 0 : (enrollment?.lastWatchedTime || 0);
+      const lastLessonTime = playbackPosition(enrollment, lastLessonId);
 
       if (lastLessonId) {
         // Search for the persistent lesson in the matrix
@@ -539,19 +570,10 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
           const found = module.lessons?.find((l: any) => stringifyId(l._id) === lastLessonId);
           if (found) {
             hasResumed.current = true;
+            pendingResume.current = { lessonId: lastLessonId, time: lastLessonTime };
             setActiveLessonState(found); // Internal state only on resume
             setExpandedModules(prev => ({ ...prev, [stringifyId(module._id)]: true }));
             
-            // Set initial playback offset
-            if (videoRef.current) {
-              const timer = setTimeout(() => {
-                if (videoRef.current) {
-                  videoRef.current.currentTime = lastLessonTime;
-                  setCurrentTime(lastLessonTime);
-                }
-              }, 800);
-              return () => clearTimeout(timer);
-            }
             return;
           }
         }
@@ -567,6 +589,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
       for (const module of curriculum) {
         const found = module.lessons?.find((l: any) => stringifyId(l._id) === urlLessonId);
         if (found) {
+          savePlaybackRef.current();
           setActiveLessonState(found);
           setExpandedModules(prev => ({ ...prev, [stringifyId(module._id)]: true }));
           break;
@@ -879,7 +902,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                         if (isSecurityBreached) videoRef.current?.pause();
                         else setIsPlaying(true);
                       }}
-                      onPause={() => setIsPlaying(false)}
+                      onPause={() => { setIsPlaying(false); savePlaybackRef.current(); }}
                       onClick={togglePlay}
                       playsInline
                       preload="auto"

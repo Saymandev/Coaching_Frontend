@@ -97,14 +97,12 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading }: Payment
 
     setIsValidating(true);
     try {
-      const { data } = await api.get(`/payments/coupons/validate`, {
-        params: {
+      const { data } = await api.post(`/payment/coupon/validate`, {
           code: watchCoupon,
           amount: watchAmount,
           studentId: watchStudent || undefined,
           courseId: watchItemModel === 'Course' ? watchItem : undefined,
           batchId: watchItemModel === 'Batch' ? watchItem : undefined
-        }
       });
       setDiscountInfo({ discount: data.discountAmount, final: data.finalAmount });
       toast({ title: 'Token Synchronized', description: `Discount applied: ৳${data.discountAmount}` });

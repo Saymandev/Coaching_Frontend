@@ -117,7 +117,7 @@ export function TransferBatchModal({ open, onOpenChange, enrollment, onTransfer,
             <div className="flex flex-col gap-1">
                <h4 className="text-[10px] font-black uppercase tracking-widest text-amber-500">Financial Integrity Advisory</h4>
                <p className="text-[9px] text-muted-foreground uppercase leading-relaxed font-semibold">
-                 This transfer protocol only modifies academic access. If the target cohort has a different valuation, financial ledgers will not be automatically recalibrated. You must manually process payments or refunds in the Financial Ledger.
+                 Fees, payments and discounts stay unchanged. Same-course transfers keep learning progress. For a different course, previous progress is archived and the new course starts at 0%. Any price adjustment or refund must be handled separately in the Financial Ledger.
                </p>
             </div>
           </div>

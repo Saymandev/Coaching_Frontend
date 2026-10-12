@@ -11,7 +11,16 @@ export const EnrollmentService = {
     return data;
   },
 
-  updateActivity: async (enrollmentId: string, lessonId: string, time: number) => {
+  updateActivity: async (enrollmentId: string, lessonId: string, time: number, keepalive = false) => {
+    if (keepalive) {
+      const response = await fetch(`${api.defaults.baseURL}/enrollment/${enrollmentId}/activity`, {
+        method: 'PATCH', keepalive: true, credentials: 'include',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('auth_token') || ''}` },
+        body: JSON.stringify({ lessonId, time }),
+      });
+      if (!response.ok) throw new Error('Could not save playback position');
+      return response.json();
+    }
     const { data } = await api.patch(`/enrollment/${enrollmentId}/activity`, { lessonId, time });
     return data;
   }
