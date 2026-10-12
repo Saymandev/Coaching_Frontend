@@ -91,14 +91,14 @@ export default function DashboardPage() {
            >
               <div className="absolute top-0 right-0 p-12 bg-muted/50 rounded-full -m-12 group-hover:scale-110 transition-transform" />
               
-              <div className="flex justify-between items-start mb-4 md:mb-6 relative z-10">
-                 <div className="p-2.5 md:p-3 rounded-xl md:rounded-2xl bg-muted/50 border border-border group-hover:border-brand-500/20 transition-colors">
+              <div className="flex items-center gap-3 mb-4 md:mb-5 relative z-10 min-w-0">
+                 <div className="shrink-0 p-2.5 md:p-3 rounded-xl md:rounded-2xl bg-muted/50 border border-border group-hover:border-brand-500/20 transition-colors">
                     <metric.icon className="h-4 w-4 md:h-5 md:w-5 text-brand-500" />
                  </div>
+                 <span className="min-w-0 text-[9px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 break-words">{metric.name}</span>
               </div>
 
               <div className="space-y-0.5 md:space-y-1 relative z-10">
-                 <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{metric.name}</span>
                  <h3 className="text-3xl md:text-4xl font-black italic tracking-tighter leading-none">{metric.value}</h3>
               </div>
            </div>
