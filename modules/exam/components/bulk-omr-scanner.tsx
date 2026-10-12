@@ -307,10 +307,10 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <ScanLine className="h-5 w-5" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Bulk OMR Processing Engine</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Offline Scanner Results</span>
           </div>
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            Smart <span className="text-brand-500">Batch Scanner</span>
+            JSON File <span className="text-brand-500">Upload</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {examTitle}
@@ -683,4 +683,5 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
     </Dialog>
   );
 }
+
 

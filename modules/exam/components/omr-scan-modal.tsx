@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import api from '@/lib/api-client';
+import { assessCameraFrame } from './omr-camera-quality';
 
 interface OmrScanModalProps {
   open: boolean;
@@ -32,11 +33,13 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   
-  // Smart Auto-Capture State
-  const motionCanvasRef = useRef<HTMLCanvasElement>(null);
-  const lastImageDataRef = useRef<ImageData | null>(null);
-  const [autoCaptureProgress, setAutoCaptureProgress] = useState(0);
-  const [isAutoCaptureEnabled, setIsAutoCaptureEnabled] = useState(true);
+  const [capture, setCapture] = useState<{ blob: Blob; url: string; issues: string[]; width: number; height: number } | null>(null);
+  const capturingRef = useRef(false);
+  const captureGeneration = useRef(0);
+  useEffect(() => { captureGeneration.current++; return () => { captureGeneration.current++; streamRef.current?.getTracks().forEach(track => track.stop()); }; }, [open]);
+  const openRef = useRef(open);
+  openRef.current = open;
+  useEffect(() => () => { if (capture) URL.revokeObjectURL(capture.url); }, [capture]);
 
   const { toast } = useToast();
 
@@ -144,6 +147,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
         return;
       }
 
+      if (result.questionGridValid === false || !Array.isArray(result.results) || result.results.length === 0) {
+        throw new Error('The sheet could not be aligned reliably. Retake the photo with all four corner markers and the entire answer grid visible.');
+      }
       setScanResult(result);
       
       // Auto-select student by OMR Roll
@@ -185,7 +191,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
   };
 
   const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment');
-  const [isFlash, setIsFlash] = useState(false);
+
 
   const startCamera = async (mode = facingMode) => {
     stopCamera(); // stop existing stream if any
@@ -211,118 +217,36 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
   };
 
   const capturePhoto = () => {
-    if (!videoRef.current || !canvasRef.current) return;
-    
-    const video = videoRef.current;
-    const canvas = canvasRef.current;
-    
-    // Prevent capturing if video hasn't loaded dimensions yet
-    if (video.videoWidth === 0 || video.videoHeight === 0) {
-      toast({ title: 'Camera starting...', description: 'Please wait a moment for the camera to initialize.', variant: 'default' });
+    if (!videoRef.current || !canvasRef.current || capturingRef.current) return;
+    const video = videoRef.current, canvas = canvasRef.current;
+    if (!video.videoWidth || !video.videoHeight) {
+      toast({ title: 'Camera starting', description: 'Wait for the camera image before taking a photo.' });
       return;
     }
-
-    // Flash effect
-    setIsFlash(true);
-    setTimeout(() => setIsFlash(false), 150);
-    
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    
+    // Preserve native video resolution and the full frame, never the cropped preview.
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    
-    // Draw the current video frame
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    
-    // Pause the video visually to show what was captured
-    video.pause();
-    
-    canvas.toBlob(async (blob) => {
-      if (blob) {
-        // We delay stopping the camera slightly so the user sees the frozen frame
-        setTimeout(() => stopCamera(), 300);
-        await processImageFile(blob);
-      } else {
-        toast({ title: 'Capture Failed', description: 'Could not process the camera frame.', variant: 'destructive' });
-        video.play();
-      }
-    }, 'image/jpeg', 0.95);
+    ctx.drawImage(video, 0, 0);
+    const probe = document.createElement('canvas');
+    probe.width = Math.min(640, canvas.width);
+    probe.height = Math.round(canvas.height * probe.width / canvas.width);
+    const probeCtx = probe.getContext('2d', { willReadFrequently: true });
+    if (!probeCtx) return;
+    probeCtx.drawImage(canvas, 0, 0, probe.width, probe.height);
+    const issues = assessCameraFrame(probeCtx.getImageData(0, 0, probe.width, probe.height).data, probe.width, probe.height).issues;
+    if (Math.max(canvas.width, canvas.height) < 1600) issues.unshift('Low camera resolution. Move closer while keeping the entire sheet visible, or upload the original phone photo.');
+    const width = canvas.width, height = canvas.height;
+    capturingRef.current = true;
+    const generation = captureGeneration.current;
+    canvas.toBlob(blob => {
+      capturingRef.current = false;
+      if (!openRef.current || generation !== captureGeneration.current) return;
+      if (!blob) { toast({ title: 'Capture failed', description: 'Please take the photo again.', variant: 'destructive' }); return; }
+      setCapture({ blob, url: URL.createObjectURL(blob), issues, width, height });
+      stopCamera();
+    }, 'image/jpeg', 0.98);
   };
-
-  // Motion Detection loop for Auto-Capture
-  useEffect(() => {
-    if (!isCameraActive || !isAutoCaptureEnabled || isScanning || isFlash) {
-      setAutoCaptureProgress(0);
-      lastImageDataRef.current = null;
-      return;
-    }
-
-    let animationFrame: number;
-    let steadyFrames = 0;
-    const REQUIRED_STEADY_FRAMES = 12; // ~1.2 seconds at 10fps polling
-    let lastTime = 0;
-
-    const checkMotion = (timestamp: number) => {
-      if (timestamp - lastTime < 100) { 
-        animationFrame = requestAnimationFrame(checkMotion);
-        return;
-      }
-      lastTime = timestamp;
-
-      const video = videoRef.current;
-      const canvas = motionCanvasRef.current;
-      if (!video || !canvas || video.videoWidth === 0) {
-        animationFrame = requestAnimationFrame(checkMotion);
-        return;
-      }
-
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return;
-
-      // Draw a 64x64 frame for motion check
-      ctx.drawImage(video, 0, 0, 64, 64);
-      const currentData = ctx.getImageData(0, 0, 64, 64);
-
-      if (lastImageDataRef.current) {
-        let diff = 0;
-        const prevData = lastImageDataRef.current.data;
-        const currData = currentData.data;
-        
-        for (let i = 0; i < currData.length; i += 16) {
-          diff += Math.abs(currData[i] - prevData[i]);
-        }
-
-        const motionThreshold = 9000;
-        
-        if (diff < motionThreshold) {
-          steadyFrames++;
-          const progress = Math.min((steadyFrames / REQUIRED_STEADY_FRAMES) * 100, 100);
-          setAutoCaptureProgress(progress);
-          
-          if (steadyFrames >= REQUIRED_STEADY_FRAMES) {
-            capturePhoto(); // Call capture
-            return; // Exit loop
-          }
-        } else {
-          steadyFrames = 0;
-          setAutoCaptureProgress(0);
-        }
-      }
-
-      lastImageDataRef.current = currentData;
-      animationFrame = requestAnimationFrame(checkMotion);
-    };
-
-    animationFrame = requestAnimationFrame(checkMotion);
-
-    return () => {
-      cancelAnimationFrame(animationFrame);
-      lastImageDataRef.current = null;
-      setAutoCaptureProgress(0);
-    };
-  }, [isCameraActive, isAutoCaptureEnabled, isScanning, isFlash]);
-
   const toggleOverride = (questionNumber: number, option: string) => {
     if (!scanResult) return;
     
@@ -408,7 +332,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Optical Mark Recognition</span>
           </div>
           <DialogTitle className="text-xl sm:text-3xl font-black uppercase italic tracking-tighter">
-            OMR Auto <span className="text-brand-500">Scanner</span>
+            Online Scan <span className="text-brand-500">/ Camera</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {examTitle}
@@ -416,7 +340,16 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
         </DialogHeader>
 
         <div className="flex-1 overflow-hidden p-4 sm:p-8 pt-2 sm:pt-4 flex flex-col">
-          {isCameraActive ? (
+          {capture ? (
+            <div className="flex flex-col min-h-0 gap-3 overflow-y-auto">
+              <h3 className="font-semibold">Check your OMR photo</h3>
+              <p className="text-sm text-muted-foreground">Make sure all four black corner markers, the roll and every answer row are visible and sharp.</p>
+              <img src={capture.url} alt="Captured OMR sheet for review" className="w-full max-h-[48vh] object-contain rounded-xl bg-black" />
+              <p className="text-xs text-muted-foreground">{capture.width} × {capture.height} pixels · Check the bubbles before scanning</p>
+              {capture.issues.length > 0 && <div role="alert" className="rounded-xl border border-amber-500 p-3 text-sm"><p className="font-semibold">Photo may need retaking</p>{capture.issues.map(issue => <p key={issue}>{issue}</p>)}</div>}
+              <div className="flex gap-2"><Button variant="outline" onClick={() => { setCapture(null); void startCamera(); }}>Retake photo</Button><Button disabled={isScanning} onClick={() => { const blob = capture.blob; setCapture(null); void processImageFile(blob); }}>Scan this photo</Button></div>
+            </div>
+          ) : isCameraActive ? (
             <div className="relative rounded-3xl overflow-hidden bg-background aspect-[3/4] max-h-[60vh] w-full flex-shrink-0 flex flex-col items-center justify-center border-2 border-brand-500/50 mx-auto">
               <video 
                 ref={(el) => {
@@ -427,10 +360,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 }}
                 autoPlay 
                 playsInline 
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-contain"
               />
               <canvas ref={canvasRef} className="hidden" />
-              <canvas ref={motionCanvasRef} width={64} height={64} className="hidden" />
               
               {/* Alignment Guide Overlay */}
               <div className="absolute inset-0 pointer-events-none z-10 flex flex-col items-center justify-center">
@@ -445,30 +377,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                     <p className="bg-background/60 px-4 py-2 rounded-full text-[10px] font-bold text-foreground uppercase tracking-widest backdrop-blur-md border border-border">
                       Align OMR sheet within the frame
                     </p>
-                    <button 
-                      type="button"
-                      onClick={() => setIsAutoCaptureEnabled(!isAutoCaptureEnabled)}
-                      className={`px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest backdrop-blur-md border transition-colors ${
-                        isAutoCaptureEnabled 
-                          ? autoCaptureProgress > 50 
-                            ? 'bg-background/60 text-brand-400 border-brand-500/50' 
-                            : 'bg-background/60 text-brand-500/50 border-border hover:border-brand-500/30'
-                          : 'bg-background/40 text-muted-foreground/50 border-border/50 hover:border-border'
-                      }`}
-                    >
-                      {isAutoCaptureEnabled 
-                        ? autoCaptureProgress > 0 ? 'Hold Steady...' : 'Smart Scan Active (Tap to Disable)'
-                        : 'Smart Scan Off (Tap to Enable)'
-                      }
-                    </button>
+                    <p className="bg-background/80 px-3 py-2 rounded-lg text-xs">Show all four corner markers. Tap the shutter when sharp.</p>
                  </div>
               </div>
-
-              {/* Flash Effect */}
-              {isFlash && (
-                <div className="absolute inset-0 bg-white z-50 animate-in fade-in duration-75" />
-              )}
-
               {/* Camera Controls */}
               <div className="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-10 z-20">
                  <Button type="button" variant="outline" className="rounded-full bg-background/50 border-border text-foreground backdrop-blur-md" onClick={stopCamera}>
@@ -477,18 +388,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                  
                  <button 
                    type="button" 
-                   onClick={capturePhoto}
+                   aria-label="Take OMR photo" onClick={capturePhoto}
                    className="relative w-16 h-16 rounded-full bg-transparent border-4 border-border p-1 flex items-center justify-center focus:outline-none overflow-hidden group"
                  >
-                   {/* Progress Ring for Auto-Capture */}
-                   {isAutoCaptureEnabled && autoCaptureProgress > 0 && (
-                     <div 
-                       className="absolute inset-0 border-4 border-brand-500 rounded-full transition-all duration-100" 
-                       style={{ 
-                         clipPath: `polygon(50% 50%, 50% 0, ${autoCaptureProgress < 25 ? '100% 0' : autoCaptureProgress < 50 ? '100% 100%' : autoCaptureProgress < 75 ? '0 100%' : '0 0'}, 0 0, 50% 0)`
-                       }}
-                     />
-                   )}
                    <div className="w-12 h-12 bg-white rounded-full shadow-lg group-hover:scale-95 transition-transform" />
                  </button>
                  
@@ -592,6 +494,9 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 </div>
               </div>
 
+              {scanResult.requiresReview && <p role="alert" className="rounded-xl border border-amber-500 p-3 text-sm">
+                This scan needs review. Check the student roll and flagged answers against the original sheet before saving.
+              </p>}
               {/* Review Matrix */}
               <div className="flex-1 min-h-0 overflow-y-auto pr-2 custom-scrollbar">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4">
@@ -665,3 +570,8 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
     </Dialog>
   );
 }
+
+
+
+
+
