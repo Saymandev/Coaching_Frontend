@@ -14,6 +14,8 @@ import { useExams } from '@/hooks/api/use-exams';
 import { useStudents } from '@/hooks/api/use-students';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useDebounce } from '@/hooks/use-debounce';
+import { useAuthStore } from '@/store/use-auth-store';
+import { DeviceRecoveryPanel } from './device-recovery-panel';
 
 interface UnblockStudentModalProps {
   isOpen: boolean;
@@ -26,6 +28,7 @@ export function UnblockStudentModal({ isOpen, onClose, examId, examTitle }: Unbl
   const [searchTerm, setSearchTerm] = useState('');
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
   const [studentId, setStudentId] = useState('');
+  const isAdmin = useAuthStore(state => state.user?.role === 'admin');
   const { unblockStudentAttempt } = useExams();
   
   // Use backend search instead of fetching all and filtering frontend
@@ -53,7 +56,7 @@ export function UnblockStudentModal({ isOpen, onClose, examId, examTitle }: Unbl
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-brand-500 font-black uppercase tracking-widest">
             <ShieldCheck className="h-5 w-5" />
-            Unblock or Approve Retry
+            {isAdmin ? 'Unblock, Retry or Device Recovery' : 'Unblock or Approve Retry'}
           </DialogTitle>
           <DialogDescription className="text-xs">
             Approve access for <span className="font-bold text-foreground">{examTitle}</span>.
@@ -129,6 +132,8 @@ export function UnblockStudentModal({ isOpen, onClose, examId, examTitle }: Unbl
               </div>
             </div>
           )}
+          {isAdmin && studentId && examId && isOpen && <DeviceRecoveryPanel
+            key={`${examId}:${studentId}`} examId={examId} studentId={studentId} />}
         </div>
 
         <DialogFooter className="sm:justify-end">

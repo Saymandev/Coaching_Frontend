@@ -2,7 +2,7 @@ import api from '@/lib/api-client';
 
 export const AuthService = {
   login: async (credentials: any) => {
-    const { data } = await api.post('/auth/login', credentials);
+    const { data } = await api.post(credentials.recoveryToken === undefined ? '/auth/login' : '/auth/exam-recovery-login', credentials);
     return data;
   },
 

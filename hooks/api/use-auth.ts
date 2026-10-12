@@ -14,6 +14,7 @@ export const useAuth = () => {
   const login = useMutation({
     mutationFn: (credentials: any) => AuthService.login(credentials),
     onSuccess: (data) => {
+      queryClient.clear();
       setAuth(data.user, data.access_token);
       toast({
         title: 'Signed in',
@@ -24,6 +25,12 @@ export const useAuth = () => {
 
       if (data.user.mustChangePassword) {
         router.push('/set-password');
+        return;
+      }
+
+      if (typeof data.recoveryAttemptId === 'string' && /^[a-f0-9]{24}$/i.test(data.recoveryAttemptId)) {
+        window.history.replaceState(null, '', '/login');
+        router.replace(`/courses/exams/${data.recoveryAttemptId}`);
         return;
       }
 

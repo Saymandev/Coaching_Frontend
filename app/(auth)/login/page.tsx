@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Loader2, KeyRound, Eye, EyeOff } from 'lucide-react';
 import { isLocalBdMobile, toLocalBdMobile } from '@/lib/bd-phone';
+import { recoveryTokenFromHash } from '@/lib/exam-device-recovery';
 
 const loginSchema = z.object({
   email: z.string().trim().min(1, 'Email or phone number is required.').refine(
@@ -35,8 +36,13 @@ const loginSchema = z.object({
 function LoginForm() {
   const { login, isLoggingIn } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
+  const [isRecovery, setIsRecovery] = useState(false);
   const searchParams = useSearchParams();
   const { toast } = useToast();
+
+  useEffect(() => {
+    setIsRecovery(recoveryTokenFromHash(window.location.hash) !== undefined);
+  }, []);
 
   useEffect(() => {
     const error = searchParams.get('error');
@@ -68,8 +74,10 @@ function LoginForm() {
   const onSubmit = (data: z.infer<typeof loginSchema>) => {
     const raw = data.email.trim();
     const localPhone = toLocalBdMobile(raw);
+    const recoveryToken = recoveryTokenFromHash(window.location.hash);
     login({
       ...data,
+      ...(recoveryToken === undefined ? {} : { recoveryToken }),
       email: localPhone && isLocalBdMobile(localPhone) ? localPhone : raw,
     });
   };
@@ -88,6 +96,10 @@ function LoginForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
+        {isRecovery && <p className="mb-5 rounded-xl border border-brand-500/30 p-3 text-sm">
+          Exam device recovery: sign in with your own account to resume saved answers.
+          Your original exam deadline remains unchanged. The previous device will be signed out.
+        </p>}
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { sameTokenSession } from '@/lib/jwt-sid';
 
 const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1',
@@ -29,6 +30,7 @@ api.interceptors.request.use((config) => {
     const requestUrl = config.url || '';
     const isPublicAuthRequest =
       requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/exam-recovery-login') ||
       requestUrl.includes('/auth/register-public') ||
       requestUrl.includes('/auth/refresh');
 
@@ -57,6 +59,7 @@ api.interceptors.response.use(
     const requestUrl = SCHOOLalRequest?.url || '';
     const isPublicAuthRequest =
       requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/exam-recovery-login') ||
       requestUrl.includes('/auth/register-public') ||
       requestUrl.includes('/auth/refresh');
 
@@ -65,6 +68,12 @@ api.interceptors.response.use(
     }
 
     if (error.response?.status === 401 && !SCHOOLalRequest._retry) {
+      const sentAuthorization = SCHOOLalRequest.headers?.Authorization;
+      if (typeof sentAuthorization === 'string' && sentAuthorization.startsWith('Bearer ') &&
+          !sameTokenSession(sentAuthorization.slice(7), localStorage.getItem('auth_token'))) {
+        // Never replay an old device's answer payload under a newly recovered login.
+        return Promise.reject(error);
+      }
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
@@ -131,10 +140,16 @@ api.interceptors.response.use(
         return api(SCHOOLalRequest);
       } catch (refreshError: any) {
         processQueue(refreshError, null);
+        // A failed refresh from the old session must not sign out a newer
+        // recovery/login that completed while the request was in flight.
+        if (localStorage.getItem('auth_token') !== refreshStartedWithToken) {
+          return Promise.reject(refreshError);
+        }
         
         // Terminate the redirect loop by completely clearing authentication cookies and state
         try {
           const { useAuthStore } = await import('@/store/use-auth-store');
+          if (localStorage.getItem('auth_token') !== refreshStartedWithToken) return Promise.reject(refreshError);
           useAuthStore.getState().logout();
         } catch (storeError) {
           // Fallback manual clearance if auth store import is restricted or not initialized

@@ -9,3 +9,11 @@ export function readJwtSid(token?: string | null): string | null {
     return null;
   }
 }
+
+// Client-side race guard only; authentication always remains server-verified.
+export function sameTokenSession(left?: string | null, right?: string | null): boolean {
+  if (!left || !right) return false;
+  if (left === right) return true;
+  const sid = readJwtSid(left);
+  return Boolean(typeof sid === 'string' && sid && sid === readJwtSid(right));
+}

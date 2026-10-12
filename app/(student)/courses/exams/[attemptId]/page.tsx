@@ -26,11 +26,13 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MathRenderer } from '@/components/ui/math-renderer';
+import { draftMatchesRecovery } from '@/lib/exam-device-recovery';
 
 type LocalExamDraft = {
   answers: Record<string, string>;
   flaggedQuestions: string[];
   savedAt: number;
+  deviceRecoveredAt?: string;
 };
 
 const getDraftStorageKey = (attemptId: string) =>
@@ -134,9 +136,11 @@ export default function ExamCockpitPage() {
       {},
     );
 
-    const localDraft = readLocalDraft(
+    const storedDraft = readLocalDraft(
       attemptId as string,
     );
+    // Never restore answers left by an earlier device lease.
+    const localDraft = draftMatchesRecovery(storedDraft, attempt.deviceRecoveredAt) ? storedDraft : null;
 
     setHasSavedDraft(Boolean(localDraft));
 
@@ -447,6 +451,7 @@ export default function ExamCockpitPage() {
             answers: nextAnswers,
             flaggedQuestions: nextFlags,
             savedAt: Date.now(),
+            deviceRecoveredAt: attempt?.deviceRecoveredAt,
           } satisfies LocalExamDraft),
         );
       } catch {
@@ -457,6 +462,7 @@ export default function ExamCockpitPage() {
       answers,
       attemptId,
       flaggedQuestions,
+      attempt?.deviceRecoveredAt,
     ],
   );
 
