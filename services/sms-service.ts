@@ -34,6 +34,17 @@ export interface SmsLogResponse {
   totalPages: number;
 }
 
+export interface BroadcastReceipt {
+  success: boolean;
+  recipientCount: number;
+  queuedCount: number;
+  failedCount: number;
+  failedRecipients: string[];
+  campaignId: string;
+  duplicate?: boolean;
+  acknowledgementPending?: boolean;
+}
+
 export const SmsService = {
   getLogs: async (page = 1, limit = 20, search = '', status = '', roll = '') => {
     const { data } = await api.get<SmsLogResponse>('/sms/logs', {
@@ -59,12 +70,23 @@ export const SmsService = {
 
   sendBulk: async (payload: {
     message: string;
+    actionKey?: string;
     batchId?: string;
     audience?: 'student' | 'guardian' | 'both';
     rawNumbers?: string;
     recipients?: { phone: string; name?: string; role?: string }[];
   }) => {
-    const { data } = await api.post<{ success: boolean; recipientCount: number }>('/sms/send-bulk', payload);
+    const { data } = await api.post<BroadcastReceipt>('/sms/send-bulk', payload);
+    return data;
+  },
+
+  retryBroadcast: async (id: string) => {
+    const { data } = await api.post<BroadcastReceipt>(`/sms/broadcast/${encodeURIComponent(id)}/retry`);
+    return data;
+  },
+
+  broadcastReceipt: async (key: string) => {
+    const { data } = await api.get<BroadcastReceipt>(`/sms/broadcast/action/${encodeURIComponent(key)}`);
     return data;
   },
 
