@@ -10,6 +10,7 @@ import api from '@/lib/api-client';
 import { useToast } from '@/hooks/use-toast';
 
 // Styling UI Elements
+import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
