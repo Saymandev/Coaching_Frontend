@@ -819,6 +819,9 @@ export default function SmsOutboxPage() {
                                 Acceptance uncertain — check provider report before resending
                               </div>
                             )}
+                            {log.status !== 'FAILED' && log.error && (
+                              <p className="max-w-[320px] whitespace-normal break-words text-xs text-muted-foreground" title={log.error}>{log.error}</p>
+                            )}
                             {log.status === 'FAILED' && (
                               <div className="flex flex-col gap-1">
                                 <Badge className="bg-red-500/10 text-red-400 border-red-500/20 rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest w-fit">
