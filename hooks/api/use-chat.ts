@@ -12,6 +12,12 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const liveMessagesRef = useRef(new Map<string, Map<string, ChatMessage>>());
+  type PageState = { cursor?: string; hasMore: boolean; loading: boolean; loadedOlder: boolean };
+  const olderRequests = useRef(new Set<string>());
+  const pageQuery = useQuery<PageState>({
+    queryKey: ['chat-pagination', roomId], enabled: false,
+    initialData: { hasMore: false, loading: false, loadedOlder: false },
+  });
   const [typingUsers, setTypingUsers] = useState<string[]>([]);
   const typingUsersRef = useRef(new Map<string, string>());
   const typingTimersRef = useRef(new Map<string, ReturnType<typeof setTimeout>>());
@@ -54,11 +60,38 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
       const live = new Map<string, ChatMessage>();
       liveMessagesRef.current.set(roomId, live);
       const history = await ChatService.getMessageHistory(roomId);
-      return mergeChatHistory(history, live.values());
+      const page = queryClient.getQueryData<PageState>(['chat-pagination', roomId]);
+      queryClient.setQueryData<PageState>(['chat-pagination', roomId], old => old?.loadedOlder ? old : {
+        cursor: history[0]?._id, hasMore: history.length === 50, loading: false, loadedOlder: false,
+      });
+      const cached = page?.loadedOlder ? queryClient.getQueryData<ChatMessage[]>(['chat-history', roomId]) || [] : [];
+      return mergeChatHistory(mergeChatHistory(cached, history), live.values());
     },
     enabled: !!roomId,
     refetchOnMount: 'always',
   });
+
+  const loadOlder = useCallback(async () => {
+    if (!roomId || olderRequests.current.has(roomId)) return false;
+    const key = ['chat-pagination', roomId];
+    const page = queryClient.getQueryData<PageState>(key);
+    if (!page?.hasMore || !page.cursor) return false;
+    olderRequests.current.add(roomId);
+    queryClient.setQueryData<PageState>(key, { ...page, loading: true });
+    try {
+      const older = await ChatService.getMessageHistory(roomId, page.cursor);
+      queryClient.setQueryData<ChatMessage[]>(['chat-history', roomId], current => mergeChatHistory(older, current || []));
+      queryClient.setQueryData<PageState>(key, {
+        cursor: older[0]?._id || page.cursor, hasMore: older.length === 50,
+        loading: false, loadedOlder: true,
+      });
+      return older.length > 0;
+    } catch {
+      queryClient.setQueryData<PageState>(key, { ...page, loading: false });
+      toast({ variant: 'destructive', title: 'Could not load older messages', description: 'Your current messages are unchanged. Please try again.' });
+      return false;
+    } finally { olderRequests.current.delete(roomId); }
+  }, [roomId, queryClient, toast]);
 
   const participantsQuery = useQuery({
     queryKey: ['chat-participants', roomId],
@@ -231,6 +264,9 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
   return {
     conversations: conversationsQuery.data || [],
     messages: historyQuery.data || [],
+    loadOlder,
+    hasOlderMessages: pageQuery.data.hasMore,
+    isLoadingOlder: pageQuery.data.loading,
     participants: participantsQuery.data || [],
     typingUsers,
     unreadCounts: unreadCountsQuery.data || {},

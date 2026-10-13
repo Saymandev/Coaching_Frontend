@@ -60,13 +60,14 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const [recordingDuration, setRecordingDuration] = useState(0);
   const [showEmojis, setShowEmojis] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const olderScrollRef = useRef<{ room: string; height: number; top: number; oldest?: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const recordingTimerRef = useRef<NodeJS.Timeout | null>(null);
   const typingStopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { toast } = useToast();
-  const { messages, participants, typingUsers, sendMessage, sendTyping, isConnected, addReaction, deleteMessage } = useChat(conversation.id);
+  const { messages, participants, typingUsers, sendMessage, sendTyping, isConnected, addReaction, deleteMessage, loadOlder, hasOlderMessages, isLoadingOlder } = useChat(conversation.id);
   const { socket } = useSocket();
 
   useEffect(() => {
@@ -160,9 +161,18 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      const anchor = olderScrollRef.current;
+      if (anchor?.room === conversation.id) {
+        // New messages can arrive while the older page is loading. Consume
+        // the anchor only when the oldest message actually changes.
+        if (anchor.oldest === messages[0]?._id) return;
+        scrollRef.current.scrollTop = anchor.top + scrollRef.current.scrollHeight - anchor.height;
+        olderScrollRef.current = null;
+      } else {
+        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      }
     }
-  }, [messages, searchResults, isSearchOpen]);
+  }, [messages, searchResults, isSearchOpen, conversation.id]);
 
   useEffect(() => {
     if (searchQuery.length >= 3) {
@@ -564,6 +574,18 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         ref={scrollRef}
         className="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 no-scrollbar z-10"
       >
+        {!isSearchOpen && hasOlderMessages && (
+          <div className="flex justify-center">
+            <Button variant="outline" size="sm" disabled={isLoadingOlder} onClick={async () => {
+              const element = scrollRef.current;
+              const anchor = element ? { room: conversation.id, height: element.scrollHeight, top: element.scrollTop, oldest: messages[0]?._id } : null;
+              olderScrollRef.current = anchor;
+              if (!await loadOlder() && olderScrollRef.current === anchor) olderScrollRef.current = null;
+            }}>
+              {isLoadingOlder ? 'Loading…' : 'Load older messages'}
+            </Button>
+          </div>
+        )}
         {((isSearchOpen && searchQuery.length >= 3) ? searchResults : messages).map((msg, index) => {
           const isMe = msg.sender?._id === user?.id;
           const senderAvatar = msg.sender.avatarUrl;

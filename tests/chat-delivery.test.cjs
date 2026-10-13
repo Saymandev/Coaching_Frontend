@@ -9,6 +9,14 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
 const { confirmChatSend, mergeChatHistory } = require('../lib/chat-delivery.ts');
 if (previous) require.extensions['.ts'] = previous; else delete require.extensions['.ts'];
 const payload = { roomId: 'room', content: 'hello', type: 'text' };
+test('older pages deduplicate and preserve current message edits and live arrivals', () => {
+  const older = [{ _id: '001', roomId: 'room', content: 'oldest' }, { _id: '002', roomId: 'room', content: 'stale' }];
+  const current = [{ _id: '002', roomId: 'room', content: '', isDeleted: true }, { _id: '003', roomId: 'room', content: 'live' }];
+  const merged = mergeChatHistory(older, current);
+  assert.deepEqual(merged.map(message => message._id), ['001','002','003']);
+  assert.equal(merged[1].isDeleted, true);
+  assert.equal(merged[2].content, 'live');
+});
 function socket(ack, error) {
   let calls = 0;
   return { connected: true, get calls() { return calls; }, timeout(ms) {

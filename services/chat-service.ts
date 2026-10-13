@@ -8,8 +8,10 @@ export const ChatService = {
     return data;
   },
 
-  getMessageHistory: async (roomId: string) => {
-    const { data } = await api.get<ChatMessage[]>(`/chat/history/${roomId}`);
+  getMessageHistory: async (roomId: string, beforeId?: string) => {
+    const { data } = await api.get<ChatMessage[]>(`/chat/history/${encodeURIComponent(roomId)}`, {
+      params: { limit: 50, ...(beforeId ? { beforeId } : {}) },
+    });
     return data;
   },
 
