@@ -102,7 +102,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
         
       }
 
-      if (!finalUrl && values.type !== 'link') {
+      if (!finalUrl) {
         toast({ 
           variant: "destructive", 
           title: "Incomplete Protocol", 
@@ -112,17 +112,17 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
       }
 
       // Automatically link the course associated with the selected batch
-      const selectedBatch = batches.find(b => b._id === values.batchId);
       
       const submissionData = {
         ...values,
         fileUrl: finalUrl,
         batch: values.batchId,
-        course: selectedBatch?.course?._id || selectedBatch?.course // Handle both populated/unpopulated
+        course: values.courseId,
       };
 
       // Remove the local UI field
       delete (submissionData as any).batchId;
+      delete (submissionData as any).courseId;
 
       await Promise.resolve(onSubmit(submissionData));
       
@@ -144,17 +144,17 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden rounded-[2.5rem]">
+      <DialogContent className="sm:max-w-[500px] max-h-[90dvh] overflow-y-auto border-border/50 bg-card shadow-2xl p-0 rounded-2xl">
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-2 text-brand-500 mb-2">
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[9px] font-black uppercase tracking-[0.3em]">Institutional Repository</span>
           </div>
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            Append <span className="text-brand-500">Asset</span>
+            Add <span className="text-brand-500">resource</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
-            Inject new digital curriculum metadata into the cohort matrix.
+            Upload a file or add a link for the selected course and batch.
           </DialogDescription>
         </DialogHeader>
 
@@ -166,9 +166,9 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                 name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Asset Designation (Title)</FormLabel>
+                    <FormLabel>Title</FormLabel>
                     <FormControl>
-                      <Input placeholder="E.g., Batch Logic Synchronization..." {...field} />
+                      <Input placeholder="For example, Physics revision notes" {...field} />
                     </FormControl>
                     <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                   </FormItem>
@@ -189,7 +189,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                   name="type"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Asset Protocol</FormLabel>
+                      <FormLabel>Resource type</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 focus:border-brand-500/50">
@@ -259,7 +259,7 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Operational Summary</FormLabel>
+                    <FormLabel>Description</FormLabel>
                     <FormControl>
                       <Textarea 
                          placeholder="Describe the educational value of this asset..." 
@@ -281,9 +281,9 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
                    {isLoading ? (
                      <div className="flex items-center gap-2">
                         <Loader2 className="h-5 w-5 animate-spin" />
-                        <span>{isUploading ? 'SYNCHRONIZING CLOUD...' : 'INJECTING ASSET...'}</span>
+                        <span>{isUploading ? 'Uploading...' : 'Saving...'}</span>
                      </div>
-                   ) : 'Authorize Asset Injection'}
+                   ) : 'Save resource'}
                  </Button>
               </div>
             </form>

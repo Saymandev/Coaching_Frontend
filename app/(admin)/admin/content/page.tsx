@@ -93,8 +93,7 @@ export default function ContentPage() {
   };
 
   const handleCreateResource = async (data: any) => {
-    if (!selectedBatchId) return;
-    return addResource.mutateAsync({ ...data, batch: selectedBatchId }, {
+    return addResource.mutateAsync(data, {
       onSuccess: () => setIsFormOpen(false)
     });
   };
@@ -200,13 +199,17 @@ export default function ContentPage() {
                                       <Play className="h-4 w-4" />
                                    </Button>
                                  )}
-                                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-muted-foreground hover:bg-muted/50">
+                                 <Button variant="ghost" size="icon" aria-label={`Open ${res.title}`} onClick={() => {
+                                   try { const url = new URL(res.fileUrl); if (['https:', 'http:'].includes(url.protocol)) window.open(url.href, '_blank', 'noopener,noreferrer'); } catch { /* Invalid resource URLs are not opened. */ }
+                                 }} className="h-8 w-8 rounded-lg text-muted-foreground hover:bg-muted/50">
                                     <Download className="h-4 w-4" />
                                  </Button>
                                  <Button 
                                     variant="ghost" 
                                     size="icon" 
-                                    onClick={() => deleteResource.mutate(res._id)}
+                                    aria-label={`Delete ${res.title}`}
+                                    disabled={deleteResource.isPending}
+                                    onClick={() => { if (window.confirm(`Delete "${res.title}"? This cannot be undone.`)) deleteResource.mutate(res._id); }}
                                     className="h-8 w-8 rounded-lg text-red-500/40 hover:bg-red-500 hover:text-white"
                                  >
                                     <Trash2 className="h-4 w-4" />
@@ -214,7 +217,7 @@ export default function ContentPage() {
                               </div>
                            </div>
                            <div className="space-y-1 relative z-10">
-                              <h4 className="text-sm font-black uppercase tracking-widest text-white/90 truncate">{res.title}</h4>
+                              <h4 className="text-sm font-semibold text-foreground break-words">{res.title}</h4>
                               <p className="text-[9px] font-bold text-muted-foreground uppercase line-clamp-2">{res.description}</p>
                            </div>
                         </div>

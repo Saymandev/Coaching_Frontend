@@ -36,8 +36,8 @@ export const useContent = (params?: {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['academic-resources'] });
       toast({
-        title: "Matrix Synchronization",
-        description: "Resource has been officially appended to the curriculum repository.",
+        title: "Resource added",
+        description: "The resource has been saved to the library.",
       });
     },
   });
@@ -47,8 +47,8 @@ export const useContent = (params?: {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['academic-resources'] });
       toast({
-        title: "Repository Purged",
-        description: "Official resource has been removed from the academic BATCH.",
+        title: "Resource deleted",
+        description: "The resource has been removed from the library.",
       });
     },
   });
