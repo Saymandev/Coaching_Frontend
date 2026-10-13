@@ -66,7 +66,7 @@ export function middleware(request: NextRequest) {
     if (role !== 'accountant' && role !== 'admin') return redirectToLogin(request);
   }
 
-  if (pathname.startsWith('/courses') || pathname.startsWith('/dashboard')) {
+  if (pathname.startsWith('/courses') || pathname.startsWith('/dashboard') || pathname === '/notifications') {
     if (!signedIn) return redirectToLogin(request);
 
     if (pathname === '/dashboard') {
@@ -103,5 +103,6 @@ export const config = {
     '/register',
     '/courses/:path*',
     '/dashboard/:path*',
+    '/notifications',
   ],
 };

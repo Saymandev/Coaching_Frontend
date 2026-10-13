@@ -3,7 +3,6 @@
 import { useUIStore } from '@/store/use-ui-store';
 import { cn } from '@/lib/utils';
 import QueryProvider from '@/components/providers/query-provider';
-import { Toaster } from "@/components/ui/toaster";
 import { useSession } from '@/hooks/api/use-session';
 import { SocketProvider } from '@/providers/socket-provider';
 import { AccountantSidebar } from '@/modules/accountant/components/accountant-sidebar';
@@ -79,7 +78,6 @@ export default function AccountantLayout({
             </div>
           </main>
           
-          <Toaster />
         </div>
       </SocketProvider>
     </QueryProvider>

@@ -12,8 +12,8 @@ export interface Notification {
 }
 
 export const NotificationService = {
-  getMyNotifications: async () => {
-    const { data } = await api.get<Notification[]>('/notification');
+  getMyNotifications: async (beforeId?: string) => {
+    const { data } = await api.get<Notification[]>('/notification', { params: { limit: 50, ...(beforeId ? { beforeId } : {}) } });
     return data;
   },
 
@@ -32,8 +32,8 @@ export const NotificationService = {
     return data;
   },
 
-  broadcast: async (payload: { title: string; message: string; category?: string }) => {
-    const { data } = await api.post('/notification/broadcast', payload);
+  broadcast: async (payload: { title: string; message: string; category?: string; audience?: 'students' | 'all' }) => {
+    const { data } = await api.post<{ success: boolean; recipientCount: number }>('/notification/broadcast', payload);
     return data;
   },
   getPushPublicKey: async () => (await api.get<{ publicKey: string }>('/notification/push/public-key')).data.publicKey,

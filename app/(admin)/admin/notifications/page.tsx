@@ -1,200 +1,36 @@
 'use client';
-
 import { useState } from 'react';
+import { Megaphone } from 'lucide-react';
 import { useNotifications } from '@/hooks/api/use-notifications';
-import { 
-  Bell, 
-  Send, 
-  ShieldCheck,
-  Zap,
-  Activity,
-  ChevronRight,
-  MessageSquare,
-  AlertCircle,
-  Megaphone,
-  Radio
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { NotificationInbox } from '@/modules/notification/components/notification-inbox';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogDescription,
-  DialogTrigger 
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 
 export default function NotificationsPage() {
-  const { notifications, broadcast, isLoading, markAllRead } = useNotifications();
-  const [isBroadcastOpen, setIsBroadcastOpen] = useState(false);
-  const [broadcastData, setBroadcastData] = useState({ title: '', message: '' });
-
-  const handleBroadcast = () => {
-    if (!broadcastData.title || !broadcastData.message) return;
-    broadcast.mutate(broadcastData, {
-       onSuccess: () => {
-         setIsBroadcastOpen(false);
-         setBroadcastData({ title: '', message: '' });
-       }
-    });
-  };
-
-  return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* BATCH Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 text-brand-500">
-             <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Operations</span>
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Broadcast  <span className="text-brand-500 not-italic">Center</span>
-          </h1>
-          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Transmission Hub <ChevronRight className="h-3 w-3" /> STUDENT Alerts
-          </div>
-        </div>
-
-        <div className="flex gap-4">
-           <Button 
-             variant="ghost" 
-             onClick={() => markAllRead.mutate()}
-             className="h-14 px-8 rounded-2xl bg-muted/50 border border-border text-[10px] font-black uppercase tracking-widest hover:border-brand-500/40 transition-all"
-           >
-              Clear Local Log
-           </Button>
-           
-           <Dialog open={isBroadcastOpen} onOpenChange={setIsBroadcastOpen}>
-              <DialogTrigger asChild>
-                 <Button className="h-14 px-8 rounded-2xl bg-brand-500 text-black text-[10px] font-black uppercase tracking-widest shadow-xl shadow-brand-500/20 gap-3">
-                    <Megaphone className="h-4 w-4" /> Initialize Broadcast
-                 </Button>
-              </DialogTrigger>
-              <DialogContent className="bg-background border-border rounded-[2.5rem] p-4 sm:p-8 max-w-lg">
-                 <DialogHeader className="mb-6">
-                    <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter">Transmission <span className="text-brand-500">Protocol</span></DialogTitle>
-                    <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-2">
-                       Broadcast institutional announcements to all authenticated STUDENT handsets.
-                    </DialogDescription>
-                 </DialogHeader>
-                 
-                 <div className="space-y-6">
-                    <div className="space-y-2">
-                       <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 ml-2">Transmission Designation</span>
-                       <input 
-                         placeholder="e.g., Campus Lockdown / Holiday Announcement"
-                         className="w-full h-14 bg-muted/50 border border-border rounded-2xl px-6 outline-none focus:border-brand-500/40 transition-all text-xs font-bold uppercase tracking-widest"
-                         value={broadcastData.title}
-                         onChange={e => setBroadcastData(prev => ({ ...prev, title: e.target.value }))}
-                       />
-                    </div>
-                    <div className="space-y-2">
-                       <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 ml-2">Message Payload</span>
-                       <Textarea 
-                         placeholder="Specify the broadcast content..."
-                         className="w-full min-h-[150px] bg-muted/50 border border-border rounded-2xl p-6 outline-none focus:border-brand-500/40 transition-all text-xs font-bold uppercase tracking-widest no-scrollbar"
-                         value={broadcastData.message}
-                         onChange={e => setBroadcastData(prev => ({ ...prev, message: e.target.value }))}
-                       />
-                    </div>
-                    
-                    <Button 
-                      onClick={handleBroadcast}
-                      disabled={broadcast.isPending || !broadcastData.title || !broadcastData.message}
-                      className="w-full h-14 bg-brand-500 text-black text-[10px] font-black uppercase tracking-[0.3em] rounded-2xl shadow-xl shadow-brand-500/20 gap-3"
-                    >
-                       {broadcast.isPending ? "Transmitting..." : "Execute Global Sync"}
-                    </Button>
-                 </div>
-              </DialogContent>
-           </Dialog>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-         {/* Transmission Log */}
-         <div className="lg:col-span-8 space-y-6">
-            <div className="flex items-center justify-between px-4">
-               <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">Log Terminal</h3>
-               <span className="text-[10px] font-bold text-muted-foreground uppercase">{notifications.length} Alerts Synchronized</span>
-            </div>
-
-            <div className="space-y-4">
-               {isLoading ? (
-                  Array(5).fill(0).map((_, i) => (
-                    <div key={i} className="h-24 rounded-3xl bg-muted/50 border border-border/50 animate-pulse" />
-                  ))
-               ) : (
-                  notifications.map((notif) => (
-                    <div 
-                      key={notif._id}
-                      className={cn(
-                        "p-6 rounded-3xl border transition-all flex items-start gap-6 group relative overflow-hidden",
-                        notif.isRead ? "bg-muted/30 border-border/50 opacity-60" : "bg-white/[0.03] border-brand-500/20 shadow-lg shadow-brand-500/5"
-                      )}
-                    >
-                       <div className={cn(
-                         "h-12 w-12 rounded-2xl flex items-center justify-center shrink-0",
-                         notif.isRead ? "bg-muted/50" : "bg-brand-500/10 border border-brand-500/20"
-                       )}>
-                          <Radio className={cn("h-6 w-6", notif.isRead ? "text-muted-foreground" : "text-brand-500")} />
-                       </div>
-
-                       <div className="flex-1 min-w-0">
-                          <div className="flex justify-between items-start mb-2">
-                             <h4 className="text-sm font-black uppercase tracking-widest text-white/90 truncate">{notif.title}</h4>
-                             <span className="text-[9px] font-bold text-muted-foreground uppercase">{new Date(notif.createdAt).toLocaleString()}</span>
-                          </div>
-                          <p className="text-[11px] font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-widest italic">{notif.message}</p>
-                       </div>
-
-                       {!notif.isRead && (
-                          <div className="h-2 w-2 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
-                       )}
-                    </div>
-                  ))
-               )}
-            </div>
-         </div>
-
-         {/* BATCH Overview */}
-         <div className="lg:col-span-4 space-y-8">
-            <div className="p-10 rounded-[3rem] bg-brand-500 text-black flex flex-col justify-between h-[300px] relative overflow-hidden group shadow-2xl shadow-brand-500/20">
-               <div className="absolute top-0 right-0 p-32 bg-muted rounded-full blur-2xl group-hover:scale-110 transition-transform" />
-               <div className="space-y-4 relative z-10">
-                  <div className="h-12 w-12 rounded-2xl bg-background/20 flex items-center justify-center">
-                     <AlertCircle className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-2xl font-black uppercase italic tracking-tighter leading-tight">Critical  Transmission Mode</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-widest leading-relaxed opacity-60">
-                    Direct protocols for institutional lockdowns, emergency evacuations, and system-wide synchronization.
-                  </p>
-               </div>
-               <div className="relative z-10">
-                  <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Handshake Status: ENCRYPTED</span>
-               </div>
-            </div>
-
-            <div className="p-10 rounded-[3rem] bg-muted/50 border border-border/50 space-y-4">
-               <div className="flex items-center gap-3">
-                  <Activity className="h-4 w-4 text-brand-500" />
-                  <span className="text-[10px] font-black uppercase tracking-widest">Network Pulse</span>
-               </div>
-               <div className="space-y-4">
-                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
-                     <span className="text-muted-foreground">Latency</span>
-                     <span className="text-brand-500">0.02ms</span>
-                  </div>
-                  <div className="w-full bg-muted/50 h-1.5 rounded-full overflow-hidden">
-                     <div className="bg-brand-500 h-full w-[95%] shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-    </div>
-  );
+  const { broadcast } = useNotifications();
+  const [open, setOpen] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
+  const [form, setForm] = useState({ title: '', message: '', audience: 'students' as 'students' | 'all' });
+  const audienceLabel = form.audience === 'students' ? 'all active students' : 'all active users, including staff and guardians';
+  return <main className="mx-auto w-full max-w-5xl space-y-6 px-2 py-4 sm:px-4 sm:py-6">
+    <header className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between">
+      <div><h1 className="text-2xl font-semibold text-foreground sm:text-3xl">Notifications</h1><p className="mt-2 max-w-xl text-sm text-muted-foreground">Read your updates and send announcements to your selected audience.</p></div>
+      <Dialog open={open} onOpenChange={value => { if (!broadcast.isPending) { setOpen(value); setConfirmed(false); } }}>
+        <DialogTrigger asChild><Button className="w-full shrink-0 sm:w-auto"><Megaphone className="mr-2 h-4 w-4" />New announcement</Button></DialogTrigger>
+        <DialogContent className="max-h-[90dvh] w-[calc(100vw-1rem)] max-w-lg overflow-y-auto rounded-2xl border-border bg-background p-4 text-foreground sm:p-6">
+          <DialogHeader><DialogTitle>Send an announcement</DialogTitle><DialogDescription>This adds a notification to each recipient's inbox. It does not send an SMS.</DialogDescription></DialogHeader>
+          <form className="space-y-4" onSubmit={event => { event.preventDefault(); if (!confirmed || broadcast.isPending || !form.title.trim() || !form.message.trim()) return; broadcast.mutate({ ...form, title: form.title.trim(), message: form.message.trim(), category: 'GENERAL' }, { onSuccess: () => { setOpen(false); setConfirmed(false); setForm({ title: '', message: '', audience: 'students' }); } }); }}>
+            <div className="space-y-2"><label htmlFor="announcement-audience" className="text-sm font-medium">Audience</label><select id="announcement-audience" value={form.audience} disabled={broadcast.isPending} onChange={event => { setForm(previous => ({ ...previous, audience: event.target.value as 'students' | 'all' })); setConfirmed(false); }} className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm"><option value="students">All active students</option><option value="all">All active users</option></select></div>
+            <div className="space-y-2"><label htmlFor="announcement-title" className="text-sm font-medium">Title</label><input id="announcement-title" maxLength={120} required disabled={broadcast.isPending} value={form.title} onChange={event => { setForm(previous => ({ ...previous, title: event.target.value })); setConfirmed(false); }} placeholder="For example, Tomorrow's class schedule" className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" /><p className="text-xs text-muted-foreground">{form.title.length}/120 characters</p></div>
+            <div className="space-y-2"><label htmlFor="announcement-message" className="text-sm font-medium">Message</label><Textarea id="announcement-message" maxLength={2000} required disabled={broadcast.isPending} value={form.message} onChange={event => { setForm(previous => ({ ...previous, message: event.target.value })); setConfirmed(false); }} placeholder="Write your announcement…" className="min-h-36 resize-y" /><p className="text-xs text-muted-foreground">{form.message.length}/2000 characters</p></div>
+            <div className="rounded-xl border border-border bg-muted/40 p-4"><p className="text-sm font-medium">Review before sending</p><p className="mt-1 break-words text-sm text-muted-foreground">Recipients: {audienceLabel}.</p><label className="mt-3 flex items-start gap-3 text-sm"><input type="checkbox" checked={confirmed} disabled={broadcast.isPending} onChange={event => setConfirmed(event.target.checked)} className="mt-1 h-4 w-4" />I have checked the message and selected the correct audience.</label></div>
+            <Button type="submit" disabled={!confirmed || broadcast.isPending || !form.title.trim() || !form.message.trim()} className="w-full">{broadcast.isPending ? 'Sending…' : 'Send announcement'}</Button>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </header>
+    <section className="rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-6"><h2 className="mb-4 text-lg font-semibold">Your inbox</h2><NotificationInbox /></section>
+    <p className="text-xs leading-relaxed text-muted-foreground">Marking notifications as read does not delete them. Browser alerts depend on each recipient's permission and device support.</p>
+  </main>;
 }

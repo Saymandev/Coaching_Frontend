@@ -8,7 +8,6 @@ import { Navbar } from '@/components/admin/navbar';
 import { useUIStore } from '@/store/use-ui-store';
 import { cn } from '@/lib/utils';
 import QueryProvider from '@/components/providers/query-provider';
-import { Toaster } from "@/components/ui/toaster";
 import { useSession } from '@/hooks/api/use-session';
 import { SocketProvider } from '@/providers/socket-provider';
 import { CommandMenu } from '@/modules/search/components/command-menu';
@@ -101,7 +100,6 @@ export default function AdminLayout({
             </div>
           </main>
           
-          <Toaster />
           <CommandMenu />
         </div>
       </SocketProvider>

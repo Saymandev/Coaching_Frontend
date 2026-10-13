@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { NotificationService } from '@/services/notification-service';
@@ -22,13 +22,13 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
     }
     setIsEnablingPush(true);
     try {
+      const publicKey = await NotificationService.getPushPublicKey();
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
         toast({ title: 'Browser alerts are off', description: 'Allow notifications in your browser settings to receive calls after closing the portal.', variant: 'destructive' });
         return;
       }
       const registration = await navigator.serviceWorker.register('/sw.js');
-      const publicKey = await NotificationService.getPushPublicKey();
       const existing = await registration.pushManager.getSubscription();
       const subscription = existing || await registration.pushManager.subscribe({
         userVisibleOnly: true,
@@ -43,23 +43,17 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
     }
   };
 
-  const notificationsQuery = useQuery({
-    queryKey: ['notifications'],
-    queryFn: NotificationService.getMyNotifications,
+  const notificationsQuery = useInfiniteQuery({
+    queryKey: ['notifications', user?.id],
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) => NotificationService.getMyNotifications(pageParam),
+    getNextPageParam: page => page.length === 50 ? page[page.length - 1]._id : undefined,
     enabled: !!user,
   });
 
   const unreadCountQuery = useQuery({
-    queryKey: ['unread-notifications-count'],
-    queryFn: async () => {
-      try {
-        const count = await NotificationService.getUnreadCount();
-        return count ?? 0;
-      } catch (error) {
-        console.error('Failed to fetch unread count:', error);
-        return 0;
-      }
-    },
+    queryKey: ['unread-notifications-count', user?.id],
+    queryFn: NotificationService.getUnreadCount,
     enabled: !!user,
     refetchInterval: 60000, // Background sync every minute
   });
@@ -100,9 +94,8 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
           await refreshUser();
           
           toast({
-            title: "Security Modulation Active",
-            description: "Your communication permissions have been updated in real-time.",
-            variant: "destructive"
+            title: data.title || 'Chat update',
+            description: data.message || 'Your chat information has been updated.',
           });
         })().catch(() => {
           // Keep existing session state if the identity refresh is unavailable.
@@ -110,7 +103,7 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
       } else {
         // Trigger standard high-priority alert
         toast({
-          title: data.title || "Institutional Alert",
+          title: data.title || 'New notification',
           description: data.message,
         });
       }
@@ -135,22 +128,22 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
   }, [realtime, token, user?.id, queryClient, toast]);
 
   const broadcastMutation = useMutation({
-    mutationFn: (payload: { title: string; message: string; category?: string }) =>
+    mutationFn: (payload: { title: string; message: string; category?: string; audience?: 'students' | 'all' }) =>
       NotificationService.broadcast(payload),
-    onSuccess: () => {
+    onSuccess: (result) => {
       // Refresh local cache to show the new transmission immediately
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] });
 
       toast({
-        title: "Transmission Success",
-        description: "Official broadcast has been synchronized across all STUDENT handsets.",
+        title: 'Announcement saved',
+        description: `Added to ${result.recipientCount} recipients' inboxes. Browser delivery depends on their notification settings.`,
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Transmission Failure",
-        description: error.response?.data?.message || "Protocol interruption.",
+        title: 'Could not send announcement',
+        description: error.response?.data?.message || 'Check your connection and try again.',
         variant: "destructive",
       });
     },
@@ -162,6 +155,7 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] });
     },
+    onError: () => toast({ variant: 'destructive', title: 'Could not mark notifications as read', description: 'Please try again.' }),
   });
 
   const markRead = useMutation({
@@ -170,12 +164,18 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] });
     },
+    onError: () => toast({ variant: 'destructive', title: 'Could not mark notification as read', description: 'Please try again.' }),
   });
 
   return {
-    notifications: notificationsQuery.data || [],
+    notifications: notificationsQuery.data?.pages.flat() || [],
     unreadCount: unreadCountQuery.data || 0,
     isLoading: notificationsQuery.isLoading,
+    isError: notificationsQuery.isError,
+    retry: notificationsQuery.refetch,
+    hasMore: notificationsQuery.hasNextPage,
+    loadMore: notificationsQuery.fetchNextPage,
+    isLoadingMore: notificationsQuery.isFetchingNextPage,
     broadcast: broadcastMutation,
     markAllRead,
     markRead,
