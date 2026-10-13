@@ -8,7 +8,7 @@ import { useAuthStore } from '@/store/use-auth-store';
 import { readJwtSid } from '@/lib/jwt-sid';
 import { playNotificationSound } from '@/lib/utils';
 
-export const useNotifications = () => {
+export const useNotifications = ({ realtime = false }: { realtime?: boolean } = {}) => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const { user, token } = useSession();
@@ -65,7 +65,7 @@ export const useNotifications = () => {
   });
 
   useEffect(() => {
-    if (!token || !user) return;
+    if (!realtime || !token || !user) return;
 
     const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:5000';
     const nsSocket = io(`${socketUrl}/notifications`, {
@@ -75,7 +75,9 @@ export const useNotifications = () => {
     });
 
     nsSocket.on('connect', () => {
-     
+      // Events missed during disconnection remain in the persisted inbox.
+      void queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      void queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] });
     });
 
     nsSocket.on('notification', (data) => {
@@ -93,7 +95,7 @@ export const useNotifications = () => {
         queryClient.invalidateQueries({ queryKey: ['talk-requests-incoming'] });
         queryClient.invalidateQueries({ queryKey: ['talk-requests-sent'] });
         queryClient.invalidateQueries({ queryKey: ['conversations'] });
-        process.nextTick(async () => {
+        void (async () => {
           const { refreshUser } = useAuthStore.getState();
           await refreshUser();
           
@@ -102,6 +104,8 @@ export const useNotifications = () => {
             description: "Your communication permissions have been updated in real-time.",
             variant: "destructive"
           });
+        })().catch(() => {
+          // Keep existing session state if the identity refresh is unavailable.
         });
       } else {
         // Trigger standard high-priority alert
@@ -128,7 +132,7 @@ export const useNotifications = () => {
     return () => {
       nsSocket.disconnect();
     };
-  }, [token, user, queryClient, toast]);
+  }, [realtime, token, user?.id, queryClient, toast]);
 
   const broadcastMutation = useMutation({
     mutationFn: (payload: { title: string; message: string; category?: string }) =>

@@ -4,7 +4,7 @@ import { useNotifications } from '@/hooks/api/use-notifications';
 import { useEffect } from 'react';
 
 export const NotificationHandler = () => {
-  const { unreadCount } = useNotifications();
+  const { unreadCount } = useNotifications({ realtime: true });
 
   // This component's primary purpose is to ensure the useNotifications hook
   // is mounted at the layout level, maintaining the socket connection.

@@ -941,7 +941,7 @@ export default function SmsOutboxPage() {
                         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Option 2: Target Entire System</label>
                         <Button
                           type="button"
-                          onClick={handleTargetAllStudents}
+                          onClick={() => void handleTargetAllStudents()}
                           disabled={isTargetingAll || isFetchingStudents}
                           variant="outline"
                           className="w-full border-border/50 bg-muted/50 hover:bg-muted rounded-xl py-5 font-bold uppercase tracking-widest text-[10px] h-[42px] gap-1.5"

@@ -5,12 +5,13 @@ import { useSocket } from '@/providers/socket-provider';
 import { ChatMessage } from '@/types/chat';
 import { useToast } from '@/hooks/use-toast';
 import { playNotificationSound } from '@/lib/utils';
+import { confirmChatSend, mergeChatHistory } from '@/lib/chat-delivery';
 
 export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
   const { socket, isConnected } = useSocket();
   const queryClient = useQueryClient();
   const { toast } = useToast();
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const liveMessagesRef = useRef(new Map<string, Map<string, ChatMessage>>());
   const [typingUsers, setTypingUsers] = useState<string[]>([]);
   const typingUsersRef = useRef(new Map<string, string>());
   const typingTimersRef = useRef(new Map<string, ReturnType<typeof setTimeout>>());
@@ -20,6 +21,7 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
   }, []);
 
   useEffect(() => {
+    setTypingUsers([]);
     // Typing is deliberately ephemeral. A browser can close or change rooms
     // without sending the final "false" event, so never keep stale presence.
     return () => {
@@ -47,23 +49,22 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
   // 2. Fetch History via REST
   const historyQuery = useQuery({
     queryKey: ['chat-history', roomId],
-    queryFn: () => roomId ? ChatService.getMessageHistory(roomId) : Promise.resolve([]),
-    enabled: !!roomId && isConnected,
+    queryFn: async () => {
+      if (!roomId) return [];
+      const live = new Map<string, ChatMessage>();
+      liveMessagesRef.current.set(roomId, live);
+      const history = await ChatService.getMessageHistory(roomId);
+      return mergeChatHistory(history, live.values());
+    },
+    enabled: !!roomId,
     refetchOnMount: 'always',
   });
 
   const participantsQuery = useQuery({
     queryKey: ['chat-participants', roomId],
     queryFn: () => roomId ? ChatService.getParticipants(roomId) : Promise.resolve([]),
-    enabled: !!roomId && isConnected,
+    enabled: !!roomId,
   });
-
-  // Sync messages state with history query
-  useEffect(() => {
-    if (historyQuery.data) {
-      setMessages(historyQuery.data);
-    }
-  }, [historyQuery.data]);
 
   useEffect(() => {
     if (!historyQuery.isError) return;
@@ -77,34 +78,37 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
 
   // Mark conversation as read when opened
   useEffect(() => {
-    if (!socket || !roomId) return;
+    if (!socket || !roomId || !isConnected) return;
     socket.emit('mark-read', { roomId });
     // Optimistically clear the unread count for this room
     queryClient.setQueryData(['unread-counts'], (old: Record<string, number> | undefined) => {
       if (!old) return old;
       return { ...old, [roomId]: 0 };
     });
-  }, [socket, roomId]);
+  }, [socket, roomId, isConnected, queryClient]);
 
   // 3. WebSocket Listeners
   useEffect(() => {
-    if (!socket || !roomId) return;
+    if (!socket || !roomId || !isConnected) return;
 
     // Join the specific room
     socket.emit('joinRoom', roomId);
+    // A reconnected socket has lost its server-side room memberships.
+    void queryClient.invalidateQueries({ queryKey: ['chat-history', roomId] });
+    void queryClient.invalidateQueries({ queryKey: ['conversations'] });
 
     // Listen for new messages
     const handleNewMessage = (message: ChatMessage) => {
       if (message.roomId === roomId) {
         // Direct messages arrive on both the conversation room and the
         // recipient's personal socket room. Keep one copy by message ID.
-        let wasAdded = false;
-        setMessages((prev) => {
+        liveMessagesRef.current.get(roomId)?.set(message._id, message);
+        const previous = queryClient.getQueryData<ChatMessage[]>(['chat-history', roomId]);
+        if (!previous?.some(item => item._id === message._id)) playNotificationSound();
+        queryClient.setQueryData(['chat-history', roomId], (prev: ChatMessage[] = []) => {
           if (prev.some((item) => item._id === message._id)) return prev;
-          wasAdded = true;
           return [...prev, message];
         });
-        if (wasAdded) playNotificationSound();
         // Mark as read since user is viewing this room
         socket.emit('mark-read', { roomId });
       }
@@ -122,7 +126,8 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
       }
     };
 
-    const handleTyping = ({ userId, fullName, isTyping }: any) => {
+    const handleTyping = ({ userId, fullName, isTyping, roomId: typingRoomId }: any) => {
+      if (typingRoomId && typingRoomId !== roomId) return;
       const existingTimer = typingTimersRef.current.get(userId);
       if (existingTimer) clearTimeout(existingTimer);
 
@@ -153,6 +158,8 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
     };
 
     const handleReactionUpdated = (updatedMessage: ChatMessage) => {
+      if (updatedMessage.roomId !== roomId) return;
+      liveMessagesRef.current.get(roomId)?.set(updatedMessage._id, updatedMessage);
       queryClient.setQueryData(['chat-history', roomId], (old: ChatMessage[] | undefined) => {
         if (!old) return old;
         return old.map(msg => msg._id === updatedMessage._id ? updatedMessage : msg);
@@ -160,6 +167,8 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
     };
 
     const handleMessageDeleted = (deletedMessage: ChatMessage) => {
+      if (deletedMessage.roomId !== roomId) return;
+      liveMessagesRef.current.get(roomId)?.set(deletedMessage._id, deletedMessage);
       queryClient.setQueryData(['chat-history', roomId], (old: ChatMessage[] | undefined) => {
         if (!old) return old;
         return old.map(msg => msg._id === deletedMessage._id ? deletedMessage : msg);
@@ -174,20 +183,35 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
     socket.on('message-deleted', handleMessageDeleted);
 
     return () => {
-      socket.off('newMessage');
-      socket.off('directMessage');
-      socket.off('userTyping');
-      socket.off('error');
-      socket.off('message-reaction-updated');
-      socket.off('message-deleted');
+      socket.off('newMessage', handleNewMessage);
+      socket.off('directMessage', handleNewMessage);
+      socket.off('userTyping', handleTyping);
+      socket.off('error', handleError);
+      socket.off('message-reaction-updated', handleReactionUpdated);
+      socket.off('message-deleted', handleMessageDeleted);
+      socket.emit('leaveRoom', roomId);
+      liveMessagesRef.current.delete(roomId);
     };
-  }, [socket, roomId, queryClient, publishTypingUsers]);
+  }, [socket, roomId, isConnected, queryClient, publishTypingUsers, toast]);
 
   // 4. Actions
-  const sendMessage = useCallback((content: string, type: string = 'TEXT', fileUrl?: string, mentionIds?: string[], replyTo?: string) => {
-    if (!socket || !roomId) return;
-    socket.emit('sendMessage', { roomId, content, type, fileUrl, mentionIds, replyTo });
-  }, [socket, roomId]);
+  const sendMessage = useCallback(async (content: string, type: string = 'text', fileUrl?: string, mentionIds?: string[], replyTo?: string): Promise<boolean> => {
+    if (!socket?.connected || !roomId) {
+      toast({ variant: 'destructive', title: 'Not connected', description: 'Your message was not sent. Please wait for reconnection.' });
+      return false;
+    }
+    try {
+      const message = await confirmChatSend<ChatMessage>(socket, { roomId, content, type, fileUrl, mentionIds, replyTo });
+      liveMessagesRef.current.get(roomId)?.set(message._id, message);
+      queryClient.setQueryData(['chat-history', roomId], (old: ChatMessage[] = []) =>
+        old.some(item => item._id === message._id) ? old : [...old, message]);
+      return true;
+    } catch (error) {
+      toast({ variant: 'destructive', title: 'Message not confirmed', description: error instanceof Error ? `${error.message} Check the conversation before sending again.` : 'Check the conversation before sending again.' });
+      void queryClient.invalidateQueries({ queryKey: ['chat-history', roomId] });
+      return false;
+    }
+  }, [socket, roomId, queryClient, toast]);
 
   const sendTyping = useCallback((isTyping: boolean) => {
     if (!socket || !roomId) return;
@@ -206,7 +230,7 @@ export const useChat = (roomId?: string, surveillanceTargetId?: string) => {
 
   return {
     conversations: conversationsQuery.data || [],
-    messages,
+    messages: historyQuery.data || [],
     participants: participantsQuery.data || [],
     typingUsers,
     unreadCounts: unreadCountsQuery.data || {},

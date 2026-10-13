@@ -11,7 +11,7 @@ import {
   VideoConference,
   VideoTrack,
 } from '@livekit/components-react';
-import { Track, RoomEvent } from 'livekit-client';
+import { Track } from 'livekit-client';
 import { PhoneOff, Mic, MicOff, MonitorUp, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -45,23 +45,21 @@ export function AudioCallWidget({
     >
       {/* Invisible component that plays all incoming audio tracks */}
       <RoomAudioRenderer />
+      <CallLifecycle maxParticipantsRef={maxParticipantsRef} />
       
       {/* Custom UI for the call */}
       {callType === 'video' ? (
         <VideoConference />
       ) : (
-        <ActiveCallUI roomName={roomName} maxParticipantsRef={maxParticipantsRef} />
+        <ActiveCallUI roomName={roomName} />
       )}
     </LiveKitRoom>
   );
 }
 
-function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxParticipantsRef: React.MutableRefObject<number> }) {
+function CallLifecycle({ maxParticipantsRef }: { maxParticipantsRef: React.MutableRefObject<number> }) {
   const participants = useParticipants();
-  const { localParticipant, isMicrophoneEnabled } = useLocalParticipant();
   const room = useRoomContext();
-  const screenShareTracks = useTracks([Track.Source.ScreenShare]);
-  const [callDuration, setCallDuration] = React.useState(0);
   const hadRemoteRef = React.useRef(false);
 
   React.useEffect(() => {
@@ -69,6 +67,14 @@ function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxP
       maxParticipantsRef.current = participants.length;
     }
   }, [participants.length, maxParticipantsRef]);
+
+  React.useEffect(() => {
+    if (participants.length > 1 || hadRemoteRef.current) return;
+    const timeout = setTimeout(() => {
+      if (!hadRemoteRef.current && room.remoteParticipants.size === 0) void room.disconnect();
+    }, 30000);
+    return () => clearTimeout(timeout);
+  }, [participants.length, room]);
 
   // Track if remote participants ever joined, and auto-disconnect when they all leave
   React.useEffect(() => {
@@ -79,29 +85,21 @@ function ActiveCallUI({ roomName, maxParticipantsRef }: { roomName: string, maxP
     // If we previously had remote participants and now we're alone, end the call
     if (hadRemoteRef.current && participants.length <= 1) {
       const timeout = setTimeout(() => {
-        room.disconnect();
+        if (room.remoteParticipants.size === 0) void room.disconnect();
       }, 1500); // Small delay to avoid race conditions during brief reconnects
       return () => clearTimeout(timeout);
     }
   }, [participants.length, room]);
 
-  // Also listen for the ParticipantDisconnected event as a backup
-  React.useEffect(() => {
-    const handleParticipantDisconnected = () => {
-      // Check if we're the only one left after the event
-      const remoteCount = room.remoteParticipants.size;
-      if (hadRemoteRef.current && remoteCount === 0) {
-        setTimeout(() => {
-          room.disconnect();
-        }, 1500);
-      }
-    };
+  return null;
+}
 
-    room.on(RoomEvent.ParticipantDisconnected, handleParticipantDisconnected);
-    return () => {
-      room.off(RoomEvent.ParticipantDisconnected, handleParticipantDisconnected);
-    };
-  }, [room]);
+function ActiveCallUI({ roomName }: { roomName: string }) {
+  const participants = useParticipants();
+  const { localParticipant, isMicrophoneEnabled } = useLocalParticipant();
+  const room = useRoomContext();
+  const screenShareTracks = useTracks([Track.Source.ScreenShare]);
+  const [callDuration, setCallDuration] = React.useState(0);
   
   React.useEffect(() => {
     let interval: NodeJS.Timeout;

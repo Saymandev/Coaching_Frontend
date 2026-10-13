@@ -43,6 +43,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { ChatRestrictionModal } from './chat-restriction-modal';
 import { ShieldX } from 'lucide-react';
 import { AudioCallWidget } from './audio-call-widget';
+import { ChatAttachment } from './chat-attachment';
 import { useChatSidebarStore } from '@/store/use-chat-sidebar-store';
 
 interface ChatWindowProps {
@@ -213,19 +214,20 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       };
 
       mediaRecorder.onstop = async () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
-        const file = new File([audioBlob], `voice_${Date.now()}.webm`, { type: 'audio/webm' });
+        const mime = mediaRecorder.mimeType || 'audio/webm';
+        const audioBlob = new Blob(audioChunksRef.current, { type: mime });
+        const file = new File([audioBlob], `voice_${Date.now()}`, { type: mime });
         
         try {
           setIsUploading(true);
           const formData = new FormData();
           formData.append('file', file);
 
-          const { data } = await api.post('/upload', formData, {
+          const { data } = await api.post(`/chat/attachments?roomId=${encodeURIComponent(conversation.id)}`, formData, {
             headers: { 'Content-Type': 'multipart/form-data' }
           });
 
-          sendMessage('Voice Message', 'voice', data.url);
+          if (!await sendMessage('Voice Message', 'voice', data.url)) throw new Error('Voice message was not confirmed');
           setIsUploading(false);
         } catch (error) {
           toast({ variant: "destructive", title: "Transmission Failed", description: "Could not send voice data." });
@@ -260,7 +262,10 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const handleSend = () => {
+  const [isSending, setIsSending] = useState(false);
+  const sendingRef = useRef(false);
+  const handleSend = async () => {
+    if (sendingRef.current) return;
     if (!inputText.trim()) return;
     
     // Extract mention IDs from participants by matching @FullName
@@ -271,8 +276,16 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       }
     });
 
-    sendMessage(inputText, 'text', undefined, mentionIds, replyingTo?._id);
-    setInputText('');
+    sendingRef.current = true;
+    setIsSending(true);
+    const sentText = inputText;
+    try {
+      if (!await sendMessage(sentText, 'text', undefined, mentionIds, replyingTo?._id)) return;
+    } finally {
+      sendingRef.current = false;
+      setIsSending(false);
+    }
+    setInputText(current => current === sentText ? '' : current);
     if (typingStopTimerRef.current) clearTimeout(typingStopTimerRef.current);
     typingStopTimerRef.current = null;
     sendTyping(false);
@@ -333,20 +346,24 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      toast({ variant: 'destructive', title: 'File too large', description: 'Chat files must be 10 MB or smaller.' });
+      return;
+    }
 
     try {
       setIsUploading(true);
       const formData = new FormData();
       formData.append('file', file);
 
-      const { data } = await api.post('/upload', formData, {
+      const { data } = await api.post(`/chat/attachments?roomId=${encodeURIComponent(conversation.id)}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
 
       const fileUrl = data.url;
-      const type = file.type.startsWith('image/') ? 'image' : 'file';
+      const type = data.kind;
       
-      sendMessage(file.name, type, fileUrl);
+      if (!await sendMessage(file.name, type, fileUrl)) throw new Error('Attachment message was not confirmed');
       setIsUploading(false);
       
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -667,27 +684,8 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                     <p className="text-xs font-bold leading-relaxed whitespace-pre-wrap">This message was deleted</p>
                  ) : msg.type === 'text' || !msg.type ? (
                     renderMessageContent(msg.content, isMe)
-                 ) : msg.type === 'image' ? (
-                   <div className="space-y-2">
-                     <img 
-                       src={msg.fileUrl} 
-                       alt={msg.content} 
-                       className="max-w-full rounded-xl border border-border hover:opacity-90 transition-opacity cursor-pointer"
-                       onClick={() => window.open(msg.fileUrl, '_blank')}
-                     />
-                     <p className="text-[10px] font-bold opacity-60 italic">{msg.content}</p>
-                   </div>
-                 ) : msg.type === 'voice' ? (
-                    <div className="flex items-center gap-4 py-2 min-w-[200px]">
-                       <div className="h-10 w-10 rounded-full bg-background/20 flex items-center justify-center border border-border shrink-0">
-                          <Mic className={cn("h-4 w-4", isMe ? "text-black" : "text-brand-500")} />
-                       </div>
-                       <audio 
-                          src={msg.fileUrl} 
-                          controls 
-                          className="h-10 brightness-90 contrast-125 filter invert scale-90 origin-left"
-                       />
-                    </div>
+                 ) : ['image', 'voice', 'file'].includes(msg.type) ? (
+                    <ChatAttachment fileUrl={msg.fileUrl} type={msg.type} name={msg.content} />
                  ) : msg.type === 'call' || msg.type === 'missed_call' ? (
                     <div className="flex items-center gap-3 py-2 min-w-[200px]">
                       <div className={cn(
@@ -711,21 +709,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                       </div>
                     </div>
                  ) : (
-                    <div 
-                      className="flex items-center gap-3 p-3 bg-background/40 rounded-xl border border-border/50 hover:border-brand-500/30 transition-all cursor-pointer group/file"
-                      onClick={() => window.open(msg.fileUrl, '_blank')}
-                    >
-                      <div className="h-10 w-10 rounded-lg bg-brand-500/10 flex items-center justify-center">
-                        <FileIcon className="h-5 w-5 text-brand-500" />
-                      </div>
-                      <div className="flex-1 overflow-hidden">
-                        <p className="text-[11px] font-bold truncate">{msg.content}</p>
-                        <div className="flex items-center gap-1 opacity-40">
-                           <ExternalLink className="h-3 w-3" />
-                           <span className="text-[9px] font-black uppercase">Open Protocol</span>
-                        </div>
-                      </div>
-                    </div>
+                    <p className="text-xs">Unsupported attachment type.</p>
                  )}
                  
                  {/* Reaction Picker Hover & Reactions List */}
@@ -879,7 +863,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
           isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-border/50 focus-within:border-brand-500/50 focus-within:shadow-brand-500/5",
           isRecording && "border-brand-500/50 bg-brand-500/5"
         )}>
-          <input type="file" hidden ref={fileInputRef} onChange={handleFileUpload} />
+          <input type="file" hidden ref={fileInputRef} onChange={handleFileUpload} accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain,audio/webm,audio/ogg,audio/wav,audio/mpeg,audio/mp4" />
           
           {!isRecording ? (
             <>
@@ -930,7 +914,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
                  <Button 
                    onClick={handleSend}
-                   disabled={!inputText.trim() || isRestricted}
+                   disabled={!inputText.trim() || isRestricted || isSending || !isConnected}
                    className="h-10 w-10 md:h-14 md:w-14 rounded-full bg-brand-500 hover:bg-brand-600 text-black shadow-xl shadow-brand-500/20 shrink-0"
                  >
                    <Send className="h-4 w-4 md:h-5 md:w-5" />
