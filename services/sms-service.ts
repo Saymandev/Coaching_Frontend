@@ -4,7 +4,7 @@ export interface SmsLog {
   _id: string;
   phone: string;
   message: string;
-  status: 'PENDING' | 'SENT' | 'FAILED' | 'DELIVERED';
+  status: 'PENDING' | 'SENT' | 'FAILED' | 'DELIVERED' | 'UNKNOWN';
   error?: string;
   attempts: number;
   recipientName?: string;
@@ -20,6 +20,8 @@ export interface SmsStats {
   pending: number;
   todayCount: number;
   successRate: number;
+  provider?: 'mimsms' | 'bulksmsbd' | 'smsgate';
+  unknown?: number;
   gatewayConfigured: boolean;
   gatewayUrl: string;
 }
@@ -76,3 +78,5 @@ export const SmsService = {
     return data;
   },
 };
+
+

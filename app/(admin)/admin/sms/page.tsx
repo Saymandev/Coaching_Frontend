@@ -82,6 +82,11 @@ export default function SmsOutboxPage() {
   const [isSyncing, setIsSyncing] = useState(false);
 
   // Dynamic Credentials State
+  const [smsProvider, setSmsProvider] = useState('bulksmsbd');
+  const [mimUsername, setMimUsername] = useState('');
+  const [mimApiKey, setMimApiKey] = useState('');
+  const [mimSenderId, setMimSenderId] = useState('');
+  const [mimType, setMimType] = useState('T');
   const [smsGateUsername, setSmsGateUsername] = useState('');
   const [smsGatePassword, setSmsGatePassword] = useState('');
   const [smsGateDeviceId, setSmsGateDeviceId] = useState('');
@@ -113,6 +118,12 @@ export default function SmsOutboxPage() {
   useEffect(() => {
     if (settingsResponse?.data) {
       const data = settingsResponse.data;
+      const read = (key: string, fallback = '') => String(data.find((s: any) => s.key === key)?.value ?? fallback);
+      setSmsProvider(read('SMS_PROVIDER', 'bulksmsbd'));
+      setMimUsername(read('MIMSMS_USERNAME'));
+      setMimApiKey(read('MIMSMS_API_KEY'));
+      setMimSenderId(read('MIMSMS_SENDER_ID'));
+      setMimType(read('MIMSMS_TRANSACTION_TYPE', 'T'));
       const userSetting = data.find((s: any) => s.key === 'SMSGATE_USERNAME');
       const passSetting = data.find((s: any) => s.key === 'SMSGATE_PASSWORD');
       const deviceSetting = data.find((s: any) => s.key === 'SMSGATE_DEVICE_ID');
@@ -131,6 +142,11 @@ export default function SmsOutboxPage() {
     setIsSavingCredentials(true);
     try {
       await api.post('/settings/update-bulk', {
+        SMS_PROVIDER: smsProvider,
+        MIMSMS_USERNAME: mimUsername,
+        MIMSMS_API_KEY: mimApiKey,
+        MIMSMS_SENDER_ID: mimSenderId,
+        MIMSMS_TRANSACTION_TYPE: mimType,
         SMSGATE_USERNAME: smsGateUsername,
         SMSGATE_PASSWORD: smsGatePassword,
         SMSGATE_DEVICE_ID: smsGateDeviceId,
@@ -142,6 +158,7 @@ export default function SmsOutboxPage() {
         description: 'SMS Gateway configurations have been updated successfully!',
       });
       refetchStats();
+      refetchBalance();
     } catch (err: any) {
       toast({
         title: 'Failed to Save',
@@ -394,7 +411,7 @@ export default function SmsOutboxPage() {
     try {
       toast({
         title: 'Retransmission Dispatching',
-        description: 'Re-queuing SMS to Android gateway...',
+        description: 'Submitting through the selected SMS provider...',
       });
       const data = await SmsService.resend(id);
       if (data.success) {
@@ -670,6 +687,7 @@ export default function SmsOutboxPage() {
                       <SelectItem value="SENT" className="text-xs text-blue-400">Sent to Gateway</SelectItem>
                       <SelectItem value="DELIVERED" className="text-xs text-brand-400">Delivered to Recipient</SelectItem>
                       <SelectItem value="PENDING" className="text-xs text-amber-400">Pending</SelectItem>
+                      <SelectItem value="UNKNOWN" className="text-xs text-amber-400">Acceptance uncertain</SelectItem>
                       <SelectItem value="FAILED" className="text-xs text-red-400">Failed</SelectItem>
                     </SelectContent>
                   </Select>
@@ -746,6 +764,11 @@ export default function SmsOutboxPage() {
                               <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest">
                                 Pending
                               </Badge>
+                            )}
+                            {log.status === 'UNKNOWN' && (
+                              <div className="text-amber-500 text-xs" title={log.error}>
+                                Acceptance uncertain — check provider report before resending
+                              </div>
                             )}
                             {log.status === 'FAILED' && (
                               <div className="flex flex-col gap-1">
@@ -1046,17 +1069,17 @@ export default function SmsOutboxPage() {
                 <CardHeader>
                   <CardTitle className="text-sm font-black uppercase tracking-wider text-brand-400 flex items-center gap-2">
                     <Smartphone className="h-4.5 w-4.5" />
-                    SIM Carrier Best Practices
+                    SMS Delivery Tracking
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 text-xs font-semibold text-muted-foreground/80 leading-relaxed">
                   <p>
-                    Since your system routes notifications using a regular physical SIM card, telecom operators have strict daily rate limits.
+                    Submitted means the provider accepted the request. Only a handset delivery report confirms Delivered. MiMSMS reports are checked automatically.
                   </p>
                   <ul className="list-disc pl-4 space-y-2 text-[11px]">
-                    <li>Avoid sending the exact same bulk text messages to more than 200 numbers in rapid succession to bypass spam blockers.</li>
-                    <li>Always verify that your spare phone is turned on, fully charged, and has a functional internet/Wi-Fi connection.</li>
-                    <li>Ensure that your physical SIM has active prepaid balance before attempting large result dispatches.</li>
+                    <li>Check failed and uncertain submissions before sending the same broadcast again.</li>
+                    <li>For MiMSMS, activate the API key and whitelist the backend IP and domain.</li>
+                    <li>Check provider credit balance before large result dispatches.</li>
                   </ul>
                 </CardContent>
               </Card>
@@ -1075,6 +1098,30 @@ export default function SmsOutboxPage() {
             </CardHeader>
             <CardContent className="p-6 space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-4 md:col-span-2">
+                  <Label htmlFor="sms-provider">SMS provider</Label>
+                  <select id="sms-provider" value={smsProvider} onChange={e => setSmsProvider(e.target.value)} className="w-full rounded-xl border bg-background p-3">
+                    <option value="mimsms">MiMSMS — delivery report tracking</option>
+                    <option value="bulksmsbd">BulkSMSBD — submission tracking</option>
+                    <option value="smsgate">SMS Gate (existing Android setup)</option>
+                  </select>
+                  <p className="text-sm text-muted-foreground">Save to apply the selected provider to future sends. Uncertain submissions are not automatically resent through another provider.</p>
+                </div>
+                <div className="space-y-4">
+                  <h3 className="font-bold">MiMSMS credentials</h3>
+                  <Label htmlFor="mim-username">Account email</Label>
+                  <Input id="mim-username" type="email" value={mimUsername} onChange={e => setMimUsername(e.target.value)} autoComplete="off" />
+                  <Label htmlFor="mim-key">API key</Label>
+                  <Input id="mim-key" type="password" value={mimApiKey} onChange={e => setMimApiKey(e.target.value)} autoComplete="new-password" />
+                  <Label htmlFor="mim-sender">Registered sender ID</Label>
+                  <Input id="mim-sender" value={mimSenderId} onChange={e => setMimSenderId(e.target.value)} />
+                  <Label htmlFor="mim-type">Message category</Label>
+                  <select id="mim-type" value={mimType} onChange={e => setMimType(e.target.value)} className="w-full rounded-xl border bg-background p-3">
+                    <option value="T">Transactional — results and service alerts</option>
+                    <option value="P">Promotional — marketing broadcasts</option>
+                  </select>
+                  <p className="text-sm text-muted-foreground">Activate your API key and whitelist the backend server IP/domain in MiMSMS. Delivery reports are checked automatically starting about five minutes after submission. Use a category approved for your sender ID.</p>
+                </div>
                 {/* Connection details */}
                 <div className="space-y-4">
                   <h3 className="text-xs font-black uppercase tracking-widest text-foreground flex items-center gap-2">
@@ -1084,7 +1131,7 @@ export default function SmsOutboxPage() {
                   <div className="bg-muted/50 border border-border/50 p-4 rounded-xl space-y-3 font-mono text-xs">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground/50">Primary Provider:</span>
-                      <span className="text-foreground font-bold">SMS Gate for Android</span>
+                      <span className="text-foreground font-bold">{localStats?.provider === 'mimsms' ? 'MiMSMS' : localStats?.provider === 'bulksmsbd' ? 'BulkSMSBD' : 'SMS Gate'}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground/50">Sync Service URL:</span>
@@ -1158,6 +1205,7 @@ export default function SmsOutboxPage() {
                       <div className="relative">
                         <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
                         <Input
+                          type="password"
                           placeholder="API Key"
                           value={bulkSmsBdApiKey}
                           onChange={(e) => setBulkSmsBdApiKey(e.target.value)}
@@ -1219,7 +1267,7 @@ export default function SmsOutboxPage() {
                   </div>
                   <Button
                     onClick={handleRegisterWebhook}
-                    disabled={isRegisteringWebhook || !localStats?.gatewayConfigured}
+                    disabled={isRegisteringWebhook || !localStats?.gatewayConfigured || localStats?.provider !== 'smsgate'}
                     className="bg-brand-500/10 hover:bg-brand-500/20 text-brand-400 hover:text-brand-300 border border-brand-500/20 rounded-xl px-6 py-5 font-black uppercase tracking-widest text-[10px] w-full md:w-auto h-fit shrink-0 gap-2 transition-all duration-300"
                   >
                     {isRegisteringWebhook ? (
@@ -1243,3 +1291,5 @@ export default function SmsOutboxPage() {
     </div>
   );
 }
+
+
