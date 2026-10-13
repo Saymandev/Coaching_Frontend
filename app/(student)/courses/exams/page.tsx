@@ -262,7 +262,7 @@ export default function StudentExamsPage() {
                             <ShieldCheck className="h-5 w-5" />
                          </div>
                          <div className="min-w-0 flex flex-col gap-1">
-                            <span className="truncate text-sm font-black uppercase italic tracking-tighter text-white/50 leading-none">{exam.title}</span>
+                            <span className="truncate text-sm font-black uppercase italic tracking-tighter text-foreground leading-none">{exam.title}</span>
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-[8px] font-black text-muted-foreground/30 uppercase tracking-widest">
                                 {isGraded ? 'EVALUATION COMPLETE' : result ? 'TERMINATED - PENDING GRADING' : 'CYCLE TERMINATED'}
@@ -284,7 +284,7 @@ export default function StudentExamsPage() {
                                 <span className="text-xl font-black italic text-purple-400 group-hover:text-brand-400 transition-colors">{result.totalMarksObtained}</span>
                                 <span className="text-[9px] font-black uppercase text-purple-500/30">/ {exam.totalMarks}</span>
                              </div>
-                             <ChevronRight className="h-5 w-5 text-white/10 group-hover:text-brand-500 group-hover:translate-x-1 transition-all" />
+                             <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-brand-500 group-hover:translate-x-1 transition-all" />
                            </>
                         )}
 

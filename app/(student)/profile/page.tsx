@@ -485,7 +485,7 @@ export default function StudentProfilePage() {
                       Nexus ID
                     </span>
 
-                    <span className="block break-all font-mono text-xs font-black tracking-tight text-white/90 sm:text-sm">
+                    <span className="block break-all font-mono text-xs font-black tracking-tight text-foreground sm:text-sm">
                       {profile?.studentId || 'N/A'}
                     </span>
                   </div>
@@ -505,7 +505,7 @@ export default function StudentProfilePage() {
                       Communications
                     </span>
 
-                    <span className="block break-all font-mono text-xs font-black tracking-tight text-white/90 sm:text-sm">
+                    <span className="block break-all font-mono text-xs font-black tracking-tight text-foreground sm:text-sm">
                       {user.email || 'N/A'}
                     </span>
                   </div>
@@ -880,7 +880,7 @@ export default function StudentProfilePage() {
                             {stat.label}
                           </p>
 
-                          <p className="break-words text-xs font-black tracking-tight text-white/90 sm:text-sm">
+                          <p className="break-words text-xs font-black tracking-tight text-foreground sm:text-sm">
                             {stat.value}
                           </p>
                         </div>

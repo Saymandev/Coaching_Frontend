@@ -44,6 +44,7 @@ export const useContent = (params?: {
 
   const deleteResource = useMutation({
     mutationFn: ContentService.deleteResource,
+    onError: () => toast({ variant: 'destructive', title: 'Could not delete resource', description: 'The resource was not removed. Please try again.' }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['academic-resources'] });
       toast({
@@ -63,6 +64,8 @@ export const useContent = (params?: {
     } : null,
     announcements: announcementsQuery.data || [],
     isLoading: resourcesQuery.isLoading || announcementsQuery.isLoading,
+    isError: resourcesQuery.isError,
+    retry: resourcesQuery.refetch,
     addResource,
     deleteResource,
   };

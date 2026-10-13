@@ -1438,7 +1438,7 @@ export default function ExamCockpitPage() {
                                         'h-7 w-7 md:h-10 md:w-10 rounded-full border-2 flex items-center justify-center font-black text-[9px] md:text-xs transition-all active:scale-95',
                                         isSelected
                                           ? 'bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)] scale-110'
-                                          : 'border-border text-white/20 hover:border-white/30 hover:bg-muted/50',
+                                          : 'border-border text-muted-foreground hover:border-foreground/30 hover:bg-muted/50',
                                       )}
                                     >
                                       {label}
@@ -1480,7 +1480,7 @@ export default function ExamCockpitPage() {
                                 q._id,
                               )
                                 ? 'text-orange-500 bg-orange-500/10'
-                                : 'text-white/20 hover:text-foreground',
+                                : 'text-muted-foreground hover:text-foreground',
                             )}
                           >
                             <Flag
@@ -1652,7 +1652,7 @@ export default function ExamCockpitPage() {
                                     ] ===
                                       option
                                       ? 'bg-red-600 border-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)]'
-                                      : 'border-border text-white/20 group-hover:border-white/30',
+                                      : 'border-border text-muted-foreground group-hover:border-foreground/30',
                                   )}
                                 >
                                   {String.fromCharCode(

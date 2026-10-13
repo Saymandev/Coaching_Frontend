@@ -31,7 +31,7 @@ interface LiveClassManagementProps {
   sessions: LiveClass[];
   isLoading: boolean;
   onEdit: (session: LiveClass) => void;
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
   onViewAttendance: (id: string) => void;
 }
 
@@ -157,14 +157,15 @@ export function LiveClassManagement({
                       >
                         <Edit2 className="h-4 w-4" />
                       </Button>
-                      <Button 
+                      {onDelete && <Button
                         variant="ghost" 
                         size="icon" 
-                        onClick={() => onDelete(s._id)}
+                        aria-label={`Delete ${s.title}`}
+                        onClick={() => { if (window.confirm(`Delete "${s.title}"?`)) onDelete(s._id); }}
                         className="h-8 w-8 hover:bg-red-500/10 hover:text-red-500"
                       >
                         <Trash2 className="h-4 w-4" />
-                      </Button>
+                      </Button>}
                     </div>
                   </TableCell>
                 </TableRow>

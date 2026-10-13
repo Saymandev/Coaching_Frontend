@@ -165,7 +165,6 @@ export default function TeacherLiveSessionsPage() {
           sessions={sessions}
           isLoading={isLoading}
           onEdit={handleEdit}
-          onDelete={handleDelete}
           onViewAttendance={(id) => setReportSessionId(id)}
         />
       </div>

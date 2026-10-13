@@ -47,7 +47,7 @@ export default function StudentLayout({
           {/* Main Learner Terminal */}
           <main 
             className={cn(
-              "transition-all duration-500 ease-in-out min-h-screen",
+              "min-w-0 transition-all duration-500 ease-in-out min-h-screen",
               isImmersive ? "pl-0" : (isSidebarOpen ? "lg:pl-[280px]" : "lg:pl-[80px]"),
               !isImmersive && "pl-0"
             )}

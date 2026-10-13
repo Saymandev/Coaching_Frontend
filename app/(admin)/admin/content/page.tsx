@@ -47,7 +47,7 @@ export default function ContentPage() {
   
   const { courses } = useCourses();
   const { batches, isLoading: isBatchesLoading } = useBatches();
-  const { resources, pagination, isLoading: isContentLoading, addResource, deleteResource } = useContent({
+  const { resources, pagination, isLoading: isContentLoading, isError, retry, addResource, deleteResource } = useContent({
     page,
     limit: 10,
     batchId: selectedBatchId || undefined,
@@ -177,6 +177,11 @@ export default function ContentPage() {
                       Array(4).fill(0).map((_, i) => (
                         <div key={i} className="h-40 rounded-3xl bg-muted/50 border border-border/50 animate-pulse" />
                       ))
+                    ) : isError ? (
+                      <div role="alert" className="col-span-full rounded-2xl border border-border p-6 text-center space-y-3">
+                        <p>Could not load resources. Please try again.</p>
+                        <Button variant="outline" onClick={() => retry()}>Try again</Button>
+                      </div>
                     ) : resources.length === 0 ? (
                       <div className="col-span-full p-12 text-center border border-dashed border-border/50 rounded-[2.5rem] bg-muted/30">
                          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center">No Digital Resources Synced</p>

@@ -73,7 +73,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
         course: initialData.course?._id || '',
         batch: initialData.batch?._id,
         teacher: initialData.teacher?._id,
-        scheduledAt: new Date(initialData.scheduledAt).toISOString().slice(0, 16),
+        scheduledAt: (() => { const date = new Date(initialData.scheduledAt); return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16); })(),
         durationMinutes: initialData.durationMinutes,
         joinUrl: initialData.joinUrl || '',
         recordingUrl: initialData.recordingUrl || '',
@@ -84,7 +84,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
         title: '',
         description: '',
         batch: '',
-        teacher: '',
+        teacher: providedBatches ? 'self' : '',
         scheduledAt: '',
         durationMinutes: 60,
         joinUrl: '',
@@ -95,7 +95,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
   }, [initialData, form, open]);
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={value => { if (!isLoading) onOpenChange(value); }}>
       <DialogContent className="sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
@@ -103,20 +103,20 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
-              ? 'Modify the temporal or relational parameters of this broadcast.' 
-              : 'Create a new academic broadcast for the academy.'}
+              ? 'Update the class details, meeting link or schedule.'
+              : 'Schedule a live class for a course and batch.'}
           </DialogDescription>
         </DialogHeader>
 
         <div className="px-8 pb-8 max-h-[75vh] overflow-y-auto no-scrollbar">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-2">
+            <form onSubmit={form.handleSubmit(values => onSubmit({ ...values, scheduledAt: new Date(values.scheduledAt).toISOString() }))} className="space-y-6 pt-2">
               <FormField
                 control={form.control}
                 name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Session Identity (Title)</FormLabel>
+                    <FormLabel>Class title</FormLabel>
                     <FormControl>
                       <Input placeholder="e.g. Masterclass on Neuro-Linguistics" {...field} />
                     </FormControl>
@@ -130,7 +130,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Knowledge Brief (Description)</FormLabel>
+                    <FormLabel>Description</FormLabel>
                     <FormControl>
                       <Textarea 
                          placeholder="Abstract of the session..." 
@@ -183,7 +183,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                   name="scheduledAt"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Launch Time</FormLabel>
+                      <FormLabel>Start time (your local time)</FormLabel>
                       <FormControl>
                         <Input type="datetime-local" className="h-10" {...field} />
                       </FormControl>
@@ -266,7 +266,7 @@ export function LiveClassForm({ open, onOpenChange, onSubmit, initialData, isLoa
                    disabled={isLoading}
                    className="h-12 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Broadcast' : 'Deploy Session')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Save changes' : 'Schedule class')}
                  </Button>
               </div>
             </form>

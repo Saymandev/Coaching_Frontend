@@ -33,8 +33,8 @@ import { useToast } from "@/hooks/use-toast";
 import { CourseBatchSelector } from '@/components/shared/course-batch-selector';
 
 const resourceSchema = z.object({
-  title: z.string().min(2, 'Designation required'),
-  description: z.string().min(5, 'Operational summary required'),
+  title: z.string().trim().min(2, 'Enter a title').max(200, 'Use no more than 200 characters'),
+  description: z.string().trim().min(5, 'Enter a description'),
   type: z.enum(['video', 'pdf', 'link', 'doc', 'image']),
   fileUrl: z.string().optional(),
   courseId: z.string().min(1, 'Curriculum required'),
@@ -102,11 +102,13 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
         
       }
 
-      if (!finalUrl) {
+      let validUrl = false;
+      try { validUrl = ['https:', 'http:'].includes(new URL(finalUrl || '').protocol); } catch { /* Validation below. */ }
+      if (!validUrl) {
         toast({ 
           variant: "destructive", 
-          title: "Incomplete Protocol", 
-          description: "Source link or file upload is mandatory" 
+          title: "Resource link required",
+          description: "Upload a file or enter a valid HTTP or HTTPS link."
         });
         return;
       }
@@ -134,8 +136,8 @@ export function ResourceForm({ open, onOpenChange, onSubmit, isLoading: isSaving
       console.error('[Content Flow] Synthesis Failure:', error);
       toast({ 
         variant: "destructive", 
-        title: "Projection Failed", 
-        description: "Asset projection failed during upload sequence." 
+        title: "Could not save resource",
+        description: "Your resource was not saved. Check the details and try again."
       });
     }
   };

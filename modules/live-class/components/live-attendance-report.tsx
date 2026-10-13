@@ -30,22 +30,27 @@ interface LiveClassAttendanceProps {
 export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveClassAttendanceProps) {
   const [attendance, setAttendance] = useState<LiveClassAttendance[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     if (open && liveClassId) {
       const fetchReport = async () => {
         setIsLoading(true);
+        setAttendance([]);
+        setError(false);
         try {
           const data = await LiveClassService.getAttendanceReport(liveClassId);
-          setAttendance(data);
+          if (!cancelled) setAttendance(data);
         } catch (error) {
-          console.error("Failed to fetch attendance report", error);
+          if (!cancelled) setError(true);
         } finally {
-          setIsLoading(false);
+          if (!cancelled) setIsLoading(false);
         }
       };
       fetchReport();
     }
+    return () => { cancelled = true; };
   }, [open, liveClassId]);
 
   return (
@@ -66,6 +71,8 @@ export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveCl
              <div className="h-64 flex items-center justify-center">
                 <Loader2 className="h-8 w-8 animate-spin text-brand-500/20" />
              </div>
+           ) : error ? (
+             <p role="alert" className="p-6 text-destructive">Could not load attendance. Close this report and try again.</p>
            ) : attendance.length === 0 ? (
              <div className="h-64 flex flex-col items-center justify-center text-muted-foreground/40 gap-4">
                 <UserX className="h-12 w-12" />
@@ -91,13 +98,13 @@ export function LiveAttendanceReport({ open, onOpenChange, liveClassId }: LiveCl
                         </div>
                       </TableCell>
                       <TableCell className="text-center">
-                         {record.status === 'present' ? (
+                         {record.status === 'present' || record.status === 'late' ? (
                            <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20">
-                              <UserCheck className="mr-1 h-3 w-3" /> PRESENT
+                              <UserCheck className="mr-1 h-3 w-3" /> {record.status.toUpperCase()}
                            </Badge>
                          ) : (
                            <Badge className="bg-red-500/10 text-red-500 border-red-500/20">
-                              <UserX className="mr-1 h-3 w-3" /> ABSENT
+                              <UserX className="mr-1 h-3 w-3" /> {record.status.toUpperCase()}
                            </Badge>
                          )}
                       </TableCell>

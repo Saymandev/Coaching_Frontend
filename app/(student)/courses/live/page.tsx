@@ -17,7 +17,7 @@ import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
 export default function LiveAcademyPage() {
-  const { currentSessions, upcomingSessions, isStudentSessionsLoading, recordHeartbeat } = useLiveClasses();
+  const { currentSessions, upcomingSessions, isStudentSessionsLoading, isStudentSessionsError, retryStudentSessions, recordHeartbeat } = useLiveClasses();
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -68,6 +68,11 @@ export default function LiveAcademyPage() {
 
            {isStudentSessionsLoading ? (
              <div className="h-64 rounded-[2.5rem] bg-muted/50 border border-border/50 animate-pulse" />
+           ) : isStudentSessionsError ? (
+             <div role="alert" className="rounded-2xl border border-border bg-card p-6 space-y-3">
+               <p>Could not load your live classes. Please try again.</p>
+               <Button variant="outline" onClick={() => retryStudentSessions()}>Try again</Button>
+             </div>
            ) : currentSessions.length === 0 ? (
              <div className="p-10 sm:p-20 rounded-[1.75rem] sm:rounded-[2.5rem] border border-dashed border-border bg-muted/30 flex flex-col items-center justify-center text-center gap-4">
                 <div className="relative">
@@ -75,8 +80,8 @@ export default function LiveAcademyPage() {
                    <div className="absolute inset-0 bg-red-500/5 blur-2xl rounded-full" />
                 </div>
                 <div className="space-y-1">
-                   <h3 className="text-sm font-black uppercase tracking-widest text-muted-foreground/40">No active signal segments.</h3>
-                   <p className="text-[10px] text-muted-foreground/20 font-bold uppercase tracking-widest italic">Standby for institutional broadcast windows.</p>
+                   <h3 className="text-sm font-semibold text-foreground">No classes are live right now.</h3>
+                   <p className="text-sm text-muted-foreground">Your upcoming classes appear in the schedule.</p>
                 </div>
              </div>
            ) : (
@@ -113,12 +118,16 @@ export default function LiveAcademyPage() {
 
                          <Button 
                             onClick={() => {
-                               setActiveSessionId(session._id);
-                               window.open(session.joinUrl, '_blank', 'noopener,noreferrer');
+                               try {
+                                 const url = new URL(session.joinUrl);
+                                 if (!['https:', 'http:'].includes(url.protocol)) return;
+                                 setActiveSessionId(session._id);
+                                 window.open(url.href, '_blank', 'noopener,noreferrer');
+                               } catch { /* Invalid join links are not opened. */ }
                             }}
                             className="h-12 w-full md:w-auto sm:h-16 lg:h-20 px-5 sm:px-8 lg:px-10 rounded-xl sm:rounded-[1.5rem] bg-red-500 hover:bg-red-600 text-white font-black uppercase tracking-[0.15em] sm:tracking-[0.3em] text-[9px] sm:text-[10px] group/btn transition-all shadow-xl shadow-red-500/20 border-none"
                          >
-                            Join Transmission <ExternalLink className="ml-3 h-5 w-5 group-hover/btn:translate-x-1 transition-transform" />
+                            Join class <ExternalLink className="ml-3 h-5 w-5 group-hover/btn:translate-x-1 transition-transform" />
                          </Button>
                      </div>
                   </motion.div>

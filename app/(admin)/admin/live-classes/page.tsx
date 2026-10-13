@@ -39,9 +39,7 @@ export default function AdminLiveClassesPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm("Are you sure you want to expunge this session record?")) {
-      await deleteLiveClass.mutateAsync(id);
-    }
+    try { await deleteLiveClass.mutateAsync(id); } catch { /* Mutation error is shown by the hook. */ }
   };
 
   const handleSubmit = async (data: LiveClassFormData) => {
