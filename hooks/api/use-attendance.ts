@@ -9,6 +9,7 @@ export const useAttendance = () => {
 
   return {
     summary: summaryQuery.data,
+    isError: summaryQuery.isError,
     isLoading: summaryQuery.isLoading,
     refetch: summaryQuery.refetch,
   };

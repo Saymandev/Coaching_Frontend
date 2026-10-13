@@ -59,6 +59,8 @@ export default function StudentPaymentsPage() {
   const {
     data: response,
     isLoading,
+    isError,
+    refetch,
   } = useQuery({
     queryKey: ['my-payments', page],
     queryFn: async () => {
@@ -405,6 +407,11 @@ export default function StudentPaymentsPage() {
                 />
               ),
             )
+          ) : isError ? (
+            <div role="alert" className="rounded-2xl border border-border bg-card p-6 space-y-3">
+              <p>Could not load your payments. Your balance has not changed.</p>
+              <Button variant="outline" onClick={() => refetch()}>Try again</Button>
+            </div>
           ) : payments.length === 0 ? (
             /* Empty */
 

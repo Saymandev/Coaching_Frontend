@@ -8,8 +8,12 @@ This is a tracking checklist, not a certification of production readiness.
 - Profile: replaced hard-coded white student ID, email and information text with theme-aware foreground colors.
 - Exam list: made completed-exam titles and result arrows theme-aware.
 - Exam attempt: made unselected option labels and navigation controls theme-aware. Submission, grading and rank logic are unchanged.
+- Courses: card overlays now follow the theme; paid-in-full enrollments display as Active instead of Truncated. Empty-state copy is clearer.
+- Reports: chart axes/grid and table dividers follow the theme. The result count is labelled Exam results, not Certifications; pass/fail labels are clearer.
 
 ## Still required
+
+Latest source fixes: working course search/active filter, explicit course/payment/report failure states, role-scoped analytics requests and grading requests, and user-scoped result cache. These are not a substitute for the browser checklist below.
 
 - Browser checks at mobile, tablet and desktop widths in both themes for every route below.
 - Dashboard and shared navigation: overflow, sidebar focus/keyboard handling, readable cards, loading/error states.

@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { ResultService } from '@/services/result-service';
 import { useToast } from '@/hooks/use-toast';
+import { useAuthStore } from '@/store/use-auth-store';
 
 export const useResults = (params?: { 
   examId?: string; 
@@ -13,9 +14,10 @@ export const useResults = (params?: {
 }) => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const user = useAuthStore(state => state.user);
 
   const resultsQuery = useQuery({
-    queryKey: ['results', params],
+    queryKey: ['results', params, user?.id],
     queryFn: () => {
       // Prioritize the global paginated endpoint for unified navigation
       return ResultService.getAllResults(params);
@@ -26,6 +28,7 @@ export const useResults = (params?: {
   const pendingGradingQuery = useQuery({
     queryKey: ['results', 'pending-grading'],
     queryFn: ResultService.getPendingGrading,
+    enabled: user?.role === 'admin' || user?.role === 'teacher',
   });
 
   const gradeResult = useMutation({
@@ -113,6 +116,7 @@ export const useResults = (params?: {
       totalPages: resultsQuery.data.totalPages
     } : null,
     isLoading: resultsQuery.isLoading || certificatesQuery.isLoading,
+    isError: resultsQuery.isError,
     certificates: certificatesQuery.data || [],
     pendingGrading: pendingGradingQuery.data || [],
     isPendingLoading: pendingGradingQuery.isLoading,

@@ -144,6 +144,8 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
     isCreatingDoubt: createDoubt.isPending,
     isSubmittingAssignment: submitAssignment.isPending,
     isLoading: enrollmentsQuery.isLoading,
+    isEnrollmentsError: enrollmentsQuery.isError,
+    retryEnrollments: enrollmentsQuery.refetch,
     createDoubt,
     submitAssignment,
     finalizeLesson,

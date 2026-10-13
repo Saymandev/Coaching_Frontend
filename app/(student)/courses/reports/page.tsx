@@ -31,9 +31,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 
 export default function ReportsPage() {
-  const { pulse, isLoading: isPulseLoading } = useAnalytics();
-  const { summary, isLoading: isAttendanceLoading } = useAttendance();
-  const { results: allResults, isLoading: isResultsLoading } = useResults();
+  const { pulse, isLoading: isPulseLoading, isPulseError } = useAnalytics();
+  const { summary, isLoading: isAttendanceLoading, isError: isAttendanceError } = useAttendance();
+  const { results: allResults, isLoading: isResultsLoading, isError: isResultsError } = useResults();
   const router = useRouter();
 
   const isLoading = isPulseLoading || isAttendanceLoading || isResultsLoading;
@@ -49,6 +49,8 @@ export default function ReportsPage() {
       </div>
     );
   }
+
+  if (isPulseError || isAttendanceError || isResultsError) return <div role="alert" className="rounded-2xl border border-border bg-card p-6">Could not load your full report. Please refresh this page to try again.</div>;
 
   // Attendance Data for Pie
   const attendanceData = [
@@ -102,7 +104,7 @@ export default function ReportsPage() {
                <Badge className="bg-purple-500/10 text-purple-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">ELITE</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Certifications</span>
+               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Exam results</span>
                <p className="text-3xl font-black italic text-foreground">{(allResults || []).length || 0}</p>
             </div>
          </div>
@@ -141,7 +143,7 @@ export default function ReportsPage() {
                      <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Verification Date</th>
                   </tr>
                </thead>
-               <tbody className="divide-y divide-white/5">
+               <tbody className="divide-y divide-border">
                   {(allResults || []).map((result: any, idx: number) => (
                     <tr 
                       key={idx} 
@@ -158,7 +160,7 @@ export default function ReportsPage() {
                              "border-none text-[8px] font-black uppercase tracking-widest px-2 sm:px-3 py-1",
                              result.isPassed ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"
                           )}>
-                             {result.isPassed ? 'OPTIMAL' : 'BELOW THRESHOLD'}
+                             {result.isPassed ? 'Passed' : 'Not passed'}
                           </Badge>
                        </td>
                        <td className="p-4 sm:p-6 text-center">
@@ -197,9 +199,9 @@ export default function ReportsPage() {
                               <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
                            </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#ffffff05" />
-                        <XAxis dataKey="name" stroke="#ffffff20" fontSize={10} tickLine={false} axisLine={false} />
-                        <YAxis stroke="#ffffff20" fontSize={10} tickLine={false} axisLine={false} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                        <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={10} tickLine={false} axisLine={false} />
+                        <YAxis stroke="var(--muted-foreground)" fontSize={10} tickLine={false} axisLine={false} />
                         <Tooltip 
                            contentStyle={{ backgroundColor: 'var(--background)', border: '1px solid var(--border)', borderRadius: '1rem', color: 'var(--foreground)' }}
                            itemStyle={{ color: '#3b82f6', fontWeight: 'bold' }}

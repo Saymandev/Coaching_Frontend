@@ -15,9 +15,17 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 
 export default function StudyMatrixPage() {
-  const { enrollments, isLoading } = useLearnerNexus();
+  const { enrollments, isLoading, isEnrollmentsError, retryEnrollments } = useLearnerNexus();
+  const [search, setSearch] = useState('');
+  const [activeOnly, setActiveOnly] = useState(false);
+  const filteredEnrollments = enrollments.filter((enrollment: any) => {
+    const course = enrollment.batch?.course;
+    return course?._id && (!activeOnly || ['ACTIVE', 'PAID_IN_FULL'].includes(enrollment.status)) &&
+      `${course.title || ''} ${enrollment.batch?.name || ''}`.toLowerCase().includes(search.trim().toLowerCase());
+  });
 
   return (
     <div className="space-y-6 sm:space-y-10 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-1000">
@@ -40,11 +48,14 @@ export default function StudyMatrixPage() {
            <div className="relative min-w-0 flex-1 md:w-64 md:flex-none">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/40" />
               <Input 
-                placeholder="Search Matrix..." 
+                placeholder="Search courses or batches..."
+                aria-label="Search courses or batches"
+                value={search}
+                onChange={event => setSearch(event.target.value)}
                 className="pl-10 h-10 bg-white/[0.03] border-border/50 rounded-xl text-[10px] uppercase font-bold tracking-widest focus:bg-muted"
               />
            </div>
-           <Button variant="outline" aria-label="Filter courses" className="h-10 shrink-0 rounded-xl border-border/50 bg-muted/50 px-3 sm:px-4 text-[10px] font-black uppercase tracking-widest">
+           <Button variant="outline" aria-label="Show active courses only" aria-pressed={activeOnly} onClick={() => setActiveOnly(value => !value)} className="h-10 shrink-0 rounded-xl border-border/50 bg-muted/50 px-3 sm:px-4 text-[10px] font-black uppercase tracking-widest">
               <Filter className="h-3.5 w-3.5 sm:mr-2" /> <span className="hidden sm:inline">Filter</span>
            </Button>
         </div>
@@ -62,18 +73,23 @@ export default function StudyMatrixPage() {
             Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="h-64 rounded-[2.5rem] bg-muted/50 border border-border/50 animate-pulse" />
             ))
-          ) : enrollments.length === 0 ? (
+          ) : isEnrollmentsError ? (
+            <div role="alert" className="col-span-full rounded-2xl border border-border bg-card p-6 space-y-3">
+              <p>Could not load your courses.</p>
+              <Button variant="outline" onClick={() => retryEnrollments()}>Try again</Button>
+            </div>
+          ) : filteredEnrollments.length === 0 ? (
             <div className="col-span-full py-20 rounded-[2.5rem] border border-dashed border-border/50 bg-muted/30 flex flex-col items-center justify-center gap-4 text-center">
                <div className="h-12 w-12 rounded-2xl bg-muted/50 flex items-center justify-center mb-2">
                   <LayoutGrid className="h-6 w-6 text-muted-foreground/20" />
                </div>
-               <h3 className="text-sm font-black uppercase tracking-widest text-muted-foreground/40">No units enrolled in the matrix.</h3>
+               <h3 className="text-sm font-semibold text-foreground">{enrollments.length ? 'No courses match your filters.' : 'You have not enrolled in any courses yet.'}</h3>
                <p className="text-[10px] text-muted-foreground/20 max-w-xs uppercase font-bold tracking-widest italic">
-                  Complete your enrollment protocol to initiate academic synchronization.
+                  Enroll in a course to start learning.
                </p>
             </div>
           ) : (
-            enrollments.map((enrollment: any, idx: number) => (
+            filteredEnrollments.map((enrollment: any, idx: number) => (
               <motion.div
                 key={enrollment._id}
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -95,7 +111,7 @@ export default function StudyMatrixPage() {
                      ) : (
                         <div className="w-full h-full bg-gradient-to-br from-brand-500/5 to-transparent opacity-50" />
                      )}
-                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
+                     <div className="absolute inset-0 bg-gradient-to-t from-card via-card/80 to-transparent" />
                   </div>
 
                   <div className="relative z-10 flex flex-1 flex-col justify-end space-y-4 p-5 sm:p-8">
@@ -115,7 +131,7 @@ export default function StudyMatrixPage() {
 
                      <div className="pt-4">
                         <div className="flex items-center justify-between text-[10px] font-black tracking-widest uppercase mb-2">
-                           <span className="text-muted-foreground/40 italic">Sync Progress</span>
+                           <span className="text-muted-foreground">Course progress</span>
                            <span className="text-brand-500">{enrollment.progressPercentage}%</span>
                         </div>
                         <Progress value={enrollment.progressPercentage} className="h-1.5 bg-muted/50" />
@@ -128,7 +144,7 @@ export default function StudyMatrixPage() {
                         <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest">Protocol Verified</span>
                      </div>
                      <span className="shrink-0 text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">
-                        {enrollment.status === 'ACTIVE' ? 'Operational' : 'Truncated'}
+                        {['ACTIVE', 'PAID_IN_FULL'].includes(enrollment.status) ? 'Active' : 'Inactive'}
                      </span>
                   </div>
                 </Link>
