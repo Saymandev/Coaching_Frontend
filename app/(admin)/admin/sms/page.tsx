@@ -10,8 +10,8 @@ import api from '@/lib/api-client';
 import { useToast } from '@/hooks/use-toast';
 
 // Styling UI Elements
-import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -79,6 +79,8 @@ export default function SmsOutboxPage() {
   const [recipientAudience, setRecipientAudience] = useState<'student' | 'guardian' | 'both'>('both');
   const [rawNumbers, setRawNumbers] = useState('');
   const [isSending, setIsSending] = useState(false);
+  const sendingRef = useRef(false);
+  const [partialCampaign, setPartialCampaign] = useState<{ campaignId: string; queuedCount: number; failedCount: number } | null>(null);
   const [isRegisteringWebhook, setIsRegisteringWebhook] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
 
@@ -417,8 +419,8 @@ export default function SmsOutboxPage() {
       const data = await SmsService.resend(id);
       if (data.success) {
         toast({
-          title: 'SMS Sent Successfully',
-          description: 'Gateway successfully dispatched retry.',
+          title: 'SMS retry queued',
+          description: 'The worker will submit the retry. Check Outbox for provider acceptance and delivery.',
         });
       } else {
         toast({
@@ -438,6 +440,7 @@ export default function SmsOutboxPage() {
 
   const handleBroadcast = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sendingRef.current || partialCampaign) return;
     if (!message.trim()) {
       toast({
         title: 'Validation Failed',
@@ -456,6 +459,8 @@ export default function SmsOutboxPage() {
       return;
     }
 
+    let requestKey = '';
+    sendingRef.current = true;
     setIsSending(true);
     try {
       const payload: any = { message, audience: recipientAudience };
@@ -470,36 +475,79 @@ export default function SmsOutboxPage() {
         if (rawNumbers) payload.rawNumbers = rawNumbers;
       }
 
-      const response = await SmsService.sendBulk(payload);
+      // Keep the same action key when a transport response is lost, even
+      // across a page refresh. Editing the payload creates a new action.
+      const fingerprint = JSON.stringify(payload);
+      let saved: { fingerprint: string; key: string } | null = null;
+      try { saved = JSON.parse(sessionStorage.getItem('sms-broadcast-action') || 'null'); } catch {}
+      const actionKey = saved?.fingerprint === fingerprint ? saved.key : crypto.randomUUID();
+      requestKey = actionKey;
+      sessionStorage.setItem('sms-broadcast-action', JSON.stringify({ fingerprint, key: actionKey }));
+      const response = await SmsService.sendBulk({ ...payload, actionKey });
 
       if (response.success) {
         toast({
           title: 'Broadcast Dispatched',
-          description: `Successfully enqueued message for ${response.recipientCount} contact(s).`,
+          description: `${response.queuedCount ?? response.recipientCount} contact(s) confirmed in queue. Delivery will be tracked separately.`,
         });
         setMessage('');
         setSelectedBatchId('');
         setIsTargetingAll(false);
         setRecipients([]);
         setRawNumbers('');
+        sessionStorage.removeItem('sms-broadcast-action');
         refetchLogs();
         refetchStats();
       } else {
         toast({
-          title: 'Broadcast Refused',
-          description: 'Server failed to process dispatch.',
+          title: 'Broadcast partially queued',
+          description: `${response.queuedCount} queued; ${response.failedCount} could not be confirmed. Retry only the remaining recipients below.`,
           variant: 'destructive',
         });
+        if (response.campaignId) setPartialCampaign({ campaignId: response.campaignId, queuedCount: response.queuedCount, failedCount: response.failedCount });
       }
-    } catch (error) {
+    } catch (error: any) {
+      if (requestKey) {
+        try {
+          const receipt = await SmsService.broadcastReceipt(requestKey);
+          if (!receipt.success) setPartialCampaign(receipt);
+          else {
+            sessionStorage.removeItem('sms-broadcast-action');
+            setMessage(''); setRecipients([]); setRawNumbers(''); setSelectedBatchId('');
+            toast({ title: 'Broadcast acknowledgement recovered', description: `${receipt.queuedCount} queued.` });
+            return;
+          }
+        } catch {}
+      }
       toast({
         title: 'Broadcast Error',
-        description: 'Server error encountered during broadcast.',
+        description: error.response?.data?.message || 'Response unavailable. Submit the unchanged request again to recover its acknowledgement; do not create a new broadcast.',
         variant: 'destructive',
       });
     } finally {
+      sendingRef.current = false;
       setIsSending(false);
     }
+  };
+
+  const retryPartialBroadcast = async () => {
+    if (!partialCampaign || sendingRef.current) return;
+    sendingRef.current = true;
+    setIsSending(true);
+    try {
+      const response = await SmsService.retryBroadcast(partialCampaign.campaignId);
+      if (response.success) {
+        setPartialCampaign(null);
+        setMessage(''); setRecipients([]); setRawNumbers(''); setSelectedBatchId(''); setIsTargetingAll(false);
+        sessionStorage.removeItem('sms-broadcast-action');
+        toast({ title: 'Broadcast queued', description: `${response.queuedCount} recipients confirmed in queue.` });
+      } else {
+        setPartialCampaign(response);
+        toast({ title: 'Some recipients remain', description: `${response.failedCount} recipients could not be confirmed.`, variant: 'destructive' });
+      }
+    } catch (error: any) {
+      toast({ title: 'Recovery unavailable', description: error.response?.data?.message || 'Try recovery again; the same job IDs will be reused.', variant: 'destructive' });
+    } finally { sendingRef.current = false; setIsSending(false); }
   };
 
   // SMS character length segments helper
@@ -1040,10 +1088,16 @@ export default function SmsOutboxPage() {
                       </p>
                     </div>
 
+                    {partialCampaign && (
+                      <div role="status" className="rounded-xl border border-amber-500 p-4 space-y-3">
+                        <p>{partialCampaign.queuedCount} confirmed queued; {partialCampaign.failedCount} remaining or awaiting acknowledgement. Recover using the same job IDs below. If processing is still active, wait five minutes.</p>
+                        <Button type="button" onClick={retryPartialBroadcast} disabled={isSending}>Retry remaining recipients</Button>
+                      </div>
+                    )}
                     {/* Action button */}
                     <Button
                       type="submit"
-                      disabled={isSending}
+                      disabled={isSending || !!partialCampaign}
                       className="w-full bg-brand-500 hover:bg-brand-400 text-black rounded-xl font-bold py-6 uppercase tracking-widest text-[10px] shadow-lg shadow-brand-500/10"
                     >
                       {isSending ? (
