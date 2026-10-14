@@ -6,6 +6,15 @@ export interface SmsLog {
   message: string;
   status: 'PENDING' | 'SENT' | 'FAILED' | 'DELIVERED' | 'UNKNOWN';
   error?: string;
+  provider?: string;
+  gatewayId?: string;
+  providerStatus?: string;
+  providerDlrCode?: string;
+  operatorErrorCode?: string;
+  deliveryDetail?: string;
+  operatorRetryPolicy?: number;
+  lastDlrCheckedAt?: string;
+  deliveredAt?: string;
   attempts: number;
   recipientName?: string;
   recipientRole?: string;

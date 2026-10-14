@@ -801,7 +801,7 @@ export default function SmsOutboxPage() {
                           <TableCell>
                             {log.status === 'SENT' && (
                               <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest">
-                                Sent to Gateway
+                                Submitted — delivery unconfirmed
                               </Badge>
                             )}
                             {log.status === 'DELIVERED' && (
@@ -831,6 +831,21 @@ export default function SmsOutboxPage() {
                                   <p className="text-[8px] font-semibold text-red-400/70 max-w-[150px] truncate">{log.error}</p>
                                 )}
                               </div>
+                            )}
+                            {log.provider === 'mimsms' && (
+                              <details className="mt-2 max-w-[340px] text-xs text-muted-foreground whitespace-normal break-words">
+                                <summary className="cursor-pointer text-foreground">Delivery report details</summary>
+                                <dl className="mt-2 space-y-1">
+                                  <div><dt className="inline font-semibold">Tracking ID: </dt><dd className="inline">{log.gatewayId || 'Not provided'}</dd></div>
+                                  <div><dt className="inline font-semibold">Provider status: </dt><dd className="inline">{log.providerStatus || 'Awaiting report'}</dd></div>
+                                  <div><dt className="inline font-semibold">Provider DLR code: </dt><dd className="inline">{log.providerDlrCode ?? 'Not provided'}</dd></div>
+                                  <div><dt className="inline font-semibold">Operator error code: </dt><dd className="inline">{log.operatorErrorCode ?? 'Not provided'}</dd></div>
+                                  <div><dt className="inline font-semibold">Details: </dt><dd className="inline">{log.deliveryDetail || 'No delivery report received yet.'}</dd></div>
+                                  <div><dt className="inline font-semibold">Documented retry policy: </dt><dd className="inline">{log.operatorRetryPolicy === undefined ? 'Not confirmed for this report' : `${log.operatorRetryPolicy} operator retries (not completed retries)`}</dd></div>
+                                  <div><dt className="inline font-semibold">Last report received: </dt><dd className="inline">{log.lastDlrCheckedAt ? new Date(log.lastDlrCheckedAt).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' }) : 'Not yet'}</dd></div>
+                                </dl>
+                                <p className="mt-2">Report checks do not resend the SMS. Submission is not proof of delivery.</p>
+                              </details>
                             )}
                           </TableCell>
 
