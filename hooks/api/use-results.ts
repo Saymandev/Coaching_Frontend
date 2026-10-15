@@ -117,6 +117,7 @@ export const useResults = (params?: {
     } : null,
     isLoading: resultsQuery.isLoading || certificatesQuery.isLoading,
     isError: resultsQuery.isError,
+    refetch: resultsQuery.refetch,
     certificates: certificatesQuery.data || [],
     pendingGrading: pendingGradingQuery.data || [],
     isPendingLoading: pendingGradingQuery.isLoading,
@@ -136,6 +137,7 @@ export const useCombinedResults = (examIds: string[], batchIds?: string[]) => {
 
   return {
     combinedResults: combinedResultsQuery.data || [],
+    isError: combinedResultsQuery.isError,
     isLoading: combinedResultsQuery.isLoading,
     refetch: combinedResultsQuery.refetch,
   };

@@ -533,7 +533,7 @@ export default function ResultsPage() {
       setIsPrintingNoticeBoard(false);
     }
   };
-  const { results: normalResults, pagination, isLoading: isNormalLoading, gradeResult, deleteResult, bulkDeleteResults, sendIndividualSms } = useResults({
+  const { results: normalResults, pagination, isLoading: isNormalLoading, isError: isNormalError, refetch: retryNormal, gradeResult, deleteResult, bulkDeleteResults, sendIndividualSms } = useResults({
     page,
     limit: 50,
     examId: !isCombinedMode ? (selectedExamId || undefined) : undefined,
@@ -543,7 +543,7 @@ export default function ResultsPage() {
     search: debouncedSearch
   });
 
-  const { combinedResults, isLoading: isCombinedLoading } = useCombinedResults(
+  const { combinedResults, isLoading: isCombinedLoading, isError: isCombinedError, refetch: retryCombined } = useCombinedResults(
     isCombinedMode ? selectedExamIds : [],
     isCombinedMode ? selectedBatchIds : []
   );
@@ -870,7 +870,13 @@ export default function ResultsPage() {
         </div>
       </div>
 
-      {results.length === 0 && !isResultsLoading ? (
+      {(isCombinedMode ? isCombinedError : isNormalError) ? (
+        <div role="alert" className="rounded-2xl border border-destructive/30 bg-card p-6 space-y-3">
+          <h3 className="font-semibold">Could not load results</h3>
+          <p className="text-sm text-muted-foreground">The results request failed. This does not mean there are no results.</p>
+          <Button variant="outline" onClick={() => isCombinedMode ? retryCombined() : retryNormal()}>Try again</Button>
+        </div>
+      ) : results.length === 0 && !isResultsLoading ? (
         <div className="h-96 flex flex-col items-center justify-center border border-dashed border-border/50 rounded-[3rem] bg-muted/30 gap-6 text-center px-8">
           <div className="h-20 w-20 rounded-full bg-brand-500/5 flex items-center justify-center border border-brand-500/10">
             <BarChart3 className="h-8 w-8 text-brand-500/40" />
