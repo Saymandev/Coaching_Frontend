@@ -153,21 +153,17 @@ export default function ResultsPage() {
           ? await ResultService.getCombinedResults(selectedExamIds)
           : combined;
       } else {
-        const allResultsReq = await ResultService.getAllResults({
+        allResults = await ResultService.getResultsForExport({
           examId: selectedExamId,
           batchId: selectedBatchId || undefined,
           courseId: selectedCourseId || undefined,
-          limit: 10000
         });
-        allResults = allResultsReq.data || [];
         // Fetch the complete exam result set separately when printing a batch.
         // This makes the Global Rank match the value sent in SMS.
         if (selectedBatchId) {
-          const globalResultsReq = await ResultService.getAllResults({
+          globalResults = await ResultService.getResultsForExport({
             examId: selectedExamId,
-            limit: 10000
           });
-          globalResults = globalResultsReq.data || [];
         } else {
           globalResults = allResults;
         }

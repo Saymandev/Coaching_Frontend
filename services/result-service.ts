@@ -1,8 +1,11 @@
 import { sendResultSms } from './result-sms-action';
 import api from '@/lib/api-client';
 import { Result } from '@/types/result';
+import { collectResultPages } from '@/lib/result-export';
 
 export const ResultService = {
+  getResultsForExport: async (filters: Record<string, unknown>) =>
+    collectResultPages<Result>(params => ResultService.getAllResults(params), filters),
   getExamResults: async (examId: string) => {
     const { data } = await api.get<Result[]>(`/result/exam/${examId}`);
     return data;
