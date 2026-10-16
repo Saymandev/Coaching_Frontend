@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { preserveUneditedExamQuestions } from '@/lib/exam-update-payload';
+import { PreviousQuestionPicker } from './previous-question-picker';
 import api from '@/lib/api-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Exam, ExamFormData, examSchema, Question } from '@/types/exam';
@@ -104,6 +105,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const [isSynthesizing, setIsSynthesizing] = useState(false);
   const [importReviewWarnings, setImportReviewWarnings] = useState<string[]>([]);
+  const [showPreviousQuestions, setShowPreviousQuestions] = useState(false);
 
   const handlePdfSynthesis = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -1008,6 +1010,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
 
               {/* Question Matrix BATCH */}
               <div className="space-y-6">
+                <Button type="button" variant="outline" onClick={() => setShowPreviousQuestions(value => !value)}>{showPreviousQuestions ? 'Hide previous questions' : 'Pick from previous exams'}</Button>
+                {showPreviousQuestions && <PreviousQuestionPicker excludeExamId={initialData?._id} onAdd={questions => { append(questions); toast({ title: `${questions.length} questions copied`, description: 'Review questions and marks before saving the exam.' }); }} />}
                 <div className="flex justify-between items-end border-b border-border/50 pb-4">
                   <div>
                     <h3 className="text-xl font-black uppercase italic tracking-tight">Questions</h3>
