@@ -18,9 +18,25 @@ export async function sendResultSms(path: string, body: unknown = {}) {
     try {
       const { data } = await api.post(path, body, { headers: { 'Idempotency-Key': key } });
       sessionStorage.removeItem(storageKey);
+      sessionStorage.removeItem(storageKey + ':review');
       return data;
     } catch (error: any) {
-      if (error.response?.status === 409 && String(error.response?.data?.message).includes('needs review')) sessionStorage.setItem(storageKey + ':review', 'true');
+      const reviewRequired = error.response?.status === 409
+        && String(error.response?.data?.message).includes('needs review');
+      if (reviewRequired) {
+        sessionStorage.setItem(storageKey + ':review', 'true');
+        const resend = window.confirm(
+          'The previous request has an unknown delivery outcome. Check the SMS logs first. If no SMS was queued and you intentionally want to send it now, choose OK to create a new send request.',
+        );
+        if (resend) {
+          key = crypto.randomUUID();
+          sessionStorage.setItem(storageKey, key);
+          sessionStorage.removeItem(storageKey + ':review');
+          const { data } = await api.post(path, body, { headers: { 'Idempotency-Key': key } });
+          sessionStorage.removeItem(storageKey);
+          return data;
+        }
+      }
       // Keep the SAME key on timeout/retry. A fresh key needs explicit confirmation.
       throw error;
     } finally { running.delete(hash); }
