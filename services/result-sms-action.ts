@@ -16,7 +16,8 @@ export async function sendResultSms(path: string, body: unknown = {}) {
   }
   const request = (async () => {
     try {
-      const { data } = await api.post(path, body, { headers: { 'Idempotency-Key': key } });
+      const requestBody = { ...(body as Record<string, unknown>), smsActionKey: key };
+      const { data } = await api.post(path, requestBody, { headers: { 'Idempotency-Key': key } });
       sessionStorage.removeItem(storageKey);
       sessionStorage.removeItem(storageKey + ':review');
       return data;
@@ -32,7 +33,8 @@ export async function sendResultSms(path: string, body: unknown = {}) {
           key = crypto.randomUUID();
           sessionStorage.setItem(storageKey, key);
           sessionStorage.removeItem(storageKey + ':review');
-          const { data } = await api.post(path, body, { headers: { 'Idempotency-Key': key } });
+          const requestBody = { ...(body as Record<string, unknown>), smsActionKey: key };
+          const { data } = await api.post(path, requestBody, { headers: { 'Idempotency-Key': key } });
           sessionStorage.removeItem(storageKey);
           return data;
         }
