@@ -14,6 +14,7 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { ExamService } from '@/services/exam-service';
 import { MathRenderer } from '@/components/ui/math-renderer';
+import { useAuthStore } from '@/store/use-auth-store';
 
 interface BulkOmrScannerProps {
   open: boolean;
@@ -39,10 +40,12 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
   const [reviewingIndex, setReviewingIndex] = useState<number | null>(null);
   const [students, setStudents] = useState<any[]>([]);
   const [selectedStudent, setSelectedStudent] = useState('');
+  const [overrideReason, setOverrideReason] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const isAdmin = useAuthStore(state => state.user?.role === 'admin');
 
   const { data: exam } = useQuery({
     queryKey: ['exam', examId],
@@ -59,6 +62,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
     setFailed([]);
     setReviewingIndex(null);
     setSelectedStudent('');
+    setOverrideReason('');
   };
 
   const handleClose = (val: boolean) => {
@@ -241,6 +245,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
           marks: r.awardedMarks,
           confidence: r.confidence,
         })),
+        ...(flagItem.flagType === 'omr_protected' ? { overrideReason: overrideReason.trim() } : {}),
       });
 
       if (data.processed?.length !== 1) {
@@ -263,6 +268,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
       setFlagged(prev => prev.filter((_, i) => i !== reviewingIndex));
       setReviewingIndex(null);
       setSelectedStudent('');
+      setOverrideReason('');
 
       toast({ title: '✅ Result Saved' });
     } catch (err: any) {
@@ -467,6 +473,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                         className="flex items-center justify-between p-3 rounded-xl bg-amber-500/5 border border-amber-500/10 cursor-pointer hover:bg-amber-500/10 transition-colors"
                         onClick={() => {
                           setReviewingIndex(i);
+                          setOverrideReason('');
                           if (item.flagType !== 'duplicate' && item.detectedStudent?._id) {
                             setSelectedStudent(item.detectedStudent._id);
                           } else {
@@ -534,7 +541,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
               <div className="space-y-5">
                 <Button
                   variant="ghost"
-                  onClick={() => { setReviewingIndex(null); setSelectedStudent(''); }}
+                  onClick={() => { setReviewingIndex(null); setSelectedStudent(''); setOverrideReason(''); }}
                   className="text-xs font-black uppercase tracking-widest text-muted-foreground -ml-2"
                 >
                   <ArrowLeft className="h-4 w-4 mr-2" /> Back to Results
@@ -554,6 +561,40 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                     </div>
                   </div>
                 </div>
+
+                {item.flagType === 'omr_protected' && (
+                  <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 space-y-3">
+                    <div>
+                      <h4 className="text-[10px] font-black uppercase tracking-widest text-red-500">
+                        Offline OMR Protection Active
+                      </h4>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        This student blocked offline OMR for {item.examDate}. Online exams remain available.
+                      </p>
+                    </div>
+                    {isAdmin ? (
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                          Admin override reason (required)
+                        </label>
+                        <Input
+                          value={overrideReason}
+                          onChange={(event) => setOverrideReason(event.target.value)}
+                          maxLength={500}
+                          placeholder="Example: Student attended with verified written consent"
+                          className="bg-background border-red-500/30"
+                        />
+                        <p className="text-[10px] text-muted-foreground">
+                          The exam, date, reason, time, and administrator will be stored in the audit history.
+                        </p>
+                      </div>
+                    ) : (
+                      <p className="text-xs font-bold text-red-500">
+                        Only an administrator can override this protection. Ask an admin to review this sheet.
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 {/* Student Selection */}
                 <div className="p-4 rounded-2xl bg-muted/50 border border-border space-y-3">
@@ -668,11 +709,15 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                 <div className="flex justify-end gap-3 pt-4 border-t border-border/50">
                   <Button
                     onClick={() => handleConfirmFlagged(item)}
-                    disabled={isSaving || (!selectedStudent && (!item.detectedStudent?._id || item.flagType === 'duplicate'))}
+                    disabled={
+                      isSaving
+                      || (!selectedStudent && (!item.detectedStudent?._id || item.flagType === 'duplicate'))
+                      || (item.flagType === 'omr_protected' && (!isAdmin || overrideReason.trim().length < 5))
+                    }
                     className="bg-brand-500 hover:bg-brand-600 text-black text-xs font-black uppercase tracking-widest"
                   >
                     {isSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                    Confirm & Save
+                    {item.flagType === 'omr_protected' ? 'Admin Override & Save' : 'Confirm & Save'}
                   </Button>
                 </div>
               </div>

@@ -58,6 +58,7 @@ import api from '@/lib/api-client';
 
 import { cn } from '@/lib/utils';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { OmrProtectionSettings } from '@/modules/student/components/omr-protection-settings';
 
 export default function StudentProfilePage() {
   const queryClient = useQueryClient();
@@ -760,6 +761,11 @@ export default function StudentProfilePage() {
                   </div>
 
                   {/* SSC/HSC cards */}
+
+                  <OmrProtectionSettings
+                    periods={profile?.omrProtectionPeriods}
+                    onSaved={() => queryClient.invalidateQueries({ queryKey: ['student-profile'] })}
+                  />
 
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
 
