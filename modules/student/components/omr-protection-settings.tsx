@@ -16,8 +16,10 @@ export function OmrProtectionSettings({ periods = [], onSaved }: {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const pending = useRef(false);
+  const overlaps = periods.some(period => !period.removedAt && period.startDateKey <= endDate && period.endDateKey >= startDate);
+  const covered = periods.some(period => !period.removedAt && period.startDateKey <= startDate && period.endDateKey >= endDate);
   async function save(periodId?: string) {
-    if (pending.current) return;
+    if (pending.current || (!periodId && overlaps)) return;
     pending.current = true; setBusy(true); setMessage('');
     try {
       if (periodId) await api.delete(`/student/profile/me/omr-protection/${periodId}`);
@@ -45,7 +47,8 @@ export function OmrProtectionSettings({ periods = [], onSaved }: {
         <label className="text-sm space-y-1 block">End date<Input aria-label="Protection end date" type="date" required min={startDate} value={endDate} disabled={busy} onChange={event => setEndDate(event.target.value)} /></label>
       </div>
       <p className="text-xs text-muted-foreground">Both dates are included. Once the start date arrives, only an administrator can allow an offline OMR result. Protection also applies when sheets are uploaded later.</p>
-      <Button type="submit" disabled={busy || !startDate || !endDate || endDate < startDate}>{busy ? 'Saving…' : 'Activate protection'}</Button>
+      {overlaps && <p role="status" className="text-sm text-muted-foreground">{covered ? 'Protection is already active for these dates.' : 'These dates overlap existing protection. Choose a separate range.'}</p>}
+      <Button type="submit" disabled={busy || overlaps || !startDate || !endDate || startDate < today || endDate < startDate}>{busy ? 'Saving…' : covered ? 'Already protected' : 'Activate protection'}</Button>
     </form>
     {message && <p role="status" className="text-sm">{message}</p>}
   </section>;
