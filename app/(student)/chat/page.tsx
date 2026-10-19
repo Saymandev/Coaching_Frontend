@@ -142,13 +142,13 @@ export default function StudentChatPage() {
             "
           >
             Communication{' '}
-            <span className="text-brand-500">
+            <span className="text-brand-700 dark:text-brand-500">
               Matrix
             </span>
           </h1>
 
           <div className="mt-1.5 flex items-center gap-2">
-            <Activity className="h-2.5 w-2.5 shrink-0 text-brand-500 sm:h-3 sm:w-3" />
+            <Activity className="h-2.5 w-2.5 shrink-0 text-brand-700 dark:text-brand-500 sm:h-3 sm:w-3" />
 
             <p
               className="
@@ -223,7 +223,7 @@ export default function StudentChatPage() {
                 md:w-14
               "
             >
-              <ShieldX className="h-4 w-4 text-red-500 sm:h-5 sm:w-5 md:h-6 md:w-6" />
+              <ShieldX className="h-4 w-4 text-red-700 dark:text-red-500 sm:h-5 sm:w-5 md:h-6 md:w-6" />
             </div>
 
             <div className="min-w-0 space-y-0.5">
@@ -235,7 +235,7 @@ export default function StudentChatPage() {
                   uppercase
                   italic
                   tracking-tight
-                  text-red-500
+                  text-red-700 dark:text-red-500
                   sm:text-xs
                   md:text-lg
                 "
@@ -251,7 +251,7 @@ export default function StudentChatPage() {
                   uppercase
                   leading-relaxed
                   tracking-[0.12em]
-                  text-muted-foreground/50
+                  text-muted-foreground dark:text-muted-foreground/50
                   sm:text-[8px]
                   md:text-[10px]
                   md:tracking-[0.2em]
@@ -274,7 +274,7 @@ export default function StudentChatPage() {
               font-black
               uppercase
               tracking-widest
-              text-red-500
+              text-red-700 dark:text-red-500
               md:self-auto
               md:px-4
               md:text-[8px]
@@ -298,7 +298,7 @@ export default function StudentChatPage() {
           overflow-hidden
           rounded-[1.25rem]
           border
-          border-border/50
+          border-border dark:border-border/50
           bg-background/20
           shadow-2xl
           backdrop-blur-3xl
@@ -319,7 +319,7 @@ export default function StudentChatPage() {
               w-full
               shrink-0
               border-r
-              border-border/50
+              border-border dark:border-border/50
               bg-background/30
               transition-all
               duration-300
@@ -385,7 +385,7 @@ export default function StudentChatPage() {
                   items-center
                   gap-2
                   border-b
-                  border-border/50
+                  border-border dark:border-border/50
                   bg-background/60
                   px-2
                   backdrop-blur-xl
@@ -531,7 +531,7 @@ export default function StudentChatPage() {
                       className="
                         h-9
                         w-9
-                        text-brand-500/20
+                        text-brand-700 dark:text-brand-500/20
                         transition-all
                         group-hover:text-brand-500
                         sm:h-11
@@ -579,7 +579,7 @@ export default function StudentChatPage() {
                     "
                   >
                     Grid{' '}
-                    <span className="text-brand-500">
+                    <span className="text-brand-700 dark:text-brand-500">
                       Synchronization
                     </span>{' '}
                     Needed
@@ -639,14 +639,14 @@ export default function StudentChatPage() {
                         justify-center
                         rounded-lg
                         border
-                        border-border/50
+                        border-border dark:border-border/50
                         bg-muted/50
                         sm:h-10
                         sm:w-10
                         sm:rounded-xl
                       "
                     >
-                      <Activity className="h-3.5 w-3.5 text-brand-500/40 sm:h-4 sm:w-4" />
+                      <Activity className="h-3.5 w-3.5 text-brand-700 dark:text-brand-500/40 sm:h-4 sm:w-4" />
                     </div>
 
                     <span
@@ -657,7 +657,7 @@ export default function StudentChatPage() {
                         uppercase
                         leading-tight
                         tracking-[0.12em]
-                        text-muted-foreground/40
+                        text-muted-foreground dark:text-muted-foreground/40
                         sm:text-[8px]
                         sm:tracking-widest
                         md:text-[10px]
@@ -680,14 +680,14 @@ export default function StudentChatPage() {
                         justify-center
                         rounded-lg
                         border
-                        border-border/50
+                        border-border dark:border-border/50
                         bg-muted/50
                         sm:h-10
                         sm:w-10
                         sm:rounded-xl
                       "
                     >
-                      <Zap className="h-3.5 w-3.5 text-brand-500/40 sm:h-4 sm:w-4" />
+                      <Zap className="h-3.5 w-3.5 text-brand-700 dark:text-brand-500/40 sm:h-4 sm:w-4" />
                     </div>
 
                     <span
@@ -698,7 +698,7 @@ export default function StudentChatPage() {
                         uppercase
                         leading-tight
                         tracking-[0.12em]
-                        text-muted-foreground/40
+                        text-muted-foreground dark:text-muted-foreground/40
                         sm:text-[8px]
                         sm:tracking-widest
                         md:text-[10px]
@@ -721,14 +721,14 @@ export default function StudentChatPage() {
                         justify-center
                         rounded-lg
                         border
-                        border-border/50
+                        border-border dark:border-border/50
                         bg-muted/50
                         sm:h-10
                         sm:w-10
                         sm:rounded-xl
                       "
                     >
-                      <ShieldAlert className="h-3.5 w-3.5 text-brand-500/40 sm:h-4 sm:w-4" />
+                      <ShieldAlert className="h-3.5 w-3.5 text-brand-700 dark:text-brand-500/40 sm:h-4 sm:w-4" />
                     </div>
 
                     <span
@@ -739,7 +739,7 @@ export default function StudentChatPage() {
                         uppercase
                         leading-tight
                         tracking-[0.12em]
-                        text-muted-foreground/40
+                        text-muted-foreground dark:text-muted-foreground/40
                         sm:text-[8px]
                         sm:tracking-widest
                         md:text-[10px]

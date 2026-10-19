@@ -1,19 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
   DialogTitle,
   DialogDescription,
   DialogTrigger
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { 
-  Search, 
-  UserPlus, 
+import {
+  Search,
+  UserPlus,
   ShieldAlert,
   Loader2,
   MessageSquare
@@ -76,8 +76,8 @@ export function AdminInitChatModal({ onSelectUser, buttonText = "Send Contact Re
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className="w-full bg-brand-500/10 hover:bg-brand-500/20 text-brand-500 font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-brand-500/20 italic text-[10px]">
-          {icon} 
+        <Button className="w-full bg-brand-500/10 hover:bg-brand-500/20 text-brand-700 dark:text-brand-500 font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-brand-500/20 italic text-[10px]">
+          {icon}
           {buttonText}
         </Button>
       </DialogTrigger>
@@ -88,10 +88,10 @@ export function AdminInitChatModal({ onSelectUser, buttonText = "Send Contact Re
 
         <DialogHeader className="relative z-10">
           <DialogTitle className="text-xl font-black uppercase italic tracking-tighter flex items-center gap-3">
-             <ShieldAlert className="h-5 w-5 text-brand-500" />
+             <ShieldAlert className="h-5 w-5 text-brand-700 dark:text-brand-500" />
              {mode === 'surveillance' ? 'Surveillance Mode' : 'Official Contact Request'}
           </DialogTitle>
-          <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">
+          <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/60">
              {mode === 'surveillance' ? 'Review authorised communication records.' : 'Send a consent-based chat request to any registered user.'}
           </DialogDescription>
         </DialogHeader>
@@ -99,7 +99,7 @@ export function AdminInitChatModal({ onSelectUser, buttonText = "Send Contact Re
         <div className="space-y-6 mt-4 relative z-10">
           <div className="relative group">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
-            <Input 
+            <Input
               placeholder="SEARCH USER IDENTITY (MIN 3 CHARS)..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -110,33 +110,33 @@ export function AdminInitChatModal({ onSelectUser, buttonText = "Send Contact Re
           <div className="space-y-2 max-h-[300px] overflow-y-auto no-scrollbar">
             {isLoading ? (
               <div className="flex items-center justify-center py-10">
-                 <Loader2 className="h-6 w-6 text-brand-500 animate-spin" />
+                 <Loader2 className="h-6 w-6 text-brand-700 dark:text-brand-500 animate-spin" />
               </div>
             ) : users?.length === 0 && searchTerm.length > 2 ? (
-              <div className="py-10 text-center border border-dashed border-border/50 rounded-2xl">
-                 <ShieldAlert className="h-6 w-6 text-muted-foreground/20 mx-auto mb-2" />
-                 <p className="text-[9px] font-black uppercase text-muted-foreground/40 tracking-widest">No matching identities detected</p>
+              <div className="py-10 text-center border border-dashed border-border dark:border-border/50 rounded-2xl">
+                 <ShieldAlert className="h-6 w-6 text-muted-foreground dark:text-muted-foreground/20 mx-auto mb-2" />
+                 <p className="text-[9px] font-black uppercase text-muted-foreground dark:text-muted-foreground/40 tracking-widest">No matching identities detected</p>
               </div>
             ) : (
               users?.map((u: any) => (
-                <div 
+                <div
                   key={u._id}
-                  className="p-4 rounded-2xl bg-muted/50 border border-border/50 flex items-center justify-between group hover:bg-muted/50 hover:border-border transition-all cursor-pointer"
+                  className="p-4 rounded-2xl bg-muted/50 border border-border dark:border-border/50 flex items-center justify-between group hover:bg-muted/50 hover:border-border transition-all cursor-pointer"
                   onClick={() => handleStartChat(u._id)}
                 >
                   <div className="flex items-center gap-4">
-                    <Avatar className="h-10 w-10 border-2 border-border/50 group-hover:border-brand-500/20 transition-all">
+                    <Avatar className="h-10 w-10 border-2 border-border dark:border-border/50 group-hover:border-brand-500/20 transition-all">
                       <AvatarImage src={u.avatarUrl} />
-                      <AvatarFallback className="bg-brand-500/10 text-brand-500 font-black uppercase text-xs">
+                      <AvatarFallback className="bg-brand-500/10 text-brand-700 dark:text-brand-500 font-black uppercase text-xs">
                         {u.fullName?.charAt(0)}
                       </AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col">
                       <span className="text-[11px] font-black uppercase tracking-tight">{u.fullName}</span>
-                      <span className="text-[9px] font-bold text-brand-500 uppercase tracking-widest">{u.role}</span>
+                      <span className="text-[9px] font-bold text-brand-700 dark:text-brand-500 uppercase tracking-widest">{u.role}</span>
                     </div>
                   </div>
-                  {isSending === u._id ? <Loader2 className="h-4 w-4 text-brand-500 animate-spin" /> : <UserPlus className="h-4 w-4 text-muted-foreground/50 group-hover:text-brand-500 transition-colors" />}
+                  {isSending === u._id ? <Loader2 className="h-4 w-4 text-brand-700 dark:text-brand-500 animate-spin" /> : <UserPlus className="h-4 w-4 text-muted-foreground dark:text-muted-foreground/50 group-hover:text-brand-500 transition-colors" />}
                 </div>
               ))
             )}

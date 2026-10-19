@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { 
-  Zap, 
-  Cpu, 
-  MessageSquare, 
+import {
+  Zap,
+  Cpu,
+  MessageSquare,
   ShieldAlert,
   Loader2,
   CheckCircle2
@@ -49,7 +49,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
     try {
       setIsSending(true);
       await api.post('/chat/talk-requests', { targetId: selectedTeacherId });
-      
+
       setIsSuccess(true);
       toast({
         title: "Request Sent",
@@ -92,11 +92,11 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
 
            <DialogHeader className="mb-8 items-center text-center">
               <div className="h-16 w-16 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-4">
-                 <Cpu className="h-8 w-8 text-brand-500" />
+                 <Cpu className="h-8 w-8 text-brand-700 dark:text-brand-500" />
               </div>
-                Talk <span className="text-brand-500 text-3xl italic"> Request</span>
+                Talk <span className="text-brand-700 dark:text-brand-500 text-3xl italic"> Request</span>
               <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] mt-2 leading-relaxed">
-                Spend <span className="text-brand-500">100 XP</span> to send a talk request to an expert. 
+                Spend <span className="text-brand-700 dark:text-brand-500">100 XP</span> to send a talk request to an expert.
               </DialogDescription>
            </DialogHeader>
 
@@ -104,19 +104,19 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
               {teachers
                 .filter(t => !activeTargetIds.includes(t.id))
                 .map((teacher) => (
-                <div 
+                <div
                   key={teacher.id}
                   onClick={() => !isSending && !isSuccess && setSelectedTeacherId(teacher.id)}
                   className={cn(
                     "flex items-center gap-4 p-4 rounded-2xl border transition-all cursor-pointer group",
-                    selectedTeacherId === teacher.id 
-                      ? "bg-brand-500/10 border-brand-500 shadow-xl shadow-brand-500/5" 
-                      : "bg-white/[0.03] border-border/50 hover:border-border"
+                    selectedTeacherId === teacher.id
+                      ? "bg-brand-500/10 border-brand-500 shadow-xl shadow-brand-500/5"
+                      : "bg-muted/40 dark:bg-white/[0.03] border-border dark:border-border/50 hover:border-border"
                   )}
                 >
                   <Avatar className="h-12 w-12 rounded-xl border border-border">
                      <AvatarImage src={teacher.image} />
-                     <AvatarFallback className="bg-brand-500/10 text-brand-500 font-bold uppercase">
+                     <AvatarFallback className="bg-brand-500/10 text-brand-700 dark:text-brand-500 font-bold uppercase">
                         {teacher.fullName.charAt(0)}
                      </AvatarFallback>
                   </Avatar>
@@ -136,15 +136,15 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
            </div>
 
            <div className="pt-8 flex flex-col gap-4">
-              <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-muted/50 border border-border/50">
+              <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-muted/50 border border-border dark:border-border/50">
                  <div className="flex items-center gap-3">
-                    <Zap className="h-4 w-4 text-brand-500" />
+                    <Zap className="h-4 w-4 text-brand-700 dark:text-brand-500" />
                     <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Cost</span>
                  </div>
-                 <span className="text-xs font-black text-brand-500">100 XP</span>
+                 <span className="text-xs font-black text-brand-700 dark:text-brand-500">100 XP</span>
               </div>
 
-              <Button 
+              <Button
                 onClick={handleSendSignal}
                 disabled={!selectedTeacherId || isSending || isSuccess}
                 className={cn(
@@ -160,7 +160,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
                   "Send Request"
                 )}
               </Button>
-              
+
               <div className="flex items-center gap-2 justify-center opacity-30">
                  <ShieldAlert className="h-3 w-3" />
                  <span className="text-[8px] font-black uppercase tracking-widest">Secure Connection</span>

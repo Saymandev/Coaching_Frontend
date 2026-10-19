@@ -3,12 +3,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { useDoubts } from '@/hooks/api/use-doubts';
 import { useLearnerNexus } from '@/hooks/api/use-learner-nexus';
-import { 
-  HelpCircle, 
-  Plus, 
-  MessageSquare, 
-  CheckCircle2, 
-  Clock, 
+import {
+  HelpCircle,
+  Plus,
+  MessageSquare,
+  CheckCircle2,
+  Clock,
   ChevronRight,
   ArrowUpCircle,
   Calendar,
@@ -55,7 +55,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 export default function DoubtsPage() {
   const { user } = useAuthStore();
   const { enrollments } = useLearnerNexus();
-  
+
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [selectedDoubt, setSelectedDoubt] = useState<any>(null);
   const [replyContent, setReplyContent] = useState('');
@@ -104,7 +104,7 @@ export default function DoubtsPage() {
   }, [searchTerm]);
 
   const totalPages = Math.ceil(total / 20);
-  
+
   const [newDoubt, setNewDoubt] = useState({
     title: '',
     description: '',
@@ -114,7 +114,7 @@ export default function DoubtsPage() {
 
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     let attachmentUrl = '';
     if (attachedFile) {
         try {
@@ -184,9 +184,9 @@ export default function DoubtsPage() {
          <div className="flex flex-col gap-2">
             <div className="flex items-center gap-3">
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
-                  <HelpCircle className="h-5 w-5 text-blue-500" />
+                  <HelpCircle className="h-5 w-5 text-blue-700 dark:text-blue-500" />
                </div>
-               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Query <span className="text-blue-500 text-3xl sm:text-4xl">Matrix</span></h1>
+               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Query <span className="text-blue-700 dark:text-blue-500 text-3xl sm:text-4xl">Matrix</span></h1>
             </div>
             <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60">Academic Support & Neural Hub</p>
          </div>
@@ -203,7 +203,7 @@ export default function DoubtsPage() {
               <div className="h-2 w-full bg-blue-600 animate-pulse" />
               <div className="p-5 sm:p-8 space-y-5 sm:space-y-6">
                 <DialogHeader>
-                  <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter text-foreground">New <span className="text-blue-500">Query Signal</span></DialogTitle>
+                  <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter text-foreground">New <span className="text-blue-700 dark:text-blue-500">Query Signal</span></DialogTitle>
                   <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">
                     Broadcast your academic blocker to the institutional collective for tactical resolution.
                   </DialogDescription>
@@ -216,14 +216,14 @@ export default function DoubtsPage() {
                       const enrollment = enrollments?.find((e: any) => e.batch?._id === val);
                       const course = (enrollment?.batch as any)?.course;
                       const courseId = course?._id || course; // Handle both populated and raw ID
-                      
-                      setNewDoubt({ 
-                        ...newDoubt, 
-                        batch: val, 
-                        course: courseId 
+
+                      setNewDoubt({
+                        ...newDoubt,
+                        batch: val,
+                        course: courseId
                       });
                     }}>
-                      <SelectTrigger className="h-12 bg-muted/50 border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]">
+                      <SelectTrigger className="h-12 bg-muted/50 border-border dark:border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]">
                         <SelectValue placeholder="SELECT BATCH" />
                       </SelectTrigger>
                       <SelectContent className="bg-background border-border">
@@ -238,9 +238,9 @@ export default function DoubtsPage() {
 
                   <div className="space-y-2">
                     <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Query Designation</label>
-                    <Input 
+                    <Input
                       placeholder="SHORT, TACTICAL TITLE"
-                      className="h-12 bg-muted/50 border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]"
+                      className="h-12 bg-muted/50 border-border dark:border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]"
                       value={newDoubt.title}
                       onChange={(e) => setNewDoubt({ ...newDoubt, title: e.target.value })}
                       required
@@ -249,46 +249,46 @@ export default function DoubtsPage() {
 
                   <div className="space-y-2">
                     <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Substantive Intelligence</label>
-                    <Textarea 
+                    <Textarea
                       placeholder="PROVIDE FULL BLOCKER CONTEXT..."
-                      className="min-h-[120px] bg-muted/50 border-border/50 rounded-2xl text-foreground font-bold uppercase tracking-widest text-[10px] p-4"
+                      className="min-h-[120px] bg-muted/50 border-border dark:border-border/50 rounded-2xl text-foreground font-bold uppercase tracking-widest text-[10px] p-4"
                       value={newDoubt.description}
                       onChange={(e) => setNewDoubt({ ...newDoubt, description: e.target.value })}
                       required
                     />
                    </div>
- 
+
                    <div className="space-y-2">
                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Auxiliary Intelligence (Attachment)</label>
                      {attachedFile ? (
                         <div className="flex items-center gap-3 p-3 rounded-xl bg-blue-500/5 border border-blue-500/10">
-                           <FileIcon className="h-5 w-5 text-blue-500" />
+                           <FileIcon className="h-5 w-5 text-blue-700 dark:text-blue-500" />
                            <span className="text-[10px] font-black text-foreground truncate uppercase flex-1">{attachedFile.name}</span>
-                           <Button variant="ghost" size="icon" onClick={() => setAttachedFile(null)} className="h-8 w-8 text-white/20 hover:text-red-500">
+                           <Button variant="ghost" size="icon" onClick={() => setAttachedFile(null)} className="h-8 w-8 text-muted-foreground dark:text-white/20 hover:text-red-500">
                               <X className="h-4 w-4" />
                            </Button>
                         </div>
                      ) : (
-                        <Button 
+                        <Button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          variant="outline" 
+                          variant="outline"
                           className="w-full h-12 border-dashed border-border bg-muted/50 hover:bg-muted rounded-xl text-[9px] font-black uppercase tracking-widest text-muted-foreground"
                         >
                            <Paperclip className="h-4 w-4 mr-2" /> Upload Visual Artifact
                         </Button>
                      )}
-                     <input 
-                        type="file" 
-                        ref={fileInputRef} 
-                        className="hidden" 
+                     <input
+                        type="file"
+                        ref={fileInputRef}
+                        className="hidden"
                         onChange={(e) => setAttachedFile(e.target.files?.[0] || null)}
                         accept="image/*,.pdf,.zip"
                      />
                    </div>
 
-                   <Button 
-                     type="submit" 
+                   <Button
+                     type="submit"
                      className="w-full h-14 bg-white hover:bg-white/90 text-black font-black uppercase tracking-[0.2em] rounded-2xl text-[11px] shadow-2xl shadow-white/10"
                      disabled={createDoubt.isPending || isUploading}
                    >
@@ -304,7 +304,7 @@ export default function DoubtsPage() {
       <div className="space-y-4">
         <div className="relative group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-blue-500 transition-colors" />
-          <input 
+          <input
             placeholder="SEARCH DOUBTS BY TITLE OR CONTENT..."
             value={searchTerm}
             onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
@@ -327,7 +327,7 @@ export default function DoubtsPage() {
             {/* My Doubts Toggle */}
             <Button variant="ghost" onClick={() => { setShowMyDoubts(!showMyDoubts); setCurrentPage(1); }}
               className={cn("h-8 px-3 sm:px-4 rounded-lg text-[8px] sm:text-[9px] font-black uppercase tracking-[0.08em] sm:tracking-widest border transition-all",
-                showMyDoubts ? "bg-blue-500/20 text-blue-400 border-blue-500/30" : "border-border text-muted-foreground"
+                showMyDoubts ? "bg-blue-500/20 text-blue-700 dark:text-blue-400 border-blue-500/30" : "border-border text-muted-foreground"
               )}>
               <User className="h-3 w-3 mr-1.5" /> My Doubts
             </Button>
@@ -344,24 +344,24 @@ export default function DoubtsPage() {
               </SelectContent>
             </Select>
 
-            <span className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">{total} Total</span>
+            <span className="text-[9px] font-black text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest">{total} Total</span>
           </div>
         </div>
       </div>
 
       <div className="grid gap-6">
         {doubts?.map((doubt: any) => (
-          <div 
+          <div
             key={doubt._id}
             onClick={() => setSelectedDoubt(doubt)}
-            className="group relative bg-background/20 backdrop-blur-3xl border border-border/50 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-blue-500/30 transition-all cursor-pointer overflow-hidden flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8"
+            className="group relative bg-background/20 backdrop-blur-3xl border border-border dark:border-border/50 rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 hover:border-blue-500/30 transition-all cursor-pointer overflow-hidden flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8"
           >
             {/* Status Vector */}
             <div className={cn(
               "h-16 w-16 rounded-2xl flex flex-col items-center justify-center border transition-all",
-              doubt.status === 'resolved' 
-                ? "bg-brand-500/10 border-brand-500/20 text-brand-500" 
-                : "bg-blue-500/10 border-blue-500/20 text-blue-500 shadow-xl shadow-blue-500/5 group-hover:scale-110"
+              doubt.status === 'resolved'
+                ? "bg-brand-500/10 border-brand-500/20 text-brand-700 dark:text-brand-500"
+                : "bg-blue-500/10 border-blue-500/20 text-blue-700 dark:text-blue-500 shadow-xl shadow-blue-500/5 group-hover:scale-110"
             )}>
                {doubt.status === 'resolved' ? <CheckCircle2 className="h-6 w-6" /> : <Clock className="h-6 w-6 animate-pulse" />}
                <span className="text-[7px] font-black uppercase tracking-widest mt-1">{doubt.status}</span>
@@ -372,46 +372,46 @@ export default function DoubtsPage() {
                   <h3 className="text-lg font-black uppercase italic tracking-tighter text-foreground truncate">
                     {doubt.title}
                   </h3>
-                  <Badge variant="outline" className="bg-muted/50 border-border/50 text-[8px] font-black uppercase tracking-[0.2em] px-2 py-0.5 shrink-0">
+                  <Badge variant="outline" className="bg-muted/50 border-border dark:border-border/50 text-[8px] font-black uppercase tracking-[0.2em] px-2 py-0.5 shrink-0">
                     {doubt.course?.title || 'General Query'}
                   </Badge>
                   {doubt.bountyXP > 0 && (
-                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 text-[8px] font-black uppercase px-2 py-0.5 shrink-0 animate-pulse">
+                    <Badge className="bg-amber-500/20 text-amber-700 dark:text-amber-400 border-amber-500/30 text-[8px] font-black uppercase px-2 py-0.5 shrink-0 animate-pulse">
                       <Flame className="h-3 w-3 mr-1" />+{doubt.bountyXP} XP
                     </Badge>
                   )}
                   {doubt.isEscalated && (
-                    <Badge className="bg-red-500/10 text-red-400 border-red-500/20 text-[8px] font-black uppercase px-2 py-0.5 shrink-0">
+                    <Badge className="bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20 text-[8px] font-black uppercase px-2 py-0.5 shrink-0">
                       <Zap className="h-3 w-3 mr-1" />Escalated
                     </Badge>
                   )}
                </div>
-               
+
                <p className="text-[10px] font-bold text-muted-foreground leading-relaxed uppercase tracking-widest opacity-40 line-clamp-1 italic">
                   {doubt.description}
                </p>
 
                 {doubt.attachmentUrl && (
-                  <div className="mt-2 relative h-12 w-20 rounded-lg overflow-hidden border border-border/50 opacity-40 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-2 relative h-12 w-20 rounded-lg overflow-hidden border border-border dark:border-border/50 opacity-40 group-hover:opacity-100 transition-opacity">
                      <img src={doubt.attachmentUrl} className="w-full h-full object-cover" />
                   </div>
                 )}
 
                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-6 mt-2">
                   <div className="flex items-center gap-2">
-                     <MessageSquare className="h-3 w-3 text-muted-foreground/40" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{doubt.replies?.length || 0} Responses</span>
+                     <MessageSquare className="h-3 w-3 text-muted-foreground dark:text-muted-foreground/40" />
+                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">{doubt.replies?.length || 0} Responses</span>
                   </div>
-                  <button 
+                  <button
                     onClick={(e) => { e.stopPropagation(); upvoteDoubt.mutate(doubt._id); }}
                     className="flex items-center gap-2 group/upvote"
                   >
-                     <ArrowUpCircle className="h-3 w-3 text-muted-foreground/40 group-hover/upvote:text-brand-500 transition-colors" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 group-hover/upvote:text-brand-500">{doubt.upvotes || 0} Consensus</span>
+                     <ArrowUpCircle className="h-3 w-3 text-muted-foreground dark:text-muted-foreground/40 group-hover/upvote:text-brand-500 transition-colors" />
+                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40 group-hover/upvote:text-brand-500">{doubt.upvotes || 0} Consensus</span>
                   </button>
                   <div className="flex items-center gap-2">
-                     <Calendar className="h-3 w-3 text-muted-foreground/40" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{new Date(doubt.createdAt).toLocaleDateString()}</span>
+                     <Calendar className="h-3 w-3 text-muted-foreground dark:text-muted-foreground/40" />
+                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">{new Date(doubt.createdAt).toLocaleDateString()}</span>
                   </div>
                </div>
             </div>
@@ -428,12 +428,12 @@ export default function DoubtsPage() {
             <div className="p-5 sm:p-8 space-y-5 sm:space-y-6 overflow-y-auto flex-1 custom-scrollbar">
                <DialogHeader className="space-y-4 text-left">
                   <div className="flex items-center justify-between">
-                     <Badge className={cn("text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-lg", 
-                       currentDoubt?.status === 'resolved' ? "bg-brand-500/20 text-brand-500" : "bg-blue-500/20 text-blue-500"
+                     <Badge className={cn("text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-lg",
+                       currentDoubt?.status === 'resolved' ? "bg-brand-500/20 text-brand-700 dark:text-brand-500" : "bg-blue-500/20 text-blue-700 dark:text-blue-500"
                      )}>
                         {currentDoubt?.status} SIGNAL
                      </Badge>
-                     <span className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">Signal Hash: {currentDoubt?._id.slice(-8)}</span>
+                     <span className="text-[9px] font-black text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest">Signal Hash: {currentDoubt?._id.slice(-8)}</span>
                   </div>
                   <DialogTitle className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground leading-none underline decoration-blue-500/30 underline-offset-8 decoration-4">
                      {currentDoubt?.title}
@@ -441,16 +441,16 @@ export default function DoubtsPage() {
                   <DialogDescription className="sr-only">
                     Tactical discussion and resolution matrix for query thread: {currentDoubt?.title}
                   </DialogDescription>
-                  <div className="p-5 bg-muted/50 rounded-2xl border border-border/50 mt-4">
+                  <div className="p-5 bg-muted/50 rounded-2xl border border-border dark:border-border/50 mt-4">
                      <p className="text-[11px] font-bold text-muted-foreground uppercase leading-relaxed tracking-wider opacity-80 whitespace-pre-wrap">
                         {currentDoubt?.description}
                      </p>
                      {currentDoubt?.attachmentUrl && (
                         <div className="mt-4">
-                           <img 
-                              src={currentDoubt.attachmentUrl} 
+                           <img
+                              src={currentDoubt.attachmentUrl}
                               onClick={() => window.open(currentDoubt.attachmentUrl, '_blank')}
-                              className="h-32 w-auto rounded-xl border border-border cursor-pointer hover:scale-105 transition-transform" 
+                              className="h-32 w-auto rounded-xl border border-border cursor-pointer hover:scale-105 transition-transform"
                            />
                         </div>
                      )}
@@ -459,41 +459,41 @@ export default function DoubtsPage() {
 
                <div className="space-y-6">
                   <div className="flex items-center gap-3">
-                     <Zap className="h-4 w-4 text-blue-500" />
-                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 italic">Response Matrix</h4>
+                     <Zap className="h-4 w-4 text-blue-700 dark:text-blue-500" />
+                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50 italic">Response Matrix</h4>
                      <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                   </div>
 
                   <div className="space-y-4">
                     {currentDoubt?.replies?.map((reply: any) => (
-                      <div 
+                      <div
                         key={reply._id}
                         className={cn(
                           "p-5 rounded-2xl border transition-all",
-                          reply.isAcceptedSolution 
-                            ? "bg-brand-500/5 border-brand-500/20 ring-1 ring-brand-500/20" 
-                            : "bg-muted/50 border-border/50"
+                          reply.isAcceptedSolution
+                            ? "bg-brand-500/5 border-brand-500/20 ring-1 ring-brand-500/20"
+                            : "bg-muted/50 border-border dark:border-border/50"
                         )}
                       >
                         <div className="flex items-center justify-between mb-3">
                            <div className="flex items-center gap-3">
-                              <div className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-[10px] font-black text-blue-500">
+                              <div className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-[10px] font-black text-blue-700 dark:text-blue-500">
                                  {reply.user?.fullName?.[0]}
                               </div>
                               <div className="flex flex-col">
                                  <span className="text-[10px] font-black text-foreground uppercase tracking-wider">{reply.user?.fullName}</span>
-                                 <span className="text-[8px] font-bold text-muted-foreground/40 uppercase tracking-widest">{reply.user?.role}</span>
+                                 <span className="text-[8px] font-bold text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest">{reply.user?.role}</span>
                               </div>
                            </div>
                            {reply.isAcceptedSolution && (
                              <Badge className="bg-brand-500 text-black text-[7px] font-black uppercase tracking-widest border-none">Accepted Solution</Badge>
                            )}
                            {currentDoubt?.status !== 'resolved' && (user?.id === currentDoubt?.student?._id || user?.id === currentDoubt?.student) && (
-                             <Button 
+                             <Button
                               onClick={() => resolveDoubt.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
-                              size="sm" 
-                              variant="outline" 
-                              className="h-7 text-[7px] font-black uppercase tracking-widest border-brand-500/30 text-brand-500 hover:bg-brand-500 hover:text-black"
+                              size="sm"
+                              variant="outline"
+                              className="h-7 text-[7px] font-black uppercase tracking-widest border-brand-500/30 text-brand-700 dark:text-brand-500 hover:bg-brand-500 hover:text-black"
                              >
                                Mark as Solution
                              </Button>
@@ -504,17 +504,17 @@ export default function DoubtsPage() {
                         </p>
                         {reply.attachmentUrl && (
                            <div className="mt-3">
-                              <img 
-                                 src={reply.attachmentUrl} 
+                              <img
+                                 src={reply.attachmentUrl}
                                  onClick={() => window.open(reply.attachmentUrl, '_blank')}
-                                 className="h-20 w-auto rounded-lg border border-border/50 cursor-pointer hover:opacity-80 transition-opacity" 
+                                 className="h-20 w-auto rounded-lg border border-border dark:border-border/50 cursor-pointer hover:opacity-80 transition-opacity"
                               />
                            </div>
                         )}
                         <div className="mt-3">
-                           <button 
+                           <button
                               onClick={() => upvoteReply.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
-                              className="flex items-center gap-1.5 text-[8px] font-black uppercase text-muted-foreground/40 hover:text-brand-500 transition-colors"
+                              className="flex items-center gap-1.5 text-[8px] font-black uppercase text-muted-foreground dark:text-muted-foreground/40 hover:text-brand-500 transition-colors"
                            >
                               <ArrowUpCircle className="h-3 w-3" />
                               {reply.upvotes || 0} Upvotes
@@ -534,18 +534,18 @@ export default function DoubtsPage() {
             </div>
 
             {currentDoubt?.status !== 'resolved' ? (
-              <footer className="p-4 sm:p-6 bg-background border-t border-border/50 space-y-4">
+              <footer className="p-4 sm:p-6 bg-background border-t border-border dark:border-border/50 space-y-4">
                 {replyFile && (
                    <div className="flex items-center gap-3 p-2 rounded-xl bg-blue-500/5 border border-blue-500/10">
-                      <FileIcon className="h-4 w-4 text-blue-500" />
+                      <FileIcon className="h-4 w-4 text-blue-700 dark:text-blue-500" />
                       <span className="text-[8px] font-black text-muted-foreground truncate uppercase flex-1">{replyFile.name}</span>
-                      <button onClick={() => setReplyFile(null)} className="text-white/20 hover:text-red-500">
+                      <button onClick={() => setReplyFile(null)} className="text-muted-foreground dark:text-white/20 hover:text-red-500">
                          <X className="h-3 w-3" />
                       </button>
                    </div>
                 )}
                 <form onSubmit={handleReplySubmit} className="relative group">
-                  <input 
+                  <input
                     type="file"
                     ref={replyFileInputRef}
                     onChange={(e) => setReplyFile(e.target.files?.[0] || null)}
@@ -553,25 +553,25 @@ export default function DoubtsPage() {
                     accept="image/*,.pdf"
                   />
                   <div className="absolute left-2 top-1/2 -translate-y-1/2 z-10">
-                     <Button 
+                     <Button
                        type="button"
                        onClick={() => replyFileInputRef.current?.click()}
-                       variant="ghost" 
-                       size="icon" 
-                       className="h-10 w-10 text-white/20 hover:text-blue-500"
+                       variant="ghost"
+                       size="icon"
+                       className="h-10 w-10 text-muted-foreground dark:text-white/20 hover:text-blue-500"
                      >
                         <Paperclip className="h-4 w-4" />
                      </Button>
                   </div>
-                  <Input 
+                  <Input
                      placeholder="DECODE QUERY & PROVIDE INTELLIGENCE..."
-                     className="h-14 bg-muted/50 border-border/50 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-foreground placeholder:text-muted-foreground/20"
+                     className="h-14 bg-muted/50 border-border dark:border-border/50 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-foreground placeholder:text-muted-foreground/20"
                      value={replyContent}
                      onChange={(e) => setReplyContent(e.target.value)}
                   />
-                  <Button 
+                  <Button
                     type="submit"
-                    size="icon" 
+                    size="icon"
                     className="absolute right-2 top-2 h-10 w-10 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xl shadow-blue-600/20"
                     disabled={replyDoubt.isPending || isReplying || !replyContent.trim()}
                   >
@@ -582,11 +582,11 @@ export default function DoubtsPage() {
             ) : (
               <footer className="p-5 sm:p-8 bg-brand-500/5 border-t border-brand-500/10 flex items-center justify-center gap-3 sm:gap-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <div className="h-10 w-10 rounded-full bg-brand-500/10 flex items-center justify-center">
-                   <ShieldCheck className="h-5 w-5 text-brand-500" />
+                   <ShieldCheck className="h-5 w-5 text-brand-700 dark:text-brand-500" />
                 </div>
                 <div className="flex flex-col">
-                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-500">Resolution Lockdown Active</span>
-                   <span className="text-[8px] font-bold text-muted-foreground/60 uppercase tracking-widest">This architectural query has been successfully synchronized and archived.</span>
+                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-700 dark:text-brand-500">Resolution Lockdown Active</span>
+                   <span className="text-[8px] font-bold text-muted-foreground dark:text-muted-foreground/60 uppercase tracking-widest">This architectural query has been successfully synchronized and archived.</span>
                 </div>
               </footer>
             )}
@@ -594,13 +594,13 @@ export default function DoubtsPage() {
         </Dialog>
 
         {(!doubts || doubts.length === 0) && (
-          <div className="py-32 flex flex-col items-center justify-center text-center space-y-6 border-2 border-dashed border-border/50 rounded-[3rem]">
+          <div className="py-32 flex flex-col items-center justify-center text-center space-y-6 border-2 border-dashed border-border dark:border-border/50 rounded-[3rem]">
              <div className="h-20 w-20 rounded-[2rem] bg-muted/50 flex items-center justify-center">
-                <Activity className="h-10 w-10 text-white/10" />
+                <Activity className="h-10 w-10 text-muted-foreground dark:text-white/10" />
              </div>
              <div className="space-y-2">
-                <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">Matrix <span className="text-white/5">Synced</span></h3>
-                <p className="text-[10px] font-black text-muted-foreground/20 uppercase tracking-widest italic">No active query signals detected in your BATCH.</p>
+                <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">Matrix <span className="text-muted-foreground dark:text-white/5">Synced</span></h3>
+                <p className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground/20 uppercase tracking-widest italic">No active query signals detected in your BATCH.</p>
              </div>
           </div>
         )}

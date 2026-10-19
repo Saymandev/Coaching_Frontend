@@ -144,7 +144,7 @@ export default function SelfPracticePage() {
   }
 
   if (loading) return <div className="flex min-h-60 items-center justify-center gap-2"><Loader2 className="animate-spin" /> Loading practice…</div>;
-  if (!attempt) return <div className="space-y-4"><p role="alert" className="text-red-500">{error}</p><button className={buttonClass} onClick={() => setReload((n) => n + 1)}>Retry</button><Link className={`${buttonClass} ml-3`} href="/courses/practice">Back to practice</Link></div>;
+  if (!attempt) return <div className="space-y-4"><p role="alert" className="text-red-700 dark:text-red-500">{error}</p><button className={buttonClass} onClick={() => setReload((n) => n + 1)}>Retry</button><Link className={`${buttonClass} ml-3`} href="/courses/practice">Back to practice</Link></div>;
 
   const complete = Boolean(attempt.submittedAt);
   const question = attempt.questions[activeQuestion];
@@ -153,9 +153,9 @@ export default function SelfPracticePage() {
   return <div className="mx-auto max-w-5xl space-y-5 pb-8">
     <header className="flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0"><Link href="/courses/practice" onClick={() => { if (!complete) persist(); }} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted-foreground"><ChevronLeft size={16} /> Practice exams</Link><h1 className="text-2xl font-bold">{complete ? 'Your practice result' : 'Your practice exam'}</h1><p className="mt-1 break-words text-xs text-muted-foreground">{attempt.sourceTitles.join(' + ')}</p></div>
-      {!complete && <div role="timer" aria-label="Time remaining" className={`flex items-center gap-2 rounded-xl border px-4 py-3 font-mono text-lg ${remaining < 60 ? 'border-red-500 text-red-500' : 'border-border'}`}><Clock size={18} />{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, '0')}</div>}
+      {!complete && <div role="timer" aria-label="Time remaining" className={`flex items-center gap-2 rounded-xl border px-4 py-3 font-mono text-lg ${remaining < 60 ? 'border-red-500 text-red-700 dark:text-red-500' : 'border-border'}`}><Clock size={18} />{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, '0')}</div>}
     </header>
-    {error && <p role="alert" className="rounded-xl border border-red-500/30 p-3 text-sm text-red-500">{error}{!complete && <button className="ml-2 underline" disabled={submitting} onClick={() => void submit()}>Retry submit</button>}</p>}
+    {error && <p role="alert" className="rounded-xl border border-red-500/30 p-3 text-sm text-red-700 dark:text-red-500">{error}{!complete && <button className="ml-2 underline" disabled={submitting} onClick={() => void submit()}>Retry submit</button>}</p>}
     {complete && summary && <section className="space-y-4 rounded-2xl border border-brand-500/30 bg-brand-500/5 p-5"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">Score: {summary.score} / {summary.total}</h2><span className="text-sm capitalize">{attempt.mode} practice</span></div><div className="grid grid-cols-3 gap-3 text-center">{[['Correct', summary.correct], ['Wrong', summary.wrong], ['Skipped', summary.skipped]].map(([label, value]) => <div key={label} className="rounded-xl bg-background p-3"><p className="text-2xl font-bold">{value}</p><p className="text-xs text-muted-foreground">{label}</p></div>)}</div><p className="text-sm text-muted-foreground">This is your personal practice score. Your official result and rank are unchanged.</p><Link className={buttonClass} href="/courses/practice">Create another practice</Link></section>}
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p aria-live="polite" className="min-w-0 flex-1 text-xs text-muted-foreground">{Object.keys(answers).length} / {attempt.questions.length} answered{!complete && ` · ${saveStatus || 'Select an option to answer'}`}</p>

@@ -57,7 +57,7 @@ export function CreateStudyGroupModal({ conversations, open, onOpenChange, onCre
       <DialogContent className="max-w-md rounded-2xl border-border bg-background p-5 sm:p-6">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl font-black uppercase italic tracking-tight">
-            <Users className="h-5 w-5 text-brand-500" /> Create study group
+            <Users className="h-5 w-5 text-brand-700 dark:text-brand-500" /> Create study group
           </DialogTitle>
           <DialogDescription>Choose students with whom you already have an accepted direct chat.</DialogDescription>
         </DialogHeader>
@@ -66,7 +66,7 @@ export function CreateStudyGroupModal({ conversations, open, onOpenChange, onCre
           <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="GROUP NAME" maxLength={80} />
           <div className="max-h-64 space-y-2 overflow-y-auto pr-1">
             {peers.map((peer) => (
-              <label key={peer.targetId} className="flex cursor-pointer items-center gap-3 rounded-xl border border-border/50 p-3 hover:bg-muted/50">
+              <label key={peer.targetId} className="flex cursor-pointer items-center gap-3 rounded-xl border border-border dark:border-border/50 p-3 hover:bg-muted/50">
                 <Checkbox checked={selectedIds.includes(peer.targetId)} onCheckedChange={() => toggle(peer.targetId)} />
                 <span className="min-w-0 truncate text-sm font-bold">{peer.name}</span>
               </label>

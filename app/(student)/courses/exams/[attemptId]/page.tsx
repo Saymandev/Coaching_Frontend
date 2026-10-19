@@ -791,9 +791,9 @@ export default function ExamCockpitPage() {
   if (isLoading) {
     return (
       <div className="h-screen bg-background flex flex-col items-center justify-center space-y-4">
-        <Binary className="h-12 w-12 text-red-500 animate-pulse" />
+        <Binary className="h-12 w-12 text-red-700 dark:text-red-500 animate-pulse" />
 
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/50">
           Loading your exam...
         </p>
       </div>
@@ -807,13 +807,13 @@ export default function ExamCockpitPage() {
   if (!attempt || !attempt.exam) {
     return (
       <div className="h-screen bg-background flex flex-col items-center justify-center space-y-4 text-center p-8">
-        <ShieldAlert className="h-12 w-12 text-red-500" />
+        <ShieldAlert className="h-12 w-12 text-red-700 dark:text-red-500" />
 
         <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">
           Exam Not Found
         </h2>
 
-        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 max-w-xs">
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50 max-w-xs">
           The requested exam could not be loaded.
           Please verify your access.
         </p>
@@ -879,7 +879,7 @@ export default function ExamCockpitPage() {
       <div className="h-screen bg-background flex flex-col items-center justify-center text-center p-8">
         <div className="space-y-8 max-w-md">
           <div className="mx-auto w-20 h-20 rounded-full bg-red-500/10 border-2 border-red-500/30 flex items-center justify-center animate-pulse">
-            <ShieldAlert className="h-10 w-10 text-red-500" />
+            <ShieldAlert className="h-10 w-10 text-red-700 dark:text-red-500" />
           </div>
 
           <div className="space-y-3">
@@ -887,7 +887,7 @@ export default function ExamCockpitPage() {
               Exam Rules
             </h2>
 
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 leading-relaxed">
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50 leading-relaxed">
               This exam requires fullscreen mode for
               integrity monitoring. Copy, paste, and
               keyboard shortcuts will be disabled.
@@ -896,18 +896,18 @@ export default function ExamCockpitPage() {
             </p>
           </div>
 
-          <div className="space-y-3 text-left bg-white/[0.03] border border-border rounded-2xl p-6">
-            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-red-400">
+          <div className="space-y-3 text-left bg-muted/40 dark:bg-white/[0.03] border border-border rounded-2xl p-6">
+            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-red-700 dark:text-red-400">
               <span className="w-2 h-2 rounded-full bg-red-500" />
               Fullscreen Mode Required
             </div>
 
-            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-amber-400">
+            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-400">
               <span className="w-2 h-2 rounded-full bg-amber-500" />
               3-Strike Policy Active
             </div>
 
-            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-brand-400">
+            <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-400">
               <span className="w-2 h-2 rounded-full bg-brand-500" />
               Saved answers will resume after a refresh
             </div>
@@ -936,7 +936,7 @@ export default function ExamCockpitPage() {
               : 'Start Exam'}
           </button>
 
-          <p className="text-[8px] font-bold text-white/20 uppercase tracking-widest">
+          <p className="text-[8px] font-bold text-muted-foreground dark:text-white/20 uppercase tracking-widest">
             Time: {attempt.exam.durationMinutes}{' '}
             Minutes • Questions:{' '}
             {attempt.exam.questions.length}
@@ -982,10 +982,10 @@ export default function ExamCockpitPage() {
               className="max-w-md w-full p-10 rounded-[3rem] border-2 border-red-500/50 bg-card shadow-[0_0_60px_rgba(220,38,38,0.3)] text-center space-y-6"
             >
               <div className="h-16 w-16 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto">
-                <ShieldAlert className="h-8 w-8 text-red-500 animate-pulse" />
+                <ShieldAlert className="h-8 w-8 text-red-700 dark:text-red-500 animate-pulse" />
               </div>
 
-              <h2 className="text-3xl font-black uppercase italic tracking-tighter text-red-500">
+              <h2 className="text-3xl font-black uppercase italic tracking-tighter text-red-700 dark:text-red-500">
                 Security Alert
               </h2>
 
@@ -993,14 +993,14 @@ export default function ExamCockpitPage() {
                 Unauthorized tab switch or screen exit
                 detected. This incident has been reported.
                 Your exam will be{' '}
-                <span className="text-red-500 font-black">
+                <span className="text-red-700 dark:text-red-500 font-black">
                   automatically submitted
                 </span>{' '}
                 after {MAX_VIOLATIONS} violations.
               </p>
 
               <div className="flex items-center justify-center gap-3 p-4 rounded-2xl bg-red-500/5 border border-red-500/10">
-                <span className="text-[10px] font-black uppercase tracking-widest text-red-500/60">
+                <span className="text-[10px] font-black uppercase tracking-widest text-red-700 dark:text-red-500/60">
                   Violations:
                 </span>
 
@@ -1020,7 +1020,7 @@ export default function ExamCockpitPage() {
                   ))}
                 </div>
 
-                <span className="text-xs font-black text-red-500">
+                <span className="text-xs font-black text-red-700 dark:text-red-500">
                   {violationCount}/
                   {MAX_VIOLATIONS}
                 </span>
@@ -1079,7 +1079,7 @@ export default function ExamCockpitPage() {
 
               <div className="grid grid-cols-3 gap-2">
                 <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-center">
-                  <p className="text-lg font-black text-emerald-500">
+                  <p className="text-lg font-black text-emerald-700 dark:text-emerald-500">
                     {answeredCount}
                   </p>
 
@@ -1089,7 +1089,7 @@ export default function ExamCockpitPage() {
                 </div>
 
                 <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-center">
-                  <p className="text-lg font-black text-amber-500">
+                  <p className="text-lg font-black text-amber-700 dark:text-amber-500">
                     {unansweredCount}
                   </p>
 
@@ -1099,7 +1099,7 @@ export default function ExamCockpitPage() {
                 </div>
 
                 <div className="rounded-xl border border-orange-500/20 bg-orange-500/10 p-3 text-center">
-                  <p className="text-lg font-black text-orange-500">
+                  <p className="text-lg font-black text-orange-700 dark:text-orange-500">
                     {flaggedQuestions.length}
                   </p>
 
@@ -1155,8 +1155,8 @@ export default function ExamCockpitPage() {
           className={cn(
             'shrink-0 px-4 py-2 text-center text-xs font-semibold',
             syncStatus === 'expired'
-              ? 'bg-red-500/15 text-red-400'
-              : 'bg-amber-500/15 text-amber-400',
+              ? 'bg-red-500/15 text-red-700 dark:text-red-400'
+              : 'bg-amber-500/15 text-amber-700 dark:text-amber-400',
           )}
         >
           {syncStatus === 'expired'
@@ -1169,12 +1169,12 @@ export default function ExamCockpitPage() {
       {/* STICKY TOP BAR */}
       {/* ====================================================== */}
 
-      <header className="sticky top-0 z-[100] shrink-0 h-16 md:h-20 border-b border-border/50 bg-background/95 backdrop-blur-xl px-3 md:px-8 flex items-center justify-between">
+      <header className="sticky top-0 z-[100] shrink-0 h-16 md:h-20 border-b border-border dark:border-border/50 bg-background/95 backdrop-blur-xl px-3 md:px-8 flex items-center justify-between">
         {/* Left */}
         <div className="flex items-center gap-2 md:gap-6 min-w-0">
           <div className="flex items-center gap-2 md:gap-3">
             <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
-              <Terminal className="h-4 w-4 md:h-5 md:w-5 text-red-500" />
+              <Terminal className="h-4 w-4 md:h-5 md:w-5 text-red-700 dark:text-red-500" />
             </div>
 
             <div className="min-w-0">
@@ -1185,7 +1185,7 @@ export default function ExamCockpitPage() {
               <div className="flex items-center gap-2 mt-0.5 md:mt-1">
                 <Badge
                   variant="outline"
-                  className="text-[6px] md:text-[7px] font-black tracking-widest border-red-500/20 text-red-500 uppercase h-3.5 md:h-4 px-1"
+                  className="text-[6px] md:text-[7px] font-black tracking-widest border-red-500/20 text-red-700 dark:text-red-500 uppercase h-3.5 md:h-4 px-1"
                 >
                   Active
                 </Badge>
@@ -1193,7 +1193,7 @@ export default function ExamCockpitPage() {
                 {attempt.isPracticeAttempt && (
                   <Badge
                     variant="outline"
-                    className="text-[6px] md:text-[7px] font-black tracking-widest border-blue-500/20 text-blue-500 bg-blue-500/10 uppercase h-3.5 md:h-4 px-1"
+                    className="text-[6px] md:text-[7px] font-black tracking-widest border-blue-500/20 text-blue-700 dark:text-blue-500 bg-blue-500/10 uppercase h-3.5 md:h-4 px-1"
                   >
                     PRACTICE MODE
                   </Badge>
@@ -1203,10 +1203,10 @@ export default function ExamCockpitPage() {
                   className={cn(
                     'flex items-center gap-1 text-[6px] md:text-[7px] font-black uppercase tracking-widest',
                     syncStatus === 'saved'
-                      ? 'text-emerald-500'
+                      ? 'text-emerald-700 dark:text-emerald-500'
                       : syncStatus === 'saving'
-                        ? 'text-brand-500 animate-pulse'
-                        : 'text-amber-500',
+                        ? 'text-brand-700 dark:text-brand-500 animate-pulse'
+                        : 'text-amber-700 dark:text-amber-500',
                   )}
                 >
                   {syncStatus === 'saved' ? (
@@ -1245,7 +1245,7 @@ export default function ExamCockpitPage() {
                 timeLeft !== null &&
                   timeLeft < 300 &&
                   timeLeft > 0
-                  ? 'bg-red-500/10 border-red-500/40 text-red-500 animate-pulse'
+                  ? 'bg-red-500/10 border-red-500/40 text-red-700 dark:text-red-500 animate-pulse'
                   : 'bg-muted/50 border-border text-foreground',
               )}
             >
@@ -1284,7 +1284,7 @@ export default function ExamCockpitPage() {
         'pdf_omr' ? (
           <>
             {/* Mobile Tabs */}
-            <div className="md:hidden flex border-b border-border/50 bg-background shrink-0">
+            <div className="md:hidden flex border-b border-border dark:border-border/50 bg-background shrink-0">
               <button
                 onClick={() =>
                   setMobileOmrTab('omr')
@@ -1292,8 +1292,8 @@ export default function ExamCockpitPage() {
                 className={cn(
                   'flex-1 py-3 text-[9px] font-black uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-2',
                   mobileOmrTab === 'omr'
-                    ? 'text-red-500 border-b-2 border-red-500 bg-red-500/5'
-                    : 'text-muted-foreground/50 border-b-2 border-transparent',
+                    ? 'text-red-700 dark:text-red-500 border-b-2 border-red-500 bg-red-500/5'
+                    : 'text-muted-foreground dark:text-muted-foreground/50 border-b-2 border-transparent',
                 )}
               >
                 <Binary className="h-3 w-3" />
@@ -1307,8 +1307,8 @@ export default function ExamCockpitPage() {
                 className={cn(
                   'flex-1 py-3 text-[9px] font-black uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-2',
                   mobileOmrTab === 'pdf'
-                    ? 'text-red-500 border-b-2 border-red-500 bg-red-500/5'
-                    : 'text-muted-foreground/50 border-b-2 border-transparent',
+                    ? 'text-red-700 dark:text-red-500 border-b-2 border-red-500 bg-red-500/5'
+                    : 'text-muted-foreground dark:text-muted-foreground/50 border-b-2 border-transparent',
                 )}
               >
                 <Target className="h-3 w-3" />
@@ -1319,7 +1319,7 @@ export default function ExamCockpitPage() {
             {/* PDF Viewer */}
             <div
               className={cn(
-                'flex-1 min-h-0 overflow-y-auto relative border-r border-border/50 bg-muted/50 flex flex-col custom-scrollbar',
+                'flex-1 min-h-0 overflow-y-auto relative border-r border-border dark:border-border/50 bg-muted/50 flex flex-col custom-scrollbar',
                 mobileOmrTab !== 'pdf'
                   ? 'hidden md:flex'
                   : 'flex',
@@ -1332,7 +1332,7 @@ export default function ExamCockpitPage() {
                   title="Exam Paper"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center text-white/20 space-y-4 flex-1">
+                <div className="w-full h-full flex flex-col items-center justify-center text-muted-foreground dark:text-white/20 space-y-4 flex-1">
                   <Binary className="h-12 w-12 opacity-50" />
 
                   <span className="font-black uppercase tracking-widest text-xs">
@@ -1354,14 +1354,14 @@ export default function ExamCockpitPage() {
               <div className="space-y-4 md:space-y-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 md:gap-3">
-                    <Binary className="h-3.5 w-3.5 md:h-4 md:w-4 text-red-500" />
+                    <Binary className="h-3.5 w-3.5 md:h-4 md:w-4 text-red-700 dark:text-red-500" />
 
                     <h3 className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-muted-foreground">
                       OMR Sheet
                     </h3>
                   </div>
 
-                  <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-muted-foreground/50">
+                  <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/50">
                     {Math.round(progress)}%
                   </span>
                 </div>
@@ -1384,11 +1384,11 @@ export default function ExamCockpitPage() {
                           'p-1.5 md:p-4 rounded-xl md:rounded-2xl border transition-all',
                           answers[q._id]
                             ? 'border-red-500/30 bg-red-500/5 shadow-[0_0_20px_rgba(220,38,38,0.05)]'
-                            : 'border-border/50 bg-muted/50',
+                            : 'border-border dark:border-border/50 bg-muted/50',
                         )}
                       >
                         <div className="flex items-center justify-between gap-1.5 md:gap-4">
-                          <span className="w-4 md:w-6 text-left text-[9px] md:text-[11px] font-black text-muted-foreground/50 tracking-wider">
+                          <span className="w-4 md:w-6 text-left text-[9px] md:text-[11px] font-black text-muted-foreground dark:text-muted-foreground/50 tracking-wider">
                             {String(
                               idx + 1,
                             ).padStart(
@@ -1479,7 +1479,7 @@ export default function ExamCockpitPage() {
                               flaggedQuestions.includes(
                                 q._id,
                               )
-                                ? 'text-orange-500 bg-orange-500/10'
+                                ? 'text-orange-700 dark:text-orange-500 bg-orange-500/10'
                                 : 'text-muted-foreground hover:text-foreground',
                             )}
                           >
@@ -1502,7 +1502,7 @@ export default function ExamCockpitPage() {
 
               {/* Mobile PDF Button */}
               {attempt.exam.pdfUrl && (
-                <div className="md:hidden sticky bottom-0 pt-3 pb-1 bg-gradient-to-t from-[#050505] via-[#050505] to-transparent">
+                <div className="md:hidden sticky bottom-0 pt-3 pb-1 bg-gradient-to-t from-background via-background to-transparent">
                   <button
                     onClick={() =>
                       setMobileOmrTab('pdf')
@@ -1529,14 +1529,14 @@ export default function ExamCockpitPage() {
                 {/* Progress */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">
+                    <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/50">
                       Question{' '}
                       {currentQuestionIndex + 1}{' '}
                       of{' '}
                       {attempt.exam.questions.length}
                     </span>
 
-                    <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">
+                    <span className="text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/50">
                       {Math.round(progress)}%
                       Completed
                     </span>
@@ -1577,13 +1577,13 @@ export default function ExamCockpitPage() {
                   >
                     <div className="space-y-4">
                       <div className="flex items-center gap-4">
-                        <div className="h-7 w-7 md:h-8 md:w-8 rounded-lg bg-muted/50 border border-border flex items-center justify-center text-[9px] md:text-[10px] font-black text-muted-foreground/50">
+                        <div className="h-7 w-7 md:h-8 md:w-8 rounded-lg bg-muted/50 border border-border flex items-center justify-center text-[9px] md:text-[10px] font-black text-muted-foreground dark:text-muted-foreground/50">
                           Q
                           {currentQuestionIndex +
                             1}
                         </div>
 
-                        <Badge className="bg-red-500/10 text-red-500 text-[7px] md:text-[8px] font-black uppercase tracking-widest border-none">
+                        <Badge className="bg-red-500/10 text-red-700 dark:text-red-500 text-[7px] md:text-[8px] font-black uppercase tracking-widest border-none">
                           {
                             currentQuestion?.marks
                           }{' '}
@@ -1639,7 +1639,7 @@ export default function ExamCockpitPage() {
                                     ._id
                                 ] === option
                                   ? 'bg-red-600/10 border-red-600/50 shadow-2xl shadow-red-600/10'
-                                  : 'bg-muted/50 border-border/50 hover:bg-white/[0.08] hover:border-border',
+                                  : 'bg-muted/50 border-border dark:border-border/50 hover:bg-white/[0.08] hover:border-border',
                               )}
                             >
                               <div className="flex items-center gap-3 md:gap-6 relative z-10">
@@ -1734,13 +1734,13 @@ export default function ExamCockpitPage() {
                               )
                             }
                             placeholder="Type your answer..."
-                            className="w-full min-h-[300px] bg-muted/50 border border-border/50 rounded-[2.5rem] p-8 text-foreground font-bold text-sm tracking-wide focus:outline-none focus:border-red-500/40 focus:bg-white/[0.04] transition-all custom-scrollbar placeholder:text-white/10"
+                            className="w-full min-h-[300px] bg-muted/50 border border-border dark:border-border/50 rounded-[2.5rem] p-8 text-foreground font-bold text-sm tracking-wide focus:outline-none focus:border-red-500/40 focus:bg-white/[0.04] transition-all custom-scrollbar placeholder:text-muted-foreground dark:placeholder:text-white/10"
                           />
 
                           <div className="flex items-center gap-3 px-4">
-                            <Terminal className="h-3 w-3 text-red-500/40" />
+                            <Terminal className="h-3 w-3 text-red-700 dark:text-red-500/40" />
 
-                            <span className="text-[8px] font-black uppercase tracking-widest text-white/20">
+                            <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-white/20">
                               Status: Character count{' '}
                               {answers[
                                 currentQuestion
@@ -1755,7 +1755,7 @@ export default function ExamCockpitPage() {
                 </AnimatePresence>
 
                 {/* Navigation */}
-                <div className="flex items-center justify-between pt-8 md:pt-12 border-t border-border/50">
+                <div className="flex items-center justify-between pt-8 md:pt-12 border-t border-border dark:border-border/50">
                   <Button
                     variant="ghost"
                     onClick={() =>
@@ -1770,7 +1770,7 @@ export default function ExamCockpitPage() {
                     disabled={
                       currentQuestionIndex === 0
                     }
-                    className="h-12 md:h-14 px-4 md:px-8 rounded-xl md:rounded-2xl text-muted-foreground/50 hover:text-foreground font-black uppercase tracking-widest text-[8px] md:text-[10px]"
+                    className="h-12 md:h-14 px-4 md:px-8 rounded-xl md:rounded-2xl text-muted-foreground dark:text-muted-foreground/50 hover:text-foreground font-black uppercase tracking-widest text-[8px] md:text-[10px]"
                   >
                     <ChevronLeft className="mr-1 md:mr-2 h-3 w-3 md:h-4 md:w-4" />
                     <span className="hidden xs:inline">
@@ -1792,8 +1792,8 @@ export default function ExamCockpitPage() {
                           flaggedQuestions.includes(
                             currentQuestion._id,
                           )
-                          ? 'bg-orange-500/20 border-orange-500/50 text-orange-500 shadow-xl shadow-orange-500/10'
-                          : 'bg-muted/50 text-muted-foreground/50 hover:text-foreground',
+                          ? 'bg-orange-500/20 border-orange-500/50 text-orange-700 dark:text-orange-500 shadow-xl shadow-orange-500/10'
+                          : 'bg-muted/50 text-muted-foreground dark:text-muted-foreground/50 hover:text-foreground',
                       )}
                     >
                       <Flag
@@ -1835,9 +1835,9 @@ export default function ExamCockpitPage() {
                 </div>
 
                 {/* Mobile Question Navigator */}
-                <div className="lg:hidden pt-8 border-t border-border/50 space-y-6 pb-8">
+                <div className="lg:hidden pt-8 border-t border-border dark:border-border/50 space-y-6 pb-8">
                   <div className="flex items-center gap-3">
-                    <Zap className="h-4 w-4 text-red-500" />
+                    <Zap className="h-4 w-4 text-red-700 dark:text-red-500" />
 
                     <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">
                       Question Navigator
@@ -1862,7 +1862,7 @@ export default function ExamCockpitPage() {
                             currentQuestionIndex ===
                               idx
                               ? 'border-red-500 shadow-[0_0_15px_rgba(220,38,38,0.2)]'
-                              : 'border-border/50',
+                              : 'border-border dark:border-border/50',
                             answers[q._id]
                               ? 'bg-red-500/10'
                               : 'bg-muted/50',
@@ -1877,10 +1877,10 @@ export default function ExamCockpitPage() {
                               'text-[9px] font-black uppercase tracking-widest',
                               currentQuestionIndex ===
                                 idx
-                                ? 'text-red-500'
+                                ? 'text-red-700 dark:text-red-500'
                                 : answers[q._id]
                                   ? 'text-muted-foreground'
-                                  : 'text-muted-foreground/30',
+                                  : 'text-muted-foreground dark:text-muted-foreground/30',
                             )}
                           >
                             {String(
@@ -1915,10 +1915,10 @@ export default function ExamCockpitPage() {
             {/* DESKTOP RIGHT NAVIGATOR */}
             {/* ================================================= */}
 
-            <aside className="hidden lg:flex w-96 border-l border-border/50 bg-background p-8 flex-col gap-8 min-h-0 overflow-y-auto custom-scrollbar">
+            <aside className="hidden lg:flex w-96 border-l border-border dark:border-border/50 bg-background p-8 flex-col gap-8 min-h-0 overflow-y-auto custom-scrollbar">
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
-                  <Zap className="h-4 w-4 text-red-500" />
+                  <Zap className="h-4 w-4 text-red-700 dark:text-red-500" />
 
                   <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">
                     Question Navigator
@@ -1943,7 +1943,7 @@ export default function ExamCockpitPage() {
                           currentQuestionIndex ===
                             idx
                             ? 'border-red-500 shadow-[0_0_15px_rgba(220,38,38,0.2)]'
-                            : 'border-border/50',
+                            : 'border-border dark:border-border/50',
                           answers[q._id]
                             ? 'bg-red-500/10'
                             : 'bg-muted/50',
@@ -1958,10 +1958,10 @@ export default function ExamCockpitPage() {
                             'text-[9px] font-black uppercase tracking-widest',
                             currentQuestionIndex ===
                               idx
-                              ? 'text-red-500'
+                              ? 'text-red-700 dark:text-red-500'
                               : answers[q._id]
                                 ? 'text-muted-foreground'
-                                : 'text-muted-foreground/30',
+                                : 'text-muted-foreground dark:text-muted-foreground/30',
                           )}
                         >
                           {String(
@@ -1991,9 +1991,9 @@ export default function ExamCockpitPage() {
               </div>
 
               <div className="mt-auto space-y-4">
-                <div className="p-6 rounded-2xl bg-muted/50 border border-border/50 space-y-4">
+                <div className="p-6 rounded-2xl bg-muted/50 border border-border dark:border-border/50 space-y-4">
                   <div className="flex items-center gap-2">
-                    <ShieldAlert className="h-4 w-4 text-red-500" />
+                    <ShieldAlert className="h-4 w-4 text-red-700 dark:text-red-500" />
 
                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
                       Exam Rules & Warnings
@@ -2005,7 +2005,7 @@ export default function ExamCockpitPage() {
                       Violations
                     </span>
 
-                    <span className="text-[10px] font-black text-red-500">
+                    <span className="text-[10px] font-black text-red-700 dark:text-red-500">
                       {violationCount}/3
                     </span>
                   </div>
@@ -2024,8 +2024,8 @@ export default function ExamCockpitPage() {
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-muted/50 border border-border/50 flex items-center gap-4">
-                  <Activity className="h-5 w-5 text-blue-500" />
+                <div className="p-6 rounded-2xl bg-muted/50 border border-border dark:border-border/50 flex items-center gap-4">
+                  <Activity className="h-5 w-5 text-blue-700 dark:text-blue-500" />
 
                   <div>
                     <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground block">

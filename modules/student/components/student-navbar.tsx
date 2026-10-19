@@ -78,7 +78,7 @@ export const StudentNavbar = () => {
           z-50
           w-full
           border-b
-          border-border/50
+          border-border dark:border-border/50
           bg-background/75
           backdrop-blur-xl
           transition-all
@@ -172,7 +172,7 @@ export const StudentNavbar = () => {
                 h-3.5
                 w-3.5
                 -translate-y-1/2
-                text-muted-foreground/60
+                text-muted-foreground dark:text-muted-foreground/60
                 md:h-4
                 md:w-4
               "
@@ -184,7 +184,7 @@ export const StudentNavbar = () => {
                 h-10
                 w-full
                 rounded-xl
-                border-border/50
+                border-border dark:border-border/50
                 bg-muted/30
                 pl-9
                 text-[9px]
@@ -240,17 +240,17 @@ export const StudentNavbar = () => {
                 "
               >
                 <div className="flex flex-col items-end">
-                  <span className="text-[7px] font-black uppercase tracking-widest text-brand-500/50">
+                  <span className="text-[7px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/50">
                     Cognitive Level
                   </span>
 
-                  <span className="text-xs font-black tracking-tighter text-brand-400">
+                  <span className="text-xs font-black tracking-tighter text-brand-700 dark:text-brand-400">
                     Lv. {syndicate?.level || 1}
                   </span>
                 </div>
 
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500/20">
-                  <Cpu className="h-4 w-4 text-brand-400" />
+                  <Cpu className="h-4 w-4 text-brand-700 dark:text-brand-400" />
                 </div>
               </div>
             )}
@@ -320,7 +320,7 @@ export const StudentNavbar = () => {
                         text-[10px]
                         font-bold
                         uppercase
-                        text-brand-500
+                        text-brand-700 dark:text-brand-500
                         sm:rounded-xl
                         sm:text-xs
                       "
@@ -356,7 +356,7 @@ export const StudentNavbar = () => {
                         font-bold
                         uppercase
                         tracking-widest
-                        text-muted-foreground/40
+                        text-muted-foreground dark:text-muted-foreground/40
                       "
                     >
                       Student Portal
@@ -435,7 +435,7 @@ export const StudentNavbar = () => {
                     sm:py-3
                   "
                 >
-                  <User className="h-4 w-4 shrink-0 text-brand-500" />
+                  <User className="h-4 w-4 shrink-0 text-brand-700 dark:text-brand-500" />
 
                   <span className="text-[9px] font-black uppercase tracking-widest sm:text-[10px]">
                     My Profile
@@ -459,7 +459,7 @@ export const StudentNavbar = () => {
                   sm:py-3
                 "
               >
-                <Settings className="h-4 w-4 shrink-0 text-blue-500" />
+                <Settings className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-500" />
 
                 <span className="text-[9px] font-black uppercase tracking-widest sm:text-[10px]">
                   Preferences

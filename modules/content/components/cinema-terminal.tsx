@@ -1,20 +1,20 @@
 'use client';
 
-import { 
-  X, 
-  Maximize, 
-  Play, 
-  Volume2, 
+import {
+  X,
+  Maximize,
+  Play,
+  Volume2,
   Settings,
   ShieldCheck,
   Zap
 } from 'lucide-react';
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
   DialogTitle,
-  DialogDescription 
+  DialogDescription
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 
@@ -28,7 +28,7 @@ interface VideoPlayerProps {
 export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPlayerProps) => {
   // Simple check for YouTube embed
   const isYoutube = videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be');
-  const embedUrl = isYoutube 
+  const embedUrl = isYoutube
     ? videoUrl.replace('watch?v=', 'embed/').split('&')[0]
     : videoUrl;
 
@@ -43,16 +43,16 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
                  <Play className="h-5 w-5 text-brand-500 fill-brand-500" />
               </div>
               <div>
-                <h3 className="text-sm font-black uppercase tracking-widest text-white/90">{title}</h3>
+                <h3 className="text-sm font-black uppercase tracking-widest text-foreground">{title}</h3>
                 <div className="flex items-center gap-2 mt-0.5">
                    <div className="h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse" />
                    <span className="text-[8px] font-black uppercase tracking-[0.2em] text-brand-500/60">Cinema Terminal Active</span>
                 </div>
               </div>
             </div>
-            <Button 
-               variant="ghost" 
-               size="icon" 
+            <Button
+               variant="ghost"
+               size="icon"
                onClick={() => onOpenChange(false)}
                className="h-10 w-10 rounded-xl hover:bg-muted/50 text-muted-foreground/50"
             >
@@ -63,14 +63,14 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
           {/* Imaging Core */}
           <div className="aspect-video bg-background relative group">
              {isYoutube ? (
-               <iframe 
+               <iframe
                  src={embedUrl}
                  className="w-full h-full"
                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                  allowFullScreen
                />
              ) : (
-               <video 
+               <video
                  src={videoUrl}
                  controls
                  className="w-full h-full"

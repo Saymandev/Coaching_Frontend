@@ -6,10 +6,10 @@ import { useSession } from '@/hooks/api/use-session';
 import { ChatMessage, Conversation } from '@/types/chat';
 import { useSocket } from '@/providers/socket-provider';
 import { cn } from '@/lib/utils';
-import { 
-  Send, 
-  Smile, 
-  Paperclip, 
+import {
+  Send,
+  Smile,
+  Paperclip,
   ShieldCheck,
   Zap,
   MoreVertical,
@@ -76,17 +76,17 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       sendTyping(false);
     };
   }, [conversation.id, sendTyping]);
-  
+
   // Call State
   const [callData, setCallData] = useState<{ token: string; url: string; callType: 'audio' | 'video' } | null>(null);
   const [isCalling, setIsCalling] = useState(false);
-  
+
   // Phase 2 State
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<ChatMessage[]>([]);
   const [replyingTo, setReplyingTo] = useState<ChatMessage | null>(null);
-  
+
   // Mention Logic
   const [mentionSearch, setMentionSearch] = useState<string | null>(null);
   const [mentionIndex, setMentionIndex] = useState<number>(-1);
@@ -94,8 +94,8 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const mentionDropdownRef = useRef<HTMLDivElement>(null);
 
   const filteredParticipants = mentionSearch !== null
-    ? participants.filter((p: any) => 
-        p.fullName.toLowerCase().includes(mentionSearch.toLowerCase()) && 
+    ? participants.filter((p: any) =>
+        p.fullName.toLowerCase().includes(mentionSearch.toLowerCase()) &&
         p._id !== user?.id
       )
     : [];
@@ -105,13 +105,13 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const [remainingTime, setRemainingTime] = useState<string>('');
 
   const isAdminOrTeacher = user?.role === 'admin' || user?.role === 'teacher';
-  
+
   // Dynamic Restriction Check
   // Dynamic Restriction Check: Global or Peer-level
-  const isGlobalRestricted = !!(user?.isChatRestricted && 
-                      user.chatRestrictedUntil && 
+  const isGlobalRestricted = !!(user?.isChatRestricted &&
+                      user.chatRestrictedUntil &&
                       new Date(user.chatRestrictedUntil) > new Date());
-  
+
   const isPeerRestricted = !!(conversation as any).isRestrictedByTarget;
   const isRestricted = isGlobalRestricted || isPeerRestricted;
 
@@ -148,9 +148,9 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   }, [isRestricted, user?.chatRestrictedUntil]);
 
   const restrictionInfo = isRestricted ? {
-    until: user!.chatRestrictedUntil 
-      ? new Date(user!.chatRestrictedUntil).getTime() > Date.now() + 90 * 365 * 24 * 60 * 60 * 1000 
-        ? 'Permanent' 
+    until: user!.chatRestrictedUntil
+      ? new Date(user!.chatRestrictedUntil).getTime() > Date.now() + 90 * 365 * 24 * 60 * 60 * 1000
+        ? 'Permanent'
         : new Date(user!.chatRestrictedUntil).toLocaleString()
       : 'Active',
     remaining: remainingTime,
@@ -195,7 +195,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       setIsCalling(true);
       sessionStorage.setItem('active_call_room', conversation.id);
       const { data } = await api.get(`/chat/call/token?room=${conversation.id}`);
-      
+
       // Notify the receiver
       if (socket) {
          socket.emit('call-initiate', { roomId: conversation.id, callType: type });
@@ -227,7 +227,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         const mime = mediaRecorder.mimeType || 'audio/webm';
         const audioBlob = new Blob(audioChunksRef.current, { type: mime });
         const file = new File([audioBlob], `voice_${Date.now()}`, { type: mime });
-        
+
         try {
           setIsUploading(true);
           const formData = new FormData();
@@ -277,7 +277,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
   const handleSend = async () => {
     if (sendingRef.current) return;
     if (!inputText.trim()) return;
-    
+
     // Extract mention IDs from participants by matching @FullName
     const mentionIds: string[] = [];
     participants.forEach((p: any) => {
@@ -305,10 +305,10 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
   const selectMention = (participant: any) => {
     if (mentionIndex === -1) return;
-    
+
     const before = inputText.substring(0, mentionIndex);
     const after = inputText.substring(mentionIndex + (mentionSearch?.length || 0) + 1);
-    
+
     // We use a specific format for mentions: @[FullName](userId)
     const mentionText = ` @${participant.fullName} `;
     setInputText(before + mentionText + after);
@@ -334,10 +334,10 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         typingStopTimerRef.current = null;
       }, 1500);
     }
-    
+
     const cursorPosition = e.target.selectionStart;
     const lastAt = value.lastIndexOf('@', cursorPosition - 1);
-    
+
     if (lastAt !== -1) {
       const textAfterAt = value.substring(lastAt + 1, cursorPosition);
       // Check if there's a space between @ and cursor
@@ -372,10 +372,10 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
       const fileUrl = data.url;
       const type = data.kind;
-      
+
       if (!await sendMessage(file.name, type, fileUrl)) throw new Error('Attachment message was not confirmed');
       setIsUploading(false);
-      
+
       if (fileInputRef.current) fileInputRef.current.value = '';
     } catch (error) {
       console.error('File upload failed:', error);
@@ -442,17 +442,17 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
     // Simple regex to match @Name or @Full Name
     const mentionRegex = /(@[\w\s]+?)(?=\s|$)/g;
     const parts = content.split(mentionRegex);
-    
+
     return (
       <p className="text-xs font-bold leading-relaxed whitespace-pre-wrap">
         {parts.map((part, i) => {
           if (part && part.startsWith('@')) {
             return (
-              <span 
-                key={i} 
+              <span
+                key={i}
                 className={cn(
                   "px-1.5 py-0.5 rounded-md font-black italic",
-                  isMe ? "bg-background/20 text-black" : "bg-brand-500/10 text-brand-500"
+                  isMe ? "bg-background/20 text-black" : "bg-brand-500/10 text-brand-700 dark:text-brand-500"
                 )}
               >
                 {part}
@@ -473,14 +473,14 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       </div>
 
       {/* Channel Header */}
-      <div className="h-16 md:h-20 border-b border-border/50 flex items-center justify-between px-4 md:px-8 bg-background/40 backdrop-blur-3xl z-10 shrink-0">
+      <div className="h-16 md:h-20 border-b border-border dark:border-border/50 flex items-center justify-between px-4 md:px-8 bg-background/40 backdrop-blur-3xl z-10 shrink-0">
         <div className="flex items-center gap-3 md:gap-4 min-w-0">
           {onBack && (
-            <Button 
-              variant="ghost" 
-              size="icon" 
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={onBack}
-              className="md:hidden h-8 w-8 text-muted-foreground/50 hover:text-foreground"
+              className="md:hidden h-8 w-8 text-muted-foreground dark:text-muted-foreground/50 hover:text-foreground"
             >
               <ChevronLeft className="h-5 w-5" />
             </Button>
@@ -489,12 +489,12 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
             variant="ghost"
             size="icon"
             onClick={toggleSidebar}
-            className="hidden md:flex h-8 w-8 text-muted-foreground/50 hover:text-foreground hover:bg-brand-500/10"
+            className="hidden md:flex h-8 w-8 text-muted-foreground dark:text-muted-foreground/50 hover:text-foreground hover:bg-brand-500/10"
           >
              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="9" x2="9" y1="3" y2="21"/></svg>
           </Button>
           <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg md:rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
-            <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-brand-500" />
+            <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-brand-700 dark:text-brand-500" />
           </div>
           <div className="flex flex-col min-w-0">
             <span className="text-xs md:text-sm font-black uppercase italic tracking-widest truncate">{conversation.name}</span>
@@ -506,16 +506,16 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
             </div>
           </div>
         </div>
-        
+
         <div className="flex items-center gap-2 md:gap-4">
            {isSearchOpen && (
              <div className="flex items-center bg-muted/50 rounded-full px-3 py-1 animate-in fade-in slide-in-from-right-5 mr-2">
                <Search className="h-4 w-4 text-muted-foreground mr-2" />
-               <input 
+               <input
                  autoFocus
                  value={searchQuery}
                  onChange={(e) => setSearchQuery(e.target.value)}
-                 placeholder="Search matrix..." 
+                 placeholder="Search matrix..."
                  className="bg-transparent border-none outline-none text-xs w-[120px] md:w-[200px]"
                />
                <Button variant="ghost" size="icon" className="h-6 w-6 ml-1" onClick={() => { setIsSearchOpen(false); setSearchQuery(''); }}>
@@ -525,16 +525,16 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
            )}
 
            {!isSearchOpen && (
-             <Button 
-               variant="ghost" 
-               size="icon" 
+             <Button
+               variant="ghost"
+               size="icon"
                onClick={() => setIsSearchOpen(true)}
                className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground hover:text-foreground"
              >
                <Search className="h-4 w-4 md:h-5 md:w-5" />
              </Button>
            )}
-           
+
            <div className="hidden xs:flex -space-x-3">
               {[1,2,3].map(i => (
                 <div key={i} className="h-6 w-6 md:h-8 md:w-8 rounded-full bg-muted/50 border-2 border-black flex items-center justify-center text-[8px] md:text-[10px] font-black">
@@ -542,23 +542,23 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                 </div>
               ))}
            </div>
-           
-           <Button 
-             variant="ghost" 
-             size="icon" 
-             onClick={() => initiateCall('audio')} 
+
+           <Button
+             variant="ghost"
+             size="icon"
+             onClick={() => initiateCall('audio')}
              disabled={isCalling || isRestricted}
-             className="h-8 w-8 md:h-10 md:w-10 text-brand-500 hover:text-brand-400 hover:bg-brand-500/10 rounded-full transition-all"
+             className="h-8 w-8 md:h-10 md:w-10 text-brand-700 dark:text-brand-500 hover:text-brand-400 hover:bg-brand-500/10 rounded-full transition-all"
            >
              {isCalling ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin" /> : <Phone className="h-4 w-4 md:h-5 md:w-5" />}
            </Button>
 
-           <Button 
-             variant="ghost" 
-             size="icon" 
-             onClick={() => initiateCall('video')} 
+           <Button
+             variant="ghost"
+             size="icon"
+             onClick={() => initiateCall('video')}
              disabled={isCalling || isRestricted}
-             className="h-8 w-8 md:h-10 md:w-10 text-brand-500 hover:text-brand-400 hover:bg-brand-500/10 rounded-full transition-all"
+             className="h-8 w-8 md:h-10 md:w-10 text-brand-700 dark:text-brand-500 hover:text-brand-400 hover:bg-brand-500/10 rounded-full transition-all"
            >
              {isCalling ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin" /> : <Video className="h-4 w-4 md:h-5 md:w-5" />}
            </Button>
@@ -570,7 +570,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       </div>
 
       {/* Message Matrix */}
-      <div 
+      <div
         ref={scrollRef}
         className="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 no-scrollbar z-10"
       >
@@ -589,9 +589,9 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         {((isSearchOpen && searchQuery.length >= 3) ? searchResults : messages).map((msg, index) => {
           const isMe = msg.sender?._id === user?.id;
           const senderAvatar = msg.sender.avatarUrl;
-          
+
           return (
-            <div 
+            <div
               key={msg._id || index}
               className={cn(
                 "flex gap-4 animate-in fade-in duration-500 slide-in-from-bottom-2",
@@ -603,13 +603,13 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
               <div className="shrink-0 mt-0.5 md:mt-1">
                 <div className={cn(
                   "h-8 w-8 md:h-10 md:w-10 rounded-xl md:rounded-2xl overflow-hidden border-2 transition-all",
-                  isMe ? "border-brand-500/20 shadow-lg shadow-brand-500/5" : "border-border/50 bg-muted/50"
+                  isMe ? "border-brand-500/20 shadow-lg shadow-brand-500/5" : "border-border dark:border-border/50 bg-muted/50"
                 )}>
                   {senderAvatar ? (
                     <img src={senderAvatar} alt="" className="h-full w-full object-cover" />
                   ) : (
                     <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-foreground/10 to-transparent">
-                       <span className="text-[8px] md:text-[10px] font-black uppercase text-muted-foreground/50">{msg.sender?.fullName?.charAt(0)}</span>
+                       <span className="text-[8px] md:text-[10px] font-black uppercase text-muted-foreground dark:text-muted-foreground/50">{msg.sender?.fullName?.charAt(0)}</span>
                     </div>
                   )}
                 </div>
@@ -623,14 +623,14 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                   <DropdownMenu>
                     <DropdownMenuTrigger className={cn(
                       "text-[9px] font-black uppercase tracking-widest transition-colors outline-none",
-                      isMe ? "text-brand-500/80" : "text-muted-foreground/60",
+                      isMe ? "text-brand-700 dark:text-brand-500/80" : "text-muted-foreground dark:text-muted-foreground/60",
                       (isAdminOrTeacher || (user?.role === 'student' && conversation.type === 'DIRECT')) && !isMe && "hover:text-red-500 cursor-pointer"
                     )}>
                       {msg.sender?.fullName}
                     </DropdownMenuTrigger>
                     {((isAdminOrTeacher) || (user?.role === 'student' && conversation.type === 'DIRECT') || isMe || true) && (
                       <DropdownMenuContent className="bg-background border-border rounded-2xl min-w-[150px]">
-                        <DropdownMenuItem 
+                        <DropdownMenuItem
                           onClick={() => setReplyingTo(msg)}
                           className="text-[10px] font-black uppercase tracking-widest gap-2 cursor-pointer focus:bg-brand-500/10 focus:text-brand-500"
                         >
@@ -639,15 +639,15 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
                         {/* Security Protocol: Teachers only see modulation options for Students */}
                         {((user?.role === 'admin' || (user?.role === 'teacher' && msg.sender?.role === 'student')) && !isMe) && (
-                          <DropdownMenuItem 
+                          <DropdownMenuItem
                             onClick={() => setRestrictionTarget({ id: msg.sender!._id, name: msg.sender!.fullName })}
-                            className="text-[10px] font-black uppercase tracking-widest text-orange-500 gap-2 cursor-pointer focus:bg-orange-500/10 focus:text-orange-500"
+                            className="text-[10px] font-black uppercase tracking-widest text-orange-700 dark:text-orange-500 gap-2 cursor-pointer focus:bg-orange-500/10 focus:text-orange-500"
                           >
                             <ShieldX className="h-3 w-3" /> Restrict User (Modulation)
                           </DropdownMenuItem>
                         )}
                         {(!isAdminOrTeacher && user?.role === 'student' && conversation.type === 'DIRECT' && !isMe) && (
-                          <DropdownMenuItem 
+                          <DropdownMenuItem
                             onClick={async () => {
                               try {
                                 await api.post(`/chat/talk-requests/peer-restrict/${msg.sender!._id}`);
@@ -663,16 +663,16 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                                 });
                               }
                             }}
-                            className="text-[10px] font-black uppercase tracking-widest text-orange-500 gap-2 cursor-pointer focus:bg-orange-500/10 focus:text-orange-500"
+                            className="text-[10px] font-black uppercase tracking-widest text-orange-700 dark:text-orange-500 gap-2 cursor-pointer focus:bg-orange-500/10 focus:text-orange-500"
                           >
                             <ShieldX className="h-3 w-3" /> Restrict Peer
                           </DropdownMenuItem>
                         )}
 
                         {isMe && (
-                          <DropdownMenuItem 
+                          <DropdownMenuItem
                             onClick={() => deleteMessage(msg._id)}
-                            className="text-[10px] font-black uppercase tracking-widest text-red-500 gap-2 cursor-pointer focus:bg-red-500/10 focus:text-red-500 mt-1"
+                            className="text-[10px] font-black uppercase tracking-widest text-red-700 dark:text-red-500 gap-2 cursor-pointer focus:bg-red-500/10 focus:text-red-500 mt-1"
                           >
                             <X className="h-3 w-3" /> Delete Message
                           </DropdownMenuItem>
@@ -680,15 +680,15 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                       </DropdownMenuContent>
                     )}
                   </DropdownMenu>
-                  <span className="text-[8px] font-bold text-muted-foreground/40 uppercase">
+                  <span className="text-[8px] font-bold text-muted-foreground dark:text-muted-foreground/40 uppercase">
                     {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
-              
+
               <div className={cn(
                 "px-4 md:px-6 py-3 md:py-4 rounded-2xl md:rounded-[1.5rem] relative group",
-                isMe 
-                  ? "bg-brand-500 text-black rounded-tr-none shadow-xl shadow-brand-500/10" 
+                isMe
+                  ? "bg-brand-500 text-black rounded-tr-none shadow-xl shadow-brand-500/10"
                   : "bg-muted/50 border border-border rounded-tl-none",
                 msg.isDeleted ? "opacity-50 italic" : ""
               )}>
@@ -712,18 +712,18 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                     <div className="flex items-center gap-3 py-2 min-w-[200px]">
                       <div className={cn(
                         "h-10 w-10 rounded-full flex items-center justify-center shrink-0 border",
-                        msg.type === 'missed_call' 
-                          ? "bg-red-500/10 border-red-500/30 text-red-500"
-                          : isMe 
-                            ? "bg-black/10 border-black/20 text-black" 
-                            : "bg-brand-500/10 border-brand-500/30 text-brand-500"
+                        msg.type === 'missed_call'
+                          ? "bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-500"
+                          : isMe
+                            ? "bg-black/10 border-black/20 text-black"
+                            : "bg-brand-500/10 border-brand-500/30 text-brand-700 dark:text-brand-500"
                       )}>
                         {msg.type === 'missed_call' ? <PhoneMissed className="h-4 w-4" /> : <PhoneCall className="h-4 w-4" />}
                       </div>
                       <div className="flex-1">
                         <p className={cn(
                           "text-xs font-black uppercase tracking-widest",
-                          msg.type === 'missed_call' && !isMe ? "text-red-500" : ""
+                          msg.type === 'missed_call' && !isMe ? "text-red-700 dark:text-red-500" : ""
                         )}>
                           {msg.content}
                         </p>
@@ -733,7 +733,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                  ) : (
                     <p className="text-xs">Unsupported attachment type.</p>
                  )}
-                 
+
                  {/* Reaction Picker Hover & Reactions List */}
                  {!msg.isDeleted && (
                    <div className={cn(
@@ -742,7 +742,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                    )}>
                      <div className="bg-background border border-border rounded-full flex items-center shadow-lg p-0.5">
                         {commonEmojis.slice(0, 5).map(emoji => (
-                           <button 
+                           <button
                              key={emoji}
                              className="h-6 w-6 hover:scale-125 transition-transform flex items-center justify-center text-xs"
                              onClick={() => addReaction(msg._id, emoji)}
@@ -761,8 +761,8 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                      isMe ? "left-4 flex-row-reverse" : "right-4 flex-row"
                    )}>
                      {msg.reactions.map((r, i) => (
-                       <div 
-                         key={i} 
+                       <div
+                         key={i}
                          onClick={() => addReaction(msg._id, r.emoji)}
                          className={cn(
                            "bg-background border border-border rounded-full px-1.5 py-0.5 text-[10px] flex items-center gap-1 shadow-sm cursor-pointer hover:bg-muted",
@@ -780,7 +780,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
           </div>
         );
       })}
-        
+
         {typingUsers.length > 0 && (
           <div className="flex items-center gap-2 animate-in fade-in slide-in-from-left-4">
              <div className="flex gap-1 h-4 items-center">
@@ -788,7 +788,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                 <span className="h-1 w-1 bg-brand-500 rounded-full animate-bounce" style={{ animationDelay: '200ms' }} />
                 <span className="h-1 w-1 bg-brand-500 rounded-full animate-bounce" style={{ animationDelay: '400ms' }} />
              </div>
-             <span className="text-[9px] font-black uppercase tracking-widest text-brand-500/60 lowercase italic">
+             <span className="text-[9px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/60 lowercase italic">
                {typingUsers.join(', ')} typing...
              </span>
           </div>
@@ -799,12 +799,12 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       <div className="p-8 pt-4 z-10 relative">
         {/* Mention Dropdown */}
         {mentionSearch !== null && filteredParticipants.length > 0 && (
-          <div 
+          <div
             ref={mentionDropdownRef}
             className="absolute bottom-full left-8 mb-4 w-64 bg-background border border-border backdrop-blur-3xl rounded-[1.5rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50 overflow-hidden"
           >
-             <div className="p-3 border-b border-border/50 bg-muted/50">
-                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Mention STUDENT</span>
+             <div className="p-3 border-b border-border dark:border-border/50 bg-muted/50">
+                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">Mention STUDENT</span>
              </div>
              <ScrollArea className="max-h-60">
                 {filteredParticipants.map((p: any, i: number) => (
@@ -845,17 +845,17 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         {showEmojis && (
           <div className="absolute bottom-full left-8 mb-4 p-4 bg-background border border-border backdrop-blur-3xl rounded-[2rem] shadow-2xl animate-in slide-in-from-bottom-4 duration-300 z-50">
              <div className="flex justify-between items-center mb-3 px-2">
-                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Select Reaction</span>
-                <button 
+                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">Select Reaction</span>
+                <button
                   onClick={() => setShowEmojis(false)}
                   className="h-5 w-5 rounded-full hover:bg-muted flex items-center justify-center transition-colors"
                 >
-                   <ShieldX className="h-3 w-3 text-red-500/60" />
+                   <ShieldX className="h-3 w-3 text-red-700 dark:text-red-500/60" />
                 </button>
              </div>
              <div className="grid grid-cols-6 gap-2">
              {commonEmojis.map(emoji => (
-               <button 
+               <button
                 key={emoji}
                 onClick={() => addEmoji(emoji)}
                 className="h-10 w-10 flex items-center justify-center text-xl hover:bg-muted/50 rounded-xl transition-all"
@@ -868,9 +868,9 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         )}
 
         {replyingTo && (
-           <div className="flex items-center justify-between p-3 bg-muted/30 border border-border/50 rounded-t-2xl mb-1 ml-4 mr-4 animate-in fade-in slide-in-from-bottom-2">
+           <div className="flex items-center justify-between p-3 bg-muted/30 border border-border dark:border-border/50 rounded-t-2xl mb-1 ml-4 mr-4 animate-in fade-in slide-in-from-bottom-2">
              <div className="flex flex-col overflow-hidden text-left border-l-2 border-brand-500 pl-2">
-                <span className="text-[10px] font-black uppercase text-brand-500">Replying to {replyingTo.sender?.fullName}</span>
+                <span className="text-[10px] font-black uppercase text-brand-700 dark:text-brand-500">Replying to {replyingTo.sender?.fullName}</span>
                 <span className="text-xs truncate opacity-70">{replyingTo.content || 'Attachment'}</span>
              </div>
              <button onClick={() => setReplyingTo(null)} className="h-6 w-6 flex items-center justify-center rounded-full hover:bg-muted text-muted-foreground transition-colors">
@@ -882,36 +882,36 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         <div className={cn(
           "p-2 rounded-[2rem] bg-muted/50 border backdrop-blur-xl flex items-center gap-2 shadow-2xl transition-all",
           replyingTo ? "rounded-tl-none rounded-tr-none" : "",
-          isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-border/50 focus-within:border-brand-500/50 focus-within:shadow-brand-500/5",
+          isRestricted ? "border-red-500/20 bg-red-500/5 grayscale" : "border-border dark:border-border/50 focus-within:border-brand-500/50 focus-within:shadow-brand-500/5",
           isRecording && "border-brand-500/50 bg-brand-500/5"
         )}>
           <input type="file" hidden ref={fileInputRef} onChange={handleFileUpload} accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain,audio/webm,audio/ogg,audio/wav,audio/mpeg,audio/mp4" />
-          
+
           {!isRecording ? (
             <>
               <div className="flex items-center gap-1 md:gap-2">
-                 <Button 
-                   variant="ghost" 
-                   size="icon" 
+                 <Button
+                   variant="ghost"
+                   size="icon"
                    disabled={isUploading || isRestricted}
                    className="h-10 w-10 md:h-12 md:w-12 rounded-full text-muted-foreground hover:bg-muted/50"
                    onClick={() => fileInputRef.current?.click()}
                  >
-                   {isUploading ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin text-brand-500" /> : <Paperclip className="h-4 w-4 md:h-5 md:w-5" />}
+                   {isUploading ? <Loader2 className="h-4 w-4 md:h-5 md:w-5 animate-spin text-brand-700 dark:text-brand-500" /> : <Paperclip className="h-4 w-4 md:h-5 md:w-5" />}
                  </Button>
-                 
-                 <Button 
-                   variant="ghost" 
-                   size="icon" 
+
+                 <Button
+                   variant="ghost"
+                   size="icon"
                    disabled={isRestricted}
                    onClick={() => setShowEmojis(!showEmojis)}
-                   className={cn("hidden xs:flex h-10 w-10 md:h-12 md:w-12 rounded-full transition-all", showEmojis ? "bg-brand-500/10 text-brand-500" : "text-muted-foreground hover:bg-muted/50")}
+                   className={cn("hidden xs:flex h-10 w-10 md:h-12 md:w-12 rounded-full transition-all", showEmojis ? "bg-brand-500/10 text-brand-700 dark:text-brand-500" : "text-muted-foreground hover:bg-muted/50")}
                  >
                    <Smile className="h-4 w-4 md:h-5 md:w-5" />
                  </Button>
               </div>
-              
-              <textarea 
+
+              <textarea
                 rows={1}
                 readOnly={isRestricted}
                 placeholder={isRestricted ? "SUSPENDED" : "Type message..."}
@@ -923,9 +923,9 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
 
               <div className="flex items-center gap-1 md:gap-2">
                  {!inputText.trim() && (
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
+                    <Button
+                      variant="ghost"
+                      size="icon"
                       disabled={isRestricted}
                       onClick={startRecording}
                       className="h-10 w-10 md:h-12 md:w-12 rounded-full text-muted-foreground hover:bg-muted/50 disabled:opacity-30"
@@ -934,7 +934,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                     </Button>
                  )}
 
-                 <Button 
+                 <Button
                    onClick={handleSend}
                    disabled={!inputText.trim() || isRestricted || isSending || !isConnected}
                    className="h-10 w-10 md:h-14 md:w-14 rounded-full bg-brand-500 hover:bg-brand-600 text-black shadow-xl shadow-brand-500/20 shrink-0"
@@ -947,11 +947,11 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
             <div className="flex-1 flex items-center justify-between px-4 py-2">
                <div className="flex items-center gap-3">
                   <div className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Recording Voice Protocol...</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500">Recording Voice Protocol...</span>
                </div>
                <div className="flex items-center gap-4">
                   <span className="text-sm font-mono font-bold text-foreground">{formatDuration(recordingDuration)}</span>
-                  <Button 
+                  <Button
                     onClick={stopRecording}
                     className="h-10 w-10 rounded-full bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/20"
                   >
@@ -967,35 +967,35 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                <div className="relative mb-6">
                  <div className="absolute inset-0 bg-red-500 blur-2xl opacity-20 animate-pulse" />
                  <div className="relative h-16 w-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                    <ShieldX className="h-8 w-8 text-red-500" />
+                    <ShieldX className="h-8 w-8 text-red-700 dark:text-red-500" />
                  </div>
                </div>
                <div className="space-y-2">
-                 <h3 className="text-xl font-black uppercase italic tracking-tighter text-red-500">
+                 <h3 className="text-xl font-black uppercase italic tracking-tighter text-red-700 dark:text-red-500">
                    {isPeerRestricted ? 'Protocol Restricted' : 'Global Lockdown'}
                  </h3>
                  <p className="text-[10px] font-bold text-foreground uppercase tracking-[0.2em] opacity-80">
-                   {isPeerRestricted 
-                     ? 'This entity has been restricted from your matrix.' 
+                   {isPeerRestricted
+                     ? 'This entity has been restricted from your matrix.'
                      : 'Communication link suspended by administration'}
                  </p>
                </div>
-               
+
                {!isPeerRestricted && (
                  <div className="mt-8 grid grid-cols-2 gap-4 w-full max-w-xs">
-                    <div className="p-3 rounded-xl bg-muted/50 border border-border/50">
-                       <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Time Remaining</span>
+                    <div className="p-3 rounded-xl bg-muted/50 border border-border dark:border-border/50">
+                       <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60 mb-1">Time Remaining</span>
                        <span className="text-xs font-black text-foreground uppercase">{restrictionInfo?.until === 'Permanent' ? 'PERMANENT' : restrictionInfo?.remaining || 'SYNCING...'}</span>
                     </div>
-                    <div className="p-3 rounded-xl bg-muted/50 border border-border/50">
-                       <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground/60 mb-1">Authorization</span>
+                    <div className="p-3 rounded-xl bg-muted/50 border border-border dark:border-border/50">
+                       <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60 mb-1">Authorization</span>
                        <span className="text-xs font-black text-foreground uppercase">BATCH 7</span>
                     </div>
                  </div>
                )}
 
-               <p className="mt-6 text-[9px] font-bold text-muted-foreground/50 uppercase tracking-widest max-w-xs italic leading-relaxed">
-                 {isPeerRestricted 
+               <p className="mt-6 text-[9px] font-bold text-muted-foreground dark:text-muted-foreground/50 uppercase tracking-widest max-w-xs italic leading-relaxed">
+                 {isPeerRestricted
                    ? 'Automated moderation is in effect for this link.'
                    : <>Rationale: <span className="text-foreground/80">{restrictionInfo?.reason}</span></>}
                </p>
@@ -1004,19 +1004,19 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         </div>
       {/* Administrative Modulation Matrix */}
       {restrictionTarget && (
-        <ChatRestrictionModal 
+        <ChatRestrictionModal
           isOpen={!!restrictionTarget}
           onClose={() => setRestrictionTarget(null)}
           userId={restrictionTarget.id}
           userName={restrictionTarget.name}
         />
       )}
-      
+
       {/* Active Call Widget */}
       {callData && (
-        <AudioCallWidget 
-          token={callData.token} 
-          wsUrl={callData.url} 
+        <AudioCallWidget
+          token={callData.token}
+          wsUrl={callData.url}
           roomName={conversation.name}
           callType={callData.callType}
           onDisconnect={(wasAnswered) => {
@@ -1026,7 +1026,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
             if (!wasAnswered && socket) {
               socket.emit('call-cancel', { roomId: conversation.id });
             }
-          }} 
+          }}
         />
       )}
     </div>

@@ -257,7 +257,7 @@ export default function StudentDashboard() {
           overflow-hidden
           rounded-[1.25rem]
           border
-          border-border/50
+          border-border dark:border-border/50
           bg-background
           p-1
           shadow-2xl
@@ -339,7 +339,7 @@ export default function StudentDashboard() {
             relative
             rounded-[1.15rem]
             border
-            border-border/50
+            border-border dark:border-border/50
             bg-muted/50
             p-4
             backdrop-blur-xl
@@ -391,7 +391,7 @@ export default function StudentDashboard() {
                       uppercase
                       italic
                       tracking-[0.2em]
-                      text-brand-500/80
+                      text-brand-700 dark:text-brand-500/80
                       sm:text-[8px]
                       sm:tracking-[0.3em]
                       md:text-[10px]
@@ -462,7 +462,7 @@ export default function StudentDashboard() {
                     uppercase
                     leading-[1.7]
                     tracking-[0.08em]
-                    text-muted-foreground/70
+                    text-muted-foreground dark:text-muted-foreground/70
                     sm:hidden
                   "
                 >
@@ -583,7 +583,7 @@ export default function StudentDashboard() {
                         font-black
                         uppercase
                         tracking-[0.1em]
-                        text-blue-500
+                        text-blue-700 dark:text-blue-500
                         hover:bg-blue-500/10
                         sm:h-12
                         sm:w-auto
@@ -637,7 +637,7 @@ export default function StudentDashboard() {
                   gap-1
                   rounded-[1.1rem]
                   border
-                  border-border/50
+                  border-border dark:border-border/50
                   bg-muted/30
                   p-3
                   transition-all
@@ -654,16 +654,16 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-brand-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
                   IQ Index
                 </div>
 
-                <span className="text-2xl font-black italic text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)] sm:text-3xl md:text-4xl">
+                <span className="text-2xl font-black italic text-brand-700 dark:text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)] sm:text-3xl md:text-4xl">
                   {syndicate?.level ||
                     1}
                 </span>
 
-                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
                   Intelligence
                 </span>
               </div>
@@ -681,7 +681,7 @@ export default function StudentDashboard() {
                   gap-1
                   rounded-[1.1rem]
                   border
-                  border-border/50
+                  border-border dark:border-border/50
                   bg-muted/30
                   p-3
                   transition-all
@@ -698,17 +698,17 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-amber-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-amber-700 dark:text-amber-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
                   Cognitive
                 </div>
 
-                <span className="max-w-full truncate text-2xl font-black italic text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)] sm:text-3xl md:text-4xl">
+                <span className="max-w-full truncate text-2xl font-black italic text-amber-700 dark:text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)] sm:text-3xl md:text-4xl">
                   {syndicate?.totalXP ||
                     syndicate?.xp ||
                     0}
                 </span>
 
-                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
                   Neural XP
                 </span>
               </div>
@@ -726,7 +726,7 @@ export default function StudentDashboard() {
                   gap-1
                   rounded-[1.1rem]
                   border
-                  border-border/50
+                  border-border dark:border-border/50
                   bg-muted/30
                   p-3
                   transition-all
@@ -743,16 +743,16 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-blue-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-blue-700 dark:text-blue-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
                   Position
                 </div>
 
-                <span className="text-2xl font-black italic text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)] sm:text-3xl md:text-4xl">
+                <span className="text-2xl font-black italic text-blue-700 dark:text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)] sm:text-3xl md:text-4xl">
                   #{syndicate?.globalRank ||
                     'N/A'}
                 </span>
 
-                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
                   XP Rank
                 </span>
               </div>
@@ -770,7 +770,7 @@ export default function StudentDashboard() {
                   gap-1
                   rounded-[1.1rem]
                   border
-                  border-border/50
+                  border-border dark:border-border/50
                   bg-muted/30
                   p-3
                   transition-all
@@ -787,16 +787,16 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-purple-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-purple-700 dark:text-purple-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
                   Merit
                 </div>
 
-                <span className="text-2xl font-black italic text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)] sm:text-3xl md:text-4xl">
+                <span className="text-2xl font-black italic text-purple-700 dark:text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)] sm:text-3xl md:text-4xl">
                   {syndicate?.badges
                     ?.length || 0}
                 </span>
 
-                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
                   Badges
                 </span>
               </div>
@@ -807,9 +807,9 @@ export default function StudentDashboard() {
 
       <section aria-label="Learning overview" className="grid grid-cols-3 gap-2 sm:gap-4">
         {[
-          { label: 'Exams', value: ongoingExams.length, href: '/courses/exams', color: 'text-brand-500' },
-          { label: 'Assignments', value: assignments.length, href: '/courses/assignments', color: 'text-blue-500' },
-          { label: 'Courses', value: enrollments.length, href: '/courses', color: 'text-purple-500' },
+          { label: 'Exams', value: ongoingExams.length, href: '/courses/exams', color: 'text-brand-700 dark:text-brand-500' },
+          { label: 'Assignments', value: assignments.length, href: '/courses/assignments', color: 'text-blue-700 dark:text-blue-500' },
+          { label: 'Courses', value: enrollments.length, href: '/courses', color: 'text-purple-700 dark:text-purple-500' },
         ].map((item) => (
           <Link key={item.href} href={item.href} className="min-w-0 rounded-2xl border border-border bg-card px-2 py-4 text-center transition-colors hover:bg-muted sm:p-5">
             <p className={cn('text-2xl font-bold sm:text-3xl', item.color)}>{isLoading ? '—' : item.value}</p>
@@ -868,7 +868,7 @@ export default function StudentDashboard() {
           <section className="space-y-4 sm:space-y-6">
             <div className="flex items-center justify-between gap-3 px-1 sm:px-2">
               <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                <Target className="h-4 w-4 shrink-0 text-brand-500 sm:h-5 sm:w-5" />
+                <Target className="h-4 w-4 shrink-0 text-brand-700 dark:text-brand-500 sm:h-5 sm:w-5" />
 
                 <h2
                   className="
@@ -883,7 +883,7 @@ export default function StudentDashboard() {
                   "
                 >
                   Continue{' '}
-                  <span className="text-brand-500">
+                  <span className="text-brand-700 dark:text-brand-500">
                     learning
                   </span>
                 </h2>
@@ -897,7 +897,7 @@ export default function StudentDashboard() {
                   font-black
                   uppercase
                   tracking-widest
-                  text-muted-foreground/40 max-sm:text-muted-foreground
+                  text-muted-foreground dark:text-muted-foreground/40 max-sm:text-muted-foreground
                   transition-colors
                   hover:text-brand-500
                   sm:text-[8px]
@@ -947,7 +947,7 @@ export default function StudentDashboard() {
                           overflow-hidden
                           rounded-[1.25rem]
                           border
-                          border-border/50
+                          border-border dark:border-border/50
                           bg-card
                           p-4
                           shadow-xl
@@ -962,7 +962,7 @@ export default function StudentDashboard() {
                         "
                       >
                         <div className="pointer-events-none absolute right-0 top-0 scale-150 p-8 opacity-0 transition-all group-hover:opacity-5">
-                          <Rocket className="h-24 w-24 text-brand-500" />
+                          <Rocket className="h-24 w-24 text-brand-700 dark:text-brand-500" />
                         </div>
 
                         <div className="relative z-10 min-w-0 space-y-4">
@@ -1000,7 +1000,7 @@ export default function StudentDashboard() {
                                   uppercase
                                   italic
                                   tracking-widest
-                                  text-muted-foreground/20 max-sm:text-muted-foreground
+                                  text-muted-foreground dark:text-muted-foreground/20 max-sm:text-muted-foreground
                                   sm:text-[8px]
                                   md:text-[9px]
                                 "
@@ -1013,16 +1013,16 @@ export default function StudentDashboard() {
                               </p>
                             </div>
 
-                            <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-brand-500" />
+                            <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground dark:text-muted-foreground/50 transition-colors group-hover:text-brand-500" />
                           </div>
 
                           <div className="space-y-2">
                             <div className="flex items-center justify-between gap-3 text-[7px] max-sm:text-xs font-black uppercase tracking-widest sm:text-[8px] md:text-[9px]">
-                              <span className="truncate text-muted-foreground/30 max-sm:text-muted-foreground">
+                              <span className="truncate text-muted-foreground dark:text-muted-foreground/30 max-sm:text-muted-foreground">
                                 Curriculum Sync
                               </span>
 
-                              <span className="shrink-0 text-brand-500">
+                              <span className="shrink-0 text-brand-700 dark:text-brand-500">
                                 {Math.min(
                                   100,
                                   enrollment.progressPercentage ||
@@ -1072,7 +1072,7 @@ export default function StudentDashboard() {
                 overflow-hidden
                 rounded-[1.25rem]
                 border
-                border-border/50
+                border-border dark:border-border/50
                 bg-muted/30
                 p-4
                 sm:space-y-6
@@ -1103,7 +1103,7 @@ export default function StudentDashboard() {
                 overflow-hidden
                 rounded-[1.25rem]
                 border
-                border-border/50
+                border-border dark:border-border/50
                 bg-muted/30
                 p-4
                 sm:space-y-6
@@ -1118,7 +1118,7 @@ export default function StudentDashboard() {
               <div className="flex items-center justify-between">
                 <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-500/20 bg-blue-500/10 sm:h-9 sm:w-9 sm:rounded-xl">
-                    <FileText className="h-3.5 w-3.5 text-blue-400 sm:h-4 sm:w-4" />
+                    <FileText className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400 sm:h-4 sm:w-4" />
                   </div>
 
                   <h3
@@ -1136,7 +1136,7 @@ export default function StudentDashboard() {
                     "
                   >
                     Your{' '}
-                    <span className="text-blue-400">
+                    <span className="text-blue-700 dark:text-blue-400">
                       assignments
                     </span>
                   </h3>
@@ -1162,7 +1162,7 @@ export default function StudentDashboard() {
                             gap-2
                             rounded-xl
                             border
-                            border-border/50
+                            border-border dark:border-border/50
                             bg-muted/50
                             p-3
                             transition-all
@@ -1196,7 +1196,7 @@ export default function StudentDashboard() {
                                 text-[6px] max-sm:text-xs
                                 font-black
                                 uppercase
-                                text-muted-foreground/40 max-sm:text-muted-foreground
+                                text-muted-foreground dark:text-muted-foreground/40 max-sm:text-muted-foreground
                                 sm:text-[7px]
                                 md:text-[8px]
                               "
@@ -1248,7 +1248,7 @@ export default function StudentDashboard() {
                       uppercase
                       italic
                       tracking-widest
-                      text-muted-foreground/20 max-sm:text-muted-foreground
+                      text-muted-foreground dark:text-muted-foreground/20 max-sm:text-muted-foreground
                       sm:h-24
                       sm:text-[8px]
                       md:text-[9px]
@@ -1327,7 +1327,7 @@ export default function StudentDashboard() {
               overflow-hidden
               rounded-[1.25rem]
               border
-              border-border/50
+              border-border dark:border-border/50
               bg-muted/30
               p-4
               sm:rounded-[1.75rem]
@@ -1340,7 +1340,7 @@ export default function StudentDashboard() {
           >
             <div className="mb-5 flex items-center gap-2 sm:mb-6 sm:gap-3 md:mb-8">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-orange-500/20 bg-orange-500/10 sm:h-9 sm:w-9 sm:rounded-xl">
-                <History className="h-3.5 w-3.5 text-orange-500 sm:h-4 sm:w-4" />
+                <History className="h-3.5 w-3.5 text-orange-700 dark:text-orange-500 sm:h-4 sm:w-4" />
               </div>
 
               <h3
@@ -1358,7 +1358,7 @@ export default function StudentDashboard() {
                 "
               >
                 Weekly{' '}
-                <span className="text-orange-500">
+                <span className="text-orange-700 dark:text-orange-500">
                   schedule
                 </span>
               </h3>

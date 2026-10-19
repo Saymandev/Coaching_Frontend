@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
   DialogTitle,
   DialogDescription
 } from "@/components/ui/dialog";
@@ -48,7 +48,7 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
     try {
       setIsSubmitting(true);
       await ChatService.restrictUser(userId, duration, reason);
-      
+
       // Invalidate all STUDENT queries to reflect the modulation
       queryClient.invalidateQueries({ queryKey: ['students'] });
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
@@ -80,11 +80,11 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
 
         <DialogHeader className="space-y-4 relative z-10">
           <div className="h-14 w-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-             <ShieldX className="h-7 w-7 text-red-500" />
+             <ShieldX className="h-7 w-7 text-red-700 dark:text-red-500" />
           </div>
           <div className="space-y-1">
             <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-              Communication <span className="text-red-500">Restriction</span>
+              Communication <span className="text-red-700 dark:text-red-500">Restriction</span>
             </DialogTitle>
             <DialogDescription className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
               STUDENT: <span className="text-foreground">{userName}</span>
@@ -95,7 +95,7 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
         <div className="space-y-8 mt-8 relative z-10">
           {/* Duration Matrix */}
           <div className="space-y-3">
-             <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+             <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">
                 <Clock className="h-3 w-3" />
                 <span>Restriction Duration</span>
              </div>
@@ -105,9 +105,9 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
                      key={preset.label}
                      onClick={() => setDuration(preset.value)}
                      className={`h-12 rounded-xl border text-[9px] font-black uppercase tracking-widest transition-all ${
-                       duration === preset.value 
-                       ? "bg-red-500 border-red-500 text-black shadow-lg shadow-red-500/20" 
-                       : "bg-muted/50 border-border text-muted-foreground/50 hover:bg-muted hover:border-border"
+                       duration === preset.value
+                       ? "bg-red-500 border-red-500 text-black shadow-lg shadow-red-500/20"
+                       : "bg-muted/50 border-border text-muted-foreground dark:text-muted-foreground/50 hover:bg-muted hover:border-border"
                      }`}
                    >
                      {preset.label}
@@ -118,11 +118,11 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
 
           {/* Rationale Input */}
           <div className="space-y-3">
-             <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+             <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">
                 <Info className="h-3 w-3" />
                 <span>Protocol Violation Rationale</span>
              </div>
-             <textarea 
+             <textarea
                value={reason}
                onChange={(e) => setReason(e.target.value)}
                placeholder="Enter reason for restriction..."
@@ -131,14 +131,14 @@ export const ChatRestrictionModal = ({ isOpen, onClose, userId, userName }: Chat
           </div>
 
           <div className="flex gap-4 pt-4">
-             <Button 
-               variant="ghost" 
-               className="flex-1 h-14 rounded-2xl text-[10px] font-black uppercase tracking-widest border border-border/50 hover:bg-muted"
+             <Button
+               variant="ghost"
+               className="flex-1 h-14 rounded-2xl text-[10px] font-black uppercase tracking-widest border border-border dark:border-border/50 hover:bg-muted"
                onClick={onClose}
              >
                Cancel
              </Button>
-             <Button 
+             <Button
                disabled={isSubmitting}
                className="flex-1 h-14 rounded-2xl bg-red-500 hover:bg-red-600 text-black text-[10px] font-black uppercase tracking-widest shadow-xl shadow-red-500/10"
                onClick={handleRestrict}

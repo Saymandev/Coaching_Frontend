@@ -15,18 +15,18 @@ import { Track } from 'livekit-client';
 import { PhoneOff, Mic, MicOff, MonitorUp, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export function AudioCallWidget({ 
-  token, 
-  wsUrl, 
-  roomName, 
+export function AudioCallWidget({
+  token,
+  wsUrl,
+  roomName,
   callType = 'audio',
-  onDisconnect 
-}: { 
-  token: string, 
-  wsUrl: string, 
-  roomName: string, 
+  onDisconnect
+}: {
+  token: string,
+  wsUrl: string,
+  roomName: string,
   callType?: 'audio' | 'video',
-  onDisconnect: (wasAnswered: boolean) => void 
+  onDisconnect: (wasAnswered: boolean) => void
 }) {
   const maxParticipantsRef = React.useRef(0);
   if (!token || !wsUrl) return null;
@@ -40,13 +40,13 @@ export function AudioCallWidget({
       video={callType === 'video'}
       onDisconnected={() => onDisconnect(maxParticipantsRef.current > 1)}
       className={callType === 'video'
-        ? 'fixed inset-3 sm:inset-6 bg-background border border-border/50 shadow-2xl rounded-[2rem] overflow-hidden z-[100] animate-in fade-in duration-300'
-        : 'fixed bottom-6 right-6 w-80 bg-background/90 backdrop-blur-3xl border border-border/50 shadow-2xl rounded-[2.5rem] overflow-hidden z-[100] animate-in slide-in-from-bottom-10 fade-in duration-500'}
+        ? 'fixed inset-3 sm:inset-6 bg-background border border-border dark:border-border/50 shadow-2xl rounded-[2rem] overflow-hidden z-[100] animate-in fade-in duration-300'
+        : 'fixed bottom-6 right-6 w-80 bg-background/90 backdrop-blur-3xl border border-border dark:border-border/50 shadow-2xl rounded-[2.5rem] overflow-hidden z-[100] animate-in slide-in-from-bottom-10 fade-in duration-500'}
     >
       {/* Invisible component that plays all incoming audio tracks */}
       <RoomAudioRenderer />
       <CallLifecycle maxParticipantsRef={maxParticipantsRef} />
-      
+
       {/* Custom UI for the call */}
       {callType === 'video' ? (
         <VideoConference />
@@ -100,7 +100,7 @@ function ActiveCallUI({ roomName }: { roomName: string }) {
   const room = useRoomContext();
   const screenShareTracks = useTracks([Track.Source.ScreenShare]);
   const [callDuration, setCallDuration] = React.useState(0);
-  
+
   React.useEffect(() => {
     let interval: NodeJS.Timeout;
     if (participants.length > 1) {
@@ -151,15 +151,15 @@ function ActiveCallUI({ roomName }: { roomName: string }) {
       </div>
 
       <div className="relative z-10 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-brand-500">
+        <div className="flex items-center gap-2 text-brand-700 dark:text-brand-500">
            <div className="relative flex h-3 w-3">
              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
              <span className="relative inline-flex rounded-full h-3 w-3 bg-brand-500"></span>
            </div>
            <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quantum Link</span>
         </div>
-        <div className="flex items-center gap-1.5 text-muted-foreground bg-muted/40 border border-border/50 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-inner">
-           <Users className="h-3 w-3 text-brand-500/70" />
+        <div className="flex items-center gap-1.5 text-muted-foreground bg-muted/40 border border-border dark:border-border/50 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-inner">
+           <Users className="h-3 w-3 text-brand-700 dark:text-brand-500/70" />
            <span>{participants.length}</span>
         </div>
       </div>
@@ -186,33 +186,33 @@ function ActiveCallUI({ roomName }: { roomName: string }) {
       )}
 
       <div className="relative z-10 flex items-center justify-center gap-5 pt-2 pb-1">
-         <Button 
+         <Button
            onClick={toggleMic}
-           variant={isMicrophoneEnabled ? "outline" : "destructive"} 
-           size="icon" 
-           className="rounded-2xl h-14 w-14 border border-border/50 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 group bg-background/50 backdrop-blur-sm"
+           variant={isMicrophoneEnabled ? "outline" : "destructive"}
+           size="icon"
+           className="rounded-2xl h-14 w-14 border border-border dark:border-border/50 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 group bg-background/50 backdrop-blur-sm"
          >
            {isMicrophoneEnabled ? (
-              <Mic className="h-6 w-6 text-brand-500 group-hover:text-brand-400" />
+              <Mic className="h-6 w-6 text-brand-700 dark:text-brand-500 group-hover:text-brand-400" />
            ) : (
               <MicOff className="h-6 w-6 text-foreground" />
            )}
          </Button>
 
-         <Button 
+         <Button
            onClick={toggleScreenShare}
-           variant="outline" 
-           size="icon" 
-           aria-label="Share screen" 
-           className="rounded-2xl h-14 w-14 border border-border/50 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 bg-background/50 backdrop-blur-sm"
+           variant="outline"
+           size="icon"
+           aria-label="Share screen"
+           className="rounded-2xl h-14 w-14 border border-border dark:border-border/50 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 bg-background/50 backdrop-blur-sm"
          >
-           <MonitorUp className="h-6 w-6 text-blue-400" />
+           <MonitorUp className="h-6 w-6 text-blue-700 dark:text-blue-400" />
          </Button>
-         
-         <Button 
+
+         <Button
            onClick={handleDisconnect}
-           variant="destructive" 
-           size="icon" 
+           variant="destructive"
+           size="icon"
            className="rounded-2xl h-14 w-14 shadow-[0_0_30px_rgba(239,68,68,0.2)] hover:shadow-[0_0_40px_rgba(239,68,68,0.4)] transition-all duration-300 hover:scale-110 active:scale-95"
          >
            <PhoneOff className="h-6 w-6" />

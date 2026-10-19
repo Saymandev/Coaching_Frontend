@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { Conversation } from '@/types/chat';
 import { useSocket } from '@/providers/socket-provider';
 import { cn } from '@/lib/utils';
-import { 
-  Search, 
-  Hash, 
-  MessageSquare, 
-  Users, 
+import {
+  Search,
+  Hash,
+  MessageSquare,
+  Users,
   BookOpen,
   Circle,
   UserPlus,
@@ -33,11 +33,11 @@ interface ChatSidebarProps {
   unreadCounts?: Record<string, number>;
 }
 
-export const ChatSidebar = ({ 
-  conversations, 
-  selectedId, 
-  onSelect, 
-  isLoading, 
+export const ChatSidebar = ({
+  conversations,
+  selectedId,
+  onSelect,
+  isLoading,
   teachers = [],
   surveillanceTargetId,
   setSurveillanceTargetId,
@@ -63,26 +63,26 @@ export const ChatSidebar = ({
   };
 
   return (
-    <div className="w-full border-r border-border/50 bg-background/40 backdrop-blur-3xl flex flex-col overflow-hidden">
+    <div className="w-full border-r border-border dark:border-border/50 bg-background/40 backdrop-blur-3xl flex flex-col overflow-hidden">
       {/* Search HUD */}
       <div className="p-4 md:p-6 pb-2 space-y-3">
         {(user?.role === 'student' || user?.role === 'teacher' || user?.role === 'admin') && (
           <div className="flex flex-col gap-3">
             {user?.role === 'student' && (
-              <NexusTalkRequestModal 
-                teachers={teachers} 
+              <NexusTalkRequestModal
+                teachers={teachers}
                 activeTargetIds={activeTargetIds}
               />
             )}
-            <Button 
+            <Button
               onClick={() => setIsRecruitOpen(true)}
-              className="w-full bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-border/50 italic text-[10px]"
+              className="w-full bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 border border-border dark:border-border/50 italic text-[10px]"
             >
-              <UserPlus className="h-4 w-4" /> 
+              <UserPlus className="h-4 w-4" />
               {user?.role === 'student' ? 'ADD STUDENT' : 'Initialize Handshake'}
             </Button>
             {user?.role === 'student' && (
-              <Button onClick={() => setIsCreateGroupOpen(true)} variant="outline" className="w-full border-border/50 font-black text-[10px] uppercase tracking-[0.16em]">
+              <Button onClick={() => setIsCreateGroupOpen(true)} variant="outline" className="w-full border-border dark:border-border/50 font-black text-[10px] uppercase tracking-[0.16em]">
                 <Users className="mr-2 h-4 w-4" /> Create study group
               </Button>
             )}
@@ -92,9 +92,9 @@ export const ChatSidebar = ({
         {user?.role === 'admin' && (
           <div className="flex flex-col gap-3">
              <AdminInitChatModal onSelectUser={onSelect} />
-             
+
              {surveillanceTargetId ? (
-                <Button 
+                <Button
                   onClick={() => setSurveillanceTargetId?.(undefined)}
                   variant="destructive"
                   className="w-full font-black uppercase tracking-[0.2em] h-12 rounded-2xl gap-3 italic text-[10px]"
@@ -102,9 +102,9 @@ export const ChatSidebar = ({
                   Stop Surveillance
                 </Button>
              ) : (
-                <AdminInitChatModal 
+                <AdminInitChatModal
                   onSelectUser={(id) => {
-                     // Since AdminInitChatModal returns 'DIRECT-id1-id2', we need to just extract id2. 
+                     // Since AdminInitChatModal returns 'DIRECT-id1-id2', we need to just extract id2.
                      // But we can modify it or just parse the TargetId out of it.
                      const parts = id.split('-');
                      setSurveillanceTargetId?.(parts[2]); // Admin is parts[1], Target is parts[2]
@@ -118,14 +118,14 @@ export const ChatSidebar = ({
         )}
         <div className="relative group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
-          <input 
+          <input
             placeholder="FILTER COMMUNICATION..."
             className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30"
           />
         </div>
       </div>
 
-      <PeerRecruitModal 
+      <PeerRecruitModal
         isOpen={isRecruitOpen}
         onClose={() => setIsRecruitOpen(false)}
         activeTargetIds={activeTargetIds}
@@ -140,7 +140,7 @@ export const ChatSidebar = ({
       {/* Conversation Matrix */}
       <div className="flex-1 overflow-y-auto p-4 space-y-2 no-scrollbar">
         <div className="px-2 mb-4">
-           <span className="text-[9px] font-black uppercase tracking-[0.3em] text-muted-foreground/60">Active Communication Channels</span>
+           <span className="text-[9px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/60">Active Communication Channels</span>
         </div>
 
         {/* Pending Requests Intelligence */}
@@ -148,7 +148,7 @@ export const ChatSidebar = ({
 
         {isLoading ? (
            Array(5).fill(0).map((_, i) => (
-             <div key={i} className="h-16 rounded-2xl bg-muted/50 border border-border/50 animate-pulse" />
+             <div key={i} className="h-16 rounded-2xl bg-muted/50 border border-border dark:border-border/50 animate-pulse" />
            ))
         ) : (
           conversations.map((conv) => (
@@ -157,9 +157,9 @@ export const ChatSidebar = ({
               onClick={() => onSelect(conv.id)}
               className={cn(
                 "w-full p-4 rounded-2xl border transition-all flex items-center gap-4 group text-left",
-                selectedId === conv.id 
-                  ? "bg-brand-500 border-brand-500 text-black shadow-lg shadow-brand-500/20" 
-                  : "bg-muted/50 border-border/50 text-muted-foreground hover:bg-muted/50 hover:border-border"
+                selectedId === conv.id
+                  ? "bg-brand-500 border-brand-500 text-black shadow-lg shadow-brand-500/20"
+                  : "bg-muted/50 border-border dark:border-border/50 text-muted-foreground hover:bg-muted/50 hover:border-border"
               )}
             >
               <div className={cn(
@@ -188,7 +188,7 @@ export const ChatSidebar = ({
                       </span>
                    ) : (
                       <Circle className={cn(
-                        "h-2 w-2 fill-brand-500 text-brand-500 opacity-0 transition-opacity",
+                        "h-2 w-2 fill-brand-500 text-brand-700 dark:text-brand-500 opacity-0 transition-opacity",
                         selectedId === conv.id && "opacity-100"
                       )} />
                    )}
@@ -196,7 +196,7 @@ export const ChatSidebar = ({
                 {conv.lastMessage && (
                    <p className={cn(
                      "text-[9px] font-bold uppercase truncate mt-0.5",
-                     selectedId === conv.id ? "text-black/60" : "text-muted-foreground/60"
+                     selectedId === conv.id ? "text-black/60" : "text-muted-foreground dark:text-muted-foreground/60"
                    )}>
                      {conv.lastMessage.content}
                    </p>

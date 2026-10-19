@@ -1,28 +1,28 @@
 'use client';
 
 import { useState } from 'react';
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogDescription 
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
 } from '@/components/ui/select';
-import { 
-  Loader2, 
-  Check, 
-  ArrowRight, 
-  ShieldCheck, 
+import {
+  Loader2,
+  Check,
+  ArrowRight,
+  ShieldCheck,
   Wallet,
   Zap,
   RefreshCw
@@ -44,11 +44,11 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const { paymentNumbers, isPaymentNumbersLoading } = useSettings();
-  
+
   const [couponCode, setCouponCode] = useState('');
   const [isValidating, setIsValidating] = useState(false);
   const [discountInfo, setDiscountInfo] = useState<{ discount: number, final: number } | null>(null);
-  
+
   const [paymentMethod, setPaymentMethod] = useState<string>('');
   const [transactionId, setTransactionId] = useState('');
   const [senderNumber, setSenderNumber] = useState('');
@@ -67,10 +67,10 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
       toast({ title: "Scholarship Token Applied", description: `You saved ৳${data.discountAmount} on this unit.` });
     } catch (error: any) {
       setDiscountInfo(null);
-      toast({ 
-        title: "Validation Failed", 
-        description: error.response?.data?.message || "Invalid or ineligible token.", 
-        variant: "destructive" 
+      toast({
+        title: "Validation Failed",
+        description: error.response?.data?.message || "Invalid or ineligible token.",
+        variant: "destructive"
       });
     } finally {
       setIsValidating(false);
@@ -81,18 +81,18 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
     mutationFn: (data: any) => PaymentService.request(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['my-payments'] });
-      toast({ 
-        title: "Request Synchronized", 
+      toast({
+        title: "Request Synchronized",
         description: "Admin notified. Please wait for verification.",
       });
       onOpenChange(false);
       resetForm();
     },
     onError: (error: any) => {
-      toast({ 
-        title: "Request Failed", 
-        description: error.response?.data?.message || "Failed to submit request.", 
-        variant: "destructive" 
+      toast({
+        title: "Request Failed",
+        description: error.response?.data?.message || "Failed to submit request.",
+        variant: "destructive"
       });
     }
   });
@@ -147,30 +147,30 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2.5rem]">
+      <DialogContent className="sm:max-w-[500px] border-border dark:border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2.5rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            Submit <span className="text-brand-500">Payment</span>
+            Submit <span className="text-brand-700 dark:text-brand-500">Payment</span>
           </DialogTitle>
-          <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
+          <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">
             Purchasing: {batch.course?.title}
           </DialogDescription>
         </DialogHeader>
 
         <div className="px-8 pb-8 space-y-6">
           {/* Price Adjustment Matrix */}
-          <div className="p-6 rounded-3xl bg-muted/50 border border-border/50 space-y-4">
+          <div className="p-6 rounded-3xl bg-muted/50 border border-border dark:border-border/50 space-y-4">
              <div className="flex justify-between items-end">
                 <div className="space-y-1">
-                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 block">Course Price</span>
-                   <span className={discountInfo ? "text-sm text-muted-foreground/30 line-through font-bold" : "text-2xl font-black italic text-foreground tracking-tighter"}>
+                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40 block">Course Price</span>
+                   <span className={discountInfo ? "text-sm text-muted-foreground dark:text-muted-foreground/30 line-through font-bold" : "text-2xl font-black italic text-foreground tracking-tighter"}>
                       ৳ {basePrice.toLocaleString()}
                    </span>
                 </div>
                 {discountInfo && (
                    <div className="text-right space-y-1">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-brand-500/60 block">Final Price</span>
-                      <span className="text-3xl font-black italic text-brand-400 tracking-tighter leading-none animate-in zoom-in-50 duration-300">
+                      <span className="text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/60 block">Final Price</span>
+                      <span className="text-3xl font-black italic text-brand-700 dark:text-brand-400 tracking-tighter leading-none animate-in zoom-in-50 duration-300">
                          ৳ {finalPrice.toLocaleString()}
                       </span>
                    </div>
@@ -178,16 +178,16 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
              </div>
 
               {!batch.enrollmentId && (
-                <div className="pt-4 border-t border-border/50 space-y-3">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Coupon Code</Label>
+                <div className="pt-4 border-t border-border dark:border-border/50 space-y-3">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">Coupon Code</Label>
                     <div className="flex gap-2">
-                      <Input 
-                        placeholder="ENTER CODE..." 
+                      <Input
+                        placeholder="ENTER CODE..."
                         value={couponCode}
                         onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                         className="bg-muted/50 border-border rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-brand-500/50"
                       />
-                      <Button 
+                      <Button
                         variant="secondary"
                         onClick={handleValidateCoupon}
                         disabled={isValidating || !couponCode}
@@ -204,7 +204,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
           <div className="space-y-4">
              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                   <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Payment Method</Label>
+                   <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">Payment Method</Label>
                    <Select onValueChange={setPaymentMethod} value={paymentMethod}>
                       <SelectTrigger className="bg-muted/50 border-border rounded-xl h-10 text-[10px] font-bold uppercase focus:border-brand-500/50">
                          <SelectValue placeholder="METHOD..." />
@@ -217,20 +217,20 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
                    </Select>
                 </div>
                 <div className="space-y-2">
-                   <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Transaction ID (TxID)</Label>
-                   <Input 
-                     placeholder="TRX-XXXX..." 
+                   <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">Transaction ID (TxID)</Label>
+                   <Input
+                     placeholder="TRX-XXXX..."
                      value={transactionId}
                      onChange={(e) => setTransactionId(e.target.value)}
                      className="bg-muted/50 border-border rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-brand-500/50"
                    />
                 </div>
              </div>
-             
+
              <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Sender Phone Number</Label>
-                <Input 
-                  placeholder="017XXXXXXXX" 
+                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">Sender Phone Number</Label>
+                <Input
+                  placeholder="017XXXXXXXX"
                   value={senderNumber}
                   onChange={(e) => setSenderNumber(e.target.value)}
                   className="bg-muted/50 border-border rounded-xl h-10 text-[10px] font-black uppercase tracking-widest focus:border-brand-500/50"
@@ -238,14 +238,14 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
              </div>
 
              <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10 flex gap-3">
-                <Wallet className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                <p className="text-[9px] text-amber-500/80 font-bold leading-relaxed uppercase tracking-wider">
-                   Please send exactly <span className="text-amber-400">৳{finalPrice.toLocaleString()}</span> to <span className="text-amber-400">{getGatewayNumber()}</span> before submitting the verification hash.
+                <Wallet className="h-4 w-4 text-amber-700 dark:text-amber-500 shrink-0 mt-0.5" />
+                <p className="text-[9px] text-amber-700 dark:text-amber-500/80 font-bold leading-relaxed uppercase tracking-wider">
+                   Please send exactly <span className="text-amber-700 dark:text-amber-400">৳{finalPrice.toLocaleString()}</span> to <span className="text-amber-700 dark:text-amber-400">{getGatewayNumber()}</span> before submitting the verification hash.
                 </p>
              </div>
           </div>
 
-          <Button 
+          <Button
             onClick={handleSubmit}
             disabled={requestMutation.isPending}
             className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-xs font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"

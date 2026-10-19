@@ -4,19 +4,19 @@ import { useEffect, useMemo } from 'react';
 import { useWatch } from 'react-hook-form';
 import { useCourses } from '@/hooks/api/use-courses';
 import { useBatches } from '@/hooks/api/use-batches';
-import { 
-  FormField, 
-  FormItem, 
-  FormLabel, 
-  FormControl, 
-  FormMessage 
+import {
+  FormField,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormMessage
 } from '@/components/ui/form';
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
 } from '@/components/ui/select';
 
 interface CourseBatchSelectorProps {
@@ -33,10 +33,10 @@ interface CourseBatchSelectorProps {
  * Tactical Shared Component: Course & Batch Filter Matrix
  * Handles dynamic filtering and auto-reset of cohorts based on curriculum selection.
  */
-export function CourseBatchSelector({ 
-  control, 
-  setValue, 
-  courseFieldName = 'course', 
+export function CourseBatchSelector({
+  control,
+  setValue,
+  courseFieldName = 'course',
   batchFieldName = 'batch',
   className = '',
   layout = 'grid',
@@ -93,7 +93,7 @@ export function CourseBatchSelector({
         name={courseFieldName}
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Curriculum Course</FormLabel>
+            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground dark:text-muted-foreground/60">Curriculum Course</FormLabel>
             <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
               <FormControl>
                 <SelectTrigger className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50">
@@ -108,7 +108,7 @@ export function CourseBatchSelector({
                 ))}
               </SelectContent>
             </Select>
-            <FormMessage className="text-[9px] uppercase font-bold text-red-500" />
+            <FormMessage className="text-[9px] uppercase font-bold text-red-700 dark:text-red-500" />
           </FormItem>
         )}
       />
@@ -118,7 +118,7 @@ export function CourseBatchSelector({
         name={batchFieldName}
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Target Batch</FormLabel>
+            <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground dark:text-muted-foreground/60">Target Batch</FormLabel>
             {isMultiBatch ? (
               <FormControl>
                 <div className="flex flex-wrap gap-2 p-3 bg-muted/50 border border-border rounded-xl min-h-12 max-h-48 overflow-y-auto">
@@ -132,9 +132,9 @@ export function CourseBatchSelector({
                     filteredBatches.map((batch: any) => {
                       const isChecked = Array.isArray(field.value) && field.value.includes(batch._id);
                       return (
-                        <div 
-                          key={batch._id} 
-                          className={`flex items-center gap-2 px-3 py-1.5 rounded-full border cursor-pointer text-xs font-bold transition-all ${isChecked ? 'bg-brand-500/20 border-brand-500 text-brand-500' : 'bg-background/40 border-border text-muted-foreground hover:border-white/30'}`}
+                        <div
+                          key={batch._id}
+                          className={`flex items-center gap-2 px-3 py-1.5 rounded-full border cursor-pointer text-xs font-bold transition-all ${isChecked ? 'bg-brand-500/20 border-brand-500 text-brand-700 dark:text-brand-500' : 'bg-background/40 border-border text-muted-foreground hover:border-white/30'}`}
                           onClick={() => {
                             const current = Array.isArray(field.value) ? field.value : [];
                             const newValue = isChecked ? current.filter(id => id !== batch._id) : [...current, batch._id];
@@ -150,9 +150,9 @@ export function CourseBatchSelector({
                 </div>
               </FormControl>
             ) : (
-            <Select 
-                onValueChange={field.onChange} 
-                defaultValue={field.value} 
+            <Select
+                onValueChange={field.onChange}
+                defaultValue={field.value}
                 value={field.value}
                 disabled={!selectedCourseId || filteredBatches.length === 0}
             >
@@ -160,7 +160,7 @@ export function CourseBatchSelector({
                 <SelectTrigger className="bg-muted/50 border-border rounded-xl h-12 focus:border-brand-500/50">
                   <SelectValue placeholder={
                     !selectedCourseId ? "Select Course First" :
-                    isBatchesLoading ? "Scanning..." : 
+                    isBatchesLoading ? "Scanning..." :
                     filteredBatches.length === 0 ? "No Batches Found" : "Select Batch"
                   } />
                 </SelectTrigger>
@@ -174,7 +174,7 @@ export function CourseBatchSelector({
               </SelectContent>
             </Select>
             )}
-            <FormMessage className="text-[9px] uppercase font-bold text-red-500" />
+            <FormMessage className="text-[9px] uppercase font-bold text-red-700 dark:text-red-500" />
           </FormItem>
         )}
       />

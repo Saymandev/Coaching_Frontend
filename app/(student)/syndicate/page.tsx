@@ -55,7 +55,7 @@ export default function SyndicateLeaderboardPage() {
           SYNDICATE HEADER
       ========================================================== */}
 
-      <section className="relative p-5 sm:p-8 rounded-3xl bg-background border border-border/50 overflow-hidden shadow-xl">
+      <section className="relative p-5 sm:p-8 rounded-3xl bg-background border border-border dark:border-border/50 overflow-hidden shadow-xl">
          <div className="absolute inset-0 pointer-events-none opacity-20">
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[140px] translate-x-1/4 -translate-y-1/4" />
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-500 rounded-full blur-[120px] -translate-x-1/4 translate-y-1/4" />
@@ -74,7 +74,7 @@ export default function SyndicateLeaderboardPage() {
                   <Skeleton className="mx-auto my-4 h-16 w-32 rounded-xl" />
                ) : hasRank ? (
                   <>
-                     <p className="my-3 break-all text-5xl sm:text-6xl font-black tabular-nums text-blue-500">#{rank.toLocaleString()}</p>
+                     <p className="my-3 break-all text-5xl sm:text-6xl font-black tabular-nums text-blue-700 dark:text-blue-500">#{rank.toLocaleString()}</p>
                      <p className="text-sm text-muted-foreground">
                         {pagination.total >= rank
                            ? `Among ${pagination.total.toLocaleString()} students on the leaderboard`
@@ -130,7 +130,7 @@ export default function SyndicateLeaderboardPage() {
                 font-black
                 uppercase
                 tracking-[0.25em]
-                text-white/50
+                text-muted-foreground dark:text-white/50
                 sm:text-[10px]
                 sm:tracking-[0.35em]
                 md:text-xs
@@ -147,7 +147,7 @@ export default function SyndicateLeaderboardPage() {
                 font-bold
                 uppercase
                 tracking-widest
-                text-brand-400
+                text-brand-700 dark:text-brand-400
                 sm:text-[9px]
                 md:text-[10px]
               "
@@ -171,7 +171,7 @@ export default function SyndicateLeaderboardPage() {
                       animate-pulse
                       rounded-[1.5rem]
                       border
-                      border-border/50
+                      border-border dark:border-border/50
                       bg-muted/50
                       sm:h-24
                       sm:rounded-[2rem]
@@ -221,7 +221,7 @@ export default function SyndicateLeaderboardPage() {
                               hover:bg-brand-500/10
                             `
                             : `
-                              border-border/50
+                              border-border dark:border-border/50
                               bg-muted/50
                               hover:bg-muted
                             `,
@@ -322,7 +322,7 @@ export default function SyndicateLeaderboardPage() {
                               `
                               : `
                                 bg-muted/50
-                                text-muted-foreground/50
+                                text-muted-foreground dark:text-muted-foreground/50
                               `,
                           )}
                         >
@@ -403,8 +403,8 @@ export default function SyndicateLeaderboardPage() {
                                   md:tracking-widest
                                 `,
                                 isMe
-                                  ? 'text-blue-400'
-                                  : 'text-white/90',
+                                  ? 'text-blue-700 dark:text-blue-400'
+                                  : 'text-muted-foreground dark:text-white/90',
                               )}
                             >
                               {entry.student
@@ -425,7 +425,7 @@ export default function SyndicateLeaderboardPage() {
                                   py-0.5
                                   text-[6px]
                                   font-black
-                                  text-blue-400
+                                  text-blue-700 dark:text-blue-400
                                   sm:px-2
                                   sm:text-[7px]
                                   md:text-[9px]
@@ -495,7 +495,7 @@ export default function SyndicateLeaderboardPage() {
                                   md:tracking-widest
                                 `,
                                 isTop3 &&
-                                  'text-brand-400/80',
+                                  'text-brand-700 dark:text-brand-400/80',
                               )}
                             >
                               <Activity
@@ -587,7 +587,7 @@ export default function SyndicateLeaderboardPage() {
                                 bg-orange-500/10
                                 px-2.5
                                 py-1.5
-                                text-orange-500
+                                text-orange-700 dark:text-orange-500
                                 md:px-3
                               "
                             >
@@ -616,7 +616,7 @@ export default function SyndicateLeaderboardPage() {
                                 md:w-12
                               "
                             >
-                              <Crown className="h-5 w-5 text-brand-400 md:h-6 md:w-6" />
+                              <Crown className="h-5 w-5 text-brand-700 dark:text-brand-400 md:h-6 md:w-6" />
                             </div>
                           )}
                         </div>
@@ -652,7 +652,7 @@ export default function SyndicateLeaderboardPage() {
                                 bg-orange-500/10
                                 px-2
                                 py-1
-                                text-orange-500
+                                text-orange-700 dark:text-orange-500
                               "
                             >
                               <Flame className="h-3 w-3" />
@@ -679,7 +679,7 @@ export default function SyndicateLeaderboardPage() {
                               bg-brand-500/20
                             "
                           >
-                            <Crown className="h-4 w-4 text-brand-400" />
+                            <Crown className="h-4 w-4 text-brand-700 dark:text-brand-400" />
                           </div>
                         )}
                       </div>
@@ -701,14 +701,14 @@ export default function SyndicateLeaderboardPage() {
                   justify-center
                   rounded-[1.5rem]
                   border
-                  border-border/50
+                  border-border dark:border-border/50
                   bg-muted/30
                   px-5
                   text-center
                   sm:rounded-[2rem]
                 "
               >
-                <Trophy className="mb-4 h-8 w-8 text-muted-foreground/20 sm:h-10 sm:w-10" />
+                <Trophy className="mb-4 h-8 w-8 text-muted-foreground dark:text-muted-foreground/20 sm:h-10 sm:w-10" />
 
                 <p
                   className="
@@ -716,7 +716,7 @@ export default function SyndicateLeaderboardPage() {
                     font-black
                     uppercase
                     tracking-[0.25em]
-                    text-muted-foreground/40
+                    text-muted-foreground dark:text-muted-foreground/40
                     sm:text-[9px]
                     md:text-[10px]
                   "
@@ -767,7 +767,7 @@ export default function SyndicateLeaderboardPage() {
                 font-black
                 uppercase
                 tracking-[0.3em]
-                text-white/50
+                text-muted-foreground dark:text-white/50
                 sm:text-[10px]
                 md:text-xs
                 md:tracking-[0.4em]
@@ -894,7 +894,7 @@ export default function SyndicateLeaderboardPage() {
                   divide-border
                   rounded-2xl
                   border
-                  border-border/50
+                  border-border dark:border-border/50
                   bg-background/40
                   py-3
                   sm:mb-6
@@ -909,7 +909,7 @@ export default function SyndicateLeaderboardPage() {
                       font-black
                       uppercase
                       tracking-widest
-                      text-muted-foreground/50
+                      text-muted-foreground dark:text-muted-foreground/50
                       sm:text-[8px]
                       md:text-[9px]
                     "
@@ -917,7 +917,7 @@ export default function SyndicateLeaderboardPage() {
                     Total XP
                   </span>
 
-                  <p className="text-sm font-black text-blue-400 sm:text-base md:text-lg">
+                  <p className="text-sm font-black text-blue-700 dark:text-blue-400 sm:text-base md:text-lg">
                     {syndicate.xp || 0}
                   </p>
                 </div>
@@ -930,7 +930,7 @@ export default function SyndicateLeaderboardPage() {
                       font-black
                       uppercase
                       tracking-widest
-                      text-muted-foreground/50
+                      text-muted-foreground dark:text-muted-foreground/50
                       sm:text-[8px]
                       md:text-[9px]
                     "
@@ -951,7 +951,7 @@ export default function SyndicateLeaderboardPage() {
                       font-black
                       uppercase
                       tracking-widest
-                      text-muted-foreground/50
+                      text-muted-foreground dark:text-muted-foreground/50
                       sm:text-[8px]
                       md:text-[9px]
                     "
@@ -959,7 +959,7 @@ export default function SyndicateLeaderboardPage() {
                     Streak
                   </span>
 
-                  <p className="text-sm font-black text-orange-500 sm:text-base md:text-lg">
+                  <p className="text-sm font-black text-orange-700 dark:text-orange-500 sm:text-base md:text-lg">
                     {syndicate.currentStreak ||
                       0}
                   </p>
@@ -977,7 +977,7 @@ export default function SyndicateLeaderboardPage() {
                   uppercase
                   leading-[1.8]
                   tracking-[0.15em]
-                  text-blue-400/80
+                  text-blue-700 dark:text-blue-400/80
                   sm:text-[9px]
                   sm:tracking-[0.18em]
                   md:text-[10px]
@@ -1015,7 +1015,7 @@ export default function SyndicateLeaderboardPage() {
                   mb-4
                   h-9
                   w-9
-                  text-red-500
+                  text-red-700 dark:text-red-500
                   opacity-50
                   sm:h-10
                   sm:w-10
@@ -1028,7 +1028,7 @@ export default function SyndicateLeaderboardPage() {
                   font-black
                   uppercase
                   tracking-widest
-                  text-red-400
+                  text-red-700 dark:text-red-400
                   sm:text-[10px]
                 "
               >
@@ -1045,7 +1045,7 @@ export default function SyndicateLeaderboardPage() {
             className="
               rounded-[1.5rem]
               border
-              border-border/50
+              border-border dark:border-border/50
               bg-muted/30
               p-5
               sm:rounded-[2rem]
@@ -1071,7 +1071,7 @@ export default function SyndicateLeaderboardPage() {
                   sm:w-10
                 "
               >
-                <Zap className="h-4 w-4 text-yellow-500" />
+                <Zap className="h-4 w-4 text-yellow-700 dark:text-yellow-500" />
               </div>
 
               {/* Content */}
@@ -1148,7 +1148,7 @@ export default function SyndicateLeaderboardPage() {
                             shrink-0
                             text-[7px]
                             font-black
-                            text-brand-400
+                            text-brand-700 dark:text-brand-400
                             sm:text-[8px]
                             md:text-[9px]
                           "

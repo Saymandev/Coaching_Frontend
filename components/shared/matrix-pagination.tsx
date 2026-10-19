@@ -12,23 +12,23 @@ interface MatrixPaginationProps {
   label?: string;
 }
 
-export function MatrixPagination({ 
-  page, 
-  totalPages, 
-  total, 
-  onPageChange, 
-  label = "Items" 
+export function MatrixPagination({
+  page,
+  totalPages,
+  total,
+  onPageChange,
+  label = "Items"
 }: MatrixPaginationProps) {
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-border/50 animate-in fade-in slide-in-from-bottom-2 duration-500">
-      <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-muted/50 px-4 py-2 rounded-full border border-border/50 shadow-inner">
-        BATCH <span className="text-brand-500">{page}</span> / {totalPages} 
-        <span className="mx-2 opacity-20">|</span> 
-        Total {label}: <span className="text-brand-500">{total}</span>
+    <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-border dark:border-border/50 animate-in fade-in slide-in-from-bottom-2 duration-500">
+      <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-muted/50 px-4 py-2 rounded-full border border-border dark:border-border/50 shadow-inner">
+        BATCH <span className="text-brand-700 dark:text-brand-500">{page}</span> / {totalPages}
+        <span className="mx-2 opacity-20">|</span>
+        Total {label}: <span className="text-brand-700 dark:text-brand-500">{total}</span>
       </div>
-      
+
       <div className="flex w-full items-center justify-center gap-1.5 sm:w-auto sm:gap-2">
         <Button
           variant="ghost"
@@ -52,8 +52,8 @@ export function MatrixPagination({
                   onClick={() => onPageChange(p)}
                   className={cn(
                     "h-10 w-10 rounded-xl text-[10px] font-black transition-all active:scale-90",
-                    page === p 
-                      ? "bg-brand-500 text-black shadow-lg shadow-brand-500/20" 
+                    page === p
+                      ? "bg-brand-500 text-black shadow-lg shadow-brand-500/20"
                       : "hover:bg-muted/50 text-muted-foreground"
                   )}
                 >
@@ -62,7 +62,7 @@ export function MatrixPagination({
               );
             }
             if (p === 2 || p === totalPages - 1) {
-              return <span key={p} className="text-muted-foreground/20 px-1 font-black">...</span>;
+              return <span key={p} className="text-muted-foreground dark:text-muted-foreground/20 px-1 font-black">...</span>;
             }
             return null;
           })}

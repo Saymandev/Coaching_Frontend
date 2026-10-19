@@ -208,7 +208,7 @@ export default function StudentPaymentsPage() {
           flex-col
           gap-5
           border-b
-          border-border/50
+          border-border dark:border-border/50
           pb-6
           sm:gap-6
           sm:pb-8
@@ -221,7 +221,7 @@ export default function StudentPaymentsPage() {
         {/* Left */}
 
         <div className="min-w-0 space-y-3 sm:space-y-4">
-          <div className="flex items-center gap-2 text-brand-500">
+          <div className="flex items-center gap-2 text-brand-700 dark:text-brand-500">
             <ShieldCheck className="h-4 w-4 shrink-0" />
 
             <span
@@ -256,7 +256,7 @@ export default function StudentPaymentsPage() {
             "
           >
             Billing{' '}
-            <span className="not-italic text-brand-500">
+            <span className="not-italic text-brand-700 dark:text-brand-500">
               & Archives
             </span>
           </h1>
@@ -269,7 +269,7 @@ export default function StudentPaymentsPage() {
               uppercase
               leading-[1.8]
               tracking-[0.08em]
-              text-muted-foreground/60
+              text-muted-foreground dark:text-muted-foreground/60
               sm:text-[9px]
               sm:tracking-wider
               md:text-xs
@@ -304,7 +304,7 @@ export default function StudentPaymentsPage() {
           "
         >
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 sm:h-10 sm:w-10">
-            <Receipt className="h-4 w-4 text-brand-500 sm:h-5 sm:w-5" />
+            <Receipt className="h-4 w-4 text-brand-700 dark:text-brand-500 sm:h-5 sm:w-5" />
           </div>
 
           <div className="min-w-0">
@@ -355,7 +355,7 @@ export default function StudentPaymentsPage() {
               font-black
               uppercase
               tracking-[0.25em]
-              text-muted-foreground/40
+              text-muted-foreground dark:text-muted-foreground/40
               sm:text-[9px]
               sm:tracking-[0.35em]
               md:text-[10px]
@@ -373,7 +373,7 @@ export default function StudentPaymentsPage() {
                 font-black
                 uppercase
                 tracking-widest
-                text-brand-500
+                text-brand-700 dark:text-brand-500
                 sm:text-[8px]
               "
             >
@@ -425,7 +425,7 @@ export default function StudentPaymentsPage() {
                 rounded-[1.5rem]
                 border-2
                 border-dashed
-                border-border/50
+                border-border dark:border-border/50
                 bg-muted/30
                 px-5
                 text-center
@@ -443,14 +443,14 @@ export default function StudentPaymentsPage() {
                   justify-center
                   rounded-2xl
                   border
-                  border-border/50
+                  border-border dark:border-border/50
                   bg-muted/50
                   sm:h-16
                   sm:w-16
                   sm:rounded-2xl
                 "
               >
-                <CreditCard className="h-7 w-7 text-muted-foreground/20 sm:h-8 sm:w-8" />
+                <CreditCard className="h-7 w-7 text-muted-foreground dark:text-muted-foreground/20 sm:h-8 sm:w-8" />
               </div>
 
               <p
@@ -461,7 +461,7 @@ export default function StudentPaymentsPage() {
                   uppercase
                   leading-relaxed
                   tracking-[0.12em]
-                  text-muted-foreground/40
+                  text-muted-foreground dark:text-muted-foreground/40
                   sm:text-[9px]
                   sm:tracking-widest
                 "
@@ -492,7 +492,7 @@ export default function StudentPaymentsPage() {
                       overflow-hidden
                       rounded-[1.5rem]
                       border
-                      border-border/50
+                      border-border dark:border-border/50
                       bg-muted/50
                       p-4
                       shadow-xl
@@ -581,7 +581,7 @@ export default function StudentPaymentsPage() {
                             className="
                               h-6
                               w-6
-                              text-brand-500
+                              text-brand-700 dark:text-brand-500
                               sm:h-7
                               sm:w-7
                               md:h-8
@@ -628,7 +628,7 @@ export default function StudentPaymentsPage() {
                                     border-brand-500/20
                                     bg-brand-500/10
                                     text-[7px]
-                                    text-brand-500
+                                    text-brand-700 dark:text-brand-500
                                     sm:text-[8px]
                                   `
                                   : `
@@ -636,7 +636,7 @@ export default function StudentPaymentsPage() {
                                     border-amber-500/20
                                     bg-amber-500/10
                                     text-[7px]
-                                    text-amber-500
+                                    text-amber-700 dark:text-amber-500
                                     sm:text-[8px]
                                   `
                               }
@@ -696,7 +696,7 @@ export default function StudentPaymentsPage() {
                               uppercase
                               leading-relaxed
                               tracking-wider
-                              text-brand-500/60
+                              text-brand-700 dark:text-brand-500/60
                               sm:text-[8px]
                               md:text-[9px]
                             "
@@ -722,7 +722,7 @@ export default function StudentPaymentsPage() {
                           flex-col
                           gap-4
                           border-t
-                          border-border/50
+                          border-border dark:border-border/50
                           pt-4
                           md:w-auto
                           md:min-w-[430px]
@@ -753,7 +753,7 @@ export default function StudentPaymentsPage() {
                               font-black
                               uppercase
                               tracking-widest
-                              text-muted-foreground/60
+                              text-muted-foreground dark:text-muted-foreground/60
                               sm:text-[8px]
                               md:text-[10px]
                             "
@@ -767,7 +767,7 @@ export default function StudentPaymentsPage() {
                               font-black
                               italic
                               tracking-tighter
-                              text-brand-400
+                              text-brand-700 dark:text-brand-400
                               sm:text-3xl
                             "
                           >
@@ -790,7 +790,7 @@ export default function StudentPaymentsPage() {
                                 font-black
                                 uppercase
                                 tracking-widest
-                                text-amber-500
+                                text-amber-700 dark:text-amber-500
                                 sm:mt-2
                                 sm:text-[8px]
                               "
@@ -874,7 +874,7 @@ export default function StudentPaymentsPage() {
                               w-full
                               rounded-xl
                               border
-                              border-border/50
+                              border-border dark:border-border/50
                               bg-muted/50
                               px-4
                               text-[8px]

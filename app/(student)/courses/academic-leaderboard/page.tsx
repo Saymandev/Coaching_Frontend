@@ -44,7 +44,7 @@ export default function AcademicLeaderboardPage() {
       <section className="rounded-[2rem] sm:rounded-[3rem] border border-border bg-background p-6 sm:p-10 shadow-xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-3">
-            <div className="flex items-center gap-3 text-brand-500">
+            <div className="flex items-center gap-3 text-brand-700 dark:text-brand-500">
               <Trophy className="h-6 w-6" />
               <span className="text-[10px] font-black uppercase tracking-[0.25em]">Academic performance</span>
             </div>
@@ -61,7 +61,7 @@ export default function AcademicLeaderboardPage() {
 
       <section className="rounded-[2rem] border border-border bg-card p-4 sm:p-6">
         <div className="mb-5 flex items-center gap-2 text-sm font-black uppercase tracking-wider">
-          <BookOpen className="h-4 w-4 text-brand-500" /> Select course
+          <BookOpen className="h-4 w-4 text-brand-700 dark:text-brand-500" /> Select course
         </div>
         {coursesLoading || enrollmentsLoading ? (
           <Skeleton className="h-11 w-full rounded-xl" />
@@ -101,17 +101,17 @@ export default function AcademicLeaderboardPage() {
         ) : (
           <div className="divide-y divide-border">
             {entries.map((entry) => (
-              <div 
-                key={entry.studentId} 
+              <div
+                key={entry.studentId}
                 className={`flex items-center gap-3 px-4 py-4 sm:gap-5 sm:px-7 ${entry.isMe ? 'bg-brand-50/50 dark:bg-brand-500/10' : ''}`}
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-500/10 font-black text-brand-500">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-500/10 font-black text-brand-700 dark:text-brand-500">
                   #{entry.rank}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">
                     {entry.fullName || 'Student'}
-                    {entry.isMe && <span className="ml-2 text-[10px] uppercase tracking-wider text-brand-500 font-black rounded-md bg-brand-500/10 px-2 py-0.5">You</span>}
+                    {entry.isMe && <span className="ml-2 text-[10px] uppercase tracking-wider text-brand-700 dark:text-brand-500 font-black rounded-md bg-brand-500/10 px-2 py-0.5">You</span>}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {entry.examsTaken} exams · {entry.totalObtained}/{entry.totalMarks}
@@ -119,8 +119,8 @@ export default function AcademicLeaderboardPage() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2 text-right">
-                  <Medal className="hidden h-4 w-4 text-amber-500 sm:block" />
-                  <span className="text-lg font-black text-brand-500">{entry.percentage.toFixed(2)}%</span>
+                  <Medal className="hidden h-4 w-4 text-amber-700 dark:text-amber-500 sm:block" />
+                  <span className="text-lg font-black text-brand-700 dark:text-brand-500">{entry.percentage.toFixed(2)}%</span>
                 </div>
               </div>
             ))}

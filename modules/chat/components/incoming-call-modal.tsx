@@ -36,20 +36,20 @@ export function IncomingCallModal({ caller, callType = 'audio', onAccept, onReje
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
       <div className="bg-background/90 border border-brand-500/30 rounded-[3rem] p-8 w-full max-w-sm flex flex-col items-center gap-6 shadow-[0_0_50px_rgba(var(--brand-500-rgb),0.2)] animate-in zoom-in-95 duration-500">
-        
+
         <div className="relative">
           <div className="absolute inset-0 bg-brand-500/20 blur-2xl rounded-full animate-pulse" />
           <div className="relative h-24 w-24 rounded-full border-4 border-brand-500/50 overflow-hidden flex items-center justify-center bg-muted">
             {caller.avatarUrl ? (
               <img src={caller.avatarUrl} alt={caller.fullName} className="h-full w-full object-cover" />
             ) : (
-              <span className="text-3xl font-black uppercase text-brand-500">{caller.fullName.charAt(0)}</span>
+              <span className="text-3xl font-black uppercase text-brand-700 dark:text-brand-500">{caller.fullName.charAt(0)}</span>
             )}
           </div>
         </div>
 
         <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-2 text-brand-500 mb-2">
+          <div className="flex items-center justify-center gap-2 text-brand-700 dark:text-brand-500 mb-2">
              <div className="h-2 w-2 bg-brand-500 rounded-full animate-ping" />
              <span className="text-[10px] font-black uppercase tracking-[0.2em]">Incoming {callType === 'video' ? 'Video' : 'Audio'} Link</span>
           </div>
@@ -79,7 +79,7 @@ export function IncomingCallModal({ caller, callType = 'audio', onAccept, onReje
             >
               <Phone className="h-7 w-7" />
             </Button>
-            <span className="text-[10px] font-black uppercase text-brand-500 tracking-widest">Accept</span>
+            <span className="text-[10px] font-black uppercase text-brand-700 dark:text-brand-500 tracking-widest">Accept</span>
           </div>
         </div>
       </div>

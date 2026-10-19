@@ -3,13 +3,13 @@
 import { useParams, useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api-client';
-import { 
-  Trophy, 
-  Target, 
-  Zap, 
-  ArrowRight, 
-  CheckCircle2, 
-  XCircle, 
+import {
+  Trophy,
+  Target,
+  Zap,
+  ArrowRight,
+  CheckCircle2,
+  XCircle,
   ShieldCheck,
   Binary,
   Star,
@@ -37,12 +37,12 @@ export default function ExamResultPage() {
 
   const handleDownloadPDF = async () => {
     if (!result) return;
-    
+
     try {
       const domtoimage = (await import('dom-to-image-more' as any)).default;
       const { jsPDF } = await import('jspdf');
       const element = document.getElementById('pdf-transcript-layer');
-      
+
       if (!element) return;
 
       const dataUrl = await domtoimage.toPng(element, {
@@ -64,14 +64,14 @@ export default function ExamResultPage() {
       const pdf = new jsPDF('p', 'mm', 'a4');
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
-      
+
       const img = new Image();
       img.src = dataUrl;
       await new Promise((resolve) => (img.onload = resolve));
-      
+
       const imgWidth = pdfWidth;
       const imgHeight = (img.height * pdfWidth) / img.width;
-      
+
       let heightLeft = imgHeight;
       let position = 0;
 
@@ -95,8 +95,8 @@ export default function ExamResultPage() {
 
   if (isLoading) return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
-       <Binary className="h-12 w-12 text-blue-500 animate-pulse" />
-       <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">Loading Result...</p>
+       <Binary className="h-12 w-12 text-blue-700 dark:text-blue-500 animate-pulse" />
+       <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/50">Loading Result...</p>
     </div>
   );
 
@@ -105,11 +105,11 @@ export default function ExamResultPage() {
   const percentage = (result.totalMarksObtained / (result.totalMarks || 100)) * 100;
   const isPerfect = percentage === 100;
 
-  const isExamCompleted = 
-    result?.isPracticeAttempt || 
+  const isExamCompleted =
+    result?.isPracticeAttempt ||
     result?.exam?.isPracticeMode ||
-    result?.exam?.status === 'completed' || 
-    result?.exam?.status === 'published' || 
+    result?.exam?.status === 'completed' ||
+    result?.exam?.status === 'published' ||
     (result?.exam?.endTime && new Date(result.exam.endTime) <= new Date());
 
   return (
@@ -119,22 +119,22 @@ export default function ExamResultPage() {
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2" />
 
       <div className="max-w-5xl mx-auto space-y-12 relative z-10" id="result-content">
-         
+
          {/* 1. Ritual Header */}
          <div className="flex flex-col items-center text-center space-y-6">
-            <motion.div 
+            <motion.div
                initial={{ scale: 0, rotate: -20 }}
                animate={{ scale: 1, rotate: 0 }}
                className="h-24 w-24 rounded-3xl bg-gradient-to-br from-brand-500/20 to-blue-500/20 border border-border flex items-center justify-center shadow-2xl relative"
             >
                {result.isPassed ? (
-                  <Trophy className="h-12 w-12 text-brand-500" />
+                  <Trophy className="h-12 w-12 text-brand-700 dark:text-brand-500" />
                ) : (
-                  <ShieldCheck className="h-12 w-12 text-red-500" />
+                  <ShieldCheck className="h-12 w-12 text-red-700 dark:text-red-500" />
                )}
                {isPerfect && (
-                  <motion.div 
-                     animate={{ scale: [1, 1.2, 1] }} 
+                  <motion.div
+                     animate={{ scale: [1, 1.2, 1] }}
                      transition={{ repeat: Infinity }}
                      className="absolute -top-2 -right-2 h-8 w-8 rounded-full bg-yellow-500 flex items-center justify-center shadow-lg"
                   >
@@ -145,34 +145,34 @@ export default function ExamResultPage() {
 
             <div className="space-y-2">
                <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black uppercase italic tracking-tighter">
-                  Protocol <span className={result.isPassed ? "text-brand-500" : "text-red-500"}>
+                  Protocol <span className={result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500"}>
                     {result.isPassed ? "Successful" : "Failed"}
                   </span>
                </h1>
-               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground/50 italic px-4">Exam Title: {result.exam?.title}</p>
+               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground dark:text-muted-foreground/50 italic px-4">Exam Title: {result.exam?.title}</p>
             </div>
          </div>
 
           {/* 2. Primary Metrics HUD */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-6">
              <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-brand-500/5 border border-brand-500/10 flex flex-col items-center justify-center gap-2 group hover:border-brand-500/20 transition-all">
-                <CheckCircle2 className="h-5 w-5 text-brand-500 mb-2" />
-                <span className="text-3xl font-black italic text-brand-500">{result.totalCorrect || 0}</span>
-                <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/40">Correct Answers</span>
+                <CheckCircle2 className="h-5 w-5 text-brand-700 dark:text-brand-500 mb-2" />
+                <span className="text-3xl font-black italic text-brand-700 dark:text-brand-500">{result.totalCorrect || 0}</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/40">Correct Answers</span>
              </div>
 
              <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-red-500/5 border border-red-500/10 flex flex-col items-center justify-center gap-2 group hover:border-red-500/20 transition-all">
-                <XCircle className="h-5 w-5 text-red-500 mb-2" />
-                <span className="text-3xl font-black italic text-red-500">{result.totalWrong || 0}</span>
-                <span className="text-[8px] font-black uppercase tracking-widest text-red-500/40">Incorrect Answers</span>
+                <XCircle className="h-5 w-5 text-red-700 dark:text-red-500 mb-2" />
+                <span className="text-3xl font-black italic text-red-700 dark:text-red-500">{result.totalWrong || 0}</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-red-700 dark:text-red-500/40">Incorrect Answers</span>
              </div>
 
              <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-amber-500/5 border border-amber-500/10 flex flex-col items-center justify-center gap-2 group hover:border-amber-500/20 transition-all">
-                <Star className="h-5 w-5 text-amber-500 mb-2" />
-                <span className="text-3xl font-black italic text-amber-500">
+                <Star className="h-5 w-5 text-amber-700 dark:text-amber-500 mb-2" />
+                <span className="text-3xl font-black italic text-amber-700 dark:text-amber-500">
                    {result.totalNegativeMarks > 0 ? `-${result.totalNegativeMarks}` : '0'}
                 </span>
-                <span className="text-[8px] font-black uppercase tracking-widest text-amber-500/40">Negative Penalty</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-500/40">Negative Penalty</span>
              </div>
 
 
@@ -181,35 +181,35 @@ export default function ExamResultPage() {
                   "absolute inset-0 bg-gradient-to-br opacity-[0.03]",
                   result.isPassed ? "from-brand-500" : "from-red-500"
                 )} />
-                <Target className={cn("h-5 w-5 mb-2", result.isPassed ? "text-brand-500" : "text-red-500")} />
+                <Target className={cn("h-5 w-5 mb-2", result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500")} />
                 <div className="flex items-baseline gap-1">
                    <span className="text-3xl font-black italic text-foreground">{result.totalMarksObtained}</span>
-                   <span className="text-xs font-bold text-muted-foreground/50">/ {result.totalMarks}</span>
+                   <span className="text-xs font-bold text-muted-foreground dark:text-muted-foreground/50">/ {result.totalMarks}</span>
                 </div>
-                <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">Marks Obtained</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">Marks Obtained</span>
              </div>
           </div>
 
          {/* 3. Detailed Question Breakdown */}
-         <div className="rounded-2xl sm:rounded-3xl md:rounded-[3rem] border border-border/50 bg-background p-2 sm:p-6 md:p-10 space-y-6 sm:space-y-8">
+         <div className="rounded-2xl sm:rounded-3xl md:rounded-[3rem] border border-border dark:border-border/50 bg-background p-2 sm:p-6 md:p-10 space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
-               <Binary className="h-4 w-4 text-muted-foreground/50" />
-               <h2 className="text-xs font-black uppercase tracking-[0.4em] text-muted-foreground/50">Question-by-Question Analysis</h2>
+               <Binary className="h-4 w-4 text-muted-foreground dark:text-muted-foreground/50" />
+               <h2 className="text-xs font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/50">Question-by-Question Analysis</h2>
             </div>
 
             {!isExamCompleted ? (
                <div className="flex flex-col items-center justify-center p-8 sm:p-16 text-center space-y-6 border border-dashed border-border rounded-2xl bg-muted/20">
                   <div className="h-20 w-20 rounded-full bg-brand-500/10 flex items-center justify-center mb-2">
-                     <Lock className="h-8 w-8 text-brand-500" />
+                     <Lock className="h-8 w-8 text-brand-700 dark:text-brand-500" />
                   </div>
                   <div className="space-y-4 max-w-lg">
                      <h3 className="text-xl sm:text-2xl font-black italic uppercase text-foreground">Analysis Locked</h3>
-                     
-                     <div className="py-4 border-y border-border/50">
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 block mb-2">Your Score</span>
+
+                     <div className="py-4 border-y border-border dark:border-border/50">
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50 block mb-2">Your Score</span>
                         <div className="flex items-baseline justify-center gap-1">
-                           <span className={cn("text-4xl font-black italic", result.isPassed ? "text-brand-500" : "text-red-500")}>{result.totalMarksObtained}</span>
-                           <span className="text-sm font-bold text-muted-foreground/50">/ {result.totalMarks}</span>
+                           <span className={cn("text-4xl font-black italic", result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500")}>{result.totalMarksObtained}</span>
+                           <span className="text-sm font-bold text-muted-foreground dark:text-muted-foreground/50">/ {result.totalMarks}</span>
                         </div>
                      </div>
 
@@ -223,7 +223,7 @@ export default function ExamResultPage() {
                {result.answers.map((answer: any, idx: number) => {
                  const examQuestion = result.exam?.questions?.find((q: any) => String(q._id) === String(answer.questionId));
                  const isUnattempted = !answer.studentAnswer || answer.studentAnswer.trim() === '';
-                 
+
                  // Determine the correct answer text
                  let correctAnswerText = '';
                  let correctOptionIndex = -1;
@@ -235,36 +235,36 @@ export default function ExamResultPage() {
                         correctAnswerText = String(examQuestion.correctAnswer || '').trim();
                     }
                  }
-                 
+
                  // Status styling
                  let statusColor = "border-border bg-muted/50";
-                 let statusBadge = "bg-muted text-muted-foreground/50";
+                 let statusBadge = "bg-muted text-muted-foreground dark:text-muted-foreground/50";
                  let statusText = "Skipped";
                  let StatusIcon = Binary;
-                 
+
                  if (!isUnattempted) {
                      if (answer.isCorrect) {
                          statusColor = "border-brand-500/20 bg-brand-500/[0.03]";
-                         statusBadge = "bg-brand-500/10 text-brand-500";
+                         statusBadge = "bg-brand-500/10 text-brand-700 dark:text-brand-500";
                          statusText = "Correct";
                          StatusIcon = CheckCircle2;
                      } else {
                          statusColor = "border-red-500/20 bg-red-500/[0.03]";
-                         statusBadge = "bg-red-500/10 text-red-500";
+                         statusBadge = "bg-red-500/10 text-red-700 dark:text-red-500";
                          statusText = "Wrong";
                          StatusIcon = XCircle;
                      }
                  }
-                 
+
                  const isMcqType = examQuestion?.type === 'mcq' || examQuestion?.type === 'true_false';
-                 
+
                  return (
                  <div key={idx} className={cn("rounded-2xl sm:rounded-3xl border p-3 sm:p-5 md:p-8 transition-all space-y-3 sm:space-y-5", statusColor)}>
                     {/* Question Header */}
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                        <div className="flex items-start gap-3 md:gap-4 min-w-0 flex-1">
                           <div className="flex items-center gap-2 shrink-0 mt-1">
-                             <span className="text-[10px] font-black text-muted-foreground/50 tabular-nums w-6">Q{idx + 1}</span>
+                             <span className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground/50 tabular-nums w-6">Q{idx + 1}</span>
                              <div className={cn("h-7 w-7 rounded-lg flex items-center justify-center shrink-0", statusBadge)}>
                                 <StatusIcon className="h-3.5 w-3.5" />
                              </div>
@@ -278,9 +278,9 @@ export default function ExamResultPage() {
                              )}
                              {examQuestion?.questionImageUrl && (
                                 <div className="mt-2 mb-4 rounded-xl overflow-hidden bg-background/50 p-2 border border-border">
-                                   <img 
-                                      src={examQuestion.questionImageUrl} 
-                                      alt="Question Illustration" 
+                                   <img
+                                      src={examQuestion.questionImageUrl}
+                                      alt="Question Illustration"
                                       className="max-w-full max-h-[250px] object-contain mx-auto"
                                    />
                                 </div>
@@ -290,13 +290,13 @@ export default function ExamResultPage() {
                                    {statusText}
                                 </Badge>
                                 {examQuestion?.marks && (
-                                   <span className="text-[9px] font-bold text-muted-foreground/40">{examQuestion.marks} marks</span>
+                                   <span className="text-[9px] font-bold text-muted-foreground dark:text-muted-foreground/40">{examQuestion.marks} marks</span>
                                 )}
                              </div>
                           </div>
                        </div>
                        <div className="text-left sm:text-right shrink-0 pl-10 sm:pl-0 mt-2 sm:mt-0">
-                          <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-500" : answer.marksObtained > 0 ? "text-brand-500" : "text-muted-foreground/50")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
+                          <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-700 dark:text-red-500" : answer.marksObtained > 0 ? "text-brand-700 dark:text-brand-500" : "text-muted-foreground dark:text-muted-foreground/50")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
                        </div>
                     </div>
 
@@ -309,28 +309,28 @@ export default function ExamResultPage() {
                              const studentAnsClean = String(answer.studentAnswer || '').trim().toUpperCase();
                              const isStudentPick = studentAnsClean === String(option).trim().toUpperCase() || studentAnsClean === optionLabel;
                              const isWrongPick = isStudentPick && !answer.isCorrect;
-                             
-                             let optionStyle = "border-border/50 bg-muted/50 text-muted-foreground/80";
-                             let labelStyle = "border-border text-muted-foreground/50";
+
+                             let optionStyle = "border-border dark:border-border/50 bg-muted/50 text-muted-foreground dark:text-muted-foreground/80";
+                             let labelStyle = "border-border text-muted-foreground dark:text-muted-foreground/50";
                              let iconEl = null;
-                             
+
                              if (isCorrectOption) {
-                                optionStyle = "border-brand-500/30 bg-brand-500/[0.06] text-brand-400";
-                                labelStyle = "border-brand-500/40 text-brand-500 bg-brand-500/10";
-                                iconEl = <CheckCircle2 className="h-4 w-4 text-brand-500 shrink-0" />;
+                                optionStyle = "border-brand-500/30 bg-brand-500/[0.06] text-brand-700 dark:text-brand-400";
+                                labelStyle = "border-brand-500/40 text-brand-700 dark:text-brand-500 bg-brand-500/10";
+                                iconEl = <CheckCircle2 className="h-4 w-4 text-brand-700 dark:text-brand-500 shrink-0" />;
                              }
                              if (isWrongPick) {
-                                optionStyle = "border-red-500/30 bg-red-500/[0.06] text-red-400";
-                                labelStyle = "border-red-500/40 text-red-500 bg-red-500/10";
-                                iconEl = <XCircle className="h-4 w-4 text-red-500 shrink-0" />;
+                                optionStyle = "border-red-500/30 bg-red-500/[0.06] text-red-700 dark:text-red-400";
+                                labelStyle = "border-red-500/40 text-red-700 dark:text-red-500 bg-red-500/10";
+                                iconEl = <XCircle className="h-4 w-4 text-red-700 dark:text-red-500 shrink-0" />;
                              }
                              // If student picked the correct one
                              if (isStudentPick && answer.isCorrect) {
-                                optionStyle = "border-brand-500/40 bg-brand-500/10 text-brand-300 shadow-[0_0_20px_rgba(16,185,129,0.05)]";
+                                optionStyle = "border-brand-500/40 bg-brand-500/10 text-brand-700 dark:text-brand-300 shadow-[0_0_20px_rgba(16,185,129,0.05)]";
                                 labelStyle = "border-brand-500 text-foreground bg-brand-600";
-                                iconEl = <CheckCircle2 className="h-4 w-4 text-brand-400 shrink-0" />;
+                                iconEl = <CheckCircle2 className="h-4 w-4 text-brand-700 dark:text-brand-400 shrink-0" />;
                              }
-                             
+
                              return (
                                 <div key={optIdx} className={cn("flex items-center gap-2 sm:gap-3 p-2 sm:p-3 md:p-4 rounded-2xl border transition-all", optionStyle)}>
                                    <div className={cn("h-7 w-7 rounded-full border-2 flex items-center justify-center text-[10px] font-black shrink-0", labelStyle)}>
@@ -340,17 +340,17 @@ export default function ExamResultPage() {
                                       {option && <MathRenderer content={option} />}
                                       {examQuestion.optionImageUrls && examQuestion.optionImageUrls[optIdx] && (
                                          <div className="mt-2">
-                                            <img 
-                                               src={examQuestion.optionImageUrls[optIdx]} 
-                                               alt={`Option ${optionLabel}`} 
-                                               className="max-h-[100px] object-contain rounded-md border border-border/50"
+                                            <img
+                                               src={examQuestion.optionImageUrls[optIdx]}
+                                               alt={`Option ${optionLabel}`}
+                                               className="max-h-[100px] object-contain rounded-md border border-border dark:border-border/50"
                                             />
                                          </div>
                                       )}
                                    </span>
                                    {iconEl}
                                    {isStudentPick && (
-                                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/50 shrink-0 hidden sm:inline-block">Your Pick</span>
+                                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/50 shrink-0 hidden sm:inline-block">Your Pick</span>
                                    )}
                                 </div>
                              );
@@ -363,14 +363,14 @@ export default function ExamResultPage() {
                        <div className="ml-0 md:ml-[3.5rem] space-y-3">
                           {!isUnattempted && (
                              <div className={cn("p-4 rounded-2xl border", answer.isCorrect ? "border-brand-500/20 bg-brand-500/5" : "border-red-500/20 bg-red-500/5")}>
-                                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 block mb-1">Your Answer</span>
-                                <p className={cn("text-sm font-semibold leading-relaxed", answer.isCorrect ? "text-brand-400" : "text-red-400")}>{answer.studentAnswer}</p>
+                                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/50 block mb-1">Your Answer</span>
+                                <p className={cn("text-sm font-semibold leading-relaxed", answer.isCorrect ? "text-brand-700 dark:text-brand-400" : "text-red-700 dark:text-red-400")}>{answer.studentAnswer}</p>
                              </div>
                           )}
                           {(!answer.isCorrect || isUnattempted) && correctAnswerText && (
                              <div className="p-4 rounded-2xl border border-brand-500/20 bg-brand-500/5">
-                                <span className="text-[9px] font-black uppercase tracking-widest text-brand-500/60 block mb-1">Correct Answer</span>
-                                <p className="text-sm font-semibold text-brand-400 leading-relaxed">{correctAnswerText}</p>
+                                <span className="text-[9px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/60 block mb-1">Correct Answer</span>
+                                <p className="text-sm font-semibold text-brand-700 dark:text-brand-400 leading-relaxed">{correctAnswerText}</p>
                              </div>
                           )}
                        </div>
@@ -380,8 +380,8 @@ export default function ExamResultPage() {
                     {(examQuestion?.explanation || examQuestion?.explanationImageUrl) && (
                        <div className="ml-0 md:ml-[3.5rem] p-5 rounded-2xl bg-blue-500/[0.04] border border-blue-500/10">
                           <div className="flex items-center gap-2 mb-3">
-                             <Zap className="h-3.5 w-3.5 text-blue-500" />
-                             <span className="text-[9px] font-black uppercase tracking-widest text-blue-500">Solution</span>
+                             <Zap className="h-3.5 w-3.5 text-blue-700 dark:text-blue-500" />
+                             <span className="text-[9px] font-black uppercase tracking-widest text-blue-700 dark:text-blue-500">Solution</span>
                           </div>
                           {examQuestion?.explanation && (
                             <p className="text-sm font-medium text-foreground/90 whitespace-pre-wrap leading-relaxed">
@@ -404,14 +404,14 @@ export default function ExamResultPage() {
 
          {/* 4. Navigation Actions */}
          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 pt-6 sm:pt-10 no-print" data-html2canvas-ignore="true">
-            <Button 
+            <Button
                onClick={() => router.push('/dashboard')}
                className="h-14 sm:h-16 px-6 sm:px-12 rounded-[2rem] bg-white text-black hover:bg-brand-500 transition-all font-black uppercase tracking-[0.2em] text-[9px] sm:text-[10px] group shadow-2xl shadow-brand-500/10 w-full sm:w-auto"
             >
                Return to Dashboard <ArrowRight className="ml-3 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button 
-               variant="outline" 
+            <Button
+               variant="outline"
                onClick={handleDownloadPDF}
                className="h-14 sm:h-16 px-6 sm:px-10 rounded-[2rem] border-border bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-[0.2em] text-[9px] sm:text-[10px] w-full sm:w-auto"
             >

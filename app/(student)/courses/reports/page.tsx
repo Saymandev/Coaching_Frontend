@@ -5,22 +5,22 @@ import { useRouter } from 'next/navigation';
 import { useAnalytics } from '@/hooks/api/use-analytics';
 import { useAttendance } from '@/hooks/api/use-attendance';
 import { useResults } from '@/hooks/api/use-results';
-import { 
-  BarChart3, 
-  TrendingUp, 
-  Calendar, 
-  Target, 
-  Award, 
+import {
+  BarChart3,
+  TrendingUp,
+  Calendar,
+  Target,
+  Award,
   Activity,
   FileText
 } from 'lucide-react';
-import { 
-  AreaChart, 
-  Area, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ResponsiveContainer,
   PieChart,
   Pie,
@@ -60,48 +60,48 @@ export default function ReportsPage() {
 
   return (
     <div className="space-y-7 sm:space-y-12 pb-20 animate-in fade-in duration-1000 pt-3 sm:pt-8">
-      
+
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
-         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-brand-500/20 transition-all shadow-xl">
+         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border dark:border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-brand-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-brand-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
-                  <Activity className="h-6 w-6 text-brand-500" />
+                  <Activity className="h-6 w-6 text-brand-700 dark:text-brand-500" />
                </div>
-               <Badge className="bg-brand-500/10 text-brand-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">VITAL</Badge>
+               <Badge className="bg-brand-500/10 text-brand-700 dark:text-brand-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">VITAL</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Attendance Status</span>
+               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:opacity-20">Attendance Status</span>
                <p className="text-3xl font-black italic text-foreground flex items-baseline gap-2">
-                  {summary?.percentage || 0}<span className="text-xs font-bold text-brand-500">%</span>
+                  {summary?.percentage || 0}<span className="text-xs font-bold text-brand-700 dark:text-brand-500">%</span>
                </p>
             </div>
          </div>
 
-         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-blue-500/20 transition-all shadow-xl">
+         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border dark:border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-blue-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-blue-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-                  <Target className="h-6 w-6 text-blue-500" />
+                  <Target className="h-6 w-6 text-blue-700 dark:text-blue-500" />
                </div>
-               <Badge className="bg-blue-500/10 text-blue-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">STABLE</Badge>
+               <Badge className="bg-blue-500/10 text-blue-700 dark:text-blue-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">STABLE</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Missions Completed</span>
+               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:opacity-20">Missions Completed</span>
                <p className="text-3xl font-black italic text-foreground">
-                  {pulse?.totalAssessments || 0}<span className="text-xs font-bold text-blue-400"> Cycles</span>
+                  {pulse?.totalAssessments || 0}<span className="text-xs font-bold text-blue-700 dark:text-blue-400"> Cycles</span>
                </p>
             </div>
          </div>
 
-         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-purple-500/20 transition-all shadow-xl">
+         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border dark:border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-purple-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-purple-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
-                  <Award className="h-6 w-6 text-purple-400" />
+                  <Award className="h-6 w-6 text-purple-700 dark:text-purple-400" />
                </div>
-               <Badge className="bg-purple-500/10 text-purple-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">ELITE</Badge>
+               <Badge className="bg-purple-500/10 text-purple-700 dark:text-purple-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">ELITE</Badge>
             </div>
             <div className="space-y-1 relative z-10">
                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Exam results</span>
@@ -109,17 +109,17 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-orange-500/20 transition-all shadow-xl">
+         <div className="p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] bg-background/40 border border-border dark:border-border/50 space-y-3 sm:space-y-4 relative overflow-hidden group hover:border-orange-500/20 transition-all shadow-xl">
             <div className="absolute top-0 right-0 p-8 -m-4 bg-orange-500/5 blur-2xl rounded-full" />
             <div className="flex items-center justify-between relative z-10">
                <div className="h-12 w-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                  <TrendingUp className="h-6 w-6 text-orange-500" />
+                  <TrendingUp className="h-6 w-6 text-orange-700 dark:text-orange-500" />
                </div>
-               <Badge className="bg-orange-500/10 text-orange-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">POSITIVE</Badge>
+               <Badge className="bg-orange-500/10 text-orange-700 dark:text-orange-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">POSITIVE</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Mastery Index</span>
-               <p className="text-3xl font-black italic text-foreground">{pulse?.mastery || '0.0'}<span className="text-xs font-bold text-orange-400">%</span></p>
+               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:opacity-20">Mastery Index</span>
+               <p className="text-3xl font-black italic text-foreground">{pulse?.mastery || '0.0'}<span className="text-xs font-bold text-orange-700 dark:text-orange-400">%</span></p>
             </div>
          </div>
       </div>
@@ -128,12 +128,12 @@ export default function ReportsPage() {
       <section className="space-y-6 md:space-y-8">
          <div className="flex items-center gap-3 sm:gap-4 px-2 sm:px-4">
             <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
-               <FileText className="h-4 w-4 sm:h-5 sm:w-5 text-orange-500" />
+               <FileText className="h-4 w-4 sm:h-5 sm:w-5 text-orange-700 dark:text-orange-500" />
             </div>
-            <h2 className="text-xl sm:text-2xl font-black uppercase italic tracking-tighter text-foreground">Operational <span className="text-orange-500">History</span></h2>
+            <h2 className="text-xl sm:text-2xl font-black uppercase italic tracking-tighter text-foreground">Operational <span className="text-orange-700 dark:text-orange-500">History</span></h2>
          </div>
 
-         <div className="overflow-x-auto rounded-2xl sm:rounded-[2.5rem] border border-border/50 bg-background/20 shadow-2xl custom-scrollbar-emerald">
+         <div className="overflow-x-auto rounded-2xl sm:rounded-[2.5rem] border border-border dark:border-border/50 bg-background/20 shadow-2xl custom-scrollbar-emerald">
             <table className="w-full text-left border-collapse min-w-[600px]">
                <thead>
                   <tr className="bg-muted/50">
@@ -145,8 +145,8 @@ export default function ReportsPage() {
                </thead>
                <tbody className="divide-y divide-border">
                   {(allResults || []).map((result: any, idx: number) => (
-                    <tr 
-                      key={idx} 
+                    <tr
+                      key={idx}
                       onClick={() => router.push(`/courses/exams/result/${result._id}`)}
                       className="group hover:bg-muted/50 transition-colors cursor-pointer"
                     >
@@ -158,7 +158,7 @@ export default function ReportsPage() {
                        <td className="p-4 sm:p-6">
                           <Badge className={cn(
                              "border-none text-[8px] font-black uppercase tracking-widest px-2 sm:px-3 py-1",
-                             result.isPassed ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"
+                             result.isPassed ? "bg-brand-500/10 text-brand-700 dark:text-brand-500" : "bg-red-500/10 text-red-700 dark:text-red-500"
                           )}>
                              {result.isPassed ? 'Passed' : 'Not passed'}
                           </Badge>
@@ -167,7 +167,7 @@ export default function ReportsPage() {
                           <span className="text-base sm:text-lg font-black italic text-foreground/80">{result.totalMarksObtained}</span>
                        </td>
                        <td className="p-4 sm:p-6 text-center">
-                          <span className="text-[9px] sm:text-[10px] font-bold text-muted-foreground/30 uppercase tracking-widest">
+                          <span className="text-[9px] sm:text-[10px] font-bold text-muted-foreground dark:text-muted-foreground/30 uppercase tracking-widest">
                              {new Date(result.submittedAt).toLocaleDateString()}
                           </span>
                        </td>
@@ -180,14 +180,14 @@ export default function ReportsPage() {
 
       {/* Visualization Matrix */}
       <div className="grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12">
-         <div className="lg:col-span-8 p-5 sm:p-8 lg:p-12 rounded-[1.75rem] sm:rounded-[3.5rem] bg-background border border-border/50 relative overflow-hidden group shadow-2xl">
+         <div className="lg:col-span-8 p-5 sm:p-8 lg:p-12 rounded-[1.75rem] sm:rounded-[3.5rem] bg-background border border-border dark:border-border/50 relative overflow-hidden group shadow-2xl">
             <div className="relative z-10 space-y-8 h-full flex flex-col">
                <div className="flex items-center justify-between">
                   <div className="space-y-1">
-                     <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Mark <span className="text-blue-500">Telemetry</span></h2>
-                     <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Chronological Performance Mapping</p>
+                     <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Mark <span className="text-blue-700 dark:text-blue-500">Telemetry</span></h2>
+                     <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/40">Chronological Performance Mapping</p>
                   </div>
-                  <Calendar className="h-6 w-6 text-muted-foreground/50" />
+                  <Calendar className="h-6 w-6 text-muted-foreground dark:text-muted-foreground/50" />
                </div>
 
                <div className="flex-1 w-full min-h-[220px] sm:min-h-[300px]">
@@ -202,7 +202,7 @@ export default function ReportsPage() {
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
                         <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={10} tickLine={false} axisLine={false} />
                         <YAxis stroke="var(--muted-foreground)" fontSize={10} tickLine={false} axisLine={false} />
-                        <Tooltip 
+                        <Tooltip
                            contentStyle={{ backgroundColor: 'var(--background)', border: '1px solid var(--border)', borderRadius: '1rem', color: 'var(--foreground)' }}
                            itemStyle={{ color: '#3b82f6', fontWeight: 'bold' }}
                          labelStyle={{ color: 'var(--foreground)', fontSize: '10px', fontWeight: 'bold', marginBottom: '4px' }}/>
@@ -213,11 +213,11 @@ export default function ReportsPage() {
             </div>
          </div>
 
-         <div className="lg:col-span-4 p-5 sm:p-8 lg:p-12 rounded-[1.75rem] sm:rounded-[3.5rem] bg-background border border-border/50 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
+         <div className="lg:col-span-4 p-5 sm:p-8 lg:p-12 rounded-[1.75rem] sm:rounded-[3.5rem] bg-background border border-border dark:border-border/50 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
             <div className="relative z-10 w-full space-y-8">
                <div className="space-y-1">
-                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Engagement <span className="text-brand-500">Pulse</span></h2>
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Present vs Absent Logic</p>
+                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Engagement <span className="text-brand-700 dark:text-brand-500">Pulse</span></h2>
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/40">Present vs Absent Logic</p>
                </div>
 
                <div className="h-48 w-full relative">
@@ -232,17 +232,17 @@ export default function ReportsPage() {
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
                      <span className="text-3xl font-black text-foreground italic leading-none">{summary?.percentage || 100}%</span>
-                     <span className="text-[8px] font-black uppercase tracking-widest text-brand-500 mt-1">OPERATIONAL</span>
+                     <span className="text-[8px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500 mt-1">OPERATIONAL</span>
                   </div>
                </div>
 
                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
-                     <span className="text-[8px] font-black uppercase tracking-widest text-brand-500/60">Sessions Present</span>
+                  <div className="p-4 rounded-2xl bg-muted/50 border border-border dark:border-border/50 space-y-1">
+                     <span className="text-[8px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/60">Sessions Present</span>
                      <p className="text-xl font-black text-foreground">{summary?.present || 0}</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-1">
-                     <span className="text-[8px] font-black uppercase tracking-widest text-red-500/60">Sessions Absent</span>
+                  <div className="p-4 rounded-2xl bg-muted/50 border border-border dark:border-border/50 space-y-1">
+                     <span className="text-[8px] font-black uppercase tracking-widest text-red-700 dark:text-red-500/60">Sessions Absent</span>
                      <p className="text-xl font-black text-foreground">{(summary?.total || 0) - (summary?.present || 0)}</p>
                   </div>
                </div>

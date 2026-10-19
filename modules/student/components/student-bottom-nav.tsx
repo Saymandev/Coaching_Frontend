@@ -98,7 +98,7 @@ export const StudentBottomNav = () => {
           absolute
           inset-0
           border-t
-          border-border/50
+          border-border dark:border-border/50
           bg-background/85
           shadow-[0_-10px_30px_rgba(0,0,0,0.18)]
           backdrop-blur-2xl
@@ -168,7 +168,7 @@ export const StudentBottomNav = () => {
                   active:scale-95
                 `,
                 isActive
-                  ? 'text-brand-500'
+                  ? 'text-brand-700 dark:text-brand-500'
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
@@ -265,8 +265,8 @@ export const StudentBottomNav = () => {
                       sm:tracking-normal
                     `,
                     isActive
-                      ? 'text-brand-500'
-                      : 'text-muted-foreground/70',
+                      ? 'text-brand-700 dark:text-brand-500'
+                      : 'text-muted-foreground dark:text-muted-foreground/70',
                   )}
                 >
                   {item.name}
