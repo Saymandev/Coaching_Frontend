@@ -37,7 +37,7 @@ function FeatureCard({ feature, index }: { feature: FeatureItem; index: number }
         <>
           <div className="absolute inset-0 rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-br from-emerald-500/10 to-transparent" />
           <div className="absolute -right-8 -bottom-8 md:right-2 md:bottom-2 w-36 h-36 md:w-56 md:h-56 opacity-20 pointer-events-none transition-all duration-700 group-hover:scale-110 group-hover:opacity-35">
-            <img src="/logo.png" alt="" className="w-full h-full object-contain" />
+            <img src="/logo.png?v=20261019" alt="" className="w-full h-full object-contain" />
           </div>
         </>
       )}

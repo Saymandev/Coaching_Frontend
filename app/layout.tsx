@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   title: "Zahid Admission Care",
   description: "University admission coaching in Rangpur for SSC and HSC students.",
   metadataBase: new URL("https://www.zahidadmission-care.com"),
+  icons: {
+    icon: [{ url: '/favicon.ico?v=20261019', sizes: '16x16 32x32 48x48' }],
+    apple: [{ url: '/apple-touch-icon.png?v=20261019', sizes: '180x180' }],
+  },
   appleWebApp: {
     capable: true,
     title: "Zahid Admission Care",

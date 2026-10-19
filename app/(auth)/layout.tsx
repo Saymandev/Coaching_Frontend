@@ -40,7 +40,7 @@ export default function AuthLayout({
 
       <div className="mb-10 flex flex-col items-center gap-5 relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
         <div className="w-20 h-20 rounded-[2rem] border border-brand-500/30 bg-background/80 p-2 shadow-2xl shadow-brand-500/20">
-          <img src="/logo.png" alt="Zahid Admission Care" className="h-full w-full object-contain" />
+          <img src="/logo.png?v=20261019" alt="Zahid Admission Care" className="h-full w-full object-contain" />
         </div>
         <div className="flex flex-col items-center text-center">
           <span className="text-3xl font-black tracking-tighter uppercase italic leading-none">ZAHID ADMISSION</span>

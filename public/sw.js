@@ -17,8 +17,8 @@ self.addEventListener('push', (event) => {
   } catch { /* Never navigate to untrusted URLs. */ }
   event.waitUntil(self.registration.showNotification(data.title || 'Zahid Admission Care', {
     body: data.body || 'You have a new notification.',
-    icon: '/logo.png',
-    badge: '/logo.png',
+    icon: '/logo.png?v=20261019',
+    badge: '/logo.png?v=20261019',
     tag: data.tag,
     data: { url: target.href },
   }));

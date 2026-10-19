@@ -253,7 +253,7 @@ export default function ResultsPage() {
           month: 'long',
           day: 'numeric',
         });
-        const logoImgTag = `<img src="https://res.cloudinary.com/dy9yjhmex/image/upload/v1785080222/curriculum_assets/uagp7axt6xh4jkkcxnmh.jpg" style="height: 60px; width: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;" alt="Logo" />`;
+        const logoImgTag = `<img src="${window.location.origin}/logo.png?v=20261019" style="height: 60px; width: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;" alt="Logo" />`;
 
         const hasGrace = isCombinedMode 
            ? allResults.some(r => (r.graceMarks || 0) > 0) 

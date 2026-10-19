@@ -22,7 +22,7 @@ export function LandingFooter({ data }: { data: ContactData }) {
         <div className="space-y-4">
           <Link href="/" className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center overflow-hidden">
-              <img src="/logo.png" alt="Logo" className="w-full h-full object-contain p-1" />
+              <img src="/logo.png?v=20261019" alt="Logo" className="w-full h-full object-contain p-1" />
             </div>
             <div className="flex flex-col">
               <span className="text-base font-black text-white tracking-tight leading-none">

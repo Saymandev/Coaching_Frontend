@@ -80,7 +80,7 @@ export default async function TeachersPage() {
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-white/10 to-transparent border border-white/10 overflow-hidden flex items-center justify-center shadow-2xl">
-                  <img src="/logo.png" alt="Logo" className="w-8 h-8 object-contain" />
+                  <img src="/logo.png?v=20261019" alt="Logo" className="w-8 h-8 object-contain" />
                 </div>
                 <div className="flex flex-col">
                   <span className="text-base font-black tracking-tight text-white/90">জাহিদ এডমিশন কেয়ার</span>
