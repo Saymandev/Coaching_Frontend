@@ -27,6 +27,7 @@ import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MathRenderer } from '@/components/ui/math-renderer';
 import { draftMatchesRecovery } from '@/lib/exam-device-recovery';
+import { ExamWriteCoordinator } from '@/lib/exam-write-coordinator';
 
 type LocalExamDraft = {
   answers: Record<string, string>;
@@ -101,6 +102,16 @@ export default function ExamCockpitPage() {
   const [hasSavedDraft, setHasSavedDraft] = useState(false);
 
   const hasHydratedAttempt = useRef(false);
+  const writes = useRef(new ExamWriteCoordinator());
+  const [submissionState, setSubmissionState] = useState<'idle' | 'submitting' | 'submitted' | 'uncertain'>('idle');
+  const autosaveWrite = autosave.mutateAsync;
+
+  useEffect(() => {
+    // Recreate on effect setup for Strict Mode, and stop late queued callbacks
+    // from touching this attempt after unmount.
+    writes.current = new ExamWriteCoordinator();
+    return () => writes.current.close();
+  }, [attemptId]);
 
   const attemptExpiresAtRef = useRef<number | null>(null);
 
@@ -120,6 +131,7 @@ export default function ExamCockpitPage() {
     hasHydratedAttempt.current = true;
 
     if (attempt.isCompleted) {
+      writes.current.close();
       router.push(
         `/courses/exams/result/${attemptId}`,
       );
@@ -213,6 +225,7 @@ export default function ExamCockpitPage() {
 
   const triggerViolation = useCallback(() => {
     if (
+      !writes.current.active ||
       !attempt ||
       attempt.isCompleted ||
       !isFullscreenReady ||
@@ -253,6 +266,8 @@ export default function ExamCockpitPage() {
             data.terminated &&
             data.resultId
           ) {
+            writes.current.close();
+            setSubmissionState('submitted');
             if (document.fullscreenElement) {
               document
                 .exitFullscreen?.()
@@ -442,6 +457,7 @@ export default function ExamCockpitPage() {
       nextAnswers = answers,
       nextFlags = flaggedQuestions,
     ) => {
+      if (!writes.current.active) return;
       try {
         window.localStorage.setItem(
           getDraftStorageKey(
@@ -467,7 +483,7 @@ export default function ExamCockpitPage() {
   );
 
   const syncAttempt = useCallback(() => {
-    if (!attempt || attempt.isCompleted) {
+    if (!attempt || attempt.isCompleted || !writes.current.active) {
       return;
     }
 
@@ -482,16 +498,22 @@ export default function ExamCockpitPage() {
     setIsOnline(true);
     setSyncStatus('saving');
 
-    autosave.mutate(
-      {
+    const coordinator = writes.current;
+    const pending = coordinator.save(() => autosaveWrite({
         attemptId: attemptId as string,
         payload: {
           answers,
           flaggedQuestions,
         },
-      },
-      {
-        onSuccess: () => {
+      }));
+    if (!pending) return;
+    pending.then(() => {
+          if (!coordinator.active) return;
+          const latestDraft = readLocalDraft(attemptId as string);
+          // A save acknowledgement covers only its snapshot, not answers edited
+          // while the request was travelling to the server.
+          if (latestDraft && (JSON.stringify(latestDraft.answers) !== JSON.stringify(answers)
+            || JSON.stringify(latestDraft.flaggedQuestions) !== JSON.stringify(flaggedQuestions))) return;
           window.localStorage.removeItem(
             getDraftStorageKey(
               attemptId as string,
@@ -499,24 +521,21 @@ export default function ExamCockpitPage() {
           );
 
           setSyncStatus('saved');
-        },
-
-        onError: () => {
+        }, () => {
+          if (!coordinator.active) return;
           setSyncStatus('offline');
-        },
-      },
-    );
+        });
   }, [
     answers,
     attempt,
     attemptId,
-    autosave,
+    autosaveWrite,
     flaggedQuestions,
     persistDraft,
   ]);
 
   useEffect(() => {
-    if (!attempt || attempt.isCompleted) {
+    if (!attempt || attempt.isCompleted || submissionState !== 'idle') {
       return;
     }
 
@@ -536,9 +555,11 @@ export default function ExamCockpitPage() {
     flaggedQuestions,
     persistDraft,
     syncAttempt,
+    submissionState,
   ]);
 
   useEffect(() => {
+    if (submissionState !== 'idle') return;
     const goOffline = () => {
       setIsOnline(false);
       setSyncStatus('offline');
@@ -595,6 +616,7 @@ export default function ExamCockpitPage() {
   }, [
     persistDraft,
     syncAttempt,
+    submissionState,
   ]);
 
   // ------------------------------------------------------------
@@ -605,6 +627,7 @@ export default function ExamCockpitPage() {
     questionId: string,
     value: string,
   ) => {
+    if (!writes.current.active) return;
     setAnswers((prev) => ({
       ...prev,
       [questionId]: value,
@@ -614,6 +637,7 @@ export default function ExamCockpitPage() {
   const toggleFlag = (
     questionId: string,
   ) => {
+    if (!writes.current.active) return;
     setFlaggedQuestions((prev) =>
       prev.includes(questionId)
         ? prev.filter(
@@ -624,8 +648,8 @@ export default function ExamCockpitPage() {
   };
 
   const handleFinalSubmission =
-    useCallback(() => {
-      if (!attempt) return;
+    useCallback(async () => {
+      if (!attempt || !writes.current.active) return;
 
       if (!navigator.onLine) {
         persistDraft();
@@ -640,6 +664,15 @@ export default function ExamCockpitPage() {
 
         return;
       }
+
+      // Persist the final snapshot before locking draft writers.
+      persistDraft();
+      const coordinator = writes.current;
+      const ready = coordinator.beginSubmit();
+      if (!ready) return;
+      setSubmissionState('submitting');
+      await ready;
+      if (writes.current !== coordinator || !coordinator.submitting) return;
 
       const submissionAnswers =
         Object.entries(answers).map(
@@ -657,6 +690,8 @@ export default function ExamCockpitPage() {
         },
         {
           onSuccess: (data) => {
+            coordinator.close();
+            setSubmissionState('submitted');
             window.localStorage.removeItem(
               getDraftStorageKey(
                 attemptId as string,
@@ -675,8 +710,6 @@ export default function ExamCockpitPage() {
           },
 
           onError: (error: any) => {
-            persistDraft();
-
             const message =
               error?.response?.data?.message;
 
@@ -686,6 +719,8 @@ export default function ExamCockpitPage() {
               message ===
                 'This attempt has already been submitted'
             ) {
+              coordinator.close();
+              setSubmissionState('submitted');
               if (document.fullscreenElement) {
                 document
                   .exitFullscreen?.()
@@ -696,6 +731,13 @@ export default function ExamCockpitPage() {
                 `/courses/exams/result/${attemptId}`,
               );
             } else {
+              if (!error?.response || error.response.status >= 500) {
+                coordinator.uncertain();
+                setSubmissionState('uncertain');
+              } else {
+                coordinator.resume();
+                setSubmissionState('idle');
+              }
               setSyncStatus(
                 timeLeft === 0
                   ? 'expired'
@@ -731,6 +773,7 @@ export default function ExamCockpitPage() {
     if (
       !attempt ||
       attempt.isCompleted ||
+      submissionState !== 'idle' ||
       attemptExpiresAtRef.current === null
     ) {
       return;
@@ -782,7 +825,7 @@ export default function ExamCockpitPage() {
         window.clearInterval(timerId);
       }
     };
-  }, [attempt, persistDraft]);
+  }, [attempt, persistDraft, submissionState]);
 
   // ------------------------------------------------------------
   // Loading
@@ -1133,7 +1176,7 @@ export default function ExamCockpitPage() {
                     handleFinalSubmission();
                   }}
                   disabled={
-                    submitExam.isPending
+                    submissionState !== 'idle' || submitExam.isPending
                   }
                   className="flex-1 h-11 rounded-xl bg-red-600 hover:bg-red-700"
                 >
@@ -1148,6 +1191,13 @@ export default function ExamCockpitPage() {
       {/* ====================================================== */}
       {/* Offline / Expired Banner */}
       {/* ====================================================== */}
+
+      {submissionState === 'uncertain' && (
+        <div role="alert" className="shrink-0 bg-amber-500/15 px-4 py-3 text-center text-sm text-amber-700 dark:text-amber-400">
+          Submission confirmation was lost. Your draft is kept on this device. Reload to check the server status before continuing.
+          <Button variant="outline" size="sm" className="ml-3" onClick={() => window.location.reload()}>Check submission status</Button>
+        </div>
+      )}
 
       {(!isOnline ||
         syncStatus === 'expired') && (
@@ -1261,7 +1311,7 @@ export default function ExamCockpitPage() {
             onClick={() =>
               setShowSubmitReview(true)
             }
-            disabled={submitExam.isPending}
+            disabled={submissionState !== 'idle' || submitExam.isPending}
             className="h-9 md:h-12 px-3 md:px-8 bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-[0.1em] md:tracking-[0.2em] rounded-lg md:rounded-xl text-[9px] md:text-xs shadow-2xl shadow-red-600/20"
           >
             {submitExam.isPending
