@@ -257,8 +257,8 @@ export default function StudentExamsPage() {
                         }
                       }}
                     >
-                      <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                         <div className="h-12 w-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-700 dark:text-purple-500">
+                      <div className="flex w-full min-w-0 items-center gap-3 sm:w-auto sm:flex-1 sm:gap-4">
+                         <div className="h-12 w-12 shrink-0 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-700 dark:text-purple-500">
                             <ShieldCheck className="h-5 w-5" />
                          </div>
                          <div className="min-w-0 flex flex-col gap-1">
@@ -277,14 +277,14 @@ export default function StudentExamsPage() {
                          </div>
                       </div>
 
-                      <div className="flex w-full sm:w-auto items-center justify-end gap-2 sm:gap-3">
+                      <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-3 sm:w-auto sm:justify-end">
                         {result && isGraded && (
                            <>
-                             <div className="flex items-baseline gap-1 bg-muted/50 px-4 py-2 rounded-xl border border-border dark:border-border/50 group-hover:border-brand-500/20 transition-all">
-                                <span className="text-xl font-black italic text-purple-700 dark:text-purple-400 group-hover:text-brand-400 transition-colors">{result.totalMarksObtained}</span>
-                                <span className="text-[9px] font-black uppercase text-purple-700 dark:text-purple-500/30">/ {exam.totalMarks}</span>
+                             <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap bg-muted/50 px-4 py-2 rounded-xl border border-border dark:border-border/50 group-hover:border-brand-500/20 transition-all [overflow-wrap:normal]">
+                                <span className="shrink-0 text-xl font-black italic text-purple-700 dark:text-purple-400 group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors">{result.totalMarksObtained}</span>
+                                <span className="shrink-0 text-[9px] font-black uppercase text-purple-700 dark:text-purple-500/30">/ {exam.totalMarks}</span>
                              </div>
-                             <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-brand-500 group-hover:translate-x-1 transition-all" />
+                             <ChevronRight className="hidden h-5 w-5 shrink-0 text-muted-foreground group-hover:text-brand-500 group-hover:translate-x-1 transition-all sm:block" />
                            </>
                         )}
 
@@ -295,7 +295,7 @@ export default function StudentExamsPage() {
                               handleLaunch(exam._id || exam.id, true);
                             }}
                             disabled={startExam.isPending}
-                            className="h-10 px-3 sm:px-4 rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-500 hover:bg-blue-500 hover:text-white font-black uppercase tracking-[0.08em] sm:tracking-widest text-[9px] sm:text-[10px] transition-all"
+                            className="h-auto min-h-11 w-full min-w-0 px-3 py-3 sm:w-auto sm:px-4 rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-500 hover:bg-blue-500 hover:text-white font-black uppercase tracking-[0.08em] sm:tracking-widest text-[9px] sm:text-[10px] transition-all"
                           >
                              {startExam.isPending ? "SYNCING..." : "PRACTICE — OFFICIAL SCORE SAFE"}
                           </Button>

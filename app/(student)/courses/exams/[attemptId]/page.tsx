@@ -28,6 +28,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MathRenderer } from '@/components/ui/math-renderer';
 import { draftMatchesRecovery } from '@/lib/exam-device-recovery';
 import { ExamWriteCoordinator } from '@/lib/exam-write-coordinator';
+import { ExamService } from '@/services/exam-service';
+import { parseExamSubmissionReceipt } from '@/lib/exam-submission-receipt';
 
 type LocalExamDraft = {
   answers: Record<string, string>;
@@ -105,6 +107,30 @@ export default function ExamCockpitPage() {
   const writes = useRef(new ExamWriteCoordinator());
   const [submissionState, setSubmissionState] = useState<'idle' | 'submitting' | 'submitted' | 'uncertain'>('idle');
   const autosaveWrite = autosave.mutateAsync;
+  const [receiptMessage, setReceiptMessage] = useState('');
+  const [receiptChecking, setReceiptChecking] = useState(false);
+  const receiptPending = useRef(false);
+  const checkSubmissionReceipt = useCallback(async () => {
+    if (receiptPending.current) return;
+    receiptPending.current = true;
+    setReceiptChecking(true);
+    try {
+      const receipt = parseExamSubmissionReceipt(await ExamService.getSubmissionReceipt(attemptId as string), attemptId as string);
+      if (receipt.status === 'accepted') {
+        writes.current.close();
+        setSubmissionState('submitted');
+        window.localStorage.removeItem(getDraftStorageKey(attemptId as string));
+        router.replace(`/courses/exams/result/${receipt.resultId}`);
+      } else {
+        setReceiptMessage('The server has not recorded a result yet. Your draft is kept. Check again before taking another action.');
+      }
+    } catch {
+      setReceiptMessage('Could not verify submission status. Your draft is kept. Reconnect and check again.');
+    } finally {
+      receiptPending.current = false;
+      setReceiptChecking(false);
+    }
+  }, [attemptId, router]);
 
   useEffect(() => {
     // Recreate on effect setup for Strict Mode, and stop late queued callbacks
@@ -132,9 +158,8 @@ export default function ExamCockpitPage() {
 
     if (attempt.isCompleted) {
       writes.current.close();
-      router.push(
-        `/courses/exams/result/${attemptId}`,
-      );
+      setSubmissionState('submitted');
+      void checkSubmissionReceipt();
       return;
     }
 
@@ -727,9 +752,7 @@ export default function ExamCockpitPage() {
                   .catch(() => {});
               }
 
-              router.push(
-                `/courses/exams/result/${attemptId}`,
-              );
+              void checkSubmissionReceipt();
             } else {
               if (!error?.response || error.response.status >= 500) {
                 coordinator.uncertain();
@@ -755,6 +778,7 @@ export default function ExamCockpitPage() {
       router,
       submitExam,
       timeLeft,
+      checkSubmissionReceipt,
     ]);
 
   const handleFinalSubmissionRef =
@@ -1192,10 +1216,10 @@ export default function ExamCockpitPage() {
       {/* Offline / Expired Banner */}
       {/* ====================================================== */}
 
-      {submissionState === 'uncertain' && (
+      {(submissionState === 'uncertain' || submissionState === 'submitted') && (
         <div role="alert" className="shrink-0 bg-amber-500/15 px-4 py-3 text-center text-sm text-amber-700 dark:text-amber-400">
-          Submission confirmation was lost. Your draft is kept on this device. Reload to check the server status before continuing.
-          <Button variant="outline" size="sm" className="ml-3" onClick={() => window.location.reload()}>Check submission status</Button>
+          {receiptMessage || (submissionState === 'submitted' ? 'Loading your confirmed result…' : 'Submission confirmation was lost. Your draft is kept on this device. Check the server status before continuing.')}
+          <Button variant="outline" size="sm" className="ml-3" disabled={receiptChecking} onClick={() => void checkSubmissionReceipt()}>{receiptChecking ? 'Checking…' : 'Check submission status'}</Button>
         </div>
       )}
 

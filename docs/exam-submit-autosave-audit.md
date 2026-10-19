@@ -23,3 +23,12 @@ deadline changes, no audit deletion/suppression.
 
 Verification: four coordinator tests, frontend TypeScript and diff checks pass.
 Authenticated real-device submit/reconnect verification is still pending.
+
+Follow-up: the status-check action now reads GET /result/attempt/:id/receipt
+directly and validates ownership binding/status/result ID before navigation.
+Completed attempt hydration and terminal submit errors also resolve through this
+receipt. A not_recorded or failed read keeps the draft and write lock; it never
+replays a submission or claims result acceptance. The backend already supports
+attempt-ID result lookup, so this change improves explicit confirmation rather
+than fixing a demonstrated unsupported-ID API contract. Three receipt tests cover
+accepted, not-recorded and malformed/foreign responses.

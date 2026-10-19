@@ -39,6 +39,11 @@ export const ExamService = {
     return data;
   },
 
+  getSubmissionReceipt: async (attemptId: string): Promise<unknown> => {
+    const { data } = await api.get(`/result/attempt/${attemptId}/receipt`);
+    return data;
+  },
+
   submitExam: async (examId: string, attemptId: string, answers: any, isPracticeAttempt?: boolean) => {
     const { data } = await api.post<any>(`/exam/submit/${examId}/${attemptId}`, { answers, isPracticeAttempt });
     return data;
