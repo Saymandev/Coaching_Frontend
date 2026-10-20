@@ -21,13 +21,23 @@ type AcademicEntry = {
   isMe?: boolean;
 };
 
+type IdReference = string | { _id?: string } | undefined;
+type EnrollmentCourseReference = {
+  status?: string;
+  course?: IdReference;
+  batch?: { course?: IdReference };
+};
+
+const readId = (value: IdReference) => typeof value === 'string' ? value : value?._id || '';
+
 export default function AcademicLeaderboardPage() {
   const { courses, isLoading: coursesLoading } = useCourses({ limit: 100 });
   const { enrollments, isLoading: enrollmentsLoading } = useLearnerNexus();
   const [courseId, setCourseId] = useState<string>('');
-  const enrolledCourseIds = new Set(enrollments.map((enrollment: any) => String(
-    enrollment.course?._id || enrollment.batch?.course?._id || enrollment.batch?.course || '',
-  )));
+  const enrolledCourseIds = new Set(enrollments
+    .filter((enrollment: EnrollmentCourseReference) => ['ACTIVE', 'PAID_IN_FULL'].includes(enrollment.status || ''))
+    .map((enrollment: EnrollmentCourseReference) => readId(enrollment.course) || readId(enrollment.batch?.course))
+    .filter(Boolean));
   const enrolledCourses = courses.filter((course) => enrolledCourseIds.has(String(course._id)));
   const activeCourseId = courseId || enrolledCourses?.[0]?._id || '';
   const activeCourse = courses?.find((course) => course._id === activeCourseId);
@@ -38,6 +48,8 @@ export default function AcademicLeaderboardPage() {
     enabled: Boolean(activeCourseId),
   });
   const entries: AcademicEntry[] = data?.data || [];
+  const ownEntry = entries.find((entry) => entry.isMe);
+  const otherEntries = entries.filter((entry) => !entry.isMe);
 
   return (
     <div className="space-y-6 sm:space-y-10 pb-20">
@@ -84,6 +96,27 @@ export default function AcademicLeaderboardPage() {
         )}
       </section>
 
+      {ownEntry && (
+        <section aria-label="Your course rank" className="rounded-[2rem] border border-brand-500/30 bg-brand-500/5 p-5 shadow-sm sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-brand-700 dark:text-brand-500">
+                <Medal className="h-4 w-4" /> Your course rank
+              </div>
+              <p className="mt-2 text-sm font-bold">{activeCourse?.title || 'Selected course'}</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {ownEntry.examsTaken} published exams · {ownEntry.totalObtained}/{ownEntry.totalMarks} marks
+                {ownEntry.omrRoll ? ` · Roll ${ownEntry.omrRoll}` : ''}
+              </p>
+            </div>
+            <div className="flex items-center gap-3 text-right">
+              <span className="rounded-2xl bg-brand-500/10 px-4 py-2 text-2xl font-black text-brand-700 dark:text-brand-500">#{ownEntry.rank}</span>
+              <span className="text-xl font-black text-brand-700 dark:text-brand-500">{ownEntry.percentage.toFixed(2)}%</span>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-lg">
         <div className="border-b border-border px-5 py-5 sm:px-7">
           <h2 className="text-lg font-black">{activeCourse?.title || 'Academic ranking'}</h2>
@@ -94,13 +127,13 @@ export default function AcademicLeaderboardPage() {
           <div className="space-y-3 p-5 sm:p-7">
             {[1, 2, 3].map((item) => <Skeleton key={item} className="h-16 w-full rounded-xl" />)}
           </div>
-        ) : entries.length === 0 ? (
+        ) : otherEntries.length === 0 ? (
           <div className="p-8 text-center text-sm text-muted-foreground">
-            No eligible students yet. A student needs three published, graded exams in this course.
+            {ownEntry ? 'You are currently the only eligible student in this course.' : 'No eligible students yet. A student needs three published, graded exams in this course.'}
           </div>
         ) : (
           <div className="divide-y divide-border">
-            {entries.map((entry) => (
+            {otherEntries.map((entry) => (
               <div
                 key={entry.studentId}
                 className={`flex items-center gap-3 px-4 py-4 sm:gap-5 sm:px-7 ${entry.isMe ? 'bg-brand-50/50 dark:bg-brand-500/10' : ''}`}

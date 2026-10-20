@@ -6,6 +6,23 @@ import { useAuthStore } from '@/store/use-auth-store';
 
 const EMPTY_ARRAY: any[] = [];
 
+const getMutationErrorMessage = (error: unknown, fallback: string) => {
+  if (!error || typeof error !== 'object') return fallback;
+  const candidate = error as {
+    message?: unknown;
+    response?: { data?: { message?: unknown } };
+  };
+  const serverMessage = candidate.response?.data?.message;
+  if (Array.isArray(serverMessage)) {
+    const messages = serverMessage.filter((message): message is string => typeof message === 'string');
+    if (messages.length) return messages.join(' · ');
+  }
+  if (typeof serverMessage === 'string' && serverMessage.trim()) return serverMessage;
+  return typeof candidate.message === 'string' && candidate.message.trim()
+    ? candidate.message
+    : fallback;
+};
+
 export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -43,10 +60,10 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
           : "Your progress has been synchronized with the institutional matrix.",
       });
     },
-    onError: (error: any) => {
+    onError: (error: unknown) => {
       toast({
         title: "Synchronization Error",
-        description: error.message || "Failed to finalize lesson protocol.",
+        description: getMutationErrorMessage(error, 'Failed to finalize lesson protocol.'),
         variant: "destructive",
       });
     },
