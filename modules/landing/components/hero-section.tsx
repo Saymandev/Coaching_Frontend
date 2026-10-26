@@ -220,6 +220,12 @@ export function HeroSection({ data, statsData }: { data: HeroData; statsData?: S
               >
                 📞 কল করুন
               </a>
+              <Link
+                href="/download-app"
+                className="group w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-100 font-black text-sm sm:text-base tracking-wide hover:bg-emerald-400/20 transition-all duration-300 text-center"
+              >
+                📱 Student App ডাউনলোড
+              </Link>
             </div>
           </div>
         </div>
