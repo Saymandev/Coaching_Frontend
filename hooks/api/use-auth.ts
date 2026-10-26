@@ -4,6 +4,7 @@ import { useAuthStore } from '@/store/use-auth-store';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { resolvePostAuthPath } from '@/lib/auth-redirect';
+import { resetStudentAppDownloadPrompt } from '@/lib/student-app-download-prompt';
 
 export const useAuth = () => {
   const router = useRouter();
@@ -15,6 +16,7 @@ export const useAuth = () => {
     mutationFn: (credentials: any) => AuthService.login(credentials),
     onSuccess: (data) => {
       queryClient.clear();
+      resetStudentAppDownloadPrompt();
       setAuth(data.user, data.access_token);
       toast({
         title: 'Signed in',
@@ -57,6 +59,7 @@ export const useAuth = () => {
   const register = useMutation({
     mutationFn: (userData: any) => AuthService.register(userData),
     onSuccess: (data) => {
+      resetStudentAppDownloadPrompt();
       setAuth(data.user, data.access_token);
       toast({
         title: 'Enrollment Successful',

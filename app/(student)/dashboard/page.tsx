@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { MobileDashboardWelcome } from '@/modules/student/components/mobile-dashboard-welcome';
+import { AppDownloadPrompt } from '@/modules/student/components/app-download-prompt';
 
 import { useGamification } from '@/hooks/api/use-gamification';
 import { useLiveClasses } from '@/hooks/api/use-live-classes';
@@ -247,6 +248,7 @@ export default function StudentDashboard() {
           HERO
       ======================================================== */}
 
+      <AppDownloadPrompt />
       <MobileDashboardWelcome name={user?.fullName} level={syndicate?.level || 1} xp={syndicate?.totalXP || syndicate?.xp || 0} />
 
       <section
