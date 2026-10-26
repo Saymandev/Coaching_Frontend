@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { countOmrDuplicateMarks, isOmrDuplicateMark } from '@/lib/omr-marks';
 import { MathRenderer } from '@/components/ui/math-renderer';
 
 export default function ExamResultPage() {
@@ -102,6 +103,7 @@ export default function ExamResultPage() {
 
   if (!result) return null;
 
+  const duplicateMarks = countOmrDuplicateMarks(result.submissionSource, result.answers);
   const percentage = (result.totalMarksObtained / (result.totalMarks || 100)) * 100;
   const isPerfect = percentage === 100;
 
@@ -190,6 +192,7 @@ export default function ExamResultPage() {
              </div>
           </div>
 
+         {(duplicateMarks ?? 0) > 0 && <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 space-y-1"><p className="font-bold text-amber-800 dark:text-amber-300">Duplicate marks: {duplicateMarks}</p><p className="text-sm">একই প্রশ্নে একাধিক উত্তর দাগানো হয়েছে। নিচে প্রতিটি প্রশ্নের Duplicate mark status ও প্রাপ্ত marks দেখুন।</p></div>}
          {/* 3. Detailed Question Breakdown */}
          <div className="rounded-2xl sm:rounded-3xl md:rounded-[3rem] border border-border dark:border-border/50 bg-background p-2 sm:p-6 md:p-10 space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
@@ -222,6 +225,7 @@ export default function ExamResultPage() {
             <div className="grid gap-6">
                {result.answers.map((answer: any, idx: number) => {
                  const examQuestion = result.exam?.questions?.find((q: any) => String(q._id) === String(answer.questionId));
+                 const duplicateMark = isOmrDuplicateMark(result.submissionSource, answer.studentAnswer);
                  const isUnattempted = !answer.studentAnswer || answer.studentAnswer.trim() === '';
 
                  // Determine the correct answer text
@@ -242,7 +246,12 @@ export default function ExamResultPage() {
                  let statusText = "Skipped";
                  let StatusIcon = Binary;
 
-                 if (!isUnattempted) {
+                 if (duplicateMark) {
+                     statusColor = "border-amber-500/30 bg-amber-500/5";
+                     statusBadge = "bg-amber-500/10 text-amber-800 dark:text-amber-300";
+                     statusText = "Duplicate mark";
+                     StatusIcon = XCircle;
+                 } else if (!isUnattempted) {
                      if (answer.isCorrect) {
                          statusColor = "border-brand-500/20 bg-brand-500/[0.03]";
                          statusBadge = "bg-brand-500/10 text-brand-700 dark:text-brand-500";
@@ -300,6 +309,7 @@ export default function ExamResultPage() {
                        </div>
                     </div>
 
+                    {duplicateMark && <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm">একাধিক উত্তর দাগানো: এই প্রশ্নে OMR-এ একাধিক option দাগানো হয়েছে। নির্দিষ্ট একটি উত্তর নির্বাচিত হিসেবে দেখানো যাচ্ছে না। এই প্রশ্নের প্রাপ্ত marks পাশে দেখানো হয়েছে।</p>}
                     {/* MCQ Options Grid */}
                     {isMcqType && examQuestion?.options && examQuestion.options.length > 0 && (
                        <div className="grid gap-2.5 ml-0 md:ml-[3.5rem]">
@@ -307,7 +317,7 @@ export default function ExamResultPage() {
                              const optionLabel = String.fromCharCode(65 + optIdx);
                              const isCorrectOption = optIdx === correctOptionIndex;
                              const studentAnsClean = String(answer.studentAnswer || '').trim().toUpperCase();
-                             const isStudentPick = studentAnsClean === String(option).trim().toUpperCase() || studentAnsClean === optionLabel;
+                             const isStudentPick = !duplicateMark && (studentAnsClean === String(option).trim().toUpperCase() || studentAnsClean === optionLabel);
                              const isWrongPick = isStudentPick && !answer.isCorrect;
 
                              let optionStyle = "border-border dark:border-border/50 bg-muted/50 text-muted-foreground dark:text-muted-foreground/80";
@@ -364,7 +374,7 @@ export default function ExamResultPage() {
                           {!isUnattempted && (
                              <div className={cn("p-4 rounded-2xl border", answer.isCorrect ? "border-brand-500/20 bg-brand-500/5" : "border-red-500/20 bg-red-500/5")}>
                                 <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/50 block mb-1">Your Answer</span>
-                                <p className={cn("text-sm font-semibold leading-relaxed", answer.isCorrect ? "text-brand-700 dark:text-brand-400" : "text-red-700 dark:text-red-400")}>{answer.studentAnswer}</p>
+                                <p className={cn("text-sm font-semibold leading-relaxed", answer.isCorrect ? "text-brand-700 dark:text-brand-400" : "text-red-700 dark:text-red-400")}>{duplicateMark ? 'Duplicate mark — একাধিক উত্তর দাগানো' : answer.studentAnswer}</p>
                              </div>
                           )}
                           {(!answer.isCorrect || isUnattempted) && correctAnswerText && (
@@ -493,7 +503,7 @@ export default function ExamResultPage() {
                            <tr key={idx} style={{ background: answer.isCorrect ? '#f0fdf4' : '#fef2f2' }}>
                               <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', fontWeight: 'bold' }}>Question {idx + 1}</td>
                               <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', textAlign: 'center', color: answer.isCorrect ? '#16a34a' : '#dc2626', fontWeight: 'bold' }}>
-                                 {answer.isCorrect ? "Correct" : "Wrong"}
+                                 {isOmrDuplicateMark(result.submissionSource, answer.studentAnswer) ? "Duplicate mark" : !answer.studentAnswer?.trim() ? "Skipped" : answer.isCorrect ? "Correct" : "Wrong"}
                               </td>
                               <td style={{ padding: '8px 10px', border: '1px solid #e2e8f0', fontSize: '10px', textAlign: 'center', fontWeight: 'bold' }}>{answer.marksObtained}</td>
                            </tr>

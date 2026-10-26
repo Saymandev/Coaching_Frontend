@@ -1,5 +1,6 @@
 'use client';
 
+import { countOmrDuplicateMarks } from '@/lib/omr-marks';
 import { useRouter } from 'next/navigation';
 
 import { useAnalytics } from '@/hooks/api/use-analytics';
@@ -162,6 +163,7 @@ export default function ReportsPage() {
                           )}>
                              {result.isPassed ? 'Passed' : 'Not passed'}
                           </Badge>
+                          {(countOmrDuplicateMarks(result.submissionSource, result.answers) ?? 0) > 0 && <Badge className="bg-amber-500/10 text-amber-800 dark:text-amber-300">Duplicate marks: {countOmrDuplicateMarks(result.submissionSource, result.answers)}</Badge>}
                        </td>
                        <td className="p-4 sm:p-6 text-center">
                           <span className="text-base sm:text-lg font-black italic text-foreground/80">{result.totalMarksObtained}</span>
