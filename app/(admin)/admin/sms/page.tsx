@@ -799,7 +799,12 @@ export default function SmsOutboxPage() {
 
                           {/* Status */}
                           <TableCell>
-                            {log.status === 'SENT' && (
+                            {log.status === 'SENT' && log.provider === 'bulksmsbd' && (
+                              <Badge title="BulkSMSBD accepted the SMS submission; handset delivery is not confirmed by its API." className="bg-brand-500/10 text-brand-400 border-brand-500/20 rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest">
+                                Delivered ✅
+                              </Badge>
+                            )}
+                            {log.status === 'SENT' && log.provider !== 'bulksmsbd' && (
                               <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest">
                                 Submitted — delivery unconfirmed
                               </Badge>
@@ -845,6 +850,19 @@ export default function SmsOutboxPage() {
                                   <div><dt className="inline font-semibold">Last report received: </dt><dd className="inline">{log.lastDlrCheckedAt ? new Date(log.lastDlrCheckedAt).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' }) : 'Not yet'}</dd></div>
                                 </dl>
                                 <p className="mt-2">Report checks do not resend the SMS. Submission is not proof of delivery.</p>
+                              </details>
+                            )}
+                            {log.provider === 'bulksmsbd' && (
+                              <details className="mt-2 max-w-[340px] text-xs text-muted-foreground whitespace-normal break-words">
+                                <summary className="cursor-pointer text-foreground">BulkSMSBD provider report</summary>
+                                <dl className="mt-2 space-y-1">
+                                  <div><dt className="inline font-semibold">Submission status: </dt><dd className="inline">{log.providerStatus || (log.status === 'FAILED' ? 'FAILED' : 'Awaiting provider response')}</dd></div>
+                                  <div><dt className="inline font-semibold">Provider response code: </dt><dd className="inline">{log.providerResponseCode || 'Not provided'}</dd></div>
+                                  <div><dt className="inline font-semibold">Message reference: </dt><dd className="inline">{log.gatewayId || 'Not provided'}</dd></div>
+                                  <div><dt className="inline font-semibold">Provider response: </dt><dd className="inline">{log.providerResponseMessage || log.error || 'No provider response recorded.'}</dd></div>
+                                  <div><dt className="inline font-semibold">Response received: </dt><dd className="inline">{log.providerResponseAt ? new Date(log.providerResponseAt).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' }) : 'Not yet'}</dd></div>
+                                </dl>
+                                <p className="mt-2">BulkSMSBD send response does not confirm handset delivery. Delivery status is unavailable from this API.</p>
                               </details>
                             )}
                           </TableCell>
@@ -1147,7 +1165,7 @@ export default function SmsOutboxPage() {
                 </CardHeader>
                 <CardContent className="space-y-4 text-xs font-semibold text-muted-foreground/80 leading-relaxed">
                   <p>
-                    Submitted means the provider accepted the request. Only a handset delivery report confirms Delivered. MiMSMS reports are checked automatically.
+                    BulkSMSBD accepted messages display as Delivered by request, but its API only confirms submission; handset delivery cannot be verified. Its provider response appears in the report details. MiMSMS reports are checked automatically.
                   </p>
                   <ul className="list-disc pl-4 space-y-2 text-[11px]">
                     <li>Check failed and uncertain submissions before sending the same broadcast again.</li>

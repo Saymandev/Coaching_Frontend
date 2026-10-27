@@ -9,6 +9,9 @@ export interface SmsLog {
   provider?: string;
   gatewayId?: string;
   providerStatus?: string;
+  providerResponseCode?: string;
+  providerResponseMessage?: string;
+  providerResponseAt?: string;
   providerDlrCode?: string;
   operatorErrorCode?: string;
   deliveryDetail?: string;
