@@ -101,6 +101,8 @@ export const useStudents = (params?: any) => {
       totalPages: students.data.totalPages
     } : null,
     isLoading: students.isLoading,
+    isError: students.isError,
+    error: students.error,
     studentMe: studentMe.data || null,
     isMeLoading: studentMe.isLoading,
     createStudent,
