@@ -10,6 +10,8 @@ import { StudentNavbar } from '@/modules/student/components/student-navbar';
 import { StudentBottomNav } from '@/modules/student/components/student-bottom-nav';
 import { usePathname } from 'next/navigation';
 import { NotificationHandler } from '@/components/providers/notification-handler';
+import { useAuthStore } from '@/store/use-auth-store';
+import api from '@/lib/api-client';
 
 export default function StudentLayout({
   children,
@@ -25,9 +27,32 @@ export default function StudentLayout({
                       forceHideSidebar;
   
   // Enforce session security
-  const { token } = useSession();
+  const { token, user } = useSession();
+  const refreshUser = useAuthStore((state) => state.refreshUser);
+  const signOutRestrictedStudent = async () => {
+    try { await api.post('/auth/logout'); } catch { /* Local sign-out must still work if the network is unavailable. */ }
+    useAuthStore.getState().logout();
+  };
 
   if (!token) return null; // Prevent flicker during redirect
+
+  if (user?.isAccountRestricted) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-background p-5 text-foreground">
+        <section role="alert" className="w-full max-w-md rounded-2xl border border-border bg-card p-6 text-center shadow-lg">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10 text-destructive text-2xl" aria-hidden="true">!</div>
+          <h1 className="text-xl font-bold">Account restricted</h1>
+          <p className="mt-2 text-muted-foreground">Your account is restricted. Contact our office.</p>
+          <button className="mt-6 min-h-11 w-full rounded-xl border border-border px-4 font-semibold" onClick={() => { void refreshUser(); }}>
+            Check account status
+          </button>
+          <button className="mt-6 min-h-11 w-full rounded-xl bg-brand-600 px-4 font-semibold text-white" onClick={() => { void signOutRestrictedStudent(); }}>
+            Sign out
+          </button>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <QueryProvider>

@@ -91,6 +91,7 @@ export default function StudentsPage() {
     updateStudent, 
     removeStudent,
     toggleChatRestriction,
+    setAccountRestriction,
     resolvePeerRestriction
   } = useStudents({ 
     page,
@@ -120,6 +121,14 @@ export default function StudentsPage() {
     } else {
       setRestrictionTarget({ id: userId, name: student?.user?.fullName || student?.fullName || 'STUDENT' });
     }
+  };
+
+  const handleToggleAccountRestriction = (student: any) => {
+    const userId = student.user?._id || student.user;
+    const restricted = !student.user?.isAccountRestricted;
+    const name = student.user?.fullName || student.fullName || 'this student';
+    if (!userId || !window.confirm(`${restricted ? 'Restrict' : 'Restore access for'} ${name}?`)) return;
+    setAccountRestriction.mutate({ userId, restricted });
   };
 
   const handleResetPassword = (student: any) => {
@@ -605,6 +614,7 @@ export default function StudentsPage() {
             onDelete={handleDelete} 
             onView={handleEdit}
             onToggleChat={handleToggleChat}
+            onToggleAccountRestriction={handleToggleAccountRestriction}
             onResolvePeerBlock={(id) => resolvePeerRestriction.mutate(id)}
             onDownloadReport={handleDownloadReport}
             onResetPassword={handleResetPassword}

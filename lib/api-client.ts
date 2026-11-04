@@ -49,6 +49,13 @@ api.interceptors.response.use(
   async (error) => {
     const SCHOOLalRequest = error.config;
 
+    if (error.response?.status === 403 && error.response?.data?.code === 'ACCOUNT_RESTRICTED') {
+      try {
+        const { useAuthStore } = await import('@/store/use-auth-store');
+        useAuthStore.getState().updateUser({ isAccountRestricted: true });
+      } catch { /* The backend still blocks protected requests if the store is unavailable. */ }
+    }
+
     // Do not attempt to refresh tokens during Server-Side Rendering.
     if (typeof window === 'undefined') {
       return Promise.reject(error);

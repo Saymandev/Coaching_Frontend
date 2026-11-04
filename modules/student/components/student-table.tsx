@@ -35,12 +35,13 @@ interface StudentTableProps {
   onDelete: (id: string) => void;
   onView: (student: any) => void;
   onToggleChat: (userId: string) => void;
+  onToggleAccountRestriction: (student: any) => void;
   onResolvePeerBlock: (id: string) => void;
   onDownloadReport: (student: any) => void;
   onResetPassword: (student: any) => void;
 }
 
-export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onResolvePeerBlock, onDownloadReport, onResetPassword }: StudentTableProps) => {
+export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onToggleAccountRestriction, onResolvePeerBlock, onDownloadReport, onResetPassword }: StudentTableProps) => {
   return (
     <div className="rounded-2xl border border-border/50 bg-muted/50 overflow-x-auto no-scrollbar">
       <Table className="min-w-[600px] md:min-w-full">
@@ -118,6 +119,9 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onR
                         ) : (
                            <><MessageSquareOff className="h-4 w-4 text-amber-500" /> Mute Chat</>
                         )}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => onToggleAccountRestriction(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
+                        {student.user?.isAccountRestricted ? <><ShieldCheck className="h-4 w-4 text-brand-500" /> Restore account</> : <><ShieldCheck className="h-4 w-4 text-red-500" /> Restrict account</>}
                       </DropdownMenuItem>
                       {student.isPeerChatBlocked && (
                         <DropdownMenuItem 

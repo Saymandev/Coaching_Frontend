@@ -44,6 +44,11 @@ export const UserService = {
     return data;
   },
 
+  setAccountRestriction: async (userId: string, isAccountRestricted: boolean) => {
+    const { data } = await api.patch(`/user/${userId}/account-restriction`, { isAccountRestricted });
+    return data;
+  },
+
   reactivateUser: async (userId: string) => {
     const { data } = await api.patch(`/user/${userId}/reactivate`);
     return data;

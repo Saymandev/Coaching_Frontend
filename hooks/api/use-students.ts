@@ -72,6 +72,15 @@ export const useStudents = (params?: any) => {
     },
   });
 
+  const setAccountRestriction = useMutation({
+    mutationFn: ({ userId, restricted }: { userId: string; restricted: boolean }) => UserService.setAccountRestriction(userId, restricted),
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['students'] });
+      toast({ title: variables.restricted ? 'Account restricted' : 'Account access restored', description: variables.restricted ? 'The student will see a restriction notice after sign-in.' : 'The student can sign in and use the student portal again.' });
+    },
+    onError: (error: any) => toast({ title: 'Could not update account access', description: error.response?.data?.message || 'Please try again.', variant: 'destructive' }),
+  });
+
   const resolvePeerRestriction = useMutation({
     mutationFn: (id: string) => StudentService.resolvePeerRestriction(id),
     onSuccess: () => {
@@ -98,6 +107,7 @@ export const useStudents = (params?: any) => {
     updateStudent,
     removeStudent,
     toggleChatRestriction,
+    setAccountRestriction,
     resolvePeerRestriction,
     refetch: students.refetch,
   };

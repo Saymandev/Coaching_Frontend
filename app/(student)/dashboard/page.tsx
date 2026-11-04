@@ -250,6 +250,16 @@ export default function StudentDashboard() {
 
       <AppDownloadPrompt />
       <MobileDashboardWelcome name={user?.fullName} level={syndicate?.level || 1} xp={syndicate?.totalXP || syndicate?.xp || 0} />
+      {enrollments.length > 0 && (
+        <section aria-label="Your batches" className="rounded-2xl border border-brand-500/20 bg-brand-500/5 p-4 sm:p-5">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">Your batch</h2>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {Array.from(new Set<string>(enrollments.map((item: any) => item.batch?.name).filter((name: unknown): name is string => typeof name === 'string' && name.trim().length > 0))).map((name: string) => (
+              <span key={name} className="rounded-full bg-card px-3 py-1.5 text-sm font-semibold text-foreground shadow-sm">{name}</span>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section
         className="

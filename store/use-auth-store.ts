@@ -8,6 +8,7 @@ interface User {
   email: string;
   role: string;
   isChatRestricted?: boolean;
+  isAccountRestricted?: boolean;
   chatRestrictedUntil?: string;
   chatRestrictionReason?: string;
   avatarUrl?: string;
@@ -75,7 +76,7 @@ export const useAuthStore = create<AuthState>()(
       },
       refreshUser: async () => {
         try {
-          const { data } = await api.get('/user/me');
+          const { data } = await api.get('/auth/account-status');
           const currentState = get();
 
           const updatedUser = {
