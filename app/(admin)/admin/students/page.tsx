@@ -87,6 +87,8 @@ export default function StudentsPage() {
     students, 
     pagination,
     isLoading,
+    isError,
+    error,
     createStudent, 
     updateStudent, 
     removeStudent,
@@ -601,7 +603,14 @@ export default function StudentsPage() {
       />
 
       {/* Main Table HUD */}
-      {isLoading ? (
+      {isError ? (
+        <div role="alert" className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-sm text-destructive">
+          Unable to load students. Please retry after checking the Student API.
+          {process.env.NODE_ENV === 'development' && error instanceof Error && (
+            <p className="mt-2 text-xs">{error.message}</p>
+          )}
+        </div>
+      ) : isLoading ? (
         <div className="space-y-4">
           <Skeleton className="h-16 w-full rounded-xl bg-muted/50" />
           <Skeleton className="h-64 w-full rounded-2xl bg-muted/50" />
