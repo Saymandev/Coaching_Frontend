@@ -72,6 +72,7 @@ export interface Student extends Omit<StudentFormValues, 'email'> {
     chatRestrictionReason?: string;
   };
   omrRoll?: string;
+  batches?: Array<{ _id: string; name: string }>;
   isActive: boolean;
   createdAt: string;
 }

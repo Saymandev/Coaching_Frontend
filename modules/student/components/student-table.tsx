@@ -49,6 +49,7 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onT
           <TableRow className="border-border/50 hover:bg-transparent">
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT ID</TableHead>
+            <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">BATCH</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT PHONE</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">GUARDIAN PHONE</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5 text-right">Actions</TableHead>
@@ -57,7 +58,7 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onT
         <TableBody>
           {data.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={5} className="h-32 text-center text-muted-foreground uppercase text-[10px] font-bold tracking-widest">
+              <TableCell colSpan={6} className="h-32 text-center text-muted-foreground uppercase text-[10px] font-bold tracking-widest">
                 No STUDENT records detected.
               </TableCell>
             </TableRow>
@@ -83,6 +84,13 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onT
                 <TableCell className="py-4 md:py-5 space-y-1">
                   <div className="text-[9px] md:text-[10px] font-black text-brand-500 uppercase tracking-widest">{student.studentId}</div>
                   <div className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">OMR: {student.omrRoll || 'N/A'}</div>
+                </TableCell>
+                <TableCell className="py-4 md:py-5">
+                  <span className="text-[10px] md:text-xs font-medium">
+                    {student.batches?.length
+                      ? student.batches.map((batch: { _id: string; name: string }) => batch.name).join(', ')
+                      : 'No Batch'}
+                  </span>
                 </TableCell>
                 <TableCell className="py-4 md:py-5">
                   <span className="text-[11px] md:text-xs font-medium tabular-nums whitespace-nowrap">{student.user?.phoneNumber || student.phoneNumber || 'N/A'}</span>
