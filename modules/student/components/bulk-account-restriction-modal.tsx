@@ -23,6 +23,7 @@ interface BulkAccountRestrictionModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   selectedUserIds: string[];
+  initialAction?: 'restrict' | 'restore';
   onApplied: () => void;
 }
 
@@ -36,12 +37,13 @@ export function BulkAccountRestrictionModal({
   open,
   onOpenChange,
   selectedUserIds,
+  initialAction = 'restrict',
   onApplied,
 }: BulkAccountRestrictionModalProps) {
   const queryClient = useQueryClient();
   const [source, setSource] = useState<'selected' | 'rolls'>(selectedUserIds.length ? 'selected' : 'rolls');
   const [rollInput, setRollInput] = useState('');
-  const [action, setAction] = useState<'restrict' | 'restore'>('restrict');
+  const [action, setAction] = useState<'restrict' | 'restore'>(initialAction);
   const [reason, setReason] = useState('');
   const [preview, setPreview] = useState<AccountRestrictionPreview | null>(null);
   const [result, setResult] = useState<AccountRestrictionResult | null>(null);
