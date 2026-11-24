@@ -1,0 +1,23 @@
+name: Student management frontend checks
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - feat/bulk-account-restriction
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx tsc --noEmit
+      - run: npx eslint "app/(admin)/admin/students/page.tsx" modules/student/components/student-table.tsx modules/student/components/bulk-account-restriction-modal.tsx services/user-service.ts types/student.ts
+      - run: npm run build
