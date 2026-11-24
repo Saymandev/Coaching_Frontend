@@ -67,6 +67,9 @@ export interface Student extends Omit<StudentFormValues, 'email'> {
     email?: string;
     phoneNumber: string;
     avatarUrl?: string;
+    isAccountRestricted?: boolean;
+    accountRestrictionReason?: string;
+    accountRestrictionChangedAt?: string;
     isChatRestricted?: boolean;
     chatRestrictedUntil?: string;
     chatRestrictionReason?: string;

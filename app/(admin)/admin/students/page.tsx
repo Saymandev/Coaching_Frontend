@@ -6,6 +6,7 @@ import { useDebounce } from '@/hooks/use-debounce';
 import { ResultService } from '@/services/result-service';
 import { StudentService } from '@/services/student-service';
 import { StudentTable } from '@/modules/student/components/student-table';
+import { BulkAccountRestrictionModal } from '@/modules/student/components/bulk-account-restriction-modal';
 import { StudentForm } from '@/modules/student/components/student-form';
 import { BulkUploadStudentModal } from '@/modules/student/components/bulk-upload-student-modal';
 import { BulkUploadEnrollmentModal } from '@/modules/student/components/bulk-upload-enrollment-modal';
@@ -64,6 +65,9 @@ export default function StudentsPage() {
   const { user } = useSession();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [isBulkRestrictionOpen, setIsBulkRestrictionOpen] = useState(false);
+  const [bulkRestrictionAction, setBulkRestrictionAction] = useState<'restrict' | 'restore'>('restrict');
+  const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
   const [isBulkEnrollModalOpen, setIsBulkEnrollModalOpen] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -80,6 +84,23 @@ export default function StudentsPage() {
   const [isExporting, setIsExporting] = useState(false);
   const debouncedSearch = useDebounce(searchTerm, 500);
 
+  const isAdmin = user?.role?.toLowerCase() === 'admin';
+
+  const handleSelectStudent = (userId: string, checked: boolean) => {
+    setSelectedUserIds((previous) => checked
+      ? [...new Set([...previous, userId])]
+      : previous.filter((id) => id !== userId));
+  };
+
+  const handleSelectPage = (checked: boolean) => {
+    const pageIds: string[] = students.map((student: any) =>
+      typeof student.user === 'string' ? student.user : student.user?._id || '',
+    ).filter(Boolean);
+    setSelectedUserIds((previous) => checked
+      ? [...new Set([...previous, ...pageIds])]
+      : previous.filter((id) => !pageIds.includes(id)));
+  };
+
   const { courses } = useCourses();
   const { batches } = useBatches();
 
@@ -93,7 +114,6 @@ export default function StudentsPage() {
     updateStudent, 
     removeStudent,
     toggleChatRestriction,
-    setAccountRestriction,
     resolvePeerRestriction
   } = useStudents({ 
     page,
@@ -125,12 +145,12 @@ export default function StudentsPage() {
     }
   };
 
-  const handleToggleAccountRestriction = (student: any) => {
-    const userId = student.user?._id || student.user;
-    const restricted = !student.user?.isAccountRestricted;
-    const name = student.user?.fullName || student.fullName || 'this student';
-    if (!userId || !window.confirm(`${restricted ? 'Restrict' : 'Restore access for'} ${name}?`)) return;
-    setAccountRestriction.mutate({ userId, restricted });
+  const handleToggleAccountRestriction = (student: Student) => {
+    const userId = student.user?._id;
+    if (!userId || !isAdmin) return;
+    setSelectedUserIds([userId]);
+    setBulkRestrictionAction(student.user?.isAccountRestricted ? 'restore' : 'restrict');
+    setIsBulkRestrictionOpen(true);
   };
 
   const handleResetPassword = (student: any) => {
@@ -544,6 +564,16 @@ export default function StudentsPage() {
           </div>
         </div>
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:gap-4 md:w-auto">
+          {isAdmin && (
+            <Button
+              variant="outline"
+              onClick={() => { setBulkRestrictionAction('restrict'); setIsBulkRestrictionOpen(true); }}
+              className="h-12 md:h-16 rounded-xl px-5 text-xs font-bold gap-2 w-full sm:w-auto"
+            >
+              <ShieldX className="h-4 w-4" /> Bulk account access
+              {selectedUserIds.length > 0 && ` (${selectedUserIds.length})`}
+            </Button>
+          )}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button 
@@ -602,6 +632,16 @@ export default function StudentsPage() {
         placeholder="Search students..."
       />
 
+      {isAdmin && selectedUserIds.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-500/30 bg-brand-500/5 p-4 text-sm">
+          <span className="font-semibold">{selectedUserIds.length} student(s) selected (across pages)</span>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" onClick={() => setSelectedUserIds([])}>Clear selection</Button>
+            <Button size="sm" onClick={() => setIsBulkRestrictionOpen(true)}>Restrict / Restore selected</Button>
+          </div>
+        </div>
+      )}
+
       {/* Main Table HUD */}
       {isError ? (
         <div role="alert" className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-sm text-destructive">
@@ -618,7 +658,11 @@ export default function StudentsPage() {
       ) : (
         <>
           <StudentTable 
-            data={students} 
+            data={students}
+            selectionEnabled={isAdmin}
+            selectedUserIds={selectedUserIds}
+            onSelectStudent={handleSelectStudent}
+            onSelectAll={handleSelectPage} 
             onEdit={handleEdit} 
             onDelete={handleDelete} 
             onView={handleEdit}
@@ -711,6 +755,16 @@ export default function StudentsPage() {
           onClose={() => setRestrictionTarget(null)}
           userId={restrictionTarget.id}
           userName={restrictionTarget.name}
+        />
+      )}
+
+      {isAdmin && isBulkRestrictionOpen && (
+        <BulkAccountRestrictionModal
+          open={isBulkRestrictionOpen}
+          onOpenChange={setIsBulkRestrictionOpen}
+          selectedUserIds={selectedUserIds}
+          initialAction={bulkRestrictionAction}
+          onApplied={() => setSelectedUserIds([])}
         />
       )}
 
