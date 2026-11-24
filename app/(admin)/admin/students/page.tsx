@@ -66,6 +66,7 @@ export default function StudentsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
   const [isBulkRestrictionOpen, setIsBulkRestrictionOpen] = useState(false);
+  const [bulkRestrictionAction, setBulkRestrictionAction] = useState<'restrict' | 'restore'>('restrict');
   const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
   const [isBulkEnrollModalOpen, setIsBulkEnrollModalOpen] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
@@ -113,7 +114,6 @@ export default function StudentsPage() {
     updateStudent, 
     removeStudent,
     toggleChatRestriction,
-    setAccountRestriction,
     resolvePeerRestriction
   } = useStudents({ 
     page,
@@ -145,12 +145,12 @@ export default function StudentsPage() {
     }
   };
 
-  const handleToggleAccountRestriction = (student: any) => {
-    const userId = student.user?._id || student.user;
-    const restricted = !student.user?.isAccountRestricted;
-    const name = student.user?.fullName || student.fullName || 'this student';
-    if (!userId || !window.confirm(`${restricted ? 'Restrict' : 'Restore access for'} ${name}?`)) return;
-    setAccountRestriction.mutate({ userId, restricted });
+  const handleToggleAccountRestriction = (student: Student) => {
+    const userId = student.user?._id;
+    if (!userId || !isAdmin) return;
+    setSelectedUserIds([userId]);
+    setBulkRestrictionAction(student.user?.isAccountRestricted ? 'restore' : 'restrict');
+    setIsBulkRestrictionOpen(true);
   };
 
   const handleResetPassword = (student: any) => {
@@ -567,7 +567,7 @@ export default function StudentsPage() {
           {isAdmin && (
             <Button
               variant="outline"
-              onClick={() => setIsBulkRestrictionOpen(true)}
+              onClick={() => { setBulkRestrictionAction('restrict'); setIsBulkRestrictionOpen(true); }}
               className="h-12 md:h-16 rounded-xl px-5 text-xs font-bold gap-2 w-full sm:w-auto"
             >
               <ShieldX className="h-4 w-4" /> Bulk account access
@@ -763,6 +763,7 @@ export default function StudentsPage() {
           open={isBulkRestrictionOpen}
           onOpenChange={setIsBulkRestrictionOpen}
           selectedUserIds={selectedUserIds}
+          initialAction={bulkRestrictionAction}
           onApplied={() => setSelectedUserIds([])}
         />
       )}
