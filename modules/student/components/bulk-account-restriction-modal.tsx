@@ -208,7 +208,7 @@ export function BulkAccountRestrictionModal({
                 maxLength={500}
                 disabled={!!loading}
               />
-              <p className="text-xs text-muted-foreground">Saved with each account's restriction history. {reason.length}/500</p>
+              <p className="text-xs text-muted-foreground">Saved with each account&apos;s restriction history. {reason.length}/500</p>
             </div>
 
             <Button variant="outline" className="w-full" onClick={runPreview} disabled={!!loading || (source === 'selected' ? !selectedUserIds.length : !rolls.length)}>
