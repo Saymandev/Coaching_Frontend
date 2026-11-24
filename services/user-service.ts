@@ -18,6 +18,31 @@ export interface UserFormData {
   role: string;
 }
 
+export interface AccountRestrictionPreview {
+  requested: number;
+  matched: Array<{
+    userId: string;
+    fullName: string;
+    studentId: string;
+    omrRoll?: string;
+    isAccountRestricted: boolean;
+    accountRestrictionReason?: string;
+    accountRestrictionChangedAt?: string;
+  }>;
+  notFound: string[];
+  ambiguous: string[];
+}
+
+export interface AccountRestrictionResult {
+  requested: number;
+  updated: number;
+  alreadyInState: number;
+  notFound: string[];
+  ambiguous: string[];
+  changedUserIds: string[];
+  auditLogFailures: string[];
+}
+
 export const UserService = {
   getAll: async (params?: any) => {
     const { data } = await api.get('/user', { params });
@@ -46,6 +71,16 @@ export const UserService = {
 
   setAccountRestriction: async (userId: string, isAccountRestricted: boolean) => {
     const { data } = await api.patch(`/user/${userId}/account-restriction`, { isAccountRestricted });
+    return data;
+  },
+
+  previewAccountRestrictions: async (identifiers: { userIds?: string[]; rollNumbers?: string[] }) => {
+    const { data } = await api.post<AccountRestrictionPreview>('/user/account-restrictions/preview', identifiers);
+    return data;
+  },
+
+  applyAccountRestrictions: async (payload: { userIds: string[]; isAccountRestricted: boolean; reason: string }) => {
+    const { data } = await api.post<AccountRestrictionResult>('/user/account-restrictions/apply', payload);
     return data;
   },
 
