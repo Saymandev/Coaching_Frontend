@@ -758,7 +758,7 @@ export default function StudentsPage() {
         />
       )}
 
-      {isAdmin && (
+      {isAdmin && isBulkRestrictionOpen && (
         <BulkAccountRestrictionModal
           open={isBulkRestrictionOpen}
           onOpenChange={setIsBulkRestrictionOpen}
