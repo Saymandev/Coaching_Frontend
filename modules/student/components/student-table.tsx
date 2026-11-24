@@ -28,9 +28,14 @@ import {
   DropdownMenuTrigger 
 } from '@/components/ui/dropdown-menu';
 import { Badge } from '@/components/ui/badge';
+import { Checkbox } from '@/components/ui/checkbox';
 
 interface StudentTableProps {
   data: any[];
+  selectionEnabled?: boolean;
+  selectedUserIds?: string[];
+  onSelectStudent?: (userId: string, checked: boolean) => void;
+  onSelectAll?: (checked: boolean) => void;
   onEdit: (student: any) => void;
   onDelete: (id: string) => void;
   onView: (student: any) => void;
@@ -41,12 +46,21 @@ interface StudentTableProps {
   onResetPassword: (student: any) => void;
 }
 
-export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onToggleAccountRestriction, onResolvePeerBlock, onDownloadReport, onResetPassword }: StudentTableProps) => {
+export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onToggleAccountRestriction, onResolvePeerBlock, onDownloadReport, onResetPassword, selectionEnabled = false, selectedUserIds = [], onSelectStudent, onSelectAll }: StudentTableProps) => {
+  const userIdOf = (student: any): string =>
+    typeof student.user === 'string' ? student.user : student.user?._id || '';
+  const selectableIds = data.map(userIdOf).filter(Boolean);
+  const allSelected = selectableIds.length > 0 && selectableIds.every((id) => selectedUserIds.includes(id));
   return (
     <div className="rounded-2xl border border-border/50 bg-muted/50 overflow-x-auto no-scrollbar">
       <Table className="min-w-[600px] md:min-w-full">
         <TableHeader className="bg-muted/50">
           <TableRow className="border-border/50 hover:bg-transparent">
+            {selectionEnabled && (
+              <TableHead className="w-10 pl-4">
+                <Checkbox aria-label="Select all students on this page" checked={allSelected} onCheckedChange={(value) => onSelectAll?.(value === true)} disabled={!selectableIds.length} />
+              </TableHead>
+            )}
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">STUDENT ID</TableHead>
             <TableHead className="text-[10px] font-black uppercase tracking-widest py-4 md:py-5">BATCH</TableHead>
@@ -58,13 +72,18 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onT
         <TableBody>
           {data.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={6} className="h-32 text-center text-muted-foreground uppercase text-[10px] font-bold tracking-widest">
+              <TableCell colSpan={selectionEnabled ? 7 : 6} className="h-32 text-center text-muted-foreground uppercase text-[10px] font-bold tracking-widest">
                 No STUDENT records detected.
               </TableCell>
             </TableRow>
           ) : (
             data.map((student) => (
               <TableRow key={student._id} className="border-border/50 hover:bg-muted/50 transition-colors group">
+                {selectionEnabled && (
+                  <TableCell className="pl-4">
+                    <Checkbox aria-label={`Select ${student.user?.fullName || student.fullName || 'student'}`} checked={selectedUserIds.includes(userIdOf(student))} disabled={!userIdOf(student)} onCheckedChange={(value) => onSelectStudent?.(userIdOf(student), value === true)} />
+                  </TableCell>
+                )}
                 <TableCell className="py-4 md:py-5">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
@@ -73,6 +92,9 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onT
                     <div className="flex flex-col overflow-hidden">
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] md:text-xs font-black uppercase tracking-tight leading-tight truncate">{student.user?.fullName || student.fullName}</span>
+                        {student.user?.isAccountRestricted && (
+                          <Badge className="bg-red-500/10 text-red-500 border-red-500/20 text-[8px] px-1.5 py-0.5 uppercase">Restricted</Badge>
+                        )}
                         {student.user?.isChatRestricted && (
                           <Badge className="bg-red-500/10 text-red-500 border-red-500/20 text-[6px] px-1 py-0 h-3 font-black uppercase tracking-tighter">MUTED</Badge>
                         )}
