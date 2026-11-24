@@ -19,5 +19,5 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npx tsc --noEmit
-      - run: npx eslint modules/student/components/bulk-account-restriction-modal.tsx
+      - run: npx eslint modules/student/components/bulk-account-restriction-modal.tsx modules/student/components/account-restriction-history-modal.tsx
       - run: npm run build

@@ -19,7 +19,8 @@ import {
   MessageSquareOff,
   MessageSquare,
   ShieldCheck,
-  KeyRound
+  KeyRound,
+  History
 } from 'lucide-react';
 import { 
   DropdownMenu, 
@@ -41,12 +42,13 @@ interface StudentTableProps {
   onView: (student: any) => void;
   onToggleChat: (userId: string) => void;
   onToggleAccountRestriction: (student: any) => void;
+  onViewAccountHistory: (student: Student) => void;
   onResolvePeerBlock: (id: string) => void;
   onDownloadReport: (student: any) => void;
   onResetPassword: (student: any) => void;
 }
 
-export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onToggleAccountRestriction, onResolvePeerBlock, onDownloadReport, onResetPassword, selectionEnabled = false, selectedUserIds = [], onSelectStudent, onSelectAll }: StudentTableProps) => {
+export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onToggleAccountRestriction, onViewAccountHistory, onResolvePeerBlock, onDownloadReport, onResetPassword, selectionEnabled = false, selectedUserIds = [], onSelectStudent, onSelectAll }: StudentTableProps) => {
   const userIdOf = (student: any): string =>
     typeof student.user === 'string' ? student.user : student.user?._id || '';
   const selectableIds = data.map(userIdOf).filter(Boolean);
@@ -127,7 +129,7 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onT
                         <MoreVertical className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="bg-background border-border rounded-xl w-40">
+                    <DropdownMenuContent align="end" className="bg-background border-border rounded-xl w-48">
                       <DropdownMenuItem onClick={() => onView(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
                         <Eye className="h-4 w-4 text-brand-500" /> View Details
                       </DropdownMenuItem>
@@ -150,9 +152,16 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onT
                            <><MessageSquareOff className="h-4 w-4 text-amber-500" /> Mute Chat</>
                         )}
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => onToggleAccountRestriction(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
-                        {student.user?.isAccountRestricted ? <><ShieldCheck className="h-4 w-4 text-brand-500" /> Restore account</> : <><ShieldCheck className="h-4 w-4 text-red-500" /> Restrict account</>}
-                      </DropdownMenuItem>
+                      {selectionEnabled && (
+                        <>
+                          <DropdownMenuItem onClick={() => onToggleAccountRestriction(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
+                            {student.user?.isAccountRestricted ? <><ShieldCheck className="h-4 w-4 text-brand-500" /> Restore account</> : <><ShieldCheck className="h-4 w-4 text-red-500" /> Restrict account</>}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => onViewAccountHistory(student)} className="gap-3 p-3 text-[10px] md:text-xs font-bold focus:bg-muted/50 cursor-pointer uppercase tracking-widest">
+                            <History className="h-4 w-4 text-brand-500" /> Restriction History
+                          </DropdownMenuItem>
+                        </>
+                      )}
                       {student.isPeerChatBlocked && (
                         <DropdownMenuItem 
                           onClick={() => onResolvePeerBlock(student._id)} 

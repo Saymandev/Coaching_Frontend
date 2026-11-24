@@ -43,6 +43,20 @@ export interface AccountRestrictionResult {
   auditLogFailures: string[];
 }
 
+export interface AccountRestrictionHistoryEvent {
+  restricted: boolean;
+  reason: string;
+  changedAt: string;
+  changedBy: { id: string | null; fullName: string };
+}
+
+export interface AccountRestrictionHistoryResponse {
+  userId: string;
+  fullName: string;
+  isAccountRestricted: boolean;
+  history: AccountRestrictionHistoryEvent[];
+}
+
 export const UserService = {
   getAll: async (params?: any) => {
     const { data } = await api.get('/user', { params });
@@ -71,6 +85,13 @@ export const UserService = {
 
   setAccountRestriction: async (userId: string, isAccountRestricted: boolean) => {
     const { data } = await api.patch(`/user/${userId}/account-restriction`, { isAccountRestricted });
+    return data;
+  },
+
+  getAccountRestrictionHistory: async (userId: string) => {
+    const { data } = await api.get<AccountRestrictionHistoryResponse>(
+      `/user/account-restrictions/${encodeURIComponent(userId)}/history`,
+    );
     return data;
   },
 

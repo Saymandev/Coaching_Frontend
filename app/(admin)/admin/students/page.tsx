@@ -7,6 +7,7 @@ import { ResultService } from '@/services/result-service';
 import { StudentService } from '@/services/student-service';
 import { StudentTable } from '@/modules/student/components/student-table';
 import { BulkAccountRestrictionModal } from '@/modules/student/components/bulk-account-restriction-modal';
+import { AccountRestrictionHistoryModal } from '@/modules/student/components/account-restriction-history-modal';
 import { StudentForm } from '@/modules/student/components/student-form';
 import { BulkUploadStudentModal } from '@/modules/student/components/bulk-upload-student-modal';
 import { BulkUploadEnrollmentModal } from '@/modules/student/components/bulk-upload-enrollment-modal';
@@ -78,6 +79,7 @@ export default function StudentsPage() {
   
   const [page, setPage] = useState(1);
   const [restrictionTarget, setRestrictionTarget] = useState<{ id: string; name: string } | null>(null);
+  const [historyTarget, setHistoryTarget] = useState<{ id: string; name: string } | null>(null);
   const [passwordResetTarget, setPasswordResetTarget] = useState<{ id: string; name: string } | null>(null);
   const [newPassword, setNewPassword] = useState('');
   const [isResettingPassword, setIsResettingPassword] = useState(false);
@@ -151,6 +153,12 @@ export default function StudentsPage() {
     setSelectedUserIds([userId]);
     setBulkRestrictionAction(student.user?.isAccountRestricted ? 'restore' : 'restrict');
     setIsBulkRestrictionOpen(true);
+  };
+
+  const handleViewAccountHistory = (student: Student) => {
+    const userId = student.user?._id;
+    if (!userId || !isAdmin) return;
+    setHistoryTarget({ id: userId, name: student.user?.fullName || student.fullName || 'Student' });
   };
 
   const handleResetPassword = (student: any) => {
@@ -668,6 +676,7 @@ export default function StudentsPage() {
             onView={handleEdit}
             onToggleChat={handleToggleChat}
             onToggleAccountRestriction={handleToggleAccountRestriction}
+            onViewAccountHistory={handleViewAccountHistory}
             onResolvePeerBlock={(id) => resolvePeerRestriction.mutate(id)}
             onDownloadReport={handleDownloadReport}
             onResetPassword={handleResetPassword}
@@ -765,6 +774,15 @@ export default function StudentsPage() {
           selectedUserIds={selectedUserIds}
           initialAction={bulkRestrictionAction}
           onApplied={() => setSelectedUserIds([])}
+        />
+      )}
+
+      {isAdmin && historyTarget && (
+        <AccountRestrictionHistoryModal
+          open={!!historyTarget}
+          onOpenChange={(open) => { if (!open) setHistoryTarget(null); }}
+          userId={historyTarget.id}
+          studentName={historyTarget.name}
         />
       )}
 
