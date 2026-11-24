@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, CheckCircle2, ClipboardList, Loader2, ShieldCheck, ShieldX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -39,7 +39,7 @@ export function BulkAccountRestrictionModal({
   onApplied,
 }: BulkAccountRestrictionModalProps) {
   const queryClient = useQueryClient();
-  const [source, setSource] = useState<'selected' | 'rolls'>('rolls');
+  const [source, setSource] = useState<'selected' | 'rolls'>(selectedUserIds.length ? 'selected' : 'rolls');
   const [rollInput, setRollInput] = useState('');
   const [action, setAction] = useState<'restrict' | 'restore'>('restrict');
   const [reason, setReason] = useState('');
@@ -48,18 +48,6 @@ export function BulkAccountRestrictionModal({
   const [confirmed, setConfirmed] = useState(false);
   const [loading, setLoading] = useState<'preview' | 'apply' | null>(null);
   const [error, setError] = useState('');
-
-  useEffect(() => {
-    if (!open) return;
-    setSource(selectedUserIds.length ? 'selected' : 'rolls');
-    setRollInput('');
-    setAction('restrict');
-    setReason('');
-    setPreview(null);
-    setResult(null);
-    setConfirmed(false);
-    setError('');
-  }, [open]); // Reset the workflow when opening, never while the admin is typing.
 
   const rolls = useMemo(
     () => [...new Set(rollInput.split(/[\s,;]+/).map((roll) => roll.trim()).filter(Boolean))],
