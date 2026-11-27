@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { Megaphone } from 'lucide-react';
 import { NotificationInbox } from '@/modules/notification/components/notification-inbox';
 import { NotificationComposer } from '@/modules/notification/components/notification-composer';
+import { SentNotifications } from '@/modules/notification/components/sent-notifications';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function NotificationsPage() {
   const [open, setOpen] = useState(false);
@@ -20,7 +22,14 @@ export default function NotificationsPage() {
         </DialogContent>
       </Dialog>
     </header>
-    <section className="rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-6"><h2 className="mb-4 text-lg font-semibold">Your inbox</h2><NotificationInbox/></section>
-    <p className="text-xs leading-relaxed text-muted-foreground">Announcements are saved in each recipient's inbox. Device alerts are optional and separate from dashboard popups.</p>
+    <Tabs defaultValue="sent" className="min-w-0 space-y-3">
+      <TabsList className="h-auto w-full justify-start rounded-xl p-1 sm:w-auto">
+        <TabsTrigger className="min-h-10 flex-1 sm:flex-none" value="sent">Sent announcements</TabsTrigger>
+        <TabsTrigger className="min-h-10 flex-1 sm:flex-none" value="inbox">My inbox</TabsTrigger>
+      </TabsList>
+      <TabsContent value="sent" className="rounded-2xl border border-border bg-card/40 p-3 sm:p-5"><SentNotifications/></TabsContent>
+      <TabsContent value="inbox" className="rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-6"><h2 className="mb-4 text-lg font-semibold">Your inbox</h2><NotificationInbox/></TabsContent>
+    </Tabs>
+    <p className="text-xs leading-relaxed text-muted-foreground">Sent announcements are saved for students individually. Dashboard popups and optional device alerts are separate from the sender's inbox.</p>
   </main>;
 }

@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BellRing, FileDown, Loader2 } from 'lucide-react';
-import { NotificationService, openNotificationAttachment } from '@/services/notification-service';
+import { BellRing } from 'lucide-react';
+import { NotificationService } from '@/services/notification-service';
+import { NotificationAttachments } from './notification-attachments';
 import { useSession } from '@/hooks/api/use-session';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -16,7 +17,6 @@ export function NotificationPopups() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [working, setWorking] = useState(false);
-  const [openingFile, setOpeningFile] = useState<string | null>(null);
   const visible = user?.role === 'student' && pathname === '/dashboard';
   const { data: pending = [] } = useQuery({
     queryKey: ['notification-popups', user?.id],
@@ -42,14 +42,6 @@ export function NotificationPopups() {
       toast({ title: 'Could not update notification', description: 'Please retry. Your announcement is still saved in the inbox.', variant: 'destructive' });
     } finally { setWorking(false); }
   };
-  const openFile = async (id: string) => {
-    setOpeningFile(id);
-    try {
-      await openNotificationAttachment(id);
-    } catch {
-      toast({ title: 'File unavailable', description: 'Please try again from your notification inbox.', variant: 'destructive' });
-    } finally { setOpeningFile(null); }
-  };
 
   return <Dialog open={!!current} onOpenChange={open => { if (!open && current) void finishCurrent(false); }}>
     {current && <DialogContent onInteractOutside={event => event.preventDefault()} className="max-h-[min(88dvh,680px)] w-[calc(100vw-1rem)] max-w-lg overflow-y-auto rounded-3xl border-border bg-card p-5 text-card-foreground shadow-2xl sm:p-7">
@@ -59,7 +51,7 @@ export function NotificationPopups() {
         <DialogTitle className="break-words text-xl leading-snug sm:text-2xl">{current.title}</DialogTitle>
         <DialogDescription className="whitespace-pre-wrap break-words pt-2 text-sm leading-6 text-foreground/80">{current.message}</DialogDescription>
       </DialogHeader>
-      {!!current.attachments?.length && <div className="space-y-2 rounded-xl border border-border bg-muted/30 p-3"><p className="text-xs font-semibold text-muted-foreground">Attached files</p>{current.attachments.map(file => <Button key={file.id} type="button" variant="outline" className="w-full justify-start gap-2 text-sm" disabled={openingFile === file.id} onClick={() => void openFile(file.id)}>{openingFile === file.id ? <Loader2 className="h-4 w-4 animate-spin"/> : <FileDown className="h-4 w-4"/>}<span className="min-w-0 truncate">{file.filename}</span></Button>)}</div>}
+      {!!current.attachments?.length && <div className="space-y-2"><p className="text-xs font-semibold text-muted-foreground">Attached files</p><NotificationAttachments attachments={current.attachments}/></div>}
       <div className="flex flex-col gap-2 sm:flex-row"><Button className="min-h-11 flex-1" variant="outline" disabled={working} onClick={() => void finishCurrent(true)}>Mark as read</Button><Button className="min-h-11 flex-1 bg-brand-600 text-white hover:bg-brand-700" disabled={working} onClick={() => void finishCurrent(false)}>{working ? 'Updating…' : pending.length > 1 ? 'Next notification' : 'Done'}</Button></div>
       <p className="text-center text-xs text-muted-foreground">Every new notification is shown once on your dashboard. Dismissed items remain in your inbox.</p>
     </DialogContent>}

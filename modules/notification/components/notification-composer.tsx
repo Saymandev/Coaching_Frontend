@@ -91,6 +91,7 @@ export function NotificationComposer({ onSent }: { onSent: () => void }) {
       const response = await NotificationService.sendTargeted(payload());
       toast({ title: 'Notification saved', description: `Added to ${response.recipientCount} student inboxes. All new notifications appear on their dashboard.` });
       await queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      await queryClient.invalidateQueries({ queryKey: ['sent-notifications'] });
       onSent();
     } catch (error: any) {
       invalidatePreview();
