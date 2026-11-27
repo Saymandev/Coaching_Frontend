@@ -72,6 +72,7 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
       // Events missed during disconnection remain in the persisted inbox.
       void queryClient.invalidateQueries({ queryKey: ['notifications'] });
       void queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] });
+      void queryClient.invalidateQueries({ queryKey: ['notification-popups'] });
     });
 
     nsSocket.on('notification', (data) => {
@@ -81,6 +82,7 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
       // Invalidate queries to refresh UI
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] });
+      queryClient.invalidateQueries({ queryKey: ['notification-popups'] });
 
       // If this is a chat restriction alert, sync the identity matrix immediately
       if (data.category === 'CHAT_SYSTEM') {
@@ -134,6 +136,7 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
       // Refresh local cache to show the new transmission immediately
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] });
+      queryClient.invalidateQueries({ queryKey: ['notification-popups'] });
 
       toast({
         title: 'Announcement saved',
@@ -154,6 +157,7 @@ export const useNotifications = ({ realtime = false }: { realtime?: boolean } = 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
       queryClient.invalidateQueries({ queryKey: ['unread-notifications-count'] });
+      queryClient.invalidateQueries({ queryKey: ['notification-popups'] });
     },
     onError: () => toast({ variant: 'destructive', title: 'Could not mark notifications as read', description: 'Please try again.' }),
   });

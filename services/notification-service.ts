@@ -9,7 +9,25 @@ export interface Notification {
   actionUrl?: string;
   isRead: boolean;
   createdAt: string;
+  popupEligible?: boolean;
+  popupSeenAt?: string | null;
+  priority?: 'NORMAL' | 'IMPORTANT' | 'URGENT';
+  attachmentIds?: string[];
+  attachments?: NotificationAttachment[];
 }
+
+export type NotificationTarget = 'all' | 'batches' | 'students';
+export type TargetedNotificationPayload = {
+  title: string;
+  message: string;
+  target: NotificationTarget;
+  batchIds?: string[];
+  studentIds?: string[];
+  priority?: 'NORMAL' | 'IMPORTANT' | 'URGENT';
+  category?: string;
+  attachmentIds?: string[];
+};
+export type NotificationAttachment = { id: string; filename: string; mime: string; bytes: number };
 
 export const NotificationService = {
   getMyNotifications: async (beforeId?: string) => {
@@ -32,6 +50,37 @@ export const NotificationService = {
     return data;
   },
 
+  getPendingPopups: async () => {
+    const { data } = await api.get<Notification[]>('/notification/popup-pending');
+    return data;
+  },
+
+  markPopupSeen: async (id: string) => {
+    await api.patch(`/notification/${id}/popup-seen`);
+  },
+
+  previewTargets: async (payload: TargetedNotificationPayload) => {
+    const { data } = await api.post<{ recipientCount: number }>('/notification/target-preview', payload);
+    return data;
+  },
+
+  sendTargeted: async (payload: TargetedNotificationPayload) => {
+    const { data } = await api.post<{ recipientCount: number }>('/notification/send-targeted', payload);
+    return data;
+  },
+
+  uploadAttachment: async (file: File): Promise<NotificationAttachment> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const { data } = await api.post<NotificationAttachment>('/notification/attachments', formData);
+    return data;
+  },
+
+  getAttachmentLink: async (id: string) => {
+    const { data } = await api.get<{ url: string; filename: string; mime: string; bytes: number }>(`/notification/attachments/${id}/link`);
+    return data;
+  },
+
   broadcast: async (payload: { title: string; message: string; category?: string; audience?: 'students' | 'all' }) => {
     const { data } = await api.post<{ success: boolean; recipientCount: number }>('/notification/broadcast', payload);
     return data;
@@ -39,3 +88,19 @@ export const NotificationService = {
   getPushPublicKey: async () => (await api.get<{ publicKey: string }>('/notification/push/public-key')).data.publicKey,
   subscribePush: async (subscription: PushSubscriptionJSON) => api.post('/notification/push/subscribe', subscription),
 };
+
+// Open a tab synchronously from the user's click so browser popup blockers do
+// not discard the later, authenticated download-link request.
+export async function openNotificationAttachment(id: string): Promise<void> {
+  const tab = window.open('about:blank', '_blank');
+  if (!tab) throw new Error('Your browser blocked the download tab.');
+  tab.opener = null;
+  try {
+    const { url } = await NotificationService.getAttachmentLink(id);
+    if (!url.startsWith('https://')) throw new Error('Invalid secure attachment URL.');
+    tab.location.replace(url);
+  } catch (error) {
+    tab.close();
+    throw error;
+  }
+}
