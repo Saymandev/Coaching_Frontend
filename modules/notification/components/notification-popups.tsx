@@ -55,6 +55,7 @@ export function NotificationPopups() {
     {current && <DialogContent onInteractOutside={event => event.preventDefault()} className="max-h-[min(88dvh,680px)] w-[calc(100vw-1rem)] max-w-lg overflow-y-auto rounded-3xl border-border bg-card p-5 text-card-foreground shadow-2xl sm:p-7">
       <DialogHeader>
         <div className="mb-2 flex flex-wrap items-center gap-2"><span className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-700 dark:text-brand-400"><BellRing className="h-3.5 w-3.5"/> New notification</span><span className="text-xs text-muted-foreground">1 of {pending.length}{pending.length === 20 ? '+' : ''}</span></div>
+        {current.priority && current.priority !== 'NORMAL' && <p className={`text-xs font-bold uppercase tracking-wide ${current.priority === 'URGENT' ? 'text-destructive' : 'text-brand-700 dark:text-brand-400'}`}>{current.priority} update</p>}
         <DialogTitle className="break-words text-xl leading-snug sm:text-2xl">{current.title}</DialogTitle>
         <DialogDescription className="whitespace-pre-wrap break-words pt-2 text-sm leading-6 text-foreground/80">{current.message}</DialogDescription>
       </DialogHeader>
