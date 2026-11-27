@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { BellRing, FileDown, Loader2 } from 'lucide-react';
-import { NotificationService } from '@/services/notification-service';
+import { NotificationService, openNotificationAttachment } from '@/services/notification-service';
 import { useSession } from '@/hooks/api/use-session';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -45,9 +45,7 @@ export function NotificationPopups() {
   const openFile = async (id: string) => {
     setOpeningFile(id);
     try {
-      const data = await NotificationService.getAttachmentLink(id);
-      if (!data.url.startsWith('https://')) throw new Error('Invalid secure file link');
-      window.open(data.url, '_blank', 'noopener,noreferrer');
+      await openNotificationAttachment(id);
     } catch {
       toast({ title: 'File unavailable', description: 'Please try again from your notification inbox.', variant: 'destructive' });
     } finally { setOpeningFile(null); }

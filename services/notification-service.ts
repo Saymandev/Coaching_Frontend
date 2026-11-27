@@ -88,3 +88,19 @@ export const NotificationService = {
   getPushPublicKey: async () => (await api.get<{ publicKey: string }>('/notification/push/public-key')).data.publicKey,
   subscribePush: async (subscription: PushSubscriptionJSON) => api.post('/notification/push/subscribe', subscription),
 };
+
+// Open a tab synchronously from the user's click so browser popup blockers do
+// not discard the later, authenticated download-link request.
+export async function openNotificationAttachment(id: string): Promise<void> {
+  const tab = window.open('about:blank', '_blank');
+  if (!tab) throw new Error('Your browser blocked the download tab.');
+  tab.opener = null;
+  try {
+    const { url } = await NotificationService.getAttachmentLink(id);
+    if (!url.startsWith('https://')) throw new Error('Invalid secure attachment URL.');
+    tab.location.replace(url);
+  } catch (error) {
+    tab.close();
+    throw error;
+  }
+}
