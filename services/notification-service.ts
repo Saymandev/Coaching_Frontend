@@ -29,9 +29,29 @@ export type TargetedNotificationPayload = {
 };
 export type NotificationAttachment = { id: string; filename: string; mime: string; bytes: number };
 
+export type SentNotification = {
+  id: string;
+  title: string;
+  message: string;
+  category: string;
+  priority?: 'NORMAL' | 'IMPORTANT' | 'URGENT';
+  target?: NotificationTarget;
+  attachments?: NotificationAttachment[];
+  recipientCount: number;
+  readCount: number;
+  createdAt: string;
+};
+
 export const NotificationService = {
   getMyNotifications: async (beforeId?: string) => {
     const { data } = await api.get<Notification[]>('/notification', { params: { limit: 50, ...(beforeId ? { beforeId } : {}) } });
+    return data;
+  },
+
+  getSentNotifications: async (beforeId?: string) => {
+    const { data } = await api.get<SentNotification[]>('/notification/sent', {
+      params: { limit: 20, ...(beforeId ? { beforeId } : {}) },
+    });
     return data;
   },
 
@@ -76,8 +96,10 @@ export const NotificationService = {
     return data;
   },
 
-  getAttachmentLink: async (id: string) => {
-    const { data } = await api.get<{ url: string; filename: string; mime: string; bytes: number }>(`/notification/attachments/${id}/link`);
+  getAttachmentLink: async (id: string, download = false) => {
+    const { data } = await api.get<{ url: string; filename: string; mime: string; bytes: number }>(`/notification/attachments/${id}/link`, {
+      params: download ? { download: 'true' } : undefined,
+    });
     return data;
   },
 
@@ -91,12 +113,12 @@ export const NotificationService = {
 
 // Open a tab synchronously from the user's click so browser popup blockers do
 // not discard the later, authenticated download-link request.
-export async function openNotificationAttachment(id: string): Promise<void> {
+export async function openNotificationAttachment(id: string, { download = false }: { download?: boolean } = {}): Promise<void> {
   const tab = window.open('about:blank', '_blank');
   if (!tab) throw new Error('Your browser blocked the download tab.');
   tab.opener = null;
   try {
-    const { url } = await NotificationService.getAttachmentLink(id);
+    const { url } = await NotificationService.getAttachmentLink(id, download);
     if (!url.startsWith('https://')) throw new Error('Invalid secure attachment URL.');
     tab.location.replace(url);
   } catch (error) {

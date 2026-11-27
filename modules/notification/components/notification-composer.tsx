@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { isAxiosError } from 'axios';
 import { Bell, FileText, Loader2, Paperclip, Search, Send, Users, X } from 'lucide-react';
 import { BatchService } from '@/services/batch-service';
 import { StudentService } from '@/services/student-service';
@@ -15,6 +16,15 @@ const targetOptions: { value: NotificationTarget; label: string; detail: string 
   { value: 'students', label: 'Students', detail: 'One or several students' },
   { value: 'all', label: 'All students', detail: 'Every active student' },
 ];
+
+function notificationErrorMessage(error: unknown, fallback: string): string {
+  if (isAxiosError<{ message?: string | string[] }>(error)) {
+    const message = error.response?.data?.message;
+    if (typeof message === 'string') return message;
+    if (Array.isArray(message)) return message.join(', ');
+  }
+  return fallback;
+}
 
 export function NotificationComposer({ onSent }: { onSent: () => void }) {
   const { toast } = useToast();
@@ -67,8 +77,8 @@ export function NotificationComposer({ onSent }: { onSent: () => void }) {
         setAttachments(previous => [...previous, uploaded]);
         invalidatePreview();
       }
-    } catch (error: any) {
-      toast({ title: 'File upload failed', description: error?.response?.data?.message || 'Please try a supported file.', variant: 'destructive' });
+    } catch (error: unknown) {
+      toast({ title: 'File upload failed', description: notificationErrorMessage(error, 'Please try a supported file.'), variant: 'destructive' });
     } finally { setUploading(false); }
   };
 
@@ -80,8 +90,8 @@ export function NotificationComposer({ onSent }: { onSent: () => void }) {
       const response = await NotificationService.previewTargets(payload());
       // A changed title/audience while the request was pending invalidates it.
       if (version === previewVersion.current) setPreviewCount(response.recipientCount);
-    } catch (error: any) {
-      toast({ title: 'Recipients unavailable', description: error?.response?.data?.message || 'Please try again.', variant: 'destructive' });
+    } catch (error: unknown) {
+      toast({ title: 'Recipients unavailable', description: notificationErrorMessage(error, 'Please try again.'), variant: 'destructive' });
     } finally { setWorking(false); }
   };
   const send = async () => {
@@ -91,10 +101,11 @@ export function NotificationComposer({ onSent }: { onSent: () => void }) {
       const response = await NotificationService.sendTargeted(payload());
       toast({ title: 'Notification saved', description: `Added to ${response.recipientCount} student inboxes. All new notifications appear on their dashboard.` });
       await queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      await queryClient.invalidateQueries({ queryKey: ['sent-notifications'] });
       onSent();
-    } catch (error: any) {
+    } catch (error: unknown) {
       invalidatePreview();
-      toast({ title: 'Could not send notification', description: error?.response?.data?.message || 'Check the recipient list and try again. Do not resend after an uncertain network response without checking saved notifications.', variant: 'destructive' });
+      toast({ title: 'Could not send notification', description: notificationErrorMessage(error, 'Check the recipient list and try again. Do not resend after an uncertain network response without checking saved notifications.'), variant: 'destructive' });
     } finally { setWorking(false); }
   };
 
