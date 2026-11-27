@@ -25,6 +25,11 @@ const processQueue = (error: any, token: string | null = null) => {
 
 // Interceptor for Auth Tokens
 api.interceptors.request.use((config) => {
+  // This client defaults to JSON for API requests, but a file upload must keep
+  // its FormData body intact. The browser supplies the multipart boundary.
+  if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+    config.headers.set('Content-Type', undefined);
+  }
   if (typeof window !== 'undefined') {
     const token = localStorage.getItem('auth_token');
     const requestUrl = config.url || '';

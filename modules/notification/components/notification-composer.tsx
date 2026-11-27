@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type ChangeEvent } from 'react';
+import { useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bell, FileText, Loader2, Paperclip, Search, Send, Users, X } from 'lucide-react';
 import { BatchService } from '@/services/batch-service';
@@ -32,11 +32,12 @@ export function NotificationComposer({ onSent }: { onSent: () => void }) {
   const [working, setWorking] = useState(false);
   const [previewCount, setPreviewCount] = useState<number | null>(null);
   const [confirmed, setConfirmed] = useState(false);
+  const previewVersion = useRef(0);
 
   const batches = useQuery({ queryKey: ['notification-batches'], queryFn: () => BatchService.getAll() });
   const students = useQuery({ queryKey: ['notification-students', search, page], queryFn: () => StudentService.getAll({ search, page, limit: 25 }), enabled: target === 'students' });
   const chosenBatchNames = useMemo(() => (batches.data ?? []).filter(batch => batchIds.includes(batch._id)).map(batch => batch.name), [batches.data, batchIds]);
-  const invalidatePreview = () => { setPreviewCount(null); setConfirmed(false); };
+  const invalidatePreview = () => { previewVersion.current += 1; setPreviewCount(null); setConfirmed(false); };
   const toggle = (id: string, values: string[], setter: (values: string[]) => void) => {
     setter(values.includes(id) ? values.filter(item => item !== id) : [...values, id]);
     invalidatePreview();
@@ -60,10 +61,12 @@ export function NotificationComposer({ onSent }: { onSent: () => void }) {
     }
     setUploading(true);
     try {
-      const uploaded: NotificationAttachment[] = [];
-      for (const file of files) uploaded.push(await NotificationService.uploadAttachment(file));
-      setAttachments(previous => [...previous, ...uploaded]);
-      invalidatePreview();
+      for (const file of files) {
+        const uploaded = await NotificationService.uploadAttachment(file);
+        // Keep successful uploads visible even if a later file fails.
+        setAttachments(previous => [...previous, uploaded]);
+        invalidatePreview();
+      }
     } catch (error: any) {
       toast({ title: 'File upload failed', description: error?.response?.data?.message || 'Please try a supported file.', variant: 'destructive' });
     } finally { setUploading(false); }
@@ -71,10 +74,12 @@ export function NotificationComposer({ onSent }: { onSent: () => void }) {
 
   const preview = async () => {
     if (!valid || working || uploading) return;
-    setWorking(true); invalidatePreview();
+    const version = ++previewVersion.current;
+    setWorking(true); setPreviewCount(null);
     try {
       const response = await NotificationService.previewTargets(payload());
-      setPreviewCount(response.recipientCount);
+      // A changed title/audience while the request was pending invalidates it.
+      if (version === previewVersion.current) setPreviewCount(response.recipientCount);
     } catch (error: any) {
       toast({ title: 'Recipients unavailable', description: error?.response?.data?.message || 'Please try again.', variant: 'destructive' });
     } finally { setWorking(false); }
@@ -133,7 +138,8 @@ export function NotificationComposer({ onSent }: { onSent: () => void }) {
       <div className="space-y-3 rounded-2xl border border-border bg-card p-4 sm:p-5"><label className="text-sm font-semibold">Priority</label><div className="grid grid-cols-3 gap-2">{(['NORMAL','IMPORTANT','URGENT'] as const).map(value => <button key={value} type="button" onClick={() => { setPriority(value); invalidatePreview(); }} className={`rounded-lg border px-2 py-2 text-[10px] font-semibold ${priority === value ? 'border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-400' : 'border-border text-muted-foreground'}`}>{value}</button>)}</div><p className="text-xs text-muted-foreground">Priority changes the label, not popup eligibility.</p>
         <Button type="button" variant="outline" className="w-full" disabled={!valid || working || uploading} onClick={() => void preview()}>{working ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Users className="mr-2 h-4 w-4"/>}Preview recipients</Button>
         {previewCount !== null && <div className="rounded-xl bg-brand-500/10 p-3 text-sm"><strong>{previewCount}</strong> unique active students selected</div>}
-        <label className="flex items-start gap-2 text-xs leading-5"><input type="checkbox" className="mt-1 h-4 w-4" checked={confirmed} disabled={previewCount === null || previewCount === 0} onChange={event => setConfirmed(event.target.checked)}/><span>I have checked the message and selected recipients.</span></label>
+        <label className="flex items-start gap-2 text-xs leading-5"><input type="checkbox" className="mt-1 h-4 w-4 accent-emerald-600" checked={confirmed} disabled={!valid || working || uploading} onChange={event => setConfirmed(event.target.checked)}/><span>I have reviewed the message and recipient selection.</span></label>
+        <p className="text-xs leading-5 text-muted-foreground" aria-live="polite">{!valid ? 'Choose recipients and complete the title and message first.' : previewCount === null ? 'Click Preview recipients to verify the count. You can tick the checkbox now.' : previewCount === 0 ? 'No active students found. Change the recipient selection.' : confirmed ? 'Recipient count verified. Ready to send.' : 'Recipient count verified. Confirm the message to enable Send.'}</p>
         <Button type="button" className="w-full" disabled={!valid || !confirmed || !previewCount || working || uploading} onClick={() => void send()}>{working ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}Send notification</Button>
       </div>
     </aside>
