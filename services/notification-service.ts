@@ -9,7 +9,25 @@ export interface Notification {
   actionUrl?: string;
   isRead: boolean;
   createdAt: string;
+  popupEligible?: boolean;
+  popupSeenAt?: string | null;
+  priority?: 'NORMAL' | 'IMPORTANT' | 'URGENT';
+  attachmentIds?: string[];
+  attachments?: NotificationAttachment[];
 }
+
+export type NotificationTarget = 'all' | 'batches' | 'students';
+export type TargetedNotificationPayload = {
+  title: string;
+  message: string;
+  target: NotificationTarget;
+  batchIds?: string[];
+  studentIds?: string[];
+  priority?: 'NORMAL' | 'IMPORTANT' | 'URGENT';
+  category?: string;
+  attachmentIds?: string[];
+};
+export type NotificationAttachment = { id: string; filename: string; mime: string; bytes: number };
 
 export const NotificationService = {
   getMyNotifications: async (beforeId?: string) => {
@@ -29,6 +47,37 @@ export const NotificationService = {
 
   markAllAsRead: async () => {
     const { data } = await api.patch('/notification/read-all');
+    return data;
+  },
+
+  getPendingPopups: async () => {
+    const { data } = await api.get<Notification[]>('/notification/popup-pending');
+    return data;
+  },
+
+  markPopupSeen: async (id: string) => {
+    await api.patch(`/notification/${id}/popup-seen`);
+  },
+
+  previewTargets: async (payload: TargetedNotificationPayload) => {
+    const { data } = await api.post<{ recipientCount: number }>('/notification/target-preview', payload);
+    return data;
+  },
+
+  sendTargeted: async (payload: TargetedNotificationPayload) => {
+    const { data } = await api.post<{ recipientCount: number }>('/notification/send-targeted', payload);
+    return data;
+  },
+
+  uploadAttachment: async (file: File): Promise<NotificationAttachment> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const { data } = await api.post<NotificationAttachment>('/notification/attachments', formData);
+    return data;
+  },
+
+  getAttachmentLink: async (id: string) => {
+    const { data } = await api.get<{ url: string; filename: string; mime: string; bytes: number }>(`/notification/attachments/${id}/link`);
     return data;
   },
 

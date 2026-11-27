@@ -10,6 +10,7 @@ import { StudentNavbar } from '@/modules/student/components/student-navbar';
 import { StudentBottomNav } from '@/modules/student/components/student-bottom-nav';
 import { usePathname } from 'next/navigation';
 import { NotificationHandler } from '@/components/providers/notification-handler';
+import { NotificationPopups } from '@/modules/notification/components/notification-popups';
 import { useAuthStore } from '@/store/use-auth-store';
 import api from '@/lib/api-client';
 
@@ -58,6 +59,7 @@ export default function StudentLayout({
     <QueryProvider>
       <SocketProvider>
         <NotificationHandler />
+        <NotificationPopups />
         <div className="dashboard-shell min-h-screen bg-background text-foreground selection:bg-brand-500/30 font-sans">
           {!isImmersive && <StudentSidebar />}
           
