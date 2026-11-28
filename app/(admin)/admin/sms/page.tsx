@@ -488,7 +488,7 @@ export default function SmsOutboxPage() {
       if (response.success) {
         toast({
           title: 'Broadcast Dispatched',
-          description: `${response.queuedCount ?? response.recipientCount} contact(s) confirmed in queue. Delivery will be tracked separately.`,
+          description: `${response.queuedCount ?? response.recipientCount} contact(s) confirmed in queue.${response.skippedCount ? ` ${response.skippedCount} restricted contact(s) skipped.` : ''} Delivery will be tracked separately.`,
         });
         setMessage('');
         setSelectedBatchId('');
@@ -501,7 +501,7 @@ export default function SmsOutboxPage() {
       } else {
         toast({
           title: 'Broadcast partially queued',
-          description: `${response.queuedCount} queued; ${response.failedCount} could not be confirmed. Retry only the remaining recipients below.`,
+          description: `${response.queuedCount} queued; ${response.skippedCount ?? 0} restricted skipped; ${response.failedCount} could not be confirmed. Retry only the remaining recipients below.`,
           variant: 'destructive',
         });
         if (response.campaignId) setPartialCampaign({ campaignId: response.campaignId, queuedCount: response.queuedCount, failedCount: response.failedCount });
@@ -514,7 +514,7 @@ export default function SmsOutboxPage() {
           else {
             sessionStorage.removeItem('sms-broadcast-action');
             setMessage(''); setRecipients([]); setRawNumbers(''); setSelectedBatchId('');
-            toast({ title: 'Broadcast acknowledgement recovered', description: `${receipt.queuedCount} queued.` });
+            toast({ title: 'Broadcast acknowledgement recovered', description: `${receipt.queuedCount} queued; ${receipt.skippedCount ?? 0} restricted skipped.` });
             return;
           }
         } catch {}
@@ -540,7 +540,7 @@ export default function SmsOutboxPage() {
         setPartialCampaign(null);
         setMessage(''); setRecipients([]); setRawNumbers(''); setSelectedBatchId(''); setIsTargetingAll(false);
         sessionStorage.removeItem('sms-broadcast-action');
-        toast({ title: 'Broadcast queued', description: `${response.queuedCount} recipients confirmed in queue.` });
+        toast({ title: 'Broadcast queued', description: `${response.queuedCount} recipients confirmed in queue; ${response.skippedCount ?? 0} restricted skipped.` });
       } else {
         setPartialCampaign(response);
         toast({ title: 'Some recipients remain', description: `${response.failedCount} recipients could not be confirmed.`, variant: 'destructive' });
@@ -737,6 +737,7 @@ export default function SmsOutboxPage() {
                       <SelectItem value="DELIVERED" className="text-xs text-brand-400">Delivered to Recipient</SelectItem>
                       <SelectItem value="PENDING" className="text-xs text-amber-400">Pending</SelectItem>
                       <SelectItem value="UNKNOWN" className="text-xs text-amber-400">Acceptance uncertain</SelectItem>
+                      <SelectItem value="SKIPPED" className="text-xs text-muted-foreground">Skipped · Restricted</SelectItem>
                       <SelectItem value="FAILED" className="text-xs text-red-400">Failed</SelectItem>
                     </SelectContent>
                   </Select>
@@ -824,7 +825,10 @@ export default function SmsOutboxPage() {
                                 Acceptance uncertain — check provider report before resending
                               </div>
                             )}
-                            {log.status !== 'FAILED' && log.error && (
+                            {log.status === 'SKIPPED' && (
+                              <Badge className="bg-muted text-muted-foreground border-border rounded-md py-0.5 text-[9px] font-bold uppercase tracking-widest">Skipped · Restricted</Badge>
+                            )}
+                            {log.status !== 'FAILED' && log.status !== 'SKIPPED' && log.error && (
                               <p className="max-w-[320px] whitespace-normal break-words text-xs text-muted-foreground" title={log.error}>{log.error}</p>
                             )}
                             {log.status === 'FAILED' && (
