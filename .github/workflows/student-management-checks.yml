@@ -22,4 +22,5 @@ jobs:
       - run: npx eslint modules/student/components/bulk-account-restriction-modal.tsx modules/student/components/account-restriction-history-modal.tsx
       - run: npx eslint modules/notification/components/notification-attachments.tsx modules/notification/components/sent-notifications.tsx modules/notification/components/notification-inbox.tsx modules/notification/components/notification-popups.tsx modules/notification/components/notification-composer.tsx
       - run: node --test tests/notification-ui.test.cjs
+      - run: node --test test/sms-page-bindings.cjs
       - run: npm run build

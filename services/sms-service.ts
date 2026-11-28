@@ -4,7 +4,7 @@ export interface SmsLog {
   _id: string;
   phone: string;
   message: string;
-  status: 'PENDING' | 'SENT' | 'FAILED' | 'DELIVERED' | 'UNKNOWN';
+  status: 'PENDING' | 'SENT' | 'FAILED' | 'DELIVERED' | 'UNKNOWN' | 'SKIPPED';
   error?: string;
   provider?: string;
   gatewayId?: string;
@@ -30,6 +30,7 @@ export interface SmsStats {
   sent: number;
   failed: number;
   pending: number;
+  skipped?: number;
   todayCount: number;
   successRate: number;
   provider?: 'mimsms' | 'bulksmsbd' | 'smsgate';
@@ -50,6 +51,7 @@ export interface BroadcastReceipt {
   success: boolean;
   recipientCount: number;
   queuedCount: number;
+  skippedCount?: number;
   failedCount: number;
   failedRecipients: string[];
   campaignId: string;
