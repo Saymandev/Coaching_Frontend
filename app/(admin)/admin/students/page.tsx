@@ -617,8 +617,8 @@ export default function StudentsPage() {
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Students
           </h1>
-          <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            STUDENTS <ChevronRight className="h-3 w-3" /> List
+          <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
+            Manage student profiles and admissions
           </div>
         </div>
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:gap-4 md:w-auto">
@@ -637,7 +637,7 @@ export default function StudentsPage() {
               <Button 
                 className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-muted text-foreground border border-border hover:bg-muted/80 text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto"
               >
-                Actions <ChevronDown className="h-4 w-4 ml-1" />
+                More Options <ChevronDown className="h-4 w-4 ml-1" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 bg-background border border-border rounded-xl p-1">
@@ -672,7 +672,7 @@ export default function StudentsPage() {
             }}
             className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-brand-500/20 gap-3 md:gap-4 w-full sm:w-auto"
           >
-            <UserPlus className="h-4 w-4 md:h-5 md:w-5" /> ADD STUDENT
+            <UserPlus className="h-4 w-4 md:h-5 md:w-5" /> Add Student & Enroll
           </Button>
         </div>
       </div>

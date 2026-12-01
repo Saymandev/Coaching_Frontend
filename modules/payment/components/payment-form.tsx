@@ -291,8 +291,8 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading, initialSe
                             <div className="flex justify-between items-center text-[8px] opacity-80 mt-0.5">
                               <span>Batch: {batchName}</span>
                                <span className="font-extrabold">{isFullyPaid ? "Paid in full" : `Due: ৳${balance.toLocaleString()}`}</span>
-                           </button>
-                          </div>
+                            </div>
+                          </button>
                         );
                       })}
                     </div>

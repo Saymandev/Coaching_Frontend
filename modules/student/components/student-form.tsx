@@ -466,11 +466,11 @@ export const StudentForm = ({ initialData, onSubmit, isLoading, enableAdmission 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <label htmlFor="admission-fee" className="text-xs font-semibold">Course fee (৳)</label>
-                <Input id="admission-fee" type="number" min="0" step="1" value={courseFee} onChange={(event) => setCourseFee(event.target.value === '' ? Number.NaN : Number(event.target.value))} className="h-12 rounded-xl bg-background" />
+                <Input id="admission-fee" type="number" min="0" step="1" value={Number.isFinite(courseFee) ? courseFee : ''} onChange={(event) => setCourseFee(event.target.value === '' ? Number.NaN : Number(event.target.value))} className="h-12 rounded-xl bg-background" />
               </div>
               <div className="space-y-2">
                 <label htmlFor="admission-payment" className="text-xs font-semibold">Initial payment (৳)</label>
-                <Input id="admission-payment" type="number" min="0" step="1" max={courseFee} value={initialPayment} onChange={(event) => setInitialPayment(event.target.value === '' ? Number.NaN : Number(event.target.value))} className="h-12 rounded-xl bg-background" />
+                <Input id="admission-payment" type="number" min="0" step="1" max={courseFee} value={Number.isFinite(initialPayment) ? initialPayment : ''} onChange={(event) => setInitialPayment(event.target.value === '' ? Number.NaN : Number(event.target.value))} className="h-12 rounded-xl bg-background" />
               </div>
             </div>
             {initialPayment > 0 && (
