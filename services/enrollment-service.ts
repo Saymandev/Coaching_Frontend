@@ -8,7 +8,7 @@ export const EnrollmentService = {
     return data;
   },
 
-  create: async (enrollmentData: Partial<EnrollmentFormData>) => {
+  create: async (enrollmentData: Partial<EnrollmentFormData> & { paymentMethod?: string }) => {
     const { data } = await api.post<Enrollment>('/enrollment', enrollmentData);
     return data;
   },

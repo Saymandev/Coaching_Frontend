@@ -18,9 +18,10 @@ export const paymentStatusSchema = z.union([
 ]);
 
 export const paymentSchema = z.object({
-  student: z.string().min(1, "Student identification required"),
+  student: z.string().min(1, "Please select a student"),
   enrollment: z.string().optional(),
-  item: z.string().min(1, "Target item (Course/Batch) required"),
+  enrollmentId: z.string().optional(),
+  item: z.string().min(1, "Please select a course or batch"),
   itemModel: z.union([z.literal('Course'), z.literal('Batch')]),
   amount: z.number().min(1, "Amount must be at least 1"),
   method: paymentMethodSchema,
