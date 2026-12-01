@@ -8,7 +8,8 @@ import { StudentService } from '@/services/student-service';
 import { StudentTable } from '@/modules/student/components/student-table';
 import { BulkAccountRestrictionModal } from '@/modules/student/components/bulk-account-restriction-modal';
 import { AccountRestrictionHistoryModal } from '@/modules/student/components/account-restriction-history-modal';
-import { StudentForm } from '@/modules/student/components/student-form';
+import { StudentForm, AdmissionDetails } from '@/modules/student/components/student-form';
+import { AdmissionReceipt, AdmissionReceiptDetails } from '@/modules/student/components/admission-receipt';
 import { BulkUploadStudentModal } from '@/modules/student/components/bulk-upload-student-modal';
 import { BulkUploadEnrollmentModal } from '@/modules/student/components/bulk-upload-enrollment-modal';
 import { Student, StudentFormValues } from '@/types/student';
@@ -39,6 +40,8 @@ import { Input } from '@/components/ui/input';
 import api from '@/lib/api-client';
 import { Button } from '@/components/ui/button';
 import { useSession } from '@/hooks/api/use-session';
+import { useToast } from '@/hooks/use-toast';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCourses } from '@/hooks/api/use-courses';
 import { useBatches } from '@/hooks/api/use-batches';
 import {
@@ -64,7 +67,12 @@ import { MatrixPagination } from '@/components/shared/matrix-pagination';
 
 export default function StudentsPage() {
   const { user } = useSession();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAdmitting, setIsAdmitting] = useState(false);
+  const [pendingAdmissionStudent, setPendingAdmissionStudent] = useState<Student | null>(null);
+  const [admissionReceipt, setAdmissionReceipt] = useState<AdmissionReceiptDetails | null>(null);
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
   const [isBulkRestrictionOpen, setIsBulkRestrictionOpen] = useState(false);
   const [bulkRestrictionAction, setBulkRestrictionAction] = useState<'restrict' | 'restore'>('restrict');
@@ -183,7 +191,7 @@ export default function StudentsPage() {
     }
   };
 
-  const handleFormSubmit = (data: StudentFormValues) => {
+  const handleFormSubmit = async (data: StudentFormValues, admission?: AdmissionDetails) => {
     const payload: any = { ...data };
     
     if (payload.guardian === 'none' || payload.guardian === '') {
@@ -201,10 +209,52 @@ export default function StudentsPage() {
         { id: selectedStudent._id, data: payload },
         { onSuccess: () => setIsModalOpen(false) }
       );
+    } else if (admission) {
+      setIsAdmitting(true);
+      try {
+        // Keep the newly created profile if enrollment fails, so a retry
+        // never creates a duplicate student or account.
+        const student = pendingAdmissionStudent || await createStudent.mutateAsync(payload);
+        setPendingAdmissionStudent(student);
+        const enrollment = await EnrollmentService.create({
+          student: student._id,
+          batch: admission.batch,
+          enrollmentType: 'manual',
+          modalityChoice: admission.paidAmount >= admission.totalAmount ? 'full' : 'installments',
+          totalAmount: admission.totalAmount,
+          paidAmount: admission.paidAmount,
+          paymentMethod: admission.paymentMethod,
+        });
+        queryClient.invalidateQueries({ queryKey: ['enrollments'] });
+        queryClient.invalidateQueries({ queryKey: ['payments'] });
+        queryClient.invalidateQueries({ queryKey: ['payment-stats'] });
+        const batch = batches.find((item) => item._id === admission.batch);
+        setAdmissionReceipt({
+          studentName: data.fullName,
+          studentId: student.studentId || data.studentId || '—',
+          batchName: batch?.name || 'Batch',
+          courseName: batch?.course?.title || 'Course',
+          courseFee: admission.totalAmount,
+          paidAmount: enrollment.paidAmount ?? admission.paidAmount,
+          dueAmount: enrollment.balanceAmount ?? admission.totalAmount - admission.paidAmount,
+          paymentMethod: admission.paymentMethod,
+          paymentId: enrollment.initialPaymentId,
+          invoiceNumber: enrollment.initialInvoiceNumber,
+          enrolledAt: enrollment.enrollmentDate || new Date().toISOString(),
+        });
+        setPendingAdmissionStudent(null);
+        setIsModalOpen(false);
+      } catch (error: any) {
+        toast({
+          title: pendingAdmissionStudent ? 'Could not finish enrollment' : 'Could not complete admission',
+          description: error.response?.data?.message || error.message || 'Please try again.',
+          variant: 'destructive',
+        });
+      } finally {
+        setIsAdmitting(false);
+      }
     } else {
-      createStudent.mutate(payload, {
-        onSuccess: () => setIsModalOpen(false),
-      });
+      createStudent.mutate(payload, { onSuccess: () => setIsModalOpen(false) });
     }
   };
 
@@ -567,8 +617,8 @@ export default function StudentsPage() {
           <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
             Students
           </h1>
-          <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            STUDENTS <ChevronRight className="h-3 w-3" /> List
+          <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
+            Manage student profiles and admissions
           </div>
         </div>
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:gap-4 md:w-auto">
@@ -587,7 +637,7 @@ export default function StudentsPage() {
               <Button 
                 className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-muted text-foreground border border-border hover:bg-muted/80 text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] gap-3 md:gap-4 w-full sm:w-auto"
               >
-                Actions <ChevronDown className="h-4 w-4 ml-1" />
+                More Options <ChevronDown className="h-4 w-4 ml-1" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56 bg-background border border-border rounded-xl p-1">
@@ -622,7 +672,7 @@ export default function StudentsPage() {
             }}
             className="h-12 md:h-16 px-6 md:px-10 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-brand-500/20 gap-3 md:gap-4 w-full sm:w-auto"
           >
-            <UserPlus className="h-4 w-4 md:h-5 md:w-5" /> ADD STUDENT
+            <UserPlus className="h-4 w-4 md:h-5 md:w-5" /> Add Student & Enroll
           </Button>
         </div>
       </div>
@@ -703,24 +753,33 @@ export default function StudentsPage() {
                <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em]">Student Details</span>
             </div>
             <DialogTitle className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">
-              {selectedStudent ? 'Update Student' : 'Add Student'}
+              {selectedStudent ? 'Update Student' : 'Add Student & Enroll'}
             </DialogTitle>
             <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground">
               {selectedStudent 
                 ? 'Update the details for this student.' 
-                : 'Fill in the details to add a new student.'}
+                : 'Enter student details, choose a batch, and record the initial payment.'}
             </DialogDescription>
           </DialogHeader>
 
           <div className="relative z-10 max-h-[65vh] overflow-y-auto pr-4 no-scrollbar">
+            {pendingAdmissionStudent && !selectedStudent && (
+              <div role="status" className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-700 dark:text-amber-300">
+                Student profile created (ID: {pendingAdmissionStudent.studentId}). Enrollment is not complete. Please submit again to finish enrollment without creating a duplicate student.
+              </div>
+            )}
             <StudentForm 
               initialData={selectedStudent} 
               onSubmit={handleFormSubmit}
-              isLoading={createStudent.isPending || updateStudent.isPending}
+              enableAdmission={!selectedStudent}
+              availableBatches={batches}
+              isLoading={isAdmitting || createStudent.isPending || updateStudent.isPending}
             />
           </div>
         </DialogContent>
       </Dialog>
+
+      <AdmissionReceipt receipt={admissionReceipt} onClose={() => setAdmissionReceipt(null)} />
 
       {/* Password Reset Dialog */}
       <Dialog open={!!passwordResetTarget} onOpenChange={(open) => { if (!open) { setPasswordResetTarget(null); setNewPassword(''); } }}>
@@ -728,7 +787,7 @@ export default function StudentsPage() {
           <DialogHeader className="space-y-3 mb-6">
             <div className="flex items-center gap-2 text-amber-500">
               <KeyRound className="h-5 w-5" />
-              <span className="text-[10px] font-black uppercase tracking-[0.4em]">Security Protocol</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.4em]">Account security</span>
             </div>
             <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter">
               Reset <span className="text-amber-500">Password</span>

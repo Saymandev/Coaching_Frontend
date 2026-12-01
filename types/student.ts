@@ -18,10 +18,10 @@ const optionalBdMobileField = z
   .refine((value) => value === '' || isLocalBdMobile(value), BD_MOBILE_MESSAGE);
 
 export const studentSchema = z.object({
-  fullName: z.string().min(3, 'Identity name requires at least 3 characters'),
+  fullName: z.string().min(3, 'Full name must be at least 3 characters'),
   email: z.string().email('Invalid email address').optional().or(z.literal('')),
   phoneNumber: bdMobileField,
-  studentId: z.string().min(2, 'Student ID must be explicit').optional().or(z.literal('')),
+  studentId: z.string().min(2, 'Student ID must be at least 2 characters').optional().or(z.literal('')),
   type: z.enum(['school', 'college', 'university', 'online', 'offline', 'other']),
   institutionName: z.string().optional().or(z.literal('')),
   guardianName: z.string().optional().or(z.literal('')),
@@ -34,7 +34,7 @@ export const studentSchema = z.object({
   board: z.string().optional(),
   avatarUrl: z.string().optional(),
   omrRoll: z.string().optional(),
-  password: z.string().min(6, 'Security phrase must be at least 6 characters').optional().or(z.literal('')),
+  password: z.string().min(6, 'Password must be at least 6 characters').optional().or(z.literal('')),
   guardian: z.string().optional().or(z.literal('')),
   // On-the-fly Guardian Creation
   createGuardianProfile: z.boolean().optional().default(false),

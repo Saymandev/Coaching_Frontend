@@ -21,20 +21,54 @@ import {
   SelectValue 
 } from '@/components/ui/select';
 import { ImageUpload } from '@/components/image-upload';
-import { Loader2, Save, Zap, Shield, UserPlus } from 'lucide-react';
-import { useEffect } from 'react';
+import { Loader2, Save, Zap, Shield, UserPlus, GraduationCap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { Batch } from '@/types/batch';
 
 import { useGuardians } from '@/hooks/api/use-guardians';
 import { toLocalBdMobile } from '@/lib/bd-phone';
 
-interface StudentFormProps {
-  initialData?: Student | null;
-  onSubmit: (data: StudentFormValues) => void;
-  isLoading?: boolean;
+export interface AdmissionDetails {
+  batch: string;
+  totalAmount: number;
+  paidAmount: number;
+  paymentMethod: 'cash' | 'bkash' | 'nagad' | 'rocket' | 'card';
 }
 
-export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormProps) => {
+interface StudentFormProps {
+  initialData?: Student | null;
+  onSubmit: (data: StudentFormValues, admission?: AdmissionDetails) => void;
+  isLoading?: boolean;
+  enableAdmission?: boolean;
+  availableBatches?: Batch[];
+}
+
+export const StudentForm = ({ initialData, onSubmit, isLoading, enableAdmission = false, availableBatches = [] }: StudentFormProps) => {
   const { guardians } = useGuardians();
+  const [batchId, setBatchId] = useState('');
+  const [courseFee, setCourseFee] = useState(0);
+  const [initialPayment, setInitialPayment] = useState(0);
+  const [paymentMethod, setPaymentMethod] = useState<AdmissionDetails['paymentMethod']>('cash');
+  const [admissionError, setAdmissionError] = useState('');
+  const selectedBatch = availableBatches.find((batch) => batch._id === batchId);
+  const amountDue = Math.max(0, courseFee - initialPayment);
+
+  const submitStudent = (data: StudentFormValues) => {
+    if (!enableAdmission || initialData) {
+      onSubmit(data);
+      return;
+    }
+    if (!selectedBatch) {
+      setAdmissionError('Choose a batch before adding the student.');
+      return;
+    }
+    if (!Number.isFinite(courseFee) || courseFee < 0 || !Number.isFinite(initialPayment) || initialPayment < 0 || initialPayment > courseFee) {
+      setAdmissionError('Enter valid amounts. The initial payment cannot exceed the course fee.');
+      return;
+    }
+    setAdmissionError('');
+    onSubmit(data, { batch: batchId, totalAmount: courseFee, paidAmount: initialPayment, paymentMethod });
+  };
   const form = useForm({
     resolver: zodResolver(studentSchema),
     defaultValues: {
@@ -86,7 +120,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
+      <form onSubmit={form.handleSubmit(submitStudent)} className="space-y-10">
         
         {/* Section 1: Core Identity */}
         <div className="space-y-6">
@@ -403,6 +437,62 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
 
 
 
+        {enableAdmission && !initialData && (
+          <section className="space-y-5 rounded-2xl border border-brand-500/20 bg-brand-500/[0.04] p-4 sm:p-6" aria-label="Course enrollment and payment">
+            <div className="flex items-center gap-3">
+              <GraduationCap className="h-5 w-5 text-brand-500" />
+              <div>
+                <h3 className="font-bold text-sm">Course enrollment</h3>
+                <p className="text-xs text-muted-foreground">Choose a batch and record any payment received today.</p>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="admission-batch" className="text-xs font-semibold">Batch <span className="text-red-500">*</span></label>
+              <Select value={batchId} onValueChange={(value) => {
+                setBatchId(value);
+                const batch = availableBatches.find((item) => item._id === value);
+                setCourseFee(batch?.price ?? batch?.course?.price ?? 0);
+                setAdmissionError('');
+              }}>
+                <SelectTrigger id="admission-batch" className="h-12 rounded-xl bg-background"><SelectValue placeholder="Select a course and batch" /></SelectTrigger>
+                <SelectContent>
+                  {availableBatches.filter((batch) => batch.status !== 'completed' && batch.status !== 'cancelled' && !batch.isDeleted).map((batch) => (
+                    <SelectItem key={batch._id} value={batch._id}>{batch.course?.title || 'Course'} — {batch.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {selectedBatch && <p className="text-xs text-muted-foreground">Course: {selectedBatch.course?.title || 'Course'} · Batch: {selectedBatch.name}</p>}
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <label htmlFor="admission-fee" className="text-xs font-semibold">Course fee (৳)</label>
+                <Input id="admission-fee" type="number" min="0" step="1" value={Number.isFinite(courseFee) ? courseFee : ''} onChange={(event) => setCourseFee(event.target.value === '' ? Number.NaN : Number(event.target.value))} className="h-12 rounded-xl bg-background" />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="admission-payment" className="text-xs font-semibold">Initial payment (৳)</label>
+                <Input id="admission-payment" type="number" min="0" step="1" max={courseFee} value={Number.isFinite(initialPayment) ? initialPayment : ''} onChange={(event) => setInitialPayment(event.target.value === '' ? Number.NaN : Number(event.target.value))} className="h-12 rounded-xl bg-background" />
+              </div>
+            </div>
+            {initialPayment > 0 && (
+              <div className="space-y-2">
+                <label htmlFor="admission-method" className="text-xs font-semibold">Payment method</label>
+                <Select value={paymentMethod} onValueChange={(value) => setPaymentMethod(value as AdmissionDetails['paymentMethod'])}>
+                  <SelectTrigger id="admission-method" className="h-12 rounded-xl bg-background"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="cash">Cash</SelectItem><SelectItem value="bkash">bKash</SelectItem><SelectItem value="nagad">Nagad</SelectItem><SelectItem value="rocket">Rocket</SelectItem><SelectItem value="card">Card</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+            <div className="grid grid-cols-3 gap-2 rounded-xl bg-background p-4 text-center">
+              <div><p className="text-[11px] text-muted-foreground">Course fee</p><p className="font-bold">৳{Number.isFinite(courseFee) ? courseFee.toLocaleString() : '—'}</p></div>
+              <div><p className="text-[11px] text-muted-foreground">Paid today</p><p className="font-bold text-emerald-600">৳{Number.isFinite(initialPayment) ? initialPayment.toLocaleString() : '—'}</p></div>
+              <div><p className="text-[11px] text-muted-foreground">Remaining due</p><p className="font-bold text-amber-600">৳{Number.isFinite(amountDue) ? amountDue.toLocaleString() : '—'}</p></div>
+            </div>
+            {admissionError && <p role="alert" className="text-sm text-red-500">{admissionError}</p>}
+          </section>
+        )}
+
         <div className="flex justify-end pt-4">
           <Button 
             type="submit" 
@@ -414,7 +504,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading }: StudentFormPro
             ) : (
               <Save className="h-5 w-5" />
             )}
-            {initialData ? 'Update Student' : 'Add Student'}
+            {initialData ? 'Save Changes' : enableAdmission ? 'Add Student & Enroll' : 'Add Student'}
           </Button>
         </div>
       </form>

@@ -23,14 +23,14 @@ export const useStudents = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       toast({
-        title: 'Identity Recruited',
-        description: 'New STUDENT has been successfully onboarded to the academy.',
+        title: 'Student added',
+        description: 'The student profile has been created.',
       });
     },
     onError: (error: any) => {
       toast({
-        title: 'Recruitment Terminated',
-        description: error.response?.data?.message || 'A conflict occurred during identity synthesis.',
+        title: 'Could not add student',
+        description: error.response?.data?.message || 'Please check the details and try again.',
         variant: 'destructive',
       });
     },
@@ -42,8 +42,8 @@ export const useStudents = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       toast({
-        title: 'Identity Updated',
-        description: 'STUDENT metadata has been successfully updated.',
+        title: 'Student updated',
+        description: 'Student details have been saved.',
       });
     },
   });
@@ -53,8 +53,8 @@ export const useStudents = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       toast({
-        title: 'Identity Decommissioned',
-        description: 'STUDENT has been removed from the active LIST.',
+        title: 'Student removed',
+        description: 'The student has been removed from the list.',
       });
     },
   });
@@ -86,8 +86,8 @@ export const useStudents = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       toast({
-        title: 'Social Matrix Normalized',
-        description: 'Peer-to-peer communication privileges have been restored.',
+        title: 'Chat access restored',
+        description: 'The student can communicate with other students again.',
       });
     },
   });

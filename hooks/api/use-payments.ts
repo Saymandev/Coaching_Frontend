@@ -17,15 +17,17 @@ export const usePayments = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['payments'] });
       queryClient.invalidateQueries({ queryKey: ['payment-stats'] });
+      queryClient.invalidateQueries({ queryKey: ['enrollments'] });
+      queryClient.invalidateQueries({ queryKey: ['payment-defaulters'] });
       toast({
-        title: "Liquidity Captured",
-        description: "Payment has been successfully logged into the ledger.",
+        title: "Payment recorded",
+        description: "The payment has been saved successfully.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Capture Failed",
-        description: error.response?.data?.message || "Failed to record transaction.",
+        title: "Could not record payment",
+        description: error.response?.data?.message || "Please try again.",
         variant: "destructive",
       });
     },
@@ -37,9 +39,11 @@ export const usePayments = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['payments'] });
       queryClient.invalidateQueries({ queryKey: ['payment-stats'] });
+      queryClient.invalidateQueries({ queryKey: ['enrollments'] });
+      queryClient.invalidateQueries({ queryKey: ['payment-defaulters'] });
       toast({
-        title: "Status Updated",
-        description: "Transaction status updated in the database.",
+        title: "Payment status updated",
+        description: "The transaction status has been saved.",
       });
     },
   });

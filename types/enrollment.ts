@@ -45,4 +45,6 @@ export interface Enrollment {
   isDeleted: boolean;
   createdAt: string;
   updatedAt: string;
+  initialPaymentId?: string;
+  initialInvoiceNumber?: string;
 }

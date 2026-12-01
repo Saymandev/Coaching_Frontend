@@ -6,10 +6,15 @@ import { usePayments, usePaymentStats, usePaymentTrends, useDefaulters } from '@
 import { useDebounce } from '@/hooks/use-debounce';
 import { PaymentTable } from '@/modules/payment/components/payment-table';
 import { PaymentForm } from '@/modules/payment/components/payment-form';
+import type { DuePaymentSelection } from '@/modules/payment/components/payment-form';
 import { RevenueChart } from '@/modules/payment/components/revenue-chart';
 import { DefaultersModal } from '@/modules/payment/components/defaulters-modal';
 import { PaymentService } from '@/services/payment-service';
 import { useToast } from '@/hooks/use-toast';
+import { useQuery } from '@tanstack/react-query';
+import { StudentService } from '@/services/student-service';
+import { EnrollmentService } from '@/services/enrollment-service';
+import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -27,6 +32,9 @@ import {
 export default function PaymentsPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isDefaultersOpen, setIsDefaultersOpen] = useState(false);
+  const [rollSearch, setRollSearch] = useState('');
+  const [selectedDueStudent, setSelectedDueStudent] = useState<{ _id: string; name: string; roll: string } | null>(null);
+  const [duePaymentSelection, setDuePaymentSelection] = useState<DuePaymentSelection | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [methodFilter, setMethodFilter] = useState('all');
@@ -35,6 +43,19 @@ export default function PaymentsPage() {
   
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebounce(searchTerm, 500);
+  const debouncedRollSearch = useDebounce(rollSearch.trim(), 350);
+  const { data: rollResults, isLoading: isSearchingRoll } = useQuery({
+    queryKey: ['students', 'roll-lookup', debouncedRollSearch],
+    queryFn: () => StudentService.getAll({ search: debouncedRollSearch, limit: 8, page: 1 }),
+    enabled: debouncedRollSearch.length > 0,
+  });
+  const rollMatches = rollResults?.data || [];
+  const { data: dueEnrollmentResults, isLoading: isLoadingEnrollments } = useQuery({
+    queryKey: ['enrollments', 'due-lookup', selectedDueStudent?._id],
+    queryFn: () => EnrollmentService.getAll({ student: selectedDueStudent?._id, limit: 100 }),
+    enabled: !!selectedDueStudent,
+  });
+  const studentEnrollments = dueEnrollmentResults?.data || [];
   const { toast } = useToast();
 
   const { payments, pagination, isLoading, recordPayment, updatePaymentStatus } = usePayments({ 
@@ -113,13 +134,13 @@ export default function PaymentsPage() {
     try {
       await PaymentService.downloadInvoice(id);
       toast({
-        title: "Download Initiated",
-        description: "Your invoice PDF is being generated.",
+        title: "Receipt download started",
+        description: "Your PDF receipt is being prepared.",
       });
     } catch (error) {
       toast({
-        title: "Download Failed",
-        description: "Failed to generate invoice PDF.",
+        title: "Could not download receipt",
+        description: "Please try again.",
         variant: "destructive"
       });
     }
@@ -130,35 +151,25 @@ export default function PaymentsPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div>
           <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic">
-            Financial <span className="text-brand-500">Ledger</span>
+            Payments <span className="text-brand-500">& Dues</span>
           </h1>
           <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
-            Monitor revenue and verify transactions.
+            Collect course fees, track outstanding balances, and review payments.
           </p>
         </div>
         <div className="flex flex-col xs:flex-row gap-3 w-full md:w-auto">
+          <Button onClick={() => { setDuePaymentSelection(null); setIsFormOpen(true); }} className="h-12 md:h-14 px-6 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black font-bold w-full md:w-auto">
+            <CreditCard className="mr-2 h-4 w-4" /> Record Payment
+          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button 
                 className="h-12 md:h-14 px-6 md:px-8 rounded-xl md:rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 w-full md:w-auto flex items-center justify-center gap-2"
               >
-                <Zap className="h-4 w-4 fill-current" /> Actions <ChevronDown className="h-4 w-4" />
+                <Zap className="h-4 w-4" /> More <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64 bg-card border-border rounded-2xl p-2 shadow-2xl animate-in slide-in-from-top-2 duration-300">
-              <DropdownMenuItem 
-                onClick={() => setIsFormOpen(true)}
-                className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-brand-500/10 focus:bg-brand-500/10 transition-colors group"
-              >
-                <div className="h-10 w-10 rounded-lg bg-brand-500/10 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-black transition-all">
-                  <CreditCard className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-brand-500">Record Entry</p>
-                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Add manual transaction</p>
-                </div>
-              </DropdownMenuItem>
-              
               <DropdownMenuItem 
                 onClick={() => setIsDefaultersOpen(true)}
                 className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-red-500/10 focus:bg-red-500/10 transition-colors group"
@@ -167,8 +178,8 @@ export default function PaymentsPage() {
                   <ShieldAlert className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-red-500">Defaulters List</p>
-                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">View overdue accounts</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-red-500">Outstanding balances</p>
+                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">View students with overdue fees</p>
                 </div>
               </DropdownMenuItem>
 
@@ -192,6 +203,62 @@ export default function PaymentsPage() {
           </DropdownMenu>
         </div>
       </div>
+
+      <Card className="space-y-4 rounded-2xl border-brand-500/20 bg-brand-500/[0.04] p-4 sm:p-6">
+        <div className="flex items-start gap-3">
+          <Search className="mt-0.5 h-5 w-5 text-brand-500" />
+          <div>
+            <h2 className="text-lg font-bold">Collect a due payment</h2>
+            <p className="text-xs text-muted-foreground">Search by OMR roll, student ID, or name. Then choose the unpaid batch.</p>
+          </div>
+        </div>
+        <div className="relative max-w-xl">
+          <Search className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
+          <Input aria-label="Search student roll" value={rollSearch} onChange={(event) => {
+            setRollSearch(event.target.value);
+            setSelectedDueStudent(null);
+          }} placeholder="Enter OMR roll or student ID" className="h-11 bg-background pl-10" />
+        </div>
+        {debouncedRollSearch.length > 0 && !selectedDueStudent && (
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {isSearchingRoll ? <p className="text-sm text-muted-foreground">Searching students…</p> : (rollMatches || []).length === 0 ? (
+              <p className="text-sm text-muted-foreground">No students found. Check the roll number and try again.</p>
+            ) : (rollMatches || []).map((student) => (
+              <button type="button" key={student._id} onClick={() => {
+                setSelectedDueStudent({ _id: student._id, name: student.user?.fullName || 'Student', roll: student.omrRoll || student.studentId || '' });
+              }} className="rounded-xl border border-border bg-background p-3 text-left transition hover:border-brand-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500">
+                <span className="block text-sm font-semibold">{student.user?.fullName || 'Student'}</span>
+                <span className="text-xs text-muted-foreground">Roll: {student.omrRoll || student.studentId || '—'}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {selectedDueStudent && (
+          <div className="space-y-3 rounded-xl border border-border bg-background p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div><p className="font-semibold">{selectedDueStudent.name}</p><p className="text-xs text-muted-foreground">Roll: {selectedDueStudent.roll || '—'}</p></div>
+              <Button size="sm" variant="outline" onClick={() => setSelectedDueStudent(null)}>Change student</Button>
+            </div>
+            {isLoadingEnrollments ? <p className="text-sm text-muted-foreground">Loading balances…</p> : (
+              (studentEnrollments || []).filter((enrollment) => enrollment.balanceAmount > 0 && !['CANCELLED', 'BLOCKED'].includes(enrollment.status)).length === 0
+                ? <p className="text-sm text-emerald-600">This student has no outstanding balance.</p>
+                : <div className="grid gap-3 sm:grid-cols-2">
+                    {(studentEnrollments || []).filter((enrollment) => enrollment.balanceAmount > 0 && !['CANCELLED', 'BLOCKED'].includes(enrollment.status)).map((enrollment) => (
+                      <div key={enrollment._id} className="flex flex-col gap-3 rounded-xl border border-border p-3">
+                        <div><p className="text-sm font-semibold">{enrollment.batch?.course?.title || 'Course'} — {enrollment.batch?.name || 'Batch'}</p><p className="mt-1 text-xs text-muted-foreground">Fee: ৳{enrollment.totalAmount.toLocaleString()} · Paid: ৳{enrollment.paidAmount.toLocaleString()}</p></div>
+                        <div className="flex items-center justify-between gap-2"><span className="font-bold text-amber-600">Due: ৳{enrollment.balanceAmount.toLocaleString()}</span>
+                          <Button size="sm" onClick={() => {
+                            setDuePaymentSelection({ studentId: selectedDueStudent._id, studentName: selectedDueStudent.name, enrollmentId: enrollment._id, batchId: enrollment.batch._id, dueAmount: enrollment.balanceAmount });
+                            setIsFormOpen(true);
+                          }}>Collect due</Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+            )}
+          </div>
+        )}
+      </Card>
 
       {/* Financial Health Matrix */}
       <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -231,7 +298,7 @@ export default function PaymentsPage() {
           startDate: fromDate,
           endDate: toDate
         }}
-        placeholder="SEARCH BY OMR ROLL, NAME, OR INVOICE..."
+         placeholder="Search by roll, student name, or receipt number"
       />
 
       <PaymentTable 
@@ -251,7 +318,8 @@ export default function PaymentsPage() {
 
       <PaymentForm 
         open={isFormOpen} 
-        onOpenChange={setIsFormOpen} 
+         onOpenChange={(open) => { setIsFormOpen(open); if (!open) setDuePaymentSelection(null); }}
+         initialSelection={duePaymentSelection}
         onSubmit={handleRecordSubmit}
         isLoading={recordPayment.isPending}
       />
