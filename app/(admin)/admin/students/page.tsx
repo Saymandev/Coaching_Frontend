@@ -231,10 +231,11 @@ export default function StudentsPage() {
         const batch = batches.find((item) => item._id === admission.batch);
         setAdmissionReceipt({
           studentName: data.fullName,
-          studentId: student.studentId || data.studentId || '—',
+          studentRoll: student.omrRoll || 'Not assigned',
+          studentPhone: student.user?.phoneNumber || data.phoneNumber,
           batchName: batch?.name || 'Batch',
           courseName: batch?.course?.title || 'Course',
-          courseFee: admission.totalAmount,
+          courseFee: enrollment.totalAmount ?? admission.totalAmount,
           paidAmount: enrollment.paidAmount ?? admission.paidAmount,
           dueAmount: enrollment.balanceAmount ?? admission.totalAmount - admission.paidAmount,
           paymentMethod: admission.paymentMethod,
