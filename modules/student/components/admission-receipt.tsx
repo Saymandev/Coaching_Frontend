@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { useQuery } from '@tanstack/react-query';
+import api from '@/lib/api-client';
 import { useReactToPrint } from 'react-to-print';
 import { Download, CheckCircle2, Loader2, Printer, ExternalLink } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -40,6 +42,15 @@ export function AdmissionReceipt({ receipt, onClose }: { receipt: AdmissionRecei
   const [retry, setRetry] = useState(0);
   const printRef = useRef<HTMLDivElement>(null);
   const printConfirmation = useReactToPrint({ contentRef: printRef, documentTitle: 'admission-confirmation' });
+  const { data: branding } = useQuery({
+    queryKey: ['receipt-branding'],
+    queryFn: async () => {
+      const { data } = await api.get<{ name: string; phone: string; email: string; website: string; addresses: string[] }>('/settings/public-receipt-branding');
+      return data;
+    },
+    enabled: !!receipt,
+    staleTime: 0,
+  });
   const paymentId = receipt?.paymentId;
   const pdfUrl = pdf?.id === paymentId ? pdf?.url : undefined;
   // The PDF is the exact authenticated document used by the Payments page.
@@ -89,10 +100,17 @@ export function AdmissionReceipt({ receipt, onClose }: { receipt: AdmissionRecei
           <div className="space-y-3">
             <div ref={printRef} className="rounded-xl border border-slate-200 bg-white p-4 text-slate-900 print:border-0 print:rounded-none">
               <div className="flex items-center gap-3 border-b-2 border-[#39096b] pb-3">
-                <Image src="/logo.png" alt="Zahid Admission Care" width={48} height={48} className="shrink-0 object-contain" />
-                <div className="min-w-0">
-                  <h2 className="text-lg font-semibold leading-tight text-[#39096b]">Zahid Admission Care</h2>
+                <Image src="/logo.png" alt={branding?.name || 'Zahid Admission Care'} width={52} height={52} className="shrink-0 self-start object-contain" unoptimized />
+                <div className="min-w-0 break-words">
+                  <h2 className="text-lg font-semibold leading-tight text-[#39096b]">{branding?.name || 'Zahid Admission Care'}</h2>
                   <p className="text-xs text-slate-600">{hasPayment ? 'Payment receipt' : 'Admission confirmation'}</p>
+                  {branding && (
+                    <div className="mt-1 space-y-0.5 text-[11px] leading-snug text-slate-600">
+                      {(branding.phone || branding.email) && <p>{[branding.phone, branding.email].filter(Boolean).join(' | ')}</p>}
+                      {branding.website && <p>{branding.website}</p>}
+                      {branding.addresses?.map((address, i) => <p key={i}>{address}</p>)}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="py-2">
