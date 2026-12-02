@@ -43,13 +43,13 @@ export const PaymentService = {
     return data;
   },
 
+  getInvoiceBlob: async (id: string): Promise<Blob> => {
+    const response = await api.get(`/payment/${id}/invoice`, { responseType: 'blob' });
+    return new Blob([response.data], { type: 'application/pdf' });
+  },
+
   downloadInvoice: async (id: string) => {
-    const response = await api.get(`/payment/${id}/invoice`, {
-      responseType: 'blob'
-    });
-    
-    // Create a Blob from the PDF Stream
-    const blob = new Blob([response.data], { type: 'application/pdf' });
+    const blob = await PaymentService.getInvoiceBlob(id);
     const url = window.URL.createObjectURL(blob);
     
     // Create a hidden link and click it to download
