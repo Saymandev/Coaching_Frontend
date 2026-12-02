@@ -32,6 +32,7 @@ import { motion } from 'framer-motion';
 import { useAuditLogs } from '@/hooks/api/use-audit-logs';
 import { format } from 'date-fns';
 import Link from 'next/link';
+import { DailyWhatsappReport } from '@/components/settings/daily-whatsapp-report';
 
 function IdentityProfileTab() {
   const { user, refreshUser } = useAuthStore();
@@ -324,6 +325,7 @@ function SystemParamsTab() {
         </Button>
       </div>
 
+      <DailyWhatsappReport />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <Card className="rounded-3xl border-border/50 bg-card lg:col-span-2">
           <CardHeader>
