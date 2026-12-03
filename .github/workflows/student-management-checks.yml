@@ -24,4 +24,5 @@ jobs:
       - run: node --test tests/notification-ui.test.cjs
       - run: node --test test/sms-page-bindings.cjs
       - run: node --test tests/landing-hero.test.cjs
+      - run: node --test tests/student-apk-download.test.cjs
       - run: npm run build
