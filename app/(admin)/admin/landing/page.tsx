@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { StudentApkManager } from '@/modules/landing/components/student-apk-manager';
 import { ImageUpload } from '@/components/image-upload';
 import { UploadService } from '@/services/upload-service';
 import { ChevronDown, ChevronUp, Loader2, Plus, Save, Trash2, UploadCloud, Video } from 'lucide-react';
@@ -16,7 +17,7 @@ import { ChevronDown, ChevronUp, Loader2, Plus, Save, Trash2, UploadCloud, Video
 const labels: Record<string, string> = {
   LANDING_HERO: 'Hero', LANDING_STATS: 'Success Statistics', LANDING_COMPARISON: 'Why We Are Different',
   LANDING_FEATURES: 'Our Advantages', LANDING_JOURNEY: 'Student Journey', LANDING_TESTIMONIALS: 'Student Reviews',
-  LANDING_FAQ: 'Frequently Asked Questions', LANDING_COUNTDOWN: 'Admission Countdown', LANDING_CONTACT: 'Contact Information',
+  LANDING_FAQ: 'Frequently Asked Questions', LANDING_COUNTDOWN: 'Admission Countdown', LANDING_CONTACT: 'Contact Information', STUDENT_APP: 'Student App',
 };
 
 function Field({ label, value, onChange, multiline = false, type = 'text' }: { label: string; value?: unknown; onChange: (value: string) => void; multiline?: boolean; type?: string }) {
@@ -69,5 +70,6 @@ export default function LandingManagerPage() {
 
     <TabsContent value="LANDING_COUNTDOWN" className="mt-6"><SimpleObjectCard title="Admission countdown" description="Set the public admission deadline and call-to-action." fields={['title', 'subtitle', 'targetDate', 'ctaText', 'ctaUrl']} data={data.LANDING_COUNTDOWN || {}} change={(value: any) => change('LANDING_COUNTDOWN', value)} onSave={() => save('LANDING_COUNTDOWN')} saving={saving} /></TabsContent>
     <TabsContent value="LANDING_CONTACT" className="mt-6"><SimpleObjectCard title="Contact information" description="Update public support links and office information." fields={['whatsapp', 'facebook', 'youtube', 'address', 'email', 'phone']} data={data.LANDING_CONTACT || {}} change={(value: any) => change('LANDING_CONTACT', value)} onSave={() => save('LANDING_CONTACT')} saving={saving} /></TabsContent>
+    <TabsContent value="STUDENT_APP" className="mt-6"><StudentApkManager /></TabsContent>
   </Tabs></div>;
 }
