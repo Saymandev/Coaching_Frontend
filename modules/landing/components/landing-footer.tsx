@@ -62,9 +62,8 @@ export function LandingFooter({ data }: { data: ContactData }) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto pt-8 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-white/20">
-        <p>© {new Date().getFullYear()} জাহিদ এডমিশন কেয়ার। All right reserved <a href="https://www.linkedin.com/in/sayman-rabbi-5b8aa11ab/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors font-bold">Sayman Rabbi</a></p>
-        <p>Built for Excellence</p>
+      <div className="max-w-7xl mx-auto pt-8 border-t border-white/[0.05] flex items-center justify-center text-center text-xs font-medium text-white/50">
+        <p>© {new Date().getFullYear()} জাহিদ এডমিশন কেয়ার। All rights reserved. <a href="https://www.linkedin.com/in/sayman-rabbi-5b8aa11ab/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors font-bold">Sayman Rabbi</a></p>
       </div>
     </footer>
   );
