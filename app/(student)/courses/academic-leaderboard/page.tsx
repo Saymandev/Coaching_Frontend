@@ -42,10 +42,14 @@ export default function AcademicLeaderboardPage() {
   const activeCourseId = courseId || enrolledCourses?.[0]?._id || '';
   const activeCourse = courses?.find((course) => course._id === activeCourseId);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isFetching, refetch } = useQuery({
     queryKey: ['academic-leaderboard', activeCourseId],
     queryFn: () => ResultService.getAcademicLeaderboard(activeCourseId),
     enabled: Boolean(activeCourseId),
+    staleTime: 0,
+    refetchOnWindowFocus: 'always',
+    refetchOnMount: 'always',
+    refetchInterval: 60000,
   });
   const entries: AcademicEntry[] = data?.data || [];
   const ownEntry = entries.find((entry) => entry.isMe);
@@ -67,6 +71,7 @@ export default function AcademicLeaderboardPage() {
           </div>
           <div className="rounded-2xl bg-muted px-4 py-3 text-xs font-bold text-muted-foreground">
             XP points are not used here.
+            <Button type="button" variant="outline" size="sm" className="mt-2 block" disabled={!activeCourseId || isFetching} onClick={() => void refetch()}>{isFetching ? 'Refreshing…' : 'Refresh rank'}</Button>
           </div>
         </div>
       </section>
