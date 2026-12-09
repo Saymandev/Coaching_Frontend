@@ -5,6 +5,7 @@ import { useStudents } from '@/hooks/api/use-students';
 import { useDebounce } from '@/hooks/use-debounce';
 import { ResultService } from '@/services/result-service';
 import { StudentService } from '@/services/student-service';
+import { ExamDeviceManagementModal } from '@/modules/student/components/exam-device-management-modal';
 import { StudentTable } from '@/modules/student/components/student-table';
 import { BulkAccountRestrictionModal } from '@/modules/student/components/bulk-account-restriction-modal';
 import { AccountRestrictionHistoryModal } from '@/modules/student/components/account-restriction-history-modal';
@@ -87,6 +88,7 @@ export default function StudentsPage() {
   
   const [page, setPage] = useState(1);
   const [restrictionTarget, setRestrictionTarget] = useState<{ id: string; name: string } | null>(null);
+  const [examDeviceStudent, setExamDeviceStudent] = useState<Student | null>(null);
   const [historyTarget, setHistoryTarget] = useState<{ id: string; name: string } | null>(null);
   const [passwordResetTarget, setPasswordResetTarget] = useState<{ id: string; name: string } | null>(null);
   const [newPassword, setNewPassword] = useState('');
@@ -731,6 +733,7 @@ export default function StudentsPage() {
             onResolvePeerBlock={(id) => resolvePeerRestriction.mutate(id)}
             onDownloadReport={handleDownloadReport}
             onResetPassword={handleResetPassword}
+            onExamDevice={isAdmin ? setExamDeviceStudent : undefined}
           />
 
           <MatrixPagination 
@@ -835,6 +838,10 @@ export default function StudentsPage() {
           initialAction={bulkRestrictionAction}
           onApplied={() => setSelectedUserIds([])}
         />
+      )}
+
+      {isAdmin && examDeviceStudent && (
+        <ExamDeviceManagementModal key={examDeviceStudent._id} student={examDeviceStudent} onClose={() => setExamDeviceStudent(null)} />
       )}
 
       {isAdmin && historyTarget && (
