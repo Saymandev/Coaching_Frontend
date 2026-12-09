@@ -108,11 +108,12 @@ export const ResultService = {
     from?: string;
     to?: string;
     limit?: number;
+    page?: number;
     search?: string;
     minExams?: number;
     maxExams?: number;
-  }) => {
-    const { data } = await api.post('/result/admin-academic-leaderboard', payload);
+  }, signal?: AbortSignal) => {
+    const { data } = await api.post('/result/admin-academic-leaderboard', payload, { signal, timeout: 60000 });
     return data;
   },
 
