@@ -4,6 +4,10 @@ import { Result } from '@/types/result';
 import { collectResultPages } from '@/lib/result-export';
 
 export const ResultService = {
+  publishAcademicOnly: async (examIds: string[]) => {
+    const { data } = await api.post<{publishedExamIds: string[]; matchedCount: number; modifiedCount: number; smsSent: number}>('/result/publish-academic', { examIds });
+    return data;
+  },
   getResultsForExport: async (filters: Record<string, unknown>) =>
     collectResultPages<Result>(params => ResultService.getAllResults(params), filters),
   getExamResults: async (examId: string) => {

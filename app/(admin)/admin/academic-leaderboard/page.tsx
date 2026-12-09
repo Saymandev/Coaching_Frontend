@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/hooks/use-toast';
 import {
   Trophy,
   ShieldCheck,
@@ -49,6 +50,8 @@ function toggleValue(list: string[], value: string) {
 }
 
 export default function AdminAcademicLeaderboardPage() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
   const [selectedBatchIds, setSelectedBatchIds] = useState<string[]>([]);
   const [selectedExamIds, setSelectedExamIds] = useState<string[]>([]);
 
@@ -134,6 +137,16 @@ export default function AdminAcademicLeaderboardPage() {
     refetchInterval: 60000,
   });
 
+  const publishRank = useMutation({
+    mutationFn: (examIds: string[]) => ResultService.publishAcademicOnly(examIds),
+    onSuccess: (response) => {
+      toast({ title: 'Results published', description: `${response.modifiedCount} exam(s) updated. No SMS sent.` });
+      void queryClient.invalidateQueries({ queryKey: ['admin-academic-leaderboard'] });
+      void queryClient.invalidateQueries({ queryKey: ['academic-leaderboard'] });
+      void queryClient.invalidateQueries({ queryKey: ['exams'] });
+    },
+    onError: (error: any) => toast({ title: 'Publication failed', description: error.response?.data?.message || 'Please retry.', variant: 'destructive' }),
+  });
   const entries: AcademicEntry[] = data?.data || [];
 
   const filterSummary = useMemo(() => {
@@ -528,6 +541,9 @@ export default function AdminAcademicLeaderboardPage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" disabled={!selectedExamIds.length || selectedExamIds.length > 100 || publishRank.isPending} onClick={() => {
+          if (window.confirm(`Publish results of ${selectedExamIds.length} selected completed exam(s) across all their batches? No SMS will be sent.`)) publishRank.mutate([...selectedExamIds]);
+        }}>{publishRank.isPending ? 'Publishing…' : 'Publish selected exams (no SMS)'}</Button>
         <Button type="button" variant="outline" disabled={isFetching} onClick={() => void refetch()}>{isFetching ? 'Refreshing…' : 'Refresh rank'}</Button>
         <Button
           onClick={downloadPdf}
