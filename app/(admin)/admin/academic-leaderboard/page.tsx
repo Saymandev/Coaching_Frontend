@@ -36,7 +36,7 @@ type AcademicEntry = {
   rank: number;
 };
 
-const LIMIT_OPTIONS = [25, 50, 100, 200, 500];
+const LIMIT_OPTIONS = [25, 50, 100];
 
 function toDateInput(date: Date) {
   return date.toISOString().slice(0, 10);
@@ -53,7 +53,8 @@ export default function AdminAcademicLeaderboardPage() {
   const [selectedExamIds, setSelectedExamIds] = useState<string[]>([]);
 
   // Leaderboard result limit
-  const [limit, setLimit] = useState(50);
+  const [limit, setLimit] = useState(25);
+  const [pageSelection, setPageSelection] = useState({ key: '', page: 1 });
 
   // Exam attendance filters
   // Default: student must have attended at least 3 exams
@@ -124,15 +125,19 @@ export default function AdminAcademicLeaderboardPage() {
         : undefined,
   };
 
-  const { data, isFetching, isError, refetch } = useQuery({
-    queryKey: ['admin-academic-leaderboard', payload],
-    queryFn: () =>
-      ResultService.getAdminAcademicLeaderboard(payload),
-    staleTime: 0,
-    refetchOnWindowFocus: 'always',
-    refetchOnMount: 'always',
-    refetchInterval: 60000,
+  const filterKey = JSON.stringify(payload);
+  const requestedPage = pageSelection.key === filterKey ? pageSelection.page : 1;
+  const { data, isFetching, isLoading, isError, refetch } = useQuery({
+    queryKey: ['admin-academic-leaderboard', payload, requestedPage],
+    queryFn: ({ signal }) => ResultService.getAdminAcademicLeaderboard({ ...payload, page: requestedPage }, signal),
+    staleTime: 60000,
+    refetchOnWindowFocus: false,
+    refetchInterval: 120000,
+    retry: false,
   });
+  const currentPage = data?.page ?? requestedPage;
+  const totalPages = data?.totalPages ?? 0;
+  const goToPage = (page: number) => setPageSelection({ key: filterKey, page });
 
   const entries: AcademicEntry[] = data?.data || [];
 
@@ -163,7 +168,7 @@ export default function AdminAcademicLeaderboardPage() {
           ? `${from || 'start'} to ${to || 'today'}`
           : 'All dates',
 
-      limit: `Top ${limit}`,
+      limit: `All matching students`,
 
       examCount:
         maxExams.trim() !== ''
@@ -229,7 +234,7 @@ export default function AdminAcademicLeaderboardPage() {
     setSelectedExamIds([]);
 
     // Existing leaderboard limit
-    setLimit(50);
+    setLimit(25);
 
     // Reset exam attendance filter
     setMinExams(3);
@@ -301,6 +306,19 @@ export default function AdminAcademicLeaderboardPage() {
     setIsDownloading(true);
 
     try {
+      // Export the full filtered ranking, not just the visible page.
+      const exportEntries: AcademicEntry[] = [];
+      const exportLimit = 500;
+      const first = await ResultService.getAdminAcademicLeaderboard({ ...payload, limit: exportLimit, page: 1 });
+      const expectedTotal = first.total;
+      exportEntries.push(...first.data);
+      if (first.totalPages !== Math.ceil(expectedTotal / exportLimit)) throw new Error('Invalid export pagination');
+      for (let page = 2; page <= first.totalPages; page++) {
+        const next = await ResultService.getAdminAcademicLeaderboard({ ...payload, limit: exportLimit, page });
+        if (next.page !== page || next.total !== expectedTotal) throw new Error('Ranking changed during export. Retry.');
+        exportEntries.push(...next.data);
+      }
+      if (exportEntries.length !== expectedTotal || new Set(exportEntries.map(row => String(row.studentId))).size !== expectedTotal) throw new Error('Ranking changed during export. Retry.');
       const { jsPDF } = await import('jspdf');
 
       const pdf = new jsPDF('p', 'mm', 'a4');
@@ -432,7 +450,7 @@ export default function AdminAcademicLeaderboardPage() {
 
       drawHeader();
 
-      entries.forEach((entry) => {
+      exportEntries.forEach((entry) => {
         if (y > pageHeight - 16) {
           pdf.addPage();
 
@@ -846,7 +864,7 @@ export default function AdminAcademicLeaderboardPage() {
           {/* Leaderboard Limit */}
           <div>
             <Label>
-              Leaderboard limit
+              Rows per page
             </Label>
 
             <div className="mt-2 flex flex-wrap gap-2">
@@ -927,7 +945,7 @@ export default function AdminAcademicLeaderboardPage() {
         </div>
 
         {/* Loading */}
-        {isFetching ? (
+        {isLoading ? (
           <div className="space-y-3 p-5 sm:p-7">
             {[1, 2, 3, 4].map(
               (item) => (
@@ -938,6 +956,8 @@ export default function AdminAcademicLeaderboardPage() {
               ),
             )}
           </div>
+        ) : isError && !data ? (
+          <div className="p-8 text-center"><Button variant="outline" onClick={() => void refetch()}>Retry leaderboard</Button></div>
         ) : entries.length === 0 ? (
           /* Empty state */
           <div className="p-10 text-center text-sm text-muted-foreground">
@@ -1014,6 +1034,14 @@ export default function AdminAcademicLeaderboardPage() {
             )}
           </div>
         )}
+        {totalPages > 0 && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4">
+          <p className="text-sm text-muted-foreground">Showing {(currentPage - 1) * limit + 1}–{Math.min(currentPage * limit, data.total)} of {data.total}{isFetching ? ' · Refreshing…' : ''}</p>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" disabled={isFetching || currentPage <= 1} onClick={() => goToPage(currentPage - 1)}>Previous</Button>
+            <span className="text-sm">Page {currentPage} of {totalPages}</span>
+            <Button variant="outline" size="sm" disabled={isFetching || currentPage >= totalPages} onClick={() => goToPage(currentPage + 1)}>Next</Button>
+          </div>
+        </div>}
       </section>
     </div>
   );
