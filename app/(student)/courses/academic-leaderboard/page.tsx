@@ -66,7 +66,7 @@ export default function AcademicLeaderboardPage() {
             </div>
             <h1 className="text-3xl sm:text-5xl font-black uppercase italic tracking-tight">Course Academic Leaderboard</h1>
             <p className="max-w-2xl text-sm text-muted-foreground">
-              Weighted result percentage from published exams. Students appear after completing at least three exams in this course.
+              Weighted result percentage from completed, graded exams. Students appear after at least three eligible exams in this course.
             </p>
           </div>
           <div className="rounded-2xl bg-muted px-4 py-3 text-xs font-bold text-muted-foreground">
@@ -111,7 +111,7 @@ export default function AcademicLeaderboardPage() {
               </div>
               <p className="mt-2 text-sm font-bold">{activeCourse?.title || 'Selected course'}</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                {ownEntry.examsTaken} published exams · {ownEntry.totalObtained}/{ownEntry.totalMarks} marks
+                {ownEntry.examsTaken} completed exams · {ownEntry.totalObtained}/{ownEntry.totalMarks} marks
                 {ownEntry.omrRoll ? ` · Roll ${ownEntry.omrRoll}` : ''}
               </p>
             </div>
@@ -135,7 +135,7 @@ export default function AcademicLeaderboardPage() {
           </div>
         ) : otherEntries.length === 0 ? (
           <div className="p-8 text-center text-sm text-muted-foreground">
-            {ownEntry ? 'You are currently the only eligible student in this course.' : 'No eligible students yet. A student needs three published, graded exams in this course.'}
+            {ownEntry ? 'You are currently the only eligible student in this course.' : 'No eligible students yet. A student needs three completed, graded exams in this course.'}
           </div>
         ) : (
           <div className="divide-y divide-border">
