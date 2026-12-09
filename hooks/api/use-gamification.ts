@@ -9,10 +9,6 @@ export const useGamification = (params?: any) => {
   const leaderboardQuery = useQuery({
     queryKey: ['leaderboard', params],
     queryFn: () => GamificationService.getLeaderboard(params),
-    staleTime: 0,
-    refetchOnWindowFocus: 'always',
-    refetchOnMount: 'always',
-    refetchInterval: 60000,
   });
 
   const badgesQuery = useQuery({
@@ -23,10 +19,6 @@ export const useGamification = (params?: any) => {
   const mySyndicate = useQuery({
     queryKey: ['my-syndicate'],
     queryFn: GamificationService.getMySyndicate,
-    staleTime: 0,
-    refetchOnWindowFocus: 'always',
-    refetchOnMount: 'always',
-    refetchInterval: 60000,
   });
 
   const awardBadge = useMutation({

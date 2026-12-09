@@ -124,10 +124,14 @@ export default function AdminAcademicLeaderboardPage() {
         : undefined,
   };
 
-  const { data, isFetching } = useQuery({
+  const { data, isFetching, isError, refetch } = useQuery({
     queryKey: ['admin-academic-leaderboard', payload],
     queryFn: () =>
       ResultService.getAdminAcademicLeaderboard(payload),
+    staleTime: 0,
+    refetchOnWindowFocus: 'always',
+    refetchOnMount: 'always',
+    refetchInterval: 60000,
   });
 
   const entries: AcademicEntry[] = data?.data || [];
@@ -519,14 +523,16 @@ export default function AdminAcademicLeaderboardPage() {
           <p className="max-w-2xl text-sm text-muted-foreground">
             Rank students by published exam percentage.
             Filter by batches, selected exams, date range,
-            attended exam count, and result count.
+            attended exam count, and result count. Rank is relative to the selected scope.
           </p>
         </div>
 
+        <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" disabled={isFetching} onClick={() => void refetch()}>{isFetching ? 'Refreshing…' : 'Refresh rank'}</Button>
         <Button
           onClick={downloadPdf}
           disabled={
-            !entries.length ||
+            !entries.length || isFetching || isError ||
             isDownloading
           }
           className="h-11 gap-2"
@@ -537,6 +543,7 @@ export default function AdminAcademicLeaderboardPage() {
             ? 'Preparing PDF...'
             : 'Download PDF'}
         </Button>
+        </div>
       </div>
 
       {/* Filters */}
@@ -878,6 +885,7 @@ export default function AdminAcademicLeaderboardPage() {
         </div>
       </section>
 
+      {isError && <p role="alert" className="rounded-xl border border-destructive/30 p-4 text-sm text-destructive">Could not refresh the leaderboard. Results may be out of date. Retry using Refresh rank.</p>}
       {/* Leaderboard */}
       <section className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-lg">
         {/* Leaderboard Header */}

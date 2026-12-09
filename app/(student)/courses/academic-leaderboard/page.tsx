@@ -39,10 +39,10 @@ export default function AcademicLeaderboardPage() {
     .map((enrollment: EnrollmentCourseReference) => readId(enrollment.course) || readId(enrollment.batch?.course))
     .filter(Boolean));
   const enrolledCourses = courses.filter((course) => enrolledCourseIds.has(String(course._id)));
-  const activeCourseId = courseId || enrolledCourses?.[0]?._id || '';
+  const activeCourseId = (enrolledCourses.some(course => course._id === courseId) ? courseId : enrolledCourses[0]?._id) || '';
   const activeCourse = courses?.find((course) => course._id === activeCourseId);
 
-  const { data, isLoading, isFetching, refetch } = useQuery({
+  const { data, isLoading, isFetching, isError, refetch } = useQuery({
     queryKey: ['academic-leaderboard', activeCourseId],
     queryFn: () => ResultService.getAcademicLeaderboard(activeCourseId),
     enabled: Boolean(activeCourseId),
@@ -101,8 +101,9 @@ export default function AcademicLeaderboardPage() {
         )}
       </section>
 
+      {isError && <p role="alert" className="rounded-xl border border-destructive/30 p-4 text-sm text-destructive">Unable to refresh rank. Use Refresh rank to try again.</p>}
       {ownEntry && (
-        <section aria-label="Your course rank" className="rounded-[2rem] border border-brand-500/30 bg-brand-500/5 p-5 shadow-sm sm:p-6">
+        <section aria-label="Your course rank · All batches" className="rounded-[2rem] border border-brand-500/30 bg-brand-500/5 p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-brand-700 dark:text-brand-500">

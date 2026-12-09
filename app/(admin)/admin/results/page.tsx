@@ -123,6 +123,10 @@ export default function ResultsPage() {
         title: 'SMS Broadcast Complete',
         description: data.message || 'Result SMS queued for delivery.',
       });
+      void queryClient.invalidateQueries({ queryKey: ['academic-leaderboard'] });
+      void queryClient.invalidateQueries({ queryKey: ['admin-academic-leaderboard'] });
+      void queryClient.invalidateQueries({ queryKey: ['exams'] });
+      if (isCombinedMode) selectedExamIds.forEach(id => void queryClient.invalidateQueries({ queryKey: ['exam', id] }));
       if (selectedExamId && !isCombinedMode) {
         queryClient.invalidateQueries({ queryKey: ['exam', selectedExamId] });
       }
