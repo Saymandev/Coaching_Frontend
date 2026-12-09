@@ -27,13 +27,17 @@ export default function ExamResultPage() {
   const { resultId } = useParams();
   const router = useRouter();
 
-  const { data: result, isLoading } = useQuery({
+  const { data: result, isLoading, isFetching, isError, refetch } = useQuery({
     queryKey: ['exam-result', resultId],
     queryFn: async () => {
       const { data } = await api.get<any>(`/result/${resultId}`);
       return data;
     },
     enabled: !!resultId,
+    staleTime: 0,
+    refetchOnWindowFocus: 'always',
+    refetchOnMount: 'always',
+    refetchInterval: 60000,
   });
 
   const handleDownloadPDF = async () => {
@@ -191,6 +195,24 @@ export default function ExamResultPage() {
                 <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">Marks Obtained</span>
              </div>
           </div>
+
+         {result.isGraded === true && !result.isPracticeAttempt && !result.isDeleted && !result.supersededByAttempt && (
+           <section className="rounded-2xl border border-border bg-card p-4 sm:p-6 space-y-4" aria-label="Exam ranking">
+             <div className="flex flex-wrap items-center justify-between gap-3">
+               <h2 className="flex items-center gap-2 text-base font-semibold"><Trophy className="h-5 w-5 text-brand-500" /> Exam ranking</h2>
+               <Button type="button" variant="outline" size="sm" disabled={isFetching} onClick={() => void refetch()}>{isFetching ? 'Refreshing…' : 'Refresh rank'}</Button>
+             </div>
+             {isError ? <p role="alert" className="text-sm text-muted-foreground">Could not refresh your rank. Please retry.</p> :
+              Number.isSafeInteger(result.rank) && result.rank > 0 && Number.isSafeInteger(result.totalParticipants) && result.totalParticipants >= result.rank ? (
+               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                 <div className="rounded-xl bg-brand-500/10 p-4"><p className="text-sm text-muted-foreground">Exam rank · All batches</p><p className="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-400">#{result.rank}</p><p className="text-xs text-muted-foreground">Among {result.totalParticipants} graded participants</p></div>
+                 <div className="rounded-xl bg-muted p-4"><p className="text-sm text-muted-foreground">Batch rank</p><p className="text-2xl font-bold tabular-nums">{Number.isSafeInteger(result.batchStanding?.rank) && result.batchStanding.rank > 0 ? '#' + result.batchStanding.rank + ' / ' + result.batchStanding.participants : 'Unavailable'}</p></div>
+                 <div className="rounded-xl bg-muted p-4"><p className="text-sm text-muted-foreground">Highest score</p><p className="text-2xl font-bold tabular-nums">{Number.isFinite(result.highestMarks) ? result.highestMarks : 'Unavailable'}</p></div>
+               </div>
+             ) : <p className="text-sm text-muted-foreground">Exam rank is not available yet.</p>}
+             <p className="text-xs text-muted-foreground">Rank is based on exam marks, not XP, and may change as more results are graded.</p>
+           </section>
+         )}
 
          {(duplicateMarks ?? 0) > 0 && <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 space-y-1"><p className="font-bold text-amber-800 dark:text-amber-300">Duplicate marks: {duplicateMarks}</p><p className="text-sm">একই প্রশ্নে একাধিক উত্তর দাগানো হয়েছে। নিচে প্রতিটি প্রশ্নের Duplicate mark status ও প্রাপ্ত marks দেখুন।</p></div>}
          {/* 3. Detailed Question Breakdown */}

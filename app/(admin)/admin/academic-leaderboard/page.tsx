@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/hooks/use-toast';
 import {
   Trophy,
   ShieldCheck,
@@ -49,6 +50,8 @@ function toggleValue(list: string[], value: string) {
 }
 
 export default function AdminAcademicLeaderboardPage() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
   const [selectedBatchIds, setSelectedBatchIds] = useState<string[]>([]);
   const [selectedExamIds, setSelectedExamIds] = useState<string[]>([]);
 
@@ -124,12 +127,26 @@ export default function AdminAcademicLeaderboardPage() {
         : undefined,
   };
 
-  const { data, isFetching } = useQuery({
+  const { data, isFetching, isError, refetch } = useQuery({
     queryKey: ['admin-academic-leaderboard', payload],
     queryFn: () =>
       ResultService.getAdminAcademicLeaderboard(payload),
+    staleTime: 0,
+    refetchOnWindowFocus: 'always',
+    refetchOnMount: 'always',
+    refetchInterval: 60000,
   });
 
+  const publishRank = useMutation({
+    mutationFn: (examIds: string[]) => ResultService.publishAcademicOnly(examIds),
+    onSuccess: (response) => {
+      toast({ title: 'Results published', description: `${response.modifiedCount} exam(s) updated. No SMS sent.` });
+      void queryClient.invalidateQueries({ queryKey: ['admin-academic-leaderboard'] });
+      void queryClient.invalidateQueries({ queryKey: ['academic-leaderboard'] });
+      void queryClient.invalidateQueries({ queryKey: ['exams'] });
+    },
+    onError: (error: any) => toast({ title: 'Publication failed', description: error.response?.data?.message || 'Please retry.', variant: 'destructive' }),
+  });
   const entries: AcademicEntry[] = data?.data || [];
 
   const filterSummary = useMemo(() => {
@@ -519,14 +536,19 @@ export default function AdminAcademicLeaderboardPage() {
           <p className="max-w-2xl text-sm text-muted-foreground">
             Rank students by published exam percentage.
             Filter by batches, selected exams, date range,
-            attended exam count, and result count.
+            attended exam count, and result count. Rank is relative to the selected scope.
           </p>
         </div>
 
+        <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" disabled={!selectedExamIds.length || selectedExamIds.length > 100 || publishRank.isPending} onClick={() => {
+          if (window.confirm(`Publish results of ${selectedExamIds.length} selected completed exam(s) across all their batches? No SMS will be sent.`)) publishRank.mutate([...selectedExamIds]);
+        }}>{publishRank.isPending ? 'Publishing…' : 'Publish selected exams (no SMS)'}</Button>
+        <Button type="button" variant="outline" disabled={isFetching} onClick={() => void refetch()}>{isFetching ? 'Refreshing…' : 'Refresh rank'}</Button>
         <Button
           onClick={downloadPdf}
           disabled={
-            !entries.length ||
+            !entries.length || isFetching || isError ||
             isDownloading
           }
           className="h-11 gap-2"
@@ -537,6 +559,7 @@ export default function AdminAcademicLeaderboardPage() {
             ? 'Preparing PDF...'
             : 'Download PDF'}
         </Button>
+        </div>
       </div>
 
       {/* Filters */}
@@ -878,6 +901,7 @@ export default function AdminAcademicLeaderboardPage() {
         </div>
       </section>
 
+      {isError && <p role="alert" className="rounded-xl border border-destructive/30 p-4 text-sm text-destructive">Could not refresh the leaderboard. Results may be out of date. Retry using Refresh rank.</p>}
       {/* Leaderboard */}
       <section className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-lg">
         {/* Leaderboard Header */}
