@@ -1,8 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useToast } from '@/hooks/use-toast';
+import { useQuery } from '@tanstack/react-query';
 import {
   Trophy,
   ShieldCheck,
@@ -50,8 +49,6 @@ function toggleValue(list: string[], value: string) {
 }
 
 export default function AdminAcademicLeaderboardPage() {
-  const queryClient = useQueryClient();
-  const { toast } = useToast();
   const [selectedBatchIds, setSelectedBatchIds] = useState<string[]>([]);
   const [selectedExamIds, setSelectedExamIds] = useState<string[]>([]);
 
@@ -137,16 +134,6 @@ export default function AdminAcademicLeaderboardPage() {
     refetchInterval: 60000,
   });
 
-  const publishRank = useMutation({
-    mutationFn: (examIds: string[]) => ResultService.publishAcademicOnly(examIds),
-    onSuccess: (response) => {
-      toast({ title: 'Results published', description: `${response.modifiedCount} exam(s) updated. No SMS sent.` });
-      void queryClient.invalidateQueries({ queryKey: ['admin-academic-leaderboard'] });
-      void queryClient.invalidateQueries({ queryKey: ['academic-leaderboard'] });
-      void queryClient.invalidateQueries({ queryKey: ['exams'] });
-    },
-    onError: (error: any) => toast({ title: 'Publication failed', description: error.response?.data?.message || 'Please retry.', variant: 'destructive' }),
-  });
   const entries: AcademicEntry[] = data?.data || [];
 
   const filterSummary = useMemo(() => {
@@ -169,7 +156,7 @@ export default function AdminAcademicLeaderboardPage() {
 
       exams: examTitles.length
         ? examTitles.join(', ')
-        : 'All published exams',
+        : 'All completed exams',
 
       dates:
         from || to
@@ -534,16 +521,13 @@ export default function AdminAcademicLeaderboardPage() {
           </h1>
 
           <p className="max-w-2xl text-sm text-muted-foreground">
-            Rank students by published exam percentage.
+            Rank students automatically by completed, graded exam percentage. No manual publication is required for ranking.
             Filter by batches, selected exams, date range,
             attended exam count, and result count. Rank is relative to the selected scope.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" disabled={!selectedExamIds.length || selectedExamIds.length > 100 || publishRank.isPending} onClick={() => {
-          if (window.confirm(`Publish results of ${selectedExamIds.length} selected completed exam(s) across all their batches? No SMS will be sent.`)) publishRank.mutate([...selectedExamIds]);
-        }}>{publishRank.isPending ? 'Publishing…' : 'Publish selected exams (no SMS)'}</Button>
         <Button type="button" variant="outline" disabled={isFetching} onClick={() => void refetch()}>{isFetching ? 'Refreshing…' : 'Refresh rank'}</Button>
         <Button
           onClick={downloadPdf}
@@ -958,7 +942,7 @@ export default function AdminAcademicLeaderboardPage() {
           /* Empty state */
           <div className="p-10 text-center text-sm text-muted-foreground">
             No students match these filters.
-            Published, graded, non-practice results
+            Completed, graded, non-practice results
             are required, and students must satisfy
             the selected exam attendance range.
           </div>
