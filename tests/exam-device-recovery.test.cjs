@@ -32,3 +32,19 @@ test('old requests cannot silently retry under a new recovery session; ordinary 
   assert.equal(sameTokenSession('legacy', 'different'), false);
   assert.equal(sameTokenSession(null, token('new', 2)), false);
 });
+
+test('student management exposes exam device action to admins and uses guarded release/recovery routes', () => {
+  const read = path => fs.readFileSync(require('node:path').join(__dirname, '..', path), 'utf8');
+  const page = read('app/(admin)/admin/students/page.tsx');
+  const table = read('modules/student/components/student-table.tsx');
+  const dialog = read('modules/student/components/exam-device-management-modal.tsx');
+  assert.ok(page.includes('onExamDevice={isAdmin ? setExamDeviceStudent : undefined}'));
+  assert.ok(page.includes('isAdmin && examDeviceStudent'));
+  assert.ok(table.includes('Exam Device Management'));
+  assert.ok(dialog.includes("path + '/device-status'"));
+  assert.ok(dialog.includes("path + '/release-expired-lock'"));
+  assert.ok(dialog.includes('data.canRelease &&'));
+  assert.ok(dialog.includes('reason.trim().length < 5'));
+  assert.ok(dialog.includes('attempt.canRecover && attempt.examId'));
+  assert.ok(dialog.includes('<DeviceRecoveryPanel'));
+});
