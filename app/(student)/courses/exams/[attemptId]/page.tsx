@@ -739,6 +739,7 @@ export default function ExamCockpitPage() {
         },
         {
           onSuccess: (data) => {
+            if (writes.current !== coordinator || !coordinator.submitting) return;
             coordinator.close();
             setSubmissionState('submitted');
             window.localStorage.removeItem(
@@ -759,6 +760,7 @@ export default function ExamCockpitPage() {
           },
 
           onError: (error: any) => {
+            if (writes.current !== coordinator || !coordinator.submitting) return;
             if (isSubmittedAttemptError(error)) { stopSubmittedAttempt(coordinator); return; }
             const message =
               error?.response?.data?.message;
@@ -1254,12 +1256,6 @@ export default function ExamCockpitPage() {
       {/* Offline / Expired Banner */}
       {/* ====================================================== */}
 
-      {(submissionState === 'uncertain' || submissionState === 'submitted') && (
-        <div role="alert" className="shrink-0 bg-amber-500/15 px-4 py-3 text-center text-sm text-amber-700 dark:text-amber-400">
-          {receiptMessage || (submissionState === 'submitted' ? 'Loading your confirmed result…' : 'Submission confirmation was lost. Your draft is kept on this device. Check the server status before continuing.')}
-          <Button variant="outline" size="sm" className="ml-3" disabled={receiptChecking} onClick={() => void checkSubmissionReceipt()}>{receiptChecking ? 'Checking…' : 'Check submission status'}</Button>
-        </div>
-      )}
 
       {(!isOnline ||
         syncStatus === 'expired') && (
