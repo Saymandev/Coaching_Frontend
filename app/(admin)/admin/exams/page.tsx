@@ -1,9 +1,10 @@
 'use client';
 
 import { useToast } from '@/hooks/use-toast';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useExams } from '@/hooks/api/use-exams';
 import { ExamTable } from '@/modules/exam/components/exam-table';
+import { parseGeneratorSeed, GeneratorSeed } from '@/lib/academic-intelligence-recommendation';
 import { ExamForm } from '@/modules/exam/components/exam-form';
 import { UnblockStudentModal } from '@/modules/exam/components/unblock-student-modal';
 import { ExamService } from '@/services/exam-service';
@@ -30,6 +31,15 @@ import { BookOpen, LayoutGrid, FileText, Calendar } from 'lucide-react';
 export default function ExamsPage() {
   const { toast } = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [generatorSeed,setGeneratorSeed]=useState<GeneratorSeed|undefined>();
+  useEffect(()=>{
+    const url=new URL(window.location.href);
+    const seed=parseGeneratorSeed(url.searchParams);
+    if(!seed)return;
+    setGeneratorSeed(seed);setSelectedExam(null);setIsModalOpen(true);
+    ['smartBatch','smartStrategy','smartCount','smartSubject','smartPaper','smartChapter'].forEach(k=>url.searchParams.delete(k));
+    window.history.replaceState(window.history.state,'',url.pathname+url.search+url.hash);
+  },[]);
   const [isUnblockModalOpen, setIsUnblockModalOpen] = useState(false);
   const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
   const [selectedExamForUnblock, setSelectedExamForUnblock] = useState<Exam | null>(null);
@@ -101,6 +111,7 @@ export default function ExamsPage() {
       setIsFetchingExamId(exam._id);
       // The list endpoint strips questions for optimization, so fetch the full exam before editing
       const fullExam = await ExamService.getById(exam._id);
+      setGeneratorSeed(undefined);
       setSelectedExam(fullExam);
       setIsModalOpen(true);
     } catch (e) {
@@ -158,6 +169,7 @@ export default function ExamsPage() {
         
         <Button 
           onClick={() => {
+            setGeneratorSeed(undefined);
             setSelectedExam(null);
             setIsModalOpen(true);
           }}
@@ -205,10 +217,11 @@ export default function ExamsPage() {
           open={isModalOpen} 
           onOpenChange={(open) => {
             setIsModalOpen(open);
-            if (!open) setSelectedExam(null);
+            if (!open) {setSelectedExam(null);setGeneratorSeed(undefined);}
           }} 
           onSubmit={handleFormSubmit}
           initialData={selectedExam}
+          generatorSeed={generatorSeed}
           isLoading={createExam.isPending || updateExam.isPending}
         />
       )}
