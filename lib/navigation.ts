@@ -22,7 +22,8 @@ import {
   Printer,
   Trophy,
   Gift,
-  MessageSquareHeart
+  MessageSquareHeart,
+  Database
 } from 'lucide-react';
 
 export const navigationItems = [
@@ -57,6 +58,7 @@ export const navigationItems = [
     name: 'Evaluations',
     items: [
       { name: 'Exams', href: '/admin/exams', icon: FileText },
+      { name: 'Question Bank', href: '/admin/question-bank', icon: Database },
       { name: 'Results', href: '/admin/results', icon: BarChart3 },
       { name: 'Academic Rank', href: '/admin/academic-leaderboard', icon: Trophy },
       { name: 'OMR Scan', href: '/admin/offline-exams', icon: Printer },
