@@ -34,6 +34,8 @@ export default function AcademicLeaderboardPage() {
   const { courses, isLoading: coursesLoading } = useCourses({ limit: 100 });
   const { enrollments, isLoading: enrollmentsLoading } = useLearnerNexus();
   const [courseId, setCourseId] = useState<string>('');
+  const [selection, setSelection] = useState({ courseId: '', page: 1 });
+  const [limit, setLimit] = useState(25);
   const enrolledCourseIds = new Set(enrollments
     .filter((enrollment: EnrollmentCourseReference) => ['ACTIVE', 'PAID_IN_FULL'].includes(enrollment.status || ''))
     .map((enrollment: EnrollmentCourseReference) => readId(enrollment.course) || readId(enrollment.batch?.course))
@@ -42,18 +44,22 @@ export default function AcademicLeaderboardPage() {
   const activeCourseId = (enrolledCourses.some(course => course._id === courseId) ? courseId : enrolledCourses[0]?._id) || '';
   const activeCourse = courses?.find((course) => course._id === activeCourseId);
 
+  const requestedPage = selection.courseId === activeCourseId ? selection.page : 1;
+  const goToPage = (page: number) => setSelection({ courseId: activeCourseId, page });
   const { data, isLoading, isFetching, isError, refetch } = useQuery({
-    queryKey: ['academic-leaderboard', activeCourseId],
-    queryFn: () => ResultService.getAcademicLeaderboard(activeCourseId),
+    queryKey: ['academic-leaderboard', activeCourseId, requestedPage, limit],
+    queryFn: ({ signal }) => ResultService.getAcademicLeaderboard(activeCourseId, undefined, requestedPage, limit, signal),
     enabled: Boolean(activeCourseId),
-    staleTime: 0,
-    refetchOnWindowFocus: 'always',
-    refetchOnMount: 'always',
-    refetchInterval: 60000,
+    staleTime: 60000,
+    refetchOnWindowFocus: false,
+    refetchInterval: 120000,
+    retry: false,
   });
   const entries: AcademicEntry[] = data?.data || [];
-  const ownEntry = entries.find((entry) => entry.isMe);
-  const otherEntries = entries.filter((entry) => !entry.isMe);
+  const ownEntry: AcademicEntry | null = data?.ownEntry ?? entries.find((entry) => entry.isMe) ?? null;
+  const otherEntries = entries;
+  const currentPage = data?.page ?? requestedPage;
+  const totalPages = data?.totalPages ?? 0;
 
   return (
     <div className="space-y-6 sm:space-y-10 pb-20">
@@ -129,13 +135,15 @@ export default function AcademicLeaderboardPage() {
           <p className="mt-1 text-xs text-muted-foreground">Ranked by total obtained marks divided by total full marks.</p>
         </div>
 
-        {!activeCourseId || isLoading ? (
+        {coursesLoading || enrollmentsLoading || isLoading ? (
           <div className="space-y-3 p-5 sm:p-7">
             {[1, 2, 3].map((item) => <Skeleton key={item} className="h-16 w-full rounded-xl" />)}
           </div>
+        ) : isError && !data ? (
+          <div className="p-8 text-center"><Button variant="outline" onClick={() => void refetch()}>Retry leaderboard</Button></div>
         ) : otherEntries.length === 0 ? (
           <div className="p-8 text-center text-sm text-muted-foreground">
-            {ownEntry ? 'You are currently the only eligible student in this course.' : 'No eligible students yet. A student needs three completed, graded exams in this course.'}
+            {!activeCourseId ? 'No enrolled course selected.' : 'No eligible students yet. A student needs three completed, graded exams in this course.'}
           </div>
         ) : (
           <div className="divide-y divide-border">
@@ -165,6 +173,15 @@ export default function AcademicLeaderboardPage() {
             ))}
           </div>
         )}
+        {totalPages > 0 && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border p-4 sm:px-7">
+          <span className="text-sm text-muted-foreground">Showing {(currentPage - 1) * limit + 1}–{Math.min(currentPage * limit, data.total)} of {data.total}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="text-sm">Rows <select aria-label="Rows per page" className="rounded-lg border border-border bg-background p-2" value={limit} onChange={e => { setLimit(Number(e.target.value)); goToPage(1); }}><option value={25}>25</option><option value={50}>50</option><option value={100}>100</option></select></label>
+            <Button size="sm" variant="outline" disabled={isFetching || currentPage <= 1} onClick={() => goToPage(currentPage - 1)}>Previous</Button>
+            <span className="text-sm">Page {currentPage} of {totalPages}</span>
+            <Button size="sm" variant="outline" disabled={isFetching || currentPage >= totalPages} onClick={() => goToPage(currentPage + 1)}>Next</Button>
+          </div>
+        </div>}
       </section>
     </div>
   );
