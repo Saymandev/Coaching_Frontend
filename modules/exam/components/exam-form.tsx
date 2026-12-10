@@ -121,6 +121,9 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const [questionSearch,setQuestionSearch] = useState('');
   const [reviewOnly,setReviewOnly] = useState(false);
   const openNewQuestion = useRef(false);
+  // Field-array IDs are allocated by React Hook Form after append. Expand only
+  // the newly imported rows when those stable IDs become available.
+  const importedRange = useRef<{start:number;end:number}|null>(null);
   const builderScroll = useRef<HTMLDivElement>(null);
 
   const handlePdfSynthesis = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -303,8 +306,13 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
         return warnings;
       });
 
-      append(importedQuestions);
-      setImportReviewWarnings(reviewWarnings);
+      importedRange.current = {start:currentQuestions.length,end:currentQuestions.length+importedQuestions.length};
+      openNewQuestion.current = false;
+      append(importedQuestions, {shouldFocus:false});
+      setQuestionSearch('');
+      setReviewOnly(false);
+      setBuilderStep(1);
+      setImportReviewWarnings(old => [...old,...reviewWarnings]);
 
       // Switch to Traditional mode so question text/options are visible in the form.
       form.setValue('examMode', 'traditional');
@@ -419,13 +427,19 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   });
 
   useEffect(() => {
+    const range=importedRange.current;
+    if (range && fields.length>=range.end) {
+      importedRange.current=null;
+      const ids=fields.slice(range.start,range.end).map(field=>field.id);
+      setExpandedQuestions(old=>[...new Set([...old,...ids])]);
+    }
     if (openNewQuestion.current && fields.length) {
       openNewQuestion.current = false;
       setExpandedQuestions(old => [...old,fields[fields.length-1].id]);
     }
   }, [fields]);
   useEffect(() => {
-    if (open) { setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
+    if (open) { importedRange.current=null; openNewQuestion.current=false; setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
     
     if (initialData) {
       form.reset({
@@ -1122,7 +1136,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center gap-2"><Input className="flex-1 min-w-40" placeholder="Find question by number or text" value={questionSearch} onChange={e=>setQuestionSearch(e.target.value)} aria-label="Find question"/><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={reviewOnly} onChange={e=>setReviewOnly(e.target.checked)}/>Needs attention ({issueCount})</label><Button type="button" variant="outline" size="sm" onClick={()=>setExpandedQuestions([])}>Collapse all</Button></div>
+                <div className="flex flex-wrap items-center gap-2"><Input className="flex-1 min-w-40" placeholder="Find question by number or text" value={questionSearch} onChange={e=>setQuestionSearch(e.target.value)} aria-label="Find question"/><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={reviewOnly} onChange={e=>setReviewOnly(e.target.checked)}/>Needs attention ({issueCount})</label><Button type="button" variant="outline" size="sm" disabled={!fields.length} onClick={()=>{setQuestionSearch('');setReviewOnly(false);setExpandedQuestions(fields.map(field=>field.id));}}>Expand all</Button><Button type="button" variant="outline" size="sm" onClick={()=>setExpandedQuestions([])}>Collapse all</Button></div>
                 <div className="space-y-2">
                   {fields.map((field, index) => {
                     const q=draftQuestions[index], expanded=expandedQuestions.includes(field.id);
@@ -1360,6 +1374,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                                       {...field}
                                     />
                                   </FormControl>
+                                  {field.value && <div className="mt-1 break-words rounded-lg border bg-muted/30 p-2 text-sm"><span className="mb-1 block text-xs font-medium text-muted-foreground">Solution preview</span><MathRenderer content={field.value}/></div>}
                                 </FormItem>
                               )}
                             />
