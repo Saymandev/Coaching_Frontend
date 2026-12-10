@@ -12,9 +12,10 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Edit2, Search, Trash2, ArrowRightLeft } from 'lucide-react';
+import { Edit2, Search, Trash2, ArrowRightLeft, History } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { TransferBatchModal } from './transfer-batch-modal';
 
 interface EnrollmentTableProps {
@@ -28,6 +29,7 @@ interface EnrollmentTableProps {
 }
 
 export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDeletingId, onTransfer, isTransferring = false }: EnrollmentTableProps) {
+  const [historyEnrollment, setHistoryEnrollment] = useState<Enrollment | null>(null);
   const [transferEnrollment, setTransferEnrollment] = useState<Enrollment | null>(null);
 
   return (
@@ -120,6 +122,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-2">
+                       {!!en.paymentRestrictionHistory?.length && <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Payment restriction history" title="Payment restriction history" onClick={() => setHistoryEnrollment(en)}><History className="h-4 w-4" /></Button>}
                        <Button 
                         variant="ghost" 
                         size="icon" 
@@ -158,6 +161,11 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
         </Table>
       </div>
 
+      <Dialog open={!!historyEnrollment} onOpenChange={open => { if (!open) setHistoryEnrollment(null); }}>
+        <DialogContent><DialogTitle>Payment restriction history</DialogTitle><DialogDescription>{historyEnrollment?.student?.user?.fullName} · {historyEnrollment?.batch?.name}</DialogDescription>
+          <div className="max-h-[55vh] space-y-2 overflow-y-auto">{[...(historyEnrollment?.paymentRestrictionHistory || [])].reverse().map((event,index) => <div key={index} className="rounded-lg border border-border p-3"><div className="flex items-center justify-between gap-2"><Badge variant="outline">{event.event === 'restricted' ? 'Restricted' : 'Access restored'}</Badge><span className="text-xs text-muted-foreground">{new Date(event.at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})}</span></div><p className="mt-2 text-sm">{event.reason}</p></div>)}</div>
+        </DialogContent>
+      </Dialog>
       {onTransfer && (
         <TransferBatchModal 
           open={!!transferEnrollment}
