@@ -1,3 +1,9 @@
+/** Only a verified API response can indicate that an attempt is already submitted. */
+export function isSubmittedAttemptError(error: unknown): boolean {
+  const response=(error as {response?:{status?:number;data?:{message?:unknown;code?:unknown}}}|null)?.response;
+  return response?.status===400 && (response.data?.message==='This attempt has already been submitted' || response.data?.code==='EXAM_ATTEMPT_SUBMITTED');
+}
+
 /** Serialize autosave and submission for one mounted exam attempt. */
 export class ExamWriteCoordinator {
   private phase: 'active' | 'submitting' | 'closed' | 'uncertain' = 'active';
@@ -6,6 +12,11 @@ export class ExamWriteCoordinator {
   get active() { return this.phase === 'active'; }
   get submitting() { return this.phase === 'submitting'; }
   close() { this.phase = 'closed'; }
+  stopForSubmitted(): boolean {
+    if (this.phase === 'closed') return false;
+    this.close();
+    return true;
+  }
   uncertain() { this.phase = 'uncertain'; }
   resume() { if (this.phase === 'submitting') this.phase = 'active'; }
 
