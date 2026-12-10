@@ -97,8 +97,8 @@ export const ResultService = {
     return data;
   },
 
-  getAcademicLeaderboard: async (courseId: string, search?: string) => {
-    const { data } = await api.get('/result/academic-leaderboard', { params: { courseId, search } });
+  getAcademicLeaderboard: async (courseId: string, search?: string, page?: number, limit?: number, signal?: AbortSignal) => {
+    const { data } = await api.get('/result/academic-leaderboard', { params: { courseId, search, page, limit }, signal, timeout: 45000 });
     return data;
   },
 
