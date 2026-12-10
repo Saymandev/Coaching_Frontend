@@ -68,7 +68,13 @@ import { cn } from '@/lib/utils';
 import { collectRiskRegistry, riskRegistryCsv } from '@/lib/risk-registry-export';
 import { useToast } from '@/hooks/use-toast';
 
-export default function AnalyticsPage() {
+import { AcademicIntelligence } from '@/modules/exam/components/academic-intelligence';
+
+export default function AnalyticsPage(){
+ const [tab,setTab]=useState<'overview'|'academic'>('overview');
+ return <div className="space-y-4"><nav aria-label="Analytics sections" className="flex flex-wrap gap-2"><Button variant={tab==='overview'?'default':'outline'} onClick={()=>setTab('overview')}>Overview</Button><Button variant={tab==='academic'?'default':'outline'} onClick={()=>setTab('academic')}>Academic Intelligence</Button></nav>{tab==='overview'?<AnalyticsOverview/>:<AcademicIntelligence/>}</div>;
+}
+function AnalyticsOverview() {
   const { revenueTrends, stats, isLoading } = useAnalytics();
   const { batches } = useBatches();
   const { toast } = useToast();
