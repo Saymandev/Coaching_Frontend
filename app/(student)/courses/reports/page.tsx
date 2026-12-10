@@ -131,17 +131,18 @@ export default function ReportsPage() {
             <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
                <FileText className="h-4 w-4 sm:h-5 sm:w-5 text-orange-700 dark:text-orange-500" />
             </div>
-            <h2 className="text-xl sm:text-2xl font-black uppercase italic tracking-tighter text-foreground">Operational <span className="text-orange-700 dark:text-orange-500">History</span></h2>
+            <h2 className="text-xl sm:text-2xl font-black uppercase italic tracking-tighter text-foreground">Exam <span className="text-orange-700 dark:text-orange-500">Results</span></h2>
          </div>
 
          <div className="overflow-x-auto rounded-2xl sm:rounded-[2.5rem] border border-border dark:border-border/50 bg-background/20 shadow-2xl custom-scrollbar-emerald">
             <table className="w-full text-left border-collapse min-w-[600px]">
                <thead>
                   <tr className="bg-muted/50">
-                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40">Identification</th>
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40">Exam name</th>
                      <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40">Status</th>
                      <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Score</th>
-                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Verification Date</th>
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Submitted date</th>
+                     <th className="p-4 sm:p-6 text-xs font-semibold text-right">Details</th>
                   </tr>
                </thead>
                <tbody className="divide-y divide-border">
@@ -173,6 +174,7 @@ export default function ReportsPage() {
                              {new Date(result.submittedAt).toLocaleDateString()}
                           </span>
                        </td>
+                       <td className="p-4 sm:p-6 text-right"><button type="button" className="rounded-lg border border-border px-3 py-2 text-xs font-bold text-brand-700 dark:text-brand-500" onClick={event => { event.stopPropagation(); router.push(`/courses/exams/result/${result._id}`); }}>View result &amp; rank</button></td>
                     </tr>
                   ))}
                </tbody>
