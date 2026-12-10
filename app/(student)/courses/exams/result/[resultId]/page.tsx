@@ -111,6 +111,7 @@ export default function ExamResultPage() {
   const percentage = (result.totalMarksObtained / (result.totalMarks || 100)) * 100;
   const isPerfect = percentage === 100;
   const rankStatus = result.rankStatus ?? (result.isDeleted || result.supersededByAttempt ? 'inactive' : result.isPracticeAttempt || result.exam?.isPracticeMode ? 'practice' : result.isGraded !== true ? 'pending-grading' : 'unavailable');
+  const examType = rankStatus === 'practice' ? 'Practice exam' : result.isPracticeAttempt === false && result.exam?.isPracticeMode === false ? 'Official exam' : 'Exam type unverified';
   const hasRank = Number.isSafeInteger(result.rank) && result.rank > 0 && Number.isSafeInteger(result.totalParticipants) && result.totalParticipants >= result.rank;
   const rankMessage = rankStatus === 'practice' ? 'Practice exams do not count toward official exam rank.' : rankStatus === 'pending-grading' ? 'Your exam is awaiting final grading. Rank will appear automatically once graded.' : rankStatus === 'inactive' ? 'This result has been replaced or removed and is not ranked.' : 'The server could not calculate a rank for this result. Use Refresh rank to retry.';
 
@@ -159,6 +160,7 @@ export default function ExamResultPage() {
                   </span>
                </h1>
                <p className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground dark:text-muted-foreground/50 italic px-4">Exam Title: {result.exam?.title}</p>
+                <Badge variant="outline" className="text-sm font-semibold">{examType}</Badge>
             </div>
          </div>
 
