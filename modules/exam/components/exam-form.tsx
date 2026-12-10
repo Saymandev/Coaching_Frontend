@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { preserveUneditedExamQuestions } from '@/lib/exam-update-payload';
 import { GeneratorSeed } from '@/lib/academic-intelligence-recommendation';
+import { CuratedQuestions } from './curated-questions';
 import { BatchSmartGenerator, uniqueGeneratedQuestions } from './batch-smart-generator';
 import { PreviousQuestionPicker } from './previous-question-picker';
 import api from '@/lib/api-client';
@@ -112,6 +113,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const { courses, isLoading: isCoursesLoading } = useCourses();
   const [isSynthesizing, setIsSynthesizing] = useState(false);
   const [importReviewWarnings, setImportReviewWarnings] = useState<string[]>([]);
+  const [showCurated,setShowCurated]=useState(false);
   const [showPreviousQuestions, setShowPreviousQuestions] = useState(false);
   const [showSmartGenerator, setShowSmartGenerator] = useState(!!generatorSeed);
   const [builderStep,setBuilderStep] = useState<0|1|2>(generatorSeed&&!initialData?1:0);
@@ -423,7 +425,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
     }
   }, [fields]);
   useEffect(() => {
-    if (open) { setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
+    if (open) { setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
     
     if (initialData) {
       form.reset({
@@ -1030,9 +1032,11 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
               <div className="space-y-4">
                 <div className="flex flex-wrap gap-2">
                 <Button type="button" variant="outline" onClick={() => setShowPreviousQuestions(value => !value)}>{showPreviousQuestions ? 'Hide previous questions' : 'Pick from previous exams'}</Button>
+                {!initialData && form.watch('examMode') !== 'pdf_omr' && <Button type="button" variant="outline" onClick={()=>setShowCurated(v=>!v)}>{showCurated?'Hide reviewed bank':'Pick reviewed bank questions'}</Button>}
                 {!initialData && form.watch('examMode') !== 'pdf_omr' && <Button type="button" variant="outline" onClick={() => setShowSmartGenerator(v => !v)}>{showSmartGenerator ? 'Hide smart generator' : 'Smart Exam Generator'}</Button>}
                 </div>
                 {!initialData && form.watch('examMode') !== 'pdf_omr' && showSmartGenerator && <BatchSmartGenerator seed={generatorSeed} onAdd={questions => { const unique = uniqueGeneratedQuestions(form.getValues('questions') || [], questions); if (unique.length) append(unique); toast({ title: `${unique.length} questions added`, description: `${questions.length - unique.length} existing duplicates skipped. Review questions before saving.` }); setShowSmartGenerator(false); }} />}
+                {!initialData&&form.watch('examMode')!=='pdf_omr'&&showCurated&&<CuratedQuestions onAdd={questions=>{const unique=uniqueGeneratedQuestions(form.getValues('questions')||[],questions);if(unique.length)append(unique);toast({title:unique.length+' questions added',description:(questions.length-unique.length)+' exact duplicates skipped. Review before saving.'});setShowCurated(false);}}/>}
                 {showPreviousQuestions && <PreviousQuestionPicker excludeExamId={initialData?._id} onAdd={questions => { append(questions); toast({ title: `${questions.length} questions copied`, description: 'Review questions and marks before saving the exam.' }); }} />}
                 <div className="flex flex-wrap justify-between items-center gap-3 border-b pb-3">
                   <div>

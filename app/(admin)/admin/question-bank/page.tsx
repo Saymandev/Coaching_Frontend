@@ -1,5 +1,6 @@
 'use client';
 
+import { CuratedQuestions } from '@/modules/exam/components/curated-questions';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Eye, Database, RefreshCw, Search, ChevronLeft, ChevronRight, Tags } from 'lucide-react';
@@ -18,6 +19,10 @@ const labels:Record<Difficulty,string>={easy:'Easy',medium:'Medium',hard:'Hard',
 const tone:Record<Difficulty,string>={easy:'text-emerald-600 dark:text-emerald-400',medium:'text-amber-600 dark:text-amber-400',hard:'text-red-600 dark:text-red-400',unrated:'text-muted-foreground'};
 
 export default function QuestionBankPage(){
+ const [tab,setTab]=useState<'analytics'|'content'>('analytics');
+ return <div className="space-y-4"><nav aria-label="Question bank sections" className="flex gap-2"><Button variant={tab==='analytics'?'default':'outline'} onClick={()=>setTab('analytics')}>Historical analytics</Button><Button variant={tab==='content'?'default':'outline'} onClick={()=>setTab('content')}>Content management</Button></nav>{tab==='analytics'?<HistoricalBank/>:<CuratedQuestions/>}</div>;
+}
+function HistoricalBank(){
  const [page,setPage]=useState(1),[search,setSearch]=useState(''),[draft,setDraft]=useState(''),[difficulty,setDifficulty]=useState('all'),[preview,setPreview]=useState<string|null>(null);
  const [classification,setClassification]=useState('all'),[subjectFilter,setSubjectFilter]=useState('');
  const [selected,setSelected]=useState<Record<string,number>>({}),[subject,setSubject]=useState(''),[paper,setPaper]=useState(''),[chapter,setChapter]=useState('');
