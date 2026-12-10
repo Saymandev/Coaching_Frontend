@@ -1,6 +1,8 @@
 'use client';
 
 import { Exam } from '@/types/exam';
+import { useState } from 'react';
+import { ExamQuestionPreview } from './exam-question-preview';
 import { 
   Table, 
   TableBody, 
@@ -18,7 +20,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { 
   MoreHorizontal, 
-  Edit2, 
+  Edit2,
+  Eye, 
   Trash2, 
   Clock, 
   Layout, 
@@ -42,6 +45,7 @@ interface ExamTableProps {
 }
 
 export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, onUnblockStudent, isDeletingId, isFetchingExamId }: ExamTableProps) => {
+  const [previewExam, setPreviewExam] = useState<Exam | null>(null);
   const getStatusBadge = (status: string) => {
     const s = status.toLowerCase();
     switch (s) {
@@ -134,6 +138,8 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                   {getStatusBadge(exam.status)}
                 </TableCell>
                 <TableCell className="text-right pr-8">
+                  <div className="inline-flex items-center gap-1">
+                  <Button type="button" variant="ghost" size="icon" aria-label={`Preview questions: ${exam.title}`} title="Preview questions" onClick={() => setPreviewExam(exam)}><Eye className="h-4 w-4" /></Button>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" className="h-10 w-10 p-0 hover:bg-muted rounded-xl">
@@ -148,11 +154,9 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                         <CheckCircle2 className="h-4 w-4" />
                         <span className="text-[10px] font-black uppercase tracking-widest">Mark Results</span>
                       </DropdownMenuItem>
-                      <DropdownMenuItem 
-                        className="rounded-xl focus:bg-muted gap-3 cursor-pointer py-3 h-10 px-4 mt-1"
-                      >
-                        <Activity className="h-4 w-4 text-brand-500" />
-                        <span className="text-[10px] font-black uppercase tracking-widest">View Details</span>
+                      <DropdownMenuItem onSelect={() => setPreviewExam(exam)} className="rounded-xl focus:bg-muted gap-3 cursor-pointer py-3 h-10 px-4 mt-1">
+                        <Eye className="h-4 w-4 text-brand-500" />
+                        <span className="text-[10px] font-black uppercase tracking-widest">Preview Questions</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem 
                         onClick={(e) => {
@@ -194,12 +198,14 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                       )}
                     </DropdownMenuContent>
                   </DropdownMenu>
+                  </div>
                 </TableCell>
               </TableRow>
             ))
           )}
         </TableBody>
       </Table>
+      {previewExam && <ExamQuestionPreview key={previewExam._id} exam={previewExam} onClose={() => setPreviewExam(null)} />}
     </div>
   );
 };
