@@ -27,7 +27,7 @@ import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MathRenderer } from '@/components/ui/math-renderer';
 import { draftMatchesRecovery } from '@/lib/exam-device-recovery';
-import { ExamWriteCoordinator } from '@/lib/exam-write-coordinator';
+import { ExamWriteCoordinator, isSubmittedAttemptError } from '@/lib/exam-write-coordinator';
 import { ExamService } from '@/services/exam-service';
 import { parseExamSubmissionReceipt } from '@/lib/exam-submission-receipt';
 
@@ -113,30 +113,47 @@ export default function ExamCockpitPage() {
   const checkSubmissionReceipt = useCallback(async () => {
     if (receiptPending.current) return;
     receiptPending.current = true;
+    const coordinator = writes.current;
     setReceiptChecking(true);
     try {
       const receipt = parseExamSubmissionReceipt(await ExamService.getSubmissionReceipt(attemptId as string), attemptId as string);
+      if (writes.current !== coordinator) return;
       if (receipt.status === 'accepted') {
         writes.current.close();
         setSubmissionState('submitted');
-        window.localStorage.removeItem(getDraftStorageKey(attemptId as string));
+        try { window.localStorage.removeItem(getDraftStorageKey(attemptId as string)); } catch { /* receipt remains authoritative */ }
         router.replace(`/courses/exams/result/${receipt.resultId}`);
       } else {
         setReceiptMessage('The server has not recorded a result yet. Your draft is kept. Check again before taking another action.');
       }
     } catch {
-      setReceiptMessage('Could not verify submission status. Your draft is kept. Reconnect and check again.');
+      if (writes.current === coordinator) setReceiptMessage('Could not verify submission status. Your draft is kept. Reconnect and check again.');
     } finally {
-      receiptPending.current = false;
-      setReceiptChecking(false);
+      if (writes.current === coordinator) { receiptPending.current = false; setReceiptChecking(false); }
     }
   }, [attemptId, router]);
+
+  const stopSubmittedAttempt = useCallback((coordinator: ExamWriteCoordinator) => {
+    if (writes.current !== coordinator || !coordinator.stopForSubmitted()) return;
+    setSubmissionState('submitted');
+    setReceiptMessage('The server reports that this attempt is already submitted. Checking your result…');
+    if (document.fullscreenElement) void document.exitFullscreen?.().catch(() => {});
+    // Keep local answers until an accepted receipt proves the result exists.
+    void checkSubmissionReceipt();
+  }, [checkSubmissionReceipt]);
 
   useEffect(() => {
     // Recreate on effect setup for Strict Mode, and stop late queued callbacks
     // from touching this attempt after unmount.
-    writes.current = new ExamWriteCoordinator();
-    return () => writes.current.close();
+    const coordinator = new ExamWriteCoordinator();
+    writes.current = coordinator;
+    attemptExpiresAtRef.current = null;
+    hasHydratedAttempt.current = false;
+    receiptPending.current = false;
+    setSubmissionState('idle');
+    setReceiptMessage('');
+    setReceiptChecking(false);
+    return () => coordinator.close();
   }, [attemptId]);
 
   const attemptExpiresAtRef = useRef<number | null>(null);
@@ -152,16 +169,14 @@ export default function ExamCockpitPage() {
   // ------------------------------------------------------------
 
   useEffect(() => {
-    if (!attempt || hasHydratedAttempt.current) return;
-
-    hasHydratedAttempt.current = true;
-
+    if (!attempt) return;
+    // A refetch can discover completion after initial hydration.
     if (attempt.isCompleted) {
-      writes.current.close();
-      setSubmissionState('submitted');
-      void checkSubmissionReceipt();
+      stopSubmittedAttempt(writes.current);
       return;
     }
+    if (hasHydratedAttempt.current) return;
+    hasHydratedAttempt.current = true;
 
     const serverAnswers = Object.entries(
       attempt.answers || {},
@@ -218,12 +233,9 @@ export default function ExamCockpitPage() {
         ),
       ),
     );
-  }, [attempt, attemptId, router]);
+  }, [attempt, attemptId, stopSubmittedAttempt]);
 
-  useEffect(() => {
-    hasHydratedAttempt.current = false;
-    attemptExpiresAtRef.current = null;
-  }, [attemptId]);
+
 
   // ------------------------------------------------------------
   // 3. Proctoring & Security HUD
@@ -278,6 +290,7 @@ export default function ExamCockpitPage() {
       return newCount;
     });
 
+    const coordinator = writes.current;
     reportViolation.mutate(
       {
         attemptId: attemptId as string,
@@ -287,6 +300,7 @@ export default function ExamCockpitPage() {
       },
       {
         onSuccess: (data) => {
+          if (writes.current !== coordinator || !coordinator.active) return;
           if (
             data.terminated &&
             data.resultId
@@ -304,11 +318,15 @@ export default function ExamCockpitPage() {
             );
           }
         },
+        onError: (error) => {
+          if (isSubmittedAttemptError(error)) stopSubmittedAttempt(coordinator);
+        },
       },
     );
   }, [
     attempt,
     attemptId,
+    stopSubmittedAttempt,
     reportViolation,
     isFullscreenReady,
     router,
@@ -317,6 +335,7 @@ export default function ExamCockpitPage() {
   ]);
 
   useEffect(() => {
+    if (submissionState !== 'idle' || attempt?.isCompleted) return;
     const handleVisibilityChange = () => {
       if (
         document.hidden &&
@@ -367,6 +386,7 @@ export default function ExamCockpitPage() {
 
     const handleFullscreenChange = () => {
       if (
+        writes.current.active &&
         !document.fullscreenElement &&
         attempt &&
         !attempt.isCompleted
@@ -471,6 +491,7 @@ export default function ExamCockpitPage() {
     attempt,
     triggerViolation,
     isFullscreenReady,
+    submissionState,
   ]);
 
   // ------------------------------------------------------------
@@ -546,7 +567,9 @@ export default function ExamCockpitPage() {
           );
 
           setSyncStatus('saved');
-        }, () => {
+        }, (error) => {
+          if (writes.current !== coordinator) return;
+          if (isSubmittedAttemptError(error)) { stopSubmittedAttempt(coordinator); return; }
           if (!coordinator.active) return;
           setSyncStatus('offline');
         });
@@ -555,6 +578,7 @@ export default function ExamCockpitPage() {
     attempt,
     attemptId,
     autosaveWrite,
+    stopSubmittedAttempt,
     flaggedQuestions,
     persistDraft,
   ]);
@@ -715,6 +739,7 @@ export default function ExamCockpitPage() {
         },
         {
           onSuccess: (data) => {
+            if (writes.current !== coordinator || !coordinator.submitting) return;
             coordinator.close();
             setSubmissionState('submitted');
             window.localStorage.removeItem(
@@ -735,6 +760,8 @@ export default function ExamCockpitPage() {
           },
 
           onError: (error: any) => {
+            if (writes.current !== coordinator || !coordinator.submitting) return;
+            if (isSubmittedAttemptError(error)) { stopSubmittedAttempt(coordinator); return; }
             const message =
               error?.response?.data?.message;
 
@@ -779,6 +806,7 @@ export default function ExamCockpitPage() {
       submitExam,
       timeLeft,
       checkSubmissionReceipt,
+      stopSubmittedAttempt,
     ]);
 
   const handleFinalSubmissionRef =
@@ -896,6 +924,18 @@ export default function ExamCockpitPage() {
         </Button>
       </div>
     );
+  }
+
+  if (submissionState === 'submitted' || submissionState === 'uncertain' || attempt.isCompleted) {
+    return <main className="min-h-[70vh] flex items-center justify-center p-6">
+      <section className="w-full max-w-md space-y-4 rounded-xl border bg-card p-6 text-center">
+        <CloudCheck className="mx-auto h-10 w-10 text-muted-foreground"/>
+        <h1 className="text-xl font-semibold">{submissionState === 'uncertain' ? 'Check submission status' : 'Exam attempt closed'}</h1>
+        <p role="status" className="text-sm text-muted-foreground">{receiptMessage || 'Checking your submission. Your local draft is retained until a result is confirmed.'}</p>
+        <Button disabled={receiptChecking} onClick={()=>void checkSubmissionReceipt()}>{receiptChecking?'Checking…':'Check result status'}</Button>
+        <p className="text-xs text-muted-foreground">If a result is not recorded, contact the exam administrator. Do not start another attempt without approval.</p>
+      </section>
+    </main>;
   }
 
   const currentQuestion =
@@ -1216,12 +1256,6 @@ export default function ExamCockpitPage() {
       {/* Offline / Expired Banner */}
       {/* ====================================================== */}
 
-      {(submissionState === 'uncertain' || submissionState === 'submitted') && (
-        <div role="alert" className="shrink-0 bg-amber-500/15 px-4 py-3 text-center text-sm text-amber-700 dark:text-amber-400">
-          {receiptMessage || (submissionState === 'submitted' ? 'Loading your confirmed result…' : 'Submission confirmation was lost. Your draft is kept on this device. Check the server status before continuing.')}
-          <Button variant="outline" size="sm" className="ml-3" disabled={receiptChecking} onClick={() => void checkSubmissionReceipt()}>{receiptChecking ? 'Checking…' : 'Check submission status'}</Button>
-        </div>
-      )}
 
       {(!isOnline ||
         syncStatus === 'expired') && (

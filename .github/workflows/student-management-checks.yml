@@ -28,3 +28,4 @@ jobs:
       - run: npm run build
 
       - run: node --test tests/exam-device-recovery.test.cjs
+      - run: node --test test/exam-write-coordinator.test.cjs test/exam-submission-receipt.test.cjs
