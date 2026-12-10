@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { preserveUneditedExamQuestions } from '@/lib/exam-update-payload';
 import { BatchSmartGenerator, uniqueGeneratedQuestions } from './batch-smart-generator';
@@ -61,7 +61,11 @@ import {
   BookOpen,
   Languages,
   Upload,
-  AlertTriangle
+  AlertTriangle,
+  Pencil,
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown
 } from 'lucide-react';
 import { PdfUpload } from '@/components/pdf-upload';
 import { ImageUpload } from '@/components/image-upload';
@@ -108,6 +112,12 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
   const [importReviewWarnings, setImportReviewWarnings] = useState<string[]>([]);
   const [showPreviousQuestions, setShowPreviousQuestions] = useState(false);
   const [showSmartGenerator, setShowSmartGenerator] = useState(false);
+  const [builderStep,setBuilderStep] = useState<0|1|2>(0);
+  const [expandedQuestions,setExpandedQuestions] = useState<string[]>([]);
+  const [questionSearch,setQuestionSearch] = useState('');
+  const [reviewOnly,setReviewOnly] = useState(false);
+  const openNewQuestion = useRef(false);
+  const builderScroll = useRef<HTMLDivElement>(null);
 
   const handlePdfSynthesis = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -405,7 +415,13 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
   });
 
   useEffect(() => {
-    if (open) setIsSubmitting(false);
+    if (openNewQuestion.current && fields.length) {
+      openNewQuestion.current = false;
+      setExpandedQuestions(old => [...old,fields[fields.length-1].id]);
+    }
+  }, [fields]);
+  useEffect(() => {
+    if (open) { setIsSubmitting(false); setBuilderStep(0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowSmartGenerator(false); setImportReviewWarnings([]); }
     
     if (initialData) {
       form.reset({
@@ -486,30 +502,36 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
     ['mcq', 'true_false'].includes(question.type) && !question.correctAnswer,
   ).length;
 
+  const hasIssue = (q: Question | undefined, index: number) => Boolean(form.formState.errors.questions?.[index]) || !q || (['mcq','true_false'].includes(q.type) && !q.correctAnswer) || (form.getValues('examMode') !== 'pdf_omr' && !q.questionText?.trim() && !q.questionImageUrl?.trim()) || !Number.isFinite(q.marks) || q.marks < 1;
+  const issueCount = draftQuestions.filter(hasIssue).length;
+  const toggleQuestion = (id: string) => setExpandedQuestions(old => old.includes(id) ? old.filter(x=>x!==id) : [...old,id]);
+  const navigateStep = (step: 0|1|2) => { setBuilderStep(step); builderScroll.current?.scrollTo({top:0}); };
+  const discard = () => { if (!form.formState.isDirty || window.confirm('Discard unsaved exam changes?')) onOpenChange(false); };
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={next => { if (next) onOpenChange(true); else discard(); }}>
       <DialogContent
         onInteractOutside={(e) => e.preventDefault()}
-        className="sm:max-w-[900px] lg:max-w-[1100px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]"
+        className="w-[96vw] sm:max-w-[960px] lg:max-w-[1200px] max-h-[94vh] flex flex-col border-border bg-card p-0 overflow-hidden gap-0 rounded-xl"
       >
-        <DialogHeader className="p-8 pb-4">
-          <div className="flex items-center gap-3 text-brand-500 mb-2">
+        <DialogHeader className="px-4 pt-4 pb-3 sm:px-6 border-b">
+          <div className="hidden">
             <FileQuestion className="h-5 w-5" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Exam Details</span>
           </div>
-          <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
+          <DialogTitle className="text-xl font-semibold">
             {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Exam</span>
           </DialogTitle>
-          <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
-            Fill in the details for the exam.
+          <DialogDescription className="text-sm text-muted-foreground">
+            Configure, select questions and review before saving.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="px-8 pb-8 max-h-[75vh] overflow-y-auto no-scrollbar">
+        <div ref={builderScroll} className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-6">
           <Form {...form}>
             <form onSubmit={form.handleSubmit((data) => {
-              if (isSubmitting) return; // Prevent double submission
+              if (builderStep !== 2 || isSubmitting) return; // Prevent double submission
               if (importReviewWarnings.length > 0) {
+                setBuilderStep(1);
                 toast({
                   variant: 'destructive',
                   title: 'Review imported questions first',
@@ -530,6 +552,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 }
               });
               if (issues.length > 0) {
+                setBuilderStep(1); setReviewOnly(true); setQuestionSearch('');
                 toast({
                   variant: 'destructive',
                   title: `⚠️ ${issues.length} Question${issues.length > 1 ? 's' : ''} Need Attention`,
@@ -574,22 +597,11 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               onSubmit(initialData
                 ? preserveUneditedExamQuestions(payload, questionEdits) as any
                 : payload as any);
-            })} className="space-y-8 pt-4">
-              <div className="grid grid-cols-3 gap-2 rounded-2xl border border-border/50 bg-muted/30 p-3 text-center">
-                <div className="rounded-xl bg-background/60 p-2">
-                  <p className="text-[9px] font-black uppercase tracking-wider text-brand-500">1. Setup</p>
-                  <p className="mt-1 text-[10px] text-muted-foreground">Title, batch, time</p>
-                </div>
-                <div className="rounded-xl bg-background/60 p-2">
-                  <p className="text-[9px] font-black uppercase tracking-wider text-brand-500">2. Questions</p>
-                  <p className="mt-1 text-[10px] text-muted-foreground">{draftQuestions.length} added · {draftMarks} marks</p>
-                </div>
-                <div className="rounded-xl bg-background/60 p-2">
-                  <p className="text-[9px] font-black uppercase tracking-wider text-brand-500">3. Review</p>
-                  <p className={`mt-1 text-[10px] ${missingAnswerKeys ? 'text-amber-500' : 'text-muted-foreground'}`}>{missingAnswerKeys ? `${missingAnswerKeys} answer key missing` : 'Ready to save'}</p>
-                </div>
-              </div>
-
+            }, (errors) => { setBuilderStep(errors.questions ? 1 : 0); if (errors.questions) { setReviewOnly(true); setQuestionSearch(''); } toast({ title: 'Review required fields', description: 'Correct the highlighted fields before saving.', variant: 'destructive' }); })} className="space-y-4 pt-3">
+              <nav aria-label="Exam builder steps" className="sticky top-0 z-20 grid grid-cols-3 gap-2 border-b bg-card py-2">
+                {([{id:0,label:'Setup',detail:'Title, batch, time'},{id:1,label:'Questions',detail:draftQuestions.length+' added · '+draftMarks+' marks'},{id:2,label:'Review',detail:issueCount?issueCount+' need attention':'Review & save'}] as const).map(step=><Button type="button" variant={builderStep===step.id?'default':'outline'} aria-current={builderStep===step.id?'step':undefined} key={step.id} onClick={()=>navigateStep(step.id)} className="h-auto min-h-12 flex-col items-start gap-0 whitespace-normal px-2 py-2 text-left"><span className="text-xs font-semibold">{step.id+1}. {step.label}</span><span className="text-[10px] font-normal opacity-80">{step.detail}</span></Button>)}
+              </nav>
+              <section hidden={builderStep!==0} className="space-y-4">
               {/* Metadata Cluster */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 rounded-3xl border border-border/50 bg-muted/50">
                 <div className="space-y-4">
@@ -1010,13 +1022,17 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 </div>
               )}
 
+              </section>
               {/* Question Matrix BATCH */}
-              <div className="space-y-6">
+              <section hidden={builderStep!==1} className="space-y-4">
+              <div className="space-y-4">
+                <div className="flex flex-wrap gap-2">
                 <Button type="button" variant="outline" onClick={() => setShowPreviousQuestions(value => !value)}>{showPreviousQuestions ? 'Hide previous questions' : 'Pick from previous exams'}</Button>
-                {!initialData && <Button type="button" variant="outline" onClick={() => setShowSmartGenerator(v => !v)}>{showSmartGenerator ? 'Hide smart generator' : 'Smart Exam Generator'}</Button>}
-                {!initialData && showSmartGenerator && <BatchSmartGenerator onAdd={questions => { const unique = uniqueGeneratedQuestions(form.getValues('questions') || [], questions); if (unique.length) append(unique); toast({ title: `${unique.length} questions added`, description: `${questions.length - unique.length} existing duplicates skipped. Review questions before saving.` }); setShowSmartGenerator(false); }} />}
+                {!initialData && form.watch('examMode') !== 'pdf_omr' && <Button type="button" variant="outline" onClick={() => setShowSmartGenerator(v => !v)}>{showSmartGenerator ? 'Hide smart generator' : 'Smart Exam Generator'}</Button>}
+                </div>
+                {!initialData && form.watch('examMode') !== 'pdf_omr' && showSmartGenerator && <BatchSmartGenerator onAdd={questions => { const unique = uniqueGeneratedQuestions(form.getValues('questions') || [], questions); if (unique.length) append(unique); toast({ title: `${unique.length} questions added`, description: `${questions.length - unique.length} existing duplicates skipped. Review questions before saving.` }); setShowSmartGenerator(false); }} />}
                 {showPreviousQuestions && <PreviousQuestionPicker excludeExamId={initialData?._id} onAdd={questions => { append(questions); toast({ title: `${questions.length} questions copied`, description: 'Review questions and marks before saving the exam.' }); }} />}
-                <div className="flex justify-between items-end border-b border-border/50 pb-4">
+                <div className="flex flex-wrap justify-between items-center gap-3 border-b pb-3">
                   <div>
                     <h3 className="text-xl font-black uppercase italic tracking-tight">Questions</h3>
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Add manually, extract from a PDF, or import verified JSON.</p>
@@ -1054,6 +1070,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         onClick={() => {
                           const currentQuestions = form.getValues('questions') || [];
                           const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
+                          openNewQuestion.current=true; setQuestionSearch(''); setReviewOnly(false);
                           append({ type: 'mcq', questionText: '', options: ['', '', '', ''], optionImageUrls: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
                         }}
                         className="h-10 px-6 rounded-xl border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-500 gap-2 text-[10px] font-black uppercase tracking-widest"
@@ -1099,10 +1116,22 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                   </div>
                 )}
 
-                <div className="space-y-6">
-                  {fields.map((field, index) => (
-                    <div key={field.id} className="p-6 rounded-3xl border border-border/50 bg-muted/30 relative group animate-in slide-in-from-right-4 duration-500">
-                      <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex flex-wrap items-center gap-2"><Input className="flex-1 min-w-40" placeholder="Find question by number or text" value={questionSearch} onChange={e=>setQuestionSearch(e.target.value)} aria-label="Find question"/><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={reviewOnly} onChange={e=>setReviewOnly(e.target.checked)}/>Needs attention ({issueCount})</label><Button type="button" variant="outline" size="sm" onClick={()=>setExpandedQuestions([])}>Collapse all</Button></div>
+                <div className="space-y-2">
+                  {fields.map((field, index) => {
+                    const q=draftQuestions[index], expanded=expandedQuestions.includes(field.id);
+                    const query=questionSearch.trim().toLowerCase();
+                    const matches=!query||String(index+1)===query||String(q?.questionText??'').toLowerCase().includes(query);
+                    const invalid=hasIssue(q,index);
+                    return <div key={field.id} hidden={!matches||(reviewOnly&&!invalid)} className="rounded-lg border bg-card">
+                      <div className="flex flex-wrap items-center gap-2 p-2 sm:p-3">
+                        <span className="w-8 shrink-0 text-xs font-mono text-muted-foreground">{index+1}.</span>
+                        <button type="button" aria-expanded={expanded} onClick={()=>toggleQuestion(field.id)} className="min-w-0 flex-1 text-left"><span className="line-clamp-2 break-words text-sm font-medium">{q?.questionText|| (q?.questionImageUrl?'Image question':form.getValues('examMode')==='pdf_omr'?'PDF question':'Untitled question')}</span><span className="text-xs text-muted-foreground">{q?.type?.replace('_',' / ')} · {q?.marks??0} marks · Key: {q?.correctAnswer||'—'} {invalid&&<span className="text-amber-600 dark:text-amber-400"> · Needs attention</span>}</span></button>
+                        <Button type="button" variant="ghost" size="icon" aria-label={expanded?'Collapse question':'Edit question'} onClick={()=>toggleQuestion(field.id)}>{expanded?<ChevronDown className="h-4 w-4"/>:<Pencil className="h-4 w-4"/>}</Button>
+                        <Button type="button" variant="ghost" size="icon" aria-label={'Remove question '+(index+1)} onClick={()=>{if(window.confirm('Remove question '+(index+1)+' from this exam?'))remove(index);}} className="text-destructive"><Trash2 className="h-4 w-4"/></Button>
+                      </div>
+                      {expanded&&<div className="border-t p-3 sm:p-4 relative">
+                      <div className="hidden">
                         <Button
                           type="button"
                           variant="ghost"
@@ -1382,8 +1411,9 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                           </div>
                         )}
                       </div>
-                    </div>
-                  ))}
+                    </div>}
+                    </div>;
+                  })}
 
                   {/* Floating Footer Add Actions */}
                   {fields.length > 5 && (
@@ -1394,6 +1424,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         onClick={() => {
                           const currentQuestions = form.getValues('questions') || [];
                           const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
+                          openNewQuestion.current=true; setQuestionSearch(''); setReviewOnly(false);
                           append({ type: 'mcq', questionText: '', options: ['', '', '', ''], optionImageUrls: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
                         }}
                         className="h-10 px-6 rounded-xl border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-500 gap-2 text-[10px] font-black uppercase tracking-widest"
@@ -1415,6 +1446,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                             explanation: '',
                             explanationImageUrl: ''
                           }));
+                          setQuestionSearch(''); setReviewOnly(false);
                           append(newQuestions);
                         }}
                         className="h-10 px-6 rounded-xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-2 text-[10px] font-black uppercase tracking-widest"
@@ -1426,22 +1458,22 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                 </div>
               </div>
 
-              <div className="flex justify-end pt-8 gap-4">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={() => onOpenChange(false)}
-                  className="h-12 px-8 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:bg-muted/50"
-                >
-                  Discard
-                </Button>
-                <Button
-                  type="submit"
-                  disabled={isLoading || isSubmitting}
-                  className="h-12 px-10 rounded-xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
-                >
-                  {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Exam' : 'Save Exam')}
-                </Button>
+              </section>
+              {builderStep===2&&<section className="space-y-4">
+                <h3 className="text-lg font-semibold">Review exam</h3>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[['Questions',draftQuestions.length],['Total marks',draftMarks],['Missing keys',missingAnswerKeys],['Need attention',issueCount]].map(([label,value])=><div key={label} className="rounded-lg border p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="text-xl font-semibold">{value}</p></div>)}
+                </div>
+                <div className="rounded-lg border p-3 space-y-2 text-sm"><p><strong>Title:</strong> {form.watch('title')||'Not set'}</p><p><strong>Status:</strong> {form.watch('status')} · <strong>Mode:</strong> {form.watch('examMode')}</p><p><strong>Duration:</strong> {form.watch('durationMinutes')} min · <strong>Negative marking:</strong> {form.watch('negativeMarking')?form.watch('negativeMarkPerQuestion'):'Off'}</p><p><strong>Subject:</strong> {form.watch('subject')||'Not specified (optional)'}</p><Button type="button" size="sm" variant="outline" onClick={()=>navigateStep(0)}>Edit setup</Button></div>
+                {(issueCount>0||importReviewWarnings.length>0||draftQuestions.length===0)&&<div role="alert" className="rounded-lg border border-amber-500/40 p-3 text-sm">Review required: {issueCount} questions need attention, {importReviewWarnings.length} import warnings.<Button type="button" size="sm" variant="outline" className="ml-2" onClick={()=>{setQuestionSearch('');setReviewOnly(issueCount>0);navigateStep(1);}}>Review questions</Button></div>}
+                <div className="max-h-64 overflow-auto rounded-lg border divide-y">{draftQuestions.map((q,i)=><div key={fields[i]?.id??i} className="flex items-start gap-2 p-2 text-sm"><span className="text-muted-foreground">{i+1}.</span><span className="min-w-0 flex-1 line-clamp-2 break-words">{q.questionText||'Image / PDF question'}</span><span className="shrink-0 text-xs">{q.marks} marks · {q.correctAnswer||'—'}</span><Button type="button" size="sm" variant="ghost" onClick={()=>{setQuestionSearch(String(i+1));setReviewOnly(false);if(fields[i])setExpandedQuestions([fields[i].id]);navigateStep(1);}}>Edit</Button></div>)}</div>
+                <p className="text-xs text-muted-foreground">Saving uses the selected exam status. Choose Draft in Setup if you do not want to schedule the exam yet.</p>
+              </section>}
+              <div className="sticky bottom-0 z-20 flex flex-wrap items-center gap-2 border-t bg-card py-3">
+                <span className="mr-auto text-xs text-muted-foreground">{draftQuestions.length} questions · {draftMarks} marks</span>
+                <Button type="button" variant="ghost" onClick={discard}>Discard</Button>
+                {builderStep>0&&<Button type="button" variant="outline" onClick={()=>navigateStep((builderStep-1) as 0|1)}><ChevronLeft className="mr-1 h-4 w-4"/>Back</Button>}
+                {builderStep<2?<Button type="button" onClick={()=>navigateStep((builderStep+1) as 1|2)}>Next<ChevronRight className="ml-1 h-4 w-4"/></Button>:<Button type="submit" disabled={isLoading||isSubmitting}>{isLoading?<Loader2 className="h-4 w-4 animate-spin"/>:initialData?'Update Exam':'Save Exam'}</Button>}
               </div>
             </form>
           </Form>

@@ -226,6 +226,7 @@ export default function AuditLogsPage() {
                                 <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20 text-[9px] font-black uppercase">{log.action}</Badge>
                                 <span className="text-[10px] font-bold text-muted-foreground/60 uppercase">{log.resource}</span>
                              </div>
+                             {log.status === 'FAILURE' && typeof log.metadata?.error === 'string' && <p className="mt-1 max-w-[28rem] break-words text-xs text-red-600 dark:text-red-400">{log.metadata.statusCode ? String(log.metadata.statusCode) + ' · ' : ''}{log.metadata.error}</p>}
                              {log.resourceId && <span className="text-[8px] font-mono text-muted-foreground/20 mt-1 uppercase">ID: {log.resourceId}</span>}
                           </div>
                        </td>
@@ -239,6 +240,7 @@ export default function AuditLogsPage() {
                             variant="ghost" 
                             size="icon" 
                             className="h-8 w-8 text-muted-foreground/20 hover:text-brand-500 transition-colors"
+                            aria-label="View audit log details"
                             onClick={() => setSelectedLog(log)}
                           >
                              <FileText className="h-4 w-4" />
@@ -320,6 +322,7 @@ export default function AuditLogsPage() {
                   </div>
                </div>
 
+               {selectedLog.status === 'FAILURE' && <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/5 p-3 space-y-1"><p className="text-sm font-semibold">Failure reason {selectedLog.metadata?.statusCode ? '· HTTP '+String(selectedLog.metadata.statusCode) : ''}</p><p className="break-words text-sm">{typeof selectedLog.metadata?.error === 'string' ? selectedLog.metadata.error : 'No error message was recorded for this entry.'}</p>{selectedLog.metadata?.errorCode&&<p className="text-xs text-muted-foreground">Code: {String(selectedLog.metadata.errorCode)}</p>}{selectedLog.metadata?.path&&<p className="break-all text-xs text-muted-foreground">{String(selectedLog.metadata.path)}</p>}</div>}
                <div className="space-y-3">
                   <Label className="text-[10px] font-black uppercase tracking-widest text-brand-500/60">Metadata Payload</Label>
                   <div className="p-4 md:p-6 rounded-2xl md:rounded-3xl bg-background border border-border/50 font-mono text-[9px] md:text-[10px] leading-relaxed text-brand-500/80 overflow-auto max-h-[250px] md:max-h-[350px] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-brand-500/10">
