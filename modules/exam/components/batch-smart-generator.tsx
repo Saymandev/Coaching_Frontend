@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { MathRenderer } from '@/components/ui/math-renderer';
 import { Question } from '@/types/exam';
+import { GeneratorSeed } from '@/lib/academic-intelligence-recommendation';
 
 type ExamSource={examId:string;serial:number;title:string;startTime?:string};
 type Series={snapshotId:string;exams:ExamSource[];maxExams:number;asOf:string};
@@ -25,27 +26,28 @@ export function uniqueGeneratedQuestions(current:Question[],candidates:Question[
  const seen=new Set(current.map(contentKey));
  return candidates.filter(q=>{const key=contentKey(q);if(seen.has(key))return false;seen.add(key);return true;});
 }
-export function BatchSmartGenerator({onAdd}:{onAdd:(questions:Question[])=>void}){
+export function BatchSmartGenerator({onAdd,seed}:{onAdd:(questions:Question[])=>void;seed?:GeneratorSeed}){
  const {batches,isLoading}=useBatches();
- const [batch,setBatch]=useState('');
+ const [batch,setBatch]=useState(seed?.batchId??'');
  return <section className="rounded-xl border bg-card p-4 space-y-3">
   <h4 className="flex items-center gap-2 font-semibold"><Sparkles className="h-4 w-4 text-brand-500"/>Smart Exam Generator</h4>
   <p className="text-sm text-muted-foreground">Select previous exams from a source batch. Subject is optional; the target batch remains in the exam information above.</p>
   <label className="block text-sm">Source batch<select className={styles} value={batch} disabled={isLoading} onChange={e=>setBatch(e.target.value)}><option value="">Select source batch</option>{batches.map((b:{_id:string;name:string})=><option key={b._id} value={b._id}>{b.name}</option>)}</select></label>
-  {batch&&<BatchSelection key={batch} batch={batch} onAdd={onAdd}/>}
+  {batch&&<BatchSelection key={batch} batch={batch} onAdd={onAdd} seed={seed}/>}
  </section>;
 }
-function BatchSelection({batch,onAdd}:{batch:string;onAdd:(questions:Question[])=>void}){
+function BatchSelection({batch,onAdd,seed}:{batch:string;onAdd:(questions:Question[])=>void;seed?:GeneratorSeed}){
  const {data:series,isPending,isError,error,refetch}=useQuery<Series>({queryKey:['question-bank-batch-series',batch],queryFn:async({signal})=>(await api.get('/question-bank/batch-generator/series',{params:{batchId:batch},signal})).data,retry:false,staleTime:0});
  if(isPending)return <p role="status" className="text-sm">Loading source exams…</p>;
  if(isError||!series)return <div role="alert" className="rounded-md border p-3 text-sm">{errorText(error)} <Button type="button" size="sm" variant="outline" onClick={()=>void refetch()}>Retry</Button></div>;
- return <GeneratorForm key={series.snapshotId} batch={batch} series={series} onAdd={onAdd}/>;
+ return <GeneratorForm key={series.snapshotId} batch={batch} series={series} onAdd={onAdd} seed={seed}/>;
 }
-function GeneratorForm({batch,series,onAdd}:{batch:string;series:Series;onAdd:(questions:Question[])=>void}){
- const [selected,setSelected]=useState<string[]>([]),[start,setStart]=useState('1'),[end,setEnd]=useState('10'),[n,setN]=useState('5');
- const [strategy,setStrategy]=useState('mistaken'),[count,setCount]=useState('100'),[marks,setMarks]=useState('1');
+function GeneratorForm({batch,series,onAdd,seed}:{batch:string;series:Series;onAdd:(questions:Question[])=>void;seed?:GeneratorSeed}){
+ const [selected,setSelected]=useState<string[]>(()=>seed&&series.exams.length<=series.maxExams?series.exams.map(x=>x.examId):[]),[start,setStart]=useState('1'),[end,setEnd]=useState('10'),[n,setN]=useState('5');
+ const [strategy,setStrategy]=useState(seed?.strategy??'mistaken' as string),[count,setCount]=useState(String(seed?.count??100)),[marks,setMarks]=useState('1');
  const [advanced,setAdvanced]=useState(false),[easy,setEasy]=useState('20'),[medium,setMedium]=useState('30');
  const [preview,setPreview]=useState<Preview|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[expanded,setExpanded]=useState<string|null>(null);
+ const [topic,setTopic]=useState(seed?.topic);
  const [locked,setLocked]=useState<string[]>([]);
  const exams=series.exams, total=Number(count), mark=Number(marks), e=Number(easy),m=Number(medium),h=total-e-m;
  const integer=(v:number,min:number,max:number)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
@@ -55,7 +57,7 @@ function GeneratorForm({batch,series,onAdd}:{batch:string;series:Series;onAdd:(q
  function select(rows:ExamSource[]){change(()=>setSelected(rows.map(r=>r.examId)));}
  async function generate(){
    setBusy(true);setError('');setPreview(null);setLocked([]);setExpanded(null);
-   try{const {data}=await api.post<Preview>('/question-bank/batch-generator/preview',{batchId:batch,snapshotId:series.snapshotId,examIds:selected,count:total,strategy,...(advanced&&strategy==='mixed'?{quota:{easy:e,medium:m,hard:h}}:{})});setPreview(data);}
+   try{const {data}=await api.post<Preview>('/question-bank/batch-generator/preview',{batchId:batch,snapshotId:series.snapshotId,examIds:selected,count:total,strategy,...(topic?{topic}:{}),...(advanced&&strategy==='mixed'?{quota:{easy:e,medium:m,hard:h}}:{})});setPreview(data);}
    catch(err){setError(errorText(err));}finally{setBusy(false);}
  }
 
@@ -67,7 +69,7 @@ function GeneratorForm({batch,series,onAdd}:{batch:string;series:Series;onAdd:(q
    setBusy(true);setError('');
    try{
      const {data}=await api.post<{replacements:Candidate[];shortage:number}>('/question-bank/batch-generator/preview',{
-       batchId:batch,snapshotId:series.snapshotId,examIds:selected,count:targets.length,strategy,
+       batchId:batch,snapshotId:series.snapshotId,examIds:selected,count:targets.length,strategy,...(topic?{topic}:{}),
        excludeIds:current.questions.map(q=>q.id),
        replacementSlots:targets.map(q=>({difficulty:q.difficulty,...(strategy==='equal'?{sourceExamId:q.allocatedExamId}:{})}))
      });
@@ -84,6 +86,8 @@ function GeneratorForm({batch,series,onAdd}:{batch:string;series:Series;onAdd:(q
  return <div className="space-y-3">
   <p className="text-xs text-muted-foreground">{exams.length} eligible exams · snapshot {new Date(series.asOf).toLocaleString('en-BD',{timeZone:'Asia/Dhaka'})} · stable serials may contain gaps. Statistics cover the entire source batch, not just the selected range.</p>
   <fieldset disabled={busy||locked.length>0} className="space-y-3">
+   {topic&&<div className="flex flex-wrap items-center gap-2 rounded-lg border p-2 text-sm"><span className="flex-1">Confirmed topic: {[topic.subject,topic.paper,topic.chapter].filter(Boolean).join(' · ')}</span><Button type="button" size="sm" variant="outline" onClick={()=>change(()=>setTopic(undefined))}>Clear topic filter</Button></div>}
+   {seed&&series.exams.length>series.maxExams&&<p className="text-xs text-muted-foreground">Choose up to {series.maxExams} source exams to prepare this recommendation.</p>}
    <div className="flex flex-wrap items-center gap-2">
     <Button type="button" variant="outline" size="sm" onClick={()=>select(exams)}>All exams</Button>
     <Input aria-label="First or latest count" className="w-20" type="number" min={1} max={series.maxExams} value={n} onChange={x=>setN(x.target.value)}/>
