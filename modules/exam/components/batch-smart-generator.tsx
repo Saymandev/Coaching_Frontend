@@ -12,7 +12,7 @@ import { Question } from '@/types/exam';
 import { GeneratorSeed } from '@/lib/academic-intelligence-recommendation';
 
 type ExamSource={examId:string;serial:number;title:string;startTime?:string};
-type Series={snapshotId:string;exams:ExamSource[];maxExams:number;asOf:string};
+type Series={batchAttribution?:string;snapshotId:string;exams:ExamSource[];maxExams:number;asOf:string};
 type Candidate={id:string;type:'mcq'|'true_false';questionText:string;questionImageUrl:string;options:string[];optionImageUrls:string[];correctIndex:number;explanation:string;explanationImageUrl:string;difficulty:string;answered:number;wrong:number;wrongRate:number|null;sourceExamIds:string[];allocatedExamId?:string};
 type Preview={questions:Candidate[];requested:number;available:number;shortage:number;uniquePool:number;allocations:{examId:string;requested:number;selected:number}[];buckets:{difficulty:string;requested:number;available:number;selected:number}[]};
 const styles='h-10 rounded-md border border-border bg-background px-3 text-sm w-full';
@@ -85,6 +85,7 @@ function GeneratorForm({batch,series,onAdd,seed}:{batch:string;series:Series;onA
  const sourceTitles=new Map(exams.map(x=>[x.examId,'#'+x.serial+' '+x.title]));
  return <div className="space-y-3">
   <p className="text-xs text-muted-foreground">{exams.length} eligible exams · snapshot {new Date(series.asOf).toLocaleString('en-BD',{timeZone:'Asia/Dhaka'})} · stable serials may contain gaps. Statistics cover the entire source batch, not just the selected range.</p>
+  {series.batchAttribution==='snapshot-and-inferred-enrollment'&&<p className="rounded border border-amber-500/40 p-2 text-xs">Batch difficulty includes uniquely inferred historical enrollment membership; not all results have a confirmed batch snapshot. Review candidates before use.</p>}
   <fieldset disabled={busy||locked.length>0} className="space-y-3">
    {topic&&<div className="flex flex-wrap items-center gap-2 rounded-lg border p-2 text-sm"><span className="flex-1">Confirmed topic: {[topic.subject,topic.paper,topic.chapter].filter(Boolean).join(' · ')}</span><Button type="button" size="sm" variant="outline" onClick={()=>change(()=>setTopic(undefined))}>Clear topic filter</Button></div>}
    {seed&&series.exams.length>series.maxExams&&<p className="text-xs text-muted-foreground">Choose up to {series.maxExams} source exams to prepare this recommendation.</p>}
