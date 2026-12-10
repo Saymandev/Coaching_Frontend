@@ -174,7 +174,7 @@ export default function ReportsPage() {
                              {new Date(result.submittedAt).toLocaleDateString()}
                           </span>
                        </td>
-                       <td className="p-4 sm:p-6 text-right"><button type="button" className="rounded-lg border border-border px-3 py-2 text-xs font-bold text-brand-700 dark:text-brand-500" onClick={event => { event.stopPropagation(); router.push(`/courses/exams/result/${result._id}`); }}>View result &amp; rank</button></td>
+                       <td className="p-4 sm:p-6 text-right"><button type="button" className="rounded-lg border border-border px-3 py-2 text-xs font-bold text-brand-700 dark:text-brand-500" onClick={event => { event.stopPropagation(); router.push(`/courses/exams/result/${result._id}`); }}>{result.isPracticeAttempt || result.exam?.isPracticeMode ? 'View practice result' : result.isGraded !== true ? 'View result · Grading pending' : 'View result & rank'}</button></td>
                     </tr>
                   ))}
                </tbody>
