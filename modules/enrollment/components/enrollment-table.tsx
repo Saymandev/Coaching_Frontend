@@ -91,6 +91,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                         <span className="text-[9px] uppercase text-brand-500 w-12">Paid</span>
                         <span className="text-xs font-mono text-brand-500">৳{en.paidAmount.toLocaleString()}</span>
                       </div>
+                      {en.balanceAmount > 0 && en.overdueDate && <div className="mt-1 text-xs text-muted-foreground">Due by {new Date(en.overdueDate).toLocaleDateString('en-GB', {timeZone:'Asia/Dhaka'})}{en.paymentRestrictionActive ? <span className="ml-1 font-medium text-red-500">· Restricted</span> : en.autoRestrictOnOverdue ? ' · Auto restriction' : ''}</div>}
                       {en.balanceAmount > 0 && (
                          <div className="flex items-center gap-2">
                             <span className="text-[9px] uppercase text-red-400 w-12 border-t border-border/50 pt-0.5 mt-0.5">Due</span>
