@@ -7,7 +7,7 @@ const context = { exports: {}, Promise };
 vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/exam-write-coordinator.ts', 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS },
 }).outputText, context);
-const { ExamWriteCoordinator } = context.exports;
+const { ExamWriteCoordinator, isSubmittedAttemptError } = context.exports;
 
 test('submit drains a pending autosave and immediately blocks timers, reconnect and double submit', async () => {
   const gate = new ExamWriteCoordinator();
@@ -61,4 +61,27 @@ test('unmount cancels queued saves and prevents submission after a draining save
   await ready;
   assert.equal(calls, 0);
   assert.equal(gate.submitting, false);
+});
+
+test('already submitted is terminal, not a transport or ordinary validation error',()=>{
+ const make=(status,message,code)=>({response:{status,data:{message,code}}});
+ assert.equal(isSubmittedAttemptError(make(400,'This attempt has already been submitted')),true);
+ assert.equal(isSubmittedAttemptError(make(400,'other','EXAM_ATTEMPT_SUBMITTED')),true);
+ for(const e of [null,Error('This attempt has already been submitted'),make(500,'This attempt has already been submitted'),make(400,'Exam time has expired'),make(409,'Save was not accepted')])assert.equal(isSubmittedAttemptError(e),false);
+});
+test('terminal server response stops all future writes even while submitting; handled once',async()=>{
+ const gate=new ExamWriteCoordinator();
+ const ready=gate.beginSubmit();
+ assert.equal(gate.stopForSubmitted(),true);
+ assert.equal(gate.stopForSubmitted(),false);
+ gate.resume();await ready;
+ assert.equal(gate.active,false);assert.equal(gate.submitting,false);
+ assert.equal(gate.beginSubmit(),null);assert.equal(gate.save(async()=>assert.fail()),null);
+});
+test('web exam connects both error paths to terminal handling and verifies result receipt',()=>{
+ const source=fs.readFileSync('app/(student)/courses/exams/[attemptId]/page.tsx','utf8');
+ assert.match(source,/onError: \(error\) => \{\s*if \(isSubmittedAttemptError\(error\)\) stopSubmittedAttempt\(coordinator\)/);
+ assert.match(source,/if \(isSubmittedAttemptError\(error\)\) \{ stopSubmittedAttempt\(coordinator\); return; \}/);
+ assert.match(source,/if \(attempt.isCompleted\) \{\s*stopSubmittedAttempt\(writes.current\)/);
+ assert.match(source,/if \(receipt.status === 'accepted'\) \{[\s\S]*?removeItem/);
 });
