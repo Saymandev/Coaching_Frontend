@@ -28,8 +28,12 @@ import type { Batch } from '@/types/batch';
 import { useGuardians } from '@/hooks/api/use-guardians';
 import { toLocalBdMobile } from '@/lib/bd-phone';
 
+import { PaymentDeadlineField, deadlineFromPreset } from '@/modules/enrollment/components/payment-deadline-field';
+
 export interface AdmissionDetails {
   batch: string;
+  overdueDate?: string;
+  autoRestrictOnOverdue?: boolean;
   totalAmount: number;
   paidAmount: number;
   paymentMethod: 'cash' | 'bkash' | 'nagad' | 'rocket' | 'card';
@@ -49,6 +53,8 @@ export const StudentForm = ({ initialData, onSubmit, isLoading, enableAdmission 
   const [courseFee, setCourseFee] = useState(0);
   const [initialPayment, setInitialPayment] = useState(0);
   const [paymentMethod, setPaymentMethod] = useState<AdmissionDetails['paymentMethod']>('cash');
+  const [deadlineDate, setDeadlineDate] = useState(() => deadlineFromPreset('7'));
+  const [autoRestrict, setAutoRestrict] = useState(true);
   const [admissionError, setAdmissionError] = useState('');
   const selectedBatch = availableBatches.find((batch) => batch._id === batchId);
   const amountDue = Math.max(0, courseFee - initialPayment);
@@ -66,8 +72,12 @@ export const StudentForm = ({ initialData, onSubmit, isLoading, enableAdmission 
       setAdmissionError('Enter valid amounts. The initial payment cannot exceed the course fee.');
       return;
     }
+    if (amountDue > 0 && autoRestrict && !deadlineDate) {
+      setAdmissionError('Choose a payment due date.');
+      return;
+    }
     setAdmissionError('');
-    onSubmit(data, { batch: batchId, totalAmount: courseFee, paidAmount: initialPayment, paymentMethod });
+    onSubmit(data, { batch: batchId, totalAmount: courseFee, paidAmount: initialPayment, paymentMethod, overdueDate: amountDue > 0 ? deadlineDate : '', autoRestrictOnOverdue: amountDue > 0 && autoRestrict });
   };
   const form = useForm({
     resolver: zodResolver(studentSchema),
@@ -489,6 +499,7 @@ export const StudentForm = ({ initialData, onSubmit, isLoading, enableAdmission 
               <div><p className="text-[11px] text-muted-foreground">Paid today</p><p className="font-bold text-emerald-600">৳{Number.isFinite(initialPayment) ? initialPayment.toLocaleString() : '—'}</p></div>
               <div><p className="text-[11px] text-muted-foreground">Remaining due</p><p className="font-bold text-amber-600">৳{Number.isFinite(amountDue) ? amountDue.toLocaleString() : '—'}</p></div>
             </div>
+            <PaymentDeadlineField due={amountDue} date={deadlineDate} enabled={autoRestrict} onDate={setDeadlineDate} onEnabled={setAutoRestrict} />
             {admissionError && <p role="alert" className="text-sm text-red-500">{admissionError}</p>}
           </section>
         )}

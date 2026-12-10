@@ -9,6 +9,7 @@ import { useStudents } from '@/hooks/api/use-students';
 import { useCourses } from '@/hooks/api/use-courses';
 import { useEnrollments } from '@/hooks/api/use-enrollments';
 import { useDebounce } from '@/hooks/use-debounce';
+import { PaymentDeadlineField, deadlineFromPreset } from './payment-deadline-field';
 import { StudentForm } from '@/modules/student/components/student-form';
 import { 
   Dialog, 
@@ -67,11 +68,12 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
     defaultValues: {
       student: '',
       batch: '',
-      enrollmentType: 'onlinePurchase',
+      enrollmentType: 'manual',
       modalityChoice: 'full',
       totalAmount: 0,
       paidAmount: 0,
-      overdueDate: '',
+      overdueDate: deadlineFromPreset('7'),
+      autoRestrictOnOverdue: true,
       status: 'PENDING',
     },
   });
@@ -95,7 +97,17 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
   );
 
   const [isValidating, setIsValidating] = useState(false);
+  const watchDeadline = form.watch('overdueDate') || '';
+  const watchAutoRestrict = form.watch('autoRestrictOnOverdue') === true;
   const [discountInfo, setDiscountInfo] = useState<{ discount: number, final: number } | null>(null);
+  const remainingDue = Math.max(0, (discountInfo?.final ?? (watchTotal - (initialData?.discountAmount || 0))) - watchPaid);
+  const submitWithDeadline = (data: EnrollmentFormData) => {
+    if (remainingDue > 0 && data.autoRestrictOnOverdue && !data.overdueDate) {
+      form.setError('overdueDate', { message: 'Choose a payment due date.' });
+      return;
+    }
+    onSubmit({ ...data, ...(remainingDue <= 0 ? { overdueDate: '', autoRestrictOnOverdue: false } : {}) });
+  };
   const [isNewUserFormOpen, setIsNewUserFormOpen] = useState(false);
   const [isStudentSelectOpen, setIsStudentSelectOpen] = useState(false);
   const [selectedStudentData, setSelectedStudentData] = useState<any>(null);
@@ -180,6 +192,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
   }, [students, isNewUserFormOpen, watchStudent]);
 
   useEffect(() => {
+    setDiscountInfo(null);
     if (initialData) {
       setSelectedStudentData(initialData.student || null);
       const courseId = (initialData.batch as any)?.course?._id || (initialData.batch as any)?.course || '';
@@ -188,11 +201,12 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
       form.reset({
         student: initialData.student?._id || '',
         batch: initialData.batch?._id || '',
-        enrollmentType: initialData.enrollmentType || 'online',
+        enrollmentType: initialData.enrollmentType || 'manual',
         modalityChoice: initialData.modalityChoice || 'full',
         totalAmount: initialData.totalAmount || 0,
         paidAmount: initialData.paidAmount || 0,
         overdueDate: initialData.overdueDate ? new Date(initialData.overdueDate).toISOString().split('T')[0] : '',
+        autoRestrictOnOverdue: initialData.autoRestrictOnOverdue === true,
         status: initialData.status || 'PENDING',
       });
     } else {
@@ -200,11 +214,12 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
       form.reset({
         student: '',
         batch: '',
-        enrollmentType: 'onlinePurchase',
+        enrollmentType: 'manual',
         modalityChoice: 'full',
         totalAmount: 0,
         paidAmount: 0,
-        overdueDate: '',
+        overdueDate: deadlineFromPreset('7'),
+      autoRestrictOnOverdue: true,
         status: 'PENDING',
       });
     }
@@ -241,7 +256,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
 
         <div className="px-3 pt-12 pb-4 sm:px-4 sm:pb-5 max-h-[85dvh] overflow-y-auto no-scrollbar">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-2">
+            <form onSubmit={form.handleSubmit(submitWithDeadline)} className="space-y-6 pt-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
@@ -574,25 +589,19 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                           <SelectItem value="PAID_IN_FULL">PAID_IN_FULL</SelectItem>
                           <SelectItem value="OVERDUE">OVERDUE</SelectItem>
                           <SelectItem value="CANCELLED">CANCELLED</SelectItem>
+                          <SelectItem value="BLOCKED">BLOCKED</SelectItem>
+                          <SelectItem value="COMPLETED">COMPLETED</SelectItem>
                         </SelectContent>
                       </Select>
                     </FormItem>
                   )}
                 />
 
-                <FormField
-                  control={form.control}
-                  name="overdueDate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Overdue Date</FormLabel>
-                      <FormControl>
-                        <Input type="date" className="h-10" {...field} />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
               </div>
+              <PaymentDeadlineField due={remainingDue} date={watchDeadline} enabled={watchAutoRestrict} existing={!!initialData}
+                onDate={value => { form.setValue('overdueDate', value); form.clearErrors('overdueDate'); }}
+                onEnabled={value => form.setValue('autoRestrictOnOverdue', value)} />
+              {form.formState.errors.overdueDate?.message && <p role="alert" className="text-sm text-red-500">{form.formState.errors.overdueDate.message}</p>}
 
               <div className="flex justify-end pt-4">
                  <Button 

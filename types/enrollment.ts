@@ -8,11 +8,14 @@ export const enrollmentSchema = z.object({
   totalAmount: z.number().min(0, "Total amount cannot be negative"),
   paidAmount: z.number().min(0),
   overdueDate: z.string().optional(),
+  autoRestrictOnOverdue: z.boolean().optional(),
   status: z.union([
     z.literal('PENDING'), 
     z.literal('ACTIVE'), 
     z.literal('OVERDUE'), 
-    z.literal('CANCELLED'), 
+    z.literal('CANCELLED'),
+    z.literal('BLOCKED'),
+    z.literal('COMPLETED'), 
     z.literal('PAID_IN_FULL')
   ]),
   couponCode: z.string().optional(),
@@ -32,7 +35,10 @@ export interface Enrollment {
     course: { title: string; };
   };
   overdueDate?: string;
-  status: 'PENDING' | 'ACTIVE' | 'OVERDUE' | 'CANCELLED' | 'PAID_IN_FULL';
+  autoRestrictOnOverdue?: boolean;
+  paymentRestrictionActive?: boolean;
+  paymentRestrictionHistory?: { event: string; at: string; reason: string }[];
+  status: 'PENDING' | 'ACTIVE' | 'OVERDUE' | 'CANCELLED' | 'PAID_IN_FULL' | 'BLOCKED' | 'COMPLETED';
   progressPercentage: number;
   totalAmount: number;
   paidAmount: number;
