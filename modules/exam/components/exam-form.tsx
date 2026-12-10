@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { preserveUneditedExamQuestions } from '@/lib/exam-update-payload';
 import { BatchSmartGenerator, uniqueGeneratedQuestions } from './batch-smart-generator';
@@ -116,6 +116,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
   const [expandedQuestions,setExpandedQuestions] = useState<string[]>([]);
   const [questionSearch,setQuestionSearch] = useState('');
   const [reviewOnly,setReviewOnly] = useState(false);
+  const openNewQuestion = useRef(false);
+  const builderScroll = useRef<HTMLDivElement>(null);
 
   const handlePdfSynthesis = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -413,6 +415,12 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
   });
 
   useEffect(() => {
+    if (openNewQuestion.current && fields.length) {
+      openNewQuestion.current = false;
+      setExpandedQuestions(old => [...old,fields[fields.length-1].id]);
+    }
+  }, [fields]);
+  useEffect(() => {
     if (open) { setIsSubmitting(false); setBuilderStep(0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowSmartGenerator(false); setImportReviewWarnings([]); }
     
     if (initialData) {
@@ -494,10 +502,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
     ['mcq', 'true_false'].includes(question.type) && !question.correctAnswer,
   ).length;
 
-  const hasIssue = (q: Question | undefined) => !q || (['mcq','true_false'].includes(q.type) && !q.correctAnswer) || (form.getValues('examMode') !== 'pdf_omr' && !q.questionText?.trim() && !q.questionImageUrl?.trim()) || !Number.isFinite(q.marks) || q.marks < 1;
+  const hasIssue = (q: Question | undefined, index: number) => Boolean(form.formState.errors.questions?.[index]) || !q || (['mcq','true_false'].includes(q.type) && !q.correctAnswer) || (form.getValues('examMode') !== 'pdf_omr' && !q.questionText?.trim() && !q.questionImageUrl?.trim()) || !Number.isFinite(q.marks) || q.marks < 1;
   const issueCount = draftQuestions.filter(hasIssue).length;
   const toggleQuestion = (id: string) => setExpandedQuestions(old => old.includes(id) ? old.filter(x=>x!==id) : [...old,id]);
-  const navigateStep = (step: 0|1|2) => { setBuilderStep(step); };
+  const navigateStep = (step: 0|1|2) => { setBuilderStep(step); builderScroll.current?.scrollTo({top:0}); };
   const discard = () => { if (!form.formState.isDirty || window.confirm('Discard unsaved exam changes?')) onOpenChange(false); };
   return (
     <Dialog open={open} onOpenChange={next => { if (next) onOpenChange(true); else discard(); }}>
@@ -518,7 +526,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
           </DialogDescription>
         </DialogHeader>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-6">
+        <div ref={builderScroll} className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-6">
           <Form {...form}>
             <form onSubmit={form.handleSubmit((data) => {
               if (builderStep !== 2 || isSubmitting) return; // Prevent double submission
@@ -1020,9 +1028,9 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
               <div className="space-y-4">
                 <div className="flex flex-wrap gap-2">
                 <Button type="button" variant="outline" onClick={() => setShowPreviousQuestions(value => !value)}>{showPreviousQuestions ? 'Hide previous questions' : 'Pick from previous exams'}</Button>
-                {!initialData && <Button type="button" variant="outline" onClick={() => setShowSmartGenerator(v => !v)}>{showSmartGenerator ? 'Hide smart generator' : 'Smart Exam Generator'}</Button>}
+                {!initialData && form.watch('examMode') !== 'pdf_omr' && <Button type="button" variant="outline" onClick={() => setShowSmartGenerator(v => !v)}>{showSmartGenerator ? 'Hide smart generator' : 'Smart Exam Generator'}</Button>}
                 </div>
-                {!initialData && showSmartGenerator && <BatchSmartGenerator onAdd={questions => { const unique = uniqueGeneratedQuestions(form.getValues('questions') || [], questions); if (unique.length) append(unique); toast({ title: `${unique.length} questions added`, description: `${questions.length - unique.length} existing duplicates skipped. Review questions before saving.` }); setShowSmartGenerator(false); }} />}
+                {!initialData && form.watch('examMode') !== 'pdf_omr' && showSmartGenerator && <BatchSmartGenerator onAdd={questions => { const unique = uniqueGeneratedQuestions(form.getValues('questions') || [], questions); if (unique.length) append(unique); toast({ title: `${unique.length} questions added`, description: `${questions.length - unique.length} existing duplicates skipped. Review questions before saving.` }); setShowSmartGenerator(false); }} />}
                 {showPreviousQuestions && <PreviousQuestionPicker excludeExamId={initialData?._id} onAdd={questions => { append(questions); toast({ title: `${questions.length} questions copied`, description: 'Review questions and marks before saving the exam.' }); }} />}
                 <div className="flex flex-wrap justify-between items-center gap-3 border-b pb-3">
                   <div>
@@ -1062,6 +1070,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         onClick={() => {
                           const currentQuestions = form.getValues('questions') || [];
                           const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
+                          openNewQuestion.current=true; setQuestionSearch(''); setReviewOnly(false);
                           append({ type: 'mcq', questionText: '', options: ['', '', '', ''], optionImageUrls: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
                         }}
                         className="h-10 px-6 rounded-xl border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-500 gap-2 text-[10px] font-black uppercase tracking-widest"
@@ -1113,7 +1122,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                     const q=draftQuestions[index], expanded=expandedQuestions.includes(field.id);
                     const query=questionSearch.trim().toLowerCase();
                     const matches=!query||String(index+1)===query||String(q?.questionText??'').toLowerCase().includes(query);
-                    const invalid=hasIssue(q);
+                    const invalid=hasIssue(q,index);
                     return <div key={field.id} hidden={!matches||(reviewOnly&&!invalid)} className="rounded-lg border bg-card">
                       <div className="flex flex-wrap items-center gap-2 p-2 sm:p-3">
                         <span className="w-8 shrink-0 text-xs font-mono text-muted-foreground">{index+1}.</span>
@@ -1415,6 +1424,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                         onClick={() => {
                           const currentQuestions = form.getValues('questions') || [];
                           const lastMarks = currentQuestions.length > 0 ? currentQuestions[currentQuestions.length - 1].marks : 5;
+                          openNewQuestion.current=true; setQuestionSearch(''); setReviewOnly(false);
                           append({ type: 'mcq', questionText: '', options: ['', '', '', ''], optionImageUrls: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
                         }}
                         className="h-10 px-6 rounded-xl border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-500 gap-2 text-[10px] font-black uppercase tracking-widest"
@@ -1436,6 +1446,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                             explanation: '',
                             explanationImageUrl: ''
                           }));
+                          setQuestionSearch(''); setReviewOnly(false);
                           append(newQuestions);
                         }}
                         className="h-10 px-6 rounded-xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-2 text-[10px] font-black uppercase tracking-widest"
