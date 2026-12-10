@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Eye, Database, RefreshCw, Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Eye, Database, RefreshCw, Search, ChevronLeft, ChevronRight, Tags } from 'lucide-react';
 import api from '@/lib/api-client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,23 +10,43 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { MathRenderer } from '@/components/ui/math-renderer';
 
 type Difficulty='easy'|'medium'|'hard'|'unrated';
-type Question={id:string;questionText:string;questionImageUrl?:string;type:string;options:string[];optionImageUrls:string[];correctIndex:number;classificationStatus:string;correct:number;wrong:number;skipped:number;invalid:number;answered:number;wrongRate:number|null;difficulty:Difficulty};
-type BankResponse={status:string;asOf?:string;data:Question[];total:number;page:number;limit:number;totalPages:number;report?:{questions:number;results:number;marksOnly:number;noBatchSnapshot:number}};
+type Classification={subject:string;paper:string;chapter:string};
+type Suggestion=Classification&{reason:string};
+type Question={id:string;questionText:string;questionImageUrl?:string;type:string;options:string[];optionImageUrls:string[];correctIndex:number;classificationStatus:string;classification?:Classification|null;classificationRevision:number;suggestion?:Suggestion|null;correct:number;wrong:number;skipped:number;invalid:number;answered:number;wrongRate:number|null;difficulty:Difficulty};
+type BankResponse={status:string;migrationId?:string;subjects?:{id:string;name:string;bn:string}[];asOf?:string;data:Question[];total:number;page:number;limit:number;totalPages:number;report?:{questions:number;results:number;marksOnly:number;noBatchSnapshot:number}};
 const labels:Record<Difficulty,string>={easy:'Easy',medium:'Medium',hard:'Hard',unrated:'Unrated'};
 const tone:Record<Difficulty,string>={easy:'text-emerald-600 dark:text-emerald-400',medium:'text-amber-600 dark:text-amber-400',hard:'text-red-600 dark:text-red-400',unrated:'text-muted-foreground'};
 
 export default function QuestionBankPage(){
  const [page,setPage]=useState(1),[search,setSearch]=useState(''),[draft,setDraft]=useState(''),[difficulty,setDifficulty]=useState('all'),[preview,setPreview]=useState<string|null>(null);
+ const [classification,setClassification]=useState('all'),[subjectFilter,setSubjectFilter]=useState('');
+ const [selected,setSelected]=useState<Record<string,number>>({}),[subject,setSubject]=useState(''),[paper,setPaper]=useState(''),[chapter,setChapter]=useState('');
+ const [editing,setEditing]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const {data,isPending,isError,refetch,isFetching}=useQuery<BankResponse>({
-   queryKey:['admin-question-bank',page,search,difficulty],
-   queryFn:async({signal})=>(await api.get('/question-bank',{params:{page,search,difficulty},signal})).data,
+   queryKey:['admin-question-bank',page,search,difficulty,classification,subjectFilter],
+   queryFn:async({signal})=>(await api.get('/question-bank',{params:{page,search,difficulty,classification,subject:subjectFilter},signal})).data,
    staleTime:30000,retry:1,
  });
  const available=data?.status==='ready';
+ const currentRows=data?.data??[], visibleSelected=currentRows.filter(q=>Object.prototype.hasOwnProperty.call(selected,q.id));
+ const subjectName=(id:string)=>data?.subjects?.find(s=>s.id===id)?.name??id;
+ function resetSelection(){setSelected({});setEditing(false);setMessage('');}
+ function toggle(q:Question){setSelected(old=>{const next={...old};if(Object.prototype.hasOwnProperty.call(next,q.id))delete next[q.id];else next[q.id]=q.classificationRevision;return next;});}
+ async function apply(action:'manual'|'approve'|'clear'){
+   if(!data?.migrationId||!visibleSelected.length||busy)return;
+   setBusy(true);setMessage('');
+   try{
+     const {data:result}=await api.post<{updated:string[];skipped:{id:string;reason:string}[]}>('/question-bank/classification/bulk',{migrationId:data.migrationId,items:visibleSelected.map(q=>({id:q.id,revision:selected[q.id]})),action,...(action==='manual'?{classification:{subject:subject.trim(),paper:paper.trim(),chapter:chapter.trim()}}:{})});
+     const reasons=[...new Set(result.skipped.map(s=>s.reason))].join('; ');
+     setMessage(result.updated.length+' updated · '+result.skipped.length+' skipped'+(reasons?' — '+reasons:''));
+     setSelected({});setEditing(false);await refetch();
+   }catch(err){const value=(err as {response?:{data?:{message?:unknown}}})?.response?.data?.message;setMessage(typeof value==='string'?value:'Update failed. Refresh and try again.');}
+   finally{setBusy(false);}
+ }
  return <main className="space-y-4">
   <header className="flex flex-wrap items-center justify-between gap-3">
    <div><h1 className="flex items-center gap-2 text-xl font-semibold"><Database className="h-5 w-5 text-brand-500"/>Question Bank</h1><p className="text-sm text-muted-foreground">Historical question performance · Admin only</p></div>
-   <Button variant="outline" size="sm" disabled={isFetching} onClick={()=>void refetch()}><RefreshCw className="mr-2 h-4 w-4"/>Refresh</Button>
+   <Button variant="outline" size="sm" disabled={isFetching||busy} onClick={()=>{resetSelection();void refetch();}}><RefreshCw className="mr-2 h-4 w-4"/>Refresh</Button>
   </header>
   {isPending&&<div className="space-y-2" aria-label="Loading question bank">{Array.from({length:6},(_,i)=><Skeleton key={i} className="h-16 w-full rounded-lg"/>)}</div>}
   {isError&&<div role="alert" className="rounded-xl border p-4">Could not load the question bank. <Button variant="outline" size="sm" onClick={()=>void refetch()}>Retry</Button></div>}
@@ -36,19 +56,34 @@ export default function QuestionBankPage(){
     {[['Analyzed questions',data.report?.questions],['Eligible results scanned',data.report?.results],['Marks-only results',data.report?.marksOnly],['Missing batch snapshot',data.report?.noBatchSnapshot]].map(([label,value])=><div key={String(label)} className="rounded-xl border bg-card p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 text-xl font-semibold tabular-nums">{typeof value==='number'?value.toLocaleString():'—'}</p></div>)}
    </div>
    <p className="text-xs text-muted-foreground">Snapshot: {data.asOf?new Date(data.asOf).toLocaleString('en-BD',{timeZone:'Asia/Dhaka'}):'Unknown'} (Bangladesh time). Official answered responses only determine difficulty. Missing/invalid answers are not counted as wrong. This is not live analytics.</p>
-   <form className="flex flex-wrap items-center gap-2" onSubmit={e=>{e.preventDefault();setSearch(draft.trim());setPage(1);setPreview(null);}}>
+   <form className="flex flex-wrap items-center gap-2" onSubmit={e=>{e.preventDefault();if(busy)return;setSearch(draft.trim());setPage(1);setPreview(null);resetSelection();}}>
     <Input className="min-w-0 flex-1" placeholder="Search বাংলা / English" aria-label="Search questions" value={draft} maxLength={100} onChange={e=>setDraft(e.target.value)}/>
-    <Button type="submit" variant="outline"><Search className="mr-2 h-4 w-4"/>Search</Button>
-    <select className="h-10 rounded-md border bg-background px-3 text-sm" aria-label="Difficulty" value={difficulty} onChange={e=>{setDifficulty(e.target.value);setPage(1);setPreview(null);}}>{['all','hard','medium','easy','unrated'].map(d=><option key={d} value={d}>{d==='all'?'All difficulties':labels[d as Difficulty]}</option>)}</select>
+    <Button type="submit" variant="outline" disabled={busy}><Search className="mr-2 h-4 w-4"/>Search</Button>
+    <select className="h-10 rounded-md border bg-background px-3 text-sm" aria-label="Difficulty" value={difficulty} disabled={busy} onChange={e=>{setDifficulty(e.target.value);setPage(1);setPreview(null);}}>{['all','hard','medium','easy','unrated'].map(d=><option key={d} value={d}>{d==='all'?'All difficulties':labels[d as Difficulty]}</option>)}</select>
+    <select className="h-10 rounded-md border bg-background px-3 text-sm" aria-label="Classification status" value={classification} disabled={busy} onChange={e=>{setClassification(e.target.value);setPage(1);setPreview(null);resetSelection();}}><option value="all">All classifications</option><option value="unclassified">Needs classification</option><option value="classified">Classified</option></select>
+    <select className="h-10 rounded-md border bg-background px-3 text-sm" aria-label="Confirmed subject" value={subjectFilter} disabled={busy} onChange={e=>{setSubjectFilter(e.target.value);setPage(1);setPreview(null);resetSelection();}}><option value="">All subjects</option>{data.subjects?.map(s=><option key={s.id} value={s.id}>{s.name} — {s.bn}</option>)}</select>
    </form>
+   <p className="text-xs text-muted-foreground">Suggestions use question keywords and source exam metadata. Review before confirming; mixed or unknown subjects can remain unclassified. Classification does not affect marks or difficulty.</p>
+   {message&&<p role="status" className="rounded-md border p-2 text-sm">{message}</p>}
+   {visibleSelected.length>0&&<div className="sticky top-0 z-10 rounded-lg border bg-card p-3 shadow-sm space-y-3">
+    <div className="flex flex-wrap items-center gap-2"><span className="mr-auto text-sm font-medium">{visibleSelected.length} selected on this page</span><Button size="sm" variant="outline" disabled={busy||isFetching} onClick={()=>{setEditing(v=>!v);setSubject('');setPaper('');setChapter('');}}><Tags className="mr-1 h-4 w-4"/>Bulk classify</Button><Button size="sm" variant="outline" disabled={busy||isFetching||!visibleSelected.some(q=>q.suggestion)} onClick={()=>void apply('approve')}>Approve suggestions</Button><Button size="sm" variant="outline" disabled={busy||isFetching} onClick={()=>{if(window.confirm('Clear confirmed classifications for selected questions?'))void apply('clear');}}>Clear tags</Button><Button size="sm" variant="ghost" disabled={busy} onClick={resetSelection}>Deselect</Button></div>
+    {editing&&<div className="grid gap-2 sm:grid-cols-3">
+      <label className="text-xs">Subject (or custom)<Input list="question-bank-subjects" maxLength={100} disabled={busy} value={subject} onChange={e=>setSubject(e.target.value)}/><datalist id="question-bank-subjects">{data.subjects?.map(s=><option key={s.id} value={s.name}>{s.bn}</option>)}</datalist></label>
+      <label className="text-xs">Paper (optional)<Input maxLength={100} disabled={busy} value={paper} onChange={e=>setPaper(e.target.value)}/></label>
+      <label className="text-xs">Chapter (optional)<Input maxLength={200} disabled={busy} value={chapter} onChange={e=>setChapter(e.target.value)}/></label>
+      <Button size="sm" disabled={busy||isFetching||!subject.trim()} onClick={()=>void apply('manual')}>Apply to {visibleSelected.length} questions</Button>
+    </div>}
+   </div>}
    <div className="rounded-xl border bg-card">
-    <div className="flex items-center justify-between border-b px-3 py-2 text-xs text-muted-foreground"><span>{data.total.toLocaleString()} matching questions</span><span>Highest wrong rate first</span></div>
+    <div className="flex items-center justify-between border-b px-3 py-2 text-xs text-muted-foreground"><label className="flex items-center gap-2"><input type="checkbox" aria-label="Select all visible questions" disabled={busy||isFetching||!currentRows.length} checked={currentRows.length>0&&visibleSelected.length===currentRows.length} onChange={()=>setSelected(visibleSelected.length===currentRows.length?{}:Object.fromEntries(currentRows.map(q=>[q.id,q.classificationRevision])))}/>{data.total.toLocaleString()} matching questions</label><span>Highest wrong rate first</span></div>
     {!data.data.length&&<p className="p-6 text-center text-sm text-muted-foreground">No matching questions.</p>}
     {data.data.map(q=><article key={q.id} className="border-b p-3 last:border-b-0">
      <div className="flex items-start gap-3">
+      <input className="mt-1 shrink-0" type="checkbox" aria-label="Select question" checked={Object.prototype.hasOwnProperty.call(selected,q.id)} disabled={busy||isFetching} onChange={()=>toggle(q)}/>
       <div className="min-w-0 flex-1 space-y-1">
        <div className="break-words text-sm font-medium"><MathRenderer content={q.questionText||'Image question'}/></div>
-       <p className="text-xs text-muted-foreground">{q.type==='true_false'?'True / False':'MCQ'} · {q.classificationStatus==='unclassified'?'Unclassified':q.classificationStatus}</p>
+       <p className="text-xs text-muted-foreground">{q.type==='true_false'?'True / False':'MCQ'} · {q.classification? [subjectName(q.classification.subject),q.classification.paper,q.classification.chapter].filter(Boolean).join(' · '):'Unclassified'}</p>
+       {q.suggestion&&<p className="text-xs text-amber-600 dark:text-amber-400">Suggested: {[subjectName(q.suggestion.subject),q.suggestion.paper,q.suggestion.chapter].filter(Boolean).join(' · ')} — {q.suggestion.reason}</p>}
        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs"><span className={tone[q.difficulty]}>{labels[q.difficulty]}</span><span>{q.wrongRate===null?'No valid answers':(q.wrongRate*100).toFixed(1)+'% wrong'}</span><span className="text-muted-foreground">{q.answered} answered · {q.skipped} skipped · {q.invalid} invalid</span></div>
       </div>
       <Button variant="ghost" size="icon" aria-label="Preview question" aria-expanded={preview===q.id} onClick={()=>setPreview(preview===q.id?null:q.id)}><Eye className="h-4 w-4"/></Button>
@@ -60,7 +95,7 @@ export default function QuestionBankPage(){
      </div>}
     </article>)}
    </div>
-   <div className="flex items-center justify-end gap-2 text-sm"><Button size="sm" variant="outline" disabled={page<=1||isFetching} onClick={()=>{setPage(p=>p-1);setPreview(null);}}><ChevronLeft className="h-4 w-4"/>Previous</Button><span>Page {page} / {Math.max(1,data.totalPages)}</span><Button size="sm" variant="outline" disabled={page>=data.totalPages||isFetching} onClick={()=>{setPage(p=>p+1);setPreview(null);}}>Next<ChevronRight className="h-4 w-4"/></Button></div>
+   <div className="flex items-center justify-end gap-2 text-sm"><Button size="sm" variant="outline" disabled={page<=1||isFetching||busy} onClick={()=>{setPage(p=>p-1);setPreview(null);resetSelection();}}><ChevronLeft className="h-4 w-4"/>Previous</Button><span>Page {page} / {Math.max(1,data.totalPages)}</span><Button size="sm" variant="outline" disabled={page>=data.totalPages||isFetching||busy} onClick={()=>{setPage(p=>p+1);setPreview(null);resetSelection();}}>Next<ChevronRight className="h-4 w-4"/></Button></div>
   </>}
  </main>;
 }
