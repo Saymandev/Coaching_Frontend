@@ -105,11 +105,14 @@ export default function ExamResultPage() {
     </div>
   );
 
-  if (!result) return null;
+  if (!result) return <div role="alert" className="m-4 rounded-xl border border-border bg-card p-6"><p>Could not load this exam result.</p><Button variant="outline" onClick={() => void refetch()}>Retry result</Button></div>;
 
   const duplicateMarks = countOmrDuplicateMarks(result.submissionSource, result.answers);
   const percentage = (result.totalMarksObtained / (result.totalMarks || 100)) * 100;
   const isPerfect = percentage === 100;
+  const rankStatus = result.rankStatus ?? (result.isDeleted || result.supersededByAttempt ? 'inactive' : result.isPracticeAttempt || result.exam?.isPracticeMode ? 'practice' : result.isGraded !== true ? 'pending-grading' : 'unavailable');
+  const hasRank = Number.isSafeInteger(result.rank) && result.rank > 0 && Number.isSafeInteger(result.totalParticipants) && result.totalParticipants >= result.rank;
+  const rankMessage = rankStatus === 'practice' ? 'Practice exams do not count toward official exam rank.' : rankStatus === 'pending-grading' ? 'Your exam is awaiting final grading. Rank will appear automatically once graded.' : rankStatus === 'inactive' ? 'This result has been replaced or removed and is not ranked.' : 'The server could not calculate a rank for this result. Use Refresh rank to retry.';
 
   const isExamCompleted =
     result?.isPracticeAttempt ||
@@ -196,20 +199,20 @@ export default function ExamResultPage() {
              </div>
           </div>
 
-         {result.isGraded === true && !result.isPracticeAttempt && !result.isDeleted && !result.supersededByAttempt && (
+         {(
            <section className="rounded-2xl border border-border bg-card p-4 sm:p-6 space-y-4" aria-label="Exam ranking">
              <div className="flex flex-wrap items-center justify-between gap-3">
                <h2 className="flex items-center gap-2 text-base font-semibold"><Trophy className="h-5 w-5 text-brand-500" /> Exam ranking</h2>
                <Button type="button" variant="outline" size="sm" disabled={isFetching} onClick={() => void refetch()}>{isFetching ? 'Refreshing…' : 'Refresh rank'}</Button>
              </div>
              {isError ? <p role="alert" className="text-sm text-muted-foreground">Could not refresh your rank. Please retry.</p> :
-              Number.isSafeInteger(result.rank) && result.rank > 0 && Number.isSafeInteger(result.totalParticipants) && result.totalParticipants >= result.rank ? (
+              hasRank && rankStatus !== 'practice' && rankStatus !== 'inactive' && rankStatus !== 'pending-grading' ? (
                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                  <div className="rounded-xl bg-brand-500/10 p-4"><p className="text-sm text-muted-foreground">Exam rank · All batches</p><p className="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-400">#{result.rank}</p><p className="text-xs text-muted-foreground">Among {result.totalParticipants} graded participants</p></div>
                  <div className="rounded-xl bg-muted p-4"><p className="text-sm text-muted-foreground">Batch rank</p><p className="text-2xl font-bold tabular-nums">{Number.isSafeInteger(result.batchStanding?.rank) && result.batchStanding.rank > 0 ? '#' + result.batchStanding.rank + ' / ' + result.batchStanding.participants : 'Unavailable'}</p></div>
                  <div className="rounded-xl bg-muted p-4"><p className="text-sm text-muted-foreground">Highest score</p><p className="text-2xl font-bold tabular-nums">{Number.isFinite(result.highestMarks) ? result.highestMarks : 'Unavailable'}</p></div>
                </div>
-             ) : <p className="text-sm text-muted-foreground">Exam rank is not available yet.</p>}
+             ) : <p className="text-sm text-muted-foreground">{rankMessage}</p>}
              <p className="text-xs text-muted-foreground">Rank is based on exam marks, not XP, and may change as more results are graded.</p>
            </section>
          )}
