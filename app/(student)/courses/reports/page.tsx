@@ -2,6 +2,8 @@
 
 import { countOmrDuplicateMarks } from '@/lib/omr-marks';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 
 import { useAnalytics } from '@/hooks/api/use-analytics';
 import { useAttendance } from '@/hooks/api/use-attendance';
@@ -31,7 +33,15 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 
+type ResultKind = 'official' | 'practice' | 'unknown';
+function resultKind(result: any): ResultKind {
+  if (result.isPracticeAttempt === true || result.exam?.isPracticeMode === true) return 'practice';
+  if (result.isPracticeAttempt === false && result.exam?.isPracticeMode === false) return 'official';
+  return 'unknown';
+}
+
 export default function ReportsPage() {
+  const [kind, setKind] = useState<ResultKind>('official');
   const { pulse, isLoading: isPulseLoading, isPulseError } = useAnalytics();
   const { summary, isLoading: isAttendanceLoading, isError: isAttendanceError } = useAttendance();
   const { results: allResults, isLoading: isResultsLoading, isError: isResultsError } = useResults();
@@ -53,6 +63,12 @@ export default function ReportsPage() {
 
   if (isPulseError || isAttendanceError || isResultsError) return <div role="alert" className="rounded-2xl border border-border bg-card p-6">Could not load your full report. Please refresh this page to try again.</div>;
 
+  const results = allResults || [];
+  const officialCount = results.filter((result: any) => resultKind(result) === 'official').length;
+  const practiceCount = results.filter((result: any) => resultKind(result) === 'practice').length;
+  const unknownCount = results.length - officialCount - practiceCount;
+  const visibleResults = results.filter((result: any) => resultKind(result) === kind)
+    .sort((a: any, b: any) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
   // Attendance Data for Pie
   const attendanceData = [
     { name: 'Present', value: summary?.present || 0, color: '#10b981' },
@@ -105,8 +121,8 @@ export default function ReportsPage() {
                <Badge className="bg-purple-500/10 text-purple-700 dark:text-purple-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">ELITE</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Exam results</span>
-               <p className="text-3xl font-black italic text-foreground">{(allResults || []).length || 0}</p>
+               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Official exam results</span>
+               <p className="text-3xl font-black italic text-foreground">{officialCount}</p>
             </div>
          </div>
 
@@ -134,6 +150,14 @@ export default function ReportsPage() {
             <h2 className="text-xl sm:text-2xl font-black uppercase italic tracking-tighter text-foreground">Exam <span className="text-orange-700 dark:text-orange-500">Results</span></h2>
          </div>
 
+         <div className="space-y-2">
+           <div className="flex flex-wrap gap-2" aria-label="Exam result type">
+             <Button type="button" size="sm" variant={kind === 'official' ? 'default' : 'outline'} aria-pressed={kind === 'official'} onClick={() => setKind('official')}>Official exams ({officialCount})</Button>
+             <Button type="button" size="sm" variant={kind === 'practice' ? 'default' : 'outline'} aria-pressed={kind === 'practice'} onClick={() => setKind('practice')}>Practice exams ({practiceCount})</Button>
+             {unknownCount > 0 && <Button type="button" size="sm" variant={kind === 'unknown' ? 'default' : 'outline'} aria-pressed={kind === 'unknown'} onClick={() => setKind('unknown')}>Unclassified ({unknownCount})</Button>}
+           </div>
+           <p className="text-sm text-muted-foreground">{kind === 'official' ? 'Only graded official exams qualify for exam and batch ranking.' : kind === 'practice' ? 'Practice scores do not affect official academic rank.' : 'The exam type could not be verified. Open the result for details.'}</p>
+         </div>
          <div className="overflow-x-auto rounded-2xl sm:rounded-[2.5rem] border border-border dark:border-border/50 bg-background/20 shadow-2xl custom-scrollbar-emerald">
             <table className="w-full text-left border-collapse min-w-[600px]">
                <thead>
@@ -146,9 +170,10 @@ export default function ReportsPage() {
                   </tr>
                </thead>
                <tbody className="divide-y divide-border">
-                  {(allResults || []).map((result: any, idx: number) => (
+                  {visibleResults.length === 0 && <tr><td colSpan={5} className="p-8 text-center text-sm text-muted-foreground">No results in this category.</td></tr>}
+                  {visibleResults.map((result: any) => (
                     <tr
-                      key={idx}
+                      key={result._id}
                       onClick={() => router.push(`/courses/exams/result/${result._id}`)}
                       className="group hover:bg-muted/50 transition-colors cursor-pointer"
                     >
@@ -156,6 +181,7 @@ export default function ReportsPage() {
                           <span className="text-xs sm:text-sm font-black uppercase italic tracking-tight text-foreground group-hover:text-blue-400 transition-colors">
                              {result.exam?.title || 'External Assessment'}
                           </span>
+                          <div className="mt-1 text-xs text-muted-foreground">{kind === 'practice' ? 'Practice exam' : kind === 'official' ? 'Official exam' : 'Type unverified'}</div>
                        </td>
                        <td className="p-4 sm:p-6">
                           <Badge className={cn(
@@ -174,7 +200,7 @@ export default function ReportsPage() {
                              {new Date(result.submittedAt).toLocaleDateString()}
                           </span>
                        </td>
-                       <td className="p-4 sm:p-6 text-right"><button type="button" className="rounded-lg border border-border px-3 py-2 text-xs font-bold text-brand-700 dark:text-brand-500" onClick={event => { event.stopPropagation(); router.push(`/courses/exams/result/${result._id}`); }}>{result.isPracticeAttempt || result.exam?.isPracticeMode ? 'View practice result' : result.isGraded !== true ? 'View result · Grading pending' : 'View result & rank'}</button></td>
+                       <td className="p-4 sm:p-6 text-right"><button type="button" className="rounded-lg border border-border px-3 py-2 text-xs font-bold text-brand-700 dark:text-brand-500" onClick={event => { event.stopPropagation(); router.push(`/courses/exams/result/${result._id}`); }}>{kind === 'practice' ? 'View practice result' : kind === 'unknown' ? 'View result' : result.isGraded !== true ? 'View result · Grading pending' : 'View result & rank'}</button></td>
                     </tr>
                   ))}
                </tbody>
