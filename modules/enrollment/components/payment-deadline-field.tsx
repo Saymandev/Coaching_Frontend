@@ -5,7 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 export function bdToday() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Dhaka', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Dhaka', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+  const get = (kind: string) => parts.find(part => part.type === kind)?.value;
+  return [get('year'), get('month'), get('day')].join('-');
 }
 export function deadlineFromPreset(preset: '7' | '15' | 'month', today = bdToday()) {
   const day = new Date(today + 'T00:00:00Z');
