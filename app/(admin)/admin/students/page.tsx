@@ -226,6 +226,8 @@ export default function StudentsPage() {
           totalAmount: admission.totalAmount,
           paidAmount: admission.paidAmount,
           paymentMethod: admission.paymentMethod,
+          overdueDate: admission.overdueDate,
+          autoRestrictOnOverdue: admission.autoRestrictOnOverdue,
         });
         queryClient.invalidateQueries({ queryKey: ['enrollments'] });
         queryClient.invalidateQueries({ queryKey: ['payments'] });
