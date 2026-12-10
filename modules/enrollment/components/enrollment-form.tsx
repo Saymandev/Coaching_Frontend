@@ -227,8 +227,8 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem]">
-        <DialogHeader className="p-8 pb-4">
+      <DialogContent className="sm:max-w-[700px] border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2rem] sm:p-0">
+        <DialogHeader className="sr-only">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
             {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Enrollment</span>
           </DialogTitle>
@@ -239,7 +239,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
           </DialogDescription>
         </DialogHeader>
 
-        <div className="px-8 pb-8 max-h-[75vh] overflow-y-auto no-scrollbar">
+        <div className="px-3 pt-12 pb-4 sm:px-4 sm:pb-5 max-h-[85dvh] overflow-y-auto no-scrollbar">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
