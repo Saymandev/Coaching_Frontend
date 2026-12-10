@@ -54,7 +54,7 @@ const studentNavItems = [
     items: [
       { name: 'Achievements', href: '/courses/achievements', icon: Award },
       { name: 'Rank', href: '/courses/academic-leaderboard', icon: Trophy },
-      { name: 'Reports', href: '/courses/reports', icon: BarChart3 },
+      { name: 'Results & Reports', href: '/courses/reports', icon: BarChart3 },
     ]
   },
   /*

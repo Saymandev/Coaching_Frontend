@@ -7,6 +7,7 @@ import {
   LayoutGrid,
   Rocket,
   BarChart3,
+  FileText,
   User,
 } from 'lucide-react';
 
@@ -29,6 +30,11 @@ const navItems = [
     name: 'Exams',
     href: '/courses/exams',
     icon: BarChart3,
+  },
+  {
+    name: 'Results',
+    href: '/courses/reports',
+    icon: FileText,
   },
   {
     name: 'Profile',
@@ -54,7 +60,8 @@ export const StudentBottomNav = () => {
         pathname === '/courses' ||
         (
           pathname.startsWith('/courses/') &&
-          !pathname.startsWith('/courses/exams')
+          !pathname.startsWith('/courses/exams') &&
+          !pathname.startsWith('/courses/reports')
         )
       );
     }
@@ -66,6 +73,10 @@ export const StudentBottomNav = () => {
         pathname === '/courses/exams' ||
         pathname.startsWith('/courses/exams/')
       );
+    }
+
+    if (href === '/courses/reports') {
+      return pathname === href || pathname.startsWith(href + '/');
     }
 
     /* Profile */
