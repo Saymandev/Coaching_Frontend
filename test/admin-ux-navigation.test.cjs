@@ -77,3 +77,29 @@ test('shared controls retain accessible labels and keyboard focus', () => {
     assert.ok(read(path).includes('focus-visible:ring-2'), path);
   }
 });
+
+test('student exam filter clearing resets omitted subject and paper selections', () => {
+  const source = read('app/(student)/courses/exams/page.tsx');
+  const body = source.split('const handleFilterChange = (newFilters: Record<string, any>) => {')[1].split('\n  };')[0];
+  const values = {};
+  const vm = require('node:vm');
+  vm.runInNewContext(body, {
+    newFilters: { search: 'biology' },
+    setSearch: value => { values.search = value; },
+    setSubject: value => { values.subject = value; },
+    setPaper: value => { values.paper = value; },
+    setPage: value => { values.page = value; },
+  });
+  assert.deepEqual(values, { search: 'biology', subject: 'all', paper: 'all', page: 1 });
+  assert.ok(source.includes('<MatrixPagination'));
+  assert.ok(!source.includes('Array(pagination.totalPages)'));
+});
+test('question bank and reports preserve accessible responsive controls', () => {
+  const bank = read('app/(admin)/admin/question-bank/page.tsx');
+  assert.ok(bank.includes("aria-pressed={tab==='analytics'}"));
+  assert.ok(bank.includes("aria-pressed={tab==='content'}"));
+  const reports = read('app/(student)/courses/reports/page.tsx');
+  assert.ok(reports.includes('aria-label="Scrollable exam results"'));
+  assert.ok(reports.includes('Official exams ({officialCount})'));
+  assert.ok(reports.includes('Practice exams ({practiceCount})'));
+});
