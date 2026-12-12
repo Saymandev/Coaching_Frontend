@@ -41,7 +41,7 @@ export default function GuardiansPage() {
       type: 'select',
       icon: UserCheck,
       options: [
-        { label: 'Active Node', value: 'true' },
+        { label: 'Active', value: 'true' },
         { label: 'Revoked Access', value: 'false' }
       ]
     }
@@ -95,10 +95,10 @@ export default function GuardiansPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-4xl font-black uppercase tracking-tighter italic">
-            Guardian <span className="text-brand-500">Node</span>
+            Guardians
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
-            Oversee and recalibrate student connectivity protocols.
+            Manage guardian accounts and student links.
           </p>
         </div>
         <Button 
@@ -116,7 +116,7 @@ export default function GuardiansPage() {
           search: searchTerm,
           isActive: statusFilter
         }}
-        placeholder="SCAN GUARDIAN NODE..."
+        placeholder="Search guardians"
       />
 
       <GuardianTable 
