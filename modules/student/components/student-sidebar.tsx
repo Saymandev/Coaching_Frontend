@@ -7,6 +7,7 @@ import { useUIStore } from '@/store/use-ui-store';
 import { useAuthStore } from '@/store/use-auth-store';
 import { useGamification } from '@/hooks/api/use-gamification';
 import { cn } from '@/lib/utils';
+import { personalLearningEnabled } from '@/services/personal-learning-service';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutGrid,
@@ -49,6 +50,10 @@ const studentNavItems = [
       { name: 'Chat', href: '/chat', icon: MessageSquare },
     ]
   },
+  ...(personalLearningEnabled ? [{
+    name: 'Personal learning',
+    items: [{ name: 'Mistake notebook', href: '/courses/learning', icon: BookOpen }],
+  }] : []),
   {
     name: 'Reports',
     items: [
