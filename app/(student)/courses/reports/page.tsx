@@ -89,7 +89,7 @@ export default function ReportsPage() {
                <Badge className="bg-brand-500/10 text-brand-700 dark:text-brand-500 border-none text-sm font-medium leading-none">Attendance</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-sm font-medium text-muted-foreground dark:opacity-100">Attendance Status</span>
+               <span className="text-sm font-medium text-muted-foreground dark:opacity-100">Attendance rate</span>
                <p className="text-3xl font-black italic text-foreground flex items-baseline gap-2">
                   {summary?.percentage || 0}<span className="text-xs font-bold text-brand-700 dark:text-brand-500">%</span>
                </p>
@@ -147,7 +147,7 @@ export default function ReportsPage() {
             <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
                <FileText className="h-4 w-4 sm:h-5 sm:w-5 text-orange-700 dark:text-orange-500" />
             </div>
-            <h2 className="text-xl sm:text-2xl font-black uppercase italic tracking-tighter text-foreground">Exam <span className="text-orange-700 dark:text-orange-500">Results</span></h2>
+            <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Exam results</h2>
          </div>
 
          <div className="space-y-2">
@@ -158,7 +158,7 @@ export default function ReportsPage() {
            </div>
            <p className="text-sm text-muted-foreground">{kind === 'official' ? 'Only graded official exams qualify for exam and batch ranking.' : kind === 'practice' ? 'Practice scores do not affect official academic rank.' : 'The exam type could not be verified. Open the result for details.'}</p>
          </div>
-         <div className="overflow-x-auto rounded-2xl sm:rounded-[2.5rem] border border-border dark:border-border/50 bg-background/20 shadow-2xl custom-scrollbar-emerald">
+         <div role="region" aria-label="Scrollable exam results" tabIndex={0} className="overflow-x-auto rounded-xl border border-border bg-card custom-scrollbar-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <table className="w-full text-left border-collapse min-w-[600px]">
                <thead>
                   <tr className="bg-muted/50">
@@ -214,7 +214,7 @@ export default function ReportsPage() {
             <div className="relative z-10 space-y-8 h-full flex flex-col">
                <div className="flex items-center justify-between">
                   <div className="space-y-1">
-                     <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Score history</h2>
+                     <h2 className="text-xl font-semibold tracking-tight text-foreground">Score history</h2>
                      <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground">Your recent exam scores</p>
                   </div>
                   <Calendar className="h-6 w-6 text-muted-foreground dark:text-muted-foreground" />
@@ -246,7 +246,7 @@ export default function ReportsPage() {
          <div className="lg:col-span-4 p-5 sm:p-8 lg:p-12 rounded-[1.75rem] sm:rounded-[3.5rem] bg-background border border-border dark:border-border/50 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
             <div className="relative z-10 w-full space-y-8">
                <div className="space-y-1">
-                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Attendance</h2>
+                  <h2 className="text-xl font-semibold tracking-tight text-foreground">Attendance</h2>
                   <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground">Present and absent classes</p>
                </div>
 

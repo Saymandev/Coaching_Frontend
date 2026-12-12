@@ -22,6 +22,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { MatrixFilter, FilterField } from '@/components/shared/matrix-filter';
+import { MatrixPagination } from '@/components/shared/matrix-pagination';
 import { BookOpen, LayoutGrid, Search } from 'lucide-react';
 
 export default function StudentExamsPage() {
@@ -99,9 +100,9 @@ export default function StudentExamsPage() {
   ];
 
   const handleFilterChange = (newFilters: Record<string, any>) => {
-    if (newFilters.search !== undefined) setSearch(newFilters.search);
-    if (newFilters.subject !== undefined) setSubject(newFilters.subject);
-    if (newFilters.paper !== undefined) setPaper(newFilters.paper);
+    setSearch(newFilters.search ?? '');
+    setSubject(newFilters.subject ?? 'all');
+    setPaper(newFilters.paper ?? 'all');
     setPage(1);
   };
 
@@ -129,20 +130,20 @@ export default function StudentExamsPage() {
                <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
                   <ShieldCheck className="h-5 w-5 text-brand-700 dark:text-brand-500" />
                </div>
-               <h1 className="min-w-0 text-2xl md:text-3xl font-black uppercase italic tracking-tighter text-foreground">Evaluation <span className="text-brand-700 dark:text-brand-500 text-3xl md:text-4xl">Matrix</span></h1>
+               <h1 className="min-w-0 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Exams</h1>
             </div>
-            <p className="text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] md:tracking-[0.25em] md:ml-12 opacity-60 italic leading-relaxed">Scholarly Verification & Tactical Assessments</p>
+            
          </div>
 
          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full xl:w-auto mt-2 xl:mt-0">
            <div className="flex flex-1 sm:flex-none items-center justify-between sm:justify-start gap-3 sm:gap-4 bg-muted/50 border border-border dark:border-border/50 p-3 sm:p-4 rounded-2xl">
                <div className="flex flex-col">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">Engagement Rate</span>
+                  <span className="text-xs font-medium text-muted-foreground">Past exams on this page</span>
                   <span className="text-lg font-black text-foreground italic">{(pastExams.length / (exams.length || 1) * 100).toFixed(0)}%</span>
                </div>
                <div className="h-8 w-px bg-muted/50" />
                <div className="flex flex-col items-end sm:items-start">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">Active Cycles</span>
+                  <span className="text-xs font-medium text-muted-foreground">Available now</span>
                   <span className="text-lg font-black text-brand-700 dark:text-brand-500 italic">{activeExams.length}</span>
                </div>
             </div>
@@ -154,8 +155,8 @@ export default function StudentExamsPage() {
             >
                <Calendar className="h-5 w-5 shrink-0" />
                <div className="flex flex-col items-start text-left">
-                  <span className="text-[11px] font-black uppercase tracking-widest leading-none">Routine & Admit</span>
-                  <span className="text-[8px] font-bold text-blue-700 dark:text-blue-500/60 uppercase tracking-[0.2em] mt-1">Download Print Copy</span>
+                  <span className="text-[11px] font-black uppercase tracking-widest leading-none">Exam routine</span>
+                  <span className="text-[8px] font-bold text-blue-700 dark:text-blue-500/60 uppercase tracking-[0.2em] mt-1">View and print admit card</span>
                </div>
             </Button>
          </div>
@@ -170,7 +171,7 @@ export default function StudentExamsPage() {
           subject: subject,
           paper: paper
         }}
-        placeholder="SCAN ASSESSMENTS..."
+        placeholder="Search exams"
       />
 
       {/* 1. High Stakes - Active Evaluations */}
@@ -178,7 +179,7 @@ export default function StudentExamsPage() {
         <section className="space-y-6">
            <div className="flex items-center gap-3 px-2">
               <Zap className="h-4 w-4 text-brand-700 dark:text-brand-500 animate-pulse" />
-              <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500">Ongoing Protocols</h2>
+              <h2 className="text-lg font-semibold text-brand-700 dark:text-brand-500">Available exams</h2>
            </div>
            <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
               {activeExams.map((exam: any) => (
@@ -236,7 +237,7 @@ export default function StudentExamsPage() {
       <section className="space-y-6">
             <div className="flex items-center gap-3 px-2">
                <History className="h-4 w-4 text-purple-700 dark:text-purple-400" />
-               <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-purple-700 dark:text-purple-400">Mission History</h2>
+               <h2 className="text-lg font-semibold text-purple-700 dark:text-purple-400">Past exams</h2>
             </div>
 
             <div className="space-y-4">
@@ -304,82 +305,15 @@ export default function StudentExamsPage() {
                    </div>
                  );
                }) : (
-                 <div className="p-12 text-center border-2 border-dashed border-border dark:border-border/50 rounded-[2.5rem] opacity-10">
+                 <div className="p-12 text-center border-2 border-dashed border-border dark:border-border/50 rounded-xl text-muted-foreground">
                     <History className="h-8 w-8 mx-auto mb-3" />
-                    <p className="text-[9px] font-black uppercase tracking-[0.25em]">Identity timeline clear.</p>
+                    <p className="text-[9px] font-black uppercase tracking-[0.25em]">No past exams on this page.</p>
                  </div>
                )}
             </div>
          </section>
 
-      {/* Tactical Pagination HUD */}
-      {pagination && pagination.totalPages > 1 && (
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 pt-7 sm:pt-10 border-t border-border dark:border-border/50">
-          <div className="max-w-full truncate text-[8px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/30 bg-muted/50 px-4 sm:px-6 py-3 rounded-full border border-border dark:border-border/50">
-            Evaluation BATCH <span className="text-brand-700 dark:text-brand-500">{pagination.page}</span> / {pagination.totalPages}
-            <span className="mx-3 opacity-20">|</span>
-            Total Cycles: <span className="text-brand-700 dark:text-brand-500">{pagination.total}</span>
-          </div>
-
-          <div className="flex w-full items-center justify-center gap-1.5 sm:w-auto sm:gap-3">
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setPage(p => Math.max(1, p - 1));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              disabled={pagination.page === 1}
-              aria-label="Previous page"
-              className="h-12 sm:h-14 px-3 sm:px-8 rounded-xl sm:rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all"
-            >
-              <span className="hidden sm:inline">Previous BATCH</span><span className="sm:hidden">Previous</span>
-            </Button>
-
-            <div className="flex items-center gap-2">
-              {[...Array(pagination.totalPages)].map((_, i) => {
-                const p = i + 1;
-                if (p === 1 || p === pagination.totalPages || (p >= pagination.page - 1 && p <= pagination.page + 1)) {
-                  return (
-                    <Button
-                      key={p}
-                      variant="ghost"
-                      onClick={() => {
-                        setPage(p);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className={cn(
-                        "h-12 w-10 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl text-[10px] font-black transition-all",
-                        pagination.page === p
-                          ? "bg-brand-500 text-black shadow-2xl shadow-brand-500/20"
-                          : "hover:bg-muted/50 text-muted-foreground"
-                      )}
-                    >
-                      {p}
-                    </Button>
-                  );
-                }
-                if (p === 2 || p === pagination.totalPages - 1) {
-                  return <span key={p} className="text-muted-foreground dark:text-muted-foreground/20">...</span>;
-                }
-                return null;
-              })}
-            </div>
-
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setPage(p => Math.min(pagination.totalPages, p + 1));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              disabled={pagination.page === pagination.totalPages}
-              aria-label="Next page"
-              className="h-12 sm:h-14 px-3 sm:px-8 rounded-xl sm:rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all"
-            >
-              <span className="hidden sm:inline">Next BATCH</span><span className="sm:hidden">Next</span>
-            </Button>
-          </div>
-        </div>
-      )}
+      {pagination && <MatrixPagination page={pagination.page} totalPages={pagination.totalPages} total={pagination.total} label="exams" onPageChange={(nextPage) => { setPage(nextPage); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />}
     </div>
   );
 }
