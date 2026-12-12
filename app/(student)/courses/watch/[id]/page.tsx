@@ -22,7 +22,7 @@ function WatchCourseContent() {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-background gap-4 border-2 border-brand-500/10">
         <Loader2 className="h-8 w-8 text-brand-700 dark:text-brand-500 animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-700 dark:text-brand-500/40 italic">Decrypting Nexus Course Data...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-700 dark:text-brand-500/40 italic">Loading course...</p>
       </div>
     );
   }
@@ -34,7 +34,7 @@ function WatchCourseContent() {
   return (
     <CoursePlayer
       courseId={courseId}
-      courseTitle={course?.title || 'Tactical Module'}
+      courseTitle={course?.title || 'Course'}
       backUrl={backUrl}
     />
   );
@@ -45,7 +45,7 @@ export default function WatchCoursePage() {
     <Suspense fallback={
       <div className="h-screen w-full flex flex-col items-center justify-center bg-background gap-4">
         <Loader2 className="h-8 w-8 text-brand-700 dark:text-brand-500 animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-700 dark:text-brand-500/40 italic">Initializing Secure Player...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-700 dark:text-brand-500/40 italic">Loading video player...</p>
       </div>
     }>
       <WatchCourseContent />
