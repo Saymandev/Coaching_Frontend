@@ -72,7 +72,7 @@ export default function DashboardPage() {
           <section aria-labelledby="attention-heading" className="rounded-xl border bg-card p-4 sm:p-5">
             <h2 id="attention-heading" className="text-lg font-semibold">Needs attention</h2>
             <div className="mt-3 divide-y divide-border">
-              <Link href="/admin/inactive-students" className="flex min-h-14 items-center gap-3 py-3 hover:text-brand-600">
+              <Link href="/admin/inactive-students" className="flex min-h-14 items-center gap-3 py-3 hover:text-brand-700 dark:hover:text-brand-400">
                 <AlertCircle className="h-5 w-5 shrink-0 text-amber-600" />
                 <div className="min-w-0 flex-1"><p className="text-sm font-medium">Inactive students</p><p className="text-xs text-muted-foreground">No recorded learning activity in 14 days</p></div>
                 <span className="font-semibold tabular-nums">{stats?.dropoutRiskCount ?? '—'}</span><ChevronRight className="h-4 w-4 shrink-0" />
@@ -90,7 +90,7 @@ export default function DashboardPage() {
             <h2 className="text-lg font-semibold">Exam performance</h2>
             <p className="mt-3 text-3xl font-semibold tabular-nums">{stats ? `${stats.passRate}%` : '—'}</p>
             <p className="text-sm text-muted-foreground">Overall pass rate</p>
-            <Link href="/admin/analytics" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand-700 dark:text-brand-400">View analytics <ChevronRight className="h-4 w-4" /></Link>
+            <Link href="/admin/academic-performance" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand-700 dark:text-brand-400">View academic performance <ChevronRight className="h-4 w-4" /></Link>
           </section>
         </div>
       </div>
