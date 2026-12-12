@@ -237,7 +237,7 @@ export default function StudentPaymentsPage() {
                 md:tracking-[0.3em]
               "
             >
-              Financial Ledger: Student Access
+              Your fees and payments
             </span>
           </div>
 
@@ -320,7 +320,7 @@ export default function StudentPaymentsPage() {
                 md:text-[10px]
               "
             >
-              Active Ledger
+              Outstanding fees
             </span>
 
             <span
@@ -355,14 +355,14 @@ export default function StudentPaymentsPage() {
               font-black
               uppercase
               tracking-[0.25em]
-              text-muted-foreground dark:text-muted-foreground/40
+              text-muted-foreground dark:text-muted-foreground
               sm:text-[9px]
               sm:tracking-[0.35em]
               md:text-[10px]
               md:tracking-[0.4em]
             "
           >
-            Tactical Transaction History
+            Payment history
           </h3>
 
           {payments.length > 0 && (
@@ -450,7 +450,7 @@ export default function StudentPaymentsPage() {
                   sm:rounded-2xl
                 "
               >
-                <CreditCard className="h-7 w-7 text-muted-foreground dark:text-muted-foreground/20 sm:h-8 sm:w-8" />
+                <CreditCard className="h-7 w-7 text-muted-foreground dark:text-muted-foreground sm:h-8 sm:w-8" />
               </div>
 
               <p
@@ -461,7 +461,7 @@ export default function StudentPaymentsPage() {
                   uppercase
                   leading-relaxed
                   tracking-[0.12em]
-                  text-muted-foreground dark:text-muted-foreground/40
+                  text-muted-foreground dark:text-muted-foreground
                   sm:text-[9px]
                   sm:tracking-widest
                 "
