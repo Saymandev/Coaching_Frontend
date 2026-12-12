@@ -93,7 +93,7 @@ export default function DoubtsPage() {
 
   const handleClose = () => {
     if (!selectedDoubt) return;
-    if (window.confirm('TERMINATE ACADEMIC STREAM? This action will finalize the resolution cycle.')) {
+    if (window.confirm('Mark this question as resolved?')) {
       updateStatus.mutate({ id: selectedDoubt._id, status: 'closed' }, {
         onSuccess: () => setSelectedDoubt(null)
       });
@@ -138,12 +138,12 @@ export default function DoubtsPage() {
             </div>
             <h1 className="text-2xl text-foreground text-2xl sm:text-3xl font-semibold tracking-tight">Student questions</h1>
           </div>
-          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60">Admin Oversight &amp; Resolution Hub</p>
+          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60">Review and reply to student questions.</p>
         </div>
         <div className="flex items-center gap-4 bg-muted/50 border border-border rounded-2xl px-4 sm:px-6 h-14 sm:h-16 shadow-2xl w-full sm:w-auto">
           <Zap className="h-5 w-5 sm:h-6 sm:w-6 text-brand-500" />
           <div className="flex flex-col">
-            <span className="text-[10px] sm:text-xs font-black italic text-brand-500">BOUNTY TOTAL</span>
+            <span className="text-[10px] sm:text-xs font-black italic text-brand-500">XP rewards</span>
             <span className="text-lg sm:text-xl font-black text-foreground/80">{(doubts || []).reduce((acc: number, d: any) => acc + (d.bountyXP || 0), 0)} XP</span>
           </div>
         </div>
@@ -178,7 +178,7 @@ export default function DoubtsPage() {
               </SelectTrigger>
               <SelectContent className="bg-background border-border">
                 <SelectItem value="newest" className="text-[9px] font-black uppercase">Newest</SelectItem>
-                <SelectItem value="upvotes" className="text-[9px] font-black uppercase">Most Upvoted</SelectItem>
+                <SelectItem value="upvotes" className="text-[9px] font-black uppercase">Most upvoted</SelectItem>
                 <SelectItem value="unanswered" className="text-[9px] font-black uppercase">Unanswered</SelectItem>
               </SelectContent>
             </Select>
@@ -287,7 +287,7 @@ export default function DoubtsPage() {
                 </div>
                 {showBountyInput && (
                   <div className="flex items-center gap-2 mt-2">
-                    <Input placeholder="XP Amount" type="number" value={bountyInput} onChange={(e) => setBountyInput(e.target.value)}
+                    <Input placeholder="XP amount" type="number" value={bountyInput} onChange={(e) => setBountyInput(e.target.value)}
                       className="h-8 w-24 bg-muted/50 border-amber-500/20 rounded-lg text-[10px] font-black text-foreground" />
                     <Button onClick={handleBounty} size="sm" className="h-8 bg-amber-500 hover:bg-amber-600 text-black text-sm font-medium rounded-lg px-4">
                       Deploy
@@ -341,14 +341,14 @@ export default function DoubtsPage() {
                           </div>
                         </div>
                         {reply.isSolution && (
-                          <Badge className="bg-brand-500 text-black text-sm font-medium border-none">Official Resolution</Badge>
+                          <Badge className="bg-brand-500 text-black text-sm font-medium border-none">Accepted answer</Badge>
                         )}
                         {currentDoubt?.status !== 'resolved' && !reply.isSolution && (
                           <Button 
                             onClick={() => resolveDoubt.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
                             size="sm" variant="outline" 
                             className="h-7 text-sm font-medium border-brand-500/30 text-brand-500 hover:bg-brand-500 hover:text-black"
-                          >Mark as Solution</Button>
+                          >Mark as answer</Button>
                         )}
                       </div>
                       <p className="text-[10px] font-medium text-muted-foreground leading-relaxed tracking-wide break-words">{reply.content}</p>
@@ -370,7 +370,7 @@ export default function DoubtsPage() {
                   {(!currentDoubt?.replies || currentDoubt.replies.length === 0) && (
                     <div className="py-12 text-center space-y-3 opacity-20">
                       <Target className="h-10 w-10 mx-auto" />
-                      <p className="text-[9px] font-black uppercase tracking-[0.2em]">Awaiting tactical reinforcement...</p>
+                      <p className="text-[9px] font-black uppercase tracking-[0.2em]">No replies yet.</p>
                     </div>
                   )}
                 </div>
@@ -412,8 +412,8 @@ export default function DoubtsPage() {
                   <ShieldCheck className="h-5 w-5 text-brand-500" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-500">Resolution Lockdown Active</span>
-                  <span className="text-[8px] font-bold text-muted-foreground/60 uppercase tracking-widest">Query resolved and archived.</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-500">Question resolved</span>
+                  <span className="text-[8px] font-bold text-muted-foreground/60 uppercase tracking-widest">This question has been marked as resolved.</span>
                 </div>
               </footer>
             )}
@@ -428,13 +428,13 @@ export default function DoubtsPage() {
             </div>
             <div className="space-y-2">
               <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">No questions found</h3>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest italic">No active query signals detected.</p>
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest italic">No questions match the current filters.</p>
             </div>
           </div>
         )}
       </div>
 
-      <MatrixPagination page={currentPage} totalPages={totalPages} total={total} onPageChange={setCurrentPage} label="Doubts" />
+      <MatrixPagination page={currentPage} totalPages={totalPages} total={total} onPageChange={setCurrentPage} label="questions" />
     </div>
   );
 }
