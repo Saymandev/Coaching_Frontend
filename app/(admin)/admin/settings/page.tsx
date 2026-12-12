@@ -51,7 +51,7 @@ function IdentityProfileTab() {
       await refreshUser();
       toast({ title: 'Profile Updated', description: 'Your identity metadata has been successfully recalibrated.' });
     } catch (err: any) {
-      toast({ title: 'Update Failed', description: err.response?.data?.message || 'Protocol interrupted.', variant: 'destructive' });
+      toast({ title: 'Update Failed', description: err.response?.data?.message || 'Please try again.', variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -62,7 +62,7 @@ function IdentityProfileTab() {
       <div className="flex items-center justify-between">
         <div className="space-y-1">
            <h2 className="text-2xl font-black uppercase tracking-widest flex items-center gap-3">
-             <User className="h-6 w-6 text-brand-500" /> Identity Profile
+             <User className="h-6 w-6 text-brand-500" /> My profile
            </h2>
            <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold ml-9">Manage your personal credentials</p>
         </div>
@@ -75,7 +75,7 @@ function IdentityProfileTab() {
         <CardContent className="p-8 space-y-6">
            <div className="flex gap-8 items-start">
               <div className="shrink-0 space-y-2">
-                 <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Profile Avatar</Label>
+                 <Label className="text-sm font-medium text-muted-foreground">Profile Avatar</Label>
                  <ImageUpload
                     value={formData.avatarUrl}
                     onChange={(url) => setFormData({...formData, avatarUrl: url})}
@@ -85,15 +85,15 @@ function IdentityProfileTab() {
               <div className="space-y-6 flex-1">
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
+                       <Label className="text-sm font-medium text-muted-foreground">Full Name</Label>
                        <Input value={formData.fullName} onChange={e => setFormData({...formData, fullName: e.target.value})} className="bg-muted/50 border-border/50" />
                     </div>
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Phone Number</Label>
+                       <Label className="text-sm font-medium text-muted-foreground">Phone Number</Label>
                        <Input value={formData.phoneNumber} onChange={e => setFormData({...formData, phoneNumber: e.target.value})} className="bg-muted/50 border-border/50" />
                     </div>
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Email (Immutable)</Label>
+                       <Label className="text-sm font-medium text-muted-foreground">Email (Immutable)</Label>
                        <Input value={user?.email || ''} readOnly disabled className="bg-muted/50 border-border/50 opacity-50" />
                     </div>
                  </div>
@@ -128,7 +128,7 @@ function SecurityHubTab() {
       setFormData({ oldPass: '', newPass: '', confirmPass: '' });
       toast({ title: 'Security Updated', description: 'Your access protocol has been successfully re-encrypted.' });
     } catch (err: any) {
-      toast({ title: 'Breach Detected', description: err.response?.data?.message || 'Protocol interrupted.', variant: 'destructive' });
+      toast({ title: 'Update failed', description: err.response?.data?.message || 'Please try again.', variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -153,7 +153,7 @@ function SecurityHubTab() {
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="text-lg font-black uppercase tracking-widest">Maintenance Mode</CardTitle>
-                  <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Global Institutional Lockdown</CardDescription>
+                  <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground">Temporarily restrict access for maintenance</CardDescription>
                 </div>
                 <button 
                   onClick={handleMaintenanceToggle}
@@ -177,21 +177,21 @@ function SecurityHubTab() {
           {/* Cipher Update */}
           <Card className="rounded-[2rem] border-border/50 bg-card">
             <CardHeader className="p-8 pb-4">
-              <CardTitle className="text-lg font-black uppercase tracking-widest">Credential Encryption</CardTitle>
-              <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Update your access cipher</CardDescription>
+              <CardTitle className="text-lg font-black uppercase tracking-widest">Change password</CardTitle>
+              <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground">Update your password</CardDescription>
             </CardHeader>
             <CardContent className="p-8 pt-0 space-y-6">
               <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Current Cipher</Label>
+                    <Label className="text-sm font-medium text-muted-foreground">Current Cipher</Label>
                     <Input type="password" value={formData.oldPass} onChange={e => setFormData({...formData, oldPass: e.target.value})} className="bg-muted/50 border-border/50" placeholder="••••••••" />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">New Cipher</Label>
+                    <Label className="text-sm font-medium text-muted-foreground">New Cipher</Label>
                     <Input type="password" value={formData.newPass} onChange={e => setFormData({...formData, newPass: e.target.value})} className="bg-muted/50 border-border/50" placeholder="••••••••" />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Verify Cipher</Label>
+                    <Label className="text-sm font-medium text-muted-foreground">Verify Cipher</Label>
                     <Input type="password" value={formData.confirmPass} onChange={e => setFormData({...formData, confirmPass: e.target.value})} className="bg-muted/50 border-border/50" placeholder="••••••••" />
                   </div>
               </div>
@@ -208,11 +208,11 @@ function SecurityHubTab() {
           <Card className="rounded-[2rem] border-border/50 bg-card flex-1">
              <CardHeader className="p-8 pb-4 flex flex-row items-center justify-between">
                <div>
-                 <CardTitle className="text-lg font-black uppercase tracking-widest">Live Surveillance</CardTitle>
-                 <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Active Institutional Connections</CardDescription>
+                 <CardTitle className="text-lg font-black uppercase tracking-widest">Active sessions</CardTitle>
+                 <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground">Manage signed-in devices</CardDescription>
                </div>
                <Link href="/admin/sessions">
-                 <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-brand-500/20 text-brand-500 hover:bg-brand-500/10 h-8 gap-2">
+                 <Button variant="outline" className="text-sm font-medium border-brand-500/20 text-brand-500 hover:bg-brand-500/10 h-8 gap-2">
                    <Activity className="h-3 w-3 animate-pulse" /> Live Feed
                  </Button>
                </Link>
@@ -221,8 +221,8 @@ function SecurityHubTab() {
                 <div className="flex flex-col items-center justify-center py-10 border-2 border-dashed border-border/50 rounded-[2rem] gap-4">
                    <Users className="h-10 w-10 text-muted-foreground/10" />
                    <div className="text-center">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Secure Session Monitoring</p>
-                      <p className="text-[9px] font-bold uppercase text-muted-foreground/20">Track active STUDENT and terminate suspicious links</p>
+                      <p className="text-sm font-medium text-muted-foreground">Secure Session Monitoring</p>
+                      <p className="text-[9px] font-bold uppercase text-muted-foreground">Track active STUDENT and terminate suspicious links</p>
                    </div>
                 </div>
              </CardContent>
@@ -233,10 +233,10 @@ function SecurityHubTab() {
              <CardHeader className="p-8 pb-4 flex flex-row items-center justify-between">
                <div>
                  <CardTitle className="text-lg font-black uppercase tracking-widest">Audits</CardTitle>
-                 <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground/50">Real-time activity surveillance</CardDescription>
+                 <CardDescription className="text-[10px] font-bold uppercase text-muted-foreground">Review activity logs</CardDescription>
                </div>
                <Link href="/admin/audit-logs">
-                 <Button variant="outline" className="text-[9px] font-black uppercase tracking-widest border-brand-500/20 text-brand-500 hover:bg-brand-500/10 h-8">Full Logs</Button>
+                 <Button variant="outline" className="text-sm font-medium border-brand-500/20 text-brand-500 hover:bg-brand-500/10 h-8">Full Logs</Button>
                </Link>
              </CardHeader>
              <CardContent className="p-8 pt-0">
@@ -251,16 +251,16 @@ function SecurityHubTab() {
                        <div className={`w-2 h-2 rounded-full ${log.status === 'SUCCESS' ? 'bg-brand-500' : 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]'}`} />
                        <div className="flex-1 min-w-0">
                          <div className="flex items-center justify-between gap-2">
-                           <p className="text-[11px] font-black uppercase truncate tracking-wider">{log.action} <span className="text-muted-foreground/40 px-1">on</span> {log.resource}</p>
-                           <span className="text-[8px] font-bold text-muted-foreground/30 uppercase">{format(new Date(log.createdAt), 'HH:mm:ss')}</span>
+                           <p className="text-[11px] font-black uppercase truncate tracking-wider">{log.action} <span className="text-muted-foreground px-1">on</span> {log.resource}</p>
+                           <span className="text-[8px] font-bold text-muted-foreground uppercase">{format(new Date(log.createdAt), 'HH:mm:ss')}</span>
                          </div>
-                         <p className="text-[9px] font-bold text-muted-foreground/40 uppercase truncate tracking-tighter">BY {log.userId?.fullName || 'SYSTEM'}</p>
+                         <p className="text-[9px] font-bold text-muted-foreground uppercase truncate tracking-tighter">BY {log.userId?.fullName || 'SYSTEM'}</p>
                        </div>
                      </div>
                    ))}
                    {recentLogs.length === 0 && (
                      <div className="h-40 flex items-center justify-center border-2 border-dashed border-border/50 rounded-2xl">
-                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/20">No activity detected</p>
+                       <p className="text-sm font-medium text-muted-foreground">No activity detected</p>
                      </div>
                    )}
                  </div>
@@ -294,7 +294,7 @@ function SystemParamsTab() {
     return (
       <div className="h-64 w-full flex flex-col items-center justify-center bg-background gap-4 rounded-[2rem] border border-border/50">
         <Loader2 className="h-10 w-10 text-brand-500 animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Accessing Institutional Registry...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Loading settings...</p>
       </div>
     );
   }
@@ -313,11 +313,11 @@ function SystemParamsTab() {
               <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
                  <SettingsIcon className="h-5 w-5 text-brand-400" />
               </div>
-              <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
+              <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
                 System <span className="text-brand-500">Update</span>
               </h1>
            </div>
-           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Dynamic Institutional Logic Engine</p>
+           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground ml-12">Manage institution settings</p>
         </div>
 
         <Button onClick={handleSave} disabled={updateBulkSettings.isPending} className="h-12 px-8 rounded-xl bg-brand-500 hover:bg-brand-600 text-black font-black uppercase tracking-widest gap-3 shadow-xl shadow-brand-500/20">
@@ -359,13 +359,13 @@ function SystemParamsTab() {
                     <div className="p-2.5 rounded-2xl bg-muted/50 text-brand-500"><section.icon className="h-5 w-5" /></div>
                     <CardTitle className="text-lg font-black uppercase italic tracking-tighter">{section.title}</CardTitle>
                  </div>
-                 <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">{section.description}</CardDescription>
+                 <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{section.description}</CardDescription>
                </CardHeader>
                <CardContent className="p-8 space-y-8">
                   {section.keys.map(key => (
                     <div key={key} className="space-y-3">
                        <div className="flex items-center justify-between">
-                          <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{section.labels[key as keyof typeof section.labels] || key}</Label>
+                          <Label className="text-sm font-medium text-muted-foreground">{section.labels[key as keyof typeof section.labels] || key}</Label>
                           <Badge variant="outline" className="text-[8px] font-bold text-brand-500/40 border-brand-500/10 uppercase tracking-tighter">System Logic: {key}</Badge>
                        </div>
                        <Input value={formData[key] || ''} onChange={(e) => handleChange(key, e.target.value)} className="h-14 bg-muted/50 border-border/50 rounded-2xl px-6 text-xs font-bold tracking-wider" />
@@ -384,7 +384,7 @@ function SystemParamsTab() {
                <ShieldCheck className="h-10 w-10 text-black" />
             </div>
             <div className="space-y-2 text-center md:text-left flex-1">
-               <h3 className="text-xl font-black uppercase italic tracking-tighter">Registry Integrity Protocols</h3>
+               <h3 className="text-xl font-black uppercase italic tracking-tighter">Settings information</h3>
                <p className="text-[11px] font-bold text-brand-500/60 uppercase tracking-[0.2em] leading-relaxed max-w-2xl">
                  All changes committed to the institutional matrix will PROFESSIONALLY RECALIBRATE student-facing terminals in real-time. Use caution when modifying situational **Support Links** to ensure navigational stability.
                </p>
