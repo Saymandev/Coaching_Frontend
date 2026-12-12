@@ -45,3 +45,35 @@ test('outstanding fees distinguishes overdue from all unpaid records', () => {
   assert.ok(fees.includes('useDefaulters()'));
   assert.ok(fees.includes("filter==='all'||row.status==='OVERDUE'"));
 });
+
+test('mobile student navigation highlights practice exams and academic rank in the correct section', () => {
+  const source = read('modules/student/components/student-bottom-nav.tsx');
+  const body = source.split('const getIsActive = (href: string) => {')[1].split('\n  };')[0];
+  const vm = require('node:vm');
+  const active = (pathname, href) => vm.runInNewContext('(href => {' + body + '})(href)', { pathname, href });
+  const tabs = ['/dashboard','/courses','/courses/exams','/courses/reports','/profile'];
+  for (const [path, expected] of [
+    ['/dashboard','/dashboard'],
+    ['/courses','/courses'],
+    ['/courses/live','/courses'],
+    ['/courses/practice','/courses/exams'],
+    ['/courses/practice/123','/courses/exams'],
+    ['/courses/exams/routine','/courses/exams'],
+    ['/courses/academic-leaderboard','/courses/reports'],
+    ['/courses/reports','/courses/reports'],
+    ['/profile','/profile'],
+  ]) assert.deepEqual(tabs.filter(href => active(path,href)), [expected], path);
+});
+test('shared controls retain accessible labels and keyboard focus', () => {
+  const filter = read('components/shared/matrix-filter.tsx');
+  assert.ok(filter.includes('aria-label={placeholder}'));
+  assert.ok(filter.includes('Remove ${field.label} filter'));
+  assert.ok(filter.includes('htmlFor={'));
+  const pagination = read('components/shared/matrix-pagination.tsx');
+  assert.ok(pagination.includes('aria-label="Pagination"'));
+  assert.ok(pagination.includes('aria-current={page === p'));
+  assert.ok(!pagination.includes('Array(totalPages)'));
+  for (const path of ['components/ui/input.tsx','components/ui/select.tsx']) {
+    assert.ok(read(path).includes('focus-visible:ring-2'), path);
+  }
+});
