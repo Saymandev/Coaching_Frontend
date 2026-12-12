@@ -36,14 +36,14 @@ export const useResults = (params?: {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['results'] });
       toast({
-        title: "Grading Synchronized",
-        description: "Student performance metrics have been successfully recalibrated.",
+        title: "Grades saved",
+        description: "The student's grades have been updated.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Grading Failed",
-        description: error.response?.data?.message || "Failed to update performance data.",
+        title: "Could not save grades",
+        description: error.response?.data?.message || "Please try again.",
         variant: "destructive",
       });
     },
@@ -59,7 +59,7 @@ export const useResults = (params?: {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['results'] });
       toast({
-        title: "Record Deleted",
+        title: "Result deleted",
         description: "Student result has been permanently removed.",
       });
     },
@@ -94,13 +94,13 @@ export const useResults = (params?: {
     mutationFn: ResultService.sendIndividualSms,
     onSuccess: () => {
       toast({
-        title: "SMS Dispatched",
+        title: "SMS queued",
         description: "The result SMS has been queued for delivery.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Dispatch Failed",
+        title: "Could not send SMS",
         description: error.response?.data?.message || "Failed to send SMS.",
         variant: "destructive",
       });
