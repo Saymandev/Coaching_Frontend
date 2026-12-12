@@ -201,7 +201,7 @@ export default function StudentProfilePage() {
       await api.patch('/user/password', passwordData);
 
       toast({
-        title: 'Security Protocol Updated',
+        title: 'Password updated',
         description:
           'Your password has been successfully changed.',
       });
@@ -215,7 +215,7 @@ export default function StudentProfilePage() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Protocol Error',
+        title: 'Could not update password',
         description:
           error.response?.data?.message ||
           'Failed to change password.',
@@ -290,7 +290,7 @@ export default function StudentProfilePage() {
           </div>
 
           <p className="text-[9px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500/40 sm:text-[10px] sm:tracking-[0.4em]">
-            Synchronizing Matrix...
+            Loading profile...
           </p>
         </div>
       </div>
@@ -423,7 +423,7 @@ export default function StudentProfilePage() {
                 </div>
 
                 <div className="absolute -bottom-2 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand-500 px-3 py-1 text-[7px] font-black uppercase tracking-widest text-black shadow-[0_5px_15px_rgba(16,185,129,0.4)] sm:-bottom-3 sm:px-4 sm:py-1.5 sm:text-[9px]">
-                  Verified Learner
+                  Verified student
                 </div>
               </div>
 
@@ -435,7 +435,7 @@ export default function StudentProfilePage() {
                     <Fingerprint size={13} />
 
                     <span className="text-[8px] font-black uppercase tracking-[0.2em] sm:text-[10px] sm:tracking-[0.3em]">
-                      Institutional Node Detected
+                      Student account
                     </span>
                   </div>
 
@@ -483,7 +483,7 @@ export default function StudentProfilePage() {
                 >
                   <div className="min-w-0">
                     <span className="mb-1 block text-[8px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">
-                      Nexus ID
+                      Student ID
                     </span>
 
                     <span className="block break-all font-mono text-xs font-black tracking-tight text-foreground sm:text-sm">
@@ -493,7 +493,7 @@ export default function StudentProfilePage() {
 
                   <div className="min-w-0">
                     <span className="mb-1 block text-[8px] font-bold uppercase tracking-widest text-brand-700 dark:text-brand-500/40">
-                      OMR Recognition Roll
+                      OMR roll
                     </span>
 
                     <span className="block break-all font-mono text-xs font-black tracking-tight text-brand-700 dark:text-brand-400 sm:text-sm">
@@ -503,7 +503,7 @@ export default function StudentProfilePage() {
 
                   <div className="min-w-0 sm:col-span-2 lg:col-span-1">
                     <span className="mb-1 block text-[8px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">
-                      Communications
+                      Contact details
                     </span>
 
                     <span className="block break-all font-mono text-xs font-black tracking-tight text-foreground sm:text-sm">
@@ -516,7 +516,7 @@ export default function StudentProfilePage() {
               <div className="grid w-full grid-cols-2 gap-3 sm:max-w-sm lg:w-auto lg:shrink-0 lg:max-w-none lg:grid-cols-2">
                 <div className="rounded-2xl border border-border dark:border-border/50 bg-muted/50 p-4 text-center transition-all hover:bg-white/[0.04] sm:rounded-[1.75rem] sm:p-5 lg:min-w-[130px] lg:p-6">
                   <p className="mb-1 text-[8px] font-black uppercase tracking-[0.15em] text-muted-foreground dark:text-muted-foreground/30 sm:text-[10px] sm:tracking-[0.2em]">
-                    Cognitive LV
+                    XP level
                   </p>
 
                   <p className="text-2xl font-black italic tracking-tighter text-foreground sm:text-3xl lg:text-4xl">
@@ -568,7 +568,7 @@ export default function StudentProfilePage() {
                     },
                     {
                       icon: <MapPin size={14} />,
-                      label: 'Geographic Node',
+                      label: 'Address',
                       value: profile?.address || 'N/A',
                     },
                     {
@@ -624,7 +624,7 @@ export default function StudentProfilePage() {
                       </span>
 
                       <span className="block text-[9px] font-bold text-muted-foreground dark:text-muted-foreground/60 sm:text-xs">
-                        Operational Protocol OK
+                        Account active
                       </span>
                     </div>
                   </div>
@@ -699,7 +699,7 @@ export default function StudentProfilePage() {
                         sm:tracking-[0.2em]
                       "
                     >
-                      Clearance Info
+                      Account details
                     </TabsTrigger>
 
                     <TabsTrigger
@@ -726,7 +726,7 @@ export default function StudentProfilePage() {
                         sm:tracking-[0.2em]
                       "
                     >
-                      Neural Archive
+                      Activity history
                     </TabsTrigger>
                   </TabsList>
                 </div>
@@ -786,7 +786,7 @@ export default function StudentProfilePage() {
                       <div className="flex items-end justify-between gap-4 pt-7">
                         <div className="min-w-0">
                           <span className="mb-1 block text-[7px] font-bold uppercase text-muted-foreground dark:text-muted-foreground/20 sm:text-[8px]">
-                            Roll Signature
+                            Roll number
                           </span>
 
                           <span className="block break-all text-2xl font-black italic tracking-tighter text-foreground sm:text-3xl md:text-4xl">
@@ -819,7 +819,7 @@ export default function StudentProfilePage() {
                       <div className="flex items-end justify-between gap-4 pt-7">
                         <div className="min-w-0">
                           <span className="mb-1 block text-[7px] font-bold uppercase text-muted-foreground dark:text-muted-foreground/20 sm:text-[8px]">
-                            Roll Signature
+                            Roll number
                           </span>
 
                           <span className="block break-all text-2xl font-black italic tracking-tighter text-foreground sm:text-3xl md:text-4xl">
@@ -841,7 +841,7 @@ export default function StudentProfilePage() {
                   <Card className="overflow-hidden rounded-[1.5rem] border-border dark:border-border/50 bg-card shadow-xl sm:rounded-[2.5rem]">
                     <CardHeader className="px-5 pb-0 pt-5 sm:px-7 sm:pt-7 md:px-8">
                       <CardTitle className="text-[9px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500/60 sm:text-xs sm:tracking-[0.4em]">
-                        Institutional Mapping
+                        Education details
                       </CardTitle>
                     </CardHeader>
 
@@ -860,13 +860,13 @@ export default function StudentProfilePage() {
                     >
                       {[
                         {
-                          label: 'Registration Index',
+                          label: 'Registration number',
                           value:
                             profile?.sscRegistration ||
                             'N/A',
                         },
                         {
-                          label: 'Subject Cluster',
+                          label: 'Subject group',
                           value: profile?.class
                             ? `${profile.class} Phase`
                             : 'Science / Advance',
@@ -912,7 +912,7 @@ export default function StudentProfilePage() {
                         />
 
                         <span className="truncate text-[8px] font-black uppercase tracking-[0.25em] text-foreground sm:text-[10px] sm:tracking-[0.4em]">
-                          Neural Archive Stream
+                          Activity history Stream
                         </span>
                       </div>
 
@@ -951,7 +951,7 @@ export default function StudentProfilePage() {
                                 </div>
 
                                 <p className="break-words text-[8px] uppercase text-muted-foreground dark:text-muted-foreground/40 sm:text-[9px]">
-                                  Node: {log.resource} •{' '}
+                                  Resource: {log.resource} •{' '}
                                   {format(
                                     new Date(log.createdAt),
                                     'PPpp',
@@ -969,7 +969,7 @@ export default function StudentProfilePage() {
                           />
 
                           <p className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/20 sm:text-[10px] sm:tracking-[0.4em]">
-                            No historical data in neural grid.
+                            No activity recorded yet.
                           </p>
                         </div>
                       )}
@@ -1077,7 +1077,7 @@ export default function StudentProfilePage() {
                 {isChangingPassword ? (
                   <Loader2 className="h-5 w-5 animate-spin" />
                 ) : (
-                  'Update Protocol'
+                  'Update password'
                 )}
               </Button>
             </form>
