@@ -45,8 +45,8 @@ function ReviewPanel({ exam }: { exam: ReviewExam }) {
   return <section className="min-w-0 space-y-5">
     <header><h2 className="break-words text-xl font-semibold">{exam.title}</h2><p className="text-sm text-muted-foreground">Review your saved answers using the current published answer key.</p></header>
     <div className="grid grid-cols-2 gap-3">
-      <button className={button + (source === 'mistakes' ? ' border-brand-500 bg-brand-500/10' : '')} aria-pressed={source === 'mistakes'} disabled={creating} onClick={() => { setData(null); setSource('mistakes'); setPage(1); }} >Incorrect {data ? '(' + data.mistakes + ')' : ''}</button>
-      <button className={button + (source === 'skipped' ? ' border-brand-500 bg-brand-500/10' : '')} aria-pressed={source === 'skipped'} disabled={creating} onClick={() => { setData(null); setSource('skipped'); setPage(1); }}>Skipped {data ? '(' + data.skipped + ')' : ''}</button>
+      <button className={button + (source === 'mistakes' ? ' border-brand-500 bg-brand-500/10' : '')} aria-pressed={source === 'mistakes'} disabled={creating} onClick={() => { if (source !== 'mistakes' || page !== 1) { setData(null); setSource('mistakes'); setPage(1); } }} >Incorrect {data ? '(' + data.mistakes + ')' : ''}</button>
+      <button className={button + (source === 'skipped' ? ' border-brand-500 bg-brand-500/10' : '')} aria-pressed={source === 'skipped'} disabled={creating} onClick={() => { if (source !== 'skipped' || page !== 1) { setData(null); setSource('skipped'); setPage(1); } }}>Skipped {data ? '(' + data.skipped + ')' : ''}</button>
     </div>
     <section className="space-y-3 rounded-xl border border-border bg-card p-4">
       <h3 className="flex items-center gap-2 font-semibold"><Target size={18}/> Personal practice</h3>
