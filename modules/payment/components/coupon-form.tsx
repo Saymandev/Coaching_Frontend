@@ -89,10 +89,10 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
         <DialogHeader className="p-10 pb-4">
           <div className="flex items-center gap-3 mb-2 text-brand-500">
              <Zap className="h-5 w-5 fill-brand-500" />
-             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Promotional Protocol Initializer</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Coupon details</span>
           </div>
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
-            Initialize <span className="text-brand-500">Campaign</span>
+            Create coupon
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-2">
             Define institutional discount markers with optional course or student-level specificity.
@@ -317,7 +317,7 @@ export function CouponForm({ open, onOpenChange, onSubmit, isLoading }: CouponFo
                   disabled={isLoading}
                   className="h-14 px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.4em] transition-all shadow-2xl shadow-brand-500/20"
                 >
-                  {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Synchronize Campaign'}
+                  {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Save coupon'}
                 </Button>
               </div>
             </form>
