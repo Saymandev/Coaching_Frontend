@@ -77,7 +77,7 @@ export default function RoutinePage() {
                </div>
                <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Exam <span className="text-blue-700 dark:text-blue-500 text-3xl sm:text-4xl">Routine</span></h1>
             </div>
-            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60 italic">Hybrid Assessments & Admit Card Protocol</p>
+            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60 italic">View exam dates and download admit cards.</p>
          </div>
 
          <div className="p-3 sm:p-4 rounded-2xl bg-muted/50 border border-border dark:border-border/50 flex items-center gap-3 sm:gap-4">
@@ -85,7 +85,7 @@ export default function RoutinePage() {
                <AlertCircle className="h-4 w-4 text-brand-700 dark:text-brand-500" />
             </div>
             <p className="text-[10px] font-bold text-muted-foreground dark:text-muted-foreground/60 uppercase tracking-widest max-w-[200px]">
-              Admit cards are only available for upcoming assessments you haven't yet attended.
+              Admit cards are available for upcoming exams you have not taken.
             </p>
          </div>
       </header>
@@ -95,7 +95,7 @@ export default function RoutinePage() {
             <div className="p-12 text-center rounded-[2.5rem] bg-muted/50 border border-border dark:border-border/50">
                 <Target className="h-12 w-12 text-muted-foreground dark:text-muted-foreground/30 mx-auto mb-4" />
                 <h3 className="text-lg font-black uppercase text-muted-foreground">No Upcoming Exams</h3>
-                <p className="text-xs font-bold text-muted-foreground dark:text-muted-foreground/50 tracking-widest mt-2 uppercase">Your routine is clear. Stand by for new directives.</p>
+                <p className="text-xs font-bold text-muted-foreground dark:text-muted-foreground/50 tracking-widest mt-2 uppercase">New exams will appear here when scheduled.</p>
             </div>
          ) : (
             <div className="bg-muted/50 border border-border dark:border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl">
@@ -104,8 +104,8 @@ export default function RoutinePage() {
                 <thead className="bg-muted/50 uppercase text-[10px] tracking-widest font-black text-muted-foreground">
                   <tr>
                     <th className="px-8 py-5">Date & Time</th>
-                    <th className="px-8 py-5">Assessment Specification</th>
-                    <th className="px-8 py-5 hidden md:table-cell">Modality</th>
+                    <th className="px-8 py-5">Exam details</th>
+                    <th className="px-8 py-5 hidden md:table-cell">Exam type</th>
                     <th className="px-8 py-5 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -170,7 +170,7 @@ export default function RoutinePage() {
       <div className="p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] border border-border dark:border-border/50 bg-gradient-to-br from-blue-500/5 to-transparent flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
          <div className="space-y-1">
             <h4 className="text-sm font-black uppercase tracking-widest text-foreground">Need Technical Support?</h4>
-            <p className="text-xs text-muted-foreground">If you cannot find your exam or have issues with the admit card, contact the administration portal.</p>
+            <p className="text-xs text-muted-foreground">If you cannot find your exam or have issues with the admit card, contact the office.</p>
          </div>
          <Button variant="link" className="text-blue-700 dark:text-blue-500 font-black uppercase tracking-widest text-[10px]">Open Support Ticket</Button>
       </div>
