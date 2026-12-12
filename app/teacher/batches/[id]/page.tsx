@@ -26,24 +26,24 @@ export default function BatchControlCenter() {
 
   const commandNodes = [
     { 
-      label: 'STUDENT Matrix', 
-      desc: 'Monitor learner population and activity', 
+      label: 'Students', 
+      desc: 'View student lists and activity', 
       icon: Users, 
       href: `/teacher/batches/${id}/students`,
       color: 'text-brand-500',
       bg: 'bg-brand-500/10'
     },
     { 
-      label: 'Exam Synthesis', 
-      desc: 'Create and evaluation institutional exams', 
+      label: 'Exams', 
+      desc: 'Create and manage exams', 
       icon: GraduationCap, 
       href: `/teacher/batches/${id}/exams`,
       color: 'text-blue-500',
       bg: 'bg-blue-500/10'
     },
     { 
-      label: 'Assignment Matrix', 
-      desc: 'Track and mark scholarly task protocols', 
+      label: 'Assignments', 
+      desc: 'Review and grade assignments', 
       icon: ClipboardList, 
       href: `/teacher/batches/${id}/assignments`,
       color: 'text-purple-500',
@@ -84,7 +84,7 @@ export default function BatchControlCenter() {
       <div className="space-y-4">
         <div className="flex items-center gap-2 text-brand-500">
            <Zap className="h-4 w-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Command Room: BATCH Oversight</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Batch management</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
           Batch  <span className="text-brand-500 not-italic">{batch?.name || 'Module'}</span>
@@ -133,7 +133,7 @@ export default function BatchControlCenter() {
                   </div>
                </div>
                <div className="relative z-10 pt-8 flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-brand-500 opacity-0 group-hover:opacity-100 transition-all">
-                  Initialize Protocol <ArrowUpRight className="h-3 w-3" />
+                  Open <ArrowUpRight className="h-3 w-3" />
                </div>
             </Card>
           </Link>
