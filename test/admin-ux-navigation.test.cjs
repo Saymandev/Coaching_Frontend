@@ -131,3 +131,25 @@ test('result filters preserve exam scope on search and reset course when cleared
   assert.deepEqual(reset.find(([name])=>name==='setSelectedCourseId'),['setSelectedCourseId',null]);
   assert.deepEqual(reset.find(([name])=>name==='setSelectedExamIds'),['setSelectedExamIds',[]]);
 });
+
+test('student and admin screens use plain English for common actions', () => {
+  for (const [path, oldText, newText] of [
+    ['app/(student)/courses/exams/page.tsx','INITIALIZE EVALUATION','Start exam'],
+    ['app/(student)/courses/page.tsx','Active Tactical Units','Enrolled courses'],
+    ['app/(student)/courses/assignments/page.tsx','Initialize Submission','Submit assignment'],
+    ['app/(student)/courses/achievements/page.tsx','Prestige <span','Achievements'],
+    ['app/(student)/courses/live/page.tsx','Ongoing Transmissions','Live now'],
+    ['app/(student)/courses/doubts/page.tsx','Query Signal','Ask a question'],
+    ['app/(student)/profile/page.tsx','Update Protocol','Update password'],
+    ['app/(student)/chat/page.tsx','Quantum Signal','Select a conversation'],
+    ['app/(student)/dashboard/payments/page.tsx','Tactical Transaction History','Payment history'],
+    ['app/(admin)/admin/branding/page.tsx','Sync Matrix','Save changes'],
+    ['app/(admin)/admin/audit-logs/page.tsx','Temporal Start','From date'],
+    ['app/(admin)/admin/settings/page.tsx','Current Cipher','Current password'],
+    ['app/(admin)/admin/chat/page.tsx','Initialize a communication link','Select a conversation'],
+  ]) {
+    const source = read(path);
+    assert.ok(!source.includes(oldText), path + ': old wording remains');
+    assert.ok(source.includes(newText), path + ': missing clear wording');
+  }
+});
