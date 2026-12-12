@@ -153,3 +153,28 @@ test('student and admin screens use plain English for common actions', () => {
     assert.ok(source.includes(newText), path + ': missing clear wording');
   }
 });
+
+test('nested academic screens and shared components retain clear English', () => {
+  for (const [path, oldText, newText] of [
+    ['modules/course/components/course-player.tsx','Reset Matrix Connection','Refresh player'],
+    ['modules/course/components/course-player.tsx','Awaiting Multimedia Uplink','No video available yet'],
+    ['app/(student)/courses/watch/[id]/page.tsx','Decrypting Nexus Course Data','Loading course'],
+    ['app/(student)/courses/exams/routine/page.tsx','Admit Card Protocol','download admit cards'],
+    ['modules/assignment/components/assignment-submission-modal.tsx','Artifact Uplink URL','Submission link'],
+    ['modules/assignment/components/assignment-form.tsx','Deploy Protocol','Create assignment'],
+    ['modules/assignment/components/submissions-manager.tsx','Synchronize Grade','Save grade'],
+    ['modules/course/components/curriculum-builder.tsx','Execute Matrix Sync','Save curriculum'],
+    ['modules/result/components/offline-entry-modal.tsx','Commit Marks','Save marks'],
+    ['modules/chat/components/chat-window.tsx','Recording Voice Protocol','Recording voice message'],
+    ['modules/admin/components/user-form.tsx','Security Matrix Password','Password'],
+    ['modules/enrollment/components/enrollment-table.tsx','Liquidity Matrix','Payment summary'],
+    ['app/(admin)/admin/payments/coupons/page.tsx','Initialize Campaign','Create coupon'],
+    ['app/teacher/batches/[id]/attendance/page.tsx','Synchronize Attendance','Save attendance'],
+    ['app/accountant/dashboard/page.tsx','Liquidity Matrix','Payment summary'],
+    ['modules/guardian/components/guardian-sidebar.tsx','ward nodes','student'],
+  ]) {
+    const source = read(path);
+    assert.ok(!source.includes(oldText), path + ': old wording remains');
+    assert.ok(source.includes(newText), path + ': missing clear wording');
+  }
+});
