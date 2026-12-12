@@ -86,10 +86,10 @@ export default function ReportsPage() {
                <div className="h-12 w-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
                   <Activity className="h-6 w-6 text-brand-700 dark:text-brand-500" />
                </div>
-               <Badge className="bg-brand-500/10 text-brand-700 dark:text-brand-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">VITAL</Badge>
+               <Badge className="bg-brand-500/10 text-brand-700 dark:text-brand-500 border-none text-sm font-medium leading-none">Attendance</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:opacity-20">Attendance Status</span>
+               <span className="text-sm font-medium text-muted-foreground dark:opacity-100">Attendance Status</span>
                <p className="text-3xl font-black italic text-foreground flex items-baseline gap-2">
                   {summary?.percentage || 0}<span className="text-xs font-bold text-brand-700 dark:text-brand-500">%</span>
                </p>
@@ -102,12 +102,12 @@ export default function ReportsPage() {
                <div className="h-12 w-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                   <Target className="h-6 w-6 text-blue-700 dark:text-blue-500" />
                </div>
-               <Badge className="bg-blue-500/10 text-blue-700 dark:text-blue-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">STABLE</Badge>
+               <Badge className="bg-blue-500/10 text-blue-700 dark:text-blue-500 border-none text-sm font-medium leading-none">Assessments</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:opacity-20">Missions Completed</span>
+               <span className="text-sm font-medium text-muted-foreground dark:opacity-100">Assessments completed</span>
                <p className="text-3xl font-black italic text-foreground">
-                  {pulse?.totalAssessments || 0}<span className="text-xs font-bold text-blue-700 dark:text-blue-400"> Cycles</span>
+                  {pulse?.totalAssessments || 0}<span className="text-xs font-bold text-blue-700 dark:text-blue-400"> exams</span>
                </p>
             </div>
          </div>
@@ -118,10 +118,10 @@ export default function ReportsPage() {
                <div className="h-12 w-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
                   <Award className="h-6 w-6 text-purple-700 dark:text-purple-400" />
                </div>
-               <Badge className="bg-purple-500/10 text-purple-700 dark:text-purple-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">ELITE</Badge>
+               <Badge className="bg-purple-500/10 text-purple-700 dark:text-purple-500 border-none text-sm font-medium leading-none">Results</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Official exam results</span>
+               <span className="text-sm font-medium text-muted-foreground">Official exam results</span>
                <p className="text-3xl font-black italic text-foreground">{officialCount}</p>
             </div>
          </div>
@@ -132,10 +132,10 @@ export default function ReportsPage() {
                <div className="h-12 w-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
                   <TrendingUp className="h-6 w-6 text-orange-700 dark:text-orange-500" />
                </div>
-               <Badge className="bg-orange-500/10 text-orange-700 dark:text-orange-500 border-none text-[8px] font-black uppercase tracking-widest leading-none">POSITIVE</Badge>
+               <Badge className="bg-orange-500/10 text-orange-700 dark:text-orange-500 border-none text-sm font-medium leading-none">Performance</Badge>
             </div>
             <div className="space-y-1 relative z-10">
-               <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:opacity-20">Mastery Index</span>
+               <span className="text-sm font-medium text-muted-foreground dark:opacity-100">Average score</span>
                <p className="text-3xl font-black italic text-foreground">{pulse?.mastery || '0.0'}<span className="text-xs font-bold text-orange-700 dark:text-orange-400">%</span></p>
             </div>
          </div>
@@ -162,10 +162,10 @@ export default function ReportsPage() {
             <table className="w-full text-left border-collapse min-w-[600px]">
                <thead>
                   <tr className="bg-muted/50">
-                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40">Exam name</th>
-                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40">Status</th>
-                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Score</th>
-                     <th className="p-4 sm:p-6 text-[9px] sm:text-[10px] font-black uppercase tracking-widest opacity-40 text-center">Submitted date</th>
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-sm font-medium opacity-40">Exam name</th>
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-sm font-medium opacity-40">Status</th>
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-sm font-medium opacity-40 text-center">Score</th>
+                     <th className="p-4 sm:p-6 text-[9px] sm:text-sm font-medium opacity-40 text-center">Submitted date</th>
                      <th className="p-4 sm:p-6 text-xs font-semibold text-right">Details</th>
                   </tr>
                </thead>
@@ -185,7 +185,7 @@ export default function ReportsPage() {
                        </td>
                        <td className="p-4 sm:p-6">
                           <Badge className={cn(
-                             "border-none text-[8px] font-black uppercase tracking-widest px-2 sm:px-3 py-1",
+                             "border-none text-sm font-medium px-2 sm:px-3 py-1",
                              result.isPassed ? "bg-brand-500/10 text-brand-700 dark:text-brand-500" : "bg-red-500/10 text-red-700 dark:text-red-500"
                           )}>
                              {result.isPassed ? 'Passed' : 'Not passed'}
@@ -196,7 +196,7 @@ export default function ReportsPage() {
                           <span className="text-base sm:text-lg font-black italic text-foreground/80">{result.totalMarksObtained}</span>
                        </td>
                        <td className="p-4 sm:p-6 text-center">
-                          <span className="text-[9px] sm:text-[10px] font-bold text-muted-foreground dark:text-muted-foreground/30 uppercase tracking-widest">
+                          <span className="text-[9px] sm:text-[10px] font-bold text-muted-foreground dark:text-muted-foreground uppercase tracking-widest">
                              {new Date(result.submittedAt).toLocaleDateString()}
                           </span>
                        </td>
@@ -214,10 +214,10 @@ export default function ReportsPage() {
             <div className="relative z-10 space-y-8 h-full flex flex-col">
                <div className="flex items-center justify-between">
                   <div className="space-y-1">
-                     <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Mark <span className="text-blue-700 dark:text-blue-500">Telemetry</span></h2>
-                     <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/40">Chronological Performance Mapping</p>
+                     <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Score history</h2>
+                     <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground">Your recent exam scores</p>
                   </div>
-                  <Calendar className="h-6 w-6 text-muted-foreground dark:text-muted-foreground/50" />
+                  <Calendar className="h-6 w-6 text-muted-foreground dark:text-muted-foreground" />
                </div>
 
                <div className="flex-1 w-full min-h-[220px] sm:min-h-[300px]">
@@ -246,8 +246,8 @@ export default function ReportsPage() {
          <div className="lg:col-span-4 p-5 sm:p-8 lg:p-12 rounded-[1.75rem] sm:rounded-[3.5rem] bg-background border border-border dark:border-border/50 relative overflow-hidden flex flex-col items-center justify-center text-center space-y-8 shadow-2xl">
             <div className="relative z-10 w-full space-y-8">
                <div className="space-y-1">
-                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Engagement <span className="text-brand-700 dark:text-brand-500">Pulse</span></h2>
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/40">Present vs Absent Logic</p>
+                  <h2 className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Attendance</h2>
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground">Present and absent classes</p>
                </div>
 
                <div className="h-48 w-full relative">
@@ -262,17 +262,17 @@ export default function ReportsPage() {
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
                      <span className="text-3xl font-black text-foreground italic leading-none">{summary?.percentage || 100}%</span>
-                     <span className="text-[8px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500 mt-1">OPERATIONAL</span>
+                     <span className="text-sm font-medium text-brand-700 dark:text-brand-500 mt-1">Attendance</span>
                   </div>
                </div>
 
                <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-muted/50 border border-border dark:border-border/50 space-y-1">
-                     <span className="text-[8px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/60">Sessions Present</span>
+                     <span className="text-sm font-medium text-brand-700 dark:text-brand-400">Classes attended</span>
                      <p className="text-xl font-black text-foreground">{summary?.present || 0}</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-muted/50 border border-border dark:border-border/50 space-y-1">
-                     <span className="text-[8px] font-black uppercase tracking-widest text-red-700 dark:text-red-500/60">Sessions Absent</span>
+                     <span className="text-sm font-medium text-red-700 dark:text-red-400">Classes missed</span>
                      <p className="text-xl font-black text-foreground">{(summary?.total || 0) - (summary?.present || 0)}</p>
                   </div>
                </div>
