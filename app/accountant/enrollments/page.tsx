@@ -34,7 +34,7 @@ export default function AccountantEnrollmentsPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm('Are you sure you want to expunge this enrollment node?')) {
+    if (confirm('Delete this enrollment?')) {
         setIsDeletingId(id);
         await deleteEnrollment.mutateAsync(id);
         setIsDeletingId(undefined);
@@ -65,13 +65,13 @@ export default function AccountantEnrollmentsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-blue-500">
              <Target className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Admissions Nexus</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Enrollment management</span>
           </div>
           <h1 className="text-5xl font-black uppercase tracking-tighter italic leading-none">
-            Strategic <span className="text-blue-500 text-stroke">Admissions</span>
+            Enrollments
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50 max-w-xl leading-relaxed">
-            High-fidelity terminal for student-cohort synthesis. Deploy enrollment protocols and verify fiscal bonds in real-time.
+            Manage student enrollments and course fees.
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export default function AccountantEnrollmentsPage() {
           onClick={handleOpenCreate}
           className="h-14 px-8 rounded-2xl bg-blue-500 hover:bg-blue-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-2xl shadow-blue-500/20 active:scale-95 group"
         >
-          <Zap className="mr-3 h-5 w-5 transition-transform group-hover:rotate-12" /> Deploy Protocol
+          <Zap className="mr-3 h-5 w-5 transition-transform group-hover:rotate-12" /> Add enrollment
         </Button>
       </div>
 
