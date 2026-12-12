@@ -58,20 +58,20 @@ export default function TeacherChatPage() {
                <MessageSquare className="h-10 w-10 text-brand-500" />
             </div>
             <div className="space-y-2 max-w-sm">
-               <h3 className="text-xl font-black uppercase italic tracking-tighter">Handshake <span className="text-brand-500">Matrix</span></h3>
+               <h3 className="text-xl font-black uppercase italic tracking-tighter">Select a conversation</h3>
                <p className="text-[10px] font-bold text-muted-foreground uppercase leading-relaxed tracking-widest opacity-60">
-                 Select a student handshake or batch node to initialize institutional communication. Encrypted neural links are standing by.
+                 Select a student or batch to start a conversation.
                </p>
             </div>
             
             <div className="grid grid-cols-2 gap-4 w-full max-w-md">
                <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 flex flex-col items-center gap-2">
                   <Zap className="h-4 w-4 text-brand-500" />
-                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 text-center">Real-time Synchronization</span>
+                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 text-center">Live chat</span>
                </div>
                <div className="p-4 rounded-2xl bg-muted/50 border border-border/50 flex flex-col items-center gap-2">
                   <ShieldAlert className="h-4 w-4 text-brand-500" />
-                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 text-center">Institutional Encryption</span>
+                  <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 text-center">Messaging</span>
                </div>
             </div>
           </div>
