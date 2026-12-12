@@ -72,12 +72,12 @@ export default function DashboardPage() {
           <section aria-labelledby="attention-heading" className="rounded-xl border bg-card p-4 sm:p-5">
             <h2 id="attention-heading" className="text-lg font-semibold">Needs attention</h2>
             <div className="mt-3 divide-y divide-border">
-              <Link href="/admin/analytics#student-attendance" className="flex min-h-14 items-center gap-3 py-3 hover:text-brand-600">
+              <Link href="/admin/inactive-students" className="flex min-h-14 items-center gap-3 py-3 hover:text-brand-600">
                 <AlertCircle className="h-5 w-5 shrink-0 text-amber-600" />
                 <div className="min-w-0 flex-1"><p className="text-sm font-medium">Inactive students</p><p className="text-xs text-muted-foreground">No recorded learning activity in 14 days</p></div>
                 <span className="font-semibold tabular-nums">{stats?.dropoutRiskCount ?? '—'}</span><ChevronRight className="h-4 w-4 shrink-0" />
               </Link>
-              <Link href="/admin/analytics#student-attendance" className="flex min-h-14 items-center gap-3 py-3 hover:text-brand-600">
+              <Link href="/admin/missed-exams" className="flex min-h-14 items-center gap-3 py-3 hover:text-brand-600">
                 <BookOpen className="h-5 w-5 shrink-0 text-muted-foreground" />
                 <div className="min-w-0 flex-1"><p className="text-sm font-medium">Missed exams</p><p className="text-xs text-muted-foreground">Review attendance and follow-ups</p></div><ChevronRight className="h-4 w-4 shrink-0" />
               </Link>
