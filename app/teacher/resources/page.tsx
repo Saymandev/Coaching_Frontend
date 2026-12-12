@@ -104,7 +104,7 @@ export default function TeacherResourcesPage() {
             Curriculum  <span className="text-brand-500 not-italic">Asset Library</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Academic Nodes <ChevronRight className="h-3 w-3" /> Storage Matrix
+            Courses <ChevronRight className="h-3 w-3" /> Learning materials
           </div>
         </div>
 

@@ -100,7 +100,7 @@ export function AdminInitChatModal({ onSelectUser, buttonText = "Send Contact Re
           <div className="relative group">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <Input
-              placeholder="SEARCH USER IDENTITY (MIN 3 CHARS)..."
+              placeholder="Search users (at least 3 characters)"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="bg-muted/50 border-border rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-brand-500/40"

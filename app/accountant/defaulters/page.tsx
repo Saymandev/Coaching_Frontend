@@ -52,10 +52,10 @@ export default function AccountantDefaultersPage() {
              <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em]">Fiscal Integrity Audit</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic leading-none">
-            Defaulter <span className="text-amber-500 text-stroke">Matrix</span>
+            Outstanding fees
           </h1>
           <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/50 max-w-xl leading-relaxed">
-            High-fidelity oversight of institutional receivables. Identify, audit, and resolve student deficit nodes in real-time.
+            Review outstanding fees and follow up with students.
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export default function AccountantDefaultersPage() {
         ) : filteredDefaulters.length === 0 ? (
           <div className="py-20 md:py-40 text-center border-2 border-dashed border-border/50 rounded-[2rem] md:rounded-[3rem] opacity-20">
              <UserX className="h-12 w-12 md:h-16 md:w-16 mx-auto mb-6" />
-             <p className="text-[12px] md:text-[14px] font-black uppercase tracking-widest">No outstanding deficit nodes detected</p>
+             <p className="text-[12px] md:text-[14px] font-black uppercase tracking-widest">No outstanding fees found.</p>
           </div>
         ) : (
           filteredDefaulters.map((defaulter: any) => (
@@ -155,7 +155,7 @@ export default function AccountantDefaultersPage() {
                         <Button 
                           variant="ghost" 
                           className="flex-1 sm:flex-none h-11 md:h-12 w-full sm:w-12 rounded-xl bg-muted/50 text-foreground hover:bg-muted transition-all p-0"
-                          title="SMS Handshake"
+                          title="Send SMS"
                         >
                            <MessageSquare className="h-4 w-4" />
                         </Button>

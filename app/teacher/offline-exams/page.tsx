@@ -221,7 +221,7 @@ export default function OfflineExamsPage() {
         {isLoading ? (
           <div className="w-full h-96 flex flex-col items-center justify-center gap-4 border border-border/50 rounded-[2rem] bg-muted/50">
             <Activity className="h-8 w-8 text-brand-500 animate-spin" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Synchronizing Ledger...</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Loading results...</span>
           </div>
         ) : (
           <Table>

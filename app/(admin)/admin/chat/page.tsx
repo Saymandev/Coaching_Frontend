@@ -75,24 +75,24 @@ export default function ChatPage() {
               </div>
               
               <div className="space-y-2">
-                <h2 className="text-2xl font-black uppercase italic tracking-tighter italic">Messaging <span className="text-brand-500">Idle</span></h2>
+                <h2 className="text-2xl font-black uppercase italic tracking-tighter italic">Select a conversation</h2>
                 <p className="max-w-md text-xs font-bold text-muted-foreground uppercase tracking-[0.2em] leading-relaxed mx-auto">
-                  Initialize a communication link by selecting a target cohort or curriculum channel from the STUDENT LIST.
+                  Choose a student or batch to start chatting.
                 </p>
               </div>
 
               <div className="flex items-center justify-center gap-8 pt-8">
                  <div className="flex flex-col items-center gap-2">
                     <Activity className="h-4 w-4 text-brand-500/40" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Real-time Sync</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Live messaging</span>
                  </div>
                  <div className="flex flex-col items-center gap-2">
                     <Zap className="h-4 w-4 text-brand-500/40" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Latency Completed</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Connection status</span>
                  </div>
                  <div className="flex flex-col items-center gap-2">
                     <ShieldAlert className="h-4 w-4 text-brand-500/40" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Encrypted Tunnel</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Chat</span>
                  </div>
               </div>
             </div>

@@ -59,12 +59,12 @@ export function SubmissionsManager({
           {/* Header Section */}
           <div className="p-8 border-b border-border/50 bg-muted/50">
             <DialogHeader className="space-y-4">
-              <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3 py-1 uppercase text-[8px] font-black tracking-widest w-fit">Evaluation Terminal</Badge>
+              <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3 py-1 uppercase text-[8px] font-black tracking-widest w-fit">Grade submissions</Badge>
               <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter text-foreground">
                 {assignment?.title}
               </DialogTitle>
               <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
-                Mission Ledger: {submissions.length} Artifacts Deployed
+                {submissions.length} submissions
               </DialogDescription>
             </DialogHeader>
           </div>
@@ -102,7 +102,7 @@ export function SubmissionsManager({
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-background/40 border border-border/50">
                         <ExternalLink className="h-3 w-3 text-brand-500" />
                         <a href={sub.submissionUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold text-brand-400 hover:underline break-all uppercase tracking-widest truncate">
-                            Open Student Artifact
+                            View submission
                         </a>
                     </div>
                     {sub.studentComment && (
@@ -127,7 +127,7 @@ export function SubmissionsManager({
                                 <Input 
                                     value={feedback}
                                     onChange={(e) => setFeedback(e.target.value)}
-                                    placeholder="Enter tactical feedback..."
+                                    placeholder="Enter feedback..."
                                     className="h-10 bg-muted/50 border-border text-xs font-bold"
                                 />
                             </div>
@@ -138,7 +138,7 @@ export function SubmissionsManager({
                                 disabled={gradeSubmission.isPending}
                                 className="flex-1 h-10 bg-brand-500 hover:bg-brand-600 text-black font-black uppercase text-[9px] tracking-[0.2em]"
                              >
-                                {gradeSubmission.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <><Save className="h-3 w-3 mr-2" /> Synchronize Grade</>}
+                                {gradeSubmission.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <><Save className="h-3 w-3 mr-2" /> Save grade</>}
                              </Button>
                              <Button 
                                 variant="outline" 
@@ -181,7 +181,7 @@ export function SubmissionsManager({
             {!isLoading && submissions.length === 0 && (
               <div className="h-64 flex flex-col items-center justify-center text-center space-y-4">
                  <ClipboardList className="h-12 w-12 text-white/5" />
-                 <p className="text-xs font-black uppercase tracking-[0.3em] text-white/20">No artifacts deployed for this cohort.</p>
+                 <p className="text-xs font-black uppercase tracking-[0.3em] text-white/20">No submissions for this assignment yet.</p>
               </div>
             )}
           </div>

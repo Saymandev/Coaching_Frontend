@@ -300,7 +300,7 @@ export default function ReportsPage() {
                <div className="h-10 w-10 rounded-xl bg-background/5 flex items-center justify-center border border-black/10">
                   <Wallet className="h-5 w-5" />
                </div>
-               <span className="text-sm font-medium text-black/40">Vault Balance</span>
+               <span className="text-sm font-medium text-black/40">Cash balance</span>
             </div>
             <div className="space-y-1">
                <h4 className="text-3xl font-black italic tracking-tighter leading-none">
@@ -367,7 +367,7 @@ export default function ReportsPage() {
                                 </div>
                                 <div className="flex flex-col">
                                    <span className="text-[10px] font-black text-foreground">{format(new Date(tx.date), 'MMM dd, yyyy')}</span>
-                                   <span className="text-[8px] font-bold text-muted-foreground uppercase">{format(new Date(tx.date), 'HH:mm')} PROTOCOL</span>
+                                   <span className="text-[8px] font-bold text-muted-foreground uppercase">{format(new Date(tx.date), 'HH:mm')}</span>
                                 </div>
                              </div>
                           </td>
@@ -399,7 +399,7 @@ export default function ReportsPage() {
                                tx.type === 'WITHDRAWAL' ? "bg-muted text-foreground border-border" : 
                                "bg-red-500/10 text-red-500 border-red-500/10"
                              )}>
-                               {tx.type} Verified
+                               {tx.type}
                              </span>
                           </td>
                        </tr>
@@ -429,7 +429,7 @@ export default function ReportsPage() {
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-widest opacity-60 italic text-black">Institutional Integrity</span>
                   <p className="text-xl font-black leading-tight max-w-[90%] uppercase tracking-tighter italic text-black">
-                    Certified Financial  Auditing Protocol  v4.0.0
+                    Financial reports
                   </p>
                   <p className="text-[10px] font-bold opacity-60 leading-relaxed uppercase text-black">
                     Every transaction is hashed and indexed for full administrative transparency.
@@ -438,7 +438,7 @@ export default function ReportsPage() {
                <div className="relative z-10">
                    <div className="h-12 w-full rounded-2xl bg-background border border-border flex items-center justify-center gap-3">
                      <Zap className="h-4 w-4 text-brand-500 animate-pulse" />
-                     <span className="text-sm font-medium text-brand-500">Live Encryption: active</span>
+                     <span className="text-sm font-medium text-brand-500">Financial records</span>
                    </div>
                </div>
             </div>
@@ -757,7 +757,7 @@ export default function ReportsPage() {
             <DialogTitle className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">
               Profit <span className="text-foreground">Withdrawal</span>
             </DialogTitle>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Equity Retrieval Protocol</p>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Financial summary</p>
           </DialogHeader>
 
           <form onSubmit={(e) => handleFinancialOperation(e, 'WITHDRAWAL')} className="space-y-6 mt-6">

@@ -31,8 +31,8 @@ export default function AccountantHistoryPage() {
     id: p._id,
     type: p.status === 'PAID' ? 'SETTLEMENT_SYNC' : 'SIGNAL_INTERCEPTED',
     message: p.status === 'PAID' 
-      ? `Fiscal settlement verified for student node ${(p.student as any)?.user?.fullName || 'STUDENT'}`
-      : `Pending signal detected from student node ${(p.student as any)?.user?.fullName || 'STUDENT'}`,
+      ? `Payment verified for ${(p.student as any)?.user?.fullName || 'STUDENT'}`
+      : `Pending payment from ${(p.student as any)?.user?.fullName || 'STUDENT'}`,
     timestamp: p.createdAt || new Date().toISOString(),
     severity: p.status === 'PAID' ? 'success' : 'warning',
     actor: 'TREASURY_OVERSIGHT_AUTO'
@@ -60,7 +60,7 @@ export default function AccountantHistoryPage() {
             Log <span className="text-indigo-500 text-stroke">History</span>
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50 max-w-xl leading-relaxed">
-            High-fidelity ledger of situational academy operations. Audit chronological operation nodes and verify administrative handshakes in real-time.
+            Review payment and account activity in chronological order.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function AccountantHistoryPage() {
             />
          </div>
          <Button className="h-14 px-8 rounded-2xl bg-muted/50 border border-border text-foreground font-black uppercase tracking-widest hover:bg-muted transition-all gap-2">
-            <Filter className="h-4 w-4 text-indigo-500" /> Filter Node
+            <Filter className="h-4 w-4 text-indigo-500" /> Filter activity
          </Button>
       </div>
 
@@ -96,7 +96,7 @@ export default function AccountantHistoryPage() {
         ) : auditLogs.length === 0 ? (
           <div className="py-40 text-center border-2 border-dashed border-border/50 rounded-[3rem] opacity-20">
              <Database className="h-16 w-16 mx-auto mb-6" />
-             <p className="text-[14px] font-black uppercase tracking-widest">No operation nodes detected in the chronological ledger</p>
+             <p className="text-[14px] font-black uppercase tracking-widest">No activity found.</p>
           </div>
         ) : (
           auditLogs.map((log: any, idx: number) => (

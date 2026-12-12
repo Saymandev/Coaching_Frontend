@@ -24,11 +24,11 @@ import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
 
 const accountantNavItems = [
   {
-    name: 'Fiscal Command',
+    name: 'Accounts',
     items: [
       { name: 'Revenue Hub', href: '/accountant/dashboard', icon: LayoutGrid },
       { name: 'Verify Signals', href: '/accountant/payments', icon: UserCheck },
-      { name: 'Strategic Admissions', href: '/accountant/enrollments', icon: Zap },
+      { name: 'Enrollments', href: '/accountant/enrollments', icon: Zap },
     ]
   },
   {
@@ -86,7 +86,7 @@ export const AccountantSidebar = () => {
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png?v=20261019" alt="Logo" className="w-full h-full object-contain p-1" /></div>
               <div className="flex flex-col">
                 <span className="text-[15px] font-black tracking-tighter uppercase italic leading-none text-foreground">Accountant</span>
-                <span className="text-[10px] font-bold text-blue-500 uppercase tracking-[0.2em] leading-none mt-1">Terminal</span>
+                <span className="text-[10px] font-bold text-blue-500 uppercase tracking-[0.2em] leading-none mt-1">Accounts</span>
               </div>
             </motion.div>
           )}
@@ -147,7 +147,7 @@ export const AccountantSidebar = () => {
              <div className="px-4 py-3 rounded-2xl bg-muted/50 border border-border/50 mt-2">
                 <div className="flex items-center gap-2 mb-1">
                    <Zap className="h-3 w-3 text-blue-500 animate-pulse" />
-                   <span className="text-[8px] font-black uppercase tracking-widest text-blue-500/60">Treasury Synchronized</span>
+                   <span className="text-[8px] font-black uppercase tracking-widest text-blue-500/60">Accounts dashboard</span>
                 </div>
                 <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">Monitoring all active financial records.</p>
              </div>

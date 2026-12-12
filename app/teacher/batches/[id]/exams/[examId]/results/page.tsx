@@ -131,10 +131,10 @@ export default function ExamResultsPage() {
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
              {isExamLoading ? <Skeleton className="h-16 w-64 bg-muted/50" /> : exam?.title}  
-             <span className="text-brand-500 not-italic text-2xl md:text-4xl uppercase">Submission Ledger</span>
+             <span className="text-brand-500 not-italic text-2xl md:text-4xl uppercase">Exam results</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Academic LIST <ChevronRight className="h-3 w-3" /> Result Synchronization
+            Exam <ChevronRight className="h-3 w-3" /> Results
           </div>
         </div>
 
@@ -159,7 +159,7 @@ export default function ExamResultsPage() {
          <div className="relative group w-full md:w-[400px]">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <input 
-              placeholder="SEARCH STUDENT BY NAME OR IDENTITY..."
+              placeholder="Search by student name or ID"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
@@ -167,7 +167,7 @@ export default function ExamResultsPage() {
          </div>
          <div className="flex items-center gap-2">
             <Button variant="outline" className="h-14 rounded-2xl border-border bg-muted/50 text-[9px] font-black uppercase tracking-widest gap-3 px-6">
-               <Filter className="h-4 w-4" /> Filter Protocols
+               <Filter className="h-4 w-4" /> Filter results
             </Button>
             
             {(!exam?.batch || (exam.batch as any).isStudentSmsEnabled !== false || (exam.batch as any).isGuardianSmsEnabled !== false) && (
@@ -203,7 +203,7 @@ export default function ExamResultsPage() {
       {!isLoading && filteredResults.length === 0 && (
          <div className="py-20 text-center border border-dashed border-border rounded-[3rem]">
             <Zap className="h-10 w-10 text-muted-foreground/20 mx-auto mb-4" />
-            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No submission artifacts detected in this assessment node</p>
+            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No results found for this exam.</p>
          </div>
       )}
 

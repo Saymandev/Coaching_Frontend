@@ -151,7 +151,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
       toast({ title: 'Promotional Sync', description: `Discount applied: ৳${data.discountAmount}` });
     } catch (error: any) {
       setDiscountInfo(null);
-      toast({ title: 'Validation Matrix Error', description: error.response?.data?.message || 'Invalid token for this cohort.', variant: 'destructive' });
+      toast({ title: 'Invalid coupon', description: error.response?.data?.message || 'This coupon is not valid for the selected batch.', variant: 'destructive' });
     } finally {
       setIsValidating(false);
     }

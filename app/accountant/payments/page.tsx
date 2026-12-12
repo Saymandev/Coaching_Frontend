@@ -122,13 +122,13 @@ export default function AccountantPaymentsPage() {
         <div>
           <div className="flex items-center gap-3 mb-2">
             <div className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500/60">Institutional Ledger</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500/60">Payment management</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic leading-none">
-            Signal <span className="text-blue-500 text-stroke">Nexus</span>
+            Payments
           </h1>
           <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/50 mt-3 max-w-xl leading-relaxed">
-            High-fidelity verification matrix for all institutional fiscal signals. Audit, verify, or neutralize transaction nodes in real-time.
+            Review and manage student payments.
           </p>
         </div>
         <div className="flex flex-col xs:flex-row gap-3 w-full md:w-auto">

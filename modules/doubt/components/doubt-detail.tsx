@@ -73,7 +73,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-brand-700 dark:text-brand-500">
                 <HelpCircle className="h-4 w-4" />
-                <span className="text-[10px] font-black uppercase tracking-[0.4em]">BATCH Protocol: Query Analysis</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.4em]">Question details</span>
               </div>
               <h2 className="text-3xl font-black uppercase italic tracking-tighter leading-tight">
                 {doubt.title}
@@ -240,7 +240,7 @@ export const DoubtDetail = ({ doubt, onReply, onResolve, onUpvoteReply, onClose,
                   <Lock className="h-5 w-5 text-brand-700 dark:text-brand-500" />
                </div>
                <div className="text-center">
-                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500 mb-1">Resolution Cycle Complete</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500 mb-1">Question resolved</h4>
                   <p className="text-[9px] font-bold text-muted-foreground dark:text-white/30 uppercase tracking-widest italic">Further communication is restricted to preserve solution integrity.</p>
                </div>
             </div>

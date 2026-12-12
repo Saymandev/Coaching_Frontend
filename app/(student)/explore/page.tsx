@@ -57,17 +57,17 @@ export default function ExplorationNexusPage() {
                  <Rocket className="h-5 w-5 text-brand-700 dark:text-brand-400" />
               </div>
               <h1 className="min-w-0 text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Tactical <span className="text-brand-700 dark:text-brand-500">Discovery</span>
+                Explore courses
               </h1>
            </div>
-           <p className="ml-12 truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50">New curriculum acquisition terminal</p>
+           <p className="ml-12 truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50">Find courses to enroll in.</p>
         </div>
 
         <div className="flex w-full items-center gap-2 sm:gap-3 md:w-auto">
            <div className="relative min-w-0 flex-1 md:w-64 md:flex-none">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground dark:text-muted-foreground/40" />
               <Input
-                placeholder="Search Matrix..."
+                placeholder="Search courses"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 h-10 bg-muted/40 dark:bg-white/[0.03] border-border dark:border-border/50 rounded-xl text-[10px] uppercase font-bold tracking-widest focus:bg-muted"
@@ -82,7 +82,7 @@ export default function ExplorationNexusPage() {
       {/* 2. Available Units Grid */}
       <div className="space-y-6">
         <div className="flex items-center gap-2 px-2">
-           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/30">Available Intelligence Units</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/30">Available courses</span>
            <div className="h-px flex-1 bg-muted/50" />
         </div>
 
@@ -96,7 +96,7 @@ export default function ExplorationNexusPage() {
                 <div className="h-12 w-12 rounded-2xl bg-muted/50 flex items-center justify-center mb-2">
                    <LayoutGrid className="h-6 w-6 text-muted-foreground dark:text-muted-foreground/20" />
                 </div>
-                <h3 className="text-sm font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">No matching units found.</h3>
+                <h3 className="text-sm font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">No courses match your search.</h3>
              </div>
            ) : (
              filteredBatches.map((batch: any, idx: number) => {
@@ -120,7 +120,7 @@ export default function ExplorationNexusPage() {
                           <div className="min-w-0 space-y-1">
                              <div className="flex items-center gap-2">
                                 <Badge className="bg-brand-500/10 text-brand-700 dark:text-brand-500 text-[8px] border-brand-500/20 font-black tracking-widest">
-                                   {batch.course?.category || 'TACTICAL'}
+                                   {batch.course?.category || 'Course'}
                                 </Badge>
                                 {isEnrolled && (
                                    <Badge variant="outline" className="bg-blue-500/10 text-blue-700 dark:text-blue-400 text-[8px] border-blue-500/20 font-black tracking-widest">
@@ -143,7 +143,7 @@ export default function ExplorationNexusPage() {
 
                        <div className="flex items-center gap-4 sm:gap-6 pt-4">
                           <div className="flex flex-col">
-                             <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/30">Valuation</span>
+                             <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/30">Course fee</span>
                              <span className="text-lg font-black italic tracking-tighter text-foreground">৳{(batch.price ?? batch.course?.price)?.toLocaleString() || '0'}</span>
                           </div>
                           <div className="flex flex-col">

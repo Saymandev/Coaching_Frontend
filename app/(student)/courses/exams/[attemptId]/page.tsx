@@ -998,7 +998,7 @@ export default function ExamCockpitPage() {
               This exam requires fullscreen mode for
               integrity monitoring. Copy, paste, and
               keyboard shortcuts will be disabled.
-              Tab switching will trigger violation
+              Switching tabs will record a violation
               warnings.
             </p>
           </div>
@@ -1444,7 +1444,7 @@ export default function ExamCockpitPage() {
                   <Binary className="h-12 w-12 opacity-50" />
 
                   <span className="font-black uppercase tracking-widest text-xs">
-                    Awaiting PDF Document
+                    Waiting for question paper
                   </span>
                 </div>
               )}
@@ -1695,7 +1695,7 @@ export default function ExamCockpitPage() {
                           {
                             currentQuestion?.marks
                           }{' '}
-                          Marks Point
+                          Marks
                         </Badge>
                       </div>
 
@@ -2141,7 +2141,7 @@ export default function ExamCockpitPage() {
                     </span>
 
                     <span className="text-[10px] font-black uppercase tracking-widest text-foreground">
-                      All Systems Normal
+                      No issues detected
                     </span>
                   </div>
                 </div>

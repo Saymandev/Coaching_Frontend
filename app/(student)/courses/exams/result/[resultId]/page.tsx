@@ -155,7 +155,7 @@ export default function ExamResultPage() {
 
             <div className="space-y-2">
                <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black uppercase italic tracking-tighter">
-                  Protocol <span className={result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500"}>
+                  Result: <span className={result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500"}>
                     {result.isPassed ? "Successful" : "Failed"}
                   </span>
                </h1>
@@ -183,7 +183,7 @@ export default function ExamResultPage() {
                 <span className="text-3xl font-black italic text-amber-700 dark:text-amber-500">
                    {result.totalNegativeMarks > 0 ? `-${result.totalNegativeMarks}` : '0'}
                 </span>
-                <span className="text-[8px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-500/40">Negative Penalty</span>
+                <span className="text-[8px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-500/40">Marks deducted</span>
              </div>
 
 
@@ -233,7 +233,7 @@ export default function ExamResultPage() {
                      <Lock className="h-8 w-8 text-brand-700 dark:text-brand-500" />
                   </div>
                   <div className="space-y-4 max-w-lg">
-                     <h3 className="text-xl sm:text-2xl font-black italic uppercase text-foreground">Analysis Locked</h3>
+                     <h3 className="text-xl sm:text-2xl font-black italic uppercase text-foreground">Answers not yet available</h3>
 
                      <div className="py-4 border-y border-border dark:border-border/50">
                         <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50 block mb-2">Your Score</span>
@@ -244,7 +244,7 @@ export default function ExamResultPage() {
                      </div>
 
                      <p className="text-sm font-medium text-muted-foreground leading-relaxed mt-4">
-                        The full result transcript and detailed solutions will be available after the exam period has ended. Please check back later.
+                        The full result report and detailed solutions will be available after the exam period has ended. Please check back later.
                      </p>
                   </div>
                </div>
@@ -387,7 +387,7 @@ export default function ExamResultPage() {
                                    </span>
                                    {iconEl}
                                    {isStudentPick && (
-                                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/50 shrink-0 hidden sm:inline-block">Your Pick</span>
+                                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/50 shrink-0 hidden sm:inline-block">Your choice</span>
                                    )}
                                 </div>
                              );
@@ -496,7 +496,7 @@ export default function ExamResultPage() {
                         <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Correct</th>
                         <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Wrong</th>
                         <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' }}>Negative Marks</th>
-                        <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center', background: '#dcfce7' }}>Obtained Marks</th>
+                        <th style={{ padding: '15px', border: '1px solid black', fontSize: '11px', fontWeight: '900', textTransform: 'uppercase', textAlign: 'center', background: '#dcfce7' }}>Marks obtained</th>
                      </tr>
                   </thead>
                   <tbody>
@@ -514,7 +514,7 @@ export default function ExamResultPage() {
                <h3 style={{ fontSize: '14px', fontWeight: '900', textTransform: 'uppercase', margin: '40px 0 10px 0', borderBottom: '2px solid black', paddingBottom: '5px' }}>Question-by-Question Analysis</h3>
                {!isExamCompleted ? (
                   <p style={{ fontSize: '11px', color: '#64748b', textAlign: 'center', margin: '20px 0', fontStyle: 'italic' }}>
-                     The full result transcript and detailed solutions will be available after the exam period has ended.
+                     The full result report and detailed solutions will be available after the exam period has ended.
                   </p>
                ) : (
                   <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #e2e8f0' }}>

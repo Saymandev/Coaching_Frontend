@@ -52,7 +52,7 @@ export default function ChatPage() {
               <div className="space-y-1">
                  <h3 className="text-lg font-black uppercase italic tracking-tighter text-red-700 dark:text-red-500">Curriculum Signal Lockdown</h3>
                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em]">
-                   Your communication link within the Course Matrix has been modulated. Outgoing transmissions are suspended.
+                   Your messaging access is restricted. You cannot send messages at the moment.
                  </p>
               </div>
            </div>
@@ -104,15 +104,15 @@ export default function ChatPage() {
               </div>
 
               <div className="space-y-4">
-                <h2 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Grid <span className="text-brand-700 dark:text-brand-500">Synchronization</span> Needed</h2>
+                <h2 className="text-3xl font-black uppercase italic tracking-tighter text-foreground">Select a conversation</h2>
                 <p className="max-w-md text-[11px] font-bold text-muted-foreground uppercase tracking-[0.25em] leading-relaxed mx-auto opacity-60">
-                  Select a Batch Channel or initialize a Quantum Signal to establish a specialized communication link with institutional faculty.
+                  Choose a batch conversation or send a chat request to a teacher.
                 </p>
               </div>
 
               <div className="flex items-center justify-center gap-8 pt-8 max-w-lg mx-auto opacity-30">
                  <ShieldAlert className="h-8 w-8" />
-                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Intelligence matrix idle.</span>
+                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">No conversation selected.</span>
               </div>
             </div>
           </div>

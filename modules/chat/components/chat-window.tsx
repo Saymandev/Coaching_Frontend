@@ -240,7 +240,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
           if (!await sendMessage('Voice Message', 'voice', data.url)) throw new Error('Voice message was not confirmed');
           setIsUploading(false);
         } catch (error) {
-          toast({ variant: "destructive", title: "Transmission Failed", description: "Could not send voice data." });
+          toast({ variant: "destructive", title: "Could not send message", description: "Could not send voice message." });
           setIsUploading(false);
         }
 
@@ -254,7 +254,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
         setRecordingDuration(prev => prev + 1);
       }, 1000);
     } catch (err) {
-      toast({ variant: "destructive", title: "Mic Access Denied", description: "Please enable microphone permissions." });
+      toast({ variant: "destructive", title: "Microphone access denied", description: "Please enable microphone permissions." });
     }
   };
 
@@ -383,7 +383,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       toast({
         variant: "destructive",
         title: "Link Failed",
-        description: "Failed to transmit asset through the matrix."
+        description: "Could not send attachment."
       });
     }
   };
@@ -393,13 +393,13 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
       await api.patch(`/user/${userId}/chat-restriction`);
       toast({
         title: currentStatus ? "Access Restored" : "Access Modulated",
-        description: currentStatus ? "User communications normalized." : "User has been restricted from the matrix.",
+        description: currentStatus ? "Messaging access restored." : "Messaging access restricted.",
       });
     } catch (error) {
       toast({
         variant: "destructive",
-        title: "Protocol Failure",
-        description: "Could not execute modulation command."
+        title: "Action failed",
+        description: "Could not update messaging access."
       });
     }
   };
@@ -515,7 +515,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                  autoFocus
                  value={searchQuery}
                  onChange={(e) => setSearchQuery(e.target.value)}
-                 placeholder="Search matrix..."
+                 placeholder="Search messages"
                  className="bg-transparent border-none outline-none text-xs w-[120px] md:w-[200px]"
                />
                <Button variant="ghost" size="icon" className="h-6 w-6 ml-1" onClick={() => { setIsSearchOpen(false); setSearchQuery(''); }}>
@@ -652,13 +652,13 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                               try {
                                 await api.post(`/chat/talk-requests/peer-restrict/${msg.sender!._id}`);
                                 toast({
-                                  title: "Protocol Restricted",
-                                  description: "This entity has been restricted from your matrix. Automated moderation is in effect.",
+                                  title: "Chat restricted",
+                                  description: "Messaging with this user is restricted.",
                                 });
                               } catch (error: any) {
                                 toast({
                                   variant: "destructive",
-                                  title: "Protocol Failure",
+                                  title: "Action failed",
                                   description: error.response?.data?.message || "Could not execute restriction."
                                 });
                               }
@@ -947,7 +947,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
             <div className="flex-1 flex items-center justify-between px-4 py-2">
                <div className="flex items-center gap-3">
                   <div className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500">Recording Voice Protocol...</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500">Recording voice message...</span>
                </div>
                <div className="flex items-center gap-4">
                   <span className="text-sm font-mono font-bold text-foreground">{formatDuration(recordingDuration)}</span>
@@ -972,11 +972,11 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                </div>
                <div className="space-y-2">
                  <h3 className="text-xl font-black uppercase italic tracking-tighter text-red-700 dark:text-red-500">
-                   {isPeerRestricted ? 'Protocol Restricted' : 'Global Lockdown'}
+                   {isPeerRestricted ? 'Chat restricted' : 'Chat restricted'}
                  </h3>
                  <p className="text-[10px] font-bold text-foreground uppercase tracking-[0.2em] opacity-80">
                    {isPeerRestricted
-                     ? 'This entity has been restricted from your matrix.'
+                     ? 'Messaging with this user is restricted.'
                      : 'Communication link suspended by administration'}
                  </p>
                </div>
@@ -985,7 +985,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                  <div className="mt-8 grid grid-cols-2 gap-4 w-full max-w-xs">
                     <div className="p-3 rounded-xl bg-muted/50 border border-border dark:border-border/50">
                        <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60 mb-1">Time Remaining</span>
-                       <span className="text-xs font-black text-foreground uppercase">{restrictionInfo?.until === 'Permanent' ? 'PERMANENT' : restrictionInfo?.remaining || 'SYNCING...'}</span>
+                       <span className="text-xs font-black text-foreground uppercase">{restrictionInfo?.until === 'Permanent' ? 'PERMANENT' : restrictionInfo?.remaining || 'Loading...'}</span>
                     </div>
                     <div className="p-3 rounded-xl bg-muted/50 border border-border dark:border-border/50">
                        <span className="block text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60 mb-1">Authorization</span>

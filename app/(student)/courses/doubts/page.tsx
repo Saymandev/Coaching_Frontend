@@ -186,32 +186,32 @@ export default function DoubtsPage() {
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
                   <HelpCircle className="h-5 w-5 text-blue-700 dark:text-blue-500" />
                </div>
-               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Query <span className="text-blue-700 dark:text-blue-500 text-3xl sm:text-4xl">Matrix</span></h1>
+               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Questions</h1>
             </div>
-            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60">Academic Support & Neural Hub</p>
+            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60">Ask questions and get help from your teachers and classmates.</p>
          </div>
 
          <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
               <Button className="h-12 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase tracking-widest shadow-xl shadow-blue-600/20 group text-[10px] sm:text-xs w-full sm:w-auto">
                   <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform" />
-                  <span className="hidden sm:inline">Initialize Query Signal</span>
-                  <span className="sm:hidden">New Query</span>
+                  <span className="hidden sm:inline">Ask a question</span>
+                  <span className="sm:hidden">Ask a question</span>
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[500px] bg-background/90 backdrop-blur-2xl border-border p-0 overflow-hidden rounded-[1.5rem] sm:rounded-[2rem]">
               <div className="h-2 w-full bg-blue-600 animate-pulse" />
               <div className="p-5 sm:p-8 space-y-5 sm:space-y-6">
                 <DialogHeader>
-                  <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter text-foreground">New <span className="text-blue-700 dark:text-blue-500">Query Signal</span></DialogTitle>
+                  <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter text-foreground">Ask a question</DialogTitle>
                   <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">
-                    Broadcast your academic blocker to the institutional collective for tactical resolution.
+                    Describe your question so others can help.
                   </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleCreateSubmit} className="space-y-4">
                   <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Academic Context (Course/Batch)</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Course or batch</label>
                     <Select onValueChange={(val) => {
                       const enrollment = enrollments?.find((e: any) => e.batch?._id === val);
                       const course = (enrollment?.batch as any)?.course;
@@ -224,7 +224,7 @@ export default function DoubtsPage() {
                       });
                     }}>
                       <SelectTrigger className="h-12 bg-muted/50 border-border dark:border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]">
-                        <SelectValue placeholder="SELECT BATCH" />
+                        <SelectValue placeholder="Select batch" />
                       </SelectTrigger>
                       <SelectContent className="bg-background border-border">
                         {enrollments?.map((e: any) => (
@@ -237,9 +237,9 @@ export default function DoubtsPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Query Designation</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Question title</label>
                     <Input
-                      placeholder="SHORT, TACTICAL TITLE"
+                      placeholder="Enter a short title"
                       className="h-12 bg-muted/50 border-border dark:border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]"
                       value={newDoubt.title}
                       onChange={(e) => setNewDoubt({ ...newDoubt, title: e.target.value })}
@@ -248,9 +248,9 @@ export default function DoubtsPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Substantive Intelligence</label>
+                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Question details</label>
                     <Textarea
-                      placeholder="PROVIDE FULL BLOCKER CONTEXT..."
+                      placeholder="Describe your question..."
                       className="min-h-[120px] bg-muted/50 border-border dark:border-border/50 rounded-2xl text-foreground font-bold uppercase tracking-widest text-[10px] p-4"
                       value={newDoubt.description}
                       onChange={(e) => setNewDoubt({ ...newDoubt, description: e.target.value })}
@@ -259,7 +259,7 @@ export default function DoubtsPage() {
                    </div>
 
                    <div className="space-y-2">
-                     <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Auxiliary Intelligence (Attachment)</label>
+                     <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Attachment (optional)</label>
                      {attachedFile ? (
                         <div className="flex items-center gap-3 p-3 rounded-xl bg-blue-500/5 border border-blue-500/10">
                            <FileIcon className="h-5 w-5 text-blue-700 dark:text-blue-500" />
@@ -305,7 +305,7 @@ export default function DoubtsPage() {
         <div className="relative group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-blue-500 transition-colors" />
           <input
-            placeholder="SEARCH DOUBTS BY TITLE OR CONTENT..."
+            placeholder="Search questions"
             value={searchTerm}
             onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
             className="w-full bg-muted/50 border border-border focus:border-blue-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
@@ -339,7 +339,7 @@ export default function DoubtsPage() {
               </SelectTrigger>
               <SelectContent className="bg-background border-border">
                 <SelectItem value="newest" className="text-[9px] font-black uppercase">Newest</SelectItem>
-                <SelectItem value="upvotes" className="text-[9px] font-black uppercase">Most Upvoted</SelectItem>
+                <SelectItem value="upvotes" className="text-[9px] font-black uppercase">Most upvoted</SelectItem>
                 <SelectItem value="unanswered" className="text-[9px] font-black uppercase">Unanswered</SelectItem>
               </SelectContent>
             </Select>
@@ -439,7 +439,7 @@ export default function DoubtsPage() {
                      {currentDoubt?.title}
                   </DialogTitle>
                   <DialogDescription className="sr-only">
-                    Tactical discussion and resolution matrix for query thread: {currentDoubt?.title}
+                    Discussion: {currentDoubt?.title}
                   </DialogDescription>
                   <div className="p-5 bg-muted/50 rounded-2xl border border-border dark:border-border/50 mt-4">
                      <p className="text-[11px] font-bold text-muted-foreground uppercase leading-relaxed tracking-wider opacity-80 whitespace-pre-wrap">
@@ -460,7 +460,7 @@ export default function DoubtsPage() {
                <div className="space-y-6">
                   <div className="flex items-center gap-3">
                      <Zap className="h-4 w-4 text-blue-700 dark:text-blue-500" />
-                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50 italic">Response Matrix</h4>
+                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50 italic">Replies</h4>
                      <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                   </div>
 
@@ -486,7 +486,7 @@ export default function DoubtsPage() {
                               </div>
                            </div>
                            {reply.isAcceptedSolution && (
-                             <Badge className="bg-brand-500 text-black text-[7px] font-black uppercase tracking-widest border-none">Accepted Solution</Badge>
+                             <Badge className="bg-brand-500 text-black text-[7px] font-black uppercase tracking-widest border-none">Accepted answer</Badge>
                            )}
                            {currentDoubt?.status !== 'resolved' && (user?.id === currentDoubt?.student?._id || user?.id === currentDoubt?.student) && (
                              <Button
@@ -495,7 +495,7 @@ export default function DoubtsPage() {
                               variant="outline"
                               className="h-7 text-[7px] font-black uppercase tracking-widest border-brand-500/30 text-brand-700 dark:text-brand-500 hover:bg-brand-500 hover:text-black"
                              >
-                               Mark as Solution
+                               Mark as answer
                              </Button>
                            )}
                         </div>
@@ -526,7 +526,7 @@ export default function DoubtsPage() {
                     {(!currentDoubt?.replies || currentDoubt.replies.length === 0) && (
                       <div className="py-12 text-center space-y-3 opacity-20">
                          <Target className="h-10 w-10 mx-auto" />
-                         <p className="text-[9px] font-black uppercase tracking-[0.2em]">Awaiting tactical reinforcement...</p>
+                         <p className="text-[9px] font-black uppercase tracking-[0.2em]">No replies yet.</p>
                       </div>
                     )}
                   </div>
@@ -564,7 +564,7 @@ export default function DoubtsPage() {
                      </Button>
                   </div>
                   <Input
-                     placeholder="DECODE QUERY & PROVIDE INTELLIGENCE..."
+                     placeholder="Write your reply..."
                      className="h-14 bg-muted/50 border-border dark:border-border/50 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-foreground placeholder:text-muted-foreground/20"
                      value={replyContent}
                      onChange={(e) => setReplyContent(e.target.value)}
@@ -585,8 +585,8 @@ export default function DoubtsPage() {
                    <ShieldCheck className="h-5 w-5 text-brand-700 dark:text-brand-500" />
                 </div>
                 <div className="flex flex-col">
-                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-700 dark:text-brand-500">Resolution Lockdown Active</span>
-                   <span className="text-[8px] font-bold text-muted-foreground dark:text-muted-foreground/60 uppercase tracking-widest">This architectural query has been successfully synchronized and archived.</span>
+                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-700 dark:text-brand-500">Question resolved</span>
+                   <span className="text-[8px] font-bold text-muted-foreground dark:text-muted-foreground/60 uppercase tracking-widest">This question has been marked as resolved.</span>
                 </div>
               </footer>
             )}
@@ -599,15 +599,15 @@ export default function DoubtsPage() {
                 <Activity className="h-10 w-10 text-muted-foreground dark:text-white/10" />
              </div>
              <div className="space-y-2">
-                <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">Matrix <span className="text-muted-foreground dark:text-white/5">Synced</span></h3>
-                <p className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground/20 uppercase tracking-widest italic">No active query signals detected in your BATCH.</p>
+                <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">No questions found</h3>
+                <p className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground/20 uppercase tracking-widest italic">No questions match your current filters.</p>
              </div>
           </div>
         )}
       </div>
 
       {/* Pagination */}
-      <MatrixPagination page={currentPage} totalPages={totalPages} total={total} onPageChange={setCurrentPage} label="Doubts" />
+      <MatrixPagination page={currentPage} totalPages={totalPages} total={total} onPageChange={setCurrentPage} label="questions" />
     </div>
   );
 }

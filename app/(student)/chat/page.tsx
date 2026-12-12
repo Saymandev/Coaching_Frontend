@@ -141,10 +141,7 @@ export default function StudentChatPage() {
               md:text-3xl
             "
           >
-            Communication{' '}
-            <span className="text-brand-700 dark:text-brand-500">
-              Matrix
-            </span>
+            Chat
           </h1>
 
           <div className="mt-1.5 flex items-center gap-2">
@@ -162,7 +159,7 @@ export default function StudentChatPage() {
                 md:tracking-[0.2em]
               "
             >
-              Grid Operational
+              Chat
             </p>
           </div>
         </div>
@@ -240,7 +237,7 @@ export default function StudentChatPage() {
                   md:text-lg
                 "
               >
-                Communications Lockdown
+                Chat restricted
               </h3>
 
               <p
@@ -258,7 +255,7 @@ export default function StudentChatPage() {
                   md:text-muted-foreground
                 "
               >
-                Outgoing transmissions are currently suspended.
+                You cannot send messages at the moment.
               </p>
             </div>
           </div>
@@ -578,11 +575,7 @@ export default function StudentChatPage() {
                       md:text-3xl
                     "
                   >
-                    Grid{' '}
-                    <span className="text-brand-700 dark:text-brand-500">
-                      Synchronization
-                    </span>{' '}
-                    Needed
+                    Select a conversation
                   </h2>
 
                   <p
@@ -602,11 +595,7 @@ export default function StudentChatPage() {
                       md:tracking-[0.25em]
                     "
                   >
-                    Select a Batch Channel or
-                    initialize a Quantum Signal
-                    to establish a specialized
-                    communication link with
-                    institutional faculty.
+                    Choose a batch conversation or send a chat request to a teacher.
                   </p>
                 </div>
 
@@ -663,7 +652,7 @@ export default function StudentChatPage() {
                         md:text-[10px]
                       "
                     >
-                      Real-time Hook
+                      Live chat
                     </span>
                   </div>
 
@@ -745,7 +734,7 @@ export default function StudentChatPage() {
                         md:text-[10px]
                       "
                     >
-                      Secure Tunnel
+                      Messaging
                     </span>
                   </div>
                 </div>

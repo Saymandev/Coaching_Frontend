@@ -108,7 +108,7 @@ export default function TeacherProfilePage() {
                  <div className="space-y-3">
                     <div className="flex items-center justify-center xl:justify-start gap-3 text-indigo-400/60">
                        <ShieldCheck size={16} />
-                       <span className="text-[11px] font-black uppercase tracking-[0.4em]">Tactical Faculty Clearance Authorized</span>
+                       <span className="text-[11px] font-black uppercase tracking-[0.4em]">Teacher account</span>
                     </div>
                     <h1 className="text-6xl md:text-7xl font-black tracking-tighter italic uppercase text-foreground drop-shadow-2xl leading-none">
                        {user.fullName}
@@ -233,7 +233,7 @@ export default function TeacherProfilePage() {
                                        <span className="text-xs font-black uppercase text-foreground tracking-[0.2em] leading-none">{log.action.replace(/_/g, ' ')}</span>
                                        <span className="text-[9px] px-2.5 py-0.5 rounded bg-indigo-500/5 text-indigo-500/40 uppercase font-black">{log.status}</span>
                                     </div>
-                                    <p className="text-[10px] text-muted-foreground/30 uppercase tracking-widest leading-none">Node: {log.resource} • {format(new Date(log.createdAt), 'PPpp')}</p>
+                                    <p className="text-[10px] text-muted-foreground/30 uppercase tracking-widest leading-none">Resource: {log.resource} • {format(new Date(log.createdAt), 'PPpp')}</p>
                                  </div>
                                  <div className="hidden xl:block text-right opacity-0 group-hover:opacity-100 transition-opacity">
                                     <Button variant="ghost" size="sm" className="text-[9px] font-black uppercase text-indigo-500/30 hover:text-indigo-500 hover:bg-indigo-500/5 h-10 px-6 rounded-xl">Inspect Frame</Button>

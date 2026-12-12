@@ -144,11 +144,11 @@ export default function AssignmentsPage() {
                 <div className="mt-auto space-y-4 sm:space-y-6">
                   <div className="space-y-2">
                      <div className="flex justify-between text-sm font-medium">
-                        <span>{assignment.submission?.status === 'graded' ? 'Evaluation Verified' : 'Evaluation Integrity'}</span>
+                        <span>{assignment.submission?.status === 'graded' ? 'Graded' : 'Submission progress'}</span>
                         <span className="text-brand-700 dark:text-brand-500">
                            {assignment.submission?.status === 'graded'
-                              ? `${assignment.submission.marksObtained} / ${assignment.maxMarks} XP Earned`
-                              : `${assignment.maxMarks} XP Potential`}
+                              ? `${assignment.submission.marksObtained} / ${assignment.maxMarks} marks`
+                              : `${assignment.maxMarks} marks Potential`}
                         </span>
                      </div>
                      <Progress
@@ -182,7 +182,7 @@ export default function AssignmentsPage() {
                         )}
                      </div>
                      <div className="flex shrink-0 items-center gap-1 text-[8px] sm:text-[9px] font-black text-muted-foreground dark:text-muted-foreground uppercase tracking-widest group-hover:text-brand-500 transition-colors">
-                       <span className="hidden sm:inline">View Details</span><ChevronRight className="h-3 w-3" />
+                       <span className="hidden sm:inline">View details</span><ChevronRight className="h-3 w-3" />
                      </div>
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export default function AssignmentsPage() {
                 {/* Meta Grid */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-muted/40 dark:bg-white/[0.03] border border-border dark:border-border/50 rounded-2xl p-4 space-y-1">
-                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Due Date</span>
+                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Due date</span>
                     <p className={cn(
                       "text-sm font-black uppercase tracking-tight flex items-center gap-2",
                       !detailAssignment.submission && isOverdue(detailAssignment.dueDate) ? "text-red-700 dark:text-red-400" : "text-foreground"
@@ -242,14 +242,14 @@ export default function AssignmentsPage() {
                       })}
                     </p>
                     {!detailAssignment.submission && isOverdue(detailAssignment.dueDate) && (
-                      <span className="text-sm font-medium text-red-700 dark:text-red-400/70">Deadline Passed</span>
+                      <span className="text-sm font-medium text-red-700 dark:text-red-400/70">Overdue</span>
                     )}
                   </div>
                   <div className="bg-muted/40 dark:bg-white/[0.03] border border-border dark:border-border/50 rounded-2xl p-4 space-y-1">
-                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Max Marks</span>
+                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Maximum marks</span>
                     <p className="text-sm font-black text-brand-700 dark:text-brand-500 flex items-center gap-2">
                       <Award className="h-3.5 w-3.5" />
-                      {detailAssignment.maxMarks} XP
+                      {detailAssignment.maxMarks} marks
                     </p>
                   </div>
                   <div className="bg-muted/40 dark:bg-white/[0.03] border border-border dark:border-border/50 rounded-2xl p-4 space-y-1">
@@ -259,7 +259,7 @@ export default function AssignmentsPage() {
                     </p>
                   </div>
                   <div className="bg-muted/40 dark:bg-white/[0.03] border border-border dark:border-border/50 rounded-2xl p-4 space-y-1">
-                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Curriculum</span>
+                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Course</span>
                     <p className="text-sm font-black uppercase tracking-tight truncate">
                       {(detailAssignment.course as any)?.title || 'N/A'}
                     </p>
@@ -312,7 +312,7 @@ export default function AssignmentsPage() {
                             <div className="flex justify-between text-sm font-medium">
                               <span>Score</span>
                               <span className="text-brand-700 dark:text-brand-500">
-                                {detailAssignment.submission.marksObtained} / {detailAssignment.maxMarks} XP
+                                {detailAssignment.submission.marksObtained} / {detailAssignment.maxMarks} marks
                               </span>
                             </div>
                             <Progress
@@ -325,7 +325,7 @@ export default function AssignmentsPage() {
                             <div className="space-y-2 pt-2 border-t border-border dark:border-border/50">
                               <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground dark:text-muted-foreground">
                                 <MessageSquare className="h-3 w-3" />
-                                Instructor Feedback
+                                Teacher feedback
                               </div>
                               <p className="text-xs text-muted-foreground leading-relaxed italic">
                                 "{detailAssignment.submission.teacherFeedback}"
@@ -346,18 +346,18 @@ export default function AssignmentsPage() {
                     onClick={() => handleOpenSubmission(detailAssignment)}
                     className="w-full h-12 rounded-xl bg-brand-500 hover:bg-brand-400 text-black font-black uppercase tracking-[0.2em] text-[10px] shadow-xl shadow-brand-500/10 gap-2"
                   >
-                    <Zap className="h-4 w-4" /> Initialize Submission
+                    <Zap className="h-4 w-4" /> Submit assignment
                   </Button>
                 ) : detailAssignment.submission.status !== 'graded' ? (
                   <div className="text-center">
                     <p className="text-sm font-medium text-amber-700 dark:text-amber-500/60">
-                      Artifact deployed — Awaiting evaluation
+                      Submitted · awaiting grading
                     </p>
                   </div>
                 ) : (
                   <div className="text-center">
                     <p className="text-sm font-medium text-brand-700 dark:text-brand-400">
-                      Evaluation complete — Mission archived
+                      Assignment graded
                     </p>
                   </div>
                 )}
@@ -380,7 +380,7 @@ export default function AssignmentsPage() {
                 <DialogTitle className="text-xl font-black uppercase italic tracking-tighter">Submit assignment</DialogTitle>
              </div>
              <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">
-               Deploy your academic findings for institutional verification and evaluation.
+               Add your submission link and any optional notes.
              </DialogDescription>
           </DialogHeader>
 
@@ -414,7 +414,7 @@ export default function AssignmentsPage() {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Synchronizing...
+                    Submitting...
                   </>
                 ) : (
                   'Deploy Artifact'

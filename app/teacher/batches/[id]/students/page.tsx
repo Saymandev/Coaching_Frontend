@@ -61,7 +61,7 @@ export default function BatchStudentsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional LIST: Batch Population</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            STUDENT  <span className="text-brand-500 not-italic">Matrix LIST</span>
+            Students
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Academic Population <ChevronRight className="h-3 w-3" /> Batch ID: {id?.toString().substring(0, 8)}...
@@ -71,7 +71,7 @@ export default function BatchStudentsPage() {
         <div className="relative group w-full md:w-[350px]">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
           <input 
-            placeholder="PROBE STUDENT IDENTITY..."
+            placeholder="Search students"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
@@ -122,7 +122,7 @@ export default function BatchStudentsPage() {
                            <ShieldCheck className="mr-3 h-4 w-4" /> Student Profile
                         </DropdownMenuItem>
                         <DropdownMenuItem className="p-3 text-[10px] font-black uppercase tracking-widest focus:bg-muted/50 cursor-pointer">
-                           <MessageSquare className="mr-3 h-4 w-4" /> Initialize Chat
+                           <MessageSquare className="mr-3 h-4 w-4" /> Start chat
                         </DropdownMenuItem>
                      </DropdownMenuContent>
                   </DropdownMenu>

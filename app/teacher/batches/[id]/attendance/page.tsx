@@ -91,7 +91,7 @@ export default function BatchAttendancePage() {
       queryClient.invalidateQueries({ queryKey: ['batch-attendance'] });
       toast({
         title: "Participation Logged",
-        description: "Attendance matrix has been synchronized for this session.",
+        description: "Attendance has been saved for this session.",
       });
     }
   });
@@ -117,10 +117,10 @@ export default function BatchAttendancePage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <Clock className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Log: Participation Matrix</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Attendance records</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Attendance  <span className="text-brand-500 not-italic">Sync Terminal</span>
+            Attendance
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Batch: {batch?.name || 'Loading...'} <ChevronRight className="h-3 w-3" /> {format(selectedDate, 'MMMM dd, yyyy')}
@@ -142,7 +142,7 @@ export default function BatchAttendancePage() {
             disabled={markAttendance.isPending || students.length === 0}
             className="h-14 px-8 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-brand-500/20"
           >
-            {markAttendance.isPending ? "Synchronizing..." : "Synchronize Attendance"} <Save className="h-4 w-4" />
+            {markAttendance.isPending ? "Saving..." : "Save attendance"} <Save className="h-4 w-4" />
           </Button>
         </div>
       </div>

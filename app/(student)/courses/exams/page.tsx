@@ -194,11 +194,11 @@ export default function StudentExamsPage() {
                             </h3>
                              <div className="flex flex-wrap gap-2">
                                <Badge variant="outline" className="bg-brand-500/10 border-brand-500/20 text-brand-700 dark:text-brand-500 text-[8px] font-black uppercase tracking-widest">
-                                   BATCH: {exam.batch?.name}
+                                   Batch: {exam.batch?.name}
                                </Badge>
                                {exam.isPracticeMode && (
                                  <Badge variant="outline" className="bg-blue-500/10 border-blue-500/20 text-blue-700 dark:text-blue-500 text-[8px] font-black uppercase tracking-widest">
-                                     PRACTICE MODE
+                                     Practice exam
                                  </Badge>
                                )}
                              </div>
@@ -224,7 +224,7 @@ export default function StudentExamsPage() {
                         className="w-full h-12 bg-white hover:bg-brand-500 text-black font-black uppercase tracking-widest text-[10px] rounded-xl shadow-xl shadow-white/5 transition-all"
                         disabled={startExam.isPending}
                       >
-                         {startExam.isPending ? "SYNCING MATRIX..." : "INITIALIZE EVALUATION"}
+                         {startExam.isPending ? "Starting exam..." : "Start exam"}
                       </Button>
                    </div>
                 </div>
@@ -266,13 +266,13 @@ export default function StudentExamsPage() {
                             <span className="truncate text-sm font-black uppercase italic tracking-tighter text-foreground leading-none">{exam.title}</span>
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-[8px] font-black text-muted-foreground dark:text-muted-foreground/30 uppercase tracking-widest">
-                                {isGraded ? 'EVALUATION COMPLETE' : result ? 'TERMINATED - PENDING GRADING' : 'CYCLE TERMINATED'}
+                                {isGraded ? 'Graded' : result ? 'Submitted · awaiting grading' : 'Exam ended'}
                               </span>
                               {isGraded && (
-                                <Badge className="bg-brand-500/10 text-brand-700 dark:text-brand-500 border-none text-[8px] font-black px-1.5 h-4">GRADED</Badge>
+                                <Badge className="bg-brand-500/10 text-brand-700 dark:text-brand-500 border-none text-[8px] font-black px-1.5 h-4">Graded</Badge>
                               )}
                               {exam.isPracticeMode && (
-                                <Badge className="bg-blue-500/10 text-blue-700 dark:text-blue-500 border-none text-[8px] font-black px-1.5 h-4">PRACTICE</Badge>
+                                <Badge className="bg-blue-500/10 text-blue-700 dark:text-blue-500 border-none text-[8px] font-black px-1.5 h-4">Practice</Badge>
                               )}
                             </div>
                          </div>
@@ -298,7 +298,7 @@ export default function StudentExamsPage() {
                             disabled={startExam.isPending}
                             className="h-auto min-h-11 w-full min-w-0 px-3 py-3 sm:w-auto sm:px-4 rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-500 hover:bg-blue-500 hover:text-white font-black uppercase tracking-[0.08em] sm:tracking-widest text-[9px] sm:text-[10px] transition-all"
                           >
-                             {startExam.isPending ? "SYNCING..." : "PRACTICE — OFFICIAL SCORE SAFE"}
+                             {startExam.isPending ? "Starting practice..." : "Practice this exam"}
                           </Button>
                         )}
                       </div>

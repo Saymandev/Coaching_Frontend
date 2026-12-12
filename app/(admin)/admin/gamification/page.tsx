@@ -45,20 +45,20 @@ export default function GamificationPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Operations</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Learning activity</span>
           </div>
           <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             XP leaderboard
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Engagement Hub <ChevronRight className="h-3 w-3" /> STUDENT Rewards
+            Learning activity <ChevronRight className="h-3 w-3" /> Student rewards
           </div>
         </div>
 
         <div className="px-6 py-4 rounded-3xl bg-muted/50 border border-border flex items-center gap-6 shadow-2xl">
            <div className="flex flex-col items-end">
-              <span className="text-[10px] font-black italic text-brand-500 uppercase tracking-widest">Active Bounties</span>
-              <span className="text-2xl font-black text-foreground italic">SYNCHRONIZED</span>
+              <span className="text-[10px] font-black italic text-brand-500 uppercase tracking-widest">Active XP rewards</span>
+              <span className="text-2xl font-black text-foreground italic">Up to date</span>
            </div>
            <div className="h-12 w-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
               <Flame className="h-6 w-6 text-brand-500 animate-pulse" />

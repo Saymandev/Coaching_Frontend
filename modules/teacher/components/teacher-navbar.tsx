@@ -48,7 +48,7 @@ export function TeacherNavbar() {
          </Button>
 
          <div className="flex flex-col">
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500 mb-0.5">Tactical Command</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500 mb-0.5">Teacher panel</span>
             <h2 className="text-sm font-black uppercase italic tracking-tighter">Mentor <span className="text-muted-foreground opacity-50">Dashboard</span></h2>
          </div>
          
@@ -58,7 +58,7 @@ export function TeacherNavbar() {
          <div className="relative group hidden lg:block">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
             <input 
-              placeholder="SEARCH ACADEMY NODES..."
+              placeholder="Search pages"
               className="bg-muted/50 border border-border rounded-xl h-10 pl-12 pr-6 w-[300px] text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 focus:border-brand-500/40 outline-none transition-all"
             />
          </div>
@@ -110,7 +110,7 @@ export function TeacherNavbar() {
                 <Link href="/admin">
                   <DropdownMenuItem className="p-3 rounded-xl focus:bg-brand-500/10 text-brand-500 cursor-pointer">
                      <ShieldCheck className="mr-3 h-4 w-4" />
-                     <span className="text-[10px] font-black uppercase tracking-widest">Admin Nexus</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest">Account</span>
                   </DropdownMenuItem>
                 </Link>
               </>

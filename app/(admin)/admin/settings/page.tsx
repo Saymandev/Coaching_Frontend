@@ -49,7 +49,7 @@ function IdentityProfileTab() {
       setLoading(true);
       await api.patch('/user/profile', formData);
       await refreshUser();
-      toast({ title: 'Profile Updated', description: 'Your identity metadata has been successfully recalibrated.' });
+      toast({ title: 'Profile Updated', description: 'Your profile changes have been saved.' });
     } catch (err: any) {
       toast({ title: 'Update Failed', description: err.response?.data?.message || 'Please try again.', variant: 'destructive' });
     } finally {
@@ -126,7 +126,7 @@ function SecurityHubTab() {
       setLoading(true);
       await api.patch('/user/password', { oldPass: formData.oldPass, newPass: formData.newPass });
       setFormData({ oldPass: '', newPass: '', confirmPass: '' });
-      toast({ title: 'Security Updated', description: 'Your access protocol has been successfully re-encrypted.' });
+      toast({ title: 'Security Updated', description: 'Your password has been changed.' });
     } catch (err: any) {
       toast({ title: 'Update failed', description: err.response?.data?.message || 'Please try again.', variant: 'destructive' });
     } finally {
@@ -141,7 +141,7 @@ function SecurityHubTab() {
            <h2 className="text-2xl font-black uppercase tracking-widest flex items-center gap-3">
              <ShieldAlert className="h-6 w-6 text-brand-500" /> Security Hub
            </h2>
-           <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold ml-9">Manage access & encryption protocols</p>
+           <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold ml-9">Manage security and access settings</p>
         </div>
       </div>
 
@@ -169,7 +169,7 @@ function SecurityHubTab() {
             </CardHeader>
             <CardContent className="p-8 pt-0">
                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 leading-relaxed">
-                 When active, only Admin identities can access the matrix. All student and teacher terminals will be suspended.
+                 When enabled, only administrators can sign in. Student and teacher access is temporarily disabled.
                </p>
             </CardContent>
           </Card>
@@ -183,15 +183,15 @@ function SecurityHubTab() {
             <CardContent className="p-8 pt-0 space-y-6">
               <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-muted-foreground">Current Cipher</Label>
+                    <Label className="text-sm font-medium text-muted-foreground">Current password</Label>
                     <Input type="password" value={formData.oldPass} onChange={e => setFormData({...formData, oldPass: e.target.value})} className="bg-muted/50 border-border/50" placeholder="••••••••" />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-muted-foreground">New Cipher</Label>
+                    <Label className="text-sm font-medium text-muted-foreground">New password</Label>
                     <Input type="password" value={formData.newPass} onChange={e => setFormData({...formData, newPass: e.target.value})} className="bg-muted/50 border-border/50" placeholder="••••••••" />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-muted-foreground">Verify Cipher</Label>
+                    <Label className="text-sm font-medium text-muted-foreground">Confirm password</Label>
                     <Input type="password" value={formData.confirmPass} onChange={e => setFormData({...formData, confirmPass: e.target.value})} className="bg-muted/50 border-border/50" placeholder="••••••••" />
                   </div>
               </div>
@@ -222,7 +222,7 @@ function SecurityHubTab() {
                    <Users className="h-10 w-10 text-muted-foreground/10" />
                    <div className="text-center">
                       <p className="text-sm font-medium text-muted-foreground">Secure Session Monitoring</p>
-                      <p className="text-[9px] font-bold uppercase text-muted-foreground">Track active STUDENT and terminate suspicious links</p>
+                      <p className="text-[9px] font-bold uppercase text-muted-foreground">Review signed-in devices and end suspicious sessions.</p>
                    </div>
                 </div>
              </CardContent>
@@ -300,8 +300,8 @@ function SystemParamsTab() {
   }
 
   const sections = [
-    { title: 'Institutional Identity', description: 'Manage core branding.', icon: Building2, keys: ['INSTITUTION_NAME'], labels: { INSTITUTION_NAME: 'Institution Name' } },
-    { title: 'Support Matrix', description: 'Configure active communication channels.', icon: MessageSquare, keys: ['SUPPORT_PHONE', 'SUPPORT_EMAIL', 'WHATSAPP_LINK'], labels: { SUPPORT_PHONE: 'Support Hotline', SUPPORT_EMAIL: 'Official Support Email', WHATSAPP_LINK: 'WhatsApp Liaison Number' } },
+    { title: 'Institution details', description: 'Manage core branding.', icon: Building2, keys: ['INSTITUTION_NAME'], labels: { INSTITUTION_NAME: 'Institution Name' } },
+    { title: 'Support contacts', description: 'Configure active communication channels.', icon: MessageSquare, keys: ['SUPPORT_PHONE', 'SUPPORT_EMAIL', 'WHATSAPP_LINK'], labels: { SUPPORT_PHONE: 'Support Hotline', SUPPORT_EMAIL: 'Official Support Email', WHATSAPP_LINK: 'WhatsApp number' } },
     { title: 'Password Recovery Policy', description: 'Control student self-service recovery limits.', icon: ShieldAlert, keys: ['AUTH_FORGOT_PASSWORD_MAX_REQUESTS', 'AUTH_FORGOT_PASSWORD_WINDOW_HOURS', 'AUTH_PASSWORD_RESET_COOLDOWN_DAYS'], labels: { AUTH_FORGOT_PASSWORD_MAX_REQUESTS: 'Max recovery requests', AUTH_FORGOT_PASSWORD_WINDOW_HOURS: 'Recovery window (hours)', AUTH_PASSWORD_RESET_COOLDOWN_DAYS: 'Reset cooldown (days)' } }
   ];
 
@@ -386,7 +386,7 @@ function SystemParamsTab() {
             <div className="space-y-2 text-center md:text-left flex-1">
                <h3 className="text-xl font-black uppercase italic tracking-tighter">Settings information</h3>
                <p className="text-[11px] font-bold text-brand-500/60 uppercase tracking-[0.2em] leading-relaxed max-w-2xl">
-                 All changes committed to the institutional matrix will PROFESSIONALLY RECALIBRATE student-facing terminals in real-time. Use caution when modifying situational **Support Links** to ensure navigational stability.
+                 Changes may affect student-facing pages. Check support contact details and links before saving.
                </p>
             </div>
          </div>

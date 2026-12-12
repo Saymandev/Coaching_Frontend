@@ -126,7 +126,7 @@ export default function TeacherDoubtsPage() {
             </div>
             <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Mentorship <span className="text-amber-500 text-3xl sm:text-4xl">Hub</span></h1>
           </div>
-          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60">Support &amp; Resolution Matrix</p>
+          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60">Student questions</p>
         </div>
         <div className="flex items-center gap-4 bg-muted/50 border border-border rounded-2xl px-4 sm:px-6 h-14 sm:h-16 shadow-2xl w-full sm:w-auto">
           <Zap className="h-5 w-5 sm:h-6 sm:w-6 text-amber-500" />
@@ -298,7 +298,7 @@ export default function TeacherDoubtsPage() {
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
                   <Zap className="h-4 w-4 text-amber-500" />
-                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 italic">Response Matrix</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 italic">Replies</h4>
                   <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                 </div>
 
@@ -348,7 +348,7 @@ export default function TeacherDoubtsPage() {
                   {(!currentDoubt?.replies || currentDoubt.replies.length === 0) && (
                     <div className="py-12 text-center space-y-3 opacity-20">
                       <Target className="h-10 w-10 mx-auto" />
-                      <p className="text-[9px] font-black uppercase tracking-[0.2em]">Awaiting tactical reinforcement...</p>
+                      <p className="text-[9px] font-black uppercase tracking-[0.2em]">No replies yet.</p>
                     </div>
                   )}
                 </div>
@@ -372,7 +372,7 @@ export default function TeacherDoubtsPage() {
                     </Button>
                   </div>
                   <Input 
-                    placeholder="DEPLOY MENTORSHIP INTELLIGENCE..."
+                    placeholder="Write a reply..."
                     className="h-14 bg-muted/50 border-border/50 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-foreground placeholder:text-muted-foreground/20"
                     value={replyContent} onChange={(e) => setReplyContent(e.target.value)}
                   />
@@ -403,14 +403,14 @@ export default function TeacherDoubtsPage() {
               <Activity className="h-10 w-10 text-white/10" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">Matrix <span className="text-white/5">Synced</span></h3>
+              <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">No questions found</h3>
               <p className="text-[10px] font-black text-muted-foreground/20 uppercase tracking-widest italic">No active query signals in your BATCH.</p>
             </div>
           </div>
         )}
       </div>
 
-      <MatrixPagination page={currentPage} totalPages={totalPages} total={total} onPageChange={setCurrentPage} label="Doubts" />
+      <MatrixPagination page={currentPage} totalPages={totalPages} total={total} onPageChange={setCurrentPage} label="questions" />
     </div>
   );
 }

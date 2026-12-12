@@ -79,14 +79,14 @@ export default function GlobalEvaluationsPage() {
             Academic  <span className="text-blue-500 not-italic">Evaluation Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Assessment Matrix <ChevronRight className="h-3 w-3" /> All Evaluative Tasks
+            Assessments <ChevronRight className="h-3 w-3" /> All assignments
           </div>
         </div>
 
         <div className="relative group w-full md:w-[350px]">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-blue-500 transition-colors" />
           <input 
-            placeholder="PROBE EVALUATIVE NODES..."
+            placeholder="Search assignments"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full bg-muted/50 border border-border focus:border-blue-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
@@ -118,7 +118,7 @@ export default function GlobalEvaluationsPage() {
             </div>
             <div className="space-y-1">
                <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Curriculum Tasks</span>
-               <h3 className="text-3xl font-black italic tracking-tighter">{assignments.length} Scholarly Assignments</h3>
+               <h3 className="text-3xl font-black italic tracking-tighter">{assignments.length} assignments</h3>
             </div>
          </Card>
 
@@ -130,7 +130,7 @@ export default function GlobalEvaluationsPage() {
             </div>
             <div className="space-y-1">
                <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Global Status</span>
-               <h3 className="text-3xl font-black italic tracking-tighter">Synchronized</h3>
+               <h3 className="text-3xl font-black italic tracking-tighter">Up to date</h3>
             </div>
          </Card>
       </div>

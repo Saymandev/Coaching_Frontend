@@ -90,7 +90,7 @@ export default function AccountantDashboardPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Fiscal Control</span>
           </div>
           <h1 className="text-2xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Treasury <span className="text-blue-500 not-italic">Nexus</span>
+            Accounts dashboard
           </h1>
         </div>
 
@@ -155,7 +155,7 @@ export default function AccountantDashboardPage() {
            <div className="relative z-10 space-y-6 md:space-y-8">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                  <div>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-blue-500">Liquidity Matrix</span>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-blue-500">Payment summary</span>
                     <h3 className="text-xl md:text-2xl font-black uppercase italic tracking-tighter">Revenue Velocity</h3>
                  </div>
                  <div className="flex items-center gap-4">
@@ -214,13 +214,13 @@ export default function AccountantDashboardPage() {
                  </div>
                  <div className="p-4 md:p-5 rounded-2xl md:rounded-3xl bg-background/10 border border-border backdrop-blur-sm">
                     <div className="flex items-center justify-between mb-1">
-                       <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-60 text-blue-200">Defaulter Nodes</span>
+                       <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-60 text-blue-200">Students with outstanding fees</span>
                        <AlertCircle className="h-4 w-4 opacity-40 text-blue-200" />
                     </div>
                     <span className="text-2xl md:text-3xl font-black tracking-tighter">৳{stats?.totalBalance || 0}</span>
                  </div>
                  <Button onClick={() => router.push("/accountant/defaulters")} className="w-full h-12 md:h-14 rounded-xl md:rounded-2xl bg-white text-blue-600 font-black uppercase tracking-widest hover:bg-white/90 transition-all gap-2 group-hover:scale-[1.02] text-[9px] md:text-[10px]">
-                    Audit Nodes <ArrowUpRight className="h-4 w-4" />
+                    View outstanding fees <ArrowUpRight className="h-4 w-4" />
                  </Button>
               </div>
            </Card>
@@ -232,18 +232,18 @@ export default function AccountantDashboardPage() {
                        <ShieldCheck className="h-4 w-4 md:h-5 md:w-5 text-blue-500" />
                     </div>
                     <div className="flex flex-col">
-                       <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-blue-500">Security Node</span>
-                       <h4 className="text-xs md:text-sm font-black uppercase italic tracking-tighter">Treasury Verified</h4>
+                       <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-blue-500">Account status</span>
+                       <h4 className="text-xs md:text-sm font-black uppercase italic tracking-tighter">Accounts overview</h4>
                     </div>
                  </div>
                  
                  <div className="flex-1 space-y-2 md:space-y-3">
                     <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-2 md:pb-3">
-                       <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Verified Flux</span>
+                       <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Verified payments</span>
                        <span>Daily Audit OK</span>
                     </div>
                     <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest border-b border-border/50 pb-2 md:pb-3">
-                       <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Ledger Sync</span>
+                       <span className="text-muted-foreground/40 text-[8px] md:text-[9px]">Payment records</span>
                        <span className="text-brand-500">Consistent</span>
                     </div>
                     <div className="flex items-center justify-between text-[9px] md:text-[10px] font-bold uppercase tracking-widest">
@@ -268,7 +268,7 @@ export default function AccountantDashboardPage() {
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-8 md:mb-10">
                <div>
                   <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Signal Audits</span>
-                  <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">Verification Nexus</h3>
+                  <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter">Payment verification</h3>
                </div>
                <Button onClick={handleBulkVerify} disabled={pendingPayments.length === 0 || isBulkVerifying} className="w-full sm:w-auto h-11 md:h-12 rounded-xl bg-brand-500/10 text-brand-500 border border-brand-500/20 hover:bg-brand-500 hover:text-black font-black uppercase tracking-widest transition-all disabled:opacity-30">
                   {isBulkVerifying ? "Verifying..." : `Bulk Verify (${pendingPayments.length})`}
@@ -290,7 +290,7 @@ export default function AccountantDashboardPage() {
                            </div>
                            <div className="flex flex-col overflow-hidden">
                               <span className="text-sm md:text-base font-black uppercase tracking-tight group-hover/item:text-brand-400 transition-colors truncate">
-                                 {(payment.student as any)?.user?.fullName || 'Student Node'}
+                                 {(payment.student as any)?.user?.fullName || 'Unknown student'}
                               </span>
                               <div className="flex flex-wrap items-center gap-2 md:gap-3">
                                  <span className="text-[8px] md:text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">Method: {payment.method}</span>

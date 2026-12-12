@@ -276,9 +276,7 @@ export default function StudentPaymentsPage() {
               md:tracking-widest
             "
           >
-            Verify your institutional contributions and
-            download official tax receipts for your
-            academic archives.
+            View your payments and download receipts.
           </p>
         </div>
 
@@ -320,7 +318,7 @@ export default function StudentPaymentsPage() {
                 md:text-[10px]
               "
             >
-              Active Ledger
+              Payment history
             </span>
 
             <span
@@ -335,7 +333,7 @@ export default function StudentPaymentsPage() {
                 md:text-xl
               "
             >
-              SYNCHRONIZED
+              Your payments
             </span>
           </div>
         </div>
@@ -362,7 +360,7 @@ export default function StudentPaymentsPage() {
               md:tracking-[0.4em]
             "
           >
-            Tactical Transaction History
+            Payment history
           </h3>
 
           {payments.length > 0 && (
@@ -466,8 +464,7 @@ export default function StudentPaymentsPage() {
                   sm:tracking-widest
                 "
               >
-                No transaction signals detected
-                in the ledger.
+                No payments found.
               </p>
             </div>
           ) : (
@@ -758,7 +755,7 @@ export default function StudentPaymentsPage() {
                               md:text-[10px]
                             "
                           >
-                            Amount Settled
+                            Amount paid
                           </span>
 
                           <h3
@@ -857,7 +854,7 @@ export default function StudentPaymentsPage() {
                                   md:tracking-widest
                                 "
                               >
-                                Settle Balance
+                                Pay outstanding balance
                               </Button>
                             )}
 
@@ -899,7 +896,7 @@ export default function StudentPaymentsPage() {
                             <Download className="mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
 
                             <span>
-                              Archive Receipt
+                              Download receipt
                             </span>
                           </Button>
                         </div>
@@ -1019,10 +1016,7 @@ export default function StudentPaymentsPage() {
                 md:tracking-widest
               "
             >
-              Your payments support the institutional
-              evolution. All transactions are recorded
-              in the central academic ledger for
-              maximum security and accountability.
+              Keep your receipts for your records. Contact the office if you have a question about a payment.
             </p>
           </div>
 
@@ -1050,7 +1044,7 @@ export default function StudentPaymentsPage() {
                 md:text-[10px]
               "
             >
-              Support Assistance
+              Payment support
             </span>
 
             <Button
@@ -1087,7 +1081,7 @@ export default function StudentPaymentsPage() {
                 md:tracking-widest
               "
             >
-              Contact Accountant
+              Contact accounts office
 
               <ArrowRight className="ml-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Button>

@@ -147,7 +147,7 @@ export const GuardianSidebar = () => {
                    <Zap className="h-3 w-3 text-amber-500 animate-pulse" />
                    <span className="text-[8px] font-black uppercase tracking-widest text-amber-500/60">Guardian Link Secure</span>
                 </div>
-                <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">System monitoring ward nodes in real-time.</p>
+                <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">View your student's progress and updates.</p>
              </div>
           )}
         </div>

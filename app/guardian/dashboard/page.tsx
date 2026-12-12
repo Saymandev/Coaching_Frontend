@@ -66,14 +66,14 @@ export default function GuardianDashboardPage() {
           onClick={() => {
             refetchWards();
             toast({
-              title: "Synchronization Initiated",
+              title: "Refresh started",
               description: "System is scanning for your linked students. Please wait.",
               className: "bg-amber-500 text-black font-black uppercase tracking-widest border-none"
             });
           }}
           className="bg-amber-500 text-black font-black uppercase tracking-widest px-8 rounded-xl hover:bg-amber-600 transition-all active:scale-95"
         >
-           Request Synchronization
+           Refresh information
         </Button>
       </div>
     );

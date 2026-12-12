@@ -92,7 +92,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <BookOpen className="h-5 w-5" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em]">BATCH Protocol: Distribution</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Assignment setup</span>
           </div>
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
             {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Assignment</span>
@@ -112,7 +112,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   <FormItem>
                     <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Task Designation</FormLabel>
                     <FormControl>
-                      <Input placeholder="E.g., Quantum Mechanics Application Paper..." {...field} className="h-12 bg-muted/50 border-border rounded-xl" />
+                      <Input placeholder="e.g. Chapter 2 practice questions" {...field} className="h-12 bg-muted/50 border-border rounded-xl" />
                     </FormControl>
                     <FormMessage className="text-[9px] uppercase font-bold text-red-400" />
                   </FormItem>
@@ -127,7 +127,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                     <FormLabel className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">Instructions & Objectives</FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Provide detailed submission parameters..." 
+                        placeholder="Enter assignment instructions..." 
                         className="bg-muted/50 border-border rounded-xl min-h-[120px]" 
                         {...field} 
                       />
@@ -182,7 +182,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                   name="status"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-500/60">Lifecycle State</FormLabel>
+                      <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-500/60">Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-background/40 border-border/50 rounded-xl h-12">
@@ -228,7 +228,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                    disabled={isLoading || isBatchesLoading || isCoursesLoading}
                    className="h-14 px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Task' : 'Deploy Protocol')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Save changes' : 'Create assignment')}
                  </Button>
               </div>
             </form>

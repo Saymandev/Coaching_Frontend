@@ -46,7 +46,7 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
                 <h3 className="text-sm font-black uppercase tracking-widest text-foreground">{title}</h3>
                 <div className="flex items-center gap-2 mt-0.5">
                    <div className="h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse" />
-                   <span className="text-[8px] font-black uppercase tracking-[0.2em] text-brand-500/60">Cinema Terminal Active</span>
+                   <span className="text-[8px] font-black uppercase tracking-[0.2em] text-brand-500/60">Video preview</span>
                 </div>
               </div>
             </div>
@@ -82,7 +82,7 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
              <div className="absolute top-4 left-4 pointer-events-none">
                 <div className="bg-background/40 backdrop-blur-xl border border-border rounded-xl px-3 py-1.5 flex items-center gap-2">
                    <ShieldCheck className="h-3 w-3 text-brand-500" />
-                   <span className="text-[8px] font-black uppercase tracking-widest text-foreground/80">Secured Transmission</span>
+                   <span className="text-[8px] font-black uppercase tracking-widest text-foreground/80">Video playback</span>
                 </div>
              </div>
           </div>
@@ -105,7 +105,7 @@ export const CinemaTerminal = ({ open, onOpenChange, title, videoUrl }: VideoPla
                 <div className="flex gap-3">
                    <div className="px-4 py-2 bg-muted/50 border border-border rounded-xl flex items-center gap-2">
                       <Zap className="h-3 w-3 text-brand-500" />
-                      <span className="text-[8px] font-black uppercase text-muted-foreground">Turbo Protocol</span>
+                      <span className="text-[8px] font-black uppercase text-muted-foreground">Video player</span>
                    </div>
                 </div>
              </div>

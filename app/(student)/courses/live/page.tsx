@@ -45,25 +45,25 @@ export default function LiveAcademyPage() {
                  <Video className="h-5 w-5 text-blue-700 dark:text-blue-400" />
               </div>
               <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Live <span className="text-blue-700 dark:text-blue-400">Academy</span>
+                Live classes
               </h1>
            </div>
-           <p className="ml-12 truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50">Real-time academic transmission hub</p>
+           <p className="ml-12 truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50">Join live classes and view your schedule.</p>
         </div>
 
         <div className="w-fit px-3 sm:px-4 py-2 rounded-full border border-border dark:border-border/50 bg-muted/50 flex items-center gap-2 sm:gap-3">
            <div className="h-2 w-2 rounded-full bg-brand-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
-           <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/80">Synchronized with Node</span>
+           <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/80">Class schedule</span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12">
 
-        {/* 2. Ongoing Transmissions (Left - Priority) */}
+        {/* 2. Live now (Left - Priority) */}
         <div className="lg:col-span-8 space-y-8">
            <div className="flex items-center gap-2 sm:gap-3 px-2">
               <Radio className="h-4 w-4 text-red-700 dark:text-red-500 animate-pulse" />
-              <h2 className="text-[10px] sm:text-sm font-black uppercase tracking-[0.18em] sm:tracking-[0.3em] text-red-700 dark:text-red-500/60">Ongoing Transmissions</h2>
+              <h2 className="text-[10px] sm:text-sm font-black uppercase tracking-[0.18em] sm:tracking-[0.3em] text-red-700 dark:text-red-500/60">Live now</h2>
            </div>
 
            {isStudentSessionsLoading ? (
@@ -107,12 +107,12 @@ export default function LiveAcademyPage() {
                            <div className="min-w-0 space-y-2">
                               <div className="flex items-center justify-center md:justify-start gap-3">
                                  <Badge className="bg-red-500 text-white border-none animate-pulse px-3 py-1 text-[10px] font-black uppercase tracking-widest">Live Now</Badge>
-                                 <span className="text-[9px] font-black text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-[0.2em]">Matrix: {session.batch?.name || 'Academic Node'}</span>
+                                 <span className="text-[9px] font-black text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-[0.2em]">Batch: {session.batch?.name || 'Not specified'}</span>
                               </div>
                               <h3 className="line-clamp-2 text-2xl sm:text-3xl font-black uppercase tracking-tighter leading-tight italic group-hover:text-red-400 transition-colors">{session.title}</h3>
                            </div>
                            <p className="text-sm font-bold text-muted-foreground dark:text-muted-foreground/60 max-w-lg mb-6 leading-relaxed">
-                              Accessing the current academic broadcast to synchronize with curriculum progress protocols.
+                              Join the live class to study with your teacher.
                            </p>
                         </div>
 
@@ -136,17 +136,17 @@ export default function LiveAcademyPage() {
            )}
         </div>
 
-        {/* 3. Temporal Schedule (Right) */}
+        {/* 3. Upcoming classes (Right) */}
         <div className="lg:col-span-4 space-y-8">
            <div className="flex items-center gap-3 px-2">
               <CalendarDays className="h-4 w-4 text-blue-700 dark:text-blue-400/60" />
-              <h2 className="text-sm font-black uppercase tracking-[0.3em] text-blue-700 dark:text-blue-400/60">Temporal Schedule</h2>
+              <h2 className="text-sm font-black uppercase tracking-[0.3em] text-blue-700 dark:text-blue-400/60">Upcoming classes</h2>
            </div>
 
            <div className="space-y-4">
               {upcomingSessions.length === 0 ? (
                  <div className="h-64 flex flex-col items-center justify-center text-muted-foreground dark:text-muted-foreground/20 italic rounded-[2.5rem] border border-border dark:border-border/50 bg-muted/30">
-                    <span className="text-[10px] font-black uppercase tracking-widest">Schedule Clear</span>
+                    <span className="text-[10px] font-black uppercase tracking-widest">No upcoming classes</span>
                  </div>
               ) : (
                  upcomingSessions.map((session: any) => (
@@ -176,9 +176,9 @@ export default function LiveAcademyPage() {
            <div className="p-5 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] bg-indigo-500/10 border border-indigo-500/20 relative overflow-hidden group hover:bg-indigo-500/20 transition-all">
               <div className="absolute top-0 right-0 p-12 -m-4 bg-indigo-500/10 blur-2xl rounded-full" />
               <div className="relative z-10 space-y-4">
-                 <h4 className="text-xs font-black uppercase tracking-widest text-indigo-700 dark:text-indigo-400">Tactical Tip</h4>
+                 <h4 className="text-xs font-black uppercase tracking-widest text-indigo-700 dark:text-indigo-400">Reminder</h4>
                  <p className="text-[11px] leading-relaxed text-muted-foreground dark:text-muted-foreground/70 italic uppercase font-bold">
-                    Mark your calendar nodes for institutional updates to ensure zero latency in curriculum sync.
+                    Check your class schedule regularly so you do not miss a session.
                  </p>
               </div>
            </div>

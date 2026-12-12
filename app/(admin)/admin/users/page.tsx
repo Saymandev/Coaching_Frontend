@@ -82,7 +82,7 @@ export default function UsersManagementPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm('Are you sure you want to expunge this identity? This action is irreversible.')) {
+    if (confirm('Delete this user? This action cannot be undone.')) {
         setIsDeletingId(id);
         await deleteUser.mutateAsync(id);
         setIsDeletingId(undefined);
@@ -124,7 +124,7 @@ export default function UsersManagementPage() {
             Users
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-3 max-w-xl leading-relaxed">
-            Centralized terminal for STUDENT synthesis, role recalibration, and institutional access control across all academy nodes.
+            Manage user accounts, roles and access permissions.
           </p>
         </div>
         <Button 
@@ -177,7 +177,7 @@ export default function UsersManagementPage() {
         <ShieldAlert className="h-6 w-6 text-red-500 shrink-0" />
         <div>
            <h4 className="text-sm font-medium text-red-500 mb-1">Security Advisory</h4>
-           <p className="text-[10px] text-muted-foreground leading-relaxed font-medium uppercase tracking-wider"> Identities created here have immediate access to their respective institutional terminals. Ensure all metadata parameters are verified before synthesis.</p>
+           <p className="text-[10px] text-muted-foreground leading-relaxed font-medium uppercase tracking-wider"> New users receive access based on their assigned role. Verify the account details before saving.</p>
         </div>
       </div>
     </div>

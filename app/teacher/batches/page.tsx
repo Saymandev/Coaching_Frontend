@@ -59,10 +59,10 @@ export default function TeacherBatchesPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Curriculum BATCH: Assigned Batches</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Batch  <span className="text-brand-500 not-italic">Intelligence Matrix</span>
+            My batches
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Mentorship Nodes <ChevronRight className="h-3 w-3" /> Active Curriculum
+            Assigned batches <ChevronRight className="h-3 w-3" /> Active Curriculum
           </div>
         </div>
 
@@ -178,7 +178,7 @@ export default function TeacherBatchesPage() {
 
                      <Link href={`/teacher/batches/${batch._id}`}>
                        <Button className="w-full h-14 rounded-2xl bg-white/[0.03] hover:bg-brand-500 hover:text-black border border-border group-hover:border-brand-500/40 text-[10px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
-                          Initialize Command Room <ArrowUpRight className="h-4 w-4" />
+                          View batch <ArrowUpRight className="h-4 w-4" />
                        </Button>
                      </Link>
                   </div>
