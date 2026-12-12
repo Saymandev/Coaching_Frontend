@@ -54,7 +54,7 @@ const studentNavItems = [
   },
   ...(personalLearningEnabled ? [{
     name: 'Personal learning',
-    items: [{ name: 'Mistake notebook', href: '/courses/learning', icon: BookOpen }, { name: 'Saved questions', href: '/courses/learning/saved', icon: Bookmark }, { name: 'Revision center', href: '/courses/learning/revision', icon: CalendarCheck }],
+    items: [{ name: 'Learning overview', href: '/courses/learning/overview', icon: LayoutGrid }, { name: 'Mistake notebook', href: '/courses/learning', icon: BookOpen }, { name: 'Saved questions', href: '/courses/learning/saved', icon: Bookmark }, { name: 'Revision center', href: '/courses/learning/revision', icon: CalendarCheck }],
   }] : []),
   {
     name: 'Reports',
