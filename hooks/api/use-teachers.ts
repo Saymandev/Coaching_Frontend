@@ -18,14 +18,14 @@ export const useTeachers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
-        title: "STUDENT Added",
+        title: "Teacher added",
         description: "Teacher successfully added.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Synthesis Terminated",
-        description: error.response?.data?.message || "Failed to add teacher identity.",
+        title: "Could not add teacher",
+        description: error.response?.data?.message || "Please check the details and try again.",
         variant: "destructive",
       });
     },
@@ -37,14 +37,14 @@ export const useTeachers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
-        title: "STUDENT Updated",
-        description: "Teacher metadata successfully updated.",
+        title: "Teacher updated",
+        description: "Teacher details saved.",
       });
     },
     onError: (error: any) => {
       toast({
         title: "Update Failed",
-        description: error.response?.data?.message || "Failed to update teacher metadata.",
+        description: error.response?.data?.message || "Could not save teacher details.",
         variant: "destructive",
       });
     },
@@ -55,14 +55,14 @@ export const useTeachers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teachers'] });
       toast({
-        title: "STUDENT Expunged",
+        title: "Teacher removed",
         description: "Teacher successfully removed.",
       });
     },
     onError: () => {
       toast({
-        title: "Expulsion Failed",
-        description: "Failed to remove teacher identity.",
+        title: "Could not remove teacher",
+        description: "Please try again.",
         variant: "destructive",
       });
     },
