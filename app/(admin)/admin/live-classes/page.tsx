@@ -60,10 +60,10 @@ export default function AdminLiveClassesPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-4xl font-black uppercase tracking-tighter italic flex items-center gap-4">
-            Academy <span className="text-brand-500 underline decoration-brand-500/30">Theater</span>
+            Live classes
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
-            Deploy and manage real-time academic broadcasts across cohorts.
+            Schedule and manage live classes for your batches.
           </p>
         </div>
         <Button 
@@ -77,7 +77,7 @@ export default function AdminLiveClassesPage() {
       <div className="flex items-center gap-4 p-4 rounded-[2rem] border border-blue-500/10 bg-blue-500/5 backdrop-blur-sm">
          <ShieldAlert className="h-5 w-5 text-blue-400" />
          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-300">
-            Ensure broadcast protocols (Zoom/Meet) are synchronized with the academy schedule for optimal latency.
+            Check the meeting link and class schedule before sharing with students.
          </span>
       </div>
 
