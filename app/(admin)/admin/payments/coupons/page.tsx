@@ -40,13 +40,13 @@ export default function CouponsPage() {
       queryClient.invalidateQueries({ queryKey: ['admin-coupons'] });
       setIsCreating(false);
       toast({
-        title: 'Campaign Initialized',
-        description: 'New promotional token successfully synchronized with the institutional ledger.',
+        title: 'Coupon created',
+        description: 'Your new coupon has been saved.',
       });
     },
     onError: (error: any) => {
       toast({
-        title: 'Initialization Failed',
+        title: 'Could not create coupon',
         description: error.response?.data?.message || 'Verification error encountered.',
         variant: 'destructive'
       });
@@ -60,13 +60,13 @@ export default function CouponsPage() {
       queryClient.invalidateQueries({ queryKey: ['admin-coupons'] });
       toast({
         title: 'Strategy Updated',
-        description: 'The promotional marker has been successfully decommissioned.',
+        description: 'The coupon has been removed.',
       });
     },
     onError: (error: any) => {
       toast({
         title: 'Action Failed',
-        description: error.response?.data?.message || 'Could not decommission the token.',
+        description: error.response?.data?.message || 'Could not remove the coupon.',
         variant: 'destructive'
       });
     }
@@ -94,10 +94,10 @@ export default function CouponsPage() {
              <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3">Financial BATCH</Badge>
           </div>
           <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic leading-none">
-            Coupon <span className="text-brand-500">Registry</span>
+            Coupons
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 max-w-xl">
-             Strategize promotional campaigns and define scholarship discount protocols for target student cohorts.
+             Create and manage discounts for student enrollments.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export default function CouponsPage() {
           onClick={() => setIsCreating(true)}
           className="h-14 px-8 rounded-2xl bg-white text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-white/5 hover:bg-brand-500 hover:text-black"
         >
-          <Plus className="mr-2 h-4 w-4" /> Initialize Campaign
+          <Plus className="mr-2 h-4 w-4" /> Create coupon
         </Button>
       </div>
 
@@ -191,7 +191,7 @@ export default function CouponsPage() {
              </div>
              <h3 className="text-xl font-black uppercase italic tracking-tighter">No Active Campaigns</h3>
              <p className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest mt-2 max-w-xs">
-                The institutional ledger shows no promotional markers. Initialize a campaign to stimulate enrollments.
+                No coupons yet. Create a coupon to offer enrollment discounts.
              </p>
           </div>
         )}
