@@ -89,7 +89,7 @@ export default function PracticeBuilderPage() {
         <Link href="/courses/exams" className="inline-flex min-h-10 items-center gap-1 text-sm text-muted-foreground"><ChevronLeft size={16} /> Exams</Link>
         <h1 className="text-2xl font-bold sm:text-3xl">Create your practice exam</h1>
         <p className="text-sm text-muted-foreground">Pick ended exams from your batch and practise at your own pace.</p>
-        {personalLearningEnabled && <Link href="/courses/learning" className="inline-block text-sm font-medium underline underline-offset-4">Practise your incorrect or skipped answers</Link>}
+        {personalLearningEnabled && <Link href="/courses/learning/overview" className="inline-block text-sm font-medium underline underline-offset-4">Open My Learning</Link>}
       </header>
       <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <section className="min-w-0 rounded-2xl border border-border bg-card p-4 sm:p-6">
