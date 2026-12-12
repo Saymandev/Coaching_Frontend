@@ -531,7 +531,7 @@ export default function AdminAcademicLeaderboardPage() {
             </span>
           </div>
 
-          <h1 className="text-4xl font-black uppercase italic leading-none tracking-tighter md:text-6xl">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Academic{' '}
             <span className="text-brand-500">
               Rank
