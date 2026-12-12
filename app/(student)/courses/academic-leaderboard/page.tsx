@@ -70,7 +70,7 @@ export default function AcademicLeaderboardPage() {
               <Trophy className="h-6 w-6" />
               <span className="text-[10px] font-black uppercase tracking-[0.25em]">Academic performance</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black uppercase italic tracking-tight">Course Academic Leaderboard</h1>
+            <h1 className=" tracking-tight text-2xl sm:text-3xl font-semibold tracking-tight">Academic rank</h1>
             <p className="max-w-2xl text-sm text-muted-foreground">
               Weighted result percentage from completed, graded exams. Students appear after at least three eligible exams in this course.
             </p>
