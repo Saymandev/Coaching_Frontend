@@ -41,7 +41,7 @@ export const Sidebar = () => {
       )}
     >
       {/* Brand Header */}
-      <div className={cn("flex h-20 items-center", isSidebarOpen ? "justify-between p-6" : "justify-center p-3")}>
+      <div className={cn("flex h-20 items-center", isSidebarOpen ? "justify-between px-4 py-3" : "justify-center p-3")}>
         <AnimatePresence>
           {isSidebarOpen && (
             <motion.div
@@ -51,7 +51,7 @@ export const Sidebar = () => {
               className="flex items-center gap-2"
             >
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png?v=20261019" alt="Logo" className="w-full h-full object-contain p-1" /></div>
-              <span className="text-lg font-black tracking-tighter uppercase italic truncate">{brandName}</span>
+              <span className="text-sm font-semibold leading-snug min-w-0">{brandName}</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -68,11 +68,11 @@ export const Sidebar = () => {
       </div>
 
       {/* Navigation */}
-      <div className={cn("flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide", isSidebarOpen ? "space-y-8 p-4" : "space-y-1 p-2")}>
+      <div className={cn("flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide", isSidebarOpen ? "space-y-4 p-3" : "space-y-1 p-2")}>
         {navigationItems.map((section, idx) => (
           <div key={idx} className={cn(isSidebarOpen ? "space-y-2" : "space-y-1")}>
             {isSidebarOpen && section.name !== 'Dashboard' && (
-              <h3 className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
+              <h3 className="px-3 text-xs font-medium text-muted-foreground">
                 {section.name}
               </h3>
             )}
@@ -96,11 +96,11 @@ export const Sidebar = () => {
           variant="ghost" 
           onClick={() => logout()}
           disabled={isLoggingOut}
-        title="Logout"
+        title="Sign out"
         className={cn("w-full justify-start gap-4 h-12 rounded-xl text-red-500 hover:text-red-400 hover:bg-red-500/5", !isSidebarOpen && "justify-center px-0 h-11 w-11")}
         >
            <LogOut className="h-5 w-5 shrink-0" />
-           {isSidebarOpen && <span className="text-xs font-bold uppercase tracking-widest">{isLoggingOut ? 'Terminating...' : 'LOGOUT'}</span>}
+           {isSidebarOpen && <span className="text-sm font-medium">{isLoggingOut ? 'Signing out...' : 'Sign out'}</span>}
         </Button>
       </div>
     </motion.aside>
@@ -115,8 +115,9 @@ const SidebarLink = ({ item, isOpen, isActive }: { item: SidebarItem, isOpen: bo
       href={item.href}
       title={!isOpen ? item.name : undefined}
       aria-label={item.name}
+      aria-current={isActive ? "page" : undefined}
       className={cn(
-        "flex items-center gap-4 px-4 h-11 rounded-xl transition-all group relative",
+        "flex items-center gap-3 px-3 h-11 rounded-lg transition-all group relative",
         isActive 
           ? "bg-muted/50 text-brand-500 font-bold" 
           : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
@@ -125,7 +126,7 @@ const SidebarLink = ({ item, isOpen, isActive }: { item: SidebarItem, isOpen: bo
     >
       <item.icon className={cn("h-5 w-5 shrink-0", isActive && "text-brand-500")} />
       {isOpen && (
-        <span className="text-[11px] font-bold uppercase tracking-widest truncate">
+        <span className="text-sm font-medium truncate">
           {item.name}
         </span>
       )}
