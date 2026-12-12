@@ -25,7 +25,7 @@ export function NexusPresenceCheckin({ summary, onScan }: NexusPresenceCheckinPr
              </div>
              <div>
                 <h3 className="text-xl font-black uppercase italic tracking-tighter">Attendance <span className="text-blue-700 dark:text-blue-400">Record</span></h3>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/40">Engagement Tracking</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/40">Attendance tracking</p>
              </div>
           </div>
 
