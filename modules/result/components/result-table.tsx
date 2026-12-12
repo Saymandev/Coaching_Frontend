@@ -55,7 +55,7 @@ export const ResultTable = ({
     return (
       <div className="w-full h-64 flex flex-col items-center justify-center gap-4 border border-border/50 rounded-[2rem] bg-muted/50">
         <Activity className="h-8 w-8 text-brand-500 animate-spin" />
-        <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Synchronizing Performance Data...</span>
+        <span className="text-sm font-medium text-muted-foreground">Loading results...</span>
       </div>
     );
   }
@@ -78,11 +78,11 @@ export const ResultTable = ({
                 />
               </TableHead>
             )}
-            <TableHead className={`text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 ${onSelect ? 'pl-4' : 'pl-8'}`}>Academic STUDENT (Student)</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Score Vector</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Exam Name</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Submission Index</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pr-8 h-16 text-right">Insight</TableHead>
+            <TableHead className={`text-sm font-medium text-muted-foreground h-16 ${onSelect ? 'pl-4' : 'pl-8'}`}>Academic STUDENT (Student)</TableHead>
+            <TableHead className="text-sm font-medium text-muted-foreground h-16 text-center">Score</TableHead>
+            <TableHead className="text-sm font-medium text-muted-foreground h-16 text-center">Exam Name</TableHead>
+            <TableHead className="text-sm font-medium text-muted-foreground h-16 text-center">Submission Index</TableHead>
+            <TableHead className="text-sm font-medium text-muted-foreground pr-8 h-16 text-right">Insight</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -91,7 +91,7 @@ export const ResultTable = ({
               <TableCell colSpan={5} className="h-48 text-center border-border/50">
                 <div className="flex flex-col items-center justify-center gap-2 opacity-20">
                   <GraduationCap className="h-10 w-10" />
-                  <span className="text-xs font-black uppercase tracking-widest">No Submissions Recorded for this Matrix</span>
+                  <span className="text-xs font-black uppercase tracking-widest">No results found</span>
                 </div>
               </TableCell>
             </TableRow>
