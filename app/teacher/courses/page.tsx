@@ -58,7 +58,7 @@ export default function TeacherCoursesPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Curriculum: Assigned Modules</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Assigned  <span className="text-blue-500 not-italic">Course Nodes</span>
+            Assigned courses
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Academic LIST <ChevronRight className="h-3 w-3" /> Mentor Verification
@@ -68,7 +68,7 @@ export default function TeacherCoursesPage() {
         <div className="relative group w-full md:w-[350px]">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-blue-500 transition-colors" />
           <input 
-            placeholder="PROBE CURRICULUM MATRIX..."
+            placeholder="Search courses"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full bg-muted/50 border border-border focus:border-blue-500/40 rounded-2xl h-14 pl-12 pr-6 outline-none transition-all text-[9px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
@@ -84,7 +84,7 @@ export default function TeacherCoursesPage() {
       ) : filteredCourses?.length === 0 ? (
         <div className="py-20 text-center border border-dashed border-border rounded-[3rem]">
            <Layout className="h-10 w-10 text-muted-foreground/20 mx-auto mb-4" />
-           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No assigned curriculum nodes detected</p>
+           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">No assigned courses found.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -139,7 +139,7 @@ export default function TeacherCoursesPage() {
 
                   <Link href={`/teacher/courses/${course._id}`}>
                     <Button className="w-full h-14 rounded-2xl bg-white/[0.03] hover:bg-blue-500 hover:text-black border border-border group-hover:border-blue-500/40 text-[10px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
-                       Enter Instruction Terminal <ArrowUpRight className="h-4 w-4" />
+                       Open course <ArrowUpRight className="h-4 w-4" />
                     </Button>
                   </Link>
                </div>
