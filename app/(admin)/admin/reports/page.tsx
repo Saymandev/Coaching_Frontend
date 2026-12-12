@@ -199,10 +199,10 @@ export default function ReportsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Intelligence</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Finance</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none text-foreground">
-            Institutional  <span className="text-brand-500 not-italic">Reports</span>
+          <h1 className=" text-foreground text-2xl sm:text-3xl font-semibold tracking-tight">
+            Financial reports
           </h1>
           <div className="max-w-full flex items-center gap-2 text-[9px] sm:text-xs font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Audit Engine <ChevronRight className="h-3 w-3" /> STUDENT Diagnostics
@@ -255,7 +255,7 @@ export default function ReportsPage() {
                <div className="h-10 w-10 rounded-xl bg-background/10 flex items-center justify-center">
                   <TrendingUp className="h-5 w-5" />
                </div>
-               <span className="text-[9px] font-black uppercase tracking-widest bg-background/10 px-2 py-1 rounded-full">Net Profit</span>
+               <span className="text-sm font-medium bg-background/10 px-2 py-1 rounded-full">Net Profit</span>
             </div>
             <div className="space-y-1 relative z-10">
                <h4 className="text-3xl font-black italic tracking-tighter leading-none">
@@ -270,7 +270,7 @@ export default function ReportsPage() {
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
                   <ArrowUpRightIcon className="h-5 w-5 text-blue-500" />
                </div>
-               <span className="text-[9px] font-black uppercase tracking-widest text-blue-500">Incomes</span>
+               <span className="text-sm font-medium text-blue-500">Incomes</span>
             </div>
             <div className="space-y-1">
                <h4 className="text-3xl font-black italic tracking-tighter leading-none text-foreground">
@@ -285,13 +285,13 @@ export default function ReportsPage() {
                <div className="h-10 w-10 rounded-xl bg-red-500/10 flex items-center justify-center border border-red-500/20">
                   <TrendingDown className="h-5 w-5 text-red-500" />
                </div>
-               <span className="text-[9px] font-black uppercase tracking-widest text-red-500">Expenses</span>
+               <span className="text-sm font-medium text-red-500">Expenses</span>
             </div>
             <div className="space-y-1">
                <h4 className="text-3xl font-black italic tracking-tighter leading-none text-foreground">
                  ৳{profitability?.totalExpenses.toLocaleString() || '0'}
                </h4>
-               <p className="text-[9px] font-bold uppercase text-muted-foreground">Institutional Outgoings</p>
+               <p className="text-[9px] font-bold uppercase text-muted-foreground">Expenses</p>
             </div>
          </div>
 
@@ -300,7 +300,7 @@ export default function ReportsPage() {
                <div className="h-10 w-10 rounded-xl bg-background/5 flex items-center justify-center border border-black/10">
                   <Wallet className="h-5 w-5" />
                </div>
-               <span className="text-[9px] font-black uppercase tracking-widest text-black/40">Vault Balance</span>
+               <span className="text-sm font-medium text-black/40">Vault Balance</span>
             </div>
             <div className="space-y-1">
                <h4 className="text-3xl font-black italic tracking-tighter leading-none">
@@ -315,8 +315,8 @@ export default function ReportsPage() {
          <div className="lg:col-span-2 p-4 sm:p-8 lg:p-10 rounded-[2rem] sm:rounded-[3rem] bg-muted/50 border border-border/50 space-y-6 sm:space-y-8 min-h-[480px] sm:min-h-[600px] flex flex-col shadow-2xl">
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center shrink-0">
                <div className="space-y-1">
-                 <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-brand-500">Unified Tactical Ledger</h3>
-                 <p className="text-[9px] font-bold text-muted-foreground uppercase">Income, Costs & Withdrawals Matrix</p>
+                 <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-brand-500">Transactions</h3>
+                 <p className="text-[9px] font-bold text-muted-foreground uppercase">Income, expenses and withdrawals</p>
                </div>
                <div className="grid grid-cols-2 gap-2 sm:flex">
                  <button onClick={() => setIsExpenseModalOpen(true)} className="h-10 px-3 sm:px-4 rounded-xl bg-red-500/10 text-red-500 text-[8px] sm:text-[9px] font-black uppercase tracking-[0.06em] sm:tracking-widest border border-red-500/20 hover:bg-red-500 hover:text-white transition-all flex items-center justify-center gap-2 shadow-lg shadow-red-500/5">
@@ -332,23 +332,23 @@ export default function ReportsPage() {
                <table className="min-w-[700px] w-full text-left border-collapse text-foreground">
                   <thead className="bg-muted/50 sticky top-0 z-20">
                      <tr>
-                        <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground rounded-tl-2xl">Ledger Date</th>
-                        <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground">Resource / Event</th>
-                        <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground text-center">Inflow/Outflow</th>
-                        <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground text-right rounded-tr-2xl">Sync Result</th>
+                        <th className="py-4 px-6 text-sm font-medium text-muted-foreground rounded-tl-2xl">Date</th>
+                        <th className="py-4 px-6 text-sm font-medium text-muted-foreground">Resource / Event</th>
+                        <th className="py-4 px-6 text-sm font-medium text-muted-foreground text-center">Inflow/Outflow</th>
+                        <th className="py-4 px-6 text-sm font-medium text-muted-foreground text-right rounded-tr-2xl">Status</th>
                      </tr>
                   </thead>
                   <tbody className="divide-y divide-white/5">
                      {isLedgerLoading ? (
                        <tr>
                          <td colSpan={4} className="py-20 text-center animate-pulse">
-                           <span className="text-[10px] font-black uppercase tracking-widest opacity-20">Processing Synchronization Protocol...</span>
+                           <span className="text-sm font-medium opacity-20">Loading transactions...</span>
                          </td>
                        </tr>
                      ) : !globalLedger || globalLedger.length === 0 ? (
                        <tr>
                          <td colSpan={4} className="py-20 text-center">
-                           <span className="text-[10px] font-black uppercase tracking-widest opacity-10">No Operational Data Detected in Ledger</span>
+                           <span className="text-sm font-medium opacity-10">No transactions found</span>
                          </td>
                        </tr>
                      ) : globalLedger.slice((page - 1) * limit, page * limit).map((tx: any, i: number) => (
@@ -438,7 +438,7 @@ export default function ReportsPage() {
                <div className="relative z-10">
                    <div className="h-12 w-full rounded-2xl bg-background border border-border flex items-center justify-center gap-3">
                      <Zap className="h-4 w-4 text-brand-500 animate-pulse" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-brand-500">Live Encryption: active</span>
+                     <span className="text-sm font-medium text-brand-500">Live Encryption: active</span>
                    </div>
                </div>
             </div>
@@ -461,7 +461,7 @@ export default function ReportsPage() {
                           style={{ width: profitability?.netProfit > 0 ? `${Math.min(100, (profitability.totalWithdrawals / profitability.netProfit) * 100)}%` : '0%' }}
                         />
                      </div>
-                     <div className="flex justify-between text-[9px] font-black uppercase text-muted-foreground/50">
+                     <div className="flex justify-between text-[9px] font-black uppercase text-muted-foreground">
                         <span>Reinvested Portfolio</span>
                         <span>{profitability?.netProfit > 0 ? ((profitability.totalWithdrawals / profitability.netProfit) * 100).toFixed(1) : 0}% Withdrawn</span>
                      </div>
@@ -479,12 +479,12 @@ export default function ReportsPage() {
                    <DialogTitle className="text-2xl font-black uppercase tracking-tighter italic text-foreground">
                      Student <span className="text-brand-500">Profile Report</span>
                    </DialogTitle>
-                   <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">STUDENT Identification Protocol: {report?.profile?.studentId}</p>
+                   <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Student ID: {report?.profile?.studentId}</p>
                 </div>
                 <div className="flex gap-4 no-print">
                    <button 
                      onClick={handleDownloadPDF}
-                     className="h-10 px-6 rounded-xl bg-muted text-foreground text-[9px] font-black uppercase tracking-widest border border-border hover:bg-white/15 transition-all flex items-center gap-2"
+                     className="h-10 px-6 rounded-xl bg-muted text-foreground text-sm font-medium border border-border hover:bg-white/15 transition-all flex items-center gap-2"
                    >
                      <Download className="h-3.5 w-3.5" /> Download PDF
                    </button>
@@ -509,12 +509,12 @@ export default function ReportsPage() {
                            <h2 className="text-xl sm:text-3xl break-words font-black uppercase tracking-tighter italic text-foreground">{report.profile.fullName}</h2>
                            <div className="flex flex-wrap gap-2 sm:gap-3">
                               <span className="text-[10px] font-black text-brand-500 uppercase bg-brand-500/10 py-1 px-3 rounded-full border border-brand-500/20">{report.profile.batch}</span>
-                              <span className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest">{report.profile.studentId}</span>
+                              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">{report.profile.studentId}</span>
                            </div>
                         </div>
                      </div>
                      <div className="text-left sm:text-right">
-                        <div className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest mb-1">Intelligence XP</div>
+                        <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Experience points (XP)</div>
                         <div className="text-4xl font-black text-brand-500 italic">{report.academic.totalXP || 0}</div>
                      </div>
                   </div>
@@ -528,7 +528,7 @@ export default function ReportsPage() {
                        <div key={i} className="p-4 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] bg-white/[0.03] border border-border/50 space-y-3">
                           <div className="flex justify-between items-center">
                              <stat.icon className={cn("h-4 w-4", stat.color)} />
-                             <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">{stat.label}</span>
+                             <span className="text-sm font-medium text-muted-foreground">{stat.label}</span>
                           </div>
                           <div className="text-2xl font-black uppercase italic tracking-tighter text-foreground">{stat.value}</div>
                        </div>
@@ -541,10 +541,10 @@ export default function ReportsPage() {
                         <table className="min-w-[620px] w-full text-left border-collapse">
                            <thead className="bg-muted/50">
                               <tr>
-                                 <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground">Exam Name</th>
-                                 <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground text-center">Marks</th>
-                                 <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground text-center">Percentage</th>
-                                 <th className="py-4 px-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground text-right">Date</th>
+                                 <th className="py-4 px-6 text-sm font-medium text-muted-foreground">Exam Name</th>
+                                 <th className="py-4 px-6 text-sm font-medium text-muted-foreground text-center">Marks</th>
+                                 <th className="py-4 px-6 text-sm font-medium text-muted-foreground text-center">Percentage</th>
+                                 <th className="py-4 px-6 text-sm font-medium text-muted-foreground text-right">Date</th>
                               </tr>
                            </thead>
                            <tbody className="divide-y divide-white/5">
@@ -666,13 +666,13 @@ export default function ReportsPage() {
             <DialogTitle className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">
               Record <span className="text-red-500">Expenditure</span>
             </DialogTitle>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Financial Outflow Protocol</p>
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Expense details</p>
           </DialogHeader>
 
           <form onSubmit={(e) => handleFinancialOperation(e, 'EXPENSE')} className="space-y-6 mt-6">
              <div className="space-y-4">
                <div className="space-y-1">
-                 <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Expense Rationale</label>
+                 <label className="text-sm font-medium text-muted-foreground ml-1">Expense Rationale</label>
                  <input 
                    name="title" 
                    required
@@ -683,7 +683,7 @@ export default function ReportsPage() {
 
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                  <div className="space-y-1">
-                   <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Remittance Value</label>
+                   <label className="text-sm font-medium text-muted-foreground ml-1">Remittance Value</label>
                    <input 
                      name="amount" 
                      type="number"
@@ -693,10 +693,10 @@ export default function ReportsPage() {
                    />
                  </div>
                  <div className="space-y-1">
-                   <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Category</label>
+                   <label className="text-sm font-medium text-muted-foreground ml-1">Category</label>
                    <select 
                      name="category"
-                     className="w-full h-14 px-5 rounded-2xl bg-muted/50 border border-border focus:border-red-500/50 outline-none text-[10px] font-black uppercase tracking-widest transition-all appearance-none text-foreground"
+                     className="w-full h-14 px-5 rounded-2xl bg-muted/50 border border-border focus:border-red-500/50 outline-none text-sm font-medium transition-all appearance-none text-foreground"
                    >
                      <option value="RENT">Rent</option>
                      <option value="SALARY">Salary</option>
@@ -709,7 +709,7 @@ export default function ReportsPage() {
                </div>
 
                <div className="space-y-1">
-                 <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Voucher Attachment (Audit Ready)</label>
+                 <label className="text-sm font-medium text-muted-foreground ml-1">Voucher Attachment (Audit Ready)</label>
                  <div 
                    onClick={() => fileInputRef.current?.click()}
                    className="w-full h-24 rounded-2xl border-2 border-dashed border-border flex flex-col items-center justify-center gap-2 hover:border-red-500/30 transition-all cursor-pointer group"
@@ -728,7 +728,7 @@ export default function ReportsPage() {
                    ) : (
                      <>
                        <Receipt className="h-6 w-6 text-white/20 group-hover:text-red-500 transition-colors" />
-                       <span className="text-[8px] font-black uppercase tracking-widest text-white/20 group-hover:text-muted-foreground/50">Upload Receipt (Image)</span>
+                       <span className="text-sm font-medium text-white/20 group-hover:text-muted-foreground">Upload Receipt (Image)</span>
                      </>
                    )}
                  </div>
@@ -740,7 +740,7 @@ export default function ReportsPage() {
                disabled={isSubmitting}
                className="w-full h-14 rounded-2xl bg-red-500 text-black text-[10px] font-black uppercase tracking-[0.2em] hover:bg-red-400 transition-all shadow-xl shadow-red-500/10 flex items-center justify-center gap-3 disabled:opacity-50"
              >
-               {isSubmitting ? 'Synchronizing...' : (
+               {isSubmitting ? 'Saving...' : (
                  <>
                    <Plus className="h-4 w-4" /> Finalize Expenditure
                  </>
@@ -762,7 +762,7 @@ export default function ReportsPage() {
 
           <form onSubmit={(e) => handleFinancialOperation(e, 'WITHDRAWAL')} className="space-y-6 mt-6">
              <div className="p-6 rounded-2xl bg-brand-500/5 border border-brand-500/10 space-y-2">
-                <div className="flex justify-between items-center text-[9px] font-black uppercase tracking-widest text-brand-500/60">
+                <div className="flex justify-between items-center text-sm font-medium text-brand-500/60">
                    <span>Available Liquidity</span>
                    <Wallet className="h-3 w-3" />
                 </div>
@@ -771,7 +771,7 @@ export default function ReportsPage() {
 
              <div className="space-y-4">
                 <div className="space-y-1">
-                   <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Withdrawal Purpose</label>
+                   <label className="text-sm font-medium text-muted-foreground ml-1">Withdrawal Purpose</label>
                    <input 
                      name="title" 
                      required
@@ -780,7 +780,7 @@ export default function ReportsPage() {
                    />
                 </div>
                 <div className="space-y-1">
-                   <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Retrieved Value</label>
+                   <label className="text-sm font-medium text-muted-foreground ml-1">Retrieved Value</label>
                    <input 
                      name="amount" 
                      type="number"
