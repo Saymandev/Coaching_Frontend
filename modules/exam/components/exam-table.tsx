@@ -67,7 +67,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
     return (
       <div className="w-full h-96 flex flex-col items-center justify-center gap-4 border border-border/50 rounded-[2rem] bg-muted/50">
         <Activity className="h-8 w-8 text-brand-500 animate-spin" />
-        <span className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">Synchronizing Assessment Ledger...</span>
+        <span className="text-sm font-medium text-muted-foreground">Loading exams...</span>
       </div>
     );
   }
@@ -77,11 +77,11 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
       <Table>
         <TableHeader>
           <TableRow className="border-border/50 hover:bg-transparent px-6">
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pl-8 h-16">Assessment Designation</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Context (Course/Batch)</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Temporal Index</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground h-16 text-center">Status</TableHead>
-            <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground pr-8 h-16 text-right">Operation</TableHead>
+            <TableHead className="text-sm font-medium text-muted-foreground pl-8 h-16">Assessment Designation</TableHead>
+            <TableHead className="text-sm font-medium text-muted-foreground h-16 text-center">Context (Course/Batch)</TableHead>
+            <TableHead className="text-sm font-medium text-muted-foreground h-16 text-center">Temporal Index</TableHead>
+            <TableHead className="text-sm font-medium text-muted-foreground h-16 text-center">Status</TableHead>
+            <TableHead className="text-sm font-medium text-muted-foreground pr-8 h-16 text-right">Operation</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -107,7 +107,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                 </TableCell>
                 <TableCell className="text-center">
                   <div className="inline-flex flex-col gap-1">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-foreground/80">{exam.course?.title}</span>
+                    <span className="text-sm font-medium text-foreground/80">{exam.course?.title}</span>
                     <div className="flex flex-wrap items-center justify-center gap-1 mt-1 max-w-[150px]">
                       {exam.batches && exam.batches.length > 0 ? (
                         exam.batches.map(b => (
@@ -152,11 +152,11 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                         className="rounded-xl focus:bg-brand-500/10 focus:text-brand-500 gap-3 cursor-pointer py-3 h-10 px-4"
                       >
                         <CheckCircle2 className="h-4 w-4" />
-                        <span className="text-[10px] font-black uppercase tracking-widest">Mark Results</span>
+                        <span className="text-sm font-medium">Mark Results</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem onSelect={() => setPreviewExam(exam)} className="rounded-xl focus:bg-muted gap-3 cursor-pointer py-3 h-10 px-4 mt-1">
                         <Eye className="h-4 w-4 text-brand-500" />
-                        <span className="text-[10px] font-black uppercase tracking-widest">Preview Questions</span>
+                        <span className="text-sm font-medium">Preview Questions</span>
                       </DropdownMenuItem>
                       <DropdownMenuItem 
                         onClick={(e) => {
@@ -171,7 +171,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                         ) : (
                           <Edit2 className="h-4 w-4" />
                         )}
-                        <span className="text-[10px] font-black uppercase tracking-widest">
+                        <span className="text-sm font-medium">
                           {isFetchingExamId === exam._id ? 'Fetching...' : 'Update'}
                         </span>
                       </DropdownMenuItem>
@@ -181,8 +181,8 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                         className="rounded-xl focus:bg-red-500 focus:text-white gap-3 cursor-pointer py-3 h-10 px-4 mt-1"
                       >
                         <Trash2 className="h-4 w-4" />
-                        <span className="text-[10px] font-black uppercase tracking-widest">
-                          {isDeletingId === exam._id ? 'Expunging...' : 'Expunge'}
+                        <span className="text-sm font-medium">
+                          {isDeletingId === exam._id ? 'Deleting...' : 'Delete'}
                         </span>
                       </DropdownMenuItem>
                       {onUnblockStudent && (
@@ -191,7 +191,7 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                           className="rounded-xl focus:bg-orange-500 focus:text-white gap-3 cursor-pointer py-3 h-10 px-4 mt-1 text-orange-500"
                         >
                           <ShieldCheck className="h-4 w-4" />
-                          <span className="text-[10px] font-black uppercase tracking-widest">
+                          <span className="text-sm font-medium">
                             Unblock Student
                           </span>
                         </DropdownMenuItem>
