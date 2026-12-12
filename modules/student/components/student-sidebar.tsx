@@ -13,6 +13,7 @@ import {
   LayoutGrid,
   Video,
   BookOpen,
+  Bookmark,
   FileText,
   HelpCircle,
   Award,
@@ -52,7 +53,7 @@ const studentNavItems = [
   },
   ...(personalLearningEnabled ? [{
     name: 'Personal learning',
-    items: [{ name: 'Mistake notebook', href: '/courses/learning', icon: BookOpen }],
+    items: [{ name: 'Mistake notebook', href: '/courses/learning', icon: BookOpen }, { name: 'Saved questions', href: '/courses/learning/saved', icon: Bookmark }],
   }] : []),
   {
     name: 'Reports',
