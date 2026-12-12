@@ -117,10 +117,10 @@ export default function AuditLogsPage() {
                  <ShieldAlert className="h-5 w-5 text-brand-400" />
               </div>
               <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Audit <span className="text-brand-500">Matrix</span>
+                Audit logs
               </h1>
            </div>
-           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Full Institutional Activity Registry</p>
+           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground ml-12">Review user and system activity</p>
         </div>
 
         <div className="w-full md:w-[600px] flex items-center gap-4">
@@ -158,7 +158,7 @@ export default function AuditLogsPage() {
               </DropdownMenuItem>
               <DropdownMenuItem 
                 onClick={() => deleteLogs('all')}
-                className="text-[10px] font-black uppercase tracking-widest text-red-500 hover:bg-red-500 hover:text-white cursor-pointer rounded-lg p-2.5 mt-1"
+                className="text-sm font-medium text-red-500 hover:bg-red-500 hover:text-white cursor-pointer rounded-lg p-2.5 mt-1"
               >
                 Purge All Logs
               </DropdownMenuItem>
@@ -173,7 +173,7 @@ export default function AuditLogsPage() {
            <CardContent className="p-6 flex items-center gap-4">
               <div className="p-3 rounded-2xl bg-brand-500/10 text-brand-500"><Activity className="h-5 w-5" /></div>
               <div>
-                 <p className="text-[10px] font-black uppercase text-muted-foreground/40">Total Records Found</p>
+                 <p className="text-[10px] font-black uppercase text-muted-foreground">Total Records Found</p>
                  <p className="text-xl font-black text-foreground">{meta.total}</p>
               </div>
            </CardContent>
@@ -186,11 +186,11 @@ export default function AuditLogsPage() {
             <table className="w-full text-left border-collapse min-w-[800px]">
                <thead>
                   <tr className="border-b border-border/50 bg-muted/30">
-                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Timestamp</th>
-                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">STUDENT</th>
-                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Action Matrix</th>
-                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Status</th>
-                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-right">Reference</th>
+                     <th className="px-8 py-5 text-sm font-medium text-muted-foreground">Timestamp</th>
+                     <th className="px-8 py-5 text-sm font-medium text-muted-foreground">STUDENT</th>
+                     <th className="px-8 py-5 text-sm font-medium text-muted-foreground">Action</th>
+                     <th className="px-8 py-5 text-sm font-medium text-muted-foreground">Status</th>
+                     <th className="px-8 py-5 text-sm font-medium text-muted-foreground text-right">Reference</th>
                   </tr>
                </thead>
                <tbody className="divide-y divide-white/5">
@@ -206,17 +206,17 @@ export default function AuditLogsPage() {
                        <td className="px-8 py-5 whitespace-nowrap">
                           <div className="flex flex-col">
                              <span className="text-[11px] font-black text-foreground">{format(new Date(log.createdAt), 'MMM dd, yyyy')}</span>
-                             <span className="text-[9px] font-bold text-muted-foreground/40">{format(new Date(log.createdAt), 'HH:mm:ss.SSS')}</span>
+                             <span className="text-[9px] font-bold text-muted-foreground">{format(new Date(log.createdAt), 'HH:mm:ss.SSS')}</span>
                           </div>
                        </td>
                        <td className="px-8 py-5">
                           <div className="flex items-center gap-3">
                              <div className="w-8 h-8 rounded-lg bg-muted/50 flex items-center justify-center border border-border">
-                                <User className="h-4 w-4 text-muted-foreground/40" />
+                                <User className="h-4 w-4 text-muted-foreground" />
                              </div>
                              <div className="flex flex-col min-w-0">
                                 <span className="text-[11px] font-black text-foreground truncate">{log.userId?.fullName || 'SYSTEM'}</span>
-                                <span className="text-[9px] font-bold text-muted-foreground/30 uppercase truncate">{log.userId?.role || 'CORE'}</span>
+                                <span className="text-[9px] font-bold text-muted-foreground uppercase truncate">{log.userId?.role || 'CORE'}</span>
                              </div>
                           </div>
                        </td>
@@ -227,7 +227,7 @@ export default function AuditLogsPage() {
                                 <span className="text-[10px] font-bold text-muted-foreground/60 uppercase">{log.resource}</span>
                              </div>
                              {log.status === 'FAILURE' && typeof log.metadata?.error === 'string' && <p className="mt-1 max-w-[28rem] break-words text-xs text-red-600 dark:text-red-400">{log.metadata.statusCode ? String(log.metadata.statusCode) + ' · ' : ''}{log.metadata.error}</p>}
-                             {log.resourceId && <span className="text-[8px] font-mono text-muted-foreground/20 mt-1 uppercase">ID: {log.resourceId}</span>}
+                             {log.resourceId && <span className="text-[8px] font-mono text-muted-foreground mt-1 uppercase">ID: {log.resourceId}</span>}
                           </div>
                        </td>
                        <td className="px-8 py-5">
@@ -239,7 +239,7 @@ export default function AuditLogsPage() {
                           <Button 
                             variant="ghost" 
                             size="icon" 
-                            className="h-8 w-8 text-muted-foreground/20 hover:text-brand-500 transition-colors"
+                            className="h-8 w-8 text-muted-foreground hover:text-brand-500 transition-colors"
                             aria-label="View audit log details"
                             onClick={() => setSelectedLog(log)}
                           >
@@ -254,7 +254,7 @@ export default function AuditLogsPage() {
 
          {/* Pagination Controls */}
          <div className="p-6 md:p-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
+            <p className="text-sm font-medium text-muted-foreground">
               Page {meta.page} of {meta.totalPages}
             </p>
             <div className="flex gap-2 w-full md:w-auto">
@@ -263,7 +263,7 @@ export default function AuditLogsPage() {
                 size="sm" 
                 disabled={meta.page <= 1}
                 onClick={() => handleFilterChange('page', meta.page - 1)}
-                className="flex-1 md:flex-none h-10 px-6 rounded-xl border-border/50 bg-muted/50 text-[10px] font-black uppercase tracking-widest hover:bg-brand-500 hover:text-black transition-all"
+                className="flex-1 md:flex-none h-10 px-6 rounded-xl border-border/50 bg-muted/50 text-sm font-medium hover:bg-brand-500 hover:text-black transition-all"
                >
                  Previous
                </Button>
@@ -272,7 +272,7 @@ export default function AuditLogsPage() {
                 size="sm" 
                 disabled={meta.page >= meta.totalPages}
                 onClick={() => handleFilterChange('page', meta.page + 1)}
-                className="flex-1 md:flex-none h-10 px-6 rounded-xl border-border/50 bg-muted/50 text-[10px] font-black uppercase tracking-widest hover:bg-brand-500 hover:text-black transition-all"
+                className="flex-1 md:flex-none h-10 px-6 rounded-xl border-border/50 bg-muted/50 text-sm font-medium hover:bg-brand-500 hover:text-black transition-all"
                >
                  Next
                </Button>
@@ -281,7 +281,7 @@ export default function AuditLogsPage() {
 
          {!isAllLoading && logs.length === 0 && (
            <div className="p-20 text-center">
-             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/20">No matching activities found in the matrix.</p>
+             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">No matching activities found in the matrix.</p>
            </div>
          )}
       </Card>
@@ -305,26 +305,26 @@ export default function AuditLogsPage() {
             <div className="space-y-6 md:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                   <div className="space-y-1">
-                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">Action</p>
+                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground">Action</p>
                      <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{selectedLog.action}</p>
                   </div>
                   <div className="space-y-1">
-                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">Resource</p>
+                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground">Resource</p>
                      <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{selectedLog.resource}</p>
                   </div>
                   <div className="space-y-1">
-                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">STUDENT</p>
+                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground">STUDENT</p>
                      <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{selectedLog.userId?.fullName || 'SYSTEM'}</p>
                   </div>
                   <div className="space-y-1">
-                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground/40">Timestamp</p>
+                     <p className="text-[8px] md:text-[9px] font-black uppercase text-muted-foreground">Timestamp</p>
                      <p className="text-[10px] md:text-xs font-black uppercase text-foreground truncate">{format(new Date(selectedLog.createdAt), 'HH:mm:ss.SSS')}</p>
                   </div>
                </div>
 
                {selectedLog.status === 'FAILURE' && <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/5 p-3 space-y-1"><p className="text-sm font-semibold">Failure reason {selectedLog.metadata?.statusCode ? '· HTTP '+String(selectedLog.metadata.statusCode) : ''}</p><p className="break-words text-sm">{typeof selectedLog.metadata?.error === 'string' ? selectedLog.metadata.error : 'No error message was recorded for this entry.'}</p>{selectedLog.metadata?.errorCode&&<p className="text-xs text-muted-foreground">Code: {String(selectedLog.metadata.errorCode)}</p>}{selectedLog.metadata?.path&&<p className="break-all text-xs text-muted-foreground">{String(selectedLog.metadata.path)}</p>}</div>}
                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-brand-500/60">Metadata Payload</Label>
+                  <Label className="text-sm font-medium text-brand-500/60">Metadata Payload</Label>
                   <div className="p-4 md:p-6 rounded-2xl md:rounded-3xl bg-background border border-border/50 font-mono text-[9px] md:text-[10px] leading-relaxed text-brand-500/80 overflow-auto max-h-[250px] md:max-h-[350px] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-brand-500/10">
                      <pre className="whitespace-pre-wrap break-words">{JSON.stringify(selectedLog.metadata, null, 2)}</pre>
                   </div>

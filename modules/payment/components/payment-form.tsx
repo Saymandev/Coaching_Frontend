@@ -163,7 +163,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading, initialSe
                   name="student"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2">Student</FormLabel>
+                       <FormLabel className="text-sm font-medium text-muted-foreground mb-2">Student</FormLabel>
                       <Popover open={isStudentSelectOpen} onOpenChange={setIsStudentSelectOpen}>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -235,7 +235,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading, initialSe
                   name="itemModel"
                   render={({ field }) => (
                     <FormItem>
-                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Payment for</FormLabel>
+                       <FormLabel className="text-sm font-medium text-muted-foreground">Payment for</FormLabel>
                        <Select onValueChange={(value) => { field.onChange(value); form.setValue('item', ''); form.setValue('enrollmentId', ''); }} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
@@ -305,7 +305,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading, initialSe
                 name="item"
                 render={({ field }) => (
                   <FormItem>
-                     <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{watchItemModel} name</FormLabel>
+                     <FormLabel className="text-sm font-medium text-muted-foreground">{watchItemModel} name</FormLabel>
                      <Select onValueChange={(value) => { field.onChange(value); form.setValue('enrollmentId', ''); }} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
@@ -330,7 +330,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading, initialSe
                   name="amount"
                   render={({ field }) => (
                     <FormItem>
-                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Amount received (৳)</FormLabel>
+                       <FormLabel className="text-sm font-medium text-muted-foreground">Amount received (৳)</FormLabel>
                       <FormControl>
                         <Input 
                           type="number" 
@@ -350,7 +350,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading, initialSe
                   name="method"
                   render={({ field }) => (
                     <FormItem>
-                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Payment method</FormLabel>
+                       <FormLabel className="text-sm font-medium text-muted-foreground">Payment method</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 uppercase text-[10px] font-bold">
@@ -377,7 +377,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading, initialSe
                   name="transactionId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Transaction ID (Optional)</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Transaction ID (Optional)</FormLabel>
                       <FormControl>
                          <Input placeholder="Enter transaction ID, if applicable" {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 text-[10px] font-bold" />
                       </FormControl>
@@ -390,7 +390,7 @@ export function PaymentForm({ open, onOpenChange, onSubmit, isLoading, initialSe
                   name="couponCode"
                   render={({ field }) => (
                     <FormItem className="flex-1">
-                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Discount code</FormLabel>
+                       <FormLabel className="text-sm font-medium text-muted-foreground">Discount code</FormLabel>
                       <div className="flex gap-2">
                         <FormControl>
                            <Input placeholder="Enter code" {...field} className="uppercase font-black tracking-widest border-brand-500/20 focus:border-brand-500 bg-muted/50 h-11 md:h-12 text-[10px]" />

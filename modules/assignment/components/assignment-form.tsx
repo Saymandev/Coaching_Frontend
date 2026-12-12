@@ -92,7 +92,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <BookOpen className="h-5 w-5" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em]">BATCH Protocol: Distribution</span>
+            <span className="text-sm font-medium">Assignment details</span>
           </div>
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter">
             {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Assignment</span>
@@ -228,7 +228,7 @@ export function AssignmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                    disabled={isLoading || isBatchesLoading || isCoursesLoading}
                    className="h-14 px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
                  >
-                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Update Task' : 'Deploy Protocol')}
+                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : (initialData ? 'Save assignment' : 'Create assignment')}
                  </Button>
               </div>
             </form>

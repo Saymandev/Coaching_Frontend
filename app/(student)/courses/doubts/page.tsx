@@ -186,9 +186,9 @@ export default function DoubtsPage() {
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
                   <HelpCircle className="h-5 w-5 text-blue-700 dark:text-blue-500" />
                </div>
-               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Query <span className="text-blue-700 dark:text-blue-500 text-3xl sm:text-4xl">Matrix</span></h1>
+               <h1 className="text-2xl text-foreground text-2xl sm:text-3xl font-semibold tracking-tight">Questions</h1>
             </div>
-            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60">Academic Support & Neural Hub</p>
+            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60">Ask questions and get help from teachers</p>
          </div>
 
          <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
@@ -211,7 +211,7 @@ export default function DoubtsPage() {
 
                 <form onSubmit={handleCreateSubmit} className="space-y-4">
                   <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Academic Context (Course/Batch)</label>
+                    <label className="text-sm font-medium text-muted-foreground ml-1">Academic Context (Course/Batch)</label>
                     <Select onValueChange={(val) => {
                       const enrollment = enrollments?.find((e: any) => e.batch?._id === val);
                       const course = (enrollment?.batch as any)?.course;
@@ -228,7 +228,7 @@ export default function DoubtsPage() {
                       </SelectTrigger>
                       <SelectContent className="bg-background border-border">
                         {enrollments?.map((e: any) => (
-                          <SelectItem key={e.batch?._id} value={e.batch?._id} className="text-[9px] font-black uppercase tracking-widest py-3">
+                          <SelectItem key={e.batch?._id} value={e.batch?._id} className="text-sm font-medium py-3">
                             {e.batch?.course?.title} - {e.batch?.name}
                           </SelectItem>
                         ))}
@@ -237,7 +237,7 @@ export default function DoubtsPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Query Designation</label>
+                    <label className="text-sm font-medium text-muted-foreground ml-1">Query Designation</label>
                     <Input
                       placeholder="SHORT, TACTICAL TITLE"
                       className="h-12 bg-muted/50 border-border dark:border-border/50 rounded-xl text-foreground font-bold uppercase tracking-widest text-[10px]"
@@ -248,7 +248,7 @@ export default function DoubtsPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Substantive Intelligence</label>
+                    <label className="text-sm font-medium text-muted-foreground ml-1">Question details</label>
                     <Textarea
                       placeholder="PROVIDE FULL BLOCKER CONTEXT..."
                       className="min-h-[120px] bg-muted/50 border-border dark:border-border/50 rounded-2xl text-foreground font-bold uppercase tracking-widest text-[10px] p-4"
@@ -259,7 +259,7 @@ export default function DoubtsPage() {
                    </div>
 
                    <div className="space-y-2">
-                     <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground ml-1">Auxiliary Intelligence (Attachment)</label>
+                     <label className="text-sm font-medium text-muted-foreground ml-1">Attachment (optional)</label>
                      {attachedFile ? (
                         <div className="flex items-center gap-3 p-3 rounded-xl bg-blue-500/5 border border-blue-500/10">
                            <FileIcon className="h-5 w-5 text-blue-700 dark:text-blue-500" />
@@ -273,9 +273,9 @@ export default function DoubtsPage() {
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           variant="outline"
-                          className="w-full h-12 border-dashed border-border bg-muted/50 hover:bg-muted rounded-xl text-[9px] font-black uppercase tracking-widest text-muted-foreground"
+                          className="w-full h-12 border-dashed border-border bg-muted/50 hover:bg-muted rounded-xl text-sm font-medium text-muted-foreground"
                         >
-                           <Paperclip className="h-4 w-4 mr-2" /> Upload Visual Artifact
+                           <Paperclip className="h-4 w-4 mr-2" /> Attach an image
                         </Button>
                      )}
                      <input
@@ -334,7 +334,7 @@ export default function DoubtsPage() {
 
             {/* Sort */}
             <Select value={sortBy} onValueChange={(v: any) => { setSortBy(v); setCurrentPage(1); }}>
-              <SelectTrigger className="h-8 w-[140px] bg-muted/50 border-border rounded-lg text-[9px] font-black uppercase tracking-widest">
+              <SelectTrigger className="h-8 w-[140px] bg-muted/50 border-border rounded-lg text-sm font-medium">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-background border-border">
@@ -344,7 +344,7 @@ export default function DoubtsPage() {
               </SelectContent>
             </Select>
 
-            <span className="text-[9px] font-black text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest">{total} Total</span>
+            <span className="text-[9px] font-black text-muted-foreground dark:text-muted-foreground uppercase tracking-widest">{total} Total</span>
           </div>
         </div>
       </div>
@@ -399,19 +399,19 @@ export default function DoubtsPage() {
 
                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-6 mt-2">
                   <div className="flex items-center gap-2">
-                     <MessageSquare className="h-3 w-3 text-muted-foreground dark:text-muted-foreground/40" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">{doubt.replies?.length || 0} Responses</span>
+                     <MessageSquare className="h-3 w-3 text-muted-foreground dark:text-muted-foreground" />
+                     <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground">{doubt.replies?.length || 0} Responses</span>
                   </div>
                   <button
                     onClick={(e) => { e.stopPropagation(); upvoteDoubt.mutate(doubt._id); }}
                     className="flex items-center gap-2 group/upvote"
                   >
-                     <ArrowUpCircle className="h-3 w-3 text-muted-foreground dark:text-muted-foreground/40 group-hover/upvote:text-brand-500 transition-colors" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40 group-hover/upvote:text-brand-500">{doubt.upvotes || 0} Consensus</span>
+                     <ArrowUpCircle className="h-3 w-3 text-muted-foreground dark:text-muted-foreground group-hover/upvote:text-brand-500 transition-colors" />
+                     <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground group-hover/upvote:text-brand-500">{doubt.upvotes || 0} Consensus</span>
                   </button>
                   <div className="flex items-center gap-2">
-                     <Calendar className="h-3 w-3 text-muted-foreground dark:text-muted-foreground/40" />
-                     <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">{new Date(doubt.createdAt).toLocaleDateString()}</span>
+                     <Calendar className="h-3 w-3 text-muted-foreground dark:text-muted-foreground" />
+                     <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground">{new Date(doubt.createdAt).toLocaleDateString()}</span>
                   </div>
                </div>
             </div>
@@ -433,13 +433,13 @@ export default function DoubtsPage() {
                      )}>
                         {currentDoubt?.status} SIGNAL
                      </Badge>
-                     <span className="text-[9px] font-black text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest">Signal Hash: {currentDoubt?._id.slice(-8)}</span>
+                     <span className="text-[9px] font-black text-muted-foreground dark:text-muted-foreground uppercase tracking-widest">Signal Hash: {currentDoubt?._id.slice(-8)}</span>
                   </div>
                   <DialogTitle className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground leading-none underline decoration-blue-500/30 underline-offset-8 decoration-4">
                      {currentDoubt?.title}
                   </DialogTitle>
                   <DialogDescription className="sr-only">
-                    Tactical discussion and resolution matrix for query thread: {currentDoubt?.title}
+                    Replies to: {currentDoubt?.title}
                   </DialogDescription>
                   <div className="p-5 bg-muted/50 rounded-2xl border border-border dark:border-border/50 mt-4">
                      <p className="text-[11px] font-bold text-muted-foreground uppercase leading-relaxed tracking-wider opacity-80 whitespace-pre-wrap">
@@ -460,7 +460,7 @@ export default function DoubtsPage() {
                <div className="space-y-6">
                   <div className="flex items-center gap-3">
                      <Zap className="h-4 w-4 text-blue-700 dark:text-blue-500" />
-                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50 italic">Response Matrix</h4>
+                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground italic">Replies</h4>
                      <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                   </div>
 
@@ -482,7 +482,7 @@ export default function DoubtsPage() {
                               </div>
                               <div className="flex flex-col">
                                  <span className="text-[10px] font-black text-foreground uppercase tracking-wider">{reply.user?.fullName}</span>
-                                 <span className="text-[8px] font-bold text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest">{reply.user?.role}</span>
+                                 <span className="text-[8px] font-bold text-muted-foreground dark:text-muted-foreground uppercase tracking-widest">{reply.user?.role}</span>
                               </div>
                            </div>
                            {reply.isAcceptedSolution && (
@@ -514,7 +514,7 @@ export default function DoubtsPage() {
                         <div className="mt-3">
                            <button
                               onClick={() => upvoteReply.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
-                              className="flex items-center gap-1.5 text-[8px] font-black uppercase text-muted-foreground dark:text-muted-foreground/40 hover:text-brand-500 transition-colors"
+                              className="flex items-center gap-1.5 text-[8px] font-black uppercase text-muted-foreground dark:text-muted-foreground hover:text-brand-500 transition-colors"
                            >
                               <ArrowUpCircle className="h-3 w-3" />
                               {reply.upvotes || 0} Upvotes
@@ -565,7 +565,7 @@ export default function DoubtsPage() {
                   </div>
                   <Input
                      placeholder="DECODE QUERY & PROVIDE INTELLIGENCE..."
-                     className="h-14 bg-muted/50 border-border dark:border-border/50 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-foreground placeholder:text-muted-foreground/20"
+                     className="h-14 bg-muted/50 border-border dark:border-border/50 rounded-2xl pl-12 pr-16 text-sm font-medium text-foreground placeholder:text-muted-foreground/20"
                      value={replyContent}
                      onChange={(e) => setReplyContent(e.target.value)}
                   />
@@ -599,15 +599,15 @@ export default function DoubtsPage() {
                 <Activity className="h-10 w-10 text-muted-foreground dark:text-white/10" />
              </div>
              <div className="space-y-2">
-                <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">Matrix <span className="text-muted-foreground dark:text-white/5">Synced</span></h3>
-                <p className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground/20 uppercase tracking-widest italic">No active query signals detected in your BATCH.</p>
+                <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">No questions found</h3>
+                <p className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground uppercase tracking-widest italic">No active query signals detected in your BATCH.</p>
              </div>
           </div>
         )}
       </div>
 
       {/* Pagination */}
-      <MatrixPagination page={currentPage} totalPages={totalPages} total={total} onPageChange={setCurrentPage} label="Doubts" />
+      <MatrixPagination page={currentPage} totalPages={totalPages} total={total} onPageChange={setCurrentPage} label="questions" />
     </div>
   );
 }

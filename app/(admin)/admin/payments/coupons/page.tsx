@@ -94,7 +94,7 @@ export default function CouponsPage() {
              <Badge variant="outline" className="border-brand-500/20 text-brand-500 bg-brand-500/5 px-3">Financial BATCH</Badge>
           </div>
           <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic leading-none">
-            Coupon <span className="text-brand-500">Registry</span>
+            Coupons
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 max-w-xl">
              Strategize promotional campaigns and define scholarship discount protocols for target student cohorts.
@@ -128,7 +128,7 @@ export default function CouponsPage() {
                    <Ticket className="h-6 w-6" />
                 </div>
                 <div className="flex flex-col items-end">
-                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Status</span>
+                   <span className="text-sm font-medium text-muted-foreground mb-1">Status</span>
                    <Badge className={coupon.isActive ? "bg-brand-500/10 text-brand-500" : "bg-red-500/10 text-red-500"}>
                       {coupon.isActive ? 'ACTIVE' : 'EXPIRED'}
                    </Badge>
@@ -176,7 +176,7 @@ export default function CouponsPage() {
                    onClick={() => deleteMutation.mutate(coupon._id)}
                    disabled={deleteMutation.isPending}
                    variant="ghost" 
-                   className="w-full h-12 rounded-xl border border-border/50 hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/20 text-[10px] font-black uppercase tracking-widest"
+                   className="w-full h-12 rounded-xl border border-border/50 hover:bg-red-500/10 hover:text-red-500 hover:border-red-500/20 text-sm font-medium"
                 >
                    <Trash2 className="mr-2 h-4 w-4" /> {deleteMutation.isPending ? 'Deactivating...' : 'Deactivate Code'}
                 </Button>

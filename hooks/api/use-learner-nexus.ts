@@ -54,16 +54,16 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
         queryClient.invalidateQueries({ queryKey: ['my-enrollments'] });
       }
       toast({
-        title: "Protocol Finalized",
+        title: "Lesson completed",
         description: data.preview 
-          ? "Admin Preview Mode: Lesson completion verified." 
-          : "Your progress has been synchronized with the institutional matrix.",
+          ? "Preview mode: lesson completion verified." 
+          : "Your learning progress has been saved.",
       });
     },
     onError: (error: unknown) => {
       toast({
-        title: "Synchronization Error",
-        description: getMutationErrorMessage(error, 'Failed to finalize lesson protocol.'),
+        title: "Could not save progress",
+        description: getMutationErrorMessage(error, 'Could not mark the lesson as complete.'),
         variant: "destructive",
       });
     },
@@ -109,10 +109,10 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
     mutationFn: (data: any) => DoubtService.createDoubt(data),
     onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ['course-doubts', courseId] });
-        toast({ title: "Inquiry Broadcast", description: "Your doubt has been synchronized with the academic collective." });
+        toast({ title: "Question submitted", description: "Your question has been submitted." });
     },
     onError: (error: any) => {
-        toast({ title: "Synthesis Failed", description: error.response?.data?.message || "Failed to broadcast inquiry.", variant: "destructive" });
+        toast({ title: "Could not submit question", description: error.response?.data?.message || "Please try again.", variant: "destructive" });
     }
   });
 
@@ -122,12 +122,12 @@ export const useLearnerNexus = (courseId?: string, lessonId?: string) => {
         queryClient.invalidateQueries({ queryKey: ['lesson-assignments', lessonId] });
         queryClient.invalidateQueries({ queryKey: ['batch-assignments', resolvedBatchId] });
         toast({ 
-            title: "Artifact Uplink Synchronized", 
-            description: `Mission verification hash: ${data.verificationHash || 'SUCCESS'}`,
+            title: "Assignment submitted", 
+            description: `Submission reference: ${data.verificationHash || 'SUCCESS'}`,
         });
     },
     onError: (error: any) => {
-        toast({ title: "Uplink Failed", description: error.response?.data?.message || "Mission synchronization failed.", variant: "destructive" });
+        toast({ title: "Could not submit assignment", description: error.response?.data?.message || "Please try again.", variant: "destructive" });
     }
   });
 

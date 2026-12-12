@@ -31,3 +31,4 @@ jobs:
       - run: node --test test/exam-write-coordinator.test.cjs test/exam-submission-receipt.test.cjs
       - run: node --test test/academic-intelligence-recommendation.test.cjs
       - run: node --test test/admin-ux-navigation.test.cjs
+      - run: node --test test/ux-polish.test.cjs

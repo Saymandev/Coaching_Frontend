@@ -91,7 +91,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                 name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Course Title</FormLabel>
+                    <FormLabel className="text-sm font-medium text-muted-foreground">Course Title</FormLabel>
                     <FormControl>
                       <Input placeholder="E.g., Physics Masterclass..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                     </FormControl>
@@ -106,7 +106,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="price"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Price (৳)</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Price (৳)</FormLabel>
                       <FormControl>
                         <Input 
                           type="number" 
@@ -125,7 +125,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="status"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Status</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Status</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold">
@@ -149,7 +149,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="thumbnail"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Course Thumbnail</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Course Thumbnail</FormLabel>
                       <FormControl>
                         <ImageUpload 
                           value={field.value || ''} 
@@ -166,7 +166,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                   name="category"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Category</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Category</FormLabel>
                       <FormControl>
                         <Input placeholder="E.g., Mathematics, Science..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                       </FormControl>
@@ -180,7 +180,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                 name="features"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Features (Comma Separated)</FormLabel>
+                    <FormLabel className="text-sm font-medium text-muted-foreground">Features (Comma Separated)</FormLabel>
                     <FormControl>
                       <Input placeholder="E.g., Live Classes, PDF Notes..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                     </FormControl>
@@ -194,7 +194,7 @@ export function CourseForm({ open, onOpenChange, onSubmit, initialData, isLoadin
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Description</FormLabel>
+                    <FormLabel className="text-sm font-medium text-muted-foreground">Description</FormLabel>
                     <FormControl>
                       <Textarea 
                          placeholder="Short description..." 

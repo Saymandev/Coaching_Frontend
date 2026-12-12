@@ -63,7 +63,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
       }
       queryClient.invalidateQueries({ queryKey: ['exam-results', examId] });
       toast({
-        title: "✅ Assessment Synchronized",
+        title: "Marks saved",
         description: "The offline marks have been successfully committed to the database.",
       });
       setSelectedStudent(null);
@@ -107,10 +107,10 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
           <DialogHeader>
             <DialogTitle className="text-2xl font-black uppercase tracking-tighter flex items-center gap-3">
                <Calculator className="h-6 w-6 text-brand-500" />
-               Offline Entry <span className="text-brand-500">Terminal</span>
+               Enter offline marks
             </DialogTitle>
             <DialogDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-               Synchronize physical assessment scores for <span className="text-brand-500">{examTitle}</span>.
+               Enter offline exam marks for <span className="text-brand-500">{examTitle}</span>.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -168,7 +168,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                      </Avatar>
                      <div>
                        <p className="text-xs font-black uppercase tracking-wider">{students.find((s:any) => s._id === selectedStudent)?.user?.fullName}</p>
-                       <p className="text-[9px] font-bold text-brand-500 uppercase tracking-widest">Selected Identity</p>
+                       <p className="text-[9px] font-bold text-brand-500 uppercase tracking-widest">Selected student</p>
                      </div>
                    </div>
                    <Button 
@@ -202,7 +202,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                   disabled={submitMutation.isPending || !marks}
                   className="w-full h-14 rounded-2xl bg-brand-500 text-black font-black uppercase tracking-[0.2em] hover:bg-brand-600 transition-all shadow-xl shadow-brand-500/20"
                 >
-                  {submitMutation.isPending ? 'Synchronizing...' : 'Commit Marks'}
+                  {submitMutation.isPending ? 'Saving...' : 'Save marks'}
                 </Button>
              </form>
           )}

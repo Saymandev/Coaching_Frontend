@@ -18,13 +18,13 @@ export const useEnrollments = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['enrollments'] });
       toast({
         title: "Enrollment Created",
-        description: "Student successfully assigned to cohort.",
+        description: "The student has been enrolled in the batch.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Link Failed",
-        description: error.response?.data?.message || "Failed to establish student cohort bond.",
+        title: "Could not enroll student",
+        description: error.response?.data?.message || "Please check the enrollment details.",
         variant: "destructive",
       });
     },
@@ -36,14 +36,14 @@ export const useEnrollments = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['enrollments'] });
       toast({
-        title: "Link Updated",
-        description: "Enrollment metadata successfully updated.",
+        title: "Enrollment updated",
+        description: "Enrollment details saved.",
       });
     },
     onError: (error: any) => {
       toast({
         title: "Update Failed",
-        description: error.response?.data?.message || "Failed to patch enrollment data.",
+        description: error.response?.data?.message || "Could not save enrollment details.",
         variant: "destructive",
       });
     },
@@ -54,14 +54,14 @@ export const useEnrollments = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['enrollments'] });
       toast({
-        title: "Link Expunged",
-        description: "Student enrollment permanently unbound.",
+        title: "Enrollment removed",
+        description: "The enrollment has been removed.",
       });
     },
     onError: () => {
       toast({
-        title: "Expulsion Failed",
-        description: "Sever protocol on student bond failed.",
+        title: "Could not remove enrollment",
+        description: "Please try again.",
         variant: "destructive",
       });
     },

@@ -24,14 +24,14 @@ export const useFinancialRecords = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['institutional-profitability'] });
       queryClient.invalidateQueries({ queryKey: ['global-ledger'] });
       toast({
-        title: 'Tactical Ledger Updated',
-        description: 'New institutional financial operation has been recorded and verified.',
+        title: 'Transaction recorded',
+        description: 'The transaction has been saved.',
       });
     },
     onError: (error: any) => {
       toast({
-        title: 'Operation Terminated',
-        description: error.response?.data?.message || 'A conflict occurred during financial synchronization.',
+        title: 'Could not record transaction',
+        description: error.response?.data?.message || 'Please check the details and try again.',
         variant: 'destructive',
       });
     },
@@ -45,8 +45,8 @@ export const useFinancialRecords = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['institutional-profitability'] });
       queryClient.invalidateQueries({ queryKey: ['global-ledger'] });
       toast({
-        title: 'Record Decommissioned',
-        description: 'The financial entry has been removed from the institutional ledger.',
+        title: 'Transaction removed',
+        description: 'The transaction has been removed.',
       });
     },
   });
