@@ -106,13 +106,13 @@ export default function AccountantInvoicesPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-indigo-500">
              <FileText className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Fiscal Documentation Nexus</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Payment records</span>
           </div>
           <h1 className="text-5xl font-black uppercase tracking-tighter italic leading-none">
-            Invoicing <span className="text-indigo-500 text-stroke">Nexus</span>
+            Invoices
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50 max-w-xl leading-relaxed">
-            High-fidelity ledger for institutional fiscal documentation. Audit, export, and verify situational invoice nodes in real-time.
+            View, verify and download invoices.
           </p>
         </div>
       </div>
@@ -128,7 +128,7 @@ export default function AccountantInvoicesPage() {
           startDate: fromDate,
           endDate: toDate
         }}
-        placeholder="SCAN FISCAL NODES..."
+        placeholder="Search invoices"
       />
 
       {/* Invoice Grid */}
@@ -140,7 +140,7 @@ export default function AccountantInvoicesPage() {
         ) : payments.length === 0 ? (
           <div className="py-40 text-center border-2 border-dashed border-border/50 rounded-[3rem] opacity-20">
              <FileText className="h-16 w-16 mx-auto mb-6" />
-             <p className="text-[14px] font-black uppercase tracking-widest">No situational invoice nodes detected</p>
+             <p className="text-[14px] font-black uppercase tracking-widest">No invoices found.</p>
           </div>
         ) : (
           payments.map((invoice: any) => (
