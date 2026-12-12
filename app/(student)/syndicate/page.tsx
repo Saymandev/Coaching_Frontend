@@ -62,7 +62,7 @@ export default function SyndicateLeaderboardPage() {
          </div>
 
          <div className="relative z-10 flex flex-col items-center gap-6 text-center">
-            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-foreground">
+            <h1 className=" tracking-tight text-foreground text-2xl sm:text-3xl font-semibold tracking-tight">
               Student rankings
             </h1>
             <p className="max-w-xl text-sm text-muted-foreground leading-relaxed">
@@ -322,7 +322,7 @@ export default function SyndicateLeaderboardPage() {
                               `
                               : `
                                 bg-muted/50
-                                text-muted-foreground dark:text-muted-foreground/50
+                                text-muted-foreground dark:text-muted-foreground
                               `,
                           )}
                         >
@@ -708,7 +708,7 @@ export default function SyndicateLeaderboardPage() {
                   sm:rounded-[2rem]
                 "
               >
-                <Trophy className="mb-4 h-8 w-8 text-muted-foreground dark:text-muted-foreground/20 sm:h-10 sm:w-10" />
+                <Trophy className="mb-4 h-8 w-8 text-muted-foreground dark:text-muted-foreground sm:h-10 sm:w-10" />
 
                 <p
                   className="
@@ -716,7 +716,7 @@ export default function SyndicateLeaderboardPage() {
                     font-black
                     uppercase
                     tracking-[0.25em]
-                    text-muted-foreground dark:text-muted-foreground/40
+                    text-muted-foreground dark:text-muted-foreground
                     sm:text-[9px]
                     md:text-[10px]
                   "
@@ -909,7 +909,7 @@ export default function SyndicateLeaderboardPage() {
                       font-black
                       uppercase
                       tracking-widest
-                      text-muted-foreground dark:text-muted-foreground/50
+                      text-muted-foreground dark:text-muted-foreground
                       sm:text-[8px]
                       md:text-[9px]
                     "
@@ -930,7 +930,7 @@ export default function SyndicateLeaderboardPage() {
                       font-black
                       uppercase
                       tracking-widest
-                      text-muted-foreground dark:text-muted-foreground/50
+                      text-muted-foreground dark:text-muted-foreground
                       sm:text-[8px]
                       md:text-[9px]
                     "
@@ -951,7 +951,7 @@ export default function SyndicateLeaderboardPage() {
                       font-black
                       uppercase
                       tracking-widest
-                      text-muted-foreground dark:text-muted-foreground/50
+                      text-muted-foreground dark:text-muted-foreground
                       sm:text-[8px]
                       md:text-[9px]
                     "
@@ -1032,7 +1032,7 @@ export default function SyndicateLeaderboardPage() {
                   sm:text-[10px]
                 "
               >
-                Profile Not Synchronized
+                Profile unavailable
               </span>
             </div>
           )}
