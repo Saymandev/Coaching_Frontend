@@ -62,7 +62,7 @@ export default function StudyMatrixPage() {
       {/* 2. Enrolled Courses Grid */}
       <div className="space-y-6">
         <div className="flex items-center gap-2 px-2">
-           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/30">Active Tactical Units</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/30">Enrolled courses</span>
            <div className="h-px flex-1 bg-muted/50" />
         </div>
 
@@ -103,7 +103,7 @@ export default function StudyMatrixPage() {
                      {(enrollment.batch as any)?.course?.thumbnail ? (
                         <img
                           src={(enrollment.batch as any)?.course?.thumbnail}
-                          alt="Course Identity"
+                          alt="Course cover"
                           className="w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-700 group-hover:scale-110"
                         />
                      ) : (
@@ -139,7 +139,7 @@ export default function StudyMatrixPage() {
                   <div className="relative z-10 flex items-center justify-between gap-2 border-t border-border dark:border-border/50 px-5 py-4 sm:px-8 sm:py-6">
                      <div className="flex items-center gap-2 opacity-40 group-hover:opacity-100 transition-all">
                         <ShieldCheck className="h-3.5 w-3.5 text-brand-700 dark:text-brand-400" />
-                        <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest">Protocol Verified</span>
+                        <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest">Enrollment verified</span>
                      </div>
                      <span className="shrink-0 text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/30">
                         {['ACTIVE', 'PAID_IN_FULL'].includes(enrollment.status) ? 'Active' : 'Inactive'}
