@@ -13,7 +13,7 @@ export default function TeacherCoursePlayerPage() {
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-background gap-4">
         <Loader2 className="h-12 w-12 text-blue-500 animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-blue-500/50">Synchronizing Instruction Terminal...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-blue-500/50">Loading course...</p>
       </div>
     );
   }
@@ -26,7 +26,7 @@ export default function TeacherCoursePlayerPage() {
         </div>
         <h2 className="text-xl font-black uppercase italic tracking-tighter text-red-500">Access Denied</h2>
         <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest max-w-xs">
-          The requested curriculum node could not be retrieved from the institutional matrix.
+          Could not load this course.
         </p>
       </div>
     );
