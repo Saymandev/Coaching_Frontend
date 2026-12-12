@@ -50,7 +50,7 @@ export default function TeacherLiveSessionsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teacher-live-sessions'] });
       setIsFormOpen(false);
-      toast({ title: "Session Scheduled", description: "Operational node has been successfully injected into the temporal matrix." });
+      toast({ title: "Session Scheduled", description: "The live class has been scheduled." });
     }
   });
 
@@ -60,7 +60,7 @@ export default function TeacherLiveSessionsPage() {
       queryClient.invalidateQueries({ queryKey: ['teacher-live-sessions'] });
       setIsFormOpen(false);
       setEditingSession(undefined);
-      toast({ title: "Protocol Updated", description: "Temporal parameters have been recalibrated for the selected session." });
+      toast({ title: "Class updated", description: "The class schedule has been updated." });
     }
   });
 
@@ -68,7 +68,7 @@ export default function TeacherLiveSessionsPage() {
     mutationFn: (id: string) => LiveClassService.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['teacher-live-sessions'] });
-      toast({ title: "Node Decommissioned", description: "The selected operational node has been purged from the matrix." });
+      toast({ title: "Class deleted", description: "The live class has been removed." });
     }
   });
 
@@ -78,7 +78,7 @@ export default function TeacherLiveSessionsPage() {
   };
 
   const handleDelete = (id: string) => {
-    if (confirm("Confirm node decommission? This action is irreversible.")) {
+    if (confirm("Delete this live class? This action cannot be undone.")) {
       deleteMutation.mutate(id);
     }
   };
@@ -93,10 +93,10 @@ export default function TeacherLiveSessionsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Broadcast: Live Operations</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Temporal  <span className="text-brand-500 not-italic">Session Matrix</span>
+            Live classes
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Command Center <ChevronRight className="h-3 w-3" /> Synchronous Instruction
+            Classes <ChevronRight className="h-3 w-3" /> Live sessions
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export default function TeacherLiveSessionsPage() {
           }}
           className="h-14 px-8 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] font-black uppercase tracking-[0.3em] transition-all gap-3 shadow-xl shadow-brand-500/20"
         >
-           Schedule Live Node <Plus className="h-4 w-4" />
+           Schedule class <Plus className="h-4 w-4" />
         </Button>
       </div>
 
@@ -121,7 +121,7 @@ export default function TeacherLiveSessionsPage() {
                <Badge className="bg-brand-500 text-black text-[8px] font-black uppercase">Active</Badge>
             </div>
             <div className="space-y-1">
-               <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Active Transmissions</span>
+               <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Live classes</span>
                <h3 className="text-3xl font-black italic tracking-tighter">
                   {sessions.filter((s: any) => s.status === 'live').length}
                </h3>
@@ -136,7 +136,7 @@ export default function TeacherLiveSessionsPage() {
                <Badge className="bg-blue-500 text-white text-[8px] font-black uppercase">Queued</Badge>
             </div>
             <div className="space-y-1">
-               <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Upcoming Protocols</span>
+               <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Upcoming classes</span>
                <h3 className="text-3xl font-black italic tracking-tighter">
                   {sessions.filter((s: any) => s.status === 'scheduled').length}
                </h3>
