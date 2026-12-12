@@ -101,7 +101,7 @@ export default function ExamResultPage() {
   if (isLoading) return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
        <Binary className="h-12 w-12 text-blue-700 dark:text-blue-500 animate-pulse" />
-       <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/50">Loading Result...</p>
+       <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground">Loading Result...</p>
     </div>
   );
 
@@ -154,12 +154,12 @@ export default function ExamResultPage() {
             </motion.div>
 
             <div className="space-y-2">
-               <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black uppercase italic tracking-tighter">
-                  Protocol <span className={result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500"}>
+               <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
+                  Exam <span className={result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500"}>
                     {result.isPassed ? "Successful" : "Failed"}
                   </span>
                </h1>
-               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground dark:text-muted-foreground/50 italic px-4">Exam Title: {result.exam?.title}</p>
+               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground dark:text-muted-foreground italic px-4">Exam Title: {result.exam?.title}</p>
                 <Badge variant="outline" className="text-sm font-semibold">{examType}</Badge>
             </div>
          </div>
@@ -169,13 +169,13 @@ export default function ExamResultPage() {
              <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-brand-500/5 border border-brand-500/10 flex flex-col items-center justify-center gap-2 group hover:border-brand-500/20 transition-all">
                 <CheckCircle2 className="h-5 w-5 text-brand-700 dark:text-brand-500 mb-2" />
                 <span className="text-3xl font-black italic text-brand-700 dark:text-brand-500">{result.totalCorrect || 0}</span>
-                <span className="text-[8px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/40">Correct Answers</span>
+                <span className="text-sm font-medium text-brand-700 dark:text-brand-500/40">Correct Answers</span>
              </div>
 
              <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-red-500/5 border border-red-500/10 flex flex-col items-center justify-center gap-2 group hover:border-red-500/20 transition-all">
                 <XCircle className="h-5 w-5 text-red-700 dark:text-red-500 mb-2" />
                 <span className="text-3xl font-black italic text-red-700 dark:text-red-500">{result.totalWrong || 0}</span>
-                <span className="text-[8px] font-black uppercase tracking-widest text-red-700 dark:text-red-500/40">Incorrect Answers</span>
+                <span className="text-sm font-medium text-red-700 dark:text-red-500/40">Incorrect Answers</span>
              </div>
 
              <div className="p-3 sm:p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] bg-amber-500/5 border border-amber-500/10 flex flex-col items-center justify-center gap-2 group hover:border-amber-500/20 transition-all">
@@ -183,7 +183,7 @@ export default function ExamResultPage() {
                 <span className="text-3xl font-black italic text-amber-700 dark:text-amber-500">
                    {result.totalNegativeMarks > 0 ? `-${result.totalNegativeMarks}` : '0'}
                 </span>
-                <span className="text-[8px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-500/40">Negative Penalty</span>
+                <span className="text-sm font-medium text-amber-700 dark:text-amber-500/40">Negative Penalty</span>
              </div>
 
 
@@ -195,9 +195,9 @@ export default function ExamResultPage() {
                 <Target className={cn("h-5 w-5 mb-2", result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500")} />
                 <div className="flex items-baseline gap-1">
                    <span className="text-3xl font-black italic text-foreground">{result.totalMarksObtained}</span>
-                   <span className="text-xs font-bold text-muted-foreground dark:text-muted-foreground/50">/ {result.totalMarks}</span>
+                   <span className="text-xs font-bold text-muted-foreground dark:text-muted-foreground">/ {result.totalMarks}</span>
                 </div>
-                <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">Marks Obtained</span>
+                <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground">Marks Obtained</span>
              </div>
           </div>
 
@@ -223,8 +223,8 @@ export default function ExamResultPage() {
          {/* 3. Detailed Question Breakdown */}
          <div className="rounded-2xl sm:rounded-3xl md:rounded-[3rem] border border-border dark:border-border/50 bg-background p-2 sm:p-6 md:p-10 space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
-               <Binary className="h-4 w-4 text-muted-foreground dark:text-muted-foreground/50" />
-               <h2 className="text-xs font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/50">Question-by-Question Analysis</h2>
+               <Binary className="h-4 w-4 text-muted-foreground dark:text-muted-foreground" />
+               <h2 className="text-xs font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground">Question-by-Question Analysis</h2>
             </div>
 
             {!isExamCompleted ? (
@@ -236,10 +236,10 @@ export default function ExamResultPage() {
                      <h3 className="text-xl sm:text-2xl font-black italic uppercase text-foreground">Analysis Locked</h3>
 
                      <div className="py-4 border-y border-border dark:border-border/50">
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50 block mb-2">Your Score</span>
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground block mb-2">Your Score</span>
                         <div className="flex items-baseline justify-center gap-1">
                            <span className={cn("text-4xl font-black italic", result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500")}>{result.totalMarksObtained}</span>
-                           <span className="text-sm font-bold text-muted-foreground dark:text-muted-foreground/50">/ {result.totalMarks}</span>
+                           <span className="text-sm font-bold text-muted-foreground dark:text-muted-foreground">/ {result.totalMarks}</span>
                         </div>
                      </div>
 
@@ -269,7 +269,7 @@ export default function ExamResultPage() {
 
                  // Status styling
                  let statusColor = "border-border bg-muted/50";
-                 let statusBadge = "bg-muted text-muted-foreground dark:text-muted-foreground/50";
+                 let statusBadge = "bg-muted text-muted-foreground dark:text-muted-foreground";
                  let statusText = "Skipped";
                  let StatusIcon = Binary;
 
@@ -300,7 +300,7 @@ export default function ExamResultPage() {
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                        <div className="flex items-start gap-3 md:gap-4 min-w-0 flex-1">
                           <div className="flex items-center gap-2 shrink-0 mt-1">
-                             <span className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground/50 tabular-nums w-6">Q{idx + 1}</span>
+                             <span className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground tabular-nums w-6">Q{idx + 1}</span>
                              <div className={cn("h-7 w-7 rounded-lg flex items-center justify-center shrink-0", statusBadge)}>
                                 <StatusIcon className="h-3.5 w-3.5" />
                              </div>
@@ -322,17 +322,17 @@ export default function ExamResultPage() {
                                 </div>
                              )}
                              <div className="flex items-center gap-3 mt-1">
-                                <Badge variant="outline" className={cn("text-[8px] font-black uppercase tracking-widest border-none h-5 px-2", statusBadge)}>
+                                <Badge variant="outline" className={cn("text-sm font-medium border-none h-5 px-2", statusBadge)}>
                                    {statusText}
                                 </Badge>
                                 {examQuestion?.marks && (
-                                   <span className="text-[9px] font-bold text-muted-foreground dark:text-muted-foreground/40">{examQuestion.marks} marks</span>
+                                   <span className="text-[9px] font-bold text-muted-foreground dark:text-muted-foreground">{examQuestion.marks} marks</span>
                                 )}
                              </div>
                           </div>
                        </div>
                        <div className="text-left sm:text-right shrink-0 pl-10 sm:pl-0 mt-2 sm:mt-0">
-                          <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-700 dark:text-red-500" : answer.marksObtained > 0 ? "text-brand-700 dark:text-brand-500" : "text-muted-foreground dark:text-muted-foreground/50")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
+                          <span className={cn("text-lg font-black tabular-nums", answer.marksObtained < 0 ? "text-red-700 dark:text-red-500" : answer.marksObtained > 0 ? "text-brand-700 dark:text-brand-500" : "text-muted-foreground dark:text-muted-foreground")}>{answer.marksObtained > 0 ? `+${answer.marksObtained}` : answer.marksObtained}</span>
                        </div>
                     </div>
 
@@ -348,7 +348,7 @@ export default function ExamResultPage() {
                              const isWrongPick = isStudentPick && !answer.isCorrect;
 
                              let optionStyle = "border-border dark:border-border/50 bg-muted/50 text-muted-foreground dark:text-muted-foreground/80";
-                             let labelStyle = "border-border text-muted-foreground dark:text-muted-foreground/50";
+                             let labelStyle = "border-border text-muted-foreground dark:text-muted-foreground";
                              let iconEl = null;
 
                              if (isCorrectOption) {
@@ -387,7 +387,7 @@ export default function ExamResultPage() {
                                    </span>
                                    {iconEl}
                                    {isStudentPick && (
-                                      <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/50 shrink-0 hidden sm:inline-block">Your Pick</span>
+                                      <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground shrink-0 hidden sm:inline-block">Your Pick</span>
                                    )}
                                 </div>
                              );
@@ -400,13 +400,13 @@ export default function ExamResultPage() {
                        <div className="ml-0 md:ml-[3.5rem] space-y-3">
                           {!isUnattempted && (
                              <div className={cn("p-4 rounded-2xl border", answer.isCorrect ? "border-brand-500/20 bg-brand-500/5" : "border-red-500/20 bg-red-500/5")}>
-                                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/50 block mb-1">Your Answer</span>
+                                <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground block mb-1">Your Answer</span>
                                 <p className={cn("text-sm font-semibold leading-relaxed", answer.isCorrect ? "text-brand-700 dark:text-brand-400" : "text-red-700 dark:text-red-400")}>{duplicateMark ? 'Duplicate mark — একাধিক উত্তর দাগানো' : answer.studentAnswer}</p>
                              </div>
                           )}
                           {(!answer.isCorrect || isUnattempted) && correctAnswerText && (
                              <div className="p-4 rounded-2xl border border-brand-500/20 bg-brand-500/5">
-                                <span className="text-[9px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/60 block mb-1">Correct Answer</span>
+                                <span className="text-sm font-medium text-brand-700 dark:text-brand-500/60 block mb-1">Correct Answer</span>
                                 <p className="text-sm font-semibold text-brand-700 dark:text-brand-400 leading-relaxed">{correctAnswerText}</p>
                              </div>
                           )}
@@ -418,7 +418,7 @@ export default function ExamResultPage() {
                        <div className="ml-0 md:ml-[3.5rem] p-5 rounded-2xl bg-blue-500/[0.04] border border-blue-500/10">
                           <div className="flex items-center gap-2 mb-3">
                              <Zap className="h-3.5 w-3.5 text-blue-700 dark:text-blue-500" />
-                             <span className="text-[9px] font-black uppercase tracking-widest text-blue-700 dark:text-blue-500">Solution</span>
+                             <span className="text-sm font-medium text-blue-700 dark:text-blue-500">Solution</span>
                           </div>
                           {examQuestion?.explanation && (
                             <p className="text-sm font-medium text-foreground/90 whitespace-pre-wrap leading-relaxed">
