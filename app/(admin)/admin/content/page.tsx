@@ -59,7 +59,7 @@ export default function ContentPage() {
   const contentFilterFields: FilterField[] = [
     {
       id: 'courseId',
-      label: 'Curriculum',
+      label: 'Course',
       type: 'select',
       icon: BookOpen,
       options: courses?.map((c: any) => ({ label: c.title, value: c._id })) || []
@@ -73,7 +73,7 @@ export default function ContentPage() {
     },
     {
       id: 'type',
-      label: 'Resource Type',
+      label: 'Resource type',
       type: 'select',
       icon: FileText,
       options: [
@@ -151,7 +151,7 @@ export default function ContentPage() {
            <div className="space-y-2 relative z-10">
               <h3 className="text-xl font-black uppercase italic tracking-tight">Select a course</h3>
               <p className="max-w-md text-[10px] font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-[0.2em] mx-auto">
-                Select a target cohort from the BATCH controller to initialize the digital curriculum repository and announcement matrix.
+                Select a course and batch to view its learning materials.
               </p>
            </div>
         </div>
@@ -249,11 +249,11 @@ export default function ContentPage() {
                        </div>
                        <h3 className="text-2xl font-black uppercase italic tracking-tighter leading-tight">Course content</h3>
                        <p className="text-[10px] font-bold uppercase tracking-widest leading-relaxed opacity-60">
-                         All curriculum resources are currently synchronized with the cloud-based institutional repository. Student access is active.
+                         Manage learning materials available to students.
                        </p>
                     </div>
                     <div className="relative z-10">
-                       <span className="text-sm font-medium opacity-60">Repository Status: PASS</span>
+                       <span className="text-sm font-medium opacity-60">Content library</span>
                     </div>
                  </div>
               </div>
