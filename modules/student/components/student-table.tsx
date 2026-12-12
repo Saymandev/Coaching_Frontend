@@ -176,7 +176,7 @@ export const StudentTable = ({ data, onEdit, onDelete, onView, onToggleChat, onT
                         </DropdownMenuItem>
                       )}
                       <DropdownMenuItem onClick={() => onDelete(student._id)} className="gap-3 p-3 text-[10px] md:text-xs font-bold text-red-500 focus:bg-red-500/10 cursor-pointer uppercase tracking-widest">
-                        <Trash2 className="h-4 w-4" /> Decommission
+                        <Trash2 className="h-4 w-4" /> Delete
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
