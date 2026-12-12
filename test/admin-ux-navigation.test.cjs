@@ -178,3 +178,14 @@ test('nested academic screens and shared components retain clear English', () =>
     assert.ok(source.includes(newText), path + ': missing clear wording');
   }
 });
+
+test('personal learning is feature gated and reuses private practice attempts', () => {
+  const service = read('services/personal-learning-service.ts');
+  const page = read('app/(student)/courses/learning/page.tsx');
+  assert.ok(service.includes("NEXT_PUBLIC_PERSONAL_LEARNING_ENABLED === 'true'"));
+  assert.ok(page.includes('personalLearningEnabled ? <LearningContent/>'));
+  assert.ok(page.includes("router.push('/courses/practice/' + attempt.id)"));
+  assert.ok(page.includes('controller.abort()'));
+  assert.ok(read('modules/student/components/student-sidebar.tsx').includes("personalLearningEnabled ?"));
+  assert.ok(read('app/(student)/courses/practice/page.tsx').includes('personalLearningEnabled &&'));
+});
