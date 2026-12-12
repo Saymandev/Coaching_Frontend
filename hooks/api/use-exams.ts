@@ -23,14 +23,14 @@ export const useExams = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['exams'] });
       toast({
-        title: "Exam Created",
-        description: "Assessment framework has been successfully deployed.",
+        title: "Exam created",
+        description: "The exam has been created successfully.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Synthesis Failed",
-        description: error.response?.data?.message || "Internal core error during exam creation.",
+        title: "Could not create exam",
+        description: error.response?.data?.message || "Please check the exam details and try again.",
         variant: "destructive",
       });
     },
@@ -42,14 +42,14 @@ export const useExams = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['exams'] });
       toast({
-        title: "Examination Updated",
-        description: "Assessment metadata has been successfully updated.",
+        title: "Exam updated",
+        description: "Exam details have been saved.",
       });
     },
     onError: (error: any) => {
       toast({
         title: "Update Failed",
-        description: error.response?.data?.message || "Failed to update assessment parameters.",
+        description: error.response?.data?.message || "Could not save the exam details.",
         variant: "destructive",
       });
     },
@@ -60,14 +60,14 @@ export const useExams = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['exams'] });
       toast({
-        title: "Examination Expunged",
-        description: "Assessment has been removed from the institutional ledger.",
+        title: "Exam deleted",
+        description: "The exam has been deleted.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Expulsion Interrupted",
-        description: error.response?.data?.message || "Failed to remove assessment.",
+        title: "Could not delete exam",
+        description: error.response?.data?.message || "Please try again.",
         variant: "destructive",
       });
     },
@@ -77,14 +77,14 @@ export const useExams = (params?: any) => {
     mutationFn: ({ id, isPractice }: { id: string; isPractice?: boolean }) => ExamService.startExam(id, isPractice),
     onSuccess: (data) => {
       toast({
-        title: "Matrix Connection Established",
-        description: "Evaluation protocol has been initialized. Prepare for tactical assessment.",
+        title: "Exam started",
+        description: "Your exam is ready.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Connection Failed",
-        description: error.response?.data?.message || "Failed to initialize evaluation node.",
+        title: "Could not start exam",
+        description: error.response?.data?.message || "Please try again.",
         variant: "destructive",
       });
     },
@@ -96,14 +96,14 @@ export const useExams = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['exams'] });
       toast({
-        title: "Protocol Result Synchronized",
-        description: "Evaluation data has been successfully uploaded to the central matrix.",
+        title: "Exam submitted",
+        description: "Your answers have been submitted.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Uplink Failed",
-        description: error.response?.data?.message || "Failed to submit evaluation results.",
+        title: "Could not submit exam",
+        description: error.response?.data?.message || "Please try again.",
         variant: "destructive",
       });
     },
