@@ -82,7 +82,7 @@ export default function UsersManagementPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm('Are you sure you want to expunge this identity? This action is irreversible.')) {
+    if (confirm('Delete this user? This action cannot be undone.')) {
         setIsDeletingId(id);
         await deleteUser.mutateAsync(id);
         setIsDeletingId(undefined);
@@ -124,7 +124,7 @@ export default function UsersManagementPage() {
             Users
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-3 max-w-xl leading-relaxed">
-            Centralized terminal for STUDENT synthesis, role recalibration, and institutional access control across all academy nodes.
+            Manage user accounts, roles and access permissions.
           </p>
         </div>
         <Button 
