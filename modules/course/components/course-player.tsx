@@ -637,7 +637,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
     return (
       <div className="h-screen w-full flex flex-col items-center justify-center bg-background gap-4">
         <Loader2 className="h-12 w-12 text-brand-700 dark:text-brand-500 animate-spin" />
-        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-brand-700 dark:text-brand-500/50">Synchronizing Matrix Content...</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-brand-700 dark:text-brand-500/50">Loading course content...</p>
       </div>
     );
   }
@@ -795,10 +795,10 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                 <div className="flex flex-col min-w-0">
                    <div className="flex items-center gap-2 overflow-hidden">
                       <span className="text-[7px] md:text-[10px] font-black uppercase text-brand-700 dark:text-brand-500/80 tracking-[0.2em] md:tracking-[0.4em] whitespace-nowrap">Protocol</span>
-                      <span className="text-[6px] md:text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-500 border border-brand-500/20 uppercase tracking-widest whitespace-nowrap">Live Matrix</span>
+                      <span className="text-[6px] md:text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-500 border border-brand-500/20 uppercase tracking-widest whitespace-nowrap">Course player</span>
                    </div>
                    <h1 className="text-xs md:text-xl font-black uppercase italic tracking-tighter text-foreground truncate max-w-[140px] xs:max-w-[200px] md:max-w-md">
-                     {activeLesson?.title || 'Initializing Protocol...'}
+                     {activeLesson?.title || 'Loading lesson...'}
                    </h1>
                 </div>
               </div>
@@ -924,14 +924,14 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                            </div>
                            <h3 className="text-xl font-black uppercase text-red-500 tracking-[0.5em] mb-4 italic">Security Violation</h3>
                            <p className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest mb-10 max-w-sm">
-                             {securityReason}: System access has been suspended due to unauthorized interaction. Please refresh the matrix to continue.
+                             {securityReason}: System access has been suspended due to unauthorized interaction. Please refresh the page to continue.
                            </p>
                            <Button
                              variant="secondary"
                              onClick={() => window.location.reload()}
                              className="bg-muted/50 border-border text-foreground rounded-xl px-10 hover:bg-red-500 hover:text-black transition-all text-[10px] font-black uppercase tracking-widest italic"
                            >
-                              Reset Matrix Connection
+                              Refresh page
                            </Button>
                         </motion.div>
                       )}
@@ -1062,9 +1062,9 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                     <div className="absolute top-10 left-10 pointer-events-none opacity-20 z-20 select-none">
                        <div className="flex items-center gap-2 mb-1">
                           <Lock className="h-2.5 w-2.5 text-brand-500" />
-                          <span className="text-[7px] font-black text-brand-500 uppercase tracking-[0.5em] leading-none">Security Protocol Active</span>
+                          <span className="text-[7px] font-black text-brand-500 uppercase tracking-[0.5em] leading-none">Content protection active</span>
                        </div>
-                       <p className="text-[6px] font-bold text-muted-foreground/50 uppercase tracking-widest bg-background/40 px-2 py-0.5 rounded-full border border-border/50 backdrop-blur-sm"> Institutional Asset: {courseId} </p>
+                       <p className="text-[6px] font-bold text-muted-foreground/50 uppercase tracking-widest bg-background/40 px-2 py-0.5 rounded-full border border-border/50 backdrop-blur-sm"> Course ID: {courseId} </p>
                     </div>
                   </div>
                ) : (
@@ -1074,7 +1074,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                     </div>
                     <div className="text-center space-y-2">
                        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-brand-500/60">Awaiting Multimedia Uplink</p>
-                       <p className="text-[9px] font-bold text-white/20 uppercase tracking-widest italic">Protocol ID: {activeLesson?._id || 'N/A'}</p>
+                       <p className="text-[9px] font-bold text-white/20 uppercase tracking-widest italic">Lesson ID: {activeLesson?._id || 'N/A'}</p>
                     </div>
                  </div>
                )}
@@ -1129,7 +1129,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
 
                <TabsContent value="doubts" className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-6">
                   <div className="flex items-center justify-between">
-                     <h4 className="text-sm font-black uppercase tracking-[0.2em] text-brand-700 dark:text-brand-500/80">Active Inquiry Matrix</h4>
+                     <h4 className="text-sm font-black uppercase tracking-[0.2em] text-brand-700 dark:text-brand-500/80">Questions</h4>
                      <Badge variant="outline" className="border-border dark:border-border/50 text-muted-foreground dark:text-muted-foreground/60 text-[8px] tracking-widest">{doubts.length} CHANNELS OPEN</Badge>
                   </div>
 
@@ -1187,7 +1187,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                                 className="hover:text-brand-500 transition-colors flex items-center gap-1"
                               >
                                  <ArrowUpCircle className="h-3 w-3" />
-                                 Upvote Protocol ({doubt.upvotes || 0})
+                                 Upvote ({doubt.upvotes || 0})
                               </button>
                            </div>
                         </div>
@@ -1207,7 +1207,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                               <MessageSquare className="h-6 w-6 text-brand-700 dark:text-brand-500/40" />
                            </div>
                            <div className="text-center space-y-2">
-                              <p className="text-[10px] font-black uppercase tracking-[0.5em] text-brand-700 dark:text-brand-500/60">Registry Empty</p>
+                              <p className="text-[10px] font-black uppercase tracking-[0.5em] text-brand-700 dark:text-brand-500/60">No questions yet</p>
                               <p className="text-[9px] font-bold text-muted-foreground dark:text-muted-foreground/50 uppercase tracking-widest italic leading-relaxed">No active inquiry channels on this module.</p>
                            </div>
                         </div>
@@ -1284,7 +1284,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                                </div>
                                <div>
                                   <p className="text-xs font-black uppercase tracking-widest text-foreground/80">{res.title}</p>
-                                  <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mt-1">{res.description || 'Institutional Briefing'}</p>
+                                  <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mt-1">{res.description || 'Learning material'}</p>
                                </div>
                             </div>
                             <Button
@@ -1298,7 +1298,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                       {(resources.length === 0) && (
                          <div className="col-span-full py-20 text-center space-y-4">
                             <Lock className="h-10 w-10 text-muted-foreground dark:text-muted-foreground/20 mx-auto" />
-                            <p className="italic opacity-20 text-[10px] uppercase tracking-[0.5em] font-black">Archive Registry Empty</p>
+                            <p className="italic opacity-20 text-[10px] uppercase tracking-[0.5em] font-black">Archive No questions yet</p>
                          </div>
                       )}
                   </div>
@@ -1338,7 +1338,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                                             : "bg-orange-500/10 text-orange-500 hover:bg-orange-500 hover:text-black border border-orange-500/20"
                                         )}
                                       >
-                                        {isGraded ? `Score: ${submission.marksObtained}/${assignment.maxMarks}` : "Re-Upload Artifact"}
+                                        {isGraded ? `Score: ${submission.marksObtained}/${assignment.maxMarks}` : "Resubmit assignment"}
                                       </Button>
                                       {!isGraded && (
                                         <span className="text-[7px] font-bold text-orange-500/60 uppercase tracking-widest italic animate-pulse">Pending Evaluation</span>
@@ -1378,7 +1378,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                       {assignments.length === 0 && (
                          <div className="flex flex-col items-center justify-center py-20 gap-6 grayscale opacity-40">
                             <ClipboardList className="h-12 w-12 text-foreground" />
-                            <p className="text-[10px] font-black uppercase tracking-[0.5em]">No Missions Assigned for this Protocol</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.5em]">No assignments for this lesson</p>
                          </div>
                       )}
                   </div>
@@ -1422,7 +1422,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                <div className="space-y-6">
                   <div className="flex items-center gap-3">
                      <Zap className="h-4 w-4 text-brand-700 dark:text-brand-500" />
-                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50 italic">Response Matrix</h4>
+                     <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50 italic">Replies</h4>
                      <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                   </div>
 
