@@ -40,7 +40,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
             <TableRow className="border-border/50 hover:bg-transparent">
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Student Profile</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Batch Target</TableHead>
-              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Liquidity Matrix</TableHead>
+              <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Payment summary</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Academic Tracking</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12">Status</TableHead>
               <TableHead className="text-[10px] font-black uppercase tracking-widest text-brand-500 h-12 text-right">Actions</TableHead>
@@ -71,7 +71,7 @@ export function EnrollmentTable({ enrollments, isLoading, onEdit, onDelete, isDe
                 <TableRow key={en._id} className="border-border/50 hover:bg-muted/50 transition-colors">
                   <TableCell>
                     <div className="flex flex-col">
-                      <span className="font-bold text-sm tracking-tight">{en.student?.user?.fullName || 'Disconnected Node'}</span>
+                      <span className="font-bold text-sm tracking-tight">{en.student?.user?.fullName || 'Unknown student'}</span>
                       <span className="text-[10px] text-muted-foreground uppercase tracking-widest">
                         {en.enrollmentType === 'onlinePurchase' ? 'ONLINE PURCHASE' : en.enrollmentType.toUpperCase()} // {en.modalityChoice}
                       </span>
