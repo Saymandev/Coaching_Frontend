@@ -34,7 +34,7 @@ function WatchCourseContent() {
   return (
     <CoursePlayer
       courseId={courseId}
-      courseTitle={course?.title || 'Tactical Module'}
+      courseTitle={course?.title || 'Course'}
       backUrl={backUrl}
     />
   );
