@@ -148,10 +148,10 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
         form.setValue('paidAmount', data.finalAmount);
       }
       
-      toast({ title: 'Promotional Sync', description: `Discount applied: ৳${data.discountAmount}` });
+      toast({ title: 'Discount applied', description: `Discount applied: ৳${data.discountAmount}` });
     } catch (error: any) {
       setDiscountInfo(null);
-      toast({ title: 'Validation Matrix Error', description: error.response?.data?.message || 'Invalid token for this cohort.', variant: 'destructive' });
+      toast({ title: 'Invalid coupon', description: error.response?.data?.message || 'This coupon is not valid for the selected batch.', variant: 'destructive' });
     } finally {
       setIsValidating(false);
     }
@@ -330,7 +330,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                                        <div className="flex items-center gap-2">
                                          <p className="truncate font-bold uppercase tracking-tight">{student.user?.fullName}</p>
                                          {isAlreadyEnrolled && (
-                                           <span className="px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-[8px] font-black uppercase tracking-widest shrink-0">
+                                           <span className="px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20 text-sm font-medium shrink-0">
                                              Enrolled
                                            </span>
                                          )}
@@ -355,7 +355,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                        {watchStudent && enrollments && (
                          <div className="mt-3 p-4 rounded-xl border border-border/50 bg-muted/30 space-y-3 animate-in fade-in duration-300">
                            <div className="flex items-center justify-between border-b border-border/50 pb-2">
-                             <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">Active Enrollments</h4>
+                             <h4 className="text-sm font-medium text-muted-foreground/60">Active Enrollments</h4>
                              <span className="text-[8px] font-black text-brand-500 uppercase tracking-widest bg-brand-500/10 px-2 py-0.5 rounded-full border border-brand-500/20">Active</span>
                            </div>
                            
@@ -404,7 +404,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                       <SelectValue placeholder={isCoursesLoading ? "Scanning..." : "Select curriculum..."} />
                     </SelectTrigger>
                     <SelectContent className="bg-background border-border">
-                      <SelectItem value="none" className="text-[10px] font-black uppercase tracking-widest opacity-40 italic">All Courses</SelectItem>
+                      <SelectItem value="none" className="text-sm font-medium opacity-40 italic">All Courses</SelectItem>
                       {courses?.map((course: any) => (
                         <SelectItem key={course._id} className="text-xs" value={course._id}>
                           {course.title}
@@ -433,7 +433,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
                             </SelectItem>
                           ))}
                           {filteredBatches.length === 0 && (
-                            <div className="p-4 text-center text-[10px] font-black uppercase tracking-widest opacity-20 italic">
+                            <div className="p-4 text-center text-sm font-medium opacity-20 italic">
                                No active batches found for this course.
                             </div>
                           )}
@@ -446,7 +446,7 @@ export function EnrollmentForm({ open, onOpenChange, onSubmit, initialData, isLo
               </div>
 
               <div className="p-4 rounded-xl border border-border/50 bg-muted/50 space-y-4">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground border-b border-border/50 pb-2">Financial Details</h4>
+                <h4 className="text-sm font-medium text-muted-foreground border-b border-border/50 pb-2">Financial Details</h4>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormField
