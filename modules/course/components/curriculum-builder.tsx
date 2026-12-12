@@ -103,7 +103,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
 
   const addLesson = (moduleIndex: number) => {
     const newLesson: any = {
-      title: 'New Lesson Protocol',
+      title: 'New lesson',
       description: '',
       order: localModules[moduleIndex].lessons.length,
       allowedBatches: [],
@@ -165,12 +165,12 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
         duration: response.duration || localDuration 
       });
       toast({
-        title: "Asset Synchronized",
-        description: "Multimedia file successfully integrated into the cloud matrix.",
+        title: "File uploaded",
+        description: "Your file has been uploaded.",
       });
     } catch (error) {
        toast({
-        title: "Synchronization Interrupted",
+        title: "Upload failed",
         description: "Failed to upload curriculum asset.",
         variant: "destructive"
       });
@@ -199,10 +199,10 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-brand-500/80 animate-pulse">
                 <Layers className="h-3 w-3" />
-                <span className="text-[9px] font-black uppercase tracking-[0.5em] mb-0.5">Academic Matrix Synchronizer</span>
+                <span className="text-[9px] font-black uppercase tracking-[0.5em] mb-0.5">Course content</span>
               </div>
               <DialogTitle className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Curriculum <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent">Matrix</span>
+                Curriculum
               </DialogTitle>
               <DialogDescription className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40 mt-1">
                 Structural Hub: {course?.title}
@@ -240,13 +240,13 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                 className="h-64 rounded-[2rem] border-2 border-dashed border-border/50 flex flex-col items-center justify-center space-y-4 bg-muted/30"
               >
                 <Layout className="h-12 w-12 text-muted-foreground/20" />
-                <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40 italic">Course Matrix is Current Empty</p>
+                <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40 italic">No modules yet.</p>
                 <Button 
                   onClick={addModule}
                   variant="ghost"
                   className="text-brand-500 text-[10px] font-black uppercase tracking-widest hover:bg-brand-500/10"
                 >
-                  Initialize First Module
+                  Add first module
                 </Button>
               </motion.div>
             ) : (
@@ -442,7 +442,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
                           variant="ghost"
                           className="w-full h-12 rounded-2xl border-2 border-dashed border-border hover:border-brand-500/30 hover:bg-brand-500/5 text-[9px] font-black uppercase tracking-[0.18em] sm:tracking-[0.3em] gap-3"
                         >
-                          <Plus className="h-3 w-3 text-brand-500" /> Integrate Lesson Protocol
+                          <Plus className="h-3 w-3 text-brand-500" /> Add lesson
                         </Button>
                       </motion.div>
                     )}
@@ -470,7 +470,7 @@ export function CurriculumBuilder({ open, onOpenChange, course }: CurriculumBuil
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <>
-                <Save className="h-4 w-4" /> Execute Matrix Sync
+                <Save className="h-4 w-4" /> Save curriculum
               </>
             )}
           </Button>
