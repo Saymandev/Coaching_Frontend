@@ -56,24 +56,24 @@ export default function ExplorationNexusPage() {
               <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
                  <Rocket className="h-5 w-5 text-brand-700 dark:text-brand-400" />
               </div>
-              <h1 className="min-w-0 text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Tactical <span className="text-brand-700 dark:text-brand-500">Discovery</span>
+              <h1 className="min-w-0 text-2xl sm:text-3xl font-semibold tracking-tight">
+                Explore courses
               </h1>
            </div>
-           <p className="ml-12 truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50">New curriculum acquisition terminal</p>
+           <p className="ml-12 truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground">New curriculum acquisition terminal</p>
         </div>
 
         <div className="flex w-full items-center gap-2 sm:gap-3 md:w-auto">
            <div className="relative min-w-0 flex-1 md:w-64 md:flex-none">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground dark:text-muted-foreground/40" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground dark:text-muted-foreground" />
               <Input
-                placeholder="Search Matrix..."
+                placeholder="Search courses..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 h-10 bg-muted/40 dark:bg-white/[0.03] border-border dark:border-border/50 rounded-xl text-[10px] uppercase font-bold tracking-widest focus:bg-muted"
               />
            </div>
-           <Button variant="outline" aria-label="Filter courses" className="h-10 shrink-0 rounded-xl border-border dark:border-border/50 bg-muted/50 px-3 sm:px-4 text-[10px] font-black uppercase tracking-widest">
+           <Button variant="outline" aria-label="Filter courses" className="h-10 shrink-0 rounded-xl border-border dark:border-border/50 bg-muted/50 px-3 sm:px-4 text-sm font-medium">
               <Filter className="h-3.5 w-3.5 sm:mr-2" /> <span className="hidden sm:inline">Filter</span>
            </Button>
         </div>
@@ -82,7 +82,7 @@ export default function ExplorationNexusPage() {
       {/* 2. Available Units Grid */}
       <div className="space-y-6">
         <div className="flex items-center gap-2 px-2">
-           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/30">Available Intelligence Units</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Available courses</span>
            <div className="h-px flex-1 bg-muted/50" />
         </div>
 
@@ -94,9 +94,9 @@ export default function ExplorationNexusPage() {
            ) : filteredBatches?.length === 0 ? (
              <div className="col-span-full py-20 rounded-[2.5rem] border border-dashed border-border dark:border-border/50 bg-muted/30 flex flex-col items-center justify-center gap-4 text-center">
                 <div className="h-12 w-12 rounded-2xl bg-muted/50 flex items-center justify-center mb-2">
-                   <LayoutGrid className="h-6 w-6 text-muted-foreground dark:text-muted-foreground/20" />
+                   <LayoutGrid className="h-6 w-6 text-muted-foreground dark:text-muted-foreground" />
                 </div>
-                <h3 className="text-sm font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">No matching units found.</h3>
+                <h3 className="text-sm font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground">No matching units found.</h3>
              </div>
            ) : (
              filteredBatches.map((batch: any, idx: number) => {
@@ -131,23 +131,23 @@ export default function ExplorationNexusPage() {
                              <h4 className="line-clamp-2 text-lg sm:text-xl font-black tracking-tighter leading-tight uppercase group-hover:text-brand-400 transition-colors pt-1">
                                 {batch.course?.title}
                              </h4>
-                             <span className="text-[10px] font-bold text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest">
+                             <span className="text-[10px] font-bold text-muted-foreground dark:text-muted-foreground uppercase tracking-widest">
                                 {batch.name}
                              </span>
                           </div>
                        </div>
 
-                       <p className="text-[11px] text-muted-foreground dark:text-muted-foreground/60 leading-relaxed font-medium line-clamp-2">
+                       <p className="text-[11px] text-muted-foreground dark:text-muted-foreground leading-relaxed font-medium line-clamp-2">
                           {batch.course?.description || 'Curriculum framework for advanced technical mastery.'}
                        </p>
 
                        <div className="flex items-center gap-4 sm:gap-6 pt-4">
                           <div className="flex flex-col">
-                             <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/30">Valuation</span>
+                             <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground">Valuation</span>
                              <span className="text-lg font-black italic tracking-tighter text-foreground">৳{(batch.price ?? batch.course?.price)?.toLocaleString() || '0'}</span>
                           </div>
                           <div className="flex flex-col">
-                             <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/30">Duration</span>
+                             <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground">Duration</span>
                              <span className="text-[11px] font-bold text-foreground uppercase italic">
                                {batch.course?.duration || `${batch.course?.lessonCount || 0} Lessons`}
                              </span>
@@ -159,14 +159,14 @@ export default function ExplorationNexusPage() {
                        {isEnrolled ? (
                           <Button
                             disabled
-                            className="w-full h-12 rounded-2xl bg-muted/50 border border-border dark:border-border/50 text-muted-foreground dark:text-muted-foreground/40 text-[10px] font-black uppercase tracking-widest"
+                            className="w-full h-12 rounded-2xl bg-muted/50 border border-border dark:border-border/50 text-muted-foreground dark:text-muted-foreground text-sm font-medium"
                           >
                              <CheckCircle2 className="h-3.5 w-3.5 mr-2" /> Participation Active
                           </Button>
                        ) : (
                           <Button
                             onClick={() => handleEnrollClick(batch)}
-                            className="w-full h-12 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[10px] font-black uppercase tracking-widest group/btn"
+                            className="w-full h-12 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-sm font-medium group/btn"
                           >
                              Initiate Enrollment <ArrowUpRight className="h-3.5 w-3.5 ml-2 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
                           </Button>
