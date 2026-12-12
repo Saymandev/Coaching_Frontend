@@ -67,7 +67,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Transmission Failure",
+        title: "Could not send request",
         description: error.response?.data?.message || "Insufficient XP or request failed.",
       });
     } finally {
@@ -123,7 +123,7 @@ export const NexusTalkRequestModal = ({ teachers = [], activeTargetIds = [] }: N
                   <div className="flex-1 flex flex-col items-start">
                      <span className="text-[11px] font-black uppercase tracking-widest">{teacher.fullName}</span>
                      <span className="text-[9px] font-bold text-muted-foreground uppercase mt-1 tracking-widest italic opacity-40">
-                       Subject Specialist • {teacher.subject || 'Nexus Faculty'}
+                       Subject Specialist • {teacher.subject || 'Teacher'}
                      </span>
                   </div>
                   {selectedTeacherId === teacher.id && (
