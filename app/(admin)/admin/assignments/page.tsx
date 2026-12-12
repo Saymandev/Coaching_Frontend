@@ -75,7 +75,7 @@ export default function AssignmentsPage() {
   };
 
   const handleDelete = (id: string) => {
-    if (window.confirm('INITIATE TASK EXPUNGEMENT? ALL SUBMISSION CORRELATIONS WILL BE LOST.')) {
+    if (window.confirm('Delete this assignment? Its associated submissions will be lost.')) {
       deleteAssignment.mutate(id);
     }
   };
