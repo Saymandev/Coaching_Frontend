@@ -320,14 +320,14 @@ export default function SmsOutboxPage() {
     try {
       const data = await SmsService.syncStatus();
       toast({
-        title: 'Status Synchronized 🔄',
+        title: 'SMS status refreshed',
         description: `Successfully checked gateway status and updated ${data.syncedCount} message log(s).`,
       });
       refetchLogs();
       refetchStats();
     } catch (e) {
       toast({
-        title: 'Sync Error',
+        title: 'Could not refresh status',
         description: 'Failed to contact backend to pull delivery reports.',
         variant: 'destructive',
       });
@@ -578,7 +578,7 @@ export default function SmsOutboxPage() {
             className="border-border/50 bg-muted/50 hover:bg-muted rounded-xl font-bold uppercase tracking-widest text-[10px]"
           >
             <RefreshCw className={`h-4.5 w-4.5 mr-2 ${isSyncing ? 'animate-spin' : ''}`} />
-            {isSyncing ? 'Syncing...' : 'Force Re-Sync'}
+            {isSyncing ? 'Refreshing...' : 'Refresh status'}
           </Button>
         </div>
       </div>
@@ -589,14 +589,14 @@ export default function SmsOutboxPage() {
           <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-brand-500/0 via-brand-500/30 to-brand-500/0" />
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Successful Delivery</span>
+              <span className="text-sm font-medium text-muted-foreground">Successful Delivery</span>
               <span className="h-8 w-8 rounded-lg bg-brand-500/10 flex items-center justify-center">
                 <CheckCircle2 className="text-brand-500 h-4.5 w-4.5" />
               </span>
             </div>
             <div className="mt-4 flex items-baseline gap-2">
               <span className="text-3xl font-black">{localStats?.sent ?? 0}</span>
-              <span className="text-[10px] font-bold text-muted-foreground/50">SMS</span>
+              <span className="text-[10px] font-bold text-muted-foreground">SMS</span>
             </div>
             <p className="text-[10px] font-bold text-brand-500 mt-2 flex items-center gap-1">
               <TrendingUp className="h-3 w-3" />
@@ -609,14 +609,14 @@ export default function SmsOutboxPage() {
           <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-red-500/0 via-red-500/30 to-red-500/0" />
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Failed Dispatches</span>
+              <span className="text-sm font-medium text-muted-foreground">Failed Dispatches</span>
               <span className="h-8 w-8 rounded-lg bg-red-500/10 flex items-center justify-center">
                 <AlertCircle className="text-red-500 h-4.5 w-4.5" />
               </span>
             </div>
             <div className="mt-4 flex items-baseline gap-2">
               <span className="text-3xl font-black">{localStats?.failed ?? 0}</span>
-              <span className="text-[10px] font-bold text-muted-foreground/50">SMS</span>
+              <span className="text-[10px] font-bold text-muted-foreground">SMS</span>
             </div>
             <p className="text-[10px] font-bold text-red-400 mt-2">
               Manual retransmissions available below
@@ -628,16 +628,16 @@ export default function SmsOutboxPage() {
           <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-amber-500/0 via-amber-500/30 to-amber-500/0" />
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Today's Traffic</span>
+              <span className="text-sm font-medium text-muted-foreground">Today's Traffic</span>
               <span className="h-8 w-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
                 <Clock className="text-amber-500 h-4.5 w-4.5" />
               </span>
             </div>
             <div className="mt-4 flex items-baseline gap-2">
               <span className="text-3xl font-black">{localStats?.todayCount ?? 0}</span>
-              <span className="text-[10px] font-bold text-muted-foreground/50">SMS</span>
+              <span className="text-[10px] font-bold text-muted-foreground">SMS</span>
             </div>
-            <p className="text-[10px] font-bold text-muted-foreground/50 mt-2">
+            <p className="text-[10px] font-bold text-muted-foreground mt-2">
               Total sent since 12:00 AM today
             </p>
           </CardContent>
@@ -647,7 +647,7 @@ export default function SmsOutboxPage() {
           <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-blue-500/0 via-blue-500/30 to-blue-500/0" />
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Gateway & Balance</span>
+              <span className="text-sm font-medium text-muted-foreground">Gateway & Balance</span>
               <span className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
                 <Wifi className="text-blue-500 h-4.5 w-4.5" />
               </span>
@@ -659,7 +659,7 @@ export default function SmsOutboxPage() {
               {balanceData?.balance !== undefined && (
                 <div className="text-right flex items-baseline gap-1">
                   <span className="text-2xl font-black">{balanceData.balance}</span>
-                  <span className="text-[10px] font-bold text-muted-foreground/50">BDT</span>
+                  <span className="text-[10px] font-bold text-muted-foreground">BDT</span>
                 </div>
               )}
             </div>
@@ -674,7 +674,7 @@ export default function SmsOutboxPage() {
       <Tabs defaultValue="ledger" className="w-full">
         <TabsList className="bg-muted/50 border border-border/50 p-1 rounded-xl gap-2">
           <TabsTrigger value="ledger" className="rounded-lg px-6 py-2 uppercase tracking-widest font-black text-[10px]">
-            📋 Outbox Ledger
+            SMS outbox
           </TabsTrigger>
           <TabsTrigger value="broadcaster" className="rounded-lg px-6 py-2 uppercase tracking-widest font-black text-[10px]">
             📣 Custom Broadcaster
@@ -690,7 +690,7 @@ export default function SmsOutboxPage() {
             <CardHeader className="border-b border-border/50 pb-4">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                  <CardTitle className="text-lg font-black uppercase tracking-wider text-foreground">Outbox Ledger</CardTitle>
+                  <CardTitle className="text-lg font-black uppercase tracking-wider text-foreground">SMS outbox</CardTitle>
                   <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
                     Live delivery report. Updated in real-time via Socket.io broadcasts.
                   </CardDescription>
@@ -699,7 +699,7 @@ export default function SmsOutboxPage() {
                 {/* Filter and Search controls */}
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative max-w-sm">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       placeholder="Search phone or name..."
                       value={search}
@@ -707,7 +707,7 @@ export default function SmsOutboxPage() {
                         setSearch(e.target.value);
                         setPage(1);
                       }}
-                      className="pl-10 pr-4 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
+                      className="pl-10 pr-4 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground focus:border-brand-500/30"
                     />
                   </div>
                   <div className="relative w-32">
@@ -718,7 +718,7 @@ export default function SmsOutboxPage() {
                         setRollFilter(e.target.value);
                         setPage(1);
                       }}
-                      className="px-4 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30 text-center font-mono"
+                      className="px-4 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground focus:border-brand-500/30 text-center font-mono"
                     />
                   </div>
                   <Select
@@ -749,28 +749,28 @@ export default function SmsOutboxPage() {
                 <Table>
                   <TableHeader className="border-b border-border/50">
                     <TableRow className="hover:bg-transparent border-border/50">
-                      <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 pl-6">Recipient</TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Phone</TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Message Body</TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Status</TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Tries</TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">Timestamp</TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 text-right pr-6">Action</TableHead>
+                      <TableHead className="text-sm font-medium text-muted-foreground pl-6">Recipient</TableHead>
+                      <TableHead className="text-sm font-medium text-muted-foreground">Phone</TableHead>
+                      <TableHead className="text-sm font-medium text-muted-foreground">Message Body</TableHead>
+                      <TableHead className="text-sm font-medium text-muted-foreground">Status</TableHead>
+                      <TableHead className="text-sm font-medium text-muted-foreground">Tries</TableHead>
+                      <TableHead className="text-sm font-medium text-muted-foreground">Timestamp</TableHead>
+                      <TableHead className="text-sm font-medium text-muted-foreground text-right pr-6">Action</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {isLogsLoading && localLogs.length === 0 ? (
                       <TableRow className="border-border/50 hover:bg-transparent">
-                        <TableCell colSpan={7} className="h-32 text-center text-muted-foreground/50">
+                        <TableCell colSpan={7} className="h-32 text-center text-muted-foreground">
                           <div className="flex flex-col items-center justify-center gap-2">
                             <Loader2 className="h-6 w-6 animate-spin text-brand-500" />
-                            <span className="text-[10px] font-black uppercase tracking-widest">Querying Outbox...</span>
+                            <span className="text-sm font-medium">Querying Outbox...</span>
                           </div>
                         </TableCell>
                       </TableRow>
                     ) : localLogs.length === 0 ? (
                       <TableRow className="border-border/50 hover:bg-transparent">
-                        <TableCell colSpan={7} className="h-32 text-center text-muted-foreground/30 text-xs pl-6">
+                        <TableCell colSpan={7} className="h-32 text-center text-muted-foreground text-xs pl-6">
                           No matching logs found in delivery database.
                         </TableCell>
                       </TableRow>
@@ -785,7 +785,7 @@ export default function SmsOutboxPage() {
                               </span>
                               <div>
                                 <h4 className="text-xs font-black text-foreground">{log.recipientName || 'Dynamic Alert'}</h4>
-                                <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/40">{log.recipientRole || 'System Event'}</p>
+                                <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">{log.recipientRole || 'System Event'}</p>
                               </div>
                             </div>
                           </TableCell>
@@ -875,7 +875,7 @@ export default function SmsOutboxPage() {
                           <TableCell className="text-xs font-mono font-bold text-muted-foreground">{log.attempts ?? 1}</TableCell>
 
                           {/* Time */}
-                          <TableCell className="text-xs font-semibold text-muted-foreground/50">
+                          <TableCell className="text-xs font-semibold text-muted-foreground">
                             {new Date(log.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                             <span className="block text-[8px] opacity-60 mt-0.5">
                               {new Date(log.createdAt).toLocaleDateString([], { month: 'short', day: '2-digit', year: 'numeric' })}
@@ -959,7 +959,7 @@ export default function SmsOutboxPage() {
                     {/* Target Selector options: Batch and All Students */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Option 1: Target Specific Academic Batch</label>
+                        <label className="text-sm font-medium text-muted-foreground">Option 1: Target Specific Academic Batch</label>
                         <Select value={selectedBatchId} onValueChange={handleBatchSelect}>
                           <SelectTrigger className="bg-muted/50 border-border/50 rounded-xl text-xs py-5">
                             <SelectValue placeholder={isFetchingStudents ? "Fetching students..." : "Choose batch to target students & guardians..."} />
@@ -975,7 +975,7 @@ export default function SmsOutboxPage() {
                       </div>
 
                       <div className="space-y-2 flex flex-col justify-end">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Option 2: Target Entire System</label>
+                        <label className="text-sm font-medium text-muted-foreground">Option 2: Target Entire System</label>
                         <Button
                           type="button"
                           onClick={() => void handleTargetAllStudents()}
@@ -999,7 +999,7 @@ export default function SmsOutboxPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Send to</label>
+                      <label className="text-sm font-medium text-muted-foreground">Send to</label>
                       <Select
                         value={recipientAudience}
                         onValueChange={(value) => {
@@ -1018,12 +1018,12 @@ export default function SmsOutboxPage() {
                           <SelectItem value="guardian" className="text-xs">Guardians only</SelectItem>
                         </SelectContent>
                       </Select>
-                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-wider">Changing this refreshes the selected batch or whole-system recipient list.</p>
+                      <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Changing this refreshes the selected batch or whole-system recipient list.</p>
                     </div>
 
                     {/* Recipient custom contacts and management modal button */}
                     <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Enqueued Recipient Numbers</label>
+                      <label className="text-sm font-medium text-muted-foreground">Enqueued Recipient Numbers</label>
                       <div className="flex gap-2">
                         <Input
                           placeholder="e.g. 01712345678, 01812345678"
@@ -1056,7 +1056,7 @@ export default function SmsOutboxPage() {
                               <div className="p-6 space-y-4">
                                 <div className="overflow-y-auto max-h-[40vh] space-y-2 pr-1">
                                   {recipients.length === 0 ? (
-                                    <div className="text-center py-8 text-muted-foreground/40 text-xs font-semibold">
+                                    <div className="text-center py-8 text-muted-foreground text-xs font-semibold">
                                       No recipients enqueued in targeted queue.
                                     </div>
                                   ) : (
@@ -1064,7 +1064,7 @@ export default function SmsOutboxPage() {
                                       <div key={rec.id} className="flex items-center justify-between p-3 rounded-xl bg-muted/50 border border-border/50 hover:border-border transition-all duration-300">
                                         <div>
                                           <h4 className="text-xs font-black text-foreground">{rec.name}</h4>
-                                          <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/50">
+                                          <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
                                             Roll: {rec.roll} | Phone: <span className="font-mono text-muted-foreground/75">{rec.phone}</span>
                                           </p>
                                         </div>
@@ -1088,7 +1088,7 @@ export default function SmsOutboxPage() {
                                 </div>
                               </div>
                               <div className="p-6 border-t border-border/50 bg-muted/30 flex items-center justify-between">
-                                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                                   Targeting {recipients.length} enqueued
                                 </span>
                                 <Button
@@ -1103,7 +1103,7 @@ export default function SmsOutboxPage() {
                           </Dialog>
                         )}
                       </div>
-                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-wider">
+                      <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">
                         Populates automatically when Option 1 or 2 is selected. Add custom contact numbers manually or click Manage to review and exclude students.
                       </p>
                     </div>
@@ -1111,7 +1111,7 @@ export default function SmsOutboxPage() {
                     {/* Message input */}
                     <div className="space-y-2">
                       <div className="flex justify-between items-center">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">SMS Notification Body</label>
+                        <label className="text-sm font-medium text-muted-foreground">SMS Notification Body</label>
                         <span className={`text-[10px] font-bold uppercase tracking-wider ${message.length > 160 ? 'text-amber-500' : 'text-muted-foreground/60'}`}>
                           {message.length} chars / {smsSegments} segment(s)
                         </span>
@@ -1123,7 +1123,7 @@ export default function SmsOutboxPage() {
                         rows={5}
                         className="bg-muted/50 border-border/50 rounded-xl text-xs focus:border-brand-500/30"
                       />
-                      <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-wider">
+                      <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">
                         Standard Bangla/Unicode characters will consume character allocations differently than Latin characters.
                       </p>
                     </div>
@@ -1225,15 +1225,15 @@ export default function SmsOutboxPage() {
                   </h3>
                   <div className="bg-muted/50 border border-border/50 p-4 rounded-xl space-y-3 font-mono text-xs">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground/50">Primary Provider:</span>
+                      <span className="text-muted-foreground">Primary Provider:</span>
                       <span className="text-foreground font-bold">{localStats?.provider === 'mimsms' ? 'MiMSMS' : localStats?.provider === 'bulksmsbd' ? 'BulkSMSBD' : 'SMS Gate'}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground/50">Sync Service URL:</span>
+                      <span className="text-muted-foreground">Sync Service URL:</span>
                       <span className="text-foreground font-bold truncate max-w-[200px]">{localStats?.gatewayUrl || 'https://api.sms-gate.app'}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground/50">Cloud Sync Status:</span>
+                      <span className="text-muted-foreground">Cloud Sync Status:</span>
                       <span className={localStats?.gatewayConfigured ? "text-brand-400 font-bold" : "text-amber-400 font-bold"}>
                         {localStats?.gatewayConfigured ? 'CONNECTED' : 'STANDBY'}
                       </span>
@@ -1249,39 +1249,39 @@ export default function SmsOutboxPage() {
                   </h3>
                   <div className="bg-muted/50 border border-border/50 p-4 rounded-xl space-y-4">
                     <div className="space-y-1">
-                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">SMSGATE_USERNAME</label>
+                      <label className="text-sm font-medium text-muted-foreground">SMSGATE_USERNAME</label>
                       <div className="relative">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <Input
                           placeholder="your_username"
                           value={smsGateUsername}
                           onChange={(e) => setSmsGateUsername(e.target.value)}
-                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
+                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground focus:border-brand-500/30"
                         />
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">SMSGATE_PASSWORD</label>
+                      <label className="text-sm font-medium text-muted-foreground">SMSGATE_PASSWORD</label>
                       <div className="relative">
-                        <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <Input
                           type="password"
                           placeholder="your_password"
                           value={smsGatePassword}
                           onChange={(e) => setSmsGatePassword(e.target.value)}
-                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
+                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground focus:border-brand-500/30"
                         />
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">SMSGATE_DEVICE_ID</label>
+                      <label className="text-sm font-medium text-muted-foreground">SMSGATE_DEVICE_ID</label>
                       <div className="relative">
-                        <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <Input
                           placeholder="specific_device_id"
                           value={smsGateDeviceId}
                           onChange={(e) => setSmsGateDeviceId(e.target.value)}
-                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
+                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground focus:border-brand-500/30"
                         />
                       </div>
                     </div>
@@ -1296,27 +1296,27 @@ export default function SmsOutboxPage() {
                   </h3>
                   <div className="bg-muted/50 border border-border/50 p-4 rounded-xl space-y-4">
                     <div className="space-y-1">
-                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">BULKSMSBD_API_KEY</label>
+                      <label className="text-sm font-medium text-muted-foreground">BULKSMSBD_API_KEY</label>
                       <div className="relative">
-                        <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <Input
                           type="password"
                           placeholder="API Key"
                           value={bulkSmsBdApiKey}
                           onChange={(e) => setBulkSmsBdApiKey(e.target.value)}
-                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
+                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground focus:border-brand-500/30"
                         />
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">BULKSMSBD_SENDER_ID</label>
+                      <label className="text-sm font-medium text-muted-foreground">BULKSMSBD_SENDER_ID</label>
                       <div className="relative">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground/50" />
+                        <User className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <Input
                           placeholder="Sender ID (Optional)"
                           value={bulkSmsBdSenderId}
                           onChange={(e) => setBulkSmsBdSenderId(e.target.value)}
-                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground/30 focus:border-brand-500/30"
+                          className="pl-9 bg-muted/50 border-border/50 rounded-xl text-xs placeholder:text-muted-foreground focus:border-brand-500/30"
                         />
                       </div>
                     </div>
