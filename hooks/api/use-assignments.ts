@@ -17,14 +17,14 @@ export const useAssignments = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['assignments'] });
       toast({
-        title: "Assignment Deployed",
-        description: "Task parameters have been successfully broadcast to the cohort.",
+        title: "Assignment created",
+        description: "The assignment has been created.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Deployment Interrupted",
-        description: error.response?.data?.message || "Failed to initialize academic task.",
+        title: "Could not create assignment",
+        description: error.response?.data?.message || "Please check the details and try again.",
         variant: "destructive",
       });
     },
@@ -35,13 +35,13 @@ export const useAssignments = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['assignments'] });
       toast({
-        title: "Assignment Expunged",
-        description: "Task has been removed from the institutional ledger.",
+        title: "Assignment deleted",
+        description: "The assignment has been deleted.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Expulsion Failed",
+        title: "Could not delete assignment",
         description: error.response?.data?.message || "Failed to remove assignment.",
         variant: "destructive",
       });
@@ -53,14 +53,14 @@ export const useAssignments = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['assignments'] });
       toast({
-        title: "Artifact Deployed",
-        description: "Your academic submission has been successfully synchronized with the institutional archives.",
+        title: "Assignment submitted",
+        description: "Your assignment has been submitted.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Submission Interrupted",
-        description: error.response?.data?.message || "Failed to finalize assignment submission.",
+        title: "Could not submit assignment",
+        description: error.response?.data?.message || "Please try again.",
         variant: "destructive",
       });
     },
