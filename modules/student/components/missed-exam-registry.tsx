@@ -83,6 +83,9 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
   const debouncedRiskSearch = useDebounce(riskSearch, 350);
   const [riskPage, setRiskPage] = useState(1);
   const [riskRefreshKey, setRiskRefreshKey] = useState(0);
+  const [loadedScope, setLoadedScope] = useState('');
+  const scope = JSON.stringify([riskDate, riskBatchId, riskExamId, riskInquiryStatus, debouncedRiskSearch, riskPage, riskRefreshKey]);
+  const ready = !!riskDate && loadedScope === scope && riskSearch === debouncedRiskSearch && !isFetchingRisk;
   const [riskRegistry, setRiskRegistry] = useState<any>({
     data: [],
     total: 0,
@@ -138,12 +141,14 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
         if (cancelled) return;
         setRiskRegistry(data || { data: [], summary: {} });
         setRiskNotice(data?.notice || '');
+        setLoadedScope(scope);
       })
       .catch((error) => {
         console.error('Failed to fetch risk assessment:', error);
         if (!cancelled) {
           setRiskRegistry({ data: [], total: 0, totalPages: 0, summary: {} });
           setRiskNotice('Missed exams could not be loaded. Please try again.');
+          setLoadedScope(scope);
         }
       })
       .finally(() => {
@@ -154,6 +159,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
   }, [riskDate, riskBatchId, riskExamId, riskInquiryStatus, debouncedRiskSearch, riskPage, riskRefreshKey]);
 
   const downloadRiskRegistry = async (fileType: 'csv' | 'pdf' = 'csv') => {
+    if (!ready) return;
     setIsDownloadingRisk(true);
     setRiskDownloadProgress('Fetching records...');
     const date = riskDate;
@@ -194,6 +200,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
   };
 
   const openInquiryDialog = (student: any) => {
+    if (!ready) return;
     setInquiryTarget(student);
     setInquiryStatus(student.inquiry?.status || 'CONTACTED');
     setInquiryNote(student.inquiry?.note || '');
@@ -242,7 +249,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 shrink-0">
                 <Button
                   onClick={() => downloadRiskRegistry('csv')}
-                  disabled={isDownloadingRisk || isFetchingRisk || !riskDate || !riskRegistry.total || riskSearch !== debouncedRiskSearch}
+                  disabled={isDownloadingRisk || !ready || !riskRegistry.total}
                   className="h-11 rounded-xl text-xs font-bold"
                 >
                   <Download className="mr-2 h-4 w-4" />
@@ -250,7 +257,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                 </Button>
                 <Button
                   onClick={() => downloadRiskRegistry('pdf')}
-                  disabled={isDownloadingRisk || isFetchingRisk || !riskDate || !riskRegistry.total}
+                  disabled={isDownloadingRisk || !ready || !riskRegistry.total}
                   className="h-11 rounded-xl text-xs font-bold"
                 >
                   <Download className="mr-2 h-4 w-4" />
@@ -377,7 +384,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
           )}
 
           <div className="p-3 sm:p-5 lg:p-8">
-            {isFetchingRisk ? (
+            {!riskDate ? <p className="p-6 text-center text-sm text-muted-foreground">Choose a date to view missed exams.</p> : !ready ? (
               <div className="flex min-h-48 items-center justify-center">
                 <div className="flex items-center gap-3 text-sm font-medium text-muted-foreground">
                   <RefreshCw className="h-4 w-4 animate-spin" /> Loading missed exams...
@@ -544,7 +551,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                 <Button
                   variant="outline"
                   size="sm"
-                  disabled={!riskRegistry.totalPages || riskPage <= 1}
+                  disabled={!ready || !riskRegistry.totalPages || riskPage <= 1}
                   onClick={() => setRiskPage((value) => Math.max(1, value - 1))}
                   className="h-11 rounded-lg text-sm font-medium"
                 >
@@ -556,7 +563,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                 <Button
                   variant="outline"
                   size="sm"
-                  disabled={!riskRegistry.totalPages || riskPage >= riskRegistry.totalPages}
+                  disabled={!ready || !riskRegistry.totalPages || riskPage >= riskRegistry.totalPages}
                   onClick={() => setRiskPage((value) => value + 1)}
                   className="h-11 rounded-lg text-sm font-medium"
                 >
