@@ -111,10 +111,10 @@ export function BulkUploadModal({ open, onOpenChange, examId, isMCQ = true, onSu
         <DialogHeader className="p-8 pb-4">
           <div className="flex items-center gap-3 text-brand-500 mb-2">
             <FileSpreadsheet className="h-5 w-5" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Mass Terminal</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Import results</span>
           </div>
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
-            {isMCQ ? 'OMR Scanner' : 'Mass Score'} <span className="text-brand-500">Uplink</span>
+            {isMCQ ? 'OMR scanner' : 'Import marks'}
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {isMCQ 
