@@ -50,7 +50,7 @@ export default function AccountantTrendsPage() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-blue-500">
              <Activity className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Revenue Intelligence</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Revenue reports</span>
           </div>
           <h1 className="text-5xl font-black uppercase tracking-tighter italic leading-none">
             Revenue <span className="text-blue-500 text-stroke">Trends</span>
@@ -139,7 +139,7 @@ export default function AccountantTrendsPage() {
                  <PieChart className="h-4 w-4" />
                  <span className="text-[10px] font-black uppercase tracking-widest">Batch Distribution</span>
               </div>
-              <h3 className="text-2xl font-black italic tracking-tighter mb-8 leading-none">Revenue Node <span className="text-brand-500">Allocation</span></h3>
+              <h3 className="text-2xl font-black italic tracking-tighter mb-8 leading-none">Revenue breakdown</h3>
               
               <div className="space-y-6">
                  {stats?.methodBreakdown?.map((item: any, idx: number) => {
@@ -175,7 +175,7 @@ export default function AccountantTrendsPage() {
            { title: 'Total Revenue', value: `৳${stats?.totalRevenue || 0}`, trend: '+Absolute', color: 'blue' },
            { title: 'Pending Settlement', value: `৳${stats?.pendingRevenue || 0}`, trend: 'Signal', color: 'emerald' },
            { title: 'Projected Deficit', value: `৳${stats?.totalBalance || 0}`, trend: 'Deficit', color: 'amber' },
-           { title: 'Unique Payers', value: stats?.uniquePayers || 0, trend: 'Identity', color: 'indigo' }
+           { title: 'Unique Payers', value: stats?.uniquePayers || 0, trend: 'Students', color: 'indigo' }
          ].map((stat, idx) => (
            <Card key={idx} className="bg-card border-border/50 rounded-3xl p-6 hover:border-border transition-all group">
               <div className="flex flex-col h-full justify-between gap-4">
