@@ -392,14 +392,14 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
     try {
       await api.patch(`/user/${userId}/chat-restriction`);
       toast({
-        title: currentStatus ? "Access Restored" : "Access Modulated",
-        description: currentStatus ? "User communications normalized." : "User has been restricted from the matrix.",
+        title: currentStatus ? "Access Restored" : "Chat access restricted",
+        description: currentStatus ? "Chat access has been restored." : "This user's chat access has been restricted.",
       });
     } catch (error) {
       toast({
         variant: "destructive",
-        title: "Protocol Failure",
-        description: "Could not execute modulation command."
+        title: "Could not update chat access",
+        description: "Please try again."
       });
     }
   };
@@ -652,14 +652,14 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                               try {
                                 await api.post(`/chat/talk-requests/peer-restrict/${msg.sender!._id}`);
                                 toast({
-                                  title: "Protocol Restricted",
-                                  description: "This entity has been restricted from your matrix. Automated moderation is in effect.",
+                                  title: "Chat restricted",
+                                  description: "This user has been restricted. Chat moderation is active.",
                                 });
                               } catch (error: any) {
                                 toast({
                                   variant: "destructive",
-                                  title: "Protocol Failure",
-                                  description: error.response?.data?.message || "Could not execute restriction."
+                                  title: "Could not update chat access",
+                                  description: error.response?.data?.message || "Could not restrict this user."
                                 });
                               }
                             }}
@@ -947,7 +947,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
             <div className="flex-1 flex items-center justify-between px-4 py-2">
                <div className="flex items-center gap-3">
                   <div className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500">Recording Voice Protocol...</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500">Recording voice message...</span>
                </div>
                <div className="flex items-center gap-4">
                   <span className="text-sm font-mono font-bold text-foreground">{formatDuration(recordingDuration)}</span>
@@ -972,7 +972,7 @@ export const ChatWindow = ({ conversation, onBack }: ChatWindowProps) => {
                </div>
                <div className="space-y-2">
                  <h3 className="text-xl font-black uppercase italic tracking-tighter text-red-700 dark:text-red-500">
-                   {isPeerRestricted ? 'Protocol Restricted' : 'Global Lockdown'}
+                   {isPeerRestricted ? 'Chat restricted' : 'Chat access restricted'}
                  </h3>
                  <p className="text-[10px] font-bold text-foreground uppercase tracking-[0.2em] opacity-80">
                    {isPeerRestricted
