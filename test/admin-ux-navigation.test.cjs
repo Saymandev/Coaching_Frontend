@@ -189,3 +189,19 @@ test('personal learning is feature gated and reuses private practice attempts', 
   assert.ok(read('modules/student/components/student-sidebar.tsx').includes("personalLearningEnabled ?"));
   assert.ok(read('app/(student)/courses/practice/page.tsx').includes('personalLearningEnabled &&'));
 });
+
+test('saved question controls remain inside personal learning', () => {
+  const notebook = read('app/(student)/courses/learning/page.tsx');
+  const saved = read('app/(student)/courses/learning/saved/page.tsx');
+  const service = read('services/personal-learning-service.ts');
+  assert.ok(notebook.includes('personalLearningService.setBookmark(exam.id, id, saved)'));
+  assert.ok(saved.includes('personalLearningService.practiceSaved(selected)'));
+  assert.ok(saved.includes("router.push('/courses/practice/' + attempt.id)"));
+  assert.ok(saved.includes('disabled={!row.question || busy}'));
+  assert.ok(saved.includes('personalLearningEnabled ? <SavedContent/>'));
+  assert.ok(service.includes('/practice-exam/review/bookmarks/practice'));
+  assert.ok(read('modules/student/components/student-sidebar.tsx').includes("href: '/courses/learning/saved'"));
+  for (const path of ['app/(student)/courses/exams/[attemptId]/page.tsx', 'app/(student)/courses/exams/result/[resultId]/page.tsx', 'app/(student)/courses/practice/[attemptId]/page.tsx']) {
+    assert.ok(!read(path).includes('personalLearningService'), path);
+  }
+});
