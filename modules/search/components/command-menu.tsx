@@ -29,6 +29,7 @@ import { useCourses } from '@/hooks/api/use-courses';
 import { useBatches } from '@/hooks/api/use-batches';
 import { useDebounce } from '@/hooks/use-debounce';
 import { cn } from '@/lib/utils';
+import { navigationItems as adminNavigation } from '@/lib/navigation';
 import { useUIStore } from '@/store/use-ui-store';
 
 export function CommandMenu() {
@@ -64,17 +65,10 @@ export function CommandMenu() {
   const filteredCourses = (courses || []).slice(0, 3);
   const filteredBatches = (batches || []).slice(0, 3);
 
-  const navigationItems = [
-    { name: 'Dashboard HQ', path: '/admin', icon: LayoutDashboard },
-    { name: 'STUDENT: Students', path: '/admin/students', icon: User },
-    { name: 'STUDENT: Teachers', path: '/admin/teachers', icon: User },
-    { name: 'Curriculum Forge', path: '/admin/courses', icon: BookOpen },
-    { name: 'Batch Matrix', path: '/admin/batches', icon: Layers },
-    { name: 'Financial Ledger', path: '/admin/payments', icon: CreditCard },
-    { name: 'Intelligence HUD', path: '/admin/analytics', icon: TrendingUp },
-    { name: 'Broadcast Tower', path: '/admin/notifications', icon: Bell },
-    { name: 'Academy Settings', path: '/admin/settings', icon: Settings },
-  ].filter(item => item.name.toLowerCase().includes(query.toLowerCase()));
+  const navigationItems = adminNavigation.flatMap(section => section.items
+    ? section.items.map(item => ({ name: item.name, path: item.href, icon: item.icon }))
+    : section.href && section.icon ? [{ name: section.name, path: section.href, icon: section.icon }] : []
+  ).filter(item => item.name.toLowerCase().includes(query.toLowerCase()));
 
   return (
     <>
@@ -82,8 +76,8 @@ export function CommandMenu() {
         <DialogContent className="max-w-2xl bg-card/95 backdrop-blur-2xl border-border/50 p-0 overflow-hidden rounded-[2.5rem] shadow-[0_0_100px_rgba(16,185,129,0.1)]">
           <div className="sr-only">
             <DialogHeader>
-              <DialogTitle>Institutional Command Terminal</DialogTitle>
-              <DialogDescription>Execute scan student, teacher, course, or administrative protocols across the matrix.</DialogDescription>
+              <DialogTitle>Search</DialogTitle>
+              <DialogDescription>Find students, teachers, courses, batches or admin pages.</DialogDescription>
             </DialogHeader>
           </div>
           <div className="relative">
@@ -91,13 +85,13 @@ export function CommandMenu() {
               <Search className="h-5 w-5 text-brand-500 mr-4 shrink-0" />
               <input 
                 autoFocus
-                placeholder="EXECUTE SCAN: Student, Teacher, Course, or Protocol..."
-                className="w-full bg-transparent border-none outline-none text-sm font-black uppercase tracking-widest placeholder:text-muted-foreground/30 py-4"
+                placeholder="Search students, teachers, courses or pages..."
+                className="w-full bg-transparent border-none outline-none text-sm font-medium placeholder:text-muted-foreground py-4"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
               <div className="flex items-center gap-2 px-3 py-1 bg-muted/50 border border-border rounded-lg text-[9px] font-black text-muted-foreground uppercase tracking-widest">
-                <span>ESC</span> TO ABORT
+                <span>ESC</span> to close
               </div>
             </div>
 
@@ -107,7 +101,7 @@ export function CommandMenu() {
                   {/* Results: Students */}
                   {filteredStudents.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">STUDENT: Students</h4>
+                      <h4 className="px-4 text-xs font-medium text-brand-500/60">Students</h4>
                       {filteredStudents.map((s: any) => (
                         <button 
                           key={s._id}
@@ -118,8 +112,8 @@ export function CommandMenu() {
                              <User className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
-                             <div className="text-[11px] font-black uppercase tracking-widest text-white/90">{s.fullName}</div>
-                             <div className="text-[9px] font-bold text-muted-foreground uppercase">{s.studentId}</div>
+                             <div className="text-sm font-medium text-foreground">{s.fullName}</div>
+                             <div className="text-xs text-muted-foreground">{s.studentId}</div>
                           </div>
                           <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
                         </button>
@@ -130,7 +124,7 @@ export function CommandMenu() {
                   {/* Results: Teachers */}
                   {filteredTeachers.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">STUDENT: Teachers</h4>
+                      <h4 className="px-4 text-xs font-medium text-brand-500/60">Teachers</h4>
                       {filteredTeachers.map((t: any) => (
                         <button 
                           key={t._id}
@@ -141,8 +135,8 @@ export function CommandMenu() {
                              <ShieldCheck className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
-                             <div className="text-[11px] font-black uppercase tracking-widest text-white/90">{t.fullName}</div>
-                             <div className="text-[9px] font-bold text-muted-foreground uppercase">{t.subject} Specialist</div>
+                             <div className="text-sm font-medium text-foreground">{t.fullName}</div>
+                             <div className="text-xs text-muted-foreground">{t.subject} Specialist</div>
                           </div>
                           <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
                         </button>
@@ -153,7 +147,7 @@ export function CommandMenu() {
                   {/* Results: Courses */}
                   {filteredCourses.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Curriculum Courses</h4>
+                      <h4 className="px-4 text-xs font-medium text-brand-500/60">Courses</h4>
                       {filteredCourses.map((c: any) => (
                         <button 
                           key={c._id}
@@ -164,8 +158,8 @@ export function CommandMenu() {
                              <BookOpen className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
-                             <div className="text-[11px] font-black uppercase tracking-widest text-white/90">{c.title}</div>
-                             <div className="text-[9px] font-bold text-muted-foreground uppercase">৳{c.price || 0} Investment</div>
+                             <div className="text-sm font-medium text-foreground">{c.title}</div>
+                             <div className="text-xs text-muted-foreground">৳{c.price || 0} fee</div>
                           </div>
                           <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
                         </button>
@@ -176,7 +170,7 @@ export function CommandMenu() {
                   {/* Results: Batches */}
                   {filteredBatches.length > 0 && (
                     <div className="space-y-2">
-                      <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-brand-500/60">Active Batch Arrays</h4>
+                      <h4 className="px-4 text-xs font-medium text-brand-500/60">Batches</h4>
                       {filteredBatches.map((b: any) => (
                         <button 
                           key={b._id}
@@ -187,8 +181,8 @@ export function CommandMenu() {
                              <Layers className="h-4 w-4" />
                           </div>
                           <div className="flex-1">
-                             <div className="text-[11px] font-black uppercase tracking-widest text-white/90">{b.name}</div>
-                             <div className="text-[9px] font-bold text-muted-foreground uppercase">{b.course?.title || 'Standalone Batch'}</div>
+                             <div className="text-sm font-medium text-foreground">{b.name}</div>
+                             <div className="text-xs text-muted-foreground">{b.course?.title || 'No course assigned'}</div>
                           </div>
                           <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
                         </button>
@@ -200,7 +194,7 @@ export function CommandMenu() {
 
               {/* General Navigation / Protocols */}
               <div className="space-y-2 pt-4">
-                <h4 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground/40">Institutional Protocols</h4>
+                <h4 className="px-4 text-xs font-medium text-muted-foreground">Pages</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {navigationItems.map((item) => (
                     <button 
@@ -211,20 +205,20 @@ export function CommandMenu() {
                       <div className="h-8 w-8 rounded-lg bg-muted/50 flex items-center justify-center group-hover:text-brand-500 transition-colors">
                          <item.icon className="h-4 w-4" />
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors">{item.name}</span>
+                      <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">{item.name}</span>
                     </button>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="p-4 border-t border-border/50 flex items-center justify-between text-[8px] font-black uppercase tracking-widest text-muted-foreground/40">
+            <div className="p-4 border-t border-border/50 flex items-center justify-between text-[8px] font-black uppercase tracking-widest text-muted-foreground">
                <div className="flex gap-4">
-                  <span>ENTER TO SELECT</span>
-                  <span>↑↓ TO NAVIGATE</span>
+                  <span>Select a result</span>
+                  
                </div>
                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-3 w-3" /> SECURITY LEVEL: ADMIN
+                  <ShieldCheck className="h-3 w-3" /> Admin
                </div>
             </div>
           </div>
