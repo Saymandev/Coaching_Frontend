@@ -97,10 +97,10 @@ export default function ExamsPage() {
   ];
 
   const handleFilterChange = (newFilters: Record<string, any>) => {
-    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
-    if (newFilters.courseId !== undefined) setCourseId(newFilters.courseId);
-    if (newFilters.batchId !== undefined) setBatchId(newFilters.batchId);
-    if (newFilters.type !== undefined) setExamType(newFilters.type);
+    setSearchTerm(newFilters.search ?? '');
+    setCourseId(newFilters.courseId ?? 'all');
+    setBatchId(newFilters.batchId ?? 'all');
+    setExamType(newFilters.type ?? 'all');
     setPage(1);
   };
 
