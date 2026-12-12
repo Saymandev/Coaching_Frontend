@@ -101,7 +101,7 @@ export default function TeachersPage() {
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div>
-          <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Teachers
           </h1>
           <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
