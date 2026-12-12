@@ -19,13 +19,13 @@ export const useUsers = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
       toast({
         title: "User Created",
-        description: "New institutional user successfully registered.",
+        description: "The user account has been created.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Synthesis Terminated",
-        description: error.response?.data?.message || "Failed to create user identity.",
+        title: "Could not create user",
+        description: error.response?.data?.message || "Please check the details and try again.",
         variant: "destructive",
       });
     },
@@ -37,8 +37,8 @@ export const useUsers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
       toast({
-        title: "Metadata Updated",
-        description: "User identity successfully updated.",
+        title: "User updated",
+        description: "User details saved.",
       });
     },
     onError: (error: any) => {
@@ -55,14 +55,14 @@ export const useUsers = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
       toast({
-        title: "Identity Expunged",
-        description: "User successfully removed from institutional ledger.",
+        title: "User removed",
+        description: "The user has been removed.",
       });
     },
     onError: () => {
       toast({
-        title: "Expulsion Failed",
-        description: "Failed to remove user identity.",
+        title: "Could not remove user",
+        description: "Please try again.",
         variant: "destructive",
       });
     },
@@ -74,7 +74,7 @@ export const useUsers = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
       toast({
         title: "Account Reactivated",
-        description: "User identity access has been restored.",
+        description: "The user can access their account again.",
       });
     },
     onError: (error: any) => {
