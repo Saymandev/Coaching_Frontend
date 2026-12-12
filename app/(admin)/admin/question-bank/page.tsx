@@ -20,7 +20,7 @@ const tone:Record<Difficulty,string>={easy:'text-emerald-600 dark:text-emerald-4
 
 export default function QuestionBankPage(){
  const [tab,setTab]=useState<'analytics'|'content'>('analytics');
- return <div className="space-y-4"><nav aria-label="Question bank sections" className="flex gap-2"><Button variant={tab==='analytics'?'default':'outline'} onClick={()=>setTab('analytics')}>Historical analytics</Button><Button variant={tab==='content'?'default':'outline'} onClick={()=>setTab('content')}>Content management</Button></nav>{tab==='analytics'?<HistoricalBank/>:<CuratedQuestions/>}</div>;
+ return <div className="space-y-4"><nav aria-label="Question bank sections" className="flex flex-wrap gap-2"><Button aria-pressed={tab==='analytics'} variant={tab==='analytics'?'default':'outline'} onClick={()=>setTab('analytics')}>Historical analytics</Button><Button aria-pressed={tab==='content'} variant={tab==='content'?'default':'outline'} onClick={()=>setTab('content')}>Content management</Button></nav>{tab==='analytics'?<HistoricalBank/>:<CuratedQuestions/>}</div>;
 }
 function HistoricalBank(){
  const [page,setPage]=useState(1),[search,setSearch]=useState(''),[draft,setDraft]=useState(''),[difficulty,setDifficulty]=useState('all'),[preview,setPreview]=useState<string|null>(null);
@@ -50,7 +50,7 @@ function HistoricalBank(){
  }
  return <main className="space-y-4">
   <header className="flex flex-wrap items-center justify-between gap-3">
-   <div><h1 className="flex items-center gap-2 text-xl font-semibold"><Database className="h-5 w-5 text-brand-500"/>Question Bank</h1><p className="text-sm text-muted-foreground">Historical question performance · Admin only</p></div>
+   <div><h1 className="flex items-center gap-2 text-xl font-semibold"><Database className="h-5 w-5 text-brand-500"/>Question bank</h1><p className="text-sm text-muted-foreground">Historical question performance · Admin only</p></div>
    <Button variant="outline" size="sm" disabled={isFetching||busy} onClick={()=>{resetSelection();void refetch();}}><RefreshCw className="mr-2 h-4 w-4"/>Refresh</Button>
   </header>
   {isPending&&<div className="space-y-2" aria-label="Loading question bank">{Array.from({length:6},(_,i)=><Skeleton key={i} className="h-16 w-full rounded-lg"/>)}</div>}
@@ -100,7 +100,7 @@ function HistoricalBank(){
      </div>}
     </article>)}
    </div>
-   <div className="flex items-center justify-end gap-2 text-sm"><Button size="sm" variant="outline" disabled={page<=1||isFetching||busy} onClick={()=>{setPage(p=>p-1);setPreview(null);resetSelection();}}><ChevronLeft className="h-4 w-4"/>Previous</Button><span>Page {page} / {Math.max(1,data.totalPages)}</span><Button size="sm" variant="outline" disabled={page>=data.totalPages||isFetching||busy} onClick={()=>{setPage(p=>p+1);setPreview(null);resetSelection();}}>Next<ChevronRight className="h-4 w-4"/></Button></div>
+   <div className="flex flex-wrap items-center justify-end gap-2 text-sm"><Button size="sm" variant="outline" disabled={page<=1||isFetching||busy} onClick={()=>{setPage(p=>p-1);setPreview(null);resetSelection();}}><ChevronLeft className="h-4 w-4"/>Previous</Button><span>Page {page} / {Math.max(1,data.totalPages)}</span><Button size="sm" variant="outline" disabled={page>=data.totalPages||isFetching||busy} onClick={()=>{setPage(p=>p+1);setPreview(null);resetSelection();}}>Next<ChevronRight className="h-4 w-4"/></Button></div>
   </>}
  </main>;
 }
