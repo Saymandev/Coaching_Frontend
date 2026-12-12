@@ -217,3 +217,16 @@ test('revision center stays within personal learning and reuses the practice eng
   assert.ok(service.includes('/practice-exam/review/revision/start'));
   assert.ok(read('modules/student/components/student-sidebar.tsx').includes("href: '/courses/learning/revision'"));
 });
+
+test('learning overview uses bounded real API previews with explicit metric scope', () => {
+  const page = read('app/(student)/courses/learning/overview/page.tsx');
+  assert.ok(page.includes('personalLearningEnabled ? <OverviewContent/>'));
+  assert.ok(page.includes('personalLearningService.sources(1, signal)'));
+  assert.ok(page.includes('personalLearningService.savedQuestions(1, signal)'));
+  assert.ok(page.includes('practiceService.history(1)'));
+  assert.ok(page.includes('These are not account-wide totals.'));
+  assert.ok(page.includes('completed attempts among the latest 20'));
+  assert.ok(page.includes('totals.correct / totals.total'));
+  assert.ok(page.includes('controller.abort()'));
+  assert.ok(read('modules/student/components/student-sidebar.tsx').includes("href: '/courses/learning/overview'"));
+});
