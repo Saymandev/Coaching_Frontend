@@ -80,7 +80,7 @@ export default function AuditLogsPage() {
   const filterConfig: FilterField[] = [
     {
       key: 'action',
-      label: 'Action Type',
+      label: 'Action type',
       type: 'select',
       options: [
         { label: 'LOGIN', value: 'LOGIN' },
@@ -92,12 +92,12 @@ export default function AuditLogsPage() {
     },
     {
       key: 'startDate',
-      label: 'Temporal Start',
+      label: 'From date',
       type: 'date'
     },
     {
       key: 'endDate',
-      label: 'Temporal End',
+      label: 'To date',
       type: 'date'
     }
   ];
@@ -117,10 +117,10 @@ export default function AuditLogsPage() {
                  <ShieldAlert className="h-5 w-5 text-brand-400" />
               </div>
               <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Audit <span className="text-brand-500">Matrix</span>
+                Audit logs
               </h1>
            </div>
-           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Full Institutional Activity Registry</p>
+           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">View recorded account and system activity.</p>
         </div>
 
         <div className="w-full md:w-[600px] flex items-center gap-4">
@@ -139,7 +139,7 @@ export default function AuditLogsPage() {
             <DropdownMenuTrigger asChild>
               <Button variant="destructive" className="h-10 px-4 rounded-xl font-bold tracking-widest uppercase text-[10px] gap-2 shadow-lg hover:shadow-red-500/20 transition-all border border-red-500/50" disabled={isDeleting}>
                 {isDeleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
-                Purge Logs
+                Delete logs
                 <ChevronDown className="h-3.5 w-3.5" />
               </Button>
             </DropdownMenuTrigger>
@@ -160,7 +160,7 @@ export default function AuditLogsPage() {
                 onClick={() => deleteLogs('all')}
                 className="text-[10px] font-black uppercase tracking-widest text-red-500 hover:bg-red-500 hover:text-white cursor-pointer rounded-lg p-2.5 mt-1"
               >
-                Purge All Logs
+                Delete all logs
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -173,7 +173,7 @@ export default function AuditLogsPage() {
            <CardContent className="p-6 flex items-center gap-4">
               <div className="p-3 rounded-2xl bg-brand-500/10 text-brand-500"><Activity className="h-5 w-5" /></div>
               <div>
-                 <p className="text-[10px] font-black uppercase text-muted-foreground/40">Total Records Found</p>
+                 <p className="text-[10px] font-black uppercase text-muted-foreground/40">Total records</p>
                  <p className="text-xl font-black text-foreground">{meta.total}</p>
               </div>
            </CardContent>
@@ -188,7 +188,7 @@ export default function AuditLogsPage() {
                   <tr className="border-b border-border/50 bg-muted/30">
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Timestamp</th>
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">STUDENT</th>
-                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Action Matrix</th>
+                     <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Action</th>
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Status</th>
                      <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-right">Reference</th>
                   </tr>
@@ -198,7 +198,7 @@ export default function AuditLogsPage() {
                     <tr>
                       <td colSpan={5} className="p-20 text-center">
                         <Loader2 className="h-8 w-8 animate-spin text-brand-500 mx-auto mb-4" />
-                        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Accessing Historical Records...</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Loading activity...</p>
                       </td>
                     </tr>
                   ) : logs.map((log: any) => (
@@ -281,7 +281,7 @@ export default function AuditLogsPage() {
 
          {!isAllLoading && logs.length === 0 && (
            <div className="p-20 text-center">
-             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/20">No matching activities found in the matrix.</p>
+             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/20">No activity matches your filters.</p>
            </div>
          )}
       </Card>
@@ -296,7 +296,7 @@ export default function AuditLogsPage() {
                 </div>
                 <div>
                    <DialogTitle className="text-xl md:text-2xl font-black uppercase italic tracking-tighter">Activity <span className="text-brand-500">Details</span></DialogTitle>
-                   <DialogDescription className="text-[9px] md:text-[10px] font-bold uppercase tracking-widest">Deep inspection of institutional log entry</DialogDescription>
+                   <DialogDescription className="text-[9px] md:text-[10px] font-bold uppercase tracking-widest">Details of the selected activity.</DialogDescription>
                 </div>
              </div>
           </DialogHeader>
@@ -324,7 +324,7 @@ export default function AuditLogsPage() {
 
                {selectedLog.status === 'FAILURE' && <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/5 p-3 space-y-1"><p className="text-sm font-semibold">Failure reason {selectedLog.metadata?.statusCode ? '· HTTP '+String(selectedLog.metadata.statusCode) : ''}</p><p className="break-words text-sm">{typeof selectedLog.metadata?.error === 'string' ? selectedLog.metadata.error : 'No error message was recorded for this entry.'}</p>{selectedLog.metadata?.errorCode&&<p className="text-xs text-muted-foreground">Code: {String(selectedLog.metadata.errorCode)}</p>}{selectedLog.metadata?.path&&<p className="break-all text-xs text-muted-foreground">{String(selectedLog.metadata.path)}</p>}</div>}
                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-brand-500/60">Metadata Payload</Label>
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-brand-500/60">Additional details</Label>
                   <div className="p-4 md:p-6 rounded-2xl md:rounded-3xl bg-background border border-border/50 font-mono text-[9px] md:text-[10px] leading-relaxed text-brand-500/80 overflow-auto max-h-[250px] md:max-h-[350px] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-brand-500/10">
                      <pre className="whitespace-pre-wrap break-words">{JSON.stringify(selectedLog.metadata, null, 2)}</pre>
                   </div>
@@ -332,7 +332,7 @@ export default function AuditLogsPage() {
                
                <div className="flex justify-end pt-2 md:pt-4">
                   <Button onClick={() => setSelectedLog(null)} className="w-full md:w-auto h-11 md:h-12 px-8 rounded-xl bg-muted/50 hover:bg-muted text-foreground font-black uppercase tracking-widest transition-all">
-                     Close Record
+                     Close
                   </Button>
                </div>
             </div>
