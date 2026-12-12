@@ -62,7 +62,7 @@ export default function BatchExamsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['batch-exams', batchId] });
       setIsFormOpen(false);
-      toast({ title: "Examination Deployed", description: "The assessment node has been successfully synchronized." });
+      toast({ title: "Exam created", description: "The exam has been created." });
     }
   });
 
@@ -80,7 +80,7 @@ export default function BatchExamsPage() {
     mutationFn: (id: string) => ExamService.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['batch-exams', batchId] });
-      toast({ title: "Node Decommissioned", description: "Assessment has been purged from the active matrix." });
+      toast({ title: "Exam deleted", description: "The exam has been removed." });
     }
   });
 
@@ -102,7 +102,7 @@ export default function BatchExamsPage() {
   };
 
   const handleDelete = (id: string) => {
-    if (confirm("Confirm assessment decommission? This action is irreversible.")) {
+    if (confirm("Delete this exam? This action cannot be undone.")) {
       deleteMutation.mutate(id);
     }
   };
@@ -119,10 +119,10 @@ export default function BatchExamsPage() {
           onClick={() => router.back()}
           className="hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-all gap-2 -ml-2"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Intelligence Matrix
+          <ArrowLeft className="h-4 w-4" /> Back to batch
         </Button>
         <Badge className="bg-amber-500/10 text-amber-500 border-amber-500/20 font-black text-[8px] tracking-[0.2em] px-4 py-1 rounded-full uppercase italic">
-           High Stakes Protocol: Verified Mentors Only
+           Batch exams
         </Badge>
       </div>
 
@@ -137,7 +137,7 @@ export default function BatchExamsPage() {
             {batch?.name}  <span className="text-amber-500 not-italic text-2xl md:text-4xl">Assessment Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Academic Threshold <ChevronRight className="h-3 w-3" /> Examination Matrix
+            Batch <ChevronRight className="h-3 w-3" /> Exams
           </div>
         </div>
 
