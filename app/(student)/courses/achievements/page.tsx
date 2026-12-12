@@ -65,30 +65,30 @@ export default function AchievementsPage() {
                <div className="space-y-2">
                   <div className="flex items-center justify-center lg:justify-start gap-3">
                      <div className="h-2 w-2 rounded-full bg-brand-500 animate-ping" />
-                     <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-[0.18em] sm:tracking-[0.6em] text-brand-700 dark:text-brand-500/60 italic">Profile Sync: Elite Status</span>
+                     <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-[0.18em] sm:tracking-[0.6em] text-brand-700 dark:text-brand-500/60 italic">Learning progress</span>
                   </div>
                   <h1 className="text-4xl sm:text-6xl lg:text-8xl font-black uppercase italic tracking-tighter text-foreground leading-[0.85]">
-                    Prestige <span className="bg-gradient-to-r from-brand-400 to-blue-500 bg-clip-text text-transparent">Vault</span>
+                    Achievements
                   </h1>
                </div>
 
                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 pt-4">
                   <div className="space-y-1">
-                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-white/20">Cognitive XP</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-white/20">Total XP</span>
                      <p className="text-3xl font-black italic tracking-tighter text-brand-700 dark:text-brand-400">{xp} <span className="text-[10px] font-black uppercase">pts</span></p>
                   </div>
                   <div className="space-y-1">
-                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-white/20">Global XP Rank</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-white/20">Global XP rank</span>
                      <p className="text-3xl font-black italic tracking-tighter text-foreground">#{syndicate?.globalRank || '--'}</p>
                   </div>
                   <div className="space-y-1">
-                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-white/20">Operational Streak</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-white/20">Learning streak</span>
                      <p className="text-3xl font-black italic tracking-tighter text-orange-700 dark:text-orange-500 flex items-center justify-center lg:justify-start gap-3">
                         <Flame className="h-6 w-6" /> {syndicate?.currentStreak || 0}
                      </p>
                   </div>
                   <div className="space-y-1">
-                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-white/20">Unlocked Medals</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-white/20">Badges earned</span>
                      <p className="text-3xl font-black italic tracking-tighter text-blue-700 dark:text-blue-400">{syndicate?.badges?.length || 0}</p>
                   </div>
                </div>
