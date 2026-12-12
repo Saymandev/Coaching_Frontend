@@ -18,13 +18,13 @@ export const useDoubts = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
       queryClient.invalidateQueries({ queryKey: ['doubt', variables.id] });
       toast({
-        title: "Query Synchronized",
-        description: "Response has been appended to the academic thread.",
+        title: "Reply posted",
+        description: "Your reply has been added.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Synchronization Interrupted",
+        title: "Could not post reply",
         description: error.response?.data?.message || "Failed to submit response.",
         variant: "destructive",
       });
@@ -35,7 +35,7 @@ export const useDoubts = (params?: any) => {
     mutationFn: (id: string) => DoubtService.upvote(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
-      toast({ title: "Endorsement Logged" });
+      toast({ title: "Reaction saved" });
     },
   });
 
@@ -45,7 +45,7 @@ export const useDoubts = (params?: any) => {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
       queryClient.invalidateQueries({ queryKey: ['doubt', variables.doubtId] });
-      toast({ title: "Response Endorsed" });
+      toast({ title: "Reply reaction saved" });
     },
   });
 
@@ -55,8 +55,8 @@ export const useDoubts = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
       toast({
-         title: "Protocol Resolved",
-         description: "Academic query has been successfully closed with solution.",
+         title: "Question resolved",
+         description: "The question has been marked as resolved.",
       });
     },
   });
@@ -66,14 +66,14 @@ export const useDoubts = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
       toast({
-        title: "Query Dispatched",
-        description: "Your Your doubt has been submitted to the teachers..",
+        title: "Question submitted",
+        description: "Your question has been sent to the teachers.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Dispatch Failure",
-        description: error.response?.data?.message || "Failed to initialize query signal.",
+        title: "Could not submit question",
+        description: error.response?.data?.message || "Please try again.",
         variant: "destructive",
       });
     },
@@ -93,7 +93,7 @@ export const useDoubts = (params?: any) => {
       DoubtService.attachBounty(id, bountyXP),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
-      toast({ title: "Bounty Deployed", description: "XP incentive has been attached to this query." });
+      toast({ title: "XP reward added", description: "The XP reward has been added to the question." });
     },
   });
 
@@ -101,7 +101,7 @@ export const useDoubts = (params?: any) => {
     mutationFn: (id: string) => DoubtService.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['doubts'] });
-      toast({ title: "Signal Purged", description: "Doubt has been removed from the LIST." });
+      toast({ title: "Question removed", description: "The question has been removed." });
     },
   });
 
