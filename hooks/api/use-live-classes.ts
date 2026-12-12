@@ -34,7 +34,7 @@ export const useLiveClasses = (filters?: any) => {
     onError: (error: any) => {
       toast({
         title: "Scheduling Failed",
-        description: error.response?.data?.message || "Failed to broadcast session parameters.",
+        description: error.response?.data?.message || "Could not schedule the class.",
         variant: "destructive",
       });
     },
@@ -47,13 +47,13 @@ export const useLiveClasses = (filters?: any) => {
       queryClient.invalidateQueries({ queryKey: ['live-classes'] });
       toast({
         title: "Session Updated",
-        description: "Live class parameters successfully updated.",
+        description: "Class details saved.",
       });
     },
     onError: (error: any) => {
       toast({
         title: "Update Failed",
-        description: error.response?.data?.message || "Failed to patch session metadata.",
+        description: error.response?.data?.message || "Could not save class details.",
         variant: "destructive",
       });
     },
