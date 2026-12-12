@@ -984,9 +984,7 @@ export default function SyndicateLeaderboardPage() {
                   md:tracking-[0.2em]
                 "
               >
-                Maintain your operational
-                streak by logging in daily
-                to accelerate your standing.
+                Log in daily to keep your learning streak.
               </p>
             </div>
           ) : (
@@ -1032,7 +1030,7 @@ export default function SyndicateLeaderboardPage() {
                   sm:text-[10px]
                 "
               >
-                Profile Not Synchronized
+                Could not load profile
               </span>
             </div>
           )}
