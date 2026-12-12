@@ -19,24 +19,24 @@ interface NexusExamProtocolProps {
 
 export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamProtocolProps) {
   return (
-    <div className="rounded-2xl sm:rounded-[2rem] md:rounded-[2.5rem] border border-border dark:border-border/50 bg-card p-5 sm:p-6 md:p-8 space-y-5 sm:space-y-6 md:space-y-8 shadow-2xl relative overflow-hidden group">
+    <div className="rounded-xl border bg-card p-4 space-y-4 relative overflow-hidden group">
        <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-red-500/5 blur-[60px] rounded-full -translate-y-1/2 translate-x-1/2" />
 
        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 sm:gap-4">
              <div className="p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-red-500/10 border border-red-500/20 group-hover:animate-pulse">
-                <Terminal className="h-4 w-4 sm:h-5 md:h-6 sm:w-5 md:w-6 text-red-400" />
+                <Terminal className="h-4 w-4 sm:h-5 md:h-6 sm:w-5 md:w-6 text-red-700 dark:text-red-400" />
              </div>
              <div>
-                <h3 className="text-base sm:text-lg md:text-xl font-semibold normal-case not-italic tracking-tighter">Active <span className="text-red-400">Exams</span></h3>
+                <h3 className="text-base sm:text-lg md:text-xl font-semibold normal-case not-italic tracking-tighter">Available exams</h3>
                 <p className="text-xs sm:text-xs md:text-xs font-bold normal-case tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground">Exams available now</p>
              </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-red-500/5 border border-red-500/10 flex-shrink-0">
+          {activeExams.length > 0 && <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-red-500/5 border border-red-500/10 flex-shrink-0">
              <div className="h-1 w-1 sm:h-1.5 sm:w-1.5 rounded-full bg-red-500 animate-ping" />
-             <span className="text-xs sm:text-xs font-semibold normal-case tracking-widest text-red-500">Live</span>
-          </div>
+             <span className="text-sm font-medium text-red-500">Open</span>
+          </div>}
        </div>
 
        <div className="space-y-3 sm:space-y-4">
@@ -52,7 +52,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
 
                return (
                  <div key={exam._id || (exam as any).id} className={cn(
-                   "p-4 sm:p-5 rounded-2xl sm:rounded-[1.8rem] bg-muted/50 border transition-all space-y-3 sm:space-y-4 group/item relative overflow-hidden",
+                   "p-3 sm:p-4 rounded-lg bg-muted/50 border transition-all space-y-3 sm:space-y-4 group/item relative overflow-hidden",
                    result ? "border-border dark:border-border/50 hover:border-brand-500/30" : "border-red-500/30 hover:border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.1)] "
                  )}>
                     {!result && (
@@ -74,7 +74,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                              {result && (
                                <div className="flex items-center gap-1 sm:gap-1.5">
                                  <FileCheck className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-brand-700 dark:text-brand-400" />
-                                 <span className="text-xs sm:text-xs font-semibold normal-case tracking-widest text-brand-700 dark:text-brand-400 italic">Graded</span>
+                                 <span className="text-xs sm:text-xs font-semibold normal-case tracking-widest text-brand-700 dark:text-brand-400 italic">{isGraded ? "Graded" : "Submitted"}</span>
                                </div>
                              )}
                           </div>
@@ -87,7 +87,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                             <span className="text-xs sm:text-xs font-semibold normal-case tracking-widest text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground">Score</span>
                             <div className="flex items-baseline gap-1">
                                <span className="text-xl sm:text-2xl font-semibold not-italic text-brand-700 dark:text-brand-500">{result.totalMarksObtained}</span>
-                               <span className="text-xs sm:text-xs font-semibold normal-case text-brand-700 dark:text-brand-400">Pts</span>
+                               <span className="text-xs sm:text-xs font-semibold normal-case text-brand-700 dark:text-brand-400">marks</span>
                             </div>
                          </div>
                          {!isGraded && (
@@ -99,10 +99,10 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
                     ) : (
                       <Button
                         onClick={() => onLaunch(exam._id || (exam as any).id)}
-                        className="w-full h-12 sm:h-12 rounded-lg sm:rounded-xl bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/10 group/btn"
+                        className="w-full h-12 sm:h-12 rounded-lg sm:rounded-xl bg-brand-700 hover:bg-brand-800 text-white group/btn"
                       >
                          <div className="flex items-center justify-center gap-2 sm:gap-3">
-                            <span className="text-xs sm:text-xs font-semibold normal-case tracking-[0.3em] sm:tracking-[0.4em]">Start exam</span>
+                            <span className="text-sm font-medium">Start exam</span>
                             <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 group-hover/btn:translate-x-1 transition-transform" />
                          </div>
                       </Button>
@@ -115,7 +115,7 @@ export function NexusExamProtocol({ activeExams, results, onLaunch }: NexusExamP
 
        <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3 rounded-xl sm:rounded-2xl bg-muted/50 border border-border dark:border-border/50">
           <FileCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-brand-700 dark:text-brand-400 flex-shrink-0" />
-          <span className="text-xs sm:text-xs font-bold normal-case tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground italic">Results are up to date</span>
+          <span className="text-xs sm:text-xs font-bold normal-case tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground italic">Results will appear after grading.</span>
        </div>
     </div>
   );
