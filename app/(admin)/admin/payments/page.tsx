@@ -150,7 +150,7 @@ export default function PaymentsPage() {
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
         <div>
-          <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Payments <span className="text-brand-500">& Dues</span>
           </h1>
           <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
@@ -178,7 +178,7 @@ export default function PaymentsPage() {
                   <ShieldAlert className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-red-500">Outstanding balances</p>
+                  <p className="text-sm font-medium text-red-500">Outstanding balances</p>
                   <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">View students with overdue fees</p>
                 </div>
               </DropdownMenuItem>
@@ -190,11 +190,11 @@ export default function PaymentsPage() {
                   href="/admin/payments/coupons"
                   className="flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-muted/50 focus:bg-muted/50 transition-colors group"
                 >
-                  <div className="h-10 w-10 rounded-lg bg-muted/50 flex items-center justify-center group-hover:bg-muted transition-all text-muted-foreground/50 group-hover:text-foreground">
+                  <div className="h-10 w-10 rounded-lg bg-muted/50 flex items-center justify-center group-hover:bg-muted transition-all text-muted-foreground group-hover:text-foreground">
                     <Ticket className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-foreground/80">Coupons</p>
+                    <p className="text-sm font-medium text-foreground/80">Coupons</p>
                     <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-tight">Manage discount codes</p>
                   </div>
                 </Link>
@@ -272,7 +272,7 @@ export default function PaymentsPage() {
             <div className="absolute top-0 right-0 p-3 md:p-4 opacity-10 group-hover:opacity-20 transition-opacity">
               {stat.icon && <stat.icon className="h-10 w-10 md:h-12 md:w-12" />}
             </div>
-            <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">{stat.label}</p>
+            <p className="text-[9px] md:text-sm font-medium text-muted-foreground mb-1">{stat.label}</p>
             {isStatsLoading ? (
               <Skeleton className="h-6 md:h-8 w-20 md:w-24 bg-muted/50" />
             ) : (

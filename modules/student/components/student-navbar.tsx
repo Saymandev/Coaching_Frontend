@@ -179,7 +179,7 @@ export const StudentNavbar = () => {
             />
 
             <Input
-              placeholder="Search curriculum, lessons, or intelligence..."
+              placeholder="Search courses and lessons..."
               className="
                 h-10
                 w-full
@@ -187,9 +187,9 @@ export const StudentNavbar = () => {
                 border-border dark:border-border/50
                 bg-muted/30
                 pl-9
-                text-[9px]
+                text-xs
                 transition-all
-                placeholder:text-muted-foreground/40
+                placeholder:text-muted-foreground
                 focus:bg-muted
                 md:h-11
                 md:pl-10
@@ -240,8 +240,8 @@ export const StudentNavbar = () => {
                 "
               >
                 <div className="flex flex-col items-end">
-                  <span className="text-[7px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/50">
-                    Cognitive Level
+                  <span className="text-xs font-black uppercase tracking-widest text-brand-700 dark:text-brand-400">
+                    Learning level
                   </span>
 
                   <span className="text-xs font-black tracking-tighter text-brand-700 dark:text-brand-400">
@@ -356,7 +356,7 @@ export const StudentNavbar = () => {
                         font-bold
                         uppercase
                         tracking-widest
-                        text-muted-foreground dark:text-muted-foreground/40
+                        text-muted-foreground dark:text-muted-foreground
                       "
                     >
                       Student Portal
@@ -390,7 +390,7 @@ export const StudentNavbar = () => {
                   <span
                     className="
                       block
-                      text-[9px]
+                      text-xs
                       font-black
                       uppercase
                       tracking-widest
@@ -407,7 +407,7 @@ export const StudentNavbar = () => {
                       truncate
                       text-[8px]
                       text-muted-foreground
-                      sm:text-[9px]
+                      sm:text-xs
                     "
                   >
                     {user?.email ||
@@ -437,7 +437,7 @@ export const StudentNavbar = () => {
                 >
                   <User className="h-4 w-4 shrink-0 text-brand-700 dark:text-brand-500" />
 
-                  <span className="text-[9px] font-black uppercase tracking-widest sm:text-[10px]">
+                  <span className="text-xs font-black uppercase tracking-widest sm:text-[10px]">
                     My Profile
                   </span>
                 </DropdownMenuItem>
@@ -461,7 +461,7 @@ export const StudentNavbar = () => {
               >
                 <Settings className="h-4 w-4 shrink-0 text-blue-700 dark:text-blue-500" />
 
-                <span className="text-[9px] font-black uppercase tracking-widest sm:text-[10px]">
+                <span className="text-xs font-black uppercase tracking-widest sm:text-[10px]">
                   Preferences
                 </span>
               </DropdownMenuItem>
@@ -495,7 +495,7 @@ export const StudentNavbar = () => {
               >
                 <LogOut className="h-4 w-4 shrink-0" />
 
-                <span className="text-[9px] font-black uppercase tracking-widest sm:text-[10px]">
+                <span className="text-xs font-black uppercase tracking-widest sm:text-[10px]">
                   Logout System
                 </span>
               </DropdownMenuItem>

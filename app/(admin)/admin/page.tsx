@@ -1,191 +1,98 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-
+import Link from 'next/link';
 import { useAnalytics } from '@/hooks/api/use-analytics';
-import { 
-  Users, 
-  CreditCard, 
-  BookOpen, 
-  Activity, 
-  TrendingUp, 
-  ShieldCheck,
-  Zap,
-  ArrowUpRight,
-  HelpCircle
-} from 'lucide-react';
-import { 
-  AreaChart, 
-  Area, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
-  ResponsiveContainer 
-} from 'recharts';
-import { cn } from '@/lib/utils';
+import { Users, CreditCard, BookOpen, HelpCircle, UserPlus, FilePlus, ScanLine, Trophy, ChevronRight, UserRound, AlertCircle } from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+
+const quickLinks = [
+  { name: 'Manage students', href: '/admin/students', icon: UserPlus },
+  { name: 'Manage exams', href: '/admin/exams', icon: FilePlus },
+  { name: 'Payments', href: '/admin/payments', icon: CreditCard },
+  { name: 'OMR scan', href: '/admin/offline-exams', icon: ScanLine },
+  { name: 'Results', href: '/admin/results', icon: BookOpen },
+  { name: 'Academic rank', href: '/admin/academic-leaderboard', icon: Trophy },
+];
 
 export default function DashboardPage() {
-  const router = useRouter();
   const { stats, revenueTrends, isLoading } = useAnalytics();
-
   const metrics = [
-    {
-      name: 'Total Revenue',
-      value: stats ? `৳${stats.revenue.toLocaleString()}` : '৳0',
-      icon: CreditCard,
-      color: 'emerald'
-    },
-    {
-      name: 'Total Enrollments',
-      value: stats?.enrollments || '0',
-      icon: Users,
-      color: 'blue'
-    },
-    {
-      name: 'Active Exams',
-      value: stats?.examsCount || '0',
-      icon: BookOpen,
-      color: 'purple'
-    },
-    {
-      name: 'Unresolved Doubts',
-      value: stats?.pendingDoubts || '0',
-      icon: HelpCircle,
-      color: 'orange'
-    }
+    { name: 'Total revenue', value: stats ? `৳${stats.revenue.toLocaleString()}` : '—', icon: CreditCard, href: '/admin/reports' },
+    { name: 'Total students', value: stats?.studentCount?.toLocaleString() ?? '—', icon: Users, href: '/admin/students' },
+    { name: 'Total enrollments', value: stats?.enrollments?.toLocaleString() ?? '—', icon: UserRound, href: '/admin/enrollments' },
+    { name: 'Total exams', value: stats?.examsCount?.toLocaleString() ?? '—', icon: BookOpen, href: '/admin/exams' },
   ];
-
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* HUD Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border/50 pb-8">
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Dashboard</h1>
+        <p className="mt-1 text-sm text-muted-foreground">An overview of your students, exams and finances.</p>
+      </div>
+      {!isLoading && !stats && <p role="status" className="rounded-lg border border-border p-3 text-sm text-muted-foreground">Dashboard statistics are unavailable. Please refresh the page to try again.</p>}
+      <section aria-label="Key statistics" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {metrics.map(({ name, value, icon: Icon, href }) => (
+          <Link key={name} href={href} className="min-w-0 rounded-xl border bg-card p-4 transition-colors hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground"><Icon className="h-4 w-4 shrink-0" /><span>{name}</span></div>
+            {isLoading && !stats ? <div className="mt-3 h-8 w-24 max-w-full animate-pulse rounded bg-muted" aria-label="Loading" /> : <p className="mt-3 break-words text-xl font-semibold tabular-nums sm:text-2xl">{value}</p>}
+          </Link>
+        ))}
+      </section>
+      <section aria-labelledby="quick-actions" className="space-y-3">
+        <h2 id="quick-actions" className="text-lg font-semibold">Quick access</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          {quickLinks.map(({ name, href, icon: Icon }) => (
+            <Link key={href} href={href} className="flex min-h-12 min-w-0 items-center gap-2 rounded-lg border bg-card p-3 text-sm font-medium hover:bg-muted">
+              <Icon className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />{name}
+            </Link>
+          ))}
+        </div>
+      </section>
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <section aria-labelledby="revenue-heading" className="min-w-0 rounded-xl border bg-card p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="revenue-heading" className="text-lg font-semibold">Revenue overview</h2>
+            <span className="text-sm text-muted-foreground">Last 30 days</span>
+          </div>
+          {isLoading && !revenueTrends.length ? <div className="mt-4 h-64 animate-pulse rounded-lg bg-muted" aria-label="Loading revenue chart" /> : revenueTrends.length ? (
+            <div className="mt-4 h-[280px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={revenueTrends.map(row => ({ ...row, chartDate: (row as typeof row & { date?: string }).date ?? row._id }))} margin={{ left: 4, right: 12 }}>
+                  <defs><linearGradient id="dashboardRevenue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#10b981" stopOpacity={0.22}/><stop offset="100%" stopColor="#10b981" stopOpacity={0}/></linearGradient></defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                  <XAxis dataKey="chartDate" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => String(value ?? '').slice(5)} minTickGap={24} />
+                  <YAxis fontSize={12} tickLine={false} axisLine={false} width={72} tickFormatter={(value) => `৳${Number(value).toLocaleString()}`} />
+                  <Tooltip formatter={(value) => [`৳${Number(value).toLocaleString()}`, 'Revenue']} contentStyle={{ backgroundColor: 'var(--background)', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                  <Area type="monotone" dataKey="amount" stroke="#10b981" strokeWidth={2} fill="url(#dashboardRevenue)" />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          ) : <p className="flex min-h-64 items-center justify-center text-sm text-muted-foreground">No revenue data available.</p>}
+        </section>
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-brand-500">
-             <ShieldCheck className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Dashboard</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter uppercase italic leading-none break-words">
-            Admin  <span className="text-brand-500 not-italic">Dashboard</span>
-          </h1>
-          <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            System Online <Zap className="h-3 w-3 text-brand-500 fill-brand-500 animate-pulse" /> Real-time
-          </div>
+          <section aria-labelledby="attention-heading" className="rounded-xl border bg-card p-4 sm:p-5">
+            <h2 id="attention-heading" className="text-lg font-semibold">Needs attention</h2>
+            <div className="mt-3 divide-y divide-border">
+              <Link href="/admin/inactive-students" className="flex min-h-14 items-center gap-3 py-3 hover:text-brand-700 dark:hover:text-brand-400">
+                <AlertCircle className="h-5 w-5 shrink-0 text-amber-600" />
+                <div className="min-w-0 flex-1"><p className="text-sm font-medium">Inactive students</p><p className="text-xs text-muted-foreground">No recorded learning activity in 14 days</p></div>
+                <span className="font-semibold tabular-nums">{stats?.dropoutRiskCount ?? '—'}</span><ChevronRight className="h-4 w-4 shrink-0" />
+              </Link>
+              <Link href="/admin/missed-exams" className="flex min-h-14 items-center gap-3 py-3 hover:text-brand-600">
+                <BookOpen className="h-5 w-5 shrink-0 text-muted-foreground" />
+                <div className="min-w-0 flex-1"><p className="text-sm font-medium">Missed exams</p><p className="text-xs text-muted-foreground">Review attendance and follow-ups</p></div><ChevronRight className="h-4 w-4 shrink-0" />
+              </Link>
+              <Link href="/admin/doubts" className="flex min-h-14 items-center gap-3 py-3 hover:text-brand-600">
+                <HelpCircle className="h-5 w-5 shrink-0 text-muted-foreground" /><span className="flex-1 text-sm font-medium">Open student questions</span><span className="font-semibold tabular-nums">{stats?.pendingDoubts ?? '—'}</span><ChevronRight className="h-4 w-4 shrink-0" />
+              </Link>
+            </div>
+          </section>
+          <section className="rounded-xl border bg-card p-4 sm:p-5">
+            <h2 className="text-lg font-semibold">Exam performance</h2>
+            <p className="mt-3 text-3xl font-semibold tabular-nums">{stats ? `${stats.passRate}%` : '—'}</p>
+            <p className="text-sm text-muted-foreground">Overall pass rate</p>
+            <Link href="/admin/academic-performance" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand-700 dark:text-brand-400">View academic performance <ChevronRight className="h-4 w-4" /></Link>
+          </section>
         </div>
-
-        <div className="px-4 md:px-6 py-3 md:py-4 rounded-3xl bg-muted/50 border border-border flex items-center gap-4 w-full md:w-auto">
-           <Activity className="h-5 w-5 md:h-6 md:w-6 text-brand-500" />
-           <div className="flex flex-col">
-              <span className="text-[8px] md:text-[10px] font-black uppercase text-muted-foreground tracking-widest leading-none mb-1">Status</span>
-              <span className="text-lg md:text-xl font-black text-foreground italic uppercase">Online</span>
-           </div>
-        </div>
-      </div>
-
-      {/* Metric Matrix */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-         {metrics.map((metric, i) => (
-           <div 
-             key={i} 
-             className="p-5 md:p-8 rounded-[2rem] md:rounded-[2.5rem] bg-muted/50 border border-border/50 hover:border-brand-500/30 transition-all group relative overflow-hidden"
-           >
-              <div className="absolute top-0 right-0 p-12 bg-muted/50 rounded-full -m-12 group-hover:scale-110 transition-transform" />
-              
-              <div className="flex items-center gap-3 mb-4 md:mb-5 relative z-10 min-w-0">
-                 <div className="shrink-0 p-2.5 md:p-3 rounded-xl md:rounded-2xl bg-muted/50 border border-border group-hover:border-brand-500/20 transition-colors">
-                    <metric.icon className="h-4 w-4 md:h-5 md:w-5 text-brand-500" />
-                 </div>
-                 <span className="min-w-0 text-[9px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 break-words">{metric.name}</span>
-              </div>
-
-              <div className="space-y-0.5 md:space-y-1 relative z-10">
-                 <h3 className="text-3xl md:text-4xl font-black italic tracking-tighter leading-none">{metric.value}</h3>
-              </div>
-           </div>
-         ))}
-      </div>
-
-      {/* Analytics Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
-         {/* Main Chart */}
-         <div className="lg:col-span-2 p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] bg-muted/50 border border-border/50 space-y-6 md:space-y-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-32 bg-brand-500/5 rounded-full -m-16 blur-3xl pointer-events-none" />
-            
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 relative z-10">
-               <div className="space-y-1 md:space-y-2">
-                 <h3 className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-brand-500">Revenue</h3>
-                 <p className="text-xl md:text-2xl font-black uppercase italic tracking-tighter">Revenue Over Time</p>
-               </div>
-               <div className="flex items-center gap-2 text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase bg-muted/50 px-3 py-1.5 rounded-xl border border-border/50">
-                  Last 30 Days <ArrowUpRight className="h-3 w-3" />
-               </div>
-            </div>
-
-            <div className="h-[250px] md:h-[350px] w-full relative z-10">
-               <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={revenueTrends}>
-                    <defs>
-                      <linearGradient id="colorAmount" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
-                        <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--muted-foreground)" />
-                    <XAxis 
-                      dataKey="date" 
-                      stroke="var(--muted-foreground)" 
-                      fontSize={10} 
-                      tickLine={false} 
-                      axisLine={false}
-                      tickFormatter={(value) => value.split('-').slice(2).join('')}
-                    />
-                    <YAxis 
-                      stroke="var(--muted-foreground)" 
-                      fontSize={10} 
-                      tickLine={false} 
-                      axisLine={false} 
-                      tickFormatter={(value) => `৳${value}`}
-                    />
-                    <Tooltip 
-                      contentStyle={{ backgroundColor: 'var(--background)', border: '1px solid var(--border)', borderRadius: '1rem', color: 'var(--foreground)' }}
-                      itemStyle={{ color: '#10b981', fontSize: '10px', fontWeight: 'bold' }}
-                     labelStyle={{ color: 'var(--foreground)', fontSize: '10px', fontWeight: 'bold', marginBottom: '4px' }}/>
-                    <Area 
-                      type="monotone" 
-                      dataKey="amount" 
-                      stroke="#10b981" 
-                      strokeWidth={4} 
-                      fillOpacity={1} 
-                      fill="url(#colorAmount)" 
-                      dot={{ fill: '#10b981', strokeWidth: 2, r: 4 }}
-                      activeDot={{ r: 6, strokeWidth: 0 }}
-                    />
-                  </AreaChart>
-               </ResponsiveContainer>
-            </div>
-         </div>
-
-         {/* Secondary Intelligence */}
-         <div className="p-6 md:p-10 rounded-[2rem] md:rounded-[3rem] bg-brand-500 text-black shadow-2xl shadow-brand-500/20 flex flex-col justify-between relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-32 bg-muted rounded-full -m-16 group-hover:scale-110 transition-transform blur-2xl pointer-events-none" />
-            
-            <div className="space-y-3 md:space-y-4 relative z-10">
-               <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl bg-background/20 flex items-center justify-center">
-                  <Zap className="h-5 w-5 md:h-6 md:w-6" />
-               </div>
-               <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter leading-tight">System <br className="hidden md:block" /> Performance</h3>
-               <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-widest leading-relaxed opacity-60">
-                 The current pass rate across all exams is {stats?.passRate || '0.0'}%. Performance metrics are based on the latest exam results.
-               </p>
-            </div>
-
-            <button 
-              onClick={() => router.push('/admin/analytics')}
-              className="w-full h-12 md:h-14 bg-background rounded-xl md:rounded-2xl text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] text-foreground hover:bg-white hover:text-black transition-all shadow-xl relative z-10 mt-6 md:mt-8"
-            >
-               View Full Analytics
-            </button>
-         </div>
       </div>
     </div>
   );

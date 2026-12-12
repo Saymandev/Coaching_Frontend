@@ -121,7 +121,7 @@ export default function EnrollmentsPage() {
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-4xl font-black uppercase tracking-tighter italic">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Enrollments
           </h1>
           <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">

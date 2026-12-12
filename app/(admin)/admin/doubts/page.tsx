@@ -136,7 +136,7 @@ export default function DoubtsPage() {
             <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
               <ShieldCheck className="h-5 w-5 text-brand-500" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Query <span className="text-brand-500 text-3xl sm:text-4xl">Resolution</span></h1>
+            <h1 className="text-2xl text-foreground text-2xl sm:text-3xl font-semibold tracking-tight">Student questions</h1>
           </div>
           <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em] ml-13 opacity-60">Admin Oversight &amp; Resolution Hub</p>
         </div>
@@ -154,10 +154,10 @@ export default function DoubtsPage() {
         <div className="relative group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-brand-500 transition-colors" />
           <input 
-            placeholder="SEARCH DOUBTS BY TITLE OR CONTENT..."
+            placeholder="Search questions by title or content..."
             value={searchTerm}
             onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
-            className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground/30 uppercase"
+            className="w-full bg-muted/50 border border-border focus:border-brand-500/40 rounded-2xl h-12 pl-12 pr-6 outline-none transition-all text-[10px] font-black tracking-widest placeholder:text-muted-foreground uppercase"
           />
         </div>
 
@@ -165,7 +165,7 @@ export default function DoubtsPage() {
           <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border">
             {(['all', 'open', 'resolved'] as const).map((s) => (
               <Button key={s} variant="ghost" onClick={() => { setFilterStatus(s); setCurrentPage(1); }}
-                className={cn("h-8 px-4 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all",
+                className={cn("h-8 px-4 rounded-lg text-sm font-medium transition-all",
                   filterStatus === s ? "bg-brand-500 text-black shadow-lg" : "text-muted-foreground hover:text-foreground"
                 )}>{s}</Button>
             ))}
@@ -173,7 +173,7 @@ export default function DoubtsPage() {
 
           <div className="flex items-center gap-3 flex-wrap">
             <Select value={sortBy} onValueChange={(v: any) => { setSortBy(v); setCurrentPage(1); }}>
-              <SelectTrigger className="h-8 w-[140px] bg-muted/50 border-border rounded-lg text-[9px] font-black uppercase tracking-widest">
+              <SelectTrigger className="h-8 w-[140px] bg-muted/50 border-border rounded-lg text-sm font-medium">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-background border-border">
@@ -182,7 +182,7 @@ export default function DoubtsPage() {
                 <SelectItem value="unanswered" className="text-[9px] font-black uppercase">Unanswered</SelectItem>
               </SelectContent>
             </Select>
-            <span className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest">{total} Total</span>
+            <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">{total} Total</span>
           </div>
         </div>
       </div>
@@ -203,7 +203,7 @@ export default function DoubtsPage() {
                 : "bg-brand-500/10 border-brand-500/20 text-brand-500 shadow-xl shadow-brand-500/5 group-hover:scale-110"
             )}>
               {doubt.status === 'resolved' ? <CheckCircle2 className="h-6 w-6" /> : <Clock className="h-6 w-6 animate-pulse" />}
-              <span className="text-[7px] font-black uppercase tracking-widest mt-1">{doubt.status}</span>
+              <span className="text-sm font-medium mt-1">{doubt.status}</span>
             </div>
 
             <div className="flex-1 flex flex-col items-start gap-2 min-w-0">
@@ -236,20 +236,20 @@ export default function DoubtsPage() {
 
               <div className="flex items-center gap-6 mt-2 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="h-3 w-3 text-muted-foreground/40" />
-                  <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{doubt.replies?.length || 0} Responses</span>
+                  <MessageSquare className="h-3 w-3 text-muted-foreground" />
+                  <span className="text-sm font-medium text-muted-foreground">{doubt.replies?.length || 0} Responses</span>
                 </div>
                 <button onClick={(e) => { e.stopPropagation(); upvoteDoubt.mutate(doubt._id); }} className="flex items-center gap-2 group/upvote">
-                  <ArrowUpCircle className="h-3 w-3 text-muted-foreground/40 group-hover/upvote:text-brand-500 transition-colors" />
-                  <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 group-hover/upvote:text-brand-500">{doubt.upvotes || 0} Consensus</span>
+                  <ArrowUpCircle className="h-3 w-3 text-muted-foreground group-hover/upvote:text-brand-500 transition-colors" />
+                  <span className="text-sm font-medium text-muted-foreground group-hover/upvote:text-brand-500">{doubt.upvotes || 0} Consensus</span>
                 </button>
                 <div className="flex items-center gap-2">
-                  <User className="h-3 w-3 text-muted-foreground/40" />
-                  <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{doubt.student?.fullName || doubt.student?.user?.fullName || 'Student'}</span>
+                  <User className="h-3 w-3 text-muted-foreground" />
+                  <span className="text-sm font-medium text-muted-foreground">{doubt.student?.fullName || doubt.student?.user?.fullName || 'Student'}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-3 w-3 text-muted-foreground/40" />
-                  <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{new Date(doubt.createdAt).toLocaleDateString()}</span>
+                  <Calendar className="h-3 w-3 text-muted-foreground" />
+                  <span className="text-sm font-medium text-muted-foreground">{new Date(doubt.createdAt).toLocaleDateString()}</span>
                 </div>
               </div>
             </div>
@@ -273,14 +273,14 @@ export default function DoubtsPage() {
                   </Badge>
                   <div className="flex items-center gap-2 flex-wrap">
                     {currentDoubt?.status !== 'resolved' && currentDoubt?.status !== 'closed' && (
-                      <Button onClick={handleClose} variant="outline" size="sm" className="h-7 text-[7px] font-black uppercase tracking-widest border-red-500/30 text-red-400 hover:bg-red-500 hover:text-black gap-1">
+                      <Button onClick={handleClose} variant="outline" size="sm" className="h-7 text-sm font-medium border-red-500/30 text-red-400 hover:bg-red-500 hover:text-black gap-1">
                         <Ban className="h-3 w-3" /> Close
                       </Button>
                     )}
-                    <Button onClick={handleDelete} variant="outline" size="sm" className="h-7 text-[7px] font-black uppercase tracking-widest border-red-500/30 text-red-400 hover:bg-red-500 hover:text-black gap-1">
+                    <Button onClick={handleDelete} variant="outline" size="sm" className="h-7 text-sm font-medium border-red-500/30 text-red-400 hover:bg-red-500 hover:text-black gap-1">
                       <Trash2 className="h-3 w-3" /> Delete
                     </Button>
-                    <Button onClick={() => setShowBountyInput(!showBountyInput)} variant="outline" size="sm" className="h-7 text-[7px] font-black uppercase tracking-widest border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black gap-1">
+                    <Button onClick={() => setShowBountyInput(!showBountyInput)} variant="outline" size="sm" className="h-7 text-sm font-medium border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black gap-1">
                       <Award className="h-3 w-3" /> Bounty
                     </Button>
                   </div>
@@ -289,7 +289,7 @@ export default function DoubtsPage() {
                   <div className="flex items-center gap-2 mt-2">
                     <Input placeholder="XP Amount" type="number" value={bountyInput} onChange={(e) => setBountyInput(e.target.value)}
                       className="h-8 w-24 bg-muted/50 border-amber-500/20 rounded-lg text-[10px] font-black text-foreground" />
-                    <Button onClick={handleBounty} size="sm" className="h-8 bg-amber-500 hover:bg-amber-600 text-black text-[8px] font-black uppercase tracking-widest rounded-lg px-4">
+                    <Button onClick={handleBounty} size="sm" className="h-8 bg-amber-500 hover:bg-amber-600 text-black text-sm font-medium rounded-lg px-4">
                       Deploy
                     </Button>
                   </div>
@@ -320,7 +320,7 @@ export default function DoubtsPage() {
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
                   <Zap className="h-4 w-4 text-brand-500" />
-                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 italic">Response Matrix</h4>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground italic">Replies</h4>
                   <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
                 </div>
 
@@ -337,17 +337,17 @@ export default function DoubtsPage() {
                           </div>
                           <div className="flex flex-col">
                             <span className="text-[10px] font-black text-foreground uppercase tracking-wider">{reply.user?.fullName}</span>
-                            <span className="text-[8px] font-bold text-muted-foreground/40 uppercase tracking-widest">{reply.user?.role}</span>
+                            <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">{reply.user?.role}</span>
                           </div>
                         </div>
                         {reply.isSolution && (
-                          <Badge className="bg-brand-500 text-black text-[7px] font-black uppercase tracking-widest border-none">Official Resolution</Badge>
+                          <Badge className="bg-brand-500 text-black text-sm font-medium border-none">Official Resolution</Badge>
                         )}
                         {currentDoubt?.status !== 'resolved' && !reply.isSolution && (
                           <Button 
                             onClick={() => resolveDoubt.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
                             size="sm" variant="outline" 
-                            className="h-7 text-[7px] font-black uppercase tracking-widest border-brand-500/30 text-brand-500 hover:bg-brand-500 hover:text-black"
+                            className="h-7 text-sm font-medium border-brand-500/30 text-brand-500 hover:bg-brand-500 hover:text-black"
                           >Mark as Solution</Button>
                         )}
                       </div>
@@ -360,7 +360,7 @@ export default function DoubtsPage() {
                       )}
                       <div className="mt-3">
                         <button onClick={() => upvoteReply.mutate({ doubtId: currentDoubt._id, replyId: reply._id })}
-                          className="flex items-center gap-1.5 text-[8px] font-black uppercase text-muted-foreground/40 hover:text-brand-500 transition-colors">
+                          className="flex items-center gap-1.5 text-[8px] font-black uppercase text-muted-foreground hover:text-brand-500 transition-colors">
                           <ArrowUpCircle className="h-3 w-3" /> {reply.upvotes || 0} Upvotes
                         </button>
                       </div>
@@ -395,8 +395,8 @@ export default function DoubtsPage() {
                     </Button>
                   </div>
                   <Input 
-                    placeholder="DEPLOY RESOLUTION INTELLIGENCE..."
-                    className="h-14 bg-muted/50 border-border/50 rounded-2xl pl-12 pr-16 text-[10px] font-black uppercase tracking-widest text-foreground placeholder:text-muted-foreground/20"
+                    placeholder="Write a reply..."
+                    className="h-14 bg-muted/50 border-border/50 rounded-2xl pl-12 pr-16 text-sm font-medium text-foreground placeholder:text-muted-foreground"
                     value={replyContent} onChange={(e) => setReplyContent(e.target.value)}
                   />
                   <Button type="submit" size="icon" 
@@ -427,8 +427,8 @@ export default function DoubtsPage() {
               <Activity className="h-10 w-10 text-white/10" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">Matrix <span className="text-white/5">Synced</span></h3>
-              <p className="text-[10px] font-black text-muted-foreground/20 uppercase tracking-widest italic">No active query signals detected.</p>
+              <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">No questions found</h3>
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest italic">No active query signals detected.</p>
             </div>
           </div>
         )}

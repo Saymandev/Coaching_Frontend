@@ -118,12 +118,12 @@ export default function UsersManagementPage() {
         <div>
           <div className="flex items-center gap-3 mb-2">
             <div className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500/60">Institutional Ledger</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500/60">User management</span>
           </div>
-          <h1 className="text-5xl font-black uppercase tracking-tighter italic leading-none">
-            Identity <span className="text-blue-500 text-stroke">Nexus</span>
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
+            Users
           </h1>
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50 mt-3 max-w-xl leading-relaxed">
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-3 max-w-xl leading-relaxed">
             Centralized terminal for STUDENT synthesis, role recalibration, and institutional access control across all academy nodes.
           </p>
         </div>
@@ -143,7 +143,7 @@ export default function UsersManagementPage() {
           role: roleFilter,
           isActive: statusFilter
         }}
-        placeholder="SEARCH USERS..."
+        placeholder="Search users..."
       />
 
       <div className="grid grid-cols-1 gap-6">
@@ -176,7 +176,7 @@ export default function UsersManagementPage() {
       <div className="p-6 rounded-[2rem] bg-red-500/5 border border-red-500/10 flex items-start gap-4">
         <ShieldAlert className="h-6 w-6 text-red-500 shrink-0" />
         <div>
-           <h4 className="text-[10px] font-black uppercase tracking-widest text-red-500 mb-1">Security Advisory</h4>
+           <h4 className="text-sm font-medium text-red-500 mb-1">Security Advisory</h4>
            <p className="text-[10px] text-muted-foreground leading-relaxed font-medium uppercase tracking-wider"> Identities created here have immediate access to their respective institutional terminals. Ensure all metadata parameters are verified before synthesis.</p>
         </div>
       </div>

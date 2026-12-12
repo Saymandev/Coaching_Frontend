@@ -121,7 +121,7 @@ export default function AssignmentsPage() {
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Evaluations</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Assignment  <span className="text-brand-500 not-italic">Hub</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
@@ -136,7 +136,7 @@ export default function AssignmentsPage() {
           }}
           className="h-16 px-10 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl shadow-brand-500/20 gap-4"
         >
-          <Plus className="h-5 w-5" /> Deploy Protocol
+          <Plus className="h-5 w-5" /> Create assignment
         </Button>
       </div>
 
@@ -148,7 +148,7 @@ export default function AssignmentsPage() {
           courseId: selectedCourse,
           batchId: selectedBatch
         }}
-        placeholder="SCAN ASSIGNMENT HUB..."
+        placeholder="Search assignments..."
       />
 
       <AssignmentTable 

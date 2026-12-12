@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useUIStore } from '@/store/use-ui-store';
 import { navigationItems } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, LogOut, type LucideIcon } from 'lucide-react';
+import { ChevronLeft, ChevronDown, LogOut, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/api/use-auth';
 import { useSettings } from '@/hooks/api/use-settings';
@@ -14,6 +15,7 @@ import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
 
 export const Sidebar = () => {
   const pathname = usePathname();
+  const [collapsedGroups, setCollapsedGroups] = useState<string[]>([]);
   const { isSidebarOpen, toggleSidebar } = useUIStore();
   const { logout, isLoggingOut } = useAuth();
   const { settings } = useSettings();
@@ -41,7 +43,7 @@ export const Sidebar = () => {
       )}
     >
       {/* Brand Header */}
-      <div className={cn("flex h-20 items-center", isSidebarOpen ? "justify-between p-6" : "justify-center p-3")}>
+      <div className={cn("flex h-20 items-center", isSidebarOpen ? "justify-between px-4 py-3" : "justify-center p-3")}>
         <AnimatePresence>
           {isSidebarOpen && (
             <motion.div
@@ -51,7 +53,7 @@ export const Sidebar = () => {
               className="flex items-center gap-2"
             >
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-white/5"><img src="/logo.png?v=20261019" alt="Logo" className="w-full h-full object-contain p-1" /></div>
-              <span className="text-lg font-black tracking-tighter uppercase italic truncate">{brandName}</span>
+              <span className="text-sm font-semibold leading-snug min-w-0">{brandName}</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -68,16 +70,16 @@ export const Sidebar = () => {
       </div>
 
       {/* Navigation */}
-      <div className={cn("flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide", isSidebarOpen ? "space-y-8 p-4" : "space-y-1 p-2")}>
+      <div className={cn("flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide", isSidebarOpen ? "space-y-4 p-3" : "space-y-1 p-2")}>
         {navigationItems.map((section, idx) => (
           <div key={idx} className={cn(isSidebarOpen ? "space-y-2" : "space-y-1")}>
             {isSidebarOpen && section.name !== 'Dashboard' && (
-              <h3 className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
-                {section.name}
-              </h3>
+              <button type="button" aria-expanded={!collapsedGroups.includes(section.name)} onClick={() => setCollapsedGroups(previous => previous.includes(section.name) ? previous.filter(name => name !== section.name) : [...previous, section.name])} className="flex w-full min-h-9 items-center justify-between gap-2 px-3 text-left text-xs font-medium text-muted-foreground hover:text-foreground">
+                {section.name}<ChevronDown className={cn("h-4 w-4 transition-transform", collapsedGroups.includes(section.name) && "-rotate-90")} />
+              </button>
             )}
             
-            <div className="space-y-1">
+            <div className={cn("space-y-1", isSidebarOpen && section.items && collapsedGroups.includes(section.name) && "hidden")}>
               {section.items ? (
                 section.items.map((item) => (
                   <SidebarLink key={item.href} item={item} isOpen={isSidebarOpen} isActive={pathname === item.href} />
@@ -96,11 +98,11 @@ export const Sidebar = () => {
           variant="ghost" 
           onClick={() => logout()}
           disabled={isLoggingOut}
-        title="Logout"
+        title="Sign out"
         className={cn("w-full justify-start gap-4 h-12 rounded-xl text-red-500 hover:text-red-400 hover:bg-red-500/5", !isSidebarOpen && "justify-center px-0 h-11 w-11")}
         >
            <LogOut className="h-5 w-5 shrink-0" />
-           {isSidebarOpen && <span className="text-xs font-bold uppercase tracking-widest">{isLoggingOut ? 'Terminating...' : 'LOGOUT'}</span>}
+           {isSidebarOpen && <span className="text-sm font-medium">{isLoggingOut ? 'Signing out...' : 'Sign out'}</span>}
         </Button>
       </div>
     </motion.aside>
@@ -115,8 +117,9 @@ const SidebarLink = ({ item, isOpen, isActive }: { item: SidebarItem, isOpen: bo
       href={item.href}
       title={!isOpen ? item.name : undefined}
       aria-label={item.name}
+      aria-current={isActive ? "page" : undefined}
       className={cn(
-        "flex items-center gap-4 px-4 h-11 rounded-xl transition-all group relative",
+        "flex items-center gap-3 px-3 h-11 rounded-lg transition-all group relative",
         isActive 
           ? "bg-muted/50 text-brand-500 font-bold" 
           : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
@@ -125,7 +128,7 @@ const SidebarLink = ({ item, isOpen, isActive }: { item: SidebarItem, isOpen: bo
     >
       <item.icon className={cn("h-5 w-5 shrink-0", isActive && "text-brand-500")} />
       {isOpen && (
-        <span className="text-[11px] font-bold uppercase tracking-widest truncate">
+        <span className="text-sm font-medium truncate">
           {item.name}
         </span>
       )}

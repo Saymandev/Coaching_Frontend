@@ -92,9 +92,9 @@ export default function AssignmentsPage() {
             <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
                <ClipboardList className="h-5 w-5 text-brand-700 dark:text-brand-500" />
             </div>
-            <h1 className="min-w-0 text-2xl sm:text-3xl font-black uppercase italic tracking-tighter">Academic <span className="text-brand-700 dark:text-brand-500 text-3xl sm:text-4xl">Artifacts</span></h1>
+            <h1 className="min-w-0 text-2xl sm:text-3xl font-black uppercase italic tracking-tighter">Assignments</h1>
          </div>
-         <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60">Evaluation & Assessment Matrix</p>
+         <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60">View and submit assignments</p>
       </header>
 
       <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
@@ -116,7 +116,7 @@ export default function AssignmentsPage() {
 
             <div className="relative z-10 flex flex-col h-full">
                <div className="flex items-center justify-between gap-2 mb-5 sm:mb-6">
-                  <Badge className="max-w-[55%] truncate bg-muted/50 border-border text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2 sm:px-3 py-1 rounded-lg">
+                  <Badge className="max-w-[55%] truncate bg-muted/50 border-border text-[8px] sm:text-sm font-medium px-2 sm:px-3 py-1 rounded-lg">
                     {assignment.batch?.name || 'Global Batch'}
                   </Badge>
                   <div className="flex items-center gap-2">
@@ -143,7 +143,7 @@ export default function AssignmentsPage() {
 
                 <div className="mt-auto space-y-4 sm:space-y-6">
                   <div className="space-y-2">
-                     <div className="flex justify-between text-[9px] font-black uppercase tracking-widest">
+                     <div className="flex justify-between text-sm font-medium">
                         <span>{assignment.submission?.status === 'graded' ? 'Evaluation Verified' : 'Evaluation Integrity'}</span>
                         <span className="text-brand-700 dark:text-brand-500">
                            {assignment.submission?.status === 'graded'
@@ -168,7 +168,7 @@ export default function AssignmentsPage() {
                                  assignment.submission.status === 'graded' ? "text-brand-700 dark:text-brand-500" : "text-amber-700 dark:text-amber-500"
                               )} />
                               <span className={cn(
-                                 "text-[8px] sm:text-[10px] font-black uppercase tracking-widest",
+                                 "text-[8px] sm:text-sm font-medium",
                                  assignment.submission.status === 'graded' ? "text-brand-700 dark:text-brand-500" : "text-amber-700 dark:text-amber-500"
                               )}>
                                  {assignment.submission.status}
@@ -177,11 +177,11 @@ export default function AssignmentsPage() {
                         ) : (
                            <>
                               <CheckCircle2 className="h-4 w-4 text-brand-700 dark:text-brand-500" />
-                              <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500">Active Duty</span>
+                              <span className="text-[8px] sm:text-sm font-medium text-brand-700 dark:text-brand-500">Not submitted</span>
                            </>
                         )}
                      </div>
-                     <div className="flex shrink-0 items-center gap-1 text-[8px] sm:text-[9px] font-black text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest group-hover:text-brand-500 transition-colors">
+                     <div className="flex shrink-0 items-center gap-1 text-[8px] sm:text-[9px] font-black text-muted-foreground dark:text-muted-foreground uppercase tracking-widest group-hover:text-brand-500 transition-colors">
                        <span className="hidden sm:inline">View Details</span><ChevronRight className="h-3 w-3" />
                      </div>
                   </div>
@@ -197,8 +197,8 @@ export default function AssignmentsPage() {
                 <Zap className="h-10 w-10 text-muted-foreground dark:text-white/10" />
              </div>
              <div className="space-y-2">
-                <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">Matrix <span className="text-muted-foreground dark:text-white/5">Clear</span></h3>
-                <p className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground/20 uppercase tracking-widest italic">No pending evaluations detected in the local neural hub.</p>
+                <h3 className="text-2xl font-black uppercase italic tracking-tighter opacity-20">No assignments</h3>
+                <p className="text-[10px] font-black text-muted-foreground dark:text-muted-foreground uppercase tracking-widest italic">There are no assignments to display.</p>
              </div>
           </div>
         )}
@@ -217,7 +217,7 @@ export default function AssignmentsPage() {
                 <DialogHeader className="space-y-3">
                   <div className="flex items-center gap-2 text-brand-700 dark:text-brand-500">
                     <FileText className="h-4 w-4" />
-                    <span className="text-[9px] font-black uppercase tracking-[0.3em]">Assignment Dossier</span>
+                    <span className="text-[9px] font-black uppercase tracking-[0.3em]">Assignment details</span>
                   </div>
                   <DialogTitle className="text-2xl font-black uppercase italic tracking-tighter leading-tight">
                     {detailAssignment.title}
@@ -231,7 +231,7 @@ export default function AssignmentsPage() {
                 {/* Meta Grid */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-muted/40 dark:bg-white/[0.03] border border-border dark:border-border/50 rounded-2xl p-4 space-y-1">
-                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50">Due Date</span>
+                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Due Date</span>
                     <p className={cn(
                       "text-sm font-black uppercase tracking-tight flex items-center gap-2",
                       !detailAssignment.submission && isOverdue(detailAssignment.dueDate) ? "text-red-700 dark:text-red-400" : "text-foreground"
@@ -242,24 +242,24 @@ export default function AssignmentsPage() {
                       })}
                     </p>
                     {!detailAssignment.submission && isOverdue(detailAssignment.dueDate) && (
-                      <span className="text-[8px] font-black uppercase tracking-widest text-red-700 dark:text-red-400/70">Deadline Passed</span>
+                      <span className="text-sm font-medium text-red-700 dark:text-red-400/70">Deadline Passed</span>
                     )}
                   </div>
                   <div className="bg-muted/40 dark:bg-white/[0.03] border border-border dark:border-border/50 rounded-2xl p-4 space-y-1">
-                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50">Max Marks</span>
+                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Max Marks</span>
                     <p className="text-sm font-black text-brand-700 dark:text-brand-500 flex items-center gap-2">
                       <Award className="h-3.5 w-3.5" />
                       {detailAssignment.maxMarks} XP
                     </p>
                   </div>
                   <div className="bg-muted/40 dark:bg-white/[0.03] border border-border dark:border-border/50 rounded-2xl p-4 space-y-1">
-                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50">Batch</span>
+                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Batch</span>
                     <p className="text-sm font-black uppercase tracking-tight">
                       {detailAssignment.batch?.name || 'Global'}
                     </p>
                   </div>
                   <div className="bg-muted/40 dark:bg-white/[0.03] border border-border dark:border-border/50 rounded-2xl p-4 space-y-1">
-                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/50">Curriculum</span>
+                    <span className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Curriculum</span>
                     <p className="text-sm font-black uppercase tracking-tight truncate">
                       {(detailAssignment.course as any)?.title || 'N/A'}
                     </p>
@@ -268,7 +268,7 @@ export default function AssignmentsPage() {
 
                 {/* Description */}
                 <div className="space-y-2">
-                  <span className="text-[9px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500">Mission Brief</span>
+                  <span className="text-[9px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500">Instructions</span>
                   <div className="bg-muted/50 border border-border dark:border-border/50 rounded-2xl p-5">
                     <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-wrap">
                       {detailAssignment.description || 'No additional instructions provided.'}
@@ -279,7 +279,7 @@ export default function AssignmentsPage() {
                 {/* Submission Status */}
                 {detailAssignment.submission && (
                   <div className="space-y-3">
-                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500">Submission Intel</span>
+                    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500">Submission details</span>
                     <div className={cn(
                       "border rounded-2xl p-5 space-y-4",
                       detailAssignment.submission.status === 'graded'
@@ -293,7 +293,7 @@ export default function AssignmentsPage() {
                             detailAssignment.submission.status === 'graded' ? "text-brand-700 dark:text-brand-500" : "text-amber-700 dark:text-amber-500"
                           )} />
                           <span className={cn(
-                            "text-[10px] font-black uppercase tracking-widest",
+                            "text-sm font-medium",
                             detailAssignment.submission.status === 'graded' ? "text-brand-700 dark:text-brand-500" : "text-amber-700 dark:text-amber-500"
                           )}>
                             {detailAssignment.submission.status}
@@ -309,7 +309,7 @@ export default function AssignmentsPage() {
                       {detailAssignment.submission.status === 'graded' && (
                         <>
                           <div className="space-y-2">
-                            <div className="flex justify-between text-[9px] font-black uppercase tracking-widest">
+                            <div className="flex justify-between text-sm font-medium">
                               <span>Score</span>
                               <span className="text-brand-700 dark:text-brand-500">
                                 {detailAssignment.submission.marksObtained} / {detailAssignment.maxMarks} XP
@@ -323,7 +323,7 @@ export default function AssignmentsPage() {
 
                           {detailAssignment.submission.teacherFeedback && (
                             <div className="space-y-2 pt-2 border-t border-border dark:border-border/50">
-                              <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">
+                              <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground dark:text-muted-foreground">
                                 <MessageSquare className="h-3 w-3" />
                                 Instructor Feedback
                               </div>
@@ -350,13 +350,13 @@ export default function AssignmentsPage() {
                   </Button>
                 ) : detailAssignment.submission.status !== 'graded' ? (
                   <div className="text-center">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-500/60">
+                    <p className="text-sm font-medium text-amber-700 dark:text-amber-500/60">
                       Artifact deployed — Awaiting evaluation
                     </p>
                   </div>
                 ) : (
                   <div className="text-center">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/60">
+                    <p className="text-sm font-medium text-brand-700 dark:text-brand-400">
                       Evaluation complete — Mission archived
                     </p>
                   </div>
@@ -377,7 +377,7 @@ export default function AssignmentsPage() {
                 <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
                    <Zap className="h-5 w-5 text-brand-700 dark:text-brand-500" />
                 </div>
-                <DialogTitle className="text-xl font-black uppercase italic tracking-tighter">Submit <span className="text-brand-700 dark:text-brand-500">Artifact</span></DialogTitle>
+                <DialogTitle className="text-xl font-black uppercase italic tracking-tighter">Submit assignment</DialogTitle>
              </div>
              <DialogDescription className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-relaxed">
                Deploy your academic findings for institutional verification and evaluation.
@@ -386,7 +386,7 @@ export default function AssignmentsPage() {
 
           <div className="space-y-6 py-4">
              <div className="space-y-2">
-                <Label className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/60 ml-1">Artifact Link (GitHub / Drive / URL)</Label>
+                <Label className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground ml-1">Submission link (GitHub, Drive or URL)</Label>
                 <Input
                    value={submissionUrl}
                    onChange={(e) => setSubmissionUrl(e.target.value)}
@@ -395,11 +395,11 @@ export default function AssignmentsPage() {
                 />
              </div>
              <div className="space-y-2">
-                <Label className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/60 ml-1">Tactical Notes (Optional)</Label>
+                <Label className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground dark:text-muted-foreground ml-1">Notes (optional)</Label>
                 <Textarea
                    value={studentComment}
                    onChange={(e) => setStudentComment(e.target.value)}
-                   placeholder="Add context to your deployment..."
+                   placeholder="Add a note about your submission..."
                    className="bg-muted/50 border-border rounded-xl text-[10px] min-h-[100px] focus:border-brand-500/50 transition-all "
                 />
              </div>

@@ -678,7 +678,7 @@ export default function ResultsPage() {
             <ShieldCheck className="h-4 w-4" />
             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Results</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Results
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
@@ -751,13 +751,13 @@ export default function ResultsPage() {
             courseId: selectedCourseId,
             source: resultSource,
           }}
-          placeholder="SEARCH RESULTS..."
+          placeholder="Search results..."
         />
 
         <div className="flex flex-wrap gap-4 items-center">
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" className="h-11 md:h-12 rounded-xl md:rounded-2xl border-border bg-muted/50 text-[9px] font-black uppercase tracking-widest px-6 gap-3">
+              <Button variant="outline" className="h-11 md:h-12 rounded-xl md:rounded-2xl border-border bg-muted/50 text-sm font-medium px-6 gap-3">
                 <LayoutGrid className="h-4 w-4" />
                 Select Batches ({selectedBatchIds.length})
                 {selectedBatchIds.length > 0 && (
@@ -802,7 +802,7 @@ export default function ResultsPage() {
 
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" className="h-11 md:h-12 rounded-xl md:rounded-2xl border-border bg-muted/50 text-[9px] font-black uppercase tracking-widest px-6 gap-3">
+              <Button variant="outline" className="h-11 md:h-12 rounded-xl md:rounded-2xl border-border bg-muted/50 text-sm font-medium px-6 gap-3">
                 <FileText className="h-4 w-4" />
                 Select Exams ({selectedExamIds.length})
                 {selectedExamIds.length > 0 && (
@@ -849,7 +849,7 @@ export default function ResultsPage() {
           </Popover>
           
           {isCombinedMode && (
-             <div className="text-[9px] font-black uppercase tracking-widest text-brand-500 bg-brand-500/10 px-3 py-1.5 rounded-full">
+             <div className="text-sm font-medium text-brand-500 bg-brand-500/10 px-3 py-1.5 rounded-full">
                 Mega Combined Ranking Active
              </div>
           )}
@@ -862,7 +862,7 @@ export default function ResultsPage() {
                 setSelectedExamIds([]);
                 setSelectedIds([]);
               }}
-              className="text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-red-500"
+              className="text-sm font-medium text-muted-foreground hover:text-red-500"
             >
               Clear Selections
             </Button>
@@ -882,7 +882,7 @@ export default function ResultsPage() {
             <BarChart3 className="h-8 w-8 text-brand-500/40" />
           </div>
           <div className="space-y-2">
-            <h3 className="text-xl font-black uppercase italic tracking-tight">No Results Yet</h3>
+            <h3 className="text-xl font-black uppercase italic tracking-tight">No results yet</h3>
             <p className="max-w-md text-xs font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-widest">
               Select a course, batch, or exam to view student results.
             </p>
@@ -908,7 +908,7 @@ export default function ResultsPage() {
                 <span className="text-6xl font-black tracking-tighter italic leading-none text-brand-500">
                   {results.length > 0 ? Math.max(...results.map((r: any) => r.totalMarksObtained)) : '0'}
                 </span>
-                <span className="text-xl font-black uppercase text-muted-foreground/40 mb-1">Pts</span>
+                <span className="text-xl font-black uppercase text-muted-foreground mb-1">Pts</span>
               </div>
             </div>
 
@@ -918,14 +918,14 @@ export default function ResultsPage() {
                 <span className="text-6xl font-black tracking-tighter italic leading-none text-foreground">
                   {results.length > 0 ? ((results.filter((r: any) => r.isPassed).length / results.length) * 100).toFixed(0) : '0'}%
                 </span>
-                <span className="text-xs font-black uppercase text-muted-foreground/40 mb-1 ml-2">Passed</span>
+                <span className="text-xs font-black uppercase text-muted-foreground mb-1 ml-2">Passed</span>
               </div>
             </div>
           </div>
 
           <div className="space-y-4">
             <div className="flex items-center justify-between px-4">
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-brand-500">Students Participated</h3>
+              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-brand-500">Students who took the exam</h3>
               <span className="text-[10px] font-bold text-muted-foreground uppercase">{results.length} Students</span>
             </div>
             <ResultTable
@@ -974,10 +974,10 @@ export default function ResultsPage() {
                 return (
                   <div key={index} className="p-4 rounded-2xl bg-muted/50 border border-border/50 space-y-3">
                     <div className="flex justify-between items-center">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-brand-500">Question {(index + 1).toString().padStart(2, '0')}</span>
+                      <span className="text-sm font-medium text-brand-500">Question {(index + 1).toString().padStart(2, '0')}</span>
                       <Badge className={
                         answer.isCorrect ? "bg-brand-500/10 text-brand-500 border-brand-500/10" : 
-                        (!answer.studentAnswer || answer.studentAnswer.trim() === '') ? "bg-muted text-muted-foreground/50 border-border" :
+                        (!answer.studentAnswer || answer.studentAnswer.trim() === '') ? "bg-muted text-muted-foreground border-border" :
                         "bg-red-500/10 text-red-500 border-red-500/10"
                       }>
                         {answer.isCorrect ? 'CORRECT' : (!answer.studentAnswer || answer.studentAnswer.trim() === '') ? 'SKIPPED' : 'INCORRECT'}
@@ -1009,7 +1009,7 @@ export default function ResultsPage() {
                                 <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[9px] font-black ${isCorrectAndChosen ? 'bg-brand-500 text-black' :
                                     isWrongChoice ? 'bg-red-500/20 text-red-500' :
                                       isCorrectOption ? 'bg-brand-500/20 text-brand-500' :
-                                        'bg-muted/50 text-muted-foreground/50'
+                                        'bg-muted/50 text-muted-foreground'
                                   }`}>{optionLetter}</span>
                                 <MathRenderer content={opt} />
                                 {question.optionImageUrls && question.optionImageUrls[oi] && (
@@ -1055,7 +1055,7 @@ export default function ResultsPage() {
             <Button
               variant="ghost"
               onClick={() => setIsDetailOpen(false)}
-              className="h-12 px-10 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] hover:bg-muted/50 text-muted-foreground/50"
+              className="h-12 px-10 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] hover:bg-muted/50 text-muted-foreground"
             >
               Cancel
             </Button>
@@ -1092,13 +1092,13 @@ export default function ResultsPage() {
                   onChange={(e) => setPrintCols(prev => ({ ...prev, [col]: e.target.checked }))}
                   className="w-4 h-4 accent-brand-500 rounded border-border"
                 />
-                <span className="text-[10px] font-black uppercase tracking-widest">{col === 'sl' ? 'Serial' : col === 'right' ? 'Right (Correct)' : col}</span>
+                <span className="text-sm font-medium">{col === 'sl' ? 'Serial' : col === 'right' ? 'Right (Correct)' : col}</span>
               </label>
             ))}
           </div>
           <div className="flex justify-end gap-3 mt-4">
-            <Button variant="outline" onClick={() => setIsPrintConfigOpen(false)} className="rounded-xl text-[10px] font-black uppercase tracking-widest h-12">Cancel</Button>
-            <Button onClick={() => { setIsPrintConfigOpen(false); handlePrintNoticeBoard(); }} className="rounded-xl text-[10px] font-black uppercase tracking-widest h-12 bg-brand-500 text-black px-6 gap-2 hover:bg-brand-400">
+            <Button variant="outline" onClick={() => setIsPrintConfigOpen(false)} className="rounded-xl text-sm font-medium h-12">Cancel</Button>
+            <Button onClick={() => { setIsPrintConfigOpen(false); handlePrintNoticeBoard(); }} className="rounded-xl text-sm font-medium h-12 bg-brand-500 text-black px-6 gap-2 hover:bg-brand-400">
               <Printer className="w-4 h-4" /> Generate Print
             </Button>
           </div>

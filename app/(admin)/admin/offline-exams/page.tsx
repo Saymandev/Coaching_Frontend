@@ -185,7 +185,7 @@ export default function OfflineExamsPage() {
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Exams</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Offline <span className="text-brand-500 not-italic">Exams</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
@@ -214,7 +214,7 @@ export default function OfflineExamsPage() {
           courseId,
           batchId
         }}
-        placeholder="SEARCH EXAMS..."
+        placeholder="Search exams..."
       />
 
       <div className="rounded-[2rem] border border-border/50 bg-background/40 backdrop-blur-xl overflow-hidden">
@@ -250,17 +250,17 @@ export default function OfflineExamsPage() {
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-black uppercase italic tracking-tighter group-hover:text-brand-500 transition-colors">{exam.title}</span>
                           {exam.status === 'completed' && (
-                            <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-red-500/10 text-red-500 border border-red-500/20 flex items-center gap-1">
+                            <span className="text-sm font-medium px-2 py-0.5 rounded-full bg-red-500/10 text-red-500 border border-red-500/20 flex items-center gap-1">
                               <AlertTriangle className="h-2.5 w-2.5" /> Expired
                             </span>
                           )}
                           {exam.status === 'draft' && (
-                            <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                            <span className="text-sm font-medium px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
                               Draft
                             </span>
                           )}
                           {exam.status === 'ongoing' && (
-                            <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-500 border border-brand-500/20">
+                            <span className="text-sm font-medium px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-500 border border-brand-500/20">
                               Live
                             </span>
                           )}
@@ -272,7 +272,7 @@ export default function OfflineExamsPage() {
                     </TableCell>
                     <TableCell className="text-center">
                       <div className="inline-flex flex-col gap-1">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-foreground/80">{exam.course?.title}</span>
+                        <span className="text-sm font-medium text-foreground/80">{exam.course?.title}</span>
                         <div className="flex flex-wrap justify-center gap-1">
                           {exam.batches && exam.batches.length > 0
                             ? exam.batches.map((b: any) => (

@@ -47,8 +47,8 @@ export default function GamificationPage() {
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Operations</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Gamification  <span className="text-brand-500 not-italic">Matrix</span>
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
+            XP leaderboard
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Engagement Hub <ChevronRight className="h-3 w-3" /> STUDENT Rewards
@@ -71,7 +71,7 @@ export default function GamificationPage() {
          <div className="space-y-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 gap-4">
                <div>
-                 <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">XP Activity Leaderboard</h3>
+                 <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">XP leaderboard</h3>
                  <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Ranked by learning activity XP, not exam marks.</p>
                </div>
                <div className="flex items-center gap-4 w-full sm:w-auto">
@@ -142,7 +142,7 @@ export default function GamificationPage() {
                           )}>
                              {entry.student?.batch?.name && (
                                <>
-                                 <span className="text-[9px] font-black uppercase tracking-widest">
+                                 <span className="text-sm font-medium">
                                    Batch: {entry.student.batch.name}
                                  </span>
                                  <div className={cn("h-1 w-1 rounded-full", index === 0 ? "bg-background/20" : "bg-muted")} />
@@ -152,7 +152,7 @@ export default function GamificationPage() {
                                 <Activity className="h-3 w-3" /> {entry.xp || 0} Meta-Points
                              </span>
                              <div className={cn("h-1 w-1 rounded-full", index === 0 ? "bg-background/20" : "bg-muted")} />
-                             <span className="text-[9px] font-black uppercase tracking-widest">Tier: {entry.tier || 'Novice'}</span>
+                             <span className="text-sm font-medium">Tier: {entry.tier || 'Novice'}</span>
                           </div>
                        </div>
 

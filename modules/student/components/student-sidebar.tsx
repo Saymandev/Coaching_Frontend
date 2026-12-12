@@ -33,14 +33,14 @@ const studentNavItems = [
     name: 'Study',
     items: [
       { name: 'Dashboard', href: '/dashboard', icon: LayoutGrid },
-      { name: 'My review', href: '/dashboard/reviews', icon: MessageSquareHeart },
+      { name: 'My reviews', href: '/dashboard/reviews', icon: MessageSquareHeart },
       { name: 'Classes', href: '/courses', icon: BookOpen },
-      { name: 'Study Material', href: '/explore', icon: Rocket },
+      { name: 'Study materials', href: '/explore', icon: Rocket },
       { name: 'Live classes', href: '/courses/live', icon: Video },
     ]
   },
   {
-    name: 'Work',
+    name: 'Exams & assignments',
     items: [
       { name: 'Exams', href: '/courses/exams', icon: BarChart3 },
       { name: 'Practice exams', href: '/courses/practice', icon: BookOpen },
@@ -53,15 +53,15 @@ const studentNavItems = [
     name: 'Reports',
     items: [
       { name: 'Achievements', href: '/courses/achievements', icon: Award },
-      { name: 'Rank', href: '/courses/academic-leaderboard', icon: Trophy },
-      { name: 'Results & Reports', href: '/courses/reports', icon: BarChart3 },
+      { name: 'Academic rank', href: '/courses/academic-leaderboard', icon: Trophy },
+      { name: 'Results & reports', href: '/courses/reports', icon: BarChart3 },
     ]
   },
   /*
   {
     name: 'Finance',
     items: [
-      { name: 'Payment Portal', href: '/dashboard/payments', icon: CreditCard },
+      { name: 'Payments', href: '/dashboard/payments', icon: CreditCard },
     ]
   }
   */
@@ -145,15 +145,15 @@ export const StudentSidebar = () => {
                <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
                      <div className="flex flex-col">
-                        <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40 mb-1">XP Level</span>
+                        <span className="text-xs font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground mb-1">XP Level</span>
                         <span className="text-xl font-black italic text-foreground tracking-tighter">Level {currentLevel}</span>
                      </div>
                      <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-muted/30"><img src="/logo.png?v=20261019" alt="Logo" className="w-full h-full object-contain p-1" /></div>
                   </div>
 
                   <div className="space-y-2">
-                     <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-widest">
-                        <span className="text-muted-foreground dark:text-muted-foreground/30">Total XP</span>
+                     <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest">
+                        <span className="text-muted-foreground dark:text-muted-foreground">Total XP</span>
                         <span className="text-brand-700 dark:text-brand-500">{currentXP} / {xpThreshold}</span>
                      </div>
                      <div className="h-1 w-full bg-muted/50 rounded-full overflow-hidden">
@@ -175,7 +175,7 @@ export const StudentSidebar = () => {
         {studentNavItems.map((section, idx) => (
           <div key={idx} className="space-y-3">
             {isSidebarOpen && (
-              <h3 className="px-4 text-[9px] font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/30">
+              <h3 className="px-4 text-xs font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground">
                 {section.name}
               </h3>
             )}
@@ -216,9 +216,9 @@ export const StudentSidebar = () => {
              <div className="px-4 py-3 rounded-2xl bg-muted/50 border border-border dark:border-border/50 mt-2">
                 <div className="flex items-center gap-2 mb-1">
                    <Zap className="h-3 w-3 text-brand-700 dark:text-brand-500 animate-pulse" />
-                   <span className="text-[8px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/60">Online</span>
+                   <span className="text-xs font-black uppercase tracking-widest text-brand-700 dark:text-brand-400">Online</span>
                 </div>
-                <p className="text-[8px] text-muted-foreground font-medium leading-relaxed">Connected to Server</p>
+                <p className="text-xs text-muted-foreground font-medium leading-relaxed">Connected</p>
              </div>
           )}
         </div>
@@ -249,14 +249,14 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
       <item.icon className={cn("h-5 w-5 shrink-0 relative z-10", isActive ? "text-black" : "group-hover:text-brand-400")} />
 
       {isOpen && (
-        <span className="text-[11px] font-black uppercase tracking-widest truncate relative z-10">
+        <span className="text-sm font-medium truncate relative z-10">
           {item.name}
         </span>
       )}
 
       {/* Tooltip for collapsed state */}
       {!isOpen && (
-        <div className="absolute left-16 bg-background border border-border px-3 py-2 rounded-xl text-[9px] uppercase font-black tracking-[0.2em] opacity-0 pointer-events-none group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50 whitespace-nowrap shadow-2xl">
+        <div className="absolute left-16 bg-background border border-border px-3 py-2 rounded-xl text-xs uppercase font-black tracking-[0.2em] opacity-0 pointer-events-none group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50 whitespace-nowrap shadow-2xl">
           {item.name}
           <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-background border-l border-b border-border rotate-45" />
         </div>

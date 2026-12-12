@@ -40,12 +40,12 @@ export function NexusUpcomingSessions({ sessions, isLoading }: NexusUpcomingSess
             <Radio className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-brand-700 dark:text-brand-500 animate-pulse" />
           </div>
           <div>
-            <h3 className="text-xs sm:text-sm font-black uppercase italic tracking-[0.15em] sm:tracking-[0.2em]">Upcoming <span className="text-brand-700 dark:text-brand-500">classes</span></h3>
-            <p className="text-[8px] max-sm:text-xs sm:text-[9px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/30 max-sm:text-muted-foreground">Your next live sessions</p>
+            <h3 className="text-xs sm:text-sm font-semibold normal-case not-italic tracking-[0.15em] sm:tracking-[0.2em]">Upcoming <span className="text-brand-700 dark:text-brand-500">classes</span></h3>
+            <p className="text-xs sm:text-xs font-bold normal-case tracking-[0.15em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground">Your next live sessions</p>
           </div>
         </div>
         {sessions.length > 0 && (
-          <Badge variant="outline" className="text-[7px] max-sm:text-xs sm:text-[8px] font-black uppercase tracking-widest border-brand-500/20 bg-brand-500/5 text-brand-700 dark:text-brand-500 flex-shrink-0">
+          <Badge variant="outline" className="text-xs sm:text-xs font-semibold normal-case tracking-widest border-brand-500/20 bg-brand-500/5 text-brand-700 dark:text-brand-500 flex-shrink-0">
             {sessions.length} classes
           </Badge>
         )}
@@ -55,12 +55,12 @@ export function NexusUpcomingSessions({ sessions, isLoading }: NexusUpcomingSess
         {sessions.length === 0 ? (
           <div className="py-6 sm:py-8 px-4 rounded-xl sm:rounded-[2rem] border border-dashed border-border flex flex-col items-center justify-center text-center gap-3 sm:gap-4">
              <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-muted/50 flex items-center justify-center">
-                <Bell className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground dark:text-muted-foreground/20 max-sm:text-muted-foreground" />
+                <Bell className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground" />
              </div>
              <div className="space-y-1">
-                <p className="text-[9px] max-sm:text-xs sm:text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40 max-sm:text-muted-foreground italic">No upcoming classes yet.</p>
+                <p className="text-xs sm:text-xs font-semibold normal-case tracking-widest text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground italic">No upcoming classes yet.</p>
                 <Link href="/courses/live">
-                  <Button variant="ghost" className="text-[7px] max-sm:text-xs sm:text-[8px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/60 hover:text-brand-500 mt-1 sm:mt-2 h-auto p-1">
+                  <Button variant="ghost" className="text-xs sm:text-xs font-semibold normal-case tracking-widest text-brand-700 dark:text-brand-400 hover:text-brand-500 mt-1 sm:mt-2 h-auto p-1">
                     View class schedule
                   </Button>
                 </Link>
@@ -76,17 +76,17 @@ export function NexusUpcomingSessions({ sessions, isLoading }: NexusUpcomingSess
               className="group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-muted/50 border border-border dark:border-border/50 hover:border-brand-500/30 transition-all hover:bg-brand-500/[0.02]"
             >
               <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg sm:rounded-xl bg-muted/50 border border-border flex flex-col items-center justify-center group-hover:border-brand-500/20 transition-all flex-shrink-0">
-                <span className="text-[7px] max-sm:text-xs sm:text-[8px] font-black uppercase tracking-tighter text-muted-foreground dark:text-muted-foreground/40 max-sm:text-muted-foreground">{format(new Date(session.scheduledAt), 'MMM')}</span>
-                <span className="text-xs sm:text-sm font-black text-foreground/90 leading-none">{format(new Date(session.scheduledAt), 'dd')}</span>
+                <span className="text-xs sm:text-xs font-semibold normal-case tracking-tighter text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground">{format(new Date(session.scheduledAt), 'MMM')}</span>
+                <span className="text-xs sm:text-sm font-semibold text-foreground/90 leading-none">{format(new Date(session.scheduledAt), 'dd')}</span>
               </div>
 
               <div className="flex-1 min-w-0">
-                <h4 className="text-[10px] max-sm:text-xs sm:text-[11px] font-black uppercase tracking-tight text-foreground/80 line-clamp-2 group-hover:text-brand-400 transition-colors">
+                <h4 className="text-xs sm:text-xs font-semibold normal-case tracking-tight text-foreground/80 line-clamp-2 group-hover:text-brand-400 transition-colors">
                   {session.title}
                 </h4>
                 <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1">
-                  <Clock className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-muted-foreground dark:text-muted-foreground/30 max-sm:text-muted-foreground flex-shrink-0" />
-                  <span className="text-[8px] max-sm:text-xs sm:text-[9px] font-bold text-muted-foreground dark:text-muted-foreground/40 max-sm:text-muted-foreground uppercase tracking-widest">{format(new Date(session.scheduledAt), 'HH:mm')}</span>
+                  <Clock className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground flex-shrink-0" />
+                  <span className="text-xs sm:text-xs font-bold text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground normal-case tracking-widest">{format(new Date(session.scheduledAt), 'HH:mm')}</span>
                 </div>
               </div>
 
