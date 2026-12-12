@@ -205,3 +205,15 @@ test('saved question controls remain inside personal learning', () => {
     assert.ok(!read(path).includes('personalLearningService'), path);
   }
 });
+
+test('revision center stays within personal learning and reuses the practice engine', () => {
+  const page = read('app/(student)/courses/learning/revision/page.tsx');
+  const service = read('services/personal-learning-service.ts');
+  assert.ok(page.includes('personalLearningEnabled ? <RevisionContent/>'));
+  assert.ok(page.includes('personalLearningService.startRevision(row.key)'));
+  assert.ok(page.includes('personalLearningService.syncRevision(row.key)'));
+  assert.ok(page.includes("router.push('/courses/practice/' + attempt.id)"));
+  assert.ok(page.includes('Counts below cover the current page.'));
+  assert.ok(service.includes('/practice-exam/review/revision/start'));
+  assert.ok(read('modules/student/components/student-sidebar.tsx').includes("href: '/courses/learning/revision'"));
+});
