@@ -104,7 +104,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="fullName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Identity Name</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Full name</FormLabel>
                       <FormControl>
                         <Input placeholder="Full Name..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                       </FormControl>
@@ -118,7 +118,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="avatarUrl"
                   render={({ field }) => (
                     <FormItem className="sm:col-span-2">
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">STUDENT Identity Image</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Profile photo</FormLabel>
                       <FormControl>
                         <ImageUpload 
                           value={field.value || ''} 
@@ -135,7 +135,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Operational Email</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Operational Email</FormLabel>
                       <FormControl>
                         <Input type="email" placeholder="email@academy.com" disabled={!!initialData} {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
                       </FormControl>
@@ -149,7 +149,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="phoneNumber"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Contact Sequence</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Contact Sequence</FormLabel>
                       <FormControl>
                         <Input placeholder="+880..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
                       </FormControl>
@@ -163,7 +163,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{initialData ? 'Security Override' : 'Security Matrix'}</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">{initialData ? 'New password (optional)' : 'Password'}</FormLabel>
                       <FormControl>
                         <Input type="password" placeholder="••••••••" {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50" />
                       </FormControl>
@@ -178,7 +178,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                 name="specialization"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Specialization Variables</FormLabel>
+                    <FormLabel className="text-sm font-medium text-muted-foreground">Specialization Variables</FormLabel>
                     <FormControl>
                       <Input placeholder="Physics, Math..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold uppercase" />
                     </FormControl>
@@ -193,7 +193,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="educationalBackground"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">SCHOOL</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">SCHOOL</FormLabel>
                       <FormControl>
                         <Input placeholder="MSc in Physics..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
                       </FormControl>
@@ -207,7 +207,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="experienceYears"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Service Duration (Years)</FormLabel>
+                      <FormLabel className="text-sm font-medium text-muted-foreground">Service Duration (Years)</FormLabel>
                       <FormControl>
                         <Input 
                           type="number" 
@@ -227,7 +227,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                 name="bio"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">STUDENT Bio</FormLabel>
+                    <FormLabel className="text-sm font-medium text-muted-foreground">STUDENT Bio</FormLabel>
                     <FormControl>
                       <Textarea 
                          placeholder="Short operational summary..." 
