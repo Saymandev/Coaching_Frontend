@@ -26,7 +26,7 @@ export default function TeacherDashboard() {
   const { data: stats, isLoading } = useTeacherStats();
 
   const metrics = [
-    { icon: LayoutGrid, label: 'Assigned Batches', value: stats?.assignedBatches || 0, trend: 'Operational Hubs', color: 'text-blue-500' },
+    { icon: LayoutGrid, label: 'Assigned Batches', value: stats?.assignedBatches || 0, trend: 'Batches', color: 'text-blue-500' },
     { icon: Users, label: 'Active Students', value: stats?.activeStudents || 0, trend: 'Global LIST', color: 'text-brand-500' },
     { icon: HelpCircle, label: 'Pending Doubts', value: stats?.pendingDoubts || 0, trend: 'Priority Signal', color: 'text-amber-500' },
     { icon: MessageSquare, label: 'Active Channels', value: stats?.activeChannels || 0, trend: 'Direct Handshakes', color: 'text-purple-500' },
@@ -60,7 +60,7 @@ export default function TeacherDashboard() {
             Welcome Back, <span className="text-brand-500 not-italic">{user?.fullName?.split(' ')[0]}</span>
           </h1>
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Tactical Overview <ChevronRight className="h-3 w-3" /> Optimal
+            Dashboard <ChevronRight className="h-3 w-3" /> Optimal
           </div>
         </div>
 
@@ -105,7 +105,7 @@ export default function TeacherDashboard() {
                <h3 className="text-xs md:text-sm font-black uppercase italic tracking-widest">Assigned Curriculum <span className="text-brand-500 ml-2">Channels</span></h3>
                <Link href="/teacher/batches" className="w-full sm:w-auto">
                  <Button variant="ghost" className="w-full sm:w-auto text-[8px] md:text-[9px] font-black uppercase tracking-widest hover:text-brand-500 justify-between sm:justify-start">
-                   All Protocols <ArrowUpRight className="ml-2 h-3 w-3" />
+                   View all <ArrowUpRight className="ml-2 h-3 w-3" />
                  </Button>
                </Link>
             </div>
@@ -178,7 +178,7 @@ export default function TeacherDashboard() {
                
                <Link href="/teacher/doubts">
                  <Button className="w-full h-11 md:h-12 rounded-xl md:rounded-2xl bg-amber-500 hover:bg-amber-600 text-black text-[9px] font-black uppercase tracking-widest shadow-xl shadow-amber-500/20">
-                    Resolution Matrix
+                    Student questions
                  </Button>
                </Link>
             </Card>
