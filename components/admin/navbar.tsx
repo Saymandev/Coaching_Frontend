@@ -39,6 +39,7 @@ export const Navbar = () => {
            variant="ghost" 
            size="icon" 
            onClick={toggleSidebar}
+           aria-label="Toggle navigation menu"
            className="h-10 w-10 rounded-xl hover:bg-muted/50 lg:hidden"
          >
            <Menu className="h-5 w-5" />
@@ -57,7 +58,7 @@ export const Navbar = () => {
          {/* Identification Pulse */}
          <div className="flex items-center gap-3">
             <div className="w-2 h-2 rounded-full bg-brand-500 animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground hidden xs:block">Admin Network Active</span>
+            <span className="text-sm font-medium text-muted-foreground hidden sm:block">Admin panel</span>
          </div>
       </div>
 
@@ -68,8 +69,8 @@ export const Navbar = () => {
           className="relative group hidden md:block cursor-pointer"
         >
            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-hover:text-brand-500 transition-colors" />
-           <div className="bg-muted/50 border border-border rounded-xl h-10 pl-10 pr-4 text-[10px] font-bold uppercase tracking-wider w-64 hover:w-80 group-hover:border-brand-500/50 transition-all flex items-center text-muted-foreground/60">
-             SEARCH (CMD+K)
+           <div className="bg-muted/50 border border-border rounded-xl h-10 pl-10 pr-4 text-sm font-medium w-64 group-hover:border-brand-500/50 transition-all flex items-center text-muted-foreground">
+             Search pages
            </div>
         </div>
 
@@ -87,8 +88,8 @@ export const Navbar = () => {
                 )}
               </div>
               <div className="flex flex-col items-start px-1 hidden sm:flex">
-                <span className="text-[10px] font-black uppercase tracking-widest">{user?.fullName || 'Institutional Admin'}</span>
-                <span className="text-[8px] font-bold text-muted-foreground uppercase">{user?.role || 'Overseer'}</span>
+                <span className="text-sm font-medium">{user?.fullName || 'Administrator'}</span>
+                <span className="text-xs text-muted-foreground capitalize">{user?.role || 'Admin'}</span>
               </div>
               <ChevronDown className="hidden sm:block h-3 w-3 text-muted-foreground" />
             </Button>
@@ -100,30 +101,30 @@ export const Navbar = () => {
             collisionPadding={12}
             className="w-[calc(100vw-1.5rem)] max-w-56 bg-background border-border rounded-xl"
           >
-            <DropdownMenuLabel className="text-[10px] uppercase font-black text-muted-foreground p-3 tracking-widest">Account Matrix</DropdownMenuLabel>
+            <DropdownMenuLabel className="text-sm font-medium text-muted-foreground p-3">Account</DropdownMenuLabel>
             <DropdownMenuSeparator className="bg-muted/50" />
             <DropdownMenuItem asChild className="p-0 border-none">
-              <Link href="/admin/settings?tab=profile" className="flex items-center gap-3 p-3 text-xs font-bold focus:bg-muted/50 cursor-pointer w-full">
-                <User className="h-4 w-4 text-brand-500" /> Identity Profile
+              <Link href="/admin/settings?tab=profile" className="flex items-center gap-3 p-3 text-sm font-medium focus:bg-muted/50 cursor-pointer w-full">
+                <User className="h-4 w-4 text-brand-500" /> My profile
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild className="p-0 border-none">
-              <Link href="/admin/settings?tab=devices" className="flex items-center gap-3 p-3 text-xs font-bold focus:bg-muted/50 cursor-pointer w-full">
-                <Settings className="h-4 w-4 text-brand-500" /> System Params
+              <Link href="/admin/settings?tab=devices" className="flex items-center gap-3 p-3 text-sm font-medium focus:bg-muted/50 cursor-pointer w-full">
+                <Settings className="h-4 w-4 text-brand-500" /> Devices
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild className="p-0 border-none">
-              <Link href="/admin/settings?tab=security" className="flex items-center gap-3 p-3 text-xs font-bold focus:bg-muted/50 cursor-pointer w-full">
-                <ShieldAlert className="h-4 w-4 text-brand-500" /> Security HUB
+              <Link href="/admin/settings?tab=security" className="flex items-center gap-3 p-3 text-sm font-medium focus:bg-muted/50 cursor-pointer w-full">
+                <ShieldAlert className="h-4 w-4 text-brand-500" /> Security
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator className="bg-muted/50" />
             <DropdownMenuItem
               onClick={() => logout()}
               disabled={isLoggingOut}
-              className="p-3 gap-3 text-xs font-bold text-red-500 focus:bg-red-500/10 cursor-pointer"
+              className="p-3 gap-3 text-sm font-medium text-red-500 focus:bg-red-500/10 cursor-pointer"
             >
-              {isLoggingOut ? 'Terminating...' : 'Decommission Identity'}
+              {isLoggingOut ? 'Signing out...' : 'Sign out'}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
