@@ -58,7 +58,7 @@ export default function BatchAnalyticsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Telemetry: Batch Analytics</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Performance  <span className="text-brand-500 not-italic">Intelligence Matrix</span>
+            Batch performance
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Batch: {batch?.name} <ChevronRight className="h-3 w-3" /> Performance Tier: HIGH PERF
@@ -118,8 +118,8 @@ export default function BatchAnalyticsPage() {
          <Card className="bg-card border-border/50 rounded-[3rem] p-10 space-y-8">
             <div className="flex items-center justify-between">
                <div className="space-y-1">
-                  <h3 className="text-xl font-black uppercase italic tracking-tighter">Syllabus Synchronization</h3>
-                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Live curriculum node progress tracking</p>
+                  <h3 className="text-xl font-black uppercase italic tracking-tighter">Syllabus progress</h3>
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Track course content progress</p>
                </div>
                <LineChart className="h-6 w-6 text-brand-500/40" />
             </div>
