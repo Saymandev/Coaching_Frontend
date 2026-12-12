@@ -185,7 +185,7 @@ export function PaymentDetailsModal({ open, onOpenChange, payment }: PaymentDeta
                onClick={() => onOpenChange(false)}
                className="rounded-xl border-border hover:bg-muted/50 text-[10px] font-black uppercase tracking-widest h-10 px-6"
              >
-                Close Protocol
+                Close
              </Button>
           </div>
         </div>
