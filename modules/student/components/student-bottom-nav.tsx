@@ -61,7 +61,9 @@ export const StudentBottomNav = () => {
         (
           pathname.startsWith('/courses/') &&
           !pathname.startsWith('/courses/exams') &&
-          !pathname.startsWith('/courses/reports')
+          !pathname.startsWith('/courses/reports') &&
+          !pathname.startsWith('/courses/practice') &&
+          !pathname.startsWith('/courses/academic-leaderboard')
         )
       );
     }
@@ -71,12 +73,14 @@ export const StudentBottomNav = () => {
     if (href === '/courses/exams') {
       return (
         pathname === '/courses/exams' ||
-        pathname.startsWith('/courses/exams/')
+        pathname.startsWith('/courses/exams/') ||
+        pathname === '/courses/practice' || pathname.startsWith('/courses/practice/')
       );
     }
 
     if (href === '/courses/reports') {
-      return pathname === href || pathname.startsWith(href + '/');
+      return pathname === href || pathname.startsWith(href + '/') ||
+        pathname === '/courses/academic-leaderboard' || pathname.startsWith('/courses/academic-leaderboard/');
     }
 
     /* Profile */
@@ -177,6 +181,7 @@ export const StudentBottomNav = () => {
                   transition-all
                   duration-200
                   active:scale-95
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring
                 `,
                 isActive
                   ? 'text-brand-700 dark:text-brand-500'
@@ -268,8 +273,7 @@ export const StudentBottomNav = () => {
                       max-w-full
                       truncate
                       text-xs
-                      font-black
-                      uppercase
+                      font-medium
                       leading-none
                       tracking-normal
                       sm:text-xs
@@ -277,7 +281,7 @@ export const StudentBottomNav = () => {
                     `,
                     isActive
                       ? 'text-brand-700 dark:text-brand-500'
-                      : 'text-muted-foreground dark:text-muted-foreground/70',
+                      : 'text-muted-foreground',
                   )}
                 >
                   {item.name}
