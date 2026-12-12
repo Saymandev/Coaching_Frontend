@@ -32,7 +32,7 @@ import { Button } from '@/components/ui/button';
 import { Loader2, ShieldCheck } from 'lucide-react';
 
 const userSchema = z.object({
-  fullName: z.string().min(3, 'Identity name requires at least 3 characters'),
+  fullName: z.string().min(3, 'Enter a name with at least 3 characters'),
   email: z.string().email('Invalid email address'),
   phoneNumber: z.string().min(10, 'Contact sequence too short'),
   password: z.string().min(6, 'Security phrase must be at least 6 characters').optional().or(z.literal('')),
@@ -86,12 +86,12 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-50" />
           <DialogTitle className="text-4xl font-black uppercase italic tracking-tighter flex items-center gap-3">
             <ShieldCheck className="h-8 w-8 text-blue-500" />
-            {initialData ? 'Update' : 'Create'} <span className="text-blue-500 text-stroke">Identity</span>
+            {initialData ? 'Edit user' : 'Create user'}
           </DialogTitle>
           <DialogDescription className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/40 mt-2">
             {initialData 
-              ? 'Modify the core metadata parameters of this institutional node.' 
-              : 'Register a new STUDENT identity into the academy ledger.'}
+              ? 'Update the user account details.' 
+              : 'Create a new user account.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -146,7 +146,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                   name="role"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Nexus Role</FormLabel>
+                      <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Role</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="h-12 rounded-xl bg-muted/50 border-border focus:border-blue-500/50 uppercase text-[10px] font-black">
@@ -172,7 +172,7 @@ export function UserForm({ open, onOpenChange, onSubmit, initialData, isLoading 
                   render={({ field }) => (
                     <FormItem className="sm:col-span-2">
                       <FormLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-                        {initialData ? 'Security Phrase Override (Optional)' : 'Security Matrix Password'}
+                        {initialData ? 'New password (optional)' : 'Password'}
                       </FormLabel>
                       <FormControl>
                         <Input type="password" placeholder="••••••••" {...field} className="h-12 rounded-xl bg-muted/50 border-border focus:border-blue-500/50" />
