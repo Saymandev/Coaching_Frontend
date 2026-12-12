@@ -75,16 +75,16 @@ export default function RoutinePage() {
                <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                   <Calendar className="h-5 w-5 text-blue-700 dark:text-blue-500" />
                </div>
-               <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Exam <span className="text-blue-700 dark:text-blue-500 text-3xl sm:text-4xl">Routine</span></h1>
+               <h1 className="text-2xl text-foreground text-2xl sm:text-3xl font-semibold tracking-tight">Exam <span className="text-blue-700 dark:text-blue-500 text-3xl sm:text-4xl">Routine</span></h1>
             </div>
-            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60 italic">Hybrid Assessments & Admit Card Protocol</p>
+            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60 italic">View exam dates and download your admit cards.</p>
          </div>
 
          <div className="p-3 sm:p-4 rounded-2xl bg-muted/50 border border-border dark:border-border/50 flex items-center gap-3 sm:gap-4">
             <div className="h-8 w-8 rounded-full bg-brand-500/10 flex items-center justify-center">
                <AlertCircle className="h-4 w-4 text-brand-700 dark:text-brand-500" />
             </div>
-            <p className="text-[10px] font-bold text-muted-foreground dark:text-muted-foreground/60 uppercase tracking-widest max-w-[200px]">
+            <p className="text-[10px] font-bold text-muted-foreground dark:text-muted-foreground uppercase tracking-widest max-w-[200px]">
               Admit cards are only available for upcoming assessments you haven't yet attended.
             </p>
          </div>
@@ -93,9 +93,9 @@ export default function RoutinePage() {
       <section className="space-y-6">
          {upcomingExams.length === 0 ? (
             <div className="p-12 text-center rounded-[2.5rem] bg-muted/50 border border-border dark:border-border/50">
-                <Target className="h-12 w-12 text-muted-foreground dark:text-muted-foreground/30 mx-auto mb-4" />
+                <Target className="h-12 w-12 text-muted-foreground dark:text-muted-foreground mx-auto mb-4" />
                 <h3 className="text-lg font-black uppercase text-muted-foreground">No Upcoming Exams</h3>
-                <p className="text-xs font-bold text-muted-foreground dark:text-muted-foreground/50 tracking-widest mt-2 uppercase">Your routine is clear. Stand by for new directives.</p>
+                <p className="text-xs font-bold text-muted-foreground dark:text-muted-foreground tracking-widest mt-2 uppercase">Your routine is clear. Stand by for new directives.</p>
             </div>
          ) : (
             <div className="bg-muted/50 border border-border dark:border-border/50 rounded-[2.5rem] overflow-hidden shadow-2xl">
@@ -139,7 +139,7 @@ export default function RoutinePage() {
                         {exam.isAttended ? (
                           <div className="flex items-center justify-end gap-2 text-brand-700 dark:text-brand-500">
                              <FileCheck className="h-4 w-4" />
-                             <span className="text-[10px] font-black uppercase tracking-widest">Attended</span>
+                             <span className="text-sm font-medium">Attended</span>
                           </div>
                         ) : (
                           <Button
@@ -147,7 +147,7 @@ export default function RoutinePage() {
                             size="sm"
                             disabled={downloadingId === (exam._id || exam.id)}
                             onClick={() => handleDownloadAdmitCard(exam._id || exam.id, exam.title)}
-                            className="h-9 px-4 rounded-xl border-border bg-muted/50 hover:bg-muted text-[10px] font-black uppercase tracking-widest gap-2"
+                            className="h-9 px-4 rounded-xl border-border bg-muted/50 hover:bg-muted text-sm font-medium gap-2"
                           >
                              {downloadingId === (exam._id || exam.id) ? (
                                <Loader2 className="h-3 w-3 animate-spin" />
