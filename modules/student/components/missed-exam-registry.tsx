@@ -216,6 +216,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
       setRiskRefreshKey((value) => value + 1);
     } catch (error) {
       console.error('Failed to save risk inquiry:', error);
+      toast({ title: 'Could not save follow-up', description: 'Please try again.', variant: 'destructive' });
     } finally {
       setIsSavingInquiry(false);
     }
@@ -241,7 +242,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 shrink-0">
                 <Button
                   onClick={() => downloadRiskRegistry('csv')}
-                  disabled={isDownloadingRisk || isFetchingRisk || !riskDate || !riskRegistry.total}
+                  disabled={isDownloadingRisk || isFetchingRisk || !riskDate || !riskRegistry.total || riskSearch !== debouncedRiskSearch}
                   className="h-11 rounded-xl text-xs font-bold"
                 >
                   <Download className="mr-2 h-4 w-4" />
@@ -356,7 +357,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
               {[
                 ['Total', riskRegistry.summary?.total || 0, 'text-foreground'],
                 ['Not Contacted', riskRegistry.summary?.notContacted || 0, 'text-rose-500'],
-                ['Contacted', riskRegistry.summary?.contacted || 0, 'text-emerald-500'],
+                ['Contacted', riskRegistry.summary?.contacted || 0, 'text-emerald-700 dark:text-emerald-400'],
                 ['No Answer', riskRegistry.summary?.noAnswer || 0, 'text-amber-500'],
                 ['Follow-up', riskRegistry.summary?.followUp || 0, 'text-blue-500'],
                 ['Resolved', riskRegistry.summary?.resolved || 0, 'text-cyan-500'],
@@ -384,7 +385,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
               </div>
             ) : riskRegistry.data?.length === 0 ? (
               <div className="min-h-48 flex flex-col items-center justify-center text-center">
-                <CheckCircle2 className="h-10 w-10 text-emerald-500/50" />
+                <CheckCircle2 className="h-10 w-10 text-emerald-700 dark:text-emerald-400/50" />
                 <p className="mt-3 text-sm font-medium">No missed students match these filters</p>
                 <p className="mt-1 max-w-md text-sm font-medium text-muted-foreground">
                   Try another date, batch, exam, inquiry status, or search term.
@@ -413,7 +414,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                                 OMR {student.omrRoll || '—'} · ID {student.studentId || '—'}
                               </p>
                               {student.phoneNumber ? (
-                                <a href={'tel:' + student.phoneNumber} className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-emerald-500 hover:underline" aria-label={'Call student ' + student.fullName}>
+                                <a href={'tel:' + student.phoneNumber} className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline" aria-label={'Call student ' + student.fullName}>
                                   <PhoneCall className="h-3.5 w-3.5" /> Student: {student.phoneNumber}
                                 </a>
                               ) : (
@@ -431,7 +432,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                             <div className="min-w-[180px] space-y-1">
                               <p className="text-xs font-black">{student.guardianName || 'Guardian'}</p>
                               {student.guardianPhone ? (
-                                <a href={'tel:' + student.guardianPhone} className="inline-flex items-center gap-2 text-xs font-black text-emerald-500 hover:underline">
+                                <a href={'tel:' + student.guardianPhone} className="inline-flex items-center gap-2 text-xs font-black text-emerald-700 dark:text-emerald-400 hover:underline">
                                   <PhoneCall className="h-3.5 w-3.5" /> {student.guardianPhone}
                                 </a>
                               ) : (
@@ -444,7 +445,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                               <Badge variant="outline" className={cn(
                                 "text-sm font-medium",
                                 !student.inquiry && "border-rose-500/20 bg-rose-500/5 text-rose-500",
-                                student.inquiry?.status === 'CONTACTED' && "border-emerald-500/20 bg-emerald-500/5 text-emerald-500",
+                                student.inquiry?.status === 'CONTACTED' && "border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-400",
                                 student.inquiry?.status === 'FOLLOW_UP' && "border-blue-500/20 bg-blue-500/5 text-blue-500",
                                 student.inquiry?.status === 'NO_ANSWER' && "border-amber-500/20 bg-amber-500/5 text-amber-500",
                                 student.inquiry?.status === 'RESOLVED' && "border-cyan-500/20 bg-cyan-500/5 text-cyan-500"
@@ -468,7 +469,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                               )}
                               <Button size="sm" onClick={() => openInquiryDialog(student)} className="h-11 rounded-lg bg-foreground text-background text-sm font-medium">
                                 <MessageSquareText className="mr-2 h-3.5 w-3.5" />
-                                {student.inquiry ? 'Update Contact status' : 'Add Contact status'}
+                                {student.inquiry ? 'Update follow-up' : 'Add follow-up'}
                               </Button>
                             </div>
                           </TableCell>
@@ -494,7 +495,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                       <div className="mt-4 space-y-2.5 text-xs">
                         <div>
                           {student.phoneNumber ? (
-                                <a href={'tel:' + student.phoneNumber} className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-emerald-500 hover:underline" aria-label={'Call student ' + student.fullName}>
+                                <a href={'tel:' + student.phoneNumber} className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline" aria-label={'Call student ' + student.fullName}>
                                   <PhoneCall className="h-3.5 w-3.5" /> Student: {student.phoneNumber}
                                 </a>
                               ) : (
@@ -502,14 +503,14 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                               )}
                         </div>
                         <div>
-                          <div className="text-sm font-medium text-muted-foreground/60">Exam</div>
+                          <div className="text-sm font-medium text-muted-foreground">Exam</div>
                           <div className="mt-0.5 font-black uppercase">{student.exam?.title || '—'}</div>
                         </div>
                         <div className="rounded-xl border border-border/60 bg-background/60 p-3">
-                          <div className="text-sm font-medium text-muted-foreground/60">Guardian</div>
+                          <div className="text-sm font-medium text-muted-foreground">Guardian</div>
                           <div className="mt-1 font-black">{student.guardianName || 'Guardian'}</div>
                           {student.guardianPhone ? (
-                            <a href={'tel:' + student.guardianPhone} className="mt-1 inline-flex items-center gap-2 font-black text-emerald-500">
+                            <a href={'tel:' + student.guardianPhone} className="mt-1 inline-flex items-center gap-2 font-black text-emerald-700 dark:text-emerald-400">
                               <PhoneCall className="h-3.5 w-3.5" /> {student.guardianPhone}
                             </a>
                           ) : (
@@ -518,7 +519,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                         </div>
                         <div className="flex items-center justify-between gap-3">
                           <div>
-                            <div className="text-sm font-medium text-muted-foreground/60">Contact status</div>
+                            <div className="text-sm font-medium text-muted-foreground">Contact status</div>
                             <div className="mt-1 font-black uppercase">{student.inquiry?.status?.replace(/_/g, ' ') || 'NOT CONTACTED'}</div>
                           </div>
                           <Button size="sm" onClick={() => openInquiryDialog(student)} className="h-11 rounded-lg bg-foreground text-background text-sm font-medium">
@@ -566,14 +567,14 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
           </div>
       </section>
 
-      <Dialog open={!!inquiryTarget} onOpenChange={(open) => { if (!open) setinquiryTarget(null); }}>
+      <Dialog open={!!inquiryTarget} onOpenChange={(open) => { if (!open) setInquiryTarget(null); }}>
         <DialogContent className="w-[calc(100%-1rem)] max-w-lg rounded-2xl border-border bg-card">
           <DialogHeader>
             <div className="flex items-center gap-3 text-brand-500">
               <MessageSquareText className="h-5 w-5" />
               <span className="text-xs font-medium">Follow-up</span>
             </div>
-            <DialogTitle className="text-xl sm:text-2xl font-semibolder uppercase">
+            <DialogTitle className="text-xl sm:text-2xl font-semibold uppercase">
               {inquiryTarget?.fullName}
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
@@ -585,7 +586,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-muted-foreground">Status</label>
-                <Select value={inquiryStatus} onValueChange={(value: any) => setinquiryStatus(value)}>
+                <Select value={inquiryStatus} onValueChange={(value: any) => setInquiryStatus(value)}>
                   <SelectTrigger className="h-11 rounded-xl"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="CONTACTED">Contacted</SelectItem>
@@ -620,7 +621,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
 
             {inquiryTarget?.phoneNumber && (
               <a href={'tel:' + inquiryTarget.phoneNumber}
-                className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border px-4 py-3 text-xs font-bold text-emerald-500">
+                className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border px-4 py-3 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                 <PhoneCall className="h-4 w-4" /> Call Student {inquiryTarget.phoneNumber}
               </a>
             )}
@@ -628,7 +629,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
             {inquiryTarget?.guardianPhone && (
               <a
                 href={'tel:' + inquiryTarget.guardianPhone}
-                className="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-[10px] font-black uppercase tracking-widest text-emerald-500"
+                className="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400"
               >
                 <PhoneCall className="h-4 w-4" />
                 Call Guardian {inquiryTarget.guardianPhone}
