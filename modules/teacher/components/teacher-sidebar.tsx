@@ -68,7 +68,7 @@ export function TeacherSidebar() {
               "flex flex-col transition-all duration-300",
               !isSidebarOpen && "opacity-0 invisible translate-x-[-10px]"
             )}>
-              <span className="text-sm font-black uppercase italic tracking-tighter leading-none">Mentor <span className="text-brand-500">Node</span></span>
+              <span className="text-sm font-black uppercase italic tracking-tighter leading-none">Teacher panel</span>
               <span className="text-[8px] font-bold text-muted-foreground uppercase tracking-[0.3em] mt-1">Institutional Expert</span>
             </div>
           </div>
@@ -135,7 +135,7 @@ export function TeacherSidebar() {
               "text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300",
               !isSidebarOpen && "opacity-0 invisible translate-x-[-10px]"
             )}>
-              Decommission
+              Sign out
             </span>
           </button>
 
