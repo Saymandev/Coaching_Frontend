@@ -58,7 +58,7 @@ export default function ChatPage() {
                 <Button variant="ghost" size="icon" onClick={() => setSelectedId(undefined)} className="h-8 w-8 rounded-full">
                    <ChevronLeft className="h-4 w-4" />
                 </Button>
-                <span className="text-[10px] font-black uppercase tracking-widest truncate">{selectedConversation.name}</span>
+                <span className="text-sm font-medium truncate">{selectedConversation.name}</span>
              </div>
              <ChatWindow conversation={selectedConversation} />
           </div>
@@ -84,15 +84,15 @@ export default function ChatPage() {
               <div className="flex items-center justify-center gap-8 pt-8">
                  <div className="flex flex-col items-center gap-2">
                     <Activity className="h-4 w-4 text-brand-500/40" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Real-time Sync</span>
+                    <span className="text-sm font-medium text-muted-foreground">Live chat</span>
                  </div>
                  <div className="flex flex-col items-center gap-2">
                     <Zap className="h-4 w-4 text-brand-500/40" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Latency Completed</span>
+                    <span className="text-sm font-medium text-muted-foreground">Latency Completed</span>
                  </div>
                  <div className="flex flex-col items-center gap-2">
                     <ShieldAlert className="h-4 w-4 text-brand-500/40" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">Encrypted Tunnel</span>
+                    <span className="text-sm font-medium text-muted-foreground">Encrypted Tunnel</span>
                  </div>
               </div>
             </div>
