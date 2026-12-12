@@ -90,7 +90,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
-              ? 'Update the teacher's account details.' 
+              ? 'Update the teacher account details.' 
               : 'Create a new teacher account.'}
           </DialogDescription>
         </DialogHeader>
