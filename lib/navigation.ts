@@ -23,7 +23,12 @@ import {
   Trophy,
   Gift,
   MessageSquareHeart,
-  Database
+  Database,
+  UserMinus,
+  CalendarX,
+  PhoneCall,
+  Smartphone,
+  Wallet
 } from 'lucide-react';
 
 export const navigationItems = [
@@ -40,6 +45,11 @@ export const navigationItems = [
     name: 'People',
     items: [
       { name: 'Students', href: '/admin/students', icon: GraduationCap },
+      { name: 'Inactive students', href: '/admin/inactive-students', icon: UserMinus },
+      { name: 'Missed exams', href: '/admin/missed-exams', icon: CalendarX },
+      { name: 'Student follow-ups', href: '/admin/student-follow-ups', icon: PhoneCall },
+      { name: 'Restricted students', href: '/admin/restricted-students', icon: ShieldAlert },
+      { name: 'Device recovery', href: '/admin/device-recovery', icon: Smartphone },
       { name: 'Teachers', href: '/admin/teachers', icon: UsersRound },
       // { name: 'Guardians', href: '/admin/guardians', icon: Users },
       { name: 'Users', href: '/admin/users', icon: ShieldCheck },
@@ -61,6 +71,8 @@ export const navigationItems = [
       { name: 'Question Bank', href: '/admin/question-bank', icon: Database },
       { name: 'Results', href: '/admin/results', icon: BarChart3 },
       { name: 'Academic Rank', href: '/admin/academic-leaderboard', icon: Trophy },
+      { name: 'Academic performance', href: '/admin/academic-performance', icon: BarChart3 },
+      { name: 'Student performance', href: '/admin/student-performance', icon: Activity },
       { name: 'OMR Scan', href: '/admin/offline-exams', icon: Printer },
       { name: 'Assignments', href: '/admin/assignments', icon: ClipboardList },
       { name: 'XP leaderboard', href: '/admin/gamification', icon: Gamepad2 },
@@ -71,6 +83,7 @@ export const navigationItems = [
     items: [
       { name: 'Enrollments', href: '/admin/enrollments', icon: ClipboardList },
       { name: 'Payments', href: '/admin/payments', icon: CreditCard },
+      { name: 'Outstanding fees', href: '/admin/overdue-payments', icon: Wallet },
       { name: 'Coupons', href: '/admin/payments/coupons', icon: Layers },
       { name: 'Financial Reports', href: '/admin/reports', icon: ClipboardList },
     ],
