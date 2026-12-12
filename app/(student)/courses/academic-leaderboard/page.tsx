@@ -63,27 +63,27 @@ export default function AcademicLeaderboardPage() {
 
   return (
     <div className="space-y-6 sm:space-y-10 pb-20">
-      <section className="rounded-[2rem] sm:rounded-[3rem] border border-border bg-background p-6 sm:p-10 shadow-xl">
+      <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-3">
             <div className="flex items-center gap-3 text-brand-700 dark:text-brand-500">
               <Trophy className="h-6 w-6" />
-              <span className="text-[10px] font-black uppercase tracking-[0.25em]">Academic performance</span>
+              <span className="text-xs font-medium">Academic performance</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black uppercase italic tracking-tight">Course Academic Leaderboard</h1>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Course academic rank</h1>
             <p className="max-w-2xl text-sm text-muted-foreground">
               Weighted result percentage from completed, graded exams. Students appear after at least three eligible exams in this course.
             </p>
           </div>
-          <div className="rounded-2xl bg-muted px-4 py-3 text-xs font-bold text-muted-foreground">
+          <div className="rounded-lg bg-muted px-4 py-3 text-sm text-muted-foreground">
             XP points are not used here.
             <Button type="button" variant="outline" size="sm" className="mt-2 block" disabled={!activeCourseId || isFetching} onClick={() => void refetch()}>{isFetching ? 'Refreshing…' : 'Refresh rank'}</Button>
           </div>
         </div>
       </section>
 
-      <section className="rounded-[2rem] border border-border bg-card p-4 sm:p-6">
-        <div className="mb-5 flex items-center gap-2 text-sm font-black uppercase tracking-wider">
+      <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
+        <div className="mb-5 flex items-center gap-2 text-sm font-medium">
           <BookOpen className="h-4 w-4 text-brand-700 dark:text-brand-500" /> Select course
         </div>
         {coursesLoading || enrollmentsLoading ? (
@@ -129,7 +129,7 @@ export default function AcademicLeaderboardPage() {
         </section>
       )}
 
-      <section className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-lg">
+      <section className="overflow-hidden rounded-xl border border-border bg-card shadow-lg">
         <div className="border-b border-border px-5 py-5 sm:px-7">
           <h2 className="text-lg font-black">{activeCourse?.title || 'Academic ranking'}</h2>
           <p className="mt-1 text-xs text-muted-foreground">Ranked by total obtained marks divided by total full marks.</p>
