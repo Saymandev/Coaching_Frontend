@@ -178,3 +178,55 @@ test('nested academic screens and shared components retain clear English', () =>
     assert.ok(source.includes(newText), path + ': missing clear wording');
   }
 });
+
+test('personal learning is feature gated and reuses private practice attempts', () => {
+  const service = read('services/personal-learning-service.ts');
+  const page = read('app/(student)/courses/learning/page.tsx');
+  assert.ok(service.includes("NEXT_PUBLIC_PERSONAL_LEARNING_ENABLED === 'true'"));
+  assert.ok(page.includes('personalLearningEnabled ? <LearningContent/>'));
+  assert.ok(page.includes("router.push('/courses/practice/' + attempt.id)"));
+  assert.ok(page.includes('controller.abort()'));
+  assert.ok(read('modules/student/components/student-sidebar.tsx').includes("personalLearningEnabled ?"));
+  assert.ok(read('app/(student)/courses/practice/page.tsx').includes('personalLearningEnabled &&'));
+});
+
+test('saved question controls remain inside personal learning', () => {
+  const notebook = read('app/(student)/courses/learning/page.tsx');
+  const saved = read('app/(student)/courses/learning/saved/page.tsx');
+  const service = read('services/personal-learning-service.ts');
+  assert.ok(notebook.includes('personalLearningService.setBookmark(exam.id, id, saved)'));
+  assert.ok(saved.includes('personalLearningService.practiceSaved(selected)'));
+  assert.ok(saved.includes("router.push('/courses/practice/' + attempt.id)"));
+  assert.ok(saved.includes('disabled={!row.question || busy}'));
+  assert.ok(saved.includes('personalLearningEnabled ? <SavedContent/>'));
+  assert.ok(service.includes('/practice-exam/review/bookmarks/practice'));
+  assert.ok(read('modules/student/components/student-sidebar.tsx').includes("href: '/courses/learning/saved'"));
+  for (const path of ['app/(student)/courses/exams/[attemptId]/page.tsx', 'app/(student)/courses/exams/result/[resultId]/page.tsx', 'app/(student)/courses/practice/[attemptId]/page.tsx']) {
+    assert.ok(!read(path).includes('personalLearningService'), path);
+  }
+});
+
+test('revision center stays within personal learning and reuses the practice engine', () => {
+  const page = read('app/(student)/courses/learning/revision/page.tsx');
+  const service = read('services/personal-learning-service.ts');
+  assert.ok(page.includes('personalLearningEnabled ? <RevisionContent/>'));
+  assert.ok(page.includes('personalLearningService.startRevision(row.key)'));
+  assert.ok(page.includes('personalLearningService.syncRevision(row.key)'));
+  assert.ok(page.includes("router.push('/courses/practice/' + attempt.id)"));
+  assert.ok(page.includes('Counts below cover the current page.'));
+  assert.ok(service.includes('/practice-exam/review/revision/start'));
+  assert.ok(read('modules/student/components/student-sidebar.tsx').includes("href: '/courses/learning/revision'"));
+});
+
+test('learning overview uses bounded real API previews with explicit metric scope', () => {
+  const page = read('app/(student)/courses/learning/overview/page.tsx');
+  assert.ok(page.includes('personalLearningEnabled ? <OverviewContent/>'));
+  assert.ok(page.includes('personalLearningService.sources(1, signal)'));
+  assert.ok(page.includes('personalLearningService.savedQuestions(1, signal)'));
+  assert.ok(page.includes('practiceService.history(1)'));
+  assert.ok(page.includes('These are not account-wide totals.'));
+  assert.ok(page.includes('completed attempts among the latest 20'));
+  assert.ok(page.includes('totals.correct / totals.total'));
+  assert.ok(page.includes('controller.abort()'));
+  assert.ok(read('modules/student/components/student-sidebar.tsx').includes("href: '/courses/learning/overview'"));
+});
