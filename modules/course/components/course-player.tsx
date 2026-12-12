@@ -924,7 +924,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                            </div>
                            <h3 className="text-xl font-black uppercase text-red-500 tracking-[0.5em] mb-4 italic">Security Violation</h3>
                            <p className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest mb-10 max-w-sm">
-                             Playback has been paused because a restricted action was detected. Refresh the page to continue.
+                             {securityReason === 'INSPECTION_PROTOCOL_DETECTED' ? 'Developer tools were detected.' : securityReason === 'DEBUGGER_ACTIVE' ? 'A debugger was detected.' : securityReason === 'UNAUTHORIZED_INPUT_PROTOCOL' ? 'A restricted keyboard or mouse action was detected.' : 'A restricted action was detected.'} Playback has been paused. Refresh the page to continue.
                            </p>
                            <Button
                              variant="secondary"
