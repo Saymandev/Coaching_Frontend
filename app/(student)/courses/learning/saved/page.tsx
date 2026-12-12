@@ -52,7 +52,7 @@ function SavedContent() {
   return <main className="mx-auto max-w-5xl space-y-5">
     <header className="space-y-2">
       <Link href="/courses/learning" className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground"><ChevronLeft size={16}/> Mistake notebook</Link>
-      <h1 className="text-2xl font-bold sm:text-3xl">Saved questions</h1>
+      <h1 className="text-2xl font-bold sm:text-3xl">Saved questions</h1><Link href="/courses/learning/revision" className="inline-block text-sm font-medium underline underline-offset-4">Open revision center</Link>
       <p className="text-sm text-muted-foreground">Keep important questions from your mistake notebook together. Select questions from this page to practise again.</p>
     </header>
     <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
