@@ -88,19 +88,7 @@ export default function StudentDashboard() {
      TACTICAL SUBTITLE
   ============================================================ */
 
-  const getTacticalSubtitle = () => {
-    const level = syndicate?.level || 1;
-
-    if (level > 10) {
-      return 'Strategic Commander: Neural link optimized. Elite BATCH clearance authorized.';
-    }
-
-    if (level > 5) {
-      return 'Tactical Officer: Synchronization active. Standard orbital protocols engaged.';
-    }
-
-    return 'Authorized access granted to institutional matrix. Tactical protocols are operational within your BATCH.';
-  };
+  const getTacticalSubtitle = () => 'Your classes, exams and learning progress, in one place.';
 
   /* ============================================================
      WEEK RANGE
@@ -276,7 +264,7 @@ export default function StudentDashboard() {
           sm:rounded-[1.75rem]
           sm:p-1.5
           md:rounded-[2.5rem]
-          lg:rounded-[3.5rem]
+          lg:rounded-xl
         "
       >
         {/* Grid */}
@@ -359,8 +347,8 @@ export default function StudentDashboard() {
             sm:p-6
             md:rounded-[2rem]
             md:p-8
-            lg:rounded-[3.4rem]
-            lg:p-14
+            lg:rounded-xl
+            lg:p-6
             lg:backdrop-blur-3xl
           "
         >
@@ -399,18 +387,18 @@ export default function StudentDashboard() {
                     className="
                       truncate
                       text-xs
-                      font-black
-                      uppercase
-                      italic
+                      font-semibold
+                      normal-case
+                      not-italic
                       tracking-[0.2em]
                       text-brand-700 dark:text-brand-500/80
                       sm:text-xs
                       sm:tracking-[0.3em]
-                      md:text-[10px]
+                      md:text-sm
                       md:tracking-[0.5em]
                     "
                   >
-                    Phone Number: Synchronized
+                    Welcome back
                   </span>
                 </div>
 
@@ -421,20 +409,20 @@ export default function StudentDashboard() {
                     className="
                       break-words
                       text-3xl
-                      font-black
-                      uppercase
-                      italic
+                      font-semibold
+                      normal-case
+                      not-italic
                       leading-[0.9]
                       tracking-tighter
                       sm:text-4xl
-                      md:text-5xl
-                      lg:text-7xl
+                      md:text-4xl
+                      lg:text-4xl
                     "
                   >
-                    <span className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent drop-shadow-2xl">
+                    <span className="text-foreground">
                       {user?.fullName?.split(
                         ' ',
-                      )[0] || 'STUDENT'}
+                      )[0] || 'Student'}
                     </span>
                   </h1>
                 </div>
@@ -445,10 +433,10 @@ export default function StudentDashboard() {
                   className="
                     hidden
                     max-w-sm
-                    text-[8px] max-sm:text-xs
+                    text-sm
                     font-bold
-                    uppercase
-                    italic
+                    normal-case
+                    not-italic
                     leading-relaxed
                     tracking-[0.08em]
                     text-muted-foreground
@@ -456,8 +444,8 @@ export default function StudentDashboard() {
                     underline
                     underline-offset-8
                     sm:block
-                    sm:text-[9px]
-                    md:text-[11px]
+                    sm:text-sm
+                    md:text-sm
                     md:tracking-wider
                   "
                 >
@@ -469,9 +457,9 @@ export default function StudentDashboard() {
                 <p
                   className="
                     max-w-xl
-                    text-[8px] max-sm:text-xs
+                    text-sm
                     font-bold
-                    uppercase
+                    normal-case
                     leading-[1.7]
                     tracking-[0.08em]
                     text-muted-foreground dark:text-muted-foreground/70
@@ -512,9 +500,9 @@ export default function StudentDashboard() {
                       rounded-xl
                       bg-foreground
                       px-4
-                      text-[8px] max-sm:text-xs
-                      font-black
-                      uppercase
+                      text-sm
+                      font-semibold
+                      normal-case
                       tracking-[0.12em]
                       text-background
                       shadow-xl
@@ -526,10 +514,10 @@ export default function StudentDashboard() {
                       sm:h-12
                       sm:w-auto
                       sm:px-6
-                      sm:text-[9px]
+                      sm:text-sm
                       md:h-14
                       md:px-10
-                      md:text-[10px]
+                      md:text-sm
                       md:tracking-[0.2em]
                       lg:rounded-2xl
                     "
@@ -557,8 +545,8 @@ export default function StudentDashboard() {
                         bg-muted/50
                         px-3
                         text-xs
-                        font-black
-                        uppercase
+                        font-semibold
+                        normal-case
                         tracking-[0.1em]
                         text-foreground
                         hover:bg-muted
@@ -568,7 +556,7 @@ export default function StudentDashboard() {
                         sm:text-xs
                         md:h-14
                         md:px-7
-                        md:text-[10px]
+                        md:text-sm
                         md:tracking-[0.15em]
                         lg:rounded-2xl
                         xl:px-10
@@ -592,8 +580,8 @@ export default function StudentDashboard() {
                         bg-blue-500/5
                         px-3
                         text-xs
-                        font-black
-                        uppercase
+                        font-semibold
+                        normal-case
                         tracking-[0.1em]
                         text-blue-700 dark:text-blue-500
                         hover:bg-blue-500/10
@@ -603,7 +591,7 @@ export default function StudentDashboard() {
                         sm:text-xs
                         md:h-14
                         md:px-7
-                        md:text-[10px]
+                        md:text-sm
                         md:tracking-[0.15em]
                         lg:rounded-2xl
                         xl:px-10
@@ -666,16 +654,16 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-xs font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/40 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
+                <div className="absolute right-2 top-1.5 text-xs font-semibold uppercase tracking-widest text-brand-700 dark:text-brand-400 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
                   Learning level
                 </div>
 
-                <span className="text-2xl font-black italic text-brand-700 dark:text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)] sm:text-3xl md:text-4xl">
+                <span className="text-2xl font-semibold italic text-brand-700 dark:text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)] sm:text-3xl md:text-4xl">
                   {syndicate?.level ||
                     1}
                 </span>
 
-                <span className="text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
                   Level
                 </span>
               </div>
@@ -710,17 +698,17 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-xs font-black uppercase tracking-widest text-amber-700 dark:text-amber-500/40 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
+                <div className="absolute right-2 top-1.5 text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
                   Experience
                 </div>
 
-                <span className="max-w-full truncate text-2xl font-black italic text-amber-700 dark:text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)] sm:text-3xl md:text-4xl">
+                <span className="max-w-full truncate text-2xl font-semibold italic text-amber-700 dark:text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)] sm:text-3xl md:text-4xl">
                   {syndicate?.totalXP ||
                     syndicate?.xp ||
                     0}
                 </span>
 
-                <span className="text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
                   Experience points
                 </span>
               </div>
@@ -755,16 +743,16 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-xs font-black uppercase tracking-widest text-blue-700 dark:text-blue-500/40 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
+                <div className="absolute right-2 top-1.5 text-xs font-semibold uppercase tracking-widest text-blue-700 dark:text-blue-400 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
                   Position
                 </div>
 
-                <span className="text-2xl font-black italic text-blue-700 dark:text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)] sm:text-3xl md:text-4xl">
+                <span className="text-2xl font-semibold italic text-blue-700 dark:text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)] sm:text-3xl md:text-4xl">
                   #{syndicate?.globalRank ||
                     'N/A'}
                 </span>
 
-                <span className="text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
                   XP Rank
                 </span>
               </div>
@@ -799,16 +787,16 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-xs font-black uppercase tracking-widest text-purple-700 dark:text-purple-500/40 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
+                <div className="absolute right-2 top-1.5 text-xs font-semibold uppercase tracking-widest text-purple-700 dark:text-purple-400 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
                   Achievements
                 </div>
 
-                <span className="text-2xl font-black italic text-purple-700 dark:text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)] sm:text-3xl md:text-4xl">
+                <span className="text-2xl font-semibold italic text-purple-700 dark:text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)] sm:text-3xl md:text-4xl">
                   {syndicate?.badges
                     ?.length || 0}
                 </span>
 
-                <span className="text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
                   Badges
                 </span>
               </div>
@@ -886,9 +874,9 @@ export default function StudentDashboard() {
                   className="
                     truncate
                     text-sm
-                    font-black
-                    uppercase
-                    italic
+                    font-semibold
+                    normal-case
+                    not-italic
                     tracking-tighter
                     sm:text-base
                     md:text-lg
@@ -906,14 +894,14 @@ export default function StudentDashboard() {
                 className="
                   shrink-0
                   text-xs
-                  font-black
-                  uppercase
+                  font-semibold
+                  normal-case
                   tracking-widest
                   text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground
                   transition-colors
                   hover:text-brand-500
                   sm:text-xs
-                  md:text-[10px]
+                  md:text-sm
                 "
               >
                 View courses
@@ -984,9 +972,9 @@ export default function StudentDashboard() {
                                 className="
                                   line-clamp-2
                                   break-words
-                                  text-[11px] max-sm:text-xs
-                                  font-black
-                                  uppercase
+                                  text-sm max-sm:text-xs
+                                  font-semibold
+                                  normal-case
                                   leading-tight
                                   tracking-tight
                                   transition-colors
@@ -1008,9 +996,9 @@ export default function StudentDashboard() {
                                   mt-1
                                   truncate
                                   text-xs
-                                  font-black
-                                  uppercase
-                                  italic
+                                  font-semibold
+                                  normal-case
+                                  not-italic
                                   tracking-widest
                                   text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground
                                   sm:text-xs
@@ -1029,7 +1017,7 @@ export default function StudentDashboard() {
                           </div>
 
                           <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-3 text-xs font-black uppercase tracking-widest sm:text-xs md:text-xs">
+                            <div className="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-widest sm:text-xs md:text-xs">
                               <span className="truncate text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground">
                                 Course progress
                               </span>
@@ -1136,10 +1124,10 @@ export default function StudentDashboard() {
                   <h3
                     className="
                       truncate
-                      text-[10px] max-sm:text-xs
-                      font-black
-                      uppercase
-                      italic
+                      text-sm
+                      font-semibold
+                      normal-case
+                      not-italic
                       tracking-[0.12em]
                       sm:text-xs
                       sm:tracking-[0.15em]
@@ -1188,12 +1176,12 @@ export default function StudentDashboard() {
                               className="
                                 block
                                 truncate
-                                text-[8px] max-sm:text-xs
-                                font-black
-                                uppercase
+                                text-sm
+                                font-semibold
+                                normal-case
                                 tracking-tight
-                                sm:text-[9px]
-                                md:text-[10px]
+                                sm:text-sm
+                                md:text-sm
                               "
                             >
                               {
@@ -1206,8 +1194,8 @@ export default function StudentDashboard() {
                                 mt-0.5
                                 block
                                 text-xs
-                                font-black
-                                uppercase
+                                font-semibold
+                                normal-case
                                 text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground
                                 sm:text-xs
                                 md:text-xs
@@ -1229,8 +1217,8 @@ export default function StudentDashboard() {
                               bg-blue-500
                               px-2
                               text-xs
-                              font-black
-                              uppercase
+                              font-semibold
+                              normal-case
                               tracking-widest
                               text-white
                               hover:bg-blue-600
@@ -1256,9 +1244,9 @@ export default function StudentDashboard() {
                       justify-center
                       text-center
                       text-xs
-                      font-black
-                      uppercase
-                      italic
+                      font-semibold
+                      normal-case
+                      not-italic
                       tracking-widest
                       text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground
                       sm:h-24
@@ -1358,10 +1346,10 @@ export default function StudentDashboard() {
               <h3
                 className="
                   truncate
-                  text-[10px] max-sm:text-xs
-                  font-black
-                  uppercase
-                  italic
+                  text-sm
+                  font-semibold
+                  normal-case
+                  not-italic
                   tracking-[0.12em]
                   sm:text-xs
                   sm:tracking-[0.15em]
