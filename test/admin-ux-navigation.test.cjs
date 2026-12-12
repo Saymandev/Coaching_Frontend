@@ -43,5 +43,5 @@ test('dedicated access pages reuse existing admin-only restriction and device co
 test('outstanding fees distinguishes overdue from all unpaid records', () => {
   const fees = read('app/(admin)/admin/overdue-payments/page.tsx');
   assert.ok(fees.includes('useDefaulters()'));
-  assert.ok(fees.includes("filter==='all'||row.status==='overdue'"));
+  assert.ok(fees.includes("filter==='all'||row.status==='OVERDUE'"));
 });
