@@ -398,13 +398,13 @@ export default function StudentDashboard() {
                   <span
                     className="
                       truncate
-                      text-[7px] max-sm:text-xs
+                      text-xs
                       font-black
                       uppercase
                       italic
                       tracking-[0.2em]
                       text-brand-700 dark:text-brand-500/80
-                      sm:text-[8px]
+                      sm:text-xs
                       sm:tracking-[0.3em]
                       md:text-[10px]
                       md:tracking-[0.5em]
@@ -534,7 +534,7 @@ export default function StudentDashboard() {
                       lg:rounded-2xl
                     "
                   >
-                    Enter Study Matrix
+                    My classes
 
                     <Rocket className="ml-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </Button>
@@ -556,7 +556,7 @@ export default function StudentDashboard() {
                         border-border
                         bg-muted/50
                         px-3
-                        text-[7px] max-sm:text-xs
+                        text-xs
                         font-black
                         uppercase
                         tracking-[0.1em]
@@ -565,7 +565,7 @@ export default function StudentDashboard() {
                         sm:h-12
                         sm:w-auto
                         sm:px-5
-                        sm:text-[8px]
+                        sm:text-xs
                         md:h-14
                         md:px-7
                         md:text-[10px]
@@ -574,7 +574,7 @@ export default function StudentDashboard() {
                         xl:px-10
                       "
                     >
-                      Live Academy
+                      Live classes
                     </Button>
                   </Link>
 
@@ -591,7 +591,7 @@ export default function StudentDashboard() {
                         border-blue-500/20
                         bg-blue-500/5
                         px-3
-                        text-[7px] max-sm:text-xs
+                        text-xs
                         font-black
                         uppercase
                         tracking-[0.1em]
@@ -600,7 +600,7 @@ export default function StudentDashboard() {
                         sm:h-12
                         sm:w-auto
                         sm:px-5
-                        sm:text-[8px]
+                        sm:text-xs
                         md:h-14
                         md:px-7
                         md:text-[10px]
@@ -609,7 +609,7 @@ export default function StudentDashboard() {
                         xl:px-10
                       "
                     >
-                      Admit & Routine
+                      Exam routine
                     </Button>
                   </Link>
                 </div>
@@ -666,8 +666,8 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
-                  IQ Index
+                <div className="absolute right-2 top-1.5 text-xs font-black uppercase tracking-widest text-brand-700 dark:text-brand-500/40 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
+                  Learning level
                 </div>
 
                 <span className="text-2xl font-black italic text-brand-700 dark:text-brand-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)] sm:text-3xl md:text-4xl">
@@ -675,8 +675,8 @@ export default function StudentDashboard() {
                     1}
                 </span>
 
-                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
-                  Intelligence
+                <span className="text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
+                  Level
                 </span>
               </div>
 
@@ -710,8 +710,8 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-amber-700 dark:text-amber-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
-                  Cognitive
+                <div className="absolute right-2 top-1.5 text-xs font-black uppercase tracking-widest text-amber-700 dark:text-amber-500/40 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
+                  Experience
                 </div>
 
                 <span className="max-w-full truncate text-2xl font-black italic text-amber-700 dark:text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)] sm:text-3xl md:text-4xl">
@@ -720,8 +720,8 @@ export default function StudentDashboard() {
                     0}
                 </span>
 
-                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
-                  Neural XP
+                <span className="text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
+                  Experience points
                 </span>
               </div>
 
@@ -755,7 +755,7 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-blue-700 dark:text-blue-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
+                <div className="absolute right-2 top-1.5 text-xs font-black uppercase tracking-widest text-blue-700 dark:text-blue-500/40 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
                   Position
                 </div>
 
@@ -764,7 +764,7 @@ export default function StudentDashboard() {
                     'N/A'}
                 </span>
 
-                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
                   XP Rank
                 </span>
               </div>
@@ -799,8 +799,8 @@ export default function StudentDashboard() {
                   lg:p-8
                 "
               >
-                <div className="absolute right-2 top-1.5 text-[6px] max-sm:text-xs font-black uppercase tracking-widest text-purple-700 dark:text-purple-500/40 sm:right-3 sm:top-2 sm:text-[7px] md:right-4 md:text-[8px]">
-                  Merit
+                <div className="absolute right-2 top-1.5 text-xs font-black uppercase tracking-widest text-purple-700 dark:text-purple-500/40 sm:right-3 sm:top-2 sm:text-xs md:right-4 md:text-xs">
+                  Achievements
                 </div>
 
                 <span className="text-2xl font-black italic text-purple-700 dark:text-purple-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.3)] sm:text-3xl md:text-4xl">
@@ -808,7 +808,7 @@ export default function StudentDashboard() {
                     ?.length || 0}
                 </span>
 
-                <span className="text-[6px] max-sm:text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-white/40 sm:text-[7px] md:text-[8px] md:tracking-[0.2em]">
+                <span className="text-xs font-black uppercase tracking-[0.12em] text-muted-foreground dark:text-muted-foreground sm:text-xs md:text-xs md:tracking-[0.2em]">
                   Badges
                 </span>
               </div>
@@ -905,14 +905,14 @@ export default function StudentDashboard() {
                 href="/courses"
                 className="
                   shrink-0
-                  text-[7px] max-sm:text-xs
+                  text-xs
                   font-black
                   uppercase
                   tracking-widest
-                  text-muted-foreground dark:text-muted-foreground/40 max-sm:text-muted-foreground
+                  text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground
                   transition-colors
                   hover:text-brand-500
-                  sm:text-[8px]
+                  sm:text-xs
                   md:text-[10px]
                 "
               >
@@ -1007,14 +1007,14 @@ export default function StudentDashboard() {
                                 className="
                                   mt-1
                                   truncate
-                                  text-[7px] max-sm:text-xs
+                                  text-xs
                                   font-black
                                   uppercase
                                   italic
                                   tracking-widest
-                                  text-muted-foreground dark:text-muted-foreground/20 max-sm:text-muted-foreground
-                                  sm:text-[8px]
-                                  md:text-[9px]
+                                  text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground
+                                  sm:text-xs
+                                  md:text-xs
                                 "
                               >
                                 {
@@ -1029,9 +1029,9 @@ export default function StudentDashboard() {
                           </div>
 
                           <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-3 text-[7px] max-sm:text-xs font-black uppercase tracking-widest sm:text-[8px] md:text-[9px]">
-                              <span className="truncate text-muted-foreground dark:text-muted-foreground/30 max-sm:text-muted-foreground">
-                                Curriculum Sync
+                            <div className="flex items-center justify-between gap-3 text-xs font-black uppercase tracking-widest sm:text-xs md:text-xs">
+                              <span className="truncate text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground">
+                                Course progress
                               </span>
 
                               <span className="shrink-0 text-brand-700 dark:text-brand-500">
@@ -1205,12 +1205,12 @@ export default function StudentDashboard() {
                               className="
                                 mt-0.5
                                 block
-                                text-[6px] max-sm:text-xs
+                                text-xs
                                 font-black
                                 uppercase
-                                text-muted-foreground dark:text-muted-foreground/40 max-sm:text-muted-foreground
-                                sm:text-[7px]
-                                md:text-[8px]
+                                text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground
+                                sm:text-xs
+                                md:text-xs
                               "
                             >
                               DUE:{' '}
@@ -1228,7 +1228,7 @@ export default function StudentDashboard() {
                               rounded-md
                               bg-blue-500
                               px-2
-                              text-[6px] max-sm:text-xs
+                              text-xs
                               font-black
                               uppercase
                               tracking-widest
@@ -1237,11 +1237,11 @@ export default function StudentDashboard() {
                               sm:h-8
                               sm:rounded-lg
                               sm:px-3
-                              sm:text-[7px]
-                              md:text-[8px]
+                              sm:text-xs
+                              md:text-xs
                             "
                           >
-                            Deploy
+                            View assignment
                           </Button>
                         </div>
                       ),
@@ -1255,15 +1255,15 @@ export default function StudentDashboard() {
                       items-center
                       justify-center
                       text-center
-                      text-[7px] max-sm:text-xs
+                      text-xs
                       font-black
                       uppercase
                       italic
                       tracking-widest
-                      text-muted-foreground dark:text-muted-foreground/20 max-sm:text-muted-foreground
+                      text-muted-foreground dark:text-muted-foreground max-sm:text-muted-foreground
                       sm:h-24
-                      sm:text-[8px]
-                      md:text-[9px]
+                      sm:text-xs
+                      md:text-xs
                     "
                   >
                     No assignments yet.
