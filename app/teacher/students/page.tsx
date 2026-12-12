@@ -60,10 +60,10 @@ export default function GlobalSTUDENTHub() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <Briefcase className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Command: Global STUDENT</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Student management</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            STUDENT  <span className="text-brand-500 not-italic">Matrix Hub</span>
+            Students
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
             Master LIST <ChevronRight className="h-3 w-3" /> All Assigned Batches
@@ -124,7 +124,7 @@ export default function GlobalSTUDENTHub() {
                            <ShieldCheck className="mr-3 h-4 w-4" /> Global Profile
                         </DropdownMenuItem>
                         <DropdownMenuItem className="p-3 text-[10px] font-black uppercase tracking-widest focus:bg-muted/50 cursor-pointer">
-                           <MessageSquare className="mr-3 h-4 w-4" /> Initialize Handshake
+                           <MessageSquare className="mr-3 h-4 w-4" /> Start conversation
                         </DropdownMenuItem>
                      </DropdownMenuContent>
                   </DropdownMenu>
@@ -147,7 +147,7 @@ export default function GlobalSTUDENTHub() {
                </div>
 
                <Button className="w-full h-12 rounded-xl bg-white/[0.03] hover:bg-brand-500 hover:text-black border border-border text-[9px] font-black uppercase tracking-[0.2em] transition-all gap-3 shadow-xl">
-                  STUDENT Intelligence <ArrowUpRight className="h-3 w-3" />
+                  Student details <ArrowUpRight className="h-3 w-3" />
                </Button>
             </Card>
           ))}
