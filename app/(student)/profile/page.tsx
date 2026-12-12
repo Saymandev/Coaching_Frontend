@@ -201,7 +201,7 @@ export default function StudentProfilePage() {
       await api.patch('/user/password', passwordData);
 
       toast({
-        title: 'Security Protocol Updated',
+        title: 'Password updated',
         description:
           'Your password has been successfully changed.',
       });
@@ -215,7 +215,7 @@ export default function StudentProfilePage() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Protocol Error',
+        title: 'Could not update password',
         description:
           error.response?.data?.message ||
           'Failed to change password.',
@@ -290,7 +290,7 @@ export default function StudentProfilePage() {
           </div>
 
           <p className="text-[9px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500/40 sm:text-[10px] sm:tracking-[0.4em]">
-            Synchronizing Matrix...
+            Loading profile...
           </p>
         </div>
       </div>
@@ -413,7 +413,7 @@ export default function StudentProfilePage() {
                             <UploadCloud className="h-4 w-4 text-black sm:h-5 sm:w-5" />
                           </div>
 
-                          <span className="text-[8px] font-black uppercase tracking-widest text-foreground sm:text-[9px]">
+                          <span className="text-sm font-medium text-foreground sm:text-[9px]">
                             Change Avatar
                           </span>
                         </>
@@ -422,7 +422,7 @@ export default function StudentProfilePage() {
                   </div>
                 </div>
 
-                <div className="absolute -bottom-2 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand-500 px-3 py-1 text-[7px] font-black uppercase tracking-widest text-black shadow-[0_5px_15px_rgba(16,185,129,0.4)] sm:-bottom-3 sm:px-4 sm:py-1.5 sm:text-[9px]">
+                <div className="absolute -bottom-2 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand-500 px-3 py-1 text-sm font-medium text-black shadow-[0_5px_15px_rgba(16,185,129,0.4)] sm:-bottom-3 sm:px-4 sm:py-1.5 sm:text-[9px]">
                   Verified Learner
                 </div>
               </div>
@@ -435,7 +435,7 @@ export default function StudentProfilePage() {
                     <Fingerprint size={13} />
 
                     <span className="text-[8px] font-black uppercase tracking-[0.2em] sm:text-[10px] sm:tracking-[0.3em]">
-                      Institutional Node Detected
+                      Institution details
                     </span>
                   </div>
 
@@ -482,7 +482,7 @@ export default function StudentProfilePage() {
                   "
                 >
                   <div className="min-w-0">
-                    <span className="mb-1 block text-[8px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">
+                    <span className="mb-1 block text-[8px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground">
                       Nexus ID
                     </span>
 
@@ -502,7 +502,7 @@ export default function StudentProfilePage() {
                   </div>
 
                   <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-                    <span className="mb-1 block text-[8px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">
+                    <span className="mb-1 block text-[8px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground">
                       Communications
                     </span>
 
@@ -515,7 +515,7 @@ export default function StudentProfilePage() {
 
               <div className="grid w-full grid-cols-2 gap-3 sm:max-w-sm lg:w-auto lg:shrink-0 lg:max-w-none lg:grid-cols-2">
                 <div className="rounded-2xl border border-border dark:border-border/50 bg-muted/50 p-4 text-center transition-all hover:bg-white/[0.04] sm:rounded-[1.75rem] sm:p-5 lg:min-w-[130px] lg:p-6">
-                  <p className="mb-1 text-[8px] font-black uppercase tracking-[0.15em] text-muted-foreground dark:text-muted-foreground/30 sm:text-[10px] sm:tracking-[0.2em]">
+                  <p className="mb-1 text-[8px] font-black uppercase tracking-[0.15em] text-muted-foreground dark:text-muted-foreground sm:text-[10px] sm:tracking-[0.2em]">
                     Cognitive LV
                   </p>
 
@@ -525,7 +525,7 @@ export default function StudentProfilePage() {
                 </div>
 
                 <div className="rounded-2xl border border-border dark:border-border/50 bg-muted/50 p-4 text-center transition-all hover:bg-white/[0.04] sm:rounded-[1.75rem] sm:p-5 lg:min-w-[130px] lg:p-6">
-                  <p className="mb-1 text-[8px] font-black uppercase tracking-[0.15em] text-muted-foreground dark:text-muted-foreground/30 sm:text-[10px] sm:tracking-[0.2em]">
+                  <p className="mb-1 text-[8px] font-black uppercase tracking-[0.15em] text-muted-foreground dark:text-muted-foreground sm:text-[10px] sm:tracking-[0.2em]">
                     Engagement
                   </p>
 
@@ -568,7 +568,7 @@ export default function StudentProfilePage() {
                     },
                     {
                       icon: <MapPin size={14} />,
-                      label: 'Geographic Node',
+                      label: 'Address',
                       value: profile?.address || 'N/A',
                     },
                     {
@@ -591,7 +591,7 @@ export default function StudentProfilePage() {
                       key={index}
                       className="flex min-w-0 items-start justify-between gap-4"
                     >
-                      <span className="flex shrink-0 items-center gap-2 text-[8px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40 sm:text-[9px]">
+                      <span className="flex shrink-0 items-center gap-2 text-[8px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground sm:text-[9px]">
                         {item.icon}
                         <span className="hidden sm:inline">
                           {item.label}
@@ -619,12 +619,12 @@ export default function StudentProfilePage() {
                     </div>
 
                     <div className="min-w-0">
-                      <span className="block text-[9px] font-black uppercase tracking-widest text-blue-700 dark:text-blue-400 sm:text-[10px]">
+                      <span className="block text-sm font-medium text-blue-700 dark:text-blue-400 sm:text-[10px]">
                         System Link
                       </span>
 
-                      <span className="block text-[9px] font-bold text-muted-foreground dark:text-muted-foreground/60 sm:text-xs">
-                        Operational Protocol OK
+                      <span className="block text-[9px] font-bold text-muted-foreground dark:text-muted-foreground sm:text-xs">
+                        Active
                       </span>
                     </div>
                   </div>
@@ -726,7 +726,7 @@ export default function StudentProfilePage() {
                         sm:tracking-[0.2em]
                       "
                     >
-                      Neural Archive
+                      Activity history
                     </TabsTrigger>
                   </TabsList>
                 </div>
@@ -745,7 +745,7 @@ export default function StudentProfilePage() {
                         Academic Profile
                       </h3>
 
-                      <p className="mt-1 text-[8px] uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60 sm:text-[10px]">
+                      <p className="mt-1 text-[8px] uppercase tracking-widest text-muted-foreground dark:text-muted-foreground sm:text-[10px]">
                         Manage your institutional credentials
                       </p>
                     </div>
@@ -773,7 +773,7 @@ export default function StudentProfilePage() {
 
                     <div className="group rounded-[1.5rem] border border-border dark:border-border/50 bg-gradient-to-br from-white/[0.05] to-transparent p-5 transition-all hover:border-brand-500/20 sm:rounded-[2rem] sm:p-7 md:p-8">
                       <div className="flex items-center justify-between">
-                        <span className="text-[8px] font-black uppercase tracking-[0.25em] text-muted-foreground dark:text-muted-foreground/40 sm:text-[10px] sm:tracking-[0.3em]">
+                        <span className="text-[8px] font-black uppercase tracking-[0.25em] text-muted-foreground dark:text-muted-foreground sm:text-[10px] sm:tracking-[0.3em]">
                           SSC Credentials
                         </span>
 
@@ -785,7 +785,7 @@ export default function StudentProfilePage() {
 
                       <div className="flex items-end justify-between gap-4 pt-7">
                         <div className="min-w-0">
-                          <span className="mb-1 block text-[7px] font-bold uppercase text-muted-foreground dark:text-muted-foreground/20 sm:text-[8px]">
+                          <span className="mb-1 block text-[7px] font-bold uppercase text-muted-foreground dark:text-muted-foreground sm:text-[8px]">
                             Roll Signature
                           </span>
 
@@ -795,7 +795,7 @@ export default function StudentProfilePage() {
                         </div>
 
                         <div className="shrink-0 text-right">
-                          <p className="text-[7px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/30 sm:text-[8px]">
+                          <p className="text-sm font-medium text-muted-foreground dark:text-muted-foreground sm:text-[8px]">
                             {profile?.board || 'GENERIC'} BOARD
                           </p>
                         </div>
@@ -806,7 +806,7 @@ export default function StudentProfilePage() {
 
                     <div className="group rounded-[1.5rem] border border-border dark:border-border/50 bg-gradient-to-br from-white/[0.05] to-transparent p-5 transition-all hover:border-blue-500/20 sm:rounded-[2rem] sm:p-7 md:p-8">
                       <div className="flex items-center justify-between">
-                        <span className="text-[8px] font-black uppercase tracking-[0.25em] text-muted-foreground dark:text-muted-foreground/40 sm:text-[10px] sm:tracking-[0.3em]">
+                        <span className="text-[8px] font-black uppercase tracking-[0.25em] text-muted-foreground dark:text-muted-foreground sm:text-[10px] sm:tracking-[0.3em]">
                           HSC Credentials
                         </span>
 
@@ -818,7 +818,7 @@ export default function StudentProfilePage() {
 
                       <div className="flex items-end justify-between gap-4 pt-7">
                         <div className="min-w-0">
-                          <span className="mb-1 block text-[7px] font-bold uppercase text-muted-foreground dark:text-muted-foreground/20 sm:text-[8px]">
+                          <span className="mb-1 block text-[7px] font-bold uppercase text-muted-foreground dark:text-muted-foreground sm:text-[8px]">
                             Roll Signature
                           </span>
 
@@ -828,7 +828,7 @@ export default function StudentProfilePage() {
                         </div>
 
                         <div className="shrink-0 text-right">
-                          <p className="text-[7px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/30 sm:text-[8px]">
+                          <p className="text-sm font-medium text-muted-foreground dark:text-muted-foreground sm:text-[8px]">
                             {profile?.class || 'SENIOR'} PHASE
                           </p>
                         </div>
@@ -841,7 +841,7 @@ export default function StudentProfilePage() {
                   <Card className="overflow-hidden rounded-[1.5rem] border-border dark:border-border/50 bg-card shadow-xl sm:rounded-[2.5rem]">
                     <CardHeader className="px-5 pb-0 pt-5 sm:px-7 sm:pt-7 md:px-8">
                       <CardTitle className="text-[9px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500/60 sm:text-xs sm:tracking-[0.4em]">
-                        Institutional Mapping
+                        Academic information
                       </CardTitle>
                     </CardHeader>
 
@@ -882,7 +882,7 @@ export default function StudentProfilePage() {
                           key={index}
                           className="min-w-0 space-y-2"
                         >
-                          <p className="text-[7px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40 sm:text-[8px]">
+                          <p className="text-[7px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground sm:text-[8px]">
                             {stat.label}
                           </p>
 
@@ -912,15 +912,15 @@ export default function StudentProfilePage() {
                         />
 
                         <span className="truncate text-[8px] font-black uppercase tracking-[0.25em] text-foreground sm:text-[10px] sm:tracking-[0.4em]">
-                          Neural Archive Stream
+                          Recent activity
                         </span>
                       </div>
 
                       <Badge
                         variant="outline"
-                        className="shrink-0 border-none bg-brand-500/10 px-2 py-1 text-[7px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500 sm:px-3 sm:text-[8px]"
+                        className="shrink-0 border-none bg-brand-500/10 px-2 py-1 text-sm font-medium text-brand-700 dark:text-brand-500 sm:px-3 sm:text-[8px]"
                       >
-                        Live Sync
+                        Recent activity
                       </Badge>
                     </div>
 
@@ -932,13 +932,13 @@ export default function StudentProfilePage() {
                               key={log._id}
                               className="flex gap-3 p-4 transition-all hover:bg-muted/50 sm:gap-5 sm:p-6"
                             >
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border dark:border-border/50 bg-muted/40 dark:bg-white/[0.03] text-muted-foreground dark:text-muted-foreground/30 transition-colors group-hover:text-brand-500/50 sm:h-10 sm:w-10">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border dark:border-border/50 bg-muted/40 dark:bg-white/[0.03] text-muted-foreground dark:text-muted-foreground transition-colors group-hover:text-brand-500/50 sm:h-10 sm:w-10">
                                 <Activity size={14} />
                               </div>
 
                               <div className="min-w-0 flex-1 space-y-1">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <span className="break-words text-[9px] font-black uppercase tracking-widest text-foreground sm:text-[10px]">
+                                  <span className="break-words text-sm font-medium text-foreground sm:text-[10px]">
                                     {log.action?.replace(
                                       /\_/g,
                                       ' ',
@@ -950,8 +950,8 @@ export default function StudentProfilePage() {
                                   </span>
                                 </div>
 
-                                <p className="break-words text-[8px] uppercase text-muted-foreground dark:text-muted-foreground/40 sm:text-[9px]">
-                                  Node: {log.resource} •{' '}
+                                <p className="break-words text-[8px] uppercase text-muted-foreground dark:text-muted-foreground sm:text-[9px]">
+                                  Resource: {log.resource} •{' '}
                                   {format(
                                     new Date(log.createdAt),
                                     'PPpp',
@@ -968,7 +968,7 @@ export default function StudentProfilePage() {
                             className="mx-auto mb-4 text-muted-foreground dark:text-white/5"
                           />
 
-                          <p className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/20 sm:text-[10px] sm:tracking-[0.4em]">
+                          <p className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground sm:text-[10px] sm:tracking-[0.4em]">
                             No historical data in neural grid.
                           </p>
                         </div>
@@ -1018,7 +1018,7 @@ export default function StudentProfilePage() {
               </span>
             </DialogTitle>
 
-            <DialogDescription className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60 sm:text-[10px]">
+            <DialogDescription className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground sm:text-[10px]">
               Update your authentication credentials.
             </DialogDescription>
           </DialogHeader>
@@ -1077,7 +1077,7 @@ export default function StudentProfilePage() {
                 {isChangingPassword ? (
                   <Loader2 className="h-5 w-5 animate-spin" />
                 ) : (
-                  'Update Protocol'
+                  'Update password'
                 )}
               </Button>
             </form>
