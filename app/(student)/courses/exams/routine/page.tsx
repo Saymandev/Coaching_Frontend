@@ -77,7 +77,7 @@ export default function RoutinePage() {
                </div>
                <h1 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-foreground">Exam <span className="text-blue-700 dark:text-blue-500 text-3xl sm:text-4xl">Routine</span></h1>
             </div>
-            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60 italic">Hybrid Assessments & Admit Card Protocol</p>
+            <p className="ml-13 truncate text-[8px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.25em] opacity-60 italic">View exam schedules and admit cards</p>
          </div>
 
          <div className="p-3 sm:p-4 rounded-2xl bg-muted/50 border border-border dark:border-border/50 flex items-center gap-3 sm:gap-4">
