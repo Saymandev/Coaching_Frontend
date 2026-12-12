@@ -619,7 +619,7 @@ export default function StudentsPage() {
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">STUDENTS</span>
           </div>
-          <h1 className="text-3xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Students
           </h1>
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-bold text-muted-foreground bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
