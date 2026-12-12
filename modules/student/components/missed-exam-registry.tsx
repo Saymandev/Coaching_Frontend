@@ -230,7 +230,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
             <header className="text-left">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div className="flex items-center gap-3 text-rose-500 mb-2">
+                  <div className="flex items-center gap-3 text-rose-700 dark:text-rose-400 mb-2">
                     <AlertTriangle className="h-5 w-5" />
                     <span className="text-sm font-medium tracking-[0.3em]">Attendance follow-up</span>
                   </div>
@@ -324,7 +324,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                 <label className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
                   <UserRoundCheck className="h-3.5 w-3.5" /> Contact status
                 </label>
-                <Select value={riskinquiryStatus} onValueChange={(value) => { setRiskinquiryStatus(value); setRiskPage(1); }}>
+                <Select value={riskInquiryStatus} onValueChange={(value) => { setRiskInquiryStatus(value); setRiskPage(1); }}>
                   <SelectTrigger className="h-11 rounded-xl bg-background border-border text-xs font-bold">
                     <SelectValue placeholder="Any inquiry state" />
                   </SelectTrigger>
@@ -356,10 +356,10 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
               {[
                 ['Total', riskRegistry.summary?.total || 0, 'text-foreground'],
-                ['Not Contacted', riskRegistry.summary?.notContacted || 0, 'text-rose-500'],
+                ['Not Contacted', riskRegistry.summary?.notContacted || 0, 'text-rose-700 dark:text-rose-400'],
                 ['Contacted', riskRegistry.summary?.contacted || 0, 'text-emerald-700 dark:text-emerald-400'],
                 ['No Answer', riskRegistry.summary?.noAnswer || 0, 'text-amber-500'],
-                ['Follow-up', riskRegistry.summary?.followUp || 0, 'text-blue-500'],
+                ['Follow-up', riskRegistry.summary?.followUp || 0, 'text-blue-700 dark:text-blue-400'],
                 ['Resolved', riskRegistry.summary?.resolved || 0, 'text-cyan-500'],
               ].map(([label, value, tone]) => (
                 <div key={String(label)} className="rounded-xl border border-border/60 bg-background/60 px-3 py-2.5">
@@ -444,9 +444,9 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                             <div className="min-w-[160px] space-y-1.5">
                               <Badge variant="outline" className={cn(
                                 "text-sm font-medium",
-                                !student.inquiry && "border-rose-500/20 bg-rose-500/5 text-rose-500",
+                                !student.inquiry && "border-rose-500/20 bg-rose-500/5 text-rose-700 dark:text-rose-400",
                                 student.inquiry?.status === 'CONTACTED' && "border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-400",
-                                student.inquiry?.status === 'FOLLOW_UP' && "border-blue-500/20 bg-blue-500/5 text-blue-500",
+                                student.inquiry?.status === 'FOLLOW_UP' && "border-blue-500/20 bg-blue-500/5 text-blue-700 dark:text-blue-400",
                                 student.inquiry?.status === 'NO_ANSWER' && "border-amber-500/20 bg-amber-500/5 text-amber-500",
                                 student.inquiry?.status === 'RESOLVED' && "border-cyan-500/20 bg-cyan-500/5 text-cyan-500"
                               )}>
@@ -489,7 +489,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
                             OMR {student.omrRoll || '—'} · {student.batch?.name || '—'}
                           </p>
                         </div>
-                        <Badge variant="outline" className="shrink-0 border-rose-500/20 bg-rose-500/5 text-rose-500 text-sm font-medium">MISSED</Badge>
+                        <Badge variant="outline" className="shrink-0 border-rose-500/20 bg-rose-500/5 text-rose-700 dark:text-rose-400 text-sm font-medium">MISSED</Badge>
                       </div>
 
                       <div className="mt-4 space-y-2.5 text-xs">
@@ -629,7 +629,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
             {inquiryTarget?.guardianPhone && (
               <a
                 href={'tel:' + inquiryTarget.guardianPhone}
-                className="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400"
+                className="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-400"
               >
                 <PhoneCall className="h-4 w-4" />
                 Call Guardian {inquiryTarget.guardianPhone}
@@ -639,7 +639,7 @@ export function MissedExamRegistry({ followUps = false }: { followUps?: boolean 
             <Button
               onClick={saveInquiry}
               disabled={isSavingInquiry}
-              className="w-full h-11 rounded-xl bg-brand-500 text-black text-[10px] font-black uppercase tracking-widest"
+              className="w-full h-11 rounded-xl bg-brand-500 text-black text-sm font-medium"
             >
               {isSavingInquiry ? 'Saving...' : 'Save follow-up'}
             </Button>
