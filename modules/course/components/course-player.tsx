@@ -794,7 +794,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                 )}
                 <div className="flex flex-col min-w-0">
                    <div className="flex items-center gap-2 overflow-hidden">
-                      <span className="text-[7px] md:text-[10px] font-black uppercase text-brand-700 dark:text-brand-500/80 tracking-[0.2em] md:tracking-[0.4em] whitespace-nowrap">Protocol</span>
+                      <span className="text-[7px] md:text-[10px] font-black uppercase text-brand-700 dark:text-brand-500/80 tracking-[0.2em] md:tracking-[0.4em] whitespace-nowrap">Lesson</span>
                       <span className="text-[6px] md:text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-500 border border-brand-500/20 uppercase tracking-widest whitespace-nowrap">Course player</span>
                    </div>
                    <h1 className="text-xs md:text-xl font-black uppercase italic tracking-tighter text-foreground truncate max-w-[140px] xs:max-w-[200px] md:max-w-md">
@@ -1298,7 +1298,7 @@ export function CoursePlayer({ courseId, courseTitle, backUrl = '/courses' }: Co
                       {(resources.length === 0) && (
                          <div className="col-span-full py-20 text-center space-y-4">
                             <Lock className="h-10 w-10 text-muted-foreground dark:text-muted-foreground/20 mx-auto" />
-                            <p className="italic opacity-20 text-[10px] uppercase tracking-[0.5em] font-black">Archive No questions yet</p>
+                            <p className="italic opacity-20 text-[10px] uppercase tracking-[0.5em] font-black">No resources yet</p>
                          </div>
                       )}
                   </div>
