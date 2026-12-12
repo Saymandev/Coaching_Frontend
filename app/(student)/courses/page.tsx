@@ -37,16 +37,16 @@ export default function StudyMatrixPage() {
               <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
                  <BookOpen className="h-5 w-5 text-brand-700 dark:text-brand-400" />
               </div>
-              <h1 className="min-w-0 text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Study <span className="text-brand-700 dark:text-brand-500">Matrix</span>
+              <h1 className="min-w-0 text-2xl sm:text-3xl font-semibold tracking-tight">
+                My classes
               </h1>
            </div>
-           <p className="ml-12 truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50">Enrolled curriculum synchronization</p>
+           <p className="ml-12 truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground">Enrolled curriculum synchronization</p>
         </div>
 
         <div className="flex w-full items-center gap-2 sm:gap-3 md:w-auto">
            <div className="relative min-w-0 flex-1 md:w-64 md:flex-none">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground dark:text-muted-foreground/40" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground dark:text-muted-foreground" />
               <Input
                 placeholder="Search courses or batches..."
                 aria-label="Search courses or batches"
@@ -55,7 +55,7 @@ export default function StudyMatrixPage() {
                 className="pl-10 h-10 bg-muted/40 dark:bg-white/[0.03] border-border dark:border-border/50 rounded-xl text-[10px] uppercase font-bold tracking-widest focus:bg-muted"
               />
            </div>
-           <Button variant="outline" aria-label="Show active courses only" aria-pressed={activeOnly} onClick={() => setActiveOnly(value => !value)} className="h-10 shrink-0 rounded-xl border-border dark:border-border/50 bg-muted/50 px-3 sm:px-4 text-[10px] font-black uppercase tracking-widest">
+           <Button variant="outline" aria-label="Show active courses only" aria-pressed={activeOnly} onClick={() => setActiveOnly(value => !value)} className="h-10 shrink-0 rounded-xl border-border dark:border-border/50 bg-muted/50 px-3 sm:px-4 text-sm font-medium">
               <Filter className="h-3.5 w-3.5 sm:mr-2" /> <span className="hidden sm:inline">Filter</span>
            </Button>
         </div>
@@ -64,7 +64,7 @@ export default function StudyMatrixPage() {
       {/* 2. Enrolled Courses Grid */}
       <div className="space-y-6">
         <div className="flex items-center gap-2 px-2">
-           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground/30">Active Tactical Units</span>
+           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground dark:text-muted-foreground">Enrolled courses</span>
            <div className="h-px flex-1 bg-muted/50" />
         </div>
 
@@ -81,10 +81,10 @@ export default function StudyMatrixPage() {
           ) : filteredEnrollments.length === 0 ? (
             <div className="col-span-full py-20 rounded-[2.5rem] border border-dashed border-border dark:border-border/50 bg-muted/30 flex flex-col items-center justify-center gap-4 text-center">
                <div className="h-12 w-12 rounded-2xl bg-muted/50 flex items-center justify-center mb-2">
-                  <LayoutGrid className="h-6 w-6 text-muted-foreground dark:text-muted-foreground/20" />
+                  <LayoutGrid className="h-6 w-6 text-muted-foreground dark:text-muted-foreground" />
                </div>
                <h3 className="text-sm font-semibold text-foreground">{enrollments.length ? 'No courses match your filters.' : 'You have not enrolled in any courses yet.'}</h3>
-               <p className="text-[10px] text-muted-foreground dark:text-muted-foreground/20 max-w-xs uppercase font-bold tracking-widest italic">
+               <p className="text-[10px] text-muted-foreground dark:text-muted-foreground max-w-xs uppercase font-bold tracking-widest italic">
                   Enroll in a course to start learning.
                </p>
             </div>
@@ -105,7 +105,7 @@ export default function StudyMatrixPage() {
                      {(enrollment.batch as any)?.course?.thumbnail ? (
                         <img
                           src={(enrollment.batch as any)?.course?.thumbnail}
-                          alt="Course Identity"
+                          alt="Course image"
                           className="w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-700 group-hover:scale-110"
                         />
                      ) : (
@@ -120,7 +120,7 @@ export default function StudyMatrixPage() {
                            <h4 className="line-clamp-2 text-lg sm:text-xl font-black tracking-tighter leading-tight uppercase group-hover:text-brand-400 transition-colors">
                               {(enrollment.batch as any)?.course?.title}
                            </h4>
-                           <span className="inline-flex px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-700 dark:text-brand-500 text-[8px] font-black uppercase tracking-widest border border-brand-500/20">
+                           <span className="inline-flex px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-700 dark:text-brand-500 text-sm font-medium border border-brand-500/20">
                               {(enrollment.batch as any)?.name}
                            </span>
                         </div>
@@ -141,9 +141,9 @@ export default function StudyMatrixPage() {
                   <div className="relative z-10 flex items-center justify-between gap-2 border-t border-border dark:border-border/50 px-5 py-4 sm:px-8 sm:py-6">
                      <div className="flex items-center gap-2 opacity-40 group-hover:opacity-100 transition-all">
                         <ShieldCheck className="h-3.5 w-3.5 text-brand-700 dark:text-brand-400" />
-                        <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest">Protocol Verified</span>
+                        <span className="text-[8px] sm:text-sm font-medium">Enrolled</span>
                      </div>
-                     <span className="shrink-0 text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/30">
+                     <span className="shrink-0 text-[8px] sm:text-sm font-medium text-muted-foreground dark:text-muted-foreground">
                         {['ACTIVE', 'PAID_IN_FULL'].includes(enrollment.status) ? 'Active' : 'Inactive'}
                      </span>
                   </div>
