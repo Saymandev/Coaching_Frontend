@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useUIStore } from '@/store/use-ui-store';
 import { navigationItems } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, LogOut, type LucideIcon } from 'lucide-react';
+import { ChevronLeft, ChevronDown, LogOut, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/api/use-auth';
 import { useSettings } from '@/hooks/api/use-settings';
@@ -14,6 +15,7 @@ import { useMobileSidebar } from '@/hooks/use-mobile-sidebar';
 
 export const Sidebar = () => {
   const pathname = usePathname();
+  const [collapsedGroups, setCollapsedGroups] = useState<string[]>([]);
   const { isSidebarOpen, toggleSidebar } = useUIStore();
   const { logout, isLoggingOut } = useAuth();
   const { settings } = useSettings();
@@ -72,12 +74,12 @@ export const Sidebar = () => {
         {navigationItems.map((section, idx) => (
           <div key={idx} className={cn(isSidebarOpen ? "space-y-2" : "space-y-1")}>
             {isSidebarOpen && section.name !== 'Dashboard' && (
-              <h3 className="px-3 text-xs font-medium text-muted-foreground">
-                {section.name}
-              </h3>
+              <button type="button" aria-expanded={!collapsedGroups.includes(section.name)} onClick={() => setCollapsedGroups(previous => previous.includes(section.name) ? previous.filter(name => name !== section.name) : [...previous, section.name])} className="flex w-full min-h-9 items-center justify-between gap-2 px-3 text-left text-xs font-medium text-muted-foreground hover:text-foreground">
+                {section.name}<ChevronDown className={cn("h-4 w-4 transition-transform", collapsedGroups.includes(section.name) && "-rotate-90")} />
+              </button>
             )}
             
-            <div className="space-y-1">
+            <div className={cn("space-y-1", isSidebarOpen && section.items && collapsedGroups.includes(section.name) && "hidden")}>
               {section.items ? (
                 section.items.map((item) => (
                   <SidebarLink key={item.href} item={item} isOpen={isSidebarOpen} isActive={pathname === item.href} />
