@@ -90,8 +90,8 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
           </DialogTitle>
           <DialogDescription className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
             {initialData 
-              ? 'Modify the operational parameters of this educator.' 
-              : 'Create a new STUDENT IDentity for the platform.'}
+              ? 'Update the teacher's account details.' 
+              : 'Create a new teacher account.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -104,7 +104,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="fullName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Identity Name</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Full name</FormLabel>
                       <FormControl>
                         <Input placeholder="Full Name..." {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 uppercase text-[10px] font-bold" />
                       </FormControl>
@@ -118,7 +118,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="avatarUrl"
                   render={({ field }) => (
                     <FormItem className="sm:col-span-2">
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">STUDENT Identity Image</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Profile photo</FormLabel>
                       <FormControl>
                         <ImageUpload 
                           value={field.value || ''} 
@@ -135,7 +135,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Operational Email</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Email</FormLabel>
                       <FormControl>
                         <Input type="email" placeholder="email@academy.com" disabled={!!initialData} {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50 text-[10px] font-bold" />
                       </FormControl>
@@ -163,7 +163,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{initialData ? 'Security Override' : 'Security Matrix'}</FormLabel>
+                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{initialData ? 'New password (optional)' : 'Password'}</FormLabel>
                       <FormControl>
                         <Input type="password" placeholder="••••••••" {...field} className="bg-muted/50 border-border rounded-xl h-11 md:h-12 focus:border-brand-500/50" />
                       </FormControl>
@@ -230,7 +230,7 @@ export function TeacherForm({ open, onOpenChange, onSubmit, initialData, isLoadi
                     <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">STUDENT Bio</FormLabel>
                     <FormControl>
                       <Textarea 
-                         placeholder="Short operational summary..." 
+                         placeholder="Short teacher biography..." 
                          className="resize-none min-h-[100px] border-border bg-white/[0.03] focus-visible:border-brand-500/50 rounded-xl text-[10px] font-medium"
                          {...field} 
                       />
