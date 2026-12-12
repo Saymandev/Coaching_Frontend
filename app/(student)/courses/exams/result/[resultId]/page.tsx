@@ -154,12 +154,12 @@ export default function ExamResultPage() {
             </motion.div>
 
             <div className="space-y-2">
-               <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black uppercase italic tracking-tighter">
-                  Protocol <span className={result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500"}>
-                    {result.isPassed ? "Successful" : "Failed"}
+               <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+                  Exam <span className={result.isPassed ? "text-brand-700 dark:text-brand-500" : "text-red-700 dark:text-red-500"}>
+                    {result.isPassed ? "passed" : "not passed"}
                   </span>
                </h1>
-               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground dark:text-muted-foreground/50 italic px-4">Exam Title: {result.exam?.title}</p>
+               <p className="text-[10px] font-black uppercase tracking-[0.5em] text-muted-foreground dark:text-muted-foreground/50 italic px-4">Exam: {result.exam?.title}</p>
                 <Badge variant="outline" className="text-sm font-semibold">{examType}</Badge>
             </div>
          </div>
