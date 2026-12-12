@@ -116,11 +116,11 @@ export default function ContentPage() {
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Module: Curriculum</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Content  <span className="text-brand-500 not-italic">Library</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Curriculum Core <ChevronRight className="h-3 w-3" /> Digital Repository
+            Manage learning materials
           </div>
         </div>
 
@@ -135,7 +135,7 @@ export default function ContentPage() {
           batchId: selectedBatchId,
           type: resourceType
         }}
-        placeholder="SCAN DIGITAL REPOSITORY..."
+        placeholder="Search learning materials..."
       />
 
       {!selectedBatchId ? (
@@ -149,7 +149,7 @@ export default function ContentPage() {
               <Layers className="h-8 w-8 text-brand-500/40 group-hover:text-brand-500 transition-colors" />
            </div>
            <div className="space-y-2 relative z-10">
-              <h3 className="text-xl font-black uppercase italic tracking-tight">Repository Standby</h3>
+              <h3 className="text-xl font-black uppercase italic tracking-tight">Select a course</h3>
               <p className="max-w-md text-[10px] font-bold text-muted-foreground/60 leading-relaxed uppercase tracking-[0.2em] mx-auto">
                 Select a target cohort from the BATCH controller to initialize the digital curriculum repository and announcement matrix.
               </p>
@@ -162,13 +162,13 @@ export default function ContentPage() {
               {/* Resource Ledger */}
               <div className="lg:col-span-2 space-y-6">
                  <div className="flex items-center justify-between px-4">
-                    <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">Curriculum Resources</h3>
+                    <h3 className="text-xs font-black uppercase tracking-[0.4em] text-brand-500">Learning materials</h3>
                     <Button 
                        onClick={() => setIsFormOpen(true)}
                        variant="ghost" 
-                       className="h-8 gap-2 text-[9px] font-black uppercase tracking-widest hover:bg-brand-500 hover:text-black"
+                       className="h-8 gap-2 text-sm font-medium hover:bg-brand-500 hover:text-black"
                     >
-                       <Plus className="h-3 w-3" /> Append Matrix
+                       <Plus className="h-3 w-3" /> Add resource
                     </Button>
                  </div>
 
@@ -184,7 +184,7 @@ export default function ContentPage() {
                       </div>
                     ) : resources.length === 0 ? (
                       <div className="col-span-full p-12 text-center border border-dashed border-border/50 rounded-[2.5rem] bg-muted/30">
-                         <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center">No Digital Resources Synced</p>
+                         <p className="text-sm font-medium text-muted-foreground text-center">No learning materials found</p>
                       </div>
                     ) : (
                       resources.map((res: any) => (
@@ -247,13 +247,13 @@ export default function ContentPage() {
                        <div className="h-12 w-12 rounded-2xl bg-background/20 flex items-center justify-center">
                           <Zap className="h-6 w-6" />
                        </div>
-                       <h3 className="text-2xl font-black uppercase italic tracking-tighter leading-tight">Curriculum  Synchronization</h3>
+                       <h3 className="text-2xl font-black uppercase italic tracking-tighter leading-tight">Course content</h3>
                        <p className="text-[10px] font-bold uppercase tracking-widest leading-relaxed opacity-60">
                          All curriculum resources are currently synchronized with the cloud-based institutional repository. Student access is active.
                        </p>
                     </div>
                     <div className="relative z-10">
-                       <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Repository Status: PASS</span>
+                       <span className="text-sm font-medium opacity-60">Repository Status: PASS</span>
                     </div>
                  </div>
               </div>
