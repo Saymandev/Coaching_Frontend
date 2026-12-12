@@ -18,13 +18,13 @@ export const useBatches = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       toast({
         title: "Batch Created",
-        description: "Batch structural framework added successfully.",
+        description: "The batch has been created.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Synthesis Failed",
-        description: error.response?.data?.message || "Failed to create cohort framework.",
+        title: "Could not create batch",
+        description: error.response?.data?.message || "Please check the batch details.",
         variant: "destructive",
       });
     },
@@ -37,13 +37,13 @@ export const useBatches = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       toast({
         title: "Batch Updated",
-        description: "Batch metadata successfully updated.",
+        description: "Batch details saved.",
       });
     },
     onError: (error: any) => {
       toast({
         title: "Update Failed",
-        description: error.response?.data?.message || "Failed to update cohort data.",
+        description: error.response?.data?.message || "Could not save batch details.",
         variant: "destructive",
       });
     },
@@ -54,14 +54,14 @@ export const useBatches = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['batches'] });
       toast({
-        title: "Batch Expunged",
-        description: "Batch permanently removed from index.",
+        title: "Batch deleted",
+        description: "The batch has been deleted.",
       });
     },
     onError: () => {
       toast({
-        title: "Expulsion Failed",
-        description: "Failed to remove cohort.",
+        title: "Could not delete batch",
+        description: "Please try again.",
         variant: "destructive",
       });
     },
