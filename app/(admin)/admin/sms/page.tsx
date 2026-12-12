@@ -320,7 +320,7 @@ export default function SmsOutboxPage() {
     try {
       const data = await SmsService.syncStatus();
       toast({
-        title: 'Status Synchronized 🔄',
+        title: 'Status updated',
         description: `Successfully checked gateway status and updated ${data.syncedCount} message log(s).`,
       });
       refetchLogs();
@@ -413,7 +413,7 @@ export default function SmsOutboxPage() {
   const handleResend = async (id: string) => {
     try {
       toast({
-        title: 'Retransmission Dispatching',
+        title: 'Retrying SMS',
         description: 'Submitting through the selected SMS provider...',
       });
       const data = await SmsService.resend(id);
@@ -424,7 +424,7 @@ export default function SmsOutboxPage() {
         });
       } else {
         toast({
-          title: 'Retransmission Failed',
+          title: 'Could not resend SMS',
           description: 'Gateway returned an error.',
           variant: 'destructive',
         });
@@ -567,7 +567,7 @@ export default function SmsOutboxPage() {
             SMS Outbox & Diagnostics
           </h1>
           <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
-            Real-time delivery tracking, manual retransmissions, and custom bulk broadcasters
+            Track SMS status, retry failed messages and send bulk SMS.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -578,7 +578,7 @@ export default function SmsOutboxPage() {
             className="border-border/50 bg-muted/50 hover:bg-muted rounded-xl font-bold uppercase tracking-widest text-[10px]"
           >
             <RefreshCw className={`h-4.5 w-4.5 mr-2 ${isSyncing ? 'animate-spin' : ''}`} />
-            {isSyncing ? 'Syncing...' : 'Force Re-Sync'}
+            {isSyncing ? 'Syncing...' : 'Refresh status'}
           </Button>
         </div>
       </div>
@@ -619,7 +619,7 @@ export default function SmsOutboxPage() {
               <span className="text-[10px] font-bold text-muted-foreground/50">SMS</span>
             </div>
             <p className="text-[10px] font-bold text-red-400 mt-2">
-              Manual retransmissions available below
+              Retry options are available below.
             </p>
           </CardContent>
         </Card>
@@ -949,7 +949,7 @@ export default function SmsOutboxPage() {
             <div className="lg:col-span-2 space-y-6">
               <Card className="bg-muted/30 border-border/50 backdrop-blur-md rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="text-lg font-black uppercase tracking-wider text-foreground">Broadcaster Command Center</CardTitle>
+                  <CardTitle className="text-lg font-black uppercase tracking-wider text-foreground">Bulk SMS</CardTitle>
                   <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
                     Send custom administrative text announcements.
                   </CardDescription>
