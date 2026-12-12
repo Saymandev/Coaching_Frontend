@@ -63,7 +63,7 @@ export function LandingFooter({ data }: { data: ContactData }) {
       </div>
 
       <div className="max-w-7xl mx-auto pt-8 border-t border-white/[0.05] flex items-center justify-center text-center text-xs font-medium text-white/50">
-        <p>© {new Date().getFullYear()} জাহিদ এডমিশন কেয়ার। All rights reserved. <a href="https://www.linkedin.com/in/sayman-rabbi-5b8aa11ab/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors font-bold">Sayman Rabbi</a></p>
+        <p>© {new Date().getFullYear()} জাহিদ এডমিশন কেয়ার। All rights reserved. <a href="https://wa.me/8801537134852" aria-label="Contact developer Sayman Rabbi on WhatsApp" title="Contact on WhatsApp" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors font-bold">Sayman Rabbi</a></p>
       </div>
     </footer>
   );
