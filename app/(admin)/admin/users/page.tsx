@@ -177,7 +177,7 @@ export default function UsersManagementPage() {
         <ShieldAlert className="h-6 w-6 text-red-500 shrink-0" />
         <div>
            <h4 className="text-sm font-medium text-red-500 mb-1">Security Advisory</h4>
-           <p className="text-[10px] text-muted-foreground leading-relaxed font-medium uppercase tracking-wider"> Identities created here have immediate access to their respective institutional terminals. Ensure all metadata parameters are verified before synthesis.</p>
+           <p className="text-[10px] text-muted-foreground leading-relaxed font-medium uppercase tracking-wider"> New users receive access based on their assigned role. Verify the account details before saving.</p>
         </div>
       </div>
     </div>
