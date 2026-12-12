@@ -159,7 +159,7 @@ export default function ExamsPage() {
              <ShieldCheck className="h-4 w-4" />
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Exams</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
+          <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
             Exams
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
@@ -189,7 +189,7 @@ export default function ExamsPage() {
           batchId,
           type: examType
         }}
-        placeholder="SEARCH EXAMS..."
+        placeholder="Search exams..."
       />
 
       {/* Main Table */}
