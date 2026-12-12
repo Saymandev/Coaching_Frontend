@@ -74,18 +74,18 @@ export default function ActiveSessionsPage() {
               <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
                  <Activity className="h-5 w-5 text-brand-400 animate-pulse" />
               </div>
-              <h1 className="text-3xl font-black uppercase italic tracking-tighter leading-none">
+              <h1 className=" text-2xl sm:text-3xl font-semibold tracking-tight">
                 Live <span className="text-brand-500">Surveillance</span>
               </h1>
            </div>
-           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50 ml-12">Real-time Institutional Session Matrix</p>
+           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground ml-12">Manage active user sessions</p>
         </div>
 
         <div className="w-full md:w-[600px] flex items-center gap-4">
            <div className="relative flex-1">
-             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50" />
+             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
              <Input 
-               placeholder="Search active STUDENT..."
+               placeholder="Search active users..."
                value={searchTerm}
                onChange={(e) => setSearchTerm(e.target.value)}
                className="pl-10 h-10 rounded-xl bg-muted/30 border-border/50 text-xs font-bold"
@@ -142,7 +142,7 @@ export default function ActiveSessionsPage() {
       {isLoading ? (
         <div className="p-20 text-center">
           <Loader2 className="h-12 w-12 animate-spin text-brand-500 mx-auto mb-4 opacity-20" />
-          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Synchronizing Session Feed...</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-500/40">Loading sessions...</p>
         </div>
       ) : viewMode === 'grid' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -155,7 +155,7 @@ export default function ActiveSessionsPage() {
                        {session.avatarUrl ? (
                          <img src={session.avatarUrl} alt="" className="w-full h-full object-cover rounded-2xl" />
                        ) : (
-                         <UserIcon className="h-6 w-6 text-muted-foreground/20" />
+                         <UserIcon className="h-6 w-6 text-muted-foreground" />
                        )}
                        {session.currentSessionId && timeRange === 'live' && (
                          <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-brand-500 border-4 border-[#0a0a0a]" />
@@ -163,7 +163,7 @@ export default function ActiveSessionsPage() {
                     </div>
                     <div className="flex flex-col">
                       <span className="text-sm font-black text-foreground">{session.fullName}</span>
-                      <Badge className="w-fit mt-1 bg-brand-500/10 text-brand-500 border-brand-500/20 text-[8px] font-black uppercase tracking-widest h-5">
+                      <Badge className="w-fit mt-1 bg-brand-500/10 text-brand-500 border-brand-500/20 text-sm font-medium h-5">
                         {session.role}
                       </Badge>
                     </div>
@@ -173,7 +173,7 @@ export default function ActiveSessionsPage() {
                     variant="ghost" 
                     size="icon" 
                     onClick={() => handleTerminate(session._id, session.fullName)}
-                    className="h-10 w-10 text-muted-foreground/20 hover:text-red-500 hover:bg-red-500/5 transition-all"
+                    className="h-10 w-10 text-muted-foreground hover:text-red-500 hover:bg-red-500/5 transition-all"
                   >
                     <XCircle className="h-5 w-5" />
                   </Button>
@@ -181,14 +181,14 @@ export default function ActiveSessionsPage() {
 
                 <div className="space-y-4 pt-4 border-t border-border/50">
                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest">
-                      <div className="flex items-center gap-2 text-muted-foreground/40">
+                      <div className="flex items-center gap-2 text-muted-foreground">
                          <Clock className="h-3 w-3" /> Last Activity
                       </div>
                       <span className="text-foreground">{formatDistanceToNow(new Date(session.lastActivity))} ago</span>
                    </div>
                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest">
-                      <div className="flex items-center gap-2 text-muted-foreground/40">
-                         <Globe className="h-3 w-3" /> Identity Matrix
+                      <div className="flex items-center gap-2 text-muted-foreground">
+                         <Globe className="h-3 w-3" /> Device details
                       </div>
                       <span className="text-foreground truncate max-w-[150px]">{session.email}</span>
                    </div>
@@ -206,7 +206,7 @@ export default function ActiveSessionsPage() {
           {filteredSessions.length === 0 && (
             <div className="col-span-full p-20 text-center border border-dashed border-border/50 rounded-[3rem]">
                <ShieldAlert className="h-12 w-12 text-muted-foreground/10 mx-auto mb-4" />
-               <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/20">No active sessions detected in this BATCH.</p>
+               <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">No active sessions detected in this BATCH.</p>
             </div>
           )}
         </div>
@@ -216,11 +216,11 @@ export default function ActiveSessionsPage() {
             <Table className="min-w-[800px]">
               <TableHeader>
                 <TableRow className="border-border/50 bg-muted/30">
-                  <TableHead className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">STUDENT</TableHead>
-                  <TableHead className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Role</TableHead>
-                  <TableHead className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Identity Matrix</TableHead>
-                  <TableHead className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Last Activity</TableHead>
-                  <TableHead className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-right">Terminate</TableHead>
+                  <TableHead className="px-8 py-5 text-sm font-medium text-muted-foreground">User</TableHead>
+                  <TableHead className="px-8 py-5 text-sm font-medium text-muted-foreground">Role</TableHead>
+                  <TableHead className="px-8 py-5 text-sm font-medium text-muted-foreground">Device details</TableHead>
+                  <TableHead className="px-8 py-5 text-sm font-medium text-muted-foreground">Last Activity</TableHead>
+                  <TableHead className="px-8 py-5 text-sm font-medium text-muted-foreground text-right">Terminate</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody className="divide-y divide-white/5">
@@ -232,7 +232,7 @@ export default function ActiveSessionsPage() {
                            {session.avatarUrl ? (
                              <img src={session.avatarUrl} alt="" className="w-full h-full object-cover rounded-xl" />
                            ) : (
-                             <UserIcon className="h-5 w-5 text-muted-foreground/20" />
+                             <UserIcon className="h-5 w-5 text-muted-foreground" />
                            )}
                            {session.currentSessionId && timeRange === 'live' && (
                              <div className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-brand-500 border-2 border-[#0a0a0a]" />
@@ -242,7 +242,7 @@ export default function ActiveSessionsPage() {
                       </div>
                     </TableCell>
                     <TableCell className="px-8 py-5">
-                      <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20 text-[9px] font-black uppercase tracking-widest">
+                      <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20 text-sm font-medium">
                         {session.role}
                       </Badge>
                     </TableCell>
@@ -265,7 +265,7 @@ export default function ActiveSessionsPage() {
                           variant="ghost" 
                           size="icon" 
                           onClick={() => handleTerminate(session._id, session.fullName)}
-                          className="h-10 w-10 text-muted-foreground/40 hover:text-red-500 hover:bg-red-500/10 transition-all rounded-xl"
+                          className="h-10 w-10 text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition-all rounded-xl"
                         >
                           <XCircle className="h-5 w-5" />
                         </Button>
@@ -277,7 +277,7 @@ export default function ActiveSessionsPage() {
                   <TableRow>
                     <TableCell colSpan={5} className="p-20 text-center border-border/50">
                        <ShieldAlert className="h-12 w-12 text-muted-foreground/10 mx-auto mb-4" />
-                       <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/20">No active sessions detected.</p>
+                       <p className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">No active sessions detected.</p>
                     </TableCell>
                   </TableRow>
                 )}
