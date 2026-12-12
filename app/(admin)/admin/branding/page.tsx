@@ -61,12 +61,12 @@ export default function BrandingPage() {
         AUTH_SLIDER_SLIDES: slides
       });
       toast({
-        title: "Matrix Synchronized",
-        description: "Institutional branding assets have been updated across all terminals.",
+        title: "Branding saved",
+        description: "Your branding changes have been saved.",
       });
     } catch (error) {
       toast({
-        title: "Synchronization Failure",
+        title: "Could not save branding",
         description: "Failed to update branding matrix.",
         variant: "destructive"
       });
@@ -98,20 +98,20 @@ export default function BrandingPage() {
     } catch (error) {
       toast({
         title: "Upload Failure",
-        description: "Protocol interruption during cloud transmission.",
+        description: "Please try again.",
         variant: "destructive"
       });
     }
   };
 
-  if (isLoading) return <div className="p-10 animate-pulse text-brand-500 font-black uppercase tracking-[0.5em]">Accessing Branding Core...</div>;
+  if (isLoading) return <div className="p-10 animate-pulse text-brand-500 font-black uppercase tracking-[0.5em]">Loading branding...</div>;
 
   return (
     <div className="max-w-4xl space-y-10 pb-20">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h1 className="text-3xl font-black uppercase tracking-tighter italic">Branding <span className="text-brand-500 not-italic">Matrix</span></h1>
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/40">Oversee the institutional cinematic portal assets.</p>
+          <h1 className="text-3xl font-black uppercase tracking-tighter italic">Branding</h1>
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Oversee the institutional cinematic portal assets.</p>
         </div>
         <div className="flex gap-4">
           <Button 
@@ -120,14 +120,14 @@ export default function BrandingPage() {
             onClick={handleAddSlide}
           >
             <Plus className="h-4 w-4 text-brand-500" />
-            <span className="text-[10px] font-black uppercase tracking-widest">Add Vector</span>
+            <span className="text-sm font-medium">Add item</span>
           </Button>
           <Button 
             className="bg-brand-500 hover:bg-brand-600 text-black rounded-xl px-8 h-12 gap-2 shadow-lg shadow-brand-500/20"
             onClick={handleSave}
           >
             <Save className="h-4 w-4" />
-            <span className="text-[10px] font-black uppercase tracking-widest">Sync Matrix</span>
+            <span className="text-sm font-medium">Save changes</span>
           </Button>
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function BrandingPage() {
                     {/* Upload Overlay */}
                     <label className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 cursor-pointer">
                       <ImageIcon className="h-6 w-6 text-brand-500" />
-                      <span className="text-[8px] font-black uppercase tracking-widest text-foreground">Upload Asset</span>
+                      <span className="text-sm font-medium text-foreground">Upload Asset</span>
                       <input 
                         type="file" 
                         className="hidden" 
@@ -165,7 +165,7 @@ export default function BrandingPage() {
                     </label>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Asset URL</Label>
+                    <Label className="text-sm font-medium text-muted-foreground ml-1">Asset URL</Label>
                     <Input 
                       value={slide.image}
                       onChange={(e) => handleSlideChange(index, 'image', e.target.value)}
@@ -178,7 +178,7 @@ export default function BrandingPage() {
                 {/* Content Details */}
                 <div className="md:col-span-7 space-y-6">
                   <div className="space-y-2">
-                    <Label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Vector Title</Label>
+                    <Label className="text-sm font-medium text-muted-foreground ml-1">Title</Label>
                     <Input 
                       value={slide.title}
                       onChange={(e) => handleSlideChange(index, 'title', e.target.value)}
@@ -187,7 +187,7 @@ export default function BrandingPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50 ml-1">Operational Description</Label>
+                    <Label className="text-sm font-medium text-muted-foreground ml-1">Operational Description</Label>
                     <Textarea 
                       value={slide.description}
                       onChange={(e) => handleSlideChange(index, 'description', e.target.value)}
@@ -222,14 +222,14 @@ export default function BrandingPage() {
               <ImageIcon className="h-10 w-10 text-white/10" />
             </div>
             <div className="space-y-2">
-               <h3 className="text-sm font-black uppercase tracking-widest">Branding Matrix Empty</h3>
-               <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40 max-w-xs">Initialize the institutional portal by adding cinematic vectors to the slider.</p>
+               <h3 className="text-sm font-black uppercase tracking-widest">No branding items</h3>
+               <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground max-w-xs">Initialize the institutional portal by adding cinematic vectors to the slider.</p>
             </div>
             <Button 
               className="bg-brand-500 hover:bg-brand-600 text-black rounded-xl px-10 h-12"
               onClick={handleAddSlide}
             >
-              <span className="text-[10px] font-black uppercase tracking-widest">Initialize Matrix</span>
+              <span className="text-sm font-medium">Add branding item</span>
             </Button>
           </div>
         )}
