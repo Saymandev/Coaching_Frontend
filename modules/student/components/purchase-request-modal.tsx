@@ -82,7 +82,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['my-payments'] });
       toast({
-        title: "Request Synchronized",
+        title: "Request sent",
         description: "Admin notified. Please wait for verification.",
       });
       onOpenChange(false);
