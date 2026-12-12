@@ -526,7 +526,7 @@ export default function StudentProfilePage() {
 
                 <div className="rounded-2xl border border-border dark:border-border/50 bg-muted/50 p-4 text-center transition-all hover:bg-white/[0.04] sm:rounded-[1.75rem] sm:p-5 lg:min-w-[130px] lg:p-6">
                   <p className="mb-1 text-[8px] font-black uppercase tracking-[0.15em] text-muted-foreground dark:text-muted-foreground/30 sm:text-[10px] sm:tracking-[0.2em]">
-                    Engagement
+                    Learning activity
                   </p>
 
                   <p className="text-2xl font-black italic tracking-tighter text-foreground sm:text-3xl lg:text-4xl">
@@ -620,7 +620,7 @@ export default function StudentProfilePage() {
 
                     <div className="min-w-0">
                       <span className="block text-[9px] font-black uppercase tracking-widest text-blue-700 dark:text-blue-400 sm:text-[10px]">
-                        System Link
+                        Account status
                       </span>
 
                       <span className="block text-[9px] font-bold text-muted-foreground dark:text-muted-foreground/60 sm:text-xs">
@@ -912,7 +912,7 @@ export default function StudentProfilePage() {
                         />
 
                         <span className="truncate text-[8px] font-black uppercase tracking-[0.25em] text-foreground sm:text-[10px] sm:tracking-[0.4em]">
-                          Activity history Stream
+                          Activity history
                         </span>
                       </div>
 
@@ -920,7 +920,7 @@ export default function StudentProfilePage() {
                         variant="outline"
                         className="shrink-0 border-none bg-brand-500/10 px-2 py-1 text-[7px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-500 sm:px-3 sm:text-[8px]"
                       >
-                        Live Sync
+                        Recent activity
                       </Badge>
                     </div>
 
