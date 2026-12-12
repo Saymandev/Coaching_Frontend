@@ -531,17 +531,11 @@ export default function AdminAcademicLeaderboardPage() {
             </span>
           </div>
 
-          <h1 className="text-4xl font-black uppercase italic leading-none tracking-tighter md:text-6xl">
-            Academic{' '}
-            <span className="text-brand-500">
-              Rank
-            </span>
-          </h1>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Academic rank</h1>
 
           <p className="max-w-2xl text-sm text-muted-foreground">
             Rank students automatically by completed, graded exam percentage. No manual publication is required for ranking.
-            Filter by batches, selected exams, date range,
-            attended exam count, and result count. Rank is relative to the selected scope.
+            Filter by batch, exam, date range or attendance. Rankings reflect the selected scope.
           </p>
         </div>
 
