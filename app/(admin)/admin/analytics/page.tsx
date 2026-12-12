@@ -73,7 +73,7 @@ import { AcademicIntelligence } from '@/modules/exam/components/academic-intelli
 
 export default function AnalyticsPage(){
  const [tab,setTab]=useState<'overview'|'academic'|'student'>('overview');
- return <div className="space-y-4"><nav aria-label="Analytics sections" className="flex flex-wrap gap-2"><Button variant={tab==='overview'?'default':'outline'} onClick={()=>setTab('overview')}>Overview</Button><Button variant={tab==='academic'?'default':'outline'} onClick={()=>setTab('academic')}>Academic Intelligence</Button><Button variant={tab==='student'?'default':'outline'} onClick={()=>setTab('student')}>Student Weakness</Button></nav>{tab==='overview'?<AnalyticsOverview/>:tab==='academic'?<AcademicIntelligence/>:<StudentWeakness/>}</div>;
+ return <div className="space-y-4"><nav aria-label="Analytics sections" className="flex flex-wrap gap-2"><Button variant={tab==='overview'?'default':'outline'} onClick={()=>setTab('overview')}>Overview</Button><Button variant={tab==='academic'?'default':'outline'} onClick={()=>setTab('academic')}>Academic performance</Button><Button variant={tab==='student'?'default':'outline'} onClick={()=>setTab('student')}>Student performance</Button></nav>{tab==='overview'?<AnalyticsOverview/>:tab==='academic'?<AcademicIntelligence/>:<StudentWeakness/>}</div>;
 }
 function AnalyticsOverview() {
   const { revenueTrends, stats, isLoading } = useAnalytics();
@@ -166,7 +166,7 @@ function AnalyticsOverview() {
         console.error('Failed to fetch risk assessment:', error);
         if (!cancelled) {
           setRiskRegistry({ data: [], total: 0, totalPages: 0, summary: {} });
-          setRiskNotice('Risk assessment could not be loaded. Please try again.');
+          setRiskNotice('Missed exams could not be loaded. Please try again.');
         }
       })
       .finally(() => {
@@ -251,13 +251,13 @@ function AnalyticsOverview() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-brand-500">
              <LayoutGrid className="h-4 w-4" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Institutional Analytics Engine</span>
+             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Reports</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            Intelligence  <span className="text-brand-500 not-italic">Diagnostic</span>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Analytics
           </h1>
           <div className="max-w-full flex items-center gap-2 text-[8px] sm:text-[10px] font-black text-muted-foreground uppercase tracking-[0.12em] sm:tracking-[0.2em] bg-muted/50 py-1.5 px-3 sm:px-4 rounded-full border border-border w-fit">
-            System Telemetry <ChevronRight className="h-3 w-3" /> Real-time Audit
+            Student activity, exam performance and revenue
           </div>
         </div>
 
@@ -278,8 +278,8 @@ function AnalyticsOverview() {
             
             <div className="flex flex-col gap-5 sm:flex-row sm:justify-between sm:items-center relative z-10">
                <div className="space-y-1">
-                  <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-brand-500">Revenue Growth Pulse</h3>
-                  <p className="text-[8px] sm:text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">30-day transactional telemetry</p>
+                  <h3 className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-brand-500">Revenue overview</h3>
+                  <p className="text-[8px] sm:text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">Last 30 days</p>
                </div>
                <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center sm:gap-6 w-full sm:w-auto">
                   <div className="text-right">
@@ -287,7 +287,7 @@ function AnalyticsOverview() {
                      <p className="text-xl font-black italic tracking-tighter">৳{stats?.revenue?.toLocaleString() || '0'}</p>
                   </div>
                   <div className="text-right border-l border-border pl-3 sm:pl-6">
-                     <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/30">Target Projection</span>
+                     <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground/30">Projected revenue</span>
                      <p className="text-xl font-black italic tracking-tighter text-brand-500/60">৳{stats?.projectedRevenue?.toLocaleString() || '0'}</p>
                   </div>
                </div>
@@ -338,13 +338,13 @@ function AnalyticsOverview() {
 
          {/* Metric Matrix */}
          <div className="space-y-6">
-            {/* Success Index */}
+            {/* Exam pass rate */}
             <div className="p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-muted/50 border border-border/50 flex items-center gap-4 sm:gap-6 group hover:border-brand-500/40 transition-all cursor-default relative overflow-hidden">
                <div className="h-14 w-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
                   <Target className="h-7 w-7 text-brand-500 shrink-0" />
                </div>
                <div className="flex-1">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Success Index</span>
+                  <span className="text-sm font-medium text-muted-foreground">Exam pass rate</span>
                   <div className="flex items-baseline gap-2">
                      <h4 className="text-4xl font-black italic tracking-tighter leading-none mt-1">{stats?.passRate || '0'}%</h4>
                      <TrendingUp className="h-3 w-3 text-brand-500" />
@@ -355,13 +355,13 @@ function AnalyticsOverview() {
                </div>
             </div>
 
-            {/* Attendance Matrix */}
+            {/* Attendance rate */}
             <div className="p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-muted/50 border border-border/50 flex items-center gap-4 sm:gap-6 group hover:border-blue-500/40 transition-all cursor-default relative overflow-hidden">
                <div className="h-14 w-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                   <UserCheck className="h-7 w-7 text-blue-400 shrink-0" />
                </div>
                <div className="flex-1">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Attendance Matrix</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Attendance rate</span>
                   <div className="flex items-baseline gap-2">
                      <h4 className="text-4xl font-black italic tracking-tighter leading-none mt-1 text-foreground">{stats?.attendanceRate || '0'}%</h4>
                      <Activity className="h-3 w-3 text-blue-400" />
@@ -373,29 +373,34 @@ function AnalyticsOverview() {
             </div>
 
             {/* Risk Assessment */}
-            <div className="p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] bg-muted/50 border border-border/50 space-y-4 group hover:border-rose-500/40 transition-all relative overflow-hidden">
+            <div id="student-attendance" className="scroll-mt-24 p-4 sm:p-5 rounded-xl bg-card border border-border space-y-4 relative">
                <div className="flex items-center gap-6">
                   <div className="h-14 w-14 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center">
                      <AlertTriangle className="h-7 w-7 text-rose-500 shrink-0" />
                   </div>
                   <div className="flex-1">
-                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Inactivity Risk</span>
+                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">Inactive students</span>
                      <div className="flex items-baseline gap-2">
                         <h4 className="text-4xl font-black italic tracking-tighter leading-none mt-1 text-foreground">{stats?.dropoutRiskCount || '0'}</h4>
-                        <span className="text-[10px] font-black uppercase text-rose-500/60 tracking-widest">14-Day Inactive</span>
+                        <span className="text-xs font-medium text-muted-foreground">14 days</span>
                      </div>
                   </div>
                </div>
                
+               <p className="text-sm text-muted-foreground">Students with no recorded learning activity in the last 14 days.</p>
+               <div className="border-t pt-3 space-y-2 relative z-10">
+                 <h3 className="text-sm font-semibold">Missed exams</h3>
+                 <p className="text-sm text-muted-foreground">Find students who missed a completed exam, contact guardians and manage follow-ups. This is separate from the inactivity count.</p>
                <Button 
                   variant="outline" 
                   size="sm" 
-                  className="w-full bg-muted/50 border-border text-[10px] font-black uppercase tracking-widest hover:bg-rose-500 hover:text-white transition-all h-10 rounded-xl relative z-10"
+                  className="w-full min-h-11 rounded-lg text-sm font-medium"
                   onClick={fetchRiskStudents}
-                  disabled={isFetchingRisk || !stats?.dropoutRiskCount}
+                  disabled={isFetchingRisk}
                >
-                  {isFetchingRisk ? 'Analyzing Grid...' : 'Scan Risk Vector'}
+                  {isFetchingRisk ? 'Loading missed exams...' : 'View missed exams'}
                </Button>
+               </div>
 
                <div className="absolute -right-4 -top-4 opacity-5 rotate-12 group-hover:rotate-45 transition-transform duration-1000">
                   <TrendingDown className="h-24 w-24 text-rose-500" />
@@ -409,16 +414,16 @@ function AnalyticsOverview() {
                <div className="relative z-10">
                   <div className="flex items-center gap-2 mb-4">
                      <div className="h-2 w-2 rounded-full bg-background animate-pulse" />
-                     <span className="text-[10px] font-black uppercase tracking-[0.3em]">Live Pulse</span>
+                     <span className="text-[10px] font-black uppercase tracking-[0.3em]">Student activity</span>
                   </div>
                   <h4 className="text-5xl sm:text-6xl font-black italic tracking-tighter leading-none mb-2">{stats?.activeEngagement || '0'}%</h4>
-                  <p className="text-[10px] font-black uppercase tracking-widest opacity-60">System-wide Active Engagement</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest opacity-60">Active students (last 7 days)</p>
                </div>
 
                <div className="relative z-10 pt-6 border-t border-black/10 flex justify-between items-end">
                   <div className="space-y-1">
-                     <span className="text-[8px] font-black uppercase tracking-widest opacity-40 italic">Last Sync</span>
-                     <p className="text-[10px] font-black uppercase tracking-widest">Institutional Block verified</p>
+                     <span className="text-[8px] font-black uppercase tracking-widest opacity-40 italic">Activity period</span>
+                     <p className="text-[10px] font-black uppercase tracking-widest">Last 7 days</p>
                   </div>
                   <Zap className="h-5 w-5 fill-current" />
                </div>
@@ -435,10 +440,10 @@ function AnalyticsOverview() {
                 <div>
                   <div className="flex items-center gap-3 text-rose-500 mb-2">
                     <AlertTriangle className="h-5 w-5" />
-                    <span className="text-xs font-black uppercase tracking-[0.3em]">Risk Assessment</span>
+                    <span className="text-xs font-black uppercase tracking-[0.3em]">Attendance follow-up</span>
                   </div>
-                  <DialogTitle className="text-xl sm:text-3xl font-black italic tracking-tighter uppercase">Missed Exam Registry</DialogTitle>
-                  <DialogDescription className="mt-2 max-w-3xl text-xs sm:text-xs font-bold text-muted-foreground uppercase tracking-wide leading-relaxed">
+                  <DialogTitle className="text-xl sm:text-2xl font-semibold tracking-tight">Missed exams</DialogTitle>
+                  <DialogDescription className="mt-2 max-w-3xl text-sm text-muted-foreground leading-relaxed">
                     Find students who were enrolled in the selected batch and did not start or submit the selected exam after it finished.
                   </DialogDescription>
                 </div>
@@ -583,7 +588,7 @@ function AnalyticsOverview() {
             {isFetchingRisk ? (
               <div className="flex min-h-48 items-center justify-center">
                 <div className="flex items-center gap-3 text-xs font-black uppercase tracking-widest text-muted-foreground">
-                  <RefreshCw className="h-4 w-4 animate-spin" /> Analyzing attendance...
+                  <RefreshCw className="h-4 w-4 animate-spin" /> Loading missed exams...
                 </div>
               </div>
             ) : riskRegistry.data?.length === 0 ? (
