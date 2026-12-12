@@ -59,18 +59,18 @@ export default function AdminLiveClassesPage() {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-4xl font-black uppercase tracking-tighter italic flex items-center gap-4">
+          <h1 className=" flex items-center gap-4 text-2xl sm:text-3xl font-semibold tracking-tight">
             Academy <span className="text-brand-500 underline decoration-brand-500/30">Theater</span>
           </h1>
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mt-1">
-            Deploy and manage real-time academic broadcasts across cohorts.
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mt-1">
+            Schedule and manage live classes for your batches.
           </p>
         </div>
         <Button 
           onClick={handleOpenCreate}
           className="h-12 px-8 rounded-[2rem] bg-brand-500 hover:bg-brand-600 text-black text-[11px] font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20 group"
         >
-          <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform" /> Deploy Session
+          <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform" /> Schedule class
         </Button>
       </div>
 
