@@ -59,7 +59,7 @@ export default function BatchAssignmentsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['batch-assignments', batchId] });
       setIsFormOpen(false);
-      toast({ title: "Task Deployed", description: "Assignment node has been successfully injected into the curriculum." });
+      toast({ title: "Assignment created", description: "The assignment has been created." });
     }
   });
 
@@ -69,7 +69,7 @@ export default function BatchAssignmentsPage() {
       queryClient.invalidateQueries({ queryKey: ['batch-assignments', batchId] });
       setIsFormOpen(false);
       setEditingAssignment(undefined);
-      toast({ title: "Parameters Calibrated", description: "Assignment node has been successfully updated." });
+      toast({ title: "Assignment updated", description: "Your changes have been saved." });
     }
   });
 
@@ -77,7 +77,7 @@ export default function BatchAssignmentsPage() {
     mutationFn: (id: string) => AssignmentService.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['batch-assignments', batchId] });
-      toast({ title: "Node Decommissioned", description: "Assignment has been purged from the active matrix." });
+      toast({ title: "Assignment deleted", description: "The assignment has been removed." });
     }
   });
 
@@ -87,7 +87,7 @@ export default function BatchAssignmentsPage() {
   };
 
   const handleDelete = (id: string) => {
-    if (confirm("Confirm node decommission? This action is irreversible.")) {
+    if (confirm("Delete this assignment? This action cannot be undone.")) {
       deleteMutation.mutate(id);
     }
   };
@@ -104,10 +104,10 @@ export default function BatchAssignmentsPage() {
           onClick={() => router.back()}
           className="hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-all gap-2 -ml-2"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Intelligence Matrix
+          <ArrowLeft className="h-4 w-4" /> Back to batch
         </Button>
         <Badge className="bg-brand-500/10 text-brand-500 border-brand-500/20 font-black text-[8px] tracking-[0.2em] px-4 py-1 rounded-full uppercase italic">
-           BATCH Lockdown: Verified STUDENT Only
+           Batch assignments
         </Badge>
       </div>
 
@@ -119,10 +119,10 @@ export default function BatchAssignmentsPage() {
              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Batch Evaluation BATCH</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">
-            {batch?.name}  <span className="text-brand-500 not-italic text-2xl md:text-4xl">Assignment Terminal</span>
+            {batch?.name}  <span className="text-brand-500 not-italic text-2xl md:text-4xl">Assignments</span>
           </h1>
           <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 py-1 px-3 rounded-full border border-border/50 w-fit">
-            Curriculum Node <ChevronRight className="h-3 w-3" /> Evaluation Suite
+            Batch <ChevronRight className="h-3 w-3" /> Assignments
           </div>
         </div>
 
@@ -168,7 +168,7 @@ export default function BatchAssignmentsPage() {
          <Card className="bg-card border-border/50 rounded-[2rem] p-6 col-span-2 flex items-center justify-between bg-[radial-gradient(circle_at(100%_0%),#10b98110,transparent_50%)]">
             <div className="space-y-1">
                <span className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Academic Status</span>
-               <h3 className="text-xl font-black uppercase italic tracking-tighter text-brand-500">Synchronized With Global Curriculum</h3>
+               <h3 className="text-xl font-black uppercase italic tracking-tighter text-brand-500">Assignment management</h3>
             </div>
             <Award className="h-10 w-10 text-brand-500 opacity-20" />
          </Card>
