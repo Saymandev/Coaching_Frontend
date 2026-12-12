@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { BookOpen, Target, ChevronLeft, ChevronRight } from 'lucide-react';
+import { BookOpen, Target, ChevronLeft, ChevronRight, Bookmark, BookmarkCheck } from 'lucide-react';
 import { MathRenderer } from '@/components/ui/math-renderer';
 import { practiceError } from '@/services/practice-service';
 import { personalLearningEnabled, personalLearningService } from '@/services/personal-learning-service';
@@ -22,6 +22,18 @@ function ReviewPanel({ exam }: { exam: ReviewExam }) {
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState('');
   const inFlight = useRef(false);
+  const [bookmarkBusy, setBookmarkBusy] = useState<string | null>(null);
+  const [bookmarkError, setBookmarkError] = useState('');
+  async function toggleBookmark(id: string) {
+    if (!data || bookmarkBusy) return;
+    const saved = !data.savedQuestionIds.includes(id);
+    setBookmarkBusy(id); setBookmarkError('');
+    try {
+      await personalLearningService.setBookmark(exam.id, id, saved);
+      setData(current => current ? { ...current, savedQuestionIds: saved ? [...new Set([...current.savedQuestionIds, id])] : current.savedQuestionIds.filter(item => item !== id) } : null);
+    } catch (err) { setBookmarkError(practiceError(err)); }
+    finally { setBookmarkBusy(null); }
+  }
   useEffect(() => {
     const controller = new AbortController();
     setData(null); setError('');
@@ -45,8 +57,8 @@ function ReviewPanel({ exam }: { exam: ReviewExam }) {
   return <section className="min-w-0 space-y-5">
     <header><h2 className="break-words text-xl font-semibold">{exam.title}</h2><p className="text-sm text-muted-foreground">Review your saved answers using the current published answer key.</p></header>
     <div className="grid grid-cols-2 gap-3">
-      <button className={button + (source === 'mistakes' ? ' border-brand-500 bg-brand-500/10' : '')} aria-pressed={source === 'mistakes'} disabled={creating} onClick={() => { if (source !== 'mistakes' || page !== 1) { setData(null); setSource('mistakes'); setPage(1); } }} >Incorrect {data ? '(' + data.mistakes + ')' : ''}</button>
-      <button className={button + (source === 'skipped' ? ' border-brand-500 bg-brand-500/10' : '')} aria-pressed={source === 'skipped'} disabled={creating} onClick={() => { if (source !== 'skipped' || page !== 1) { setData(null); setSource('skipped'); setPage(1); } }}>Skipped {data ? '(' + data.skipped + ')' : ''}</button>
+      <button className={button + (source === 'mistakes' ? ' border-brand-500 bg-brand-500/10' : '')} aria-pressed={source === 'mistakes'} disabled={creating || !!bookmarkBusy} onClick={() => { if (source !== 'mistakes' || page !== 1) { setData(null); setSource('mistakes'); setPage(1); } }} >Incorrect {data ? '(' + data.mistakes + ')' : ''}</button>
+      <button className={button + (source === 'skipped' ? ' border-brand-500 bg-brand-500/10' : '')} aria-pressed={source === 'skipped'} disabled={creating || !!bookmarkBusy} onClick={() => { if (source !== 'skipped' || page !== 1) { setData(null); setSource('skipped'); setPage(1); } }}>Skipped {data ? '(' + data.skipped + ')' : ''}</button>
     </div>
     <section className="space-y-3 rounded-xl border border-border bg-card p-4">
       <h3 className="flex items-center gap-2 font-semibold"><Target size={18}/> Personal practice</h3>
@@ -59,8 +71,9 @@ function ReviewPanel({ exam }: { exam: ReviewExam }) {
     {error && <div role="alert" className="rounded-xl border p-4 text-sm">{error} <button className="underline" onClick={() => setRetry(n => n + 1)}>Retry</button></div>}
     {!data && !error && <p aria-live="polite" className="py-8 text-center text-sm text-muted-foreground">Loading questions…</p>}
     {data && !data.data.length && <p className="rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">No eligible questions in this selection. Choose another exam or review type.</p>}
+    {bookmarkError && <p role="alert" className="text-sm text-destructive">{bookmarkError}</p>}
     {data?.data.map((q, i) => <article key={q.id} className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 sm:p-5">
-      <p className="text-xs text-muted-foreground">Question {(page - 1) * 10 + i + 1}</p>
+      <div className="flex items-center justify-between gap-2"><p className="text-xs text-muted-foreground">Question {(page - 1) * 10 + i + 1}</p><button className={button} aria-pressed={data.savedQuestionIds.includes(q.id)} disabled={!!bookmarkBusy || creating} onClick={() => void toggleBookmark(q.id)}>{data.savedQuestionIds.includes(q.id) ? <BookmarkCheck size={17}/> : <Bookmark size={17}/>} {data.savedQuestionIds.includes(q.id) ? 'Saved' : 'Save question'}</button></div>
       <div className="overflow-x-auto break-words font-semibold"><MathRenderer content={q.questionText}/></div>
       {q.questionImageUrl && <img loading="lazy" src={q.questionImageUrl} alt="Question diagram" className="max-h-64 max-w-full object-contain"/>}
       <div className="space-y-2">{q.options.map((option, index) => <div key={index} className={'rounded-lg border p-3 text-sm ' + (q.correctIndex === index ? 'border-emerald-500 bg-emerald-500/10' : q.previousIndex === index ? 'border-red-500 bg-red-500/10' : 'border-border')}>
@@ -70,7 +83,7 @@ function ReviewPanel({ exam }: { exam: ReviewExam }) {
       {q.previousIndex === null && <p className="text-sm text-muted-foreground">You skipped this question.</p>}
       {(q.explanation || q.explanationImageUrl) && <details className="rounded-lg bg-muted p-3 text-sm"><summary className="cursor-pointer font-medium">Explanation</summary>{q.explanation && <div className="mt-2 overflow-x-auto break-words"><MathRenderer content={q.explanation}/></div>}{q.explanationImageUrl && <img loading="lazy" src={q.explanationImageUrl} alt="Answer explanation" className="max-h-64 max-w-full object-contain"/>}</details>}
     </article>)}
-    {data && data.totalPages > 1 && <nav aria-label="Question pages" className="flex items-center justify-between gap-2"><button className={button} disabled={page === 1 || creating} onClick={() => { setData(null); setPage(n => n - 1); }}><ChevronLeft size={16}/>Previous</button><span className="text-sm">{page} / {data.totalPages}</span><button className={button} disabled={page >= data.totalPages || creating} onClick={() => { setData(null); setPage(n => n + 1); }}>Next<ChevronRight size={16}/></button></nav>}
+    {data && data.totalPages > 1 && <nav aria-label="Question pages" className="flex items-center justify-between gap-2"><button className={button} disabled={page === 1 || creating || !!bookmarkBusy} onClick={() => { setData(null); setPage(n => n - 1); }}><ChevronLeft size={16}/>Previous</button><span className="text-sm">{page} / {data.totalPages}</span><button className={button} disabled={page >= data.totalPages || creating || !!bookmarkBusy} onClick={() => { setData(null); setPage(n => n + 1); }}>Next<ChevronRight size={16}/></button></nav>}
   </section>;
 }
 
@@ -90,7 +103,7 @@ function LearningContent() {
     return () => controller.abort();
   }, [page, retry]);
   return <div className="mx-auto max-w-6xl space-y-5">
-    <header className="space-y-2"><p className="text-sm font-medium text-brand-700 dark:text-brand-400">Personal learning</p><h1 className="text-2xl font-bold sm:text-3xl">Mistake notebook</h1><p className="text-sm text-muted-foreground">Learn from your mistakes and practise at your own pace.</p><Link href="/courses/practice" className="inline-block text-sm font-medium underline underline-offset-4">Open practice history</Link></header>
+    <header className="space-y-2"><p className="text-sm font-medium text-brand-700 dark:text-brand-400">Personal learning</p><h1 className="text-2xl font-bold sm:text-3xl">Mistake notebook</h1><p className="text-sm text-muted-foreground">Learn from your mistakes and practise at your own pace.</p><Link href="/courses/practice" className="inline-block text-sm font-medium underline underline-offset-4">Open practice history</Link><Link href="/courses/learning/saved" className="ml-4 inline-block text-sm font-medium underline underline-offset-4">Saved questions</Link></header>
     <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
       <section className="min-w-0 self-start space-y-3 rounded-xl border border-border bg-card p-4">
         <h2 className="flex items-center gap-2 font-semibold"><BookOpen size={18}/> Your published exams</h2>
