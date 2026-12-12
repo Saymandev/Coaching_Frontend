@@ -60,20 +60,20 @@ export const navigationItems = [
     items: [
       { name: 'Courses', href: '/admin/courses', icon: BookOpen },
       { name: 'Batches', href: '/admin/batches', icon: TableProperties },
-      { name: 'Content Library', href: '/admin/content', icon: Layers },
-      { name: 'Live Classes', href: '/admin/live-classes', icon: Video },
+      { name: 'Content library', href: '/admin/content', icon: Layers },
+      { name: 'Live classes', href: '/admin/live-classes', icon: Video },
     ],
   },
   {
     name: 'Exams & results',
     items: [
       { name: 'Exams', href: '/admin/exams', icon: FileText },
-      { name: 'Question Bank', href: '/admin/question-bank', icon: Database },
+      { name: 'Question bank', href: '/admin/question-bank', icon: Database },
       { name: 'Results', href: '/admin/results', icon: BarChart3 },
-      { name: 'Academic Rank', href: '/admin/academic-leaderboard', icon: Trophy },
+      { name: 'Academic rank', href: '/admin/academic-leaderboard', icon: Trophy },
       { name: 'Academic performance', href: '/admin/academic-performance', icon: BarChart3 },
       { name: 'Student performance', href: '/admin/student-performance', icon: Activity },
-      { name: 'OMR Scan', href: '/admin/offline-exams', icon: Printer },
+      { name: 'OMR scan', href: '/admin/offline-exams', icon: Printer },
       { name: 'Assignments', href: '/admin/assignments', icon: ClipboardList },
       { name: 'XP leaderboard', href: '/admin/gamification', icon: Gamepad2 },
     ],
@@ -85,7 +85,7 @@ export const navigationItems = [
       { name: 'Payments', href: '/admin/payments', icon: CreditCard },
       { name: 'Outstanding fees', href: '/admin/overdue-payments', icon: Wallet },
       { name: 'Coupons', href: '/admin/payments/coupons', icon: Layers },
-      { name: 'Financial Reports', href: '/admin/reports', icon: ClipboardList },
+      { name: 'Financial reports', href: '/admin/reports', icon: ClipboardList },
     ],
   },
   {
@@ -100,9 +100,9 @@ export const navigationItems = [
   {
     name: 'Administration',
     items: [
-      { name: 'Active Sessions', href: '/admin/sessions', icon: Activity },
-      { name: 'Audit Logs', href: '/admin/audit-logs', icon: ShieldAlert },
-      { name: 'Landing Page', href: '/admin/landing', icon: Layers },
+      { name: 'Active sessions', href: '/admin/sessions', icon: Activity },
+      { name: 'Audit logs', href: '/admin/audit-logs', icon: ShieldAlert },
+      { name: 'Landing page', href: '/admin/landing', icon: Layers },
       { name: 'Reviews', href: '/admin/reviews', icon: MessageSquareHeart },
       { name: 'Promotion', href: '/admin/promotion', icon: Gift },
       { name: 'Branding', href: '/admin/branding', icon: Layers },
