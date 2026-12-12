@@ -35,14 +35,14 @@ export const useCourses = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['courses'] });
       toast({
-        title: "Curriculum Initialized",
-        description: "Course structural framework added successfully.",
+        title: "Course created",
+        description: "The course has been created.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Initialization Failed",
-        description: error.response?.data?.message || "Failed to create curriculum framework.",
+        title: "Could not create course",
+        description: error.response?.data?.message || "Please check the course details.",
         variant: "destructive",
       });
     },
@@ -54,8 +54,8 @@ export const useCourses = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['courses'] });
       toast({
-        title: "Curriculum Updated",
-        description: "Course metadata successfully updated.",
+        title: "Course updated",
+        description: "Course details saved.",
       });
     },
     onError: (error: any) => {
@@ -72,13 +72,13 @@ export const useCourses = (params?: any) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['courses'] });
       toast({
-        title: "Curriculum Expunged",
-        description: "Course permanently removed from index.",
+        title: "Course deleted",
+        description: "The course has been deleted.",
       });
     },
     onError: () => {
       toast({
-        title: "Expulsion Failed",
+        title: "Could not delete course",
         description: "Failed to remove course.",
         variant: "destructive",
       });
@@ -92,14 +92,14 @@ export const useCourses = (params?: any) => {
       queryClient.invalidateQueries({ queryKey: ['courses'] });
       queryClient.invalidateQueries({ queryKey: ['curriculum'] });
       toast({
-        title: "Matrix Synchronized",
-        description: "Course curriculum successfully integrated into the database.",
+        title: "Curriculum saved",
+        description: "Course content has been saved.",
       });
     },
     onError: (error: any) => {
       toast({
-        title: "Synchronization Failed",
-        description: error.response?.data?.message || "Failed to update curriculum matrix.",
+        title: "Could not save curriculum",
+        description: error.response?.data?.message || "Please try again.",
         variant: "destructive",
       });
     },
