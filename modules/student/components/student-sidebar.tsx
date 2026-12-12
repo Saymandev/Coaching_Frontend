@@ -75,6 +75,9 @@ export const StudentSidebar = () => {
   const { syndicate, isLoading: isGamificationLoading } = useGamification();
 
   useMobileSidebar();
+  const activeHref = studentNavItems.flatMap(section => section.items)
+    .filter(item => pathname === item.href || (item.href !== '/courses' && pathname.startsWith(item.href + '/')))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   const currentLevel = syndicate?.level || 1;
   const currentXP = syndicate?.totalXP || syndicate?.xp || 0;
@@ -92,7 +95,7 @@ export const StudentSidebar = () => {
           : 0
       }}
       className={cn(
-        "fixed left-0 top-0 h-screen bg-background border-r border-border dark:border-border/50 z-50 flex flex-col transition-all duration-500 ease-in-out shadow-[10px_0_30px_rgba(0,0,0,0.5)]",
+        "fixed left-0 top-0 h-dvh bg-background border-r border-border dark:border-border/50 z-50 flex flex-col transition-all duration-300 ease-in-out",
         !isSidebarOpen && "items-center",
         "lg:translate-x-0",
         !isSidebarOpen ? "-translate-x-full lg:translate-x-0" : "translate-x-0"
@@ -124,7 +127,9 @@ export const StudentSidebar = () => {
           variant="ghost"
           size="icon"
           onClick={toggleSidebar}
-          className="h-8 w-8 hover:bg-muted/50 border border-border dark:border-border/50 rounded-lg"
+          aria-label={isSidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+          aria-expanded={isSidebarOpen}
+          className="h-10 w-10 shrink-0 hover:bg-muted/50 border border-border dark:border-border/50 rounded-lg"
         >
           <ChevronLeft className={cn("h-4 w-4 transition-transform duration-500", !isSidebarOpen && "rotate-180")} />
         </Button>
@@ -137,22 +142,22 @@ export const StudentSidebar = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="px-6 mb-8"
+            className="px-4 mb-3"
           >
-            <div className="p-5 rounded-3xl bg-muted/10 border border-border dark:border-border/50 relative group overflow-hidden">
+            <div className="p-3 rounded-xl bg-muted/10 border border-border dark:border-border/50 relative group overflow-hidden">
                <div className="absolute top-0 right-0 p-8 -m-4 bg-brand-500/5 blur-2xl rounded-full group-hover:scale-150 transition-all duration-700" />
 
                <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
                      <div className="flex flex-col">
-                        <span className="text-xs font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground mb-1">XP Level</span>
+                        <span className="text-xs font-medium text-muted-foreground mb-1">XP level</span>
                         <span className="text-xl font-black italic text-foreground tracking-tighter">Level {currentLevel}</span>
                      </div>
                      <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-muted/30"><img src="/logo.png?v=20261019" alt="Logo" className="w-full h-full object-contain p-1" /></div>
                   </div>
 
                   <div className="space-y-2">
-                     <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest">
+                     <div className="flex items-center justify-between text-xs font-medium">
                         <span className="text-muted-foreground dark:text-muted-foreground">Total XP</span>
                         <span className="text-brand-700 dark:text-brand-500">{currentXP} / {xpThreshold}</span>
                      </div>
@@ -171,11 +176,11 @@ export const StudentSidebar = () => {
       </AnimatePresence>
 
       {/* Navigation */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-8 custom-scrollbar-emerald">
+      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-3 space-y-4 custom-scrollbar-emerald">
         {studentNavItems.map((section, idx) => (
           <div key={idx} className="space-y-3">
             {isSidebarOpen && (
-              <h3 className="px-4 text-xs font-black uppercase tracking-[0.4em] text-muted-foreground dark:text-muted-foreground">
+              <h3 className="px-3 text-xs font-medium text-muted-foreground">
                 {section.name}
               </h3>
             )}
@@ -186,7 +191,7 @@ export const StudentSidebar = () => {
                   key={item.href}
                   item={item}
                   isOpen={isSidebarOpen}
-                  isActive={pathname === item.href || (item.href !== '/courses' && pathname.startsWith(item.href))}
+                  isActive={activeHref === item.href}
                 />
               ))}
             </div>
@@ -199,8 +204,9 @@ export const StudentSidebar = () => {
         <div className={cn("flex flex-col gap-2", !isSidebarOpen && "items-center")}>
           <Button
             variant="ghost"
+            aria-label="Sign out"
             className={cn(
-              "w-full justify-start gap-4 h-12 rounded-xl text-red-500/60 hover:text-red-400 hover:bg-red-500/5 transition-all",
+              "w-full justify-start gap-4 h-12 rounded-xl text-destructive hover:text-destructive hover:bg-red-500/5 transition-all",
               !isSidebarOpen && "justify-center px-0 h-10 w-10"
             )}
             onClick={() => {
@@ -209,7 +215,7 @@ export const StudentSidebar = () => {
             }}
           >
              <LogOut className="h-5 w-5" />
-             {isSidebarOpen && <span className="text-[10px] font-black uppercase tracking-widest leading-none">Logout</span>}
+             {isSidebarOpen && <span className="text-sm font-medium leading-none">Sign out</span>}
           </Button>
 
           {isSidebarOpen && (
@@ -231,10 +237,13 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
   return (
     <Link
       href={item.href}
+      aria-label={item.name}
+      aria-current={isActive ? 'page' : undefined}
+      title={!isOpen ? item.name : undefined}
       className={cn(
-        "flex items-center gap-4 px-4 h-11 rounded-[1.2rem] transition-all group relative overflow-hidden",
+        "flex items-center gap-3 px-3 h-11 rounded-lg transition-all group relative overflow-hidden",
         isActive
-          ? "bg-brand-500 text-black font-bold shadow-[0_10px_20px_rgba(16,185,129,0.2)]"
+          ? "bg-brand-500 text-black font-medium"
           : "text-muted-foreground hover:bg-muted hover:text-foreground",
         !isOpen && "justify-center px-0 h-12 w-12"
       )}
