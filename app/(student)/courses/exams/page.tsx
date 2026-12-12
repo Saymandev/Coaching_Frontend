@@ -129,20 +129,20 @@ export default function StudentExamsPage() {
                <div className="h-10 w-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
                   <ShieldCheck className="h-5 w-5 text-brand-700 dark:text-brand-500" />
                </div>
-               <h1 className="min-w-0 text-2xl md:text-3xl font-black uppercase italic tracking-tighter text-foreground">Evaluation <span className="text-brand-700 dark:text-brand-500 text-3xl md:text-4xl">Matrix</span></h1>
+               <h1 className="min-w-0 text-2xl text-foreground text-2xl sm:text-3xl font-semibold tracking-tight">Exams</h1>
             </div>
-            <p className="text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] md:tracking-[0.25em] md:ml-12 opacity-60 italic leading-relaxed">Scholarly Verification & Tactical Assessments</p>
+            <p className="text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] md:tracking-[0.25em] md:ml-12 opacity-60 italic leading-relaxed">View available exams and your past attempts.</p>
          </div>
 
          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full xl:w-auto mt-2 xl:mt-0">
            <div className="flex flex-1 sm:flex-none items-center justify-between sm:justify-start gap-3 sm:gap-4 bg-muted/50 border border-border dark:border-border/50 p-3 sm:p-4 rounded-2xl">
                <div className="flex flex-col">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">Engagement Rate</span>
+                  <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground">Engagement Rate</span>
                   <span className="text-lg font-black text-foreground italic">{(pastExams.length / (exams.length || 1) * 100).toFixed(0)}%</span>
                </div>
                <div className="h-8 w-px bg-muted/50" />
                <div className="flex flex-col items-end sm:items-start">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40">Active Cycles</span>
+                  <span className="text-sm font-medium text-muted-foreground dark:text-muted-foreground">Active Cycles</span>
                   <span className="text-lg font-black text-brand-700 dark:text-brand-500 italic">{activeExams.length}</span>
                </div>
             </div>
@@ -178,7 +178,7 @@ export default function StudentExamsPage() {
         <section className="space-y-6">
            <div className="flex items-center gap-3 px-2">
               <Zap className="h-4 w-4 text-brand-700 dark:text-brand-500 animate-pulse" />
-              <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500">Ongoing Protocols</h2>
+              <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-brand-700 dark:text-brand-500">Available exams</h2>
            </div>
            <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
               {activeExams.map((exam: any) => (
@@ -192,11 +192,11 @@ export default function StudentExamsPage() {
                                {exam.title}
                             </h3>
                              <div className="flex flex-wrap gap-2">
-                               <Badge variant="outline" className="bg-brand-500/10 border-brand-500/20 text-brand-700 dark:text-brand-500 text-[8px] font-black uppercase tracking-widest">
+                               <Badge variant="outline" className="bg-brand-500/10 border-brand-500/20 text-brand-700 dark:text-brand-500 text-sm font-medium">
                                    BATCH: {exam.batch?.name}
                                </Badge>
                                {exam.isPracticeMode && (
-                                 <Badge variant="outline" className="bg-blue-500/10 border-blue-500/20 text-blue-700 dark:text-blue-500 text-[8px] font-black uppercase tracking-widest">
+                                 <Badge variant="outline" className="bg-blue-500/10 border-blue-500/20 text-blue-700 dark:text-blue-500 text-sm font-medium">
                                      PRACTICE MODE
                                  </Badge>
                                )}
@@ -209,11 +209,11 @@ export default function StudentExamsPage() {
 
                       <div className="grid grid-cols-2 gap-4">
                          <div className="flex flex-col">
-                            <span className="text-[8px] font-black text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest uppercase">Duration</span>
+                            <span className="text-[8px] font-black text-muted-foreground dark:text-muted-foreground uppercase tracking-widest uppercase">Duration</span>
                             <span className="text-[11px] font-bold text-foreground uppercase italic">{exam.duration} Minutes</span>
                          </div>
                          <div className="flex flex-col">
-                            <span className="text-[8px] font-black text-muted-foreground dark:text-muted-foreground/40 uppercase tracking-widest uppercase">Total Marks</span>
+                            <span className="text-[8px] font-black text-muted-foreground dark:text-muted-foreground uppercase tracking-widest uppercase">Total Marks</span>
                             <span className="text-[11px] font-bold text-foreground uppercase italic">{exam.totalMarks} Points</span>
                          </div>
                       </div>
@@ -236,7 +236,7 @@ export default function StudentExamsPage() {
       <section className="space-y-6">
             <div className="flex items-center gap-3 px-2">
                <History className="h-4 w-4 text-purple-700 dark:text-purple-400" />
-               <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-purple-700 dark:text-purple-400">Mission History</h2>
+               <h2 className="text-[11px] font-black uppercase tracking-[0.3em] text-purple-700 dark:text-purple-400">Exam history</h2>
             </div>
 
             <div className="space-y-4">
@@ -264,7 +264,7 @@ export default function StudentExamsPage() {
                          <div className="min-w-0 flex flex-col gap-1">
                             <span className="truncate text-sm font-black uppercase italic tracking-tighter text-foreground leading-none">{exam.title}</span>
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-[8px] font-black text-muted-foreground dark:text-muted-foreground/30 uppercase tracking-widest">
+                              <span className="text-[8px] font-black text-muted-foreground dark:text-muted-foreground uppercase tracking-widest">
                                 {isGraded ? 'EVALUATION COMPLETE' : result ? 'TERMINATED - PENDING GRADING' : 'CYCLE TERMINATED'}
                               </span>
                               {isGraded && (
@@ -306,7 +306,7 @@ export default function StudentExamsPage() {
                }) : (
                  <div className="p-12 text-center border-2 border-dashed border-border dark:border-border/50 rounded-[2.5rem] opacity-10">
                     <History className="h-8 w-8 mx-auto mb-3" />
-                    <p className="text-[9px] font-black uppercase tracking-[0.25em]">Identity timeline clear.</p>
+                    <p className="text-[9px] font-black uppercase tracking-[0.25em]">No exam history yet.</p>
                  </div>
                )}
             </div>
@@ -315,7 +315,7 @@ export default function StudentExamsPage() {
       {/* Tactical Pagination HUD */}
       {pagination && pagination.totalPages > 1 && (
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 pt-7 sm:pt-10 border-t border-border dark:border-border/50">
-          <div className="max-w-full truncate text-[8px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.4em] text-muted-foreground dark:text-muted-foreground/30 bg-muted/50 px-4 sm:px-6 py-3 rounded-full border border-border dark:border-border/50">
+          <div className="max-w-full truncate text-[8px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.4em] text-muted-foreground dark:text-muted-foreground bg-muted/50 px-4 sm:px-6 py-3 rounded-full border border-border dark:border-border/50">
             Evaluation BATCH <span className="text-brand-700 dark:text-brand-500">{pagination.page}</span> / {pagination.totalPages}
             <span className="mx-3 opacity-20">|</span>
             Total Cycles: <span className="text-brand-700 dark:text-brand-500">{pagination.total}</span>
@@ -330,7 +330,7 @@ export default function StudentExamsPage() {
               }}
               disabled={pagination.page === 1}
               aria-label="Previous page"
-              className="h-12 sm:h-14 px-3 sm:px-8 rounded-xl sm:rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all"
+              className="h-12 sm:h-14 px-3 sm:px-8 rounded-xl sm:rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[9px] sm:text-sm font-medium transition-all"
             >
               <span className="hidden sm:inline">Previous BATCH</span><span className="sm:hidden">Previous</span>
             </Button>
@@ -359,7 +359,7 @@ export default function StudentExamsPage() {
                   );
                 }
                 if (p === 2 || p === pagination.totalPages - 1) {
-                  return <span key={p} className="text-muted-foreground dark:text-muted-foreground/20">...</span>;
+                  return <span key={p} className="text-muted-foreground dark:text-muted-foreground">...</span>;
                 }
                 return null;
               })}
@@ -373,7 +373,7 @@ export default function StudentExamsPage() {
               }}
               disabled={pagination.page === pagination.totalPages}
               aria-label="Next page"
-              className="h-12 sm:h-14 px-3 sm:px-8 rounded-xl sm:rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[9px] sm:text-[10px] font-black uppercase tracking-widest transition-all"
+              className="h-12 sm:h-14 px-3 sm:px-8 rounded-xl sm:rounded-2xl bg-muted/50 border border-border hover:bg-brand-500/10 hover:text-brand-500 disabled:opacity-20 text-[9px] sm:text-sm font-medium transition-all"
             >
               <span className="hidden sm:inline">Next BATCH</span><span className="sm:hidden">Next</span>
             </Button>
