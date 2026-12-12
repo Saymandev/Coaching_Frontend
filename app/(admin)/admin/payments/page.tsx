@@ -112,11 +112,11 @@ export default function PaymentsPage() {
   ];
 
   const handleFilterChange = (newFilters: Record<string, any>) => {
-    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
-    if (newFilters.status !== undefined) setStatusFilter(newFilters.status);
-    if (newFilters.method !== undefined) setMethodFilter(newFilters.method);
-    if (newFilters.startDate !== undefined) setFromDate(newFilters.startDate);
-    if (newFilters.endDate !== undefined) setToDate(newFilters.endDate);
+    setSearchTerm(newFilters.search ?? '');
+    setStatusFilter(newFilters.status ?? 'all');
+    setMethodFilter(newFilters.method ?? 'all');
+    setFromDate(newFilters.startDate ?? '');
+    setToDate(newFilters.endDate ?? '');
     setPage(1);
   };
 

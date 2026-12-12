@@ -598,10 +598,11 @@ export default function ResultsPage() {
   ];
 
   const handleFilterChange = (newFilters: Record<string, any>) => {
-    if (newFilters.search !== undefined) setSearchTerm(newFilters.search);
-    if (newFilters.courseId !== undefined) {
-       setSelectedCourseId(newFilters.courseId);
-       setSelectedBatchIds([]); // Reset on course change
+    setSearchTerm(newFilters.search ?? '');
+    const nextCourseId = newFilters.courseId && newFilters.courseId !== 'all' ? newFilters.courseId : null;
+    if (nextCourseId !== selectedCourseId) {
+       setSelectedCourseId(nextCourseId);
+       setSelectedBatchIds([]); // Reset only when course changes
        setSelectedExamIds([]);
     }
     setResultSource(newFilters.source === 'omr' || newFilters.source === 'online' ? newFilters.source : 'all');

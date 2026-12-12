@@ -103,3 +103,31 @@ test('question bank and reports preserve accessible responsive controls', () => 
   assert.ok(reports.includes('Official exams ({officialCount})'));
   assert.ok(reports.includes('Practice exams ({practiceCount})'));
 });
+
+test('admin payment and exam filter removal clears omitted fields', () => {
+  const vm = require('node:vm');
+  for (const [path, setters, expected] of [
+    ['app/(admin)/admin/payments/page.tsx', ['setSearchTerm','setStatusFilter','setMethodFilter','setFromDate','setToDate','setPage'], ['roll','all','all','','',1]],
+    ['app/(admin)/admin/exams/page.tsx', ['setSearchTerm','setCourseId','setBatchId','setExamType','setPage'], ['roll','all','all','all',1]],
+  ]) {
+    const body = read(path).split('const handleFilterChange = (newFilters: Record<string, any>) => {')[1].split('\n  };')[0];
+    const values = [];
+    vm.runInNewContext(body, { newFilters: { search:'roll' }, ...Object.fromEntries(setters.map(s=>[s,v=>values.push(v)])) });
+    assert.deepEqual(values, expected, path);
+  }
+});
+test('result filters preserve exam scope on search and reset course when cleared', () => {
+  const vm = require('node:vm');
+  const body = read('app/(admin)/admin/results/page.tsx').split('const handleFilterChange = (newFilters: Record<string, any>) => {')[1].split('\n  };')[0];
+  const run = newFilters => {
+    const calls = [];
+    const names = ['setSearchTerm','setSelectedCourseId','setSelectedBatchIds','setSelectedExamIds','setResultSource','setPage','setSelectedIds'];
+    vm.runInNewContext(body,{newFilters,selectedCourseId:'course-1',...Object.fromEntries(names.map(s=>[s,v=>calls.push([s,v])]))});
+    return JSON.parse(JSON.stringify(calls));
+  };
+  const search = run({search:'roll',courseId:'course-1',source:'omr'});
+  assert.ok(!search.some(([name])=>name==='setSelectedBatchIds'||name==='setSelectedExamIds'));
+  const reset = run({search:'roll'});
+  assert.deepEqual(reset.find(([name])=>name==='setSelectedCourseId'),['setSelectedCourseId',null]);
+  assert.deepEqual(reset.find(([name])=>name==='setSelectedExamIds'),['setSelectedExamIds',[]]);
+});

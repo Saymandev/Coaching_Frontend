@@ -37,11 +37,9 @@ export default function StudyMatrixPage() {
               <div className="p-2 rounded-xl bg-brand-500/10 border border-brand-500/20">
                  <BookOpen className="h-5 w-5 text-brand-700 dark:text-brand-400" />
               </div>
-              <h1 className="min-w-0 text-3xl font-black uppercase italic tracking-tighter leading-none">
-                Study <span className="text-brand-700 dark:text-brand-500">Matrix</span>
-              </h1>
+              <h1 className="min-w-0 text-2xl font-semibold tracking-tight sm:text-3xl">My classes</h1>
            </div>
-           <p className="ml-12 truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-muted-foreground dark:text-muted-foreground/50">Enrolled curriculum synchronization</p>
+           
         </div>
 
         <div className="flex w-full items-center gap-2 sm:gap-3 md:w-auto">
