@@ -52,6 +52,8 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
   const [paymentMethod, setPaymentMethod] = useState<string>('');
   const [transactionId, setTransactionId] = useState('');
   const [senderNumber, setSenderNumber] = useState('');
+  const gatewayNumber = typeof paymentNumbers?.[paymentMethod] === 'string' ? paymentNumbers[paymentMethod].trim() : '';
+  const gatewayConfigured = ['bkash','nagad','rocket'].includes(paymentMethod) && /^(?:\+?88)?01[3-9]\d{8}$/.test(gatewayNumber) && !/^(?:\+?88)?01700000000$/.test(gatewayNumber);
 
   const handleValidateCoupon = async () => {
     if (!couponCode) return;
@@ -110,6 +112,10 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
       toast({ title: "Missing Information", description: "Please select a Payment Method (Bkash/Nagad/Rocket).", variant: "destructive" });
       return;
     }
+    if (!gatewayConfigured) {
+      toast({ title: 'Payment number unavailable', description: 'Contact the accounts office before sending money.', variant: 'destructive' });
+      return;
+    }
     if (!transactionId) {
       toast({ title: "Missing Information", description: "Transaction ID (TxID) is required.", variant: "destructive" });
       return;
@@ -136,24 +142,16 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
   const basePrice = batch.price ?? batch.course?.price ?? 0;
   const finalPrice = discountInfo ? discountInfo.final : basePrice;
 
-  // Determine which number to display based on the selected method
-  const getGatewayNumber = () => {
-    if (!paymentMethod || isPaymentNumbersLoading || !paymentNumbers) return 'our merchant gateway';
-    if (paymentMethod === 'bkash') return `bKash (${paymentNumbers.bkash || '01700000000'})`;
-    if (paymentMethod === 'nagad') return `Nagad (${paymentNumbers.nagad || '01700000000'})`;
-    if (paymentMethod === 'rocket') return `Rocket (${paymentNumbers.rocket || '01700000000'})`;
-    return 'our merchant gateway';
-  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] border-border dark:border-border/50 bg-card shadow-2xl p-0 overflow-hidden gap-0 rounded-[2.5rem]">
+      <DialogContent className="sm:max-w-[500px] border-border dark:border-border/50 bg-card shadow-2xl p-0 overflow-y-auto gap-0 rounded-[2.5rem]">
         <DialogHeader className="p-8 pb-4">
           <DialogTitle className="text-3xl font-black uppercase italic tracking-tighter">
             Submit <span className="text-brand-700 dark:text-brand-500">Payment</span>
           </DialogTitle>
           <DialogDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/60">
-            Purchasing: {batch.course?.title}
+            {batch.enrollmentId ? 'Outstanding balance:' : 'Course:'} {batch.course?.title}
           </DialogDescription>
         </DialogHeader>
 
@@ -162,7 +160,7 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
           <div className="p-6 rounded-3xl bg-muted/50 border border-border dark:border-border/50 space-y-4">
              <div className="flex justify-between items-end">
                 <div className="space-y-1">
-                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40 block">Course Price</span>
+                   <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground dark:text-muted-foreground/40 block">{batch.enrollmentId ? 'Outstanding balance' : 'Course price'}</span>
                    <span className={discountInfo ? "text-sm text-muted-foreground dark:text-muted-foreground/30 line-through font-bold" : "text-2xl font-black italic text-foreground tracking-tighter"}>
                       ৳ {basePrice.toLocaleString()}
                    </span>
@@ -240,14 +238,14 @@ export function PurchaseRequestModal({ open, onOpenChange, batch }: PurchaseRequ
              <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10 flex gap-3">
                 <Wallet className="h-4 w-4 text-amber-700 dark:text-amber-500 shrink-0 mt-0.5" />
                 <p className="text-[9px] text-amber-700 dark:text-amber-500/80 font-bold leading-relaxed uppercase tracking-wider">
-                   Please send exactly <span className="text-amber-700 dark:text-amber-400">৳{finalPrice.toLocaleString()}</span> to <span className="text-amber-700 dark:text-amber-400">{getGatewayNumber()}</span> before submitting the verification hash.
+                   {isPaymentNumbersLoading ? 'Loading payment details…' : !paymentMethod ? 'Select a payment method to see the configured payment number.' : gatewayConfigured ? <>Send exactly <strong>৳{finalPrice.toLocaleString()}</strong> to <strong>{gatewayNumber}</strong>, then submit your transaction ID for verification.</> : 'Payment number unavailable. Contact the accounts office before sending money.'}
                 </p>
              </div>
           </div>
 
           <Button
             onClick={handleSubmit}
-            disabled={requestMutation.isPending}
+            disabled={requestMutation.isPending || !gatewayConfigured || isPaymentNumbersLoading}
             className="w-full h-14 rounded-2xl bg-brand-500 hover:bg-brand-600 text-black text-xs font-black uppercase tracking-[0.3em] transition-all shadow-xl shadow-brand-500/20"
           >
              {requestMutation.isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : (

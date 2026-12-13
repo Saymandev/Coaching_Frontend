@@ -23,6 +23,8 @@ interface BulkOmrScannerProps {
   examTitle: string;
 }
 
+const blockedFlags = new Set(['account_restricted','payment_restricted','restriction_unknown','not_enrolled']);
+const isBlocked = (item: any) => blockedFlags.has(item.flagType);
 type ScanPhase = 'upload' | 'scanning' | 'results';
 
 export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOmrScannerProps) {
@@ -225,6 +227,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
   };
 
   const handleConfirmFlagged = async (flagItem: any) => {
+    if (isBlocked(flagItem)) return;
     const studentId = selectedStudent || flagItem.detectedStudent?._id;
     if (!studentId) {
       toast({ title: 'Select a student', variant: 'destructive' });
@@ -249,6 +252,8 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
       });
 
       if (data.processed?.length !== 1) {
+        const code = String(data.skipped?.[0]?.code || '').toLowerCase();
+        if (blockedFlags.has(code)) setFlagged(prev=>prev.map((row,i)=>i===reviewingIndex?{...row,flagType:code,reason:data.skipped[0].reason}:row));
         toast({
           title: 'Result Needs Review',
           description: data.skipped?.[0]?.reason || 'This sheet was not saved.',
@@ -410,7 +415,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
           {phase === 'results' && reviewingIndex === null && (
             <div className="space-y-6">
               {/* Summary Cards */}
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <div className="p-4 rounded-2xl border border-brand-500/20 bg-brand-500/5">
                   <div className="flex items-center gap-2 mb-2">
                     <CheckCircle2 className="h-4 w-4 text-brand-500" />
@@ -423,7 +428,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                     <AlertTriangle className="h-4 w-4 text-amber-500" />
                     <span className="text-[10px] font-black uppercase tracking-widest text-amber-500">Needs Review</span>
                   </div>
-                  <span className="text-3xl font-black text-amber-500">{flagged.length}</span>
+                  <span className="text-3xl font-black text-amber-500">{flagged.filter(item=>!isBlocked(item)).length}</span>
                 </div>
                 <div className="p-4 rounded-2xl border border-red-500/20 bg-red-500/5">
                   <div className="flex items-center gap-2 mb-2">
@@ -434,6 +439,16 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                 </div>
               </div>
 
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {[
+                  ['Account restricted','account_restricted'],
+                  ['Payment restricted','payment_restricted'],
+                  ['History needs verification','restriction_unknown'],
+                  ['Not enrolled','not_enrolled'],
+                  ['OMR protected','omr_protected'],
+                  ['Duplicate sheets','duplicate']
+                ].map(([label,code])=><div key={code} className="rounded-xl border bg-card p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="text-xl font-semibold tabular-nums">{flagged.filter(item=>item.flagType===code).length}</p></div>)}
+              </div>
               {/* Auto-Saved List */}
               {autoSaved.length > 0 && (
                 <div className="space-y-2">
@@ -485,7 +500,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
                           <AlertTriangle className="h-4 w-4 text-amber-500" />
                           <div>
                             <span className="text-xs font-bold">{item.filename}</span>
-                            <p className="text-[10px] text-muted-foreground">{item.reason}</p>
+                            <p className="text-xs text-muted-foreground">{item.reason}</p>{isBlocked(item)&&<p className="mt-1 text-xs font-semibold text-destructive">Not saved · {item.detectedStudent?.name} · Roll {item.detectedStudent?.regNo}</p>}
                           </div>
                         </div>
                         <ChevronRight className="h-4 w-4 text-amber-500" />
@@ -532,6 +547,15 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
           {/* ===== FLAGGED REVIEW PANEL ===== */}
           {phase === 'results' && reviewingIndex !== null && flagged[reviewingIndex] && (() => {
             const item = flagged[reviewingIndex];
+            if (isBlocked(item)) return <section className="space-y-4">
+              <Button variant="ghost" onClick={()=>setReviewingIndex(null)}><ArrowLeft className="mr-2 h-4 w-4"/>Back to results</Button>
+              <div className="rounded-xl border border-destructive/30 bg-card p-4 space-y-2">
+                <h3 className="font-semibold text-destructive">{item.flagType==='restriction_unknown'?'Eligibility needs verification':'Result skipped'}</h3>
+                <p className="font-medium">{item.detectedStudent?.name || 'Student'} · Roll {item.detectedStudent?.regNo || 'Unknown'}</p>
+                <p className="text-sm text-muted-foreground">{item.filename}</p><p className="text-sm">{item.reason}</p>
+                <p className="text-xs text-muted-foreground">No result was saved. Account and payment restrictions cannot be overridden. Correct any verified source record and rescan if necessary.</p>
+              </div>
+            </section>;
             const sr = item.scanResult;
             // Show only ambiguous questions
             const reviewQs = sr.results.filter((r: any) => r.confidence === 'low' || r.confidence === 'medium');

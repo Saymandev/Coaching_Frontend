@@ -13,6 +13,7 @@ import { NotificationHandler } from '@/components/providers/notification-handler
 import { NotificationPopups } from '@/modules/notification/components/notification-popups';
 import { useAuthStore } from '@/store/use-auth-store';
 import api from '@/lib/api-client';
+import { PaymentAccessGate } from '@/modules/student/components/payment-access-gate';
 
 export default function StudentLayout({
   children,
@@ -35,7 +36,7 @@ export default function StudentLayout({
     useAuthStore.getState().logout();
   };
 
-  if (!token) return null; // Prevent flicker during redirect
+  if (!token || !user?.id) return null; // Prevent flicker during redirect
 
   if (user?.isAccountRestricted) {
     return (
@@ -57,6 +58,7 @@ export default function StudentLayout({
 
   return (
     <QueryProvider>
+      <PaymentAccessGate key={user.id} userId={user.id} signOut={signOutRestrictedStudent} paymentHistory={children}>
       <SocketProvider>
         <NotificationHandler />
         <NotificationPopups />
@@ -93,6 +95,7 @@ export default function StudentLayout({
           
         </div>
       </SocketProvider>
+      </PaymentAccessGate>
     </QueryProvider>
   );
 }

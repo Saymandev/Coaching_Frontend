@@ -112,6 +112,7 @@ export const ResultService = {
     search?: string;
     minExams?: number;
     maxExams?: number;
+    studentStatus?: 'active' | 'restricted' | 'all';
   }, signal?: AbortSignal) => {
     const { data } = await api.post('/result/admin-academic-leaderboard', payload, { signal, timeout: 60000 });
     return data;
