@@ -1,3 +1,4 @@
+import api from '@/lib/api-client';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -23,6 +24,10 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedStudent, setSelectedStudent] = useState<string | null>(null);
   const [marks, setMarks] = useState('');
+  const eligibility=useQuery<{allowed:boolean;code:string;reason:string}>({
+    queryKey:['offline-eligibility',examId,selectedStudent],queryFn:async({signal})=>(await api.get('/omr/eligibility',{params:{examId,studentId:selectedStudent},signal})).data,
+    enabled:open&&!!selectedStudent,staleTime:0,retry:false,
+  });
   const [localSubmittedIds, setLocalSubmittedIds] = useState<Set<string>>(new Set());
   
   const queryClient = useQueryClient();
@@ -49,7 +54,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
 
   const submitMutation = useMutation({
     mutationFn: async () => {
-      if (!selectedStudent || !marks) throw new Error("Missing parameters");
+      if (!selectedStudent || !marks || !eligibility.data?.allowed || eligibility.isFetching || eligibility.isError) throw new Error('Exam eligibility must be verified.');
       return ResultService.submitOfflineResult({
         examId,
         studentId: selectedStudent,
@@ -74,7 +79,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
     onError: (error: any) => {
       const errorMsg = error?.response?.data?.message || error?.message || "Failed to commit assessment.";
       toast({
-        title: "⛔ Duplicate Entry Blocked",
+        title: "Marks not saved",
         description: errorMsg,
         variant: "destructive",
         duration: 6000,
@@ -87,6 +92,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!eligibility.data?.allowed || eligibility.isFetching || eligibility.isError) return;
     if (Number(marks) > totalMarks) {
       toast({
         title: "Validation Error",
@@ -182,6 +188,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                    </Button>
                 </div>
 
+                {(!eligibility.data?.allowed || eligibility.isFetching || eligibility.isError) && <div role="alert" className="rounded-xl border p-3 text-sm"><p>{eligibility.isFetching?'Checking exam-time eligibility…':eligibility.isError?'Could not verify eligibility.':eligibility.data?.reason}</p>{eligibility.isError&&<Button type="button" variant="outline" onClick={()=>void eligibility.refetch()}>Retry</Button>}</div>}
                 <div className="space-y-2">
                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Marks Obtained (Out of {totalMarks})</label>
                    <Input 
@@ -190,6 +197,7 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                      step="0.5"
                      min="0"
                      max={totalMarks}
+                     disabled={!eligibility.data?.allowed || eligibility.isFetching || eligibility.isError}
                      value={marks}
                      onChange={(e) => setMarks(e.target.value)}
                      className="h-16 text-center text-xl font-black bg-muted/50 border-border focus:border-brand-500/50 rounded-2xl"
@@ -197,13 +205,13 @@ export function OfflineEntryModal({ open, onOpenChange, examId, batchId, examTit
                    />
                 </div>
 
-                <Button 
+                {eligibility.data?.allowed===true && !eligibility.isError && <Button 
                   type="submit" 
-                  disabled={submitMutation.isPending || !marks}
+                  disabled={submitMutation.isPending || !marks || eligibility.isFetching}
                   className="w-full h-14 rounded-2xl bg-brand-500 text-black font-black uppercase tracking-[0.2em] hover:bg-brand-600 transition-all shadow-xl shadow-brand-500/20"
                 >
                   {submitMutation.isPending ? 'Saving...' : 'Save marks'}
-                </Button>
+                </Button>}
              </form>
           )}
         </div>
