@@ -241,3 +241,17 @@ test('compact mistake notebook retains paging and uses valid available practice 
   assert.ok(page.includes('aria-label="Question pages"'));
   assert.ok(page.includes('aria-label="Exam pages"'));
 });
+
+test('exam selector is a responsive modal without a persistent sidebar or changing selection during pagination', () => {
+  const page = read('app/(student)/courses/learning/page.tsx');
+  assert.ok(page.includes('<Dialog open={open}'));
+  assert.ok(page.includes('<DialogTrigger asChild>'));
+  assert.ok(page.includes('<DialogContent'));
+  assert.ok(page.includes('max-sm:bottom-0'));
+  assert.ok(page.includes('sm:max-w-xl'));
+  assert.ok(page.includes('setSelected(exam); setOpen(false);'));
+  assert.ok(page.includes('setSelected(current => current ??'));
+  assert.ok(page.includes('disabled={reviewBusy}'));
+  assert.ok(!page.includes('lg:grid-cols-[minmax(0,0.85fr)'));
+  assert.ok(page.includes('onBusyChange={setReviewBusy}'));
+});
