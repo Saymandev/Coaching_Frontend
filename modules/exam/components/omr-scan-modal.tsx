@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import api from '@/lib/api-client';
+import { useQuery } from '@tanstack/react-query';
 import { assessCameraFrame } from './omr-camera-quality';
 
 interface OmrScanModalProps {
@@ -23,6 +24,11 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
   const [students, setStudents] = useState<any[]>([]);
   const [selectedStudent, setSelectedStudent] = useState<string>('');
   const [isSaving, setIsSaving] = useState(false);
+  const eligibility = useQuery<{allowed:boolean;code:string;reason:string}>({
+    queryKey:['offline-eligibility',examId,selectedStudent],
+    queryFn:async({signal})=>(await api.get('/omr/eligibility',{params:{examId,studentId:selectedStudent},signal})).data,
+    enabled:open && !!selectedStudent && !!scanResult, staleTime:0, retry:false,
+  });
   const [progressLabel, setProgressLabel] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -286,6 +292,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
       return;
     }
 
+    if (!eligibility.data?.allowed || eligibility.isFetching || eligibility.isError) return;
     setIsSaving(true);
     try {
       const { data } = await api.post(`/result/bulk-offline`, {
@@ -308,10 +315,10 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           variant: 'destructive',
           duration: 6000,
         });
-      } else {
+      } else if (data.processed?.length === 1) {
         toast({ title: '✅ Result Saved', description: 'OMR result saved successfully.' });
         onOpenChange(false);
-      }
+      } else { toast({title:'Result not saved',variant:'destructive'}); }
     } catch (error: any) {
       toast({ 
         title: '⛔ Save Failed', 
@@ -494,6 +501,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 </div>
               </div>
 
+              {selectedStudent && (eligibility.isFetching || eligibility.isError || eligibility.data?.allowed===false) && <div role="alert" className="rounded-xl border p-3 text-sm"><p className={eligibility.data?.allowed===false?'text-destructive':''}>{eligibility.isFetching?'Checking exam-time eligibility…':eligibility.isError?'Could not verify eligibility.':eligibility.data?.reason}</p>{eligibility.isError&&<Button variant="outline" size="sm" onClick={()=>void eligibility.refetch()}>Retry</Button>}</div>}
               {scanResult.requiresReview && <p role="alert" className="rounded-xl border border-amber-500 p-3 text-sm">
                 This scan needs review. Check the student roll and flagged answers against the original sheet before saving.
               </p>}
@@ -554,14 +562,14 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 >
                   Scan Another
                 </Button>
-                <Button 
+                {eligibility.data?.allowed===true && !eligibility.isError && <Button 
                   onClick={handleSave}
-                  disabled={isSaving || !selectedStudent}
+                  disabled={isSaving || !selectedStudent || eligibility.isFetching}
                   className="bg-brand-500 hover:bg-brand-600 text-black text-xs font-black uppercase tracking-widest w-full sm:w-auto"
                 >
                   {isSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                   Confirm & Save
-                </Button>
+                </Button>}
               </div>
             </div>
           )}
