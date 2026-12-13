@@ -41,6 +41,6 @@ test('student result renders duplicate banner, question status and PDF transcrip
 });
 test('ordinary wrong, skipped and online MULTIPLE answers retain their status; open exam solutions remain locked', () => {
   for (const [source,answer] of [['omr','B'],['omr',''],['online','MULTIPLE']]) assert.doesNotMatch(render(source,answer),/Duplicate mark/);
-  const html=render('omr','MULTIPLE','ongoing'); assert.match(html,/Analysis Locked/); assert.doesNotMatch(html,/Pick one/);
+  const html=render('omr','MULTIPLE','ongoing'); assert.match(html,/Answers not yet available/); assert.doesNotMatch(html,/Pick one/); assert.doesNotMatch(html,/>One<|>Two<|Your Pick/);
 });
 test.after(() => { Module._load=originalLoad; if(previousTs) require.extensions['.ts']=previousTs; else delete require.extensions['.ts']; if(previousTsx) require.extensions['.tsx']=previousTsx; else delete require.extensions['.tsx']; });
