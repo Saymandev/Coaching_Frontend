@@ -34,6 +34,7 @@ type AcademicEntry = {
   examsTaken: number;
   percentage: number;
   rank: number;
+  accountRestricted?: boolean;
 };
 
 const LIMIT_OPTIONS = [25, 50, 100];
@@ -54,6 +55,8 @@ export default function AdminAcademicLeaderboardPage() {
 
   // Leaderboard result limit
   const [limit, setLimit] = useState(25);
+  const [studentStatus, setStudentStatus] = useState<'active' | 'restricted' | 'all'>('active');
+  const statusLabel = studentStatus === 'active' ? 'Currently eligible students' : studentStatus === 'restricted' ? 'Account-restricted students' : 'All recorded students';
   const [pageSelection, setPageSelection] = useState({ key: '', page: 1 });
 
   // Exam attendance filters
@@ -109,6 +112,7 @@ export default function AdminAcademicLeaderboardPage() {
   });
 
   const payload = {
+    studentStatus,
     batchIds: selectedBatchIds,
     examIds: selectedExamIds,
     from: from || undefined,
@@ -235,6 +239,7 @@ export default function AdminAcademicLeaderboardPage() {
 
     // Existing leaderboard limit
     setLimit(25);
+    setStudentStatus('active');
 
     // Reset exam attendance filter
     setMinExams(3);
@@ -336,7 +341,7 @@ export default function AdminAcademicLeaderboardPage() {
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(16);
       pdf.text(
-        'Academic Leaderboard',
+        studentStatus === 'active' ? 'Academic Leaderboard' : 'Historical Score Comparison',
         margin,
         y,
       );
@@ -347,6 +352,7 @@ export default function AdminAcademicLeaderboardPage() {
       pdf.setFontSize(9);
 
       const meta = [
+        `Student scope: ${statusLabel}`,
         `Batches: ${filterSummary.batches}`,
         `Exams: ${filterSummary.exams}`,
         `Exam Attendance: ${filterSummary.examCount}`,
@@ -461,7 +467,7 @@ export default function AdminAcademicLeaderboardPage() {
 
         const row = [
           `#${entry.rank}`,
-          entry.fullName || 'Student',
+          (entry.fullName || 'Student') + (entry.accountRestricted ? ' (Restricted)' : ''),
           [
             entry.coachingId,
             entry.omrRoll,
@@ -558,6 +564,10 @@ export default function AdminAcademicLeaderboardPage() {
         </div>
       </div>
 
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4">
+        <div className="min-w-0"><p className="font-medium">{studentStatus === 'active' ? 'Current academic ranking' : 'Historical score comparison'}</p><p className="text-xs text-muted-foreground">{studentStatus === 'active' ? 'Current eligible accounts and enrollments only.' : 'Comparison of recorded scores, not the official active ranking.'} Batch filters use recorded enrollment membership.</p></div>
+        <label className="w-full text-sm sm:w-64">Student status<select aria-label="Student status" className="mt-1 min-h-11 w-full rounded-lg border bg-background px-3" value={studentStatus} onChange={e=>setStudentStatus(e.target.value as typeof studentStatus)}><option value="active">Currently eligible</option><option value="restricted">Account restricted</option><option value="all">All recorded students</option></select></label>
+      </section>
       {/* Filters */}
       <section className="grid items-start gap-4 xl:grid-cols-[1.1fr_1.1fr_0.8fr]">
         {/* Batches */}
@@ -987,7 +997,7 @@ export default function AdminAcademicLeaderboardPage() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold">
                       {entry.fullName ||
-                        'Student'}
+                        'Student'}{entry.accountRestricted && <span className="ml-2 text-xs text-destructive">Restricted</span>}
                     </p>
 
                     <p className="text-xs text-muted-foreground">
