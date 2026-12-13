@@ -230,3 +230,14 @@ test('learning overview uses bounded real API previews with explicit metric scop
   assert.ok(page.includes('controller.abort()'));
   assert.ok(read('modules/student/components/student-sidebar.tsx').includes("href: '/courses/learning/overview'"));
 });
+
+test('compact mistake notebook retains paging and uses valid available practice sizes', () => {
+  const page = read('app/(student)/courses/learning/page.tsx');
+  assert.ok(page.includes('Search exams on this page'));
+  assert.ok(page.includes('aria-label="Select exam"'));
+  assert.ok(page.includes('max-h-[24rem]'));
+  assert.ok(page.includes('n <= maxCount'));
+  assert.ok(page.includes('aria-label="Practice question count"'));
+  assert.ok(page.includes('aria-label="Question pages"'));
+  assert.ok(page.includes('aria-label="Exam pages"'));
+});

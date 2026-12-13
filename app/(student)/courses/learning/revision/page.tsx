@@ -52,12 +52,12 @@ function RevisionContent() {
     <header className="space-y-2">
       <p className="text-sm font-medium text-brand-700 dark:text-brand-400">Personal learning</p>
       <h1 className="text-2xl font-bold sm:text-3xl">Revision center</h1>
-      <p className="text-sm text-muted-foreground">Revise saved questions at spaced intervals. Five successful scheduled reviews mark a question as mastered. Incorrect or skipped answers restart the sequence.</p>
+      <p className="text-sm text-muted-foreground">Revise saved questions and track mastery.</p>
       <Link href="/courses/learning/saved" className="inline-block text-sm font-medium underline underline-offset-4">Open saved questions</Link>
     </header>
     <section className="rounded-xl border border-border bg-card p-4 sm:p-5">
       <h2 className="flex items-center gap-2 font-semibold"><CalendarCheck size={20}/> Your revision schedule</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Start a due question, complete its private practice and return here to check progress. Intervals after successful reviews are 1, 3, 7 and 15 days. Your official result and rank are not affected.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Complete five scheduled reviews correctly to master a question. Return here to update progress.</p>
       <p className="mt-2 text-xs text-muted-foreground">Saved questions only. Counts below cover the current page.</p>
       {rows && <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">{[
         ['Due now', rows.filter(r => due(r, now) && !r.revision.pending).length],
@@ -73,14 +73,14 @@ function RevisionContent() {
     {rows?.map(row => {
       const r = row.revision;
       const status = !row.question ? 'Unavailable' : r.pending ? 'In progress' : r.mastered ? 'Mastered' : due(row, now) ? 'Due now' : 'Scheduled';
-      return <article key={row.key} className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 sm:p-5">
+      return <article key={row.key} className="min-w-0 space-y-2 rounded-xl border border-border bg-card p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2"><p className="break-words text-xs text-muted-foreground">{row.title}</p><span className="flex items-center gap-1 text-sm font-semibold">{status === 'Mastered' && <CheckCircle size={16} className="text-emerald-600"/>}{status}</span></div>
         {row.question ? <>
           <div className="overflow-x-auto break-words font-semibold"><MathRenderer content={row.question.questionText}/></div>
           {row.question.questionImageUrl && <img loading="lazy" src={row.question.questionImageUrl} alt="Question diagram" className="max-h-48 max-w-full object-contain"/>}
           <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground"><span>Mastery progress</span><span>{r.streak} / 5</span></div>
           <progress value={r.streak} max={5} aria-label="Mastery progress" className="h-2 w-full accent-emerald-600"/>
-          {!r.mastered && r.dueAt && !r.pending && <p className="text-xs text-muted-foreground">Next review: {new Date(r.dueAt).toLocaleString()}</p>}
+          {!r.mastered && r.dueAt && !r.pending && <p className="text-xs text-muted-foreground">Next review: {new Date(r.dueAt).toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })}</p>}
           {r.pending || due(row, now) ? <button className={button + ' border-brand-500 bg-brand-500 text-black hover:bg-brand-500/90'} disabled={busy} onClick={() => void action(row)}>{r.pending ? 'Resume or check progress' : 'Start revision'}</button> : null}
         </> : <p className="text-sm text-muted-foreground">This question is no longer available. Manage it in saved questions.</p>}
       </article>;
