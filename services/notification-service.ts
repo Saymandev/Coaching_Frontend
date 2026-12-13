@@ -42,7 +42,18 @@ export type SentNotification = {
   createdAt: string;
 };
 
+export type PopupSummary = { total: number; cutoff: string; previews: Notification[] };
+
 export const NotificationService = {
+  getPopupSummary: async () => {
+    const { data } = await api.get<PopupSummary>('/notification/popup-summary');
+    return data;
+  },
+
+  dismissPopupSummary: async (cutoff: string) => {
+    await api.patch('/notification/popup-summary/dismiss', { cutoff });
+  },
+
   getMyNotifications: async (beforeId?: string) => {
     const { data } = await api.get<Notification[]>('/notification', { params: { limit: 50, ...(beforeId ? { beforeId } : {}) } });
     return data;
