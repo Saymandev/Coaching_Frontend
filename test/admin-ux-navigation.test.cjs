@@ -255,3 +255,20 @@ test('exam selector is a responsive modal without a persistent sidebar or changi
   assert.ok(!page.includes('lg:grid-cols-[minmax(0,0.85fr)'));
   assert.ok(page.includes('onBusyChange={setReviewBusy}'));
 });
+
+test('payment-only screen is based on own access status, not local payment guesses', () => {
+  const gate = read('modules/student/components/payment-access-gate.tsx');
+  const layout = read('app/(student)/layout.tsx');
+  assert.ok(gate.includes('/enrollment/my/payment-access'));
+  assert.ok(gate.includes('if (!data?.paymentOnly)'));
+  assert.ok(gate.includes('PurchaseRequestModal'));
+  assert.ok(gate.includes('paymentHistory'));
+  assert.ok(layout.includes('<PaymentAccessGate'));
+});
+test('admin ranking and PDF use the same student-status filter and distinguish historical comparisons', () => {
+  const page = read('app/(admin)/admin/academic-leaderboard/page.tsx');
+  assert.ok(page.includes('studentStatus,'));
+  assert.ok(page.includes('Historical Score Comparison'));
+  assert.ok(page.includes('...payload, limit: exportLimit'));
+  assert.ok(page.includes("setStudentStatus('active')"));
+});
