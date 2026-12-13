@@ -14,7 +14,7 @@ type Access = { paymentOnly: boolean; eligibleCount: number; outstanding: number
 const money = (amount: number) => '৳' + amount.toLocaleString('en-BD', { maximumFractionDigits: 2 });
 const date = (value: string | null) => value ? new Date(value).toLocaleDateString('en-GB', {timeZone:'Asia/Dhaka',day:'numeric',month:'short',year:'numeric'}) : 'Not recorded';
 
-export function PaymentAccessGate({ children, userId, signOut }: { children: ReactNode; userId: string; signOut: () => Promise<void> }) {
+export function PaymentAccessGate({ children, paymentHistory, userId, signOut }: { children: ReactNode; paymentHistory: ReactNode; userId: string; signOut: () => Promise<void> }) {
   const pathname = usePathname();
   const [selected, setSelected] = useState<Due | null>(null);
   // Never interrupt a timed exam with periodic entitlement refresh.
@@ -44,7 +44,7 @@ export function PaymentAccessGate({ children, userId, signOut }: { children: Rea
         <Button variant="outline" disabled={isFetching} onClick={()=>void refetch()}><RefreshCw className="mr-2 h-4 w-4"/>Check payment status</Button>
       </div>
       {isError&&<p role="alert" className="text-sm text-destructive">Could not refresh payment status. Please retry.</p>}
-      {pathname === '/dashboard/payments' && <section className="min-w-0 rounded-xl border bg-card p-3 sm:p-4">{children}</section>}
+      {pathname === '/dashboard/payments' && <section className="min-w-0 rounded-xl border bg-card p-3 sm:p-4">{paymentHistory}</section>}
       <Button variant="ghost" className="w-full" onClick={()=>void signOut()}>Sign out</Button>
     </section>
     {selected && <PurchaseRequestModal key={selected.enrollmentId} open={!!selected} onOpenChange={open=>{if(!open){setSelected(null);void refetch();}}} batch={{_id:selected.batchId,enrollmentId:selected.enrollmentId,price:selected.balance,course:{title:selected.course,price:selected.balance}}}/>}
