@@ -24,3 +24,15 @@ test('only safe uploaded image formats get inline preview', () => {
   assert.equal(notificationFileSize(1024), '1 KB');
   assert.equal(notificationFileSize(10 * 1024 * 1024), '10.0 MB');
 });
+
+test('student popup summaries dismiss one frozen cutoff without marking inbox items read', () => {
+  const popup = fs.readFileSync('modules/notification/components/notification-popups.tsx','utf8');
+  const service = fs.readFileSync('services/notification-service.ts','utf8');
+  assert.ok(popup.includes('summary?.previews.length'));
+  assert.ok(popup.includes('dismissPopupSummary(snapshot.cutoff)'));
+  assert.ok(popup.includes('Continue to dashboard'));
+  assert.ok(!popup.includes('Next notification'));
+  assert.ok(!popup.includes('markAllAsRead'));
+  assert.ok(popup.includes('NotificationAttachments'));
+  assert.ok(service.includes("'/notification/popup-summary/dismiss'"));
+});
