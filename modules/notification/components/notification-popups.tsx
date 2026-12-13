@@ -48,6 +48,8 @@ function GroupedPopups({ userId }: { userId: string }) {
     try {
       await NotificationService.dismissPopupSummary(snapshot.cutoff);
       dismissed.current = snapshot.cutoff;
+      await queryClient.cancelQueries({ queryKey: ['notification-popup-summary', userId] });
+      queryClient.setQueryData<PopupSummary>(['notification-popup-summary', userId], { total: 0, cutoff: snapshot.cutoff, previews: [] });
       setSnapshot(null);
       void queryClient.invalidateQueries({ queryKey: ['notification-popup-summary', userId] });
       void queryClient.invalidateQueries({ queryKey: ['notification-popups', userId] });
