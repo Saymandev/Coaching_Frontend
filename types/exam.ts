@@ -13,6 +13,7 @@ export const questionSchema = z.object({
   explanationImageUrl: z.string().optional(),
   questionImageUrl: z.string().optional(),
   isGraceMark: z.boolean().optional(),
+  academicChapterId: z.string().regex(/^[a-f0-9]{64}$/).optional(),
 });
 
 export const examSchema = z.object({
@@ -46,8 +47,17 @@ export const examSchema = z.object({
   subject: z.string().optional(),
   paper: z.string().optional(),
   chapters: z.array(z.string()).optional(),
+  academicSyllabus: z.array(z.string().regex(/^[a-f0-9]{64}$/)).max(200).optional(),
   globalBonusMarks: z.number().optional(),
 }).superRefine((exam, ctx) => {
+  if(exam.academicSyllabus!==undefined){
+    const ids=exam.academicSyllabus,selected=new Set(ids);
+    if(!ids.length||selected.size!==ids.length)ctx.addIssue({code:'custom',path:['academicSyllabus'],message:'Add one or more unique chapter folders'});
+    if(exam.examMode==='pdf_omr')ctx.addIssue({code:'custom',path:['academicSyllabus'],message:'Structured syllabus is currently available for traditional exams only'});
+    const used=new Set<string>();
+    exam.questions.forEach((q,i)=>{if(!q.academicChapterId||!selected.has(q.academicChapterId))ctx.addIssue({code:'custom',path:['questions',i,'academicChapterId'],message:'Select a chapter folder'});else used.add(q.academicChapterId);});
+    if(ids.some(id=>!used.has(id)))ctx.addIssue({code:'custom',path:['academicSyllabus'],message:'Every selected chapter must contain at least one question'});
+  }
   if (!exam.isPublic && !exam.course) {
     ctx.addIssue({ code: 'custom', path: ['course'], message: 'Course framework must be selected for a private exam' });
   }
@@ -96,6 +106,7 @@ export interface Exam {
   subject?: string;
   paper?: string;
   chapters?: string[];
+  academicSyllabus?: string[];
   examMode?: 'traditional' | 'pdf_omr';
   pdfUrl?: string;
   isDeleted: boolean;
