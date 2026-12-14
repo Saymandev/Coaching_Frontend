@@ -115,6 +115,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const [importReviewWarnings, setImportReviewWarnings] = useState<string[]>([]);
   const [showCurated,setShowCurated]=useState(false);
   const [showPreviousQuestions, setShowPreviousQuestions] = useState(false);
+  const [fullScreenBuilder,setFullScreenBuilder]=useState(false);
+  const draftDrag=useRef<string|null>(null);
   const [showSmartGenerator, setShowSmartGenerator] = useState(!!generatorSeed);
   const [builderStep,setBuilderStep] = useState<0|1|2>(generatorSeed&&!initialData?1:0);
   const [expandedQuestions,setExpandedQuestions] = useState<string[]>([]);
@@ -421,7 +423,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
 
   const questionEdits = form.formState.dirtyFields.questions;
 
-  const { fields, append, remove } = useFieldArray({
+  const { fields, append, remove, move } = useFieldArray({
     control: form.control,
     name: "questions",
   });
@@ -439,7 +441,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
     }
   }, [fields]);
   useEffect(() => {
-    if (open) { importedRange.current=null; openNewQuestion.current=false; setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
+    if (open) { setFullScreenBuilder(false); draftDrag.current=null; importedRange.current=null; openNewQuestion.current=false; setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
     
     if (initialData) {
       form.reset({
@@ -529,7 +531,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
     <Dialog open={open} onOpenChange={next => { if (next) onOpenChange(true); else discard(); }}>
       <DialogContent
         onInteractOutside={(e) => e.preventDefault()}
-        className="w-[96vw] sm:max-w-[960px] lg:max-w-[1200px] max-h-[94vh] flex flex-col border-border bg-card p-0 overflow-hidden gap-0 rounded-xl"
+        className={fullScreenBuilder ? "h-[100dvh] w-screen max-w-none sm:max-w-none max-h-[100dvh] flex flex-col border-border bg-card p-0 overflow-hidden gap-0 rounded-none" : "w-[96vw] sm:max-w-[960px] lg:max-w-[1200px] max-h-[94vh] flex flex-col border-border bg-card p-0 overflow-hidden gap-0 rounded-xl"}
       >
         <DialogHeader className="px-4 pt-4 pb-3 sm:px-6 border-b">
           <div className="hidden">
@@ -542,6 +544,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
           <DialogDescription className="text-sm text-muted-foreground">
             Configure, select questions and review before saving.
           </DialogDescription>
+          <div><Button type="button" size="sm" variant="outline" onClick={()=>setFullScreenBuilder(v=>!v)}>{fullScreenBuilder?"Exit full screen":"Full-screen workspace"}</Button></div>
         </DialogHeader>
 
         <div ref={builderScroll} className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-6">
@@ -1051,7 +1054,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                 </div>
                 {!initialData && form.watch('examMode') !== 'pdf_omr' && showSmartGenerator && <BatchSmartGenerator seed={generatorSeed} onAdd={questions => { const unique = uniqueGeneratedQuestions(form.getValues('questions') || [], questions); if (unique.length) append(unique); toast({ title: `${unique.length} questions added`, description: `${questions.length - unique.length} existing duplicates skipped. Review questions before saving.` }); setShowSmartGenerator(false); }} />}
                 {!initialData&&form.watch('examMode')!=='pdf_omr'&&showCurated&&<CuratedQuestions onAdd={questions=>{const unique=uniqueGeneratedQuestions(form.getValues('questions')||[],questions);if(unique.length)append(unique);toast({title:unique.length+' questions added',description:(questions.length-unique.length)+' exact duplicates skipped. Review before saving.'});setShowCurated(false);}}/>}
-                {showPreviousQuestions && <PreviousQuestionPicker excludeExamId={initialData?._id} onAdd={questions => { append(questions); toast({ title: `${questions.length} questions copied`, description: 'Review questions and marks before saving the exam.' }); }} />}
+                {showPreviousQuestions && <PreviousQuestionPicker excludeExamId={initialData?._id} onAdd={questions => { const copies=!initialData&&form.getValues('examMode')!=='pdf_omr'?uniqueGeneratedQuestions(form.getValues('questions')||[],questions):questions; if(copies.length)append(copies); toast({ title: `${copies.length} questions copied`, description: `${questions.length-copies.length} duplicates skipped. Review questions and marks before saving the exam.` }); }} />}
                 <div className="flex flex-wrap justify-between items-center gap-3 border-b pb-3">
                   <div>
                     <h3 className="text-xl font-black uppercase italic tracking-tight">Questions</h3>
@@ -1143,8 +1146,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                     const query=questionSearch.trim().toLowerCase();
                     const matches=!query||String(index+1)===query||String(q?.questionText??'').toLowerCase().includes(query);
                     const invalid=hasIssue(q,index);
-                    return <div key={field.id} hidden={!matches||(reviewOnly&&!invalid)} className="rounded-lg border bg-card">
+                    const canReorder=!initialData&&form.getValues('examMode')!=='pdf_omr'&&!questionSearch.trim()&&!reviewOnly;
+                    return <div key={field.id} hidden={!matches||(reviewOnly&&!invalid)} className="rounded-lg border bg-card" onDragOver={e=>{if(canReorder&&draftDrag.current)e.preventDefault();}} onDrop={e=>{if(!canReorder||!draftDrag.current)return;e.preventDefault();const from=fields.findIndex(f=>f.id===draftDrag.current);draftDrag.current=null;if(from>=0&&from!==index)move(from,index);}}>
                       <div className="flex flex-wrap items-center gap-2 p-2 sm:p-3">
+                        {canReorder&&<><span draggable onDragStart={e=>{draftDrag.current=field.id;e.dataTransfer.setData("text/plain",field.id);e.dataTransfer.effectAllowed="move";}} onDragEnd={()=>{draftDrag.current=null;}} className="cursor-grab text-muted-foreground" title="Drag to reorder question"><GripVertical className="h-4 w-4"/></span><Button type="button" size="sm" variant="ghost" aria-label={"Move question "+(index+1)+" up"} disabled={index===0} onClick={()=>move(index,index-1)}>↑</Button><Button type="button" size="sm" variant="ghost" aria-label={"Move question "+(index+1)+" down"} disabled={index===fields.length-1} onClick={()=>move(index,index+1)}>↓</Button></>}
                         <span className="w-8 shrink-0 text-xs font-mono text-muted-foreground">{index+1}.</span>
                         <button type="button" aria-expanded={expanded} onClick={()=>toggleQuestion(field.id)} className="min-w-0 flex-1 text-left"><span className="line-clamp-2 break-words text-sm font-medium">{q?.questionText|| (q?.questionImageUrl?'Image question':form.getValues('examMode')==='pdf_omr'?'PDF question':'Untitled question')}</span><span className="text-xs text-muted-foreground">{q?.type?.replace('_',' / ')} · {q?.marks??0} marks · Key: {q?.correctAnswer||'—'} {invalid&&<span className="text-amber-600 dark:text-amber-400"> · Needs attention</span>}</span></button>
                         <Button type="button" variant="ghost" size="icon" aria-label={expanded?'Collapse question':'Edit question'} onClick={()=>toggleQuestion(field.id)}>{expanded?<ChevronDown className="h-4 w-4"/>:<Pencil className="h-4 w-4"/>}</Button>
