@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 export type CatalogKind = 'subject' | 'paper' | 'chapter';
 export type CatalogNode = { id: string; kind: CatalogKind; parentId: string | null; name: string; value: string; archived: boolean };
 export type Catalog = { revision: number; nodes: CatalogNode[] };
-export type CatalogPath = { subject: string; paper: string; chapter: string };
+export type CatalogPath = { subject: string; paper: string; chapter: string; folderId?: string };
 type Edit = { action: 'create' | 'rename'; kind: CatalogKind; parentId?: string | null; id?: string };
 const endpoint = '/question-bank/academic-catalog';
 const active = (nodes: CatalogNode[], n: CatalogNode): boolean => !n.archived && (!n.parentId || nodes.some(p => p.id === n.parentId && active(nodes, p)));
@@ -32,7 +32,7 @@ export function AcademicCatalog({ onBrowse }: { onBrowse?: (path: CatalogPath) =
   const node = nodes.find(n => n.id === selected);
   const visible = nodes.filter(n => showArchived || active(nodes, n));
   const pathFor = (n: CatalogNode): CatalogPath => {
-    const p: CatalogPath = { subject: '', paper: '', chapter: '' };
+    const p: CatalogPath = { subject: '', paper: '', chapter: '', folderId:n.id };
     let cursor: CatalogNode | undefined = n;
     while (cursor) { p[cursor.kind] = cursor.value; const parentId: string | null = cursor.parentId; cursor = nodes.find(x => x.id === parentId); }
     return p;
