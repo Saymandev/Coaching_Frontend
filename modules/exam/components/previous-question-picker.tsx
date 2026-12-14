@@ -11,11 +11,11 @@ import { GripVertical, ArrowUp, ArrowDown, X } from 'lucide-react';
 function Figure({url,alt}:{url?:string;alt:string}) {
  return url && /^(https?:\/\/|\/(?!\/))/i.test(url) ? <img src={url} alt={alt} loading="lazy" className="max-h-48 max-w-full object-contain"/> : null;
 }
-function QuestionDetails({q}:{q:PoolQuestion}) {
+export function QuestionDetails({q}:{q:Pick<PoolQuestion,'questionText'|'questionImageUrl'|'options'|'optionImageUrls'|'correctIndex'|'explanation'|'explanationImageUrl'>}) {
  return <div className="space-y-2 text-sm">
   <MathRenderer content={q.questionText || 'Image question'}/><Figure url={q.questionImageUrl} alt="Question figure"/>
   {q.options.map((option,i)=><div key={i} className={'rounded border p-2 '+(i===q.correctIndex?'border-emerald-600/50 bg-emerald-500/5':'')}><div className="flex items-start gap-2"><span className="shrink-0 font-medium">{String.fromCharCode(65+i)}.</span><div className="min-w-0 flex-1"><MathRenderer content={option}/><Figure url={q.optionImageUrls?.[i]} alt={'Option '+(i+1)}/></div>{i===q.correctIndex&&<span className="text-xs text-emerald-700 dark:text-emerald-400">Correct</span>}</div></div>)}
-  <div className="font-medium text-emerald-700 dark:text-emerald-400">Correct answer: {String.fromCharCode(65+q.correctIndex)}. <MathRenderer content={q.options[q.correctIndex]||''}/></div>
+  {q.correctIndex>=0&&q.correctIndex<q.options.length?<div className="font-medium text-emerald-700 dark:text-emerald-400">Correct answer: {String.fromCharCode(65+q.correctIndex)}. <MathRenderer content={q.options[q.correctIndex]||''}/></div>:<p className="text-sm text-destructive">Answer key needs review</p>}
   <div className="rounded-md bg-muted p-2"><p className="mb-1 font-medium">Explanation</p><MathRenderer content={q.explanation||'No explanation provided'}/><Figure url={q.explanationImageUrl} alt="Explanation figure"/></div>
  </div>;
 }
