@@ -7,6 +7,7 @@ import { GeneratorSeed } from '@/lib/academic-intelligence-recommendation';
 import { CuratedQuestions } from './curated-questions';
 import { BatchSmartGenerator, uniqueGeneratedQuestions } from './batch-smart-generator';
 import { PreviousQuestionPicker } from './previous-question-picker';
+import { AcademicSyllabusPicker, chapterLabel, useAcademicCatalog } from './academic-syllabus-picker';
 import api from '@/lib/api-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Exam, ExamFormData, examSchema, Question } from '@/types/exam';
@@ -104,9 +105,10 @@ interface ExamFormProps {
   initialData?: Exam | null;
   generatorSeed?: GeneratorSeed;
   isLoading?: boolean;
+  enableAcademicBuilder?: boolean;
 }
 
-export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading, generatorSeed }: ExamFormProps) {
+export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading, generatorSeed, enableAcademicBuilder=false }: ExamFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const { batches, isLoading: isBatchesLoading } = useBatches();
@@ -116,6 +118,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const [showCurated,setShowCurated]=useState(false);
   const [showPreviousQuestions, setShowPreviousQuestions] = useState(false);
   const [fullScreenBuilder,setFullScreenBuilder]=useState(false);
+  const [bulkChapter,setBulkChapter]=useState('');
   const draftDrag=useRef<string|null>(null);
   const [showSmartGenerator, setShowSmartGenerator] = useState(!!generatorSeed);
   const [builderStep,setBuilderStep] = useState<0|1|2>(generatorSeed&&!initialData?1:0);
@@ -414,6 +417,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
       subject: '',
       paper: '',
       chapters: [],
+      academicSyllabus: undefined,
       examMode: 'traditional',
       pdfUrl: '',
       globalBonusMarks: 0,
@@ -441,7 +445,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
     }
   }, [fields]);
   useEffect(() => {
-    if (open) { setFullScreenBuilder(false); draftDrag.current=null; importedRange.current=null; openNewQuestion.current=false; setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
+    if (open) { setFullScreenBuilder(false); setBulkChapter(''); draftDrag.current=null; importedRange.current=null; openNewQuestion.current=false; setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
     
     if (initialData) {
       form.reset({
@@ -466,6 +470,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
         subject: initialData.subject || '',
         paper: initialData.paper || '',
         chapters: initialData.chapters || [],
+        academicSyllabus: initialData.academicSyllabus?.length?initialData.academicSyllabus:undefined,
         examMode: initialData.examMode || 'traditional',
         pdfUrl: initialData.pdfUrl || '',
         globalBonusMarks: initialData.globalBonusMarks || 0,
@@ -492,6 +497,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
         subject: '',
         paper: '',
         chapters: [],
+        academicSyllabus: undefined,
         examMode: 'traditional',
         pdfUrl: '',
         globalBonusMarks: 0,
@@ -517,12 +523,18 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   }, [form, isPublicExam]);
 
   const draftQuestions = form.watch('questions') || [];
+  const academicSyllabus=form.watch('academicSyllabus');
+  const structured=academicSyllabus!==undefined;
+  const academicCatalog=useAcademicCatalog(enableAcademicBuilder&&structured);
+  const academicNodes=academicCatalog.data?.nodes??[];
+  const assignedCount=structured?draftQuestions.filter(q=>q.academicChapterId&&academicSyllabus.includes(q.academicChapterId)).length:0;
+  const setChapterFor=(i:number,id:string)=>form.setValue(`questions.${i}.academicChapterId`,id||undefined,{shouldDirty:true});
   const draftMarks = draftQuestions.reduce((total, question) => total + (Number(question.marks) || 0), 0);
   const missingAnswerKeys = draftQuestions.filter((question) =>
     ['mcq', 'true_false'].includes(question.type) && !question.correctAnswer,
   ).length;
 
-  const hasIssue = (q: Question | undefined, index: number) => Boolean(form.formState.errors.questions?.[index]) || !q || (['mcq','true_false'].includes(q.type) && !q.correctAnswer) || (form.getValues('examMode') !== 'pdf_omr' && !q.questionText?.trim() && !q.questionImageUrl?.trim()) || !Number.isFinite(q.marks) || q.marks < 1;
+  const hasIssue = (q: Question | undefined, index: number) => Boolean(form.formState.errors.questions?.[index]) || !q || (['mcq','true_false'].includes(q.type) && !q.correctAnswer) || (form.getValues('examMode') !== 'pdf_omr' && !q.questionText?.trim() && !q.questionImageUrl?.trim()) || !Number.isFinite(q.marks) || q.marks < 1 || (structured&&(!q.academicChapterId||!academicSyllabus.includes(q.academicChapterId)));
   const issueCount = draftQuestions.filter(hasIssue).length;
   const toggleQuestion = (id: string) => setExpandedQuestions(old => old.includes(id) ? old.filter(x=>x!==id) : [...old,id]);
   const navigateStep = (step: 0|1|2) => { setBuilderStep(step); builderScroll.current?.scrollTo({top:0}); };
@@ -1019,6 +1031,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                 />
               </div>
 
+              {enableAcademicBuilder&&(!initialData||structured)&&<div className="space-y-3 rounded-xl border p-3"><label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={structured} disabled={!!initialData||(!structured&&form.watch('examMode')==='pdf_omr')} onChange={e=>{if(e.target.checked)form.setValue('academicSyllabus',[],{shouldDirty:true});else{form.setValue('academicSyllabus',undefined,{shouldDirty:true});draftQuestions.forEach((_,i)=>setChapterFor(i,''));}}}/>Use structured syllabus (multiple subjects)</label><p className="text-xs text-muted-foreground">New optional academic workflow. The existing single-subject form and PDF/OMR flow remain available.</p>{structured&&<AcademicSyllabusPicker value={academicSyllabus} onChange={ids=>form.setValue('academicSyllabus',ids,{shouldDirty:true})}/>}<p role="status" className="text-xs text-destructive">{form.formState.errors.academicSyllabus?.message}</p></div>}
               {form.watch('examMode') === 'pdf_omr' && (
                 <div className="p-6 rounded-3xl bg-brand-500/[0.02] border border-brand-500/10 space-y-4">
                   <div className="flex items-center gap-3">
@@ -1139,6 +1152,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                   </div>
                 )}
 
+                {enableAcademicBuilder&&structured&&<div className="space-y-2 rounded-lg border p-3"><div className="flex flex-wrap items-center gap-2"><span className="mr-auto text-sm font-medium">Chapter assignment: {assignedCount}/{draftQuestions.length}</span><select aria-label="Bulk chapter assignment" className="max-w-full rounded border bg-background p-2 text-sm" value={bulkChapter} onChange={e=>setBulkChapter(e.target.value)}><option value="">Choose chapter</option>{academicSyllabus.map(id=><option key={id} value={id}>{chapterLabel(id,academicNodes)}</option>)}</select><Button type="button" size="sm" variant="outline" disabled={!academicSyllabus.includes(bulkChapter)||assignedCount===draftQuestions.length} onClick={()=>draftQuestions.forEach((q,i)=>{if(!q.academicChapterId||!academicSyllabus.includes(q.academicChapterId))setChapterFor(i,bulkChapter);})}>Assign unclassified</Button></div><p className="text-xs text-muted-foreground">Assign each question to its correct chapter. You can also assign a group after importing it.</p></div>}
                 <div className="flex flex-wrap items-center gap-2"><Input className="flex-1 min-w-40" placeholder="Find question by number or text" value={questionSearch} onChange={e=>setQuestionSearch(e.target.value)} aria-label="Find question"/><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={reviewOnly} onChange={e=>setReviewOnly(e.target.checked)}/>Needs attention ({issueCount})</label><Button type="button" variant="outline" size="sm" disabled={!fields.length} onClick={()=>{setQuestionSearch('');setReviewOnly(false);setExpandedQuestions(fields.map(field=>field.id));}}>Expand all</Button><Button type="button" variant="outline" size="sm" onClick={()=>setExpandedQuestions([])}>Collapse all</Button></div>
                 <div className="space-y-2">
                   {fields.map((field, index) => {
@@ -1155,6 +1169,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                         <Button type="button" variant="ghost" size="icon" aria-label={expanded?'Collapse question':'Edit question'} onClick={()=>toggleQuestion(field.id)}>{expanded?<ChevronDown className="h-4 w-4"/>:<Pencil className="h-4 w-4"/>}</Button>
                         <Button type="button" variant="ghost" size="icon" aria-label={'Remove question '+(index+1)} onClick={()=>{if(window.confirm('Remove question '+(index+1)+' from this exam?'))remove(index);}} className="text-destructive"><Trash2 className="h-4 w-4"/></Button>
                       </div>
+                      {enableAcademicBuilder&&structured&&<div className="border-t px-3 py-2"><label className="flex flex-wrap items-center gap-2 text-xs font-medium"><span>Chapter folder *</span><select className="min-w-0 flex-1 rounded border bg-background p-2 text-sm" aria-label={'Chapter for question '+(index+1)} value={q?.academicChapterId&&academicSyllabus.includes(q.academicChapterId)?q.academicChapterId:''} onChange={e=>setChapterFor(index,e.target.value)}><option value="">Select chapter</option>{academicSyllabus.map(id=><option key={id} value={id}>{chapterLabel(id,academicNodes)}</option>)}</select></label>{form.formState.errors.questions?.[index]?.academicChapterId&&<p className="mt-1 text-xs text-destructive">Select a chapter folder.</p>}</div>}
                       {expanded&&<div className="border-t p-3 sm:p-4 relative">
                       <div className="hidden">
                         <Button
@@ -1490,7 +1505,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[['Questions',draftQuestions.length],['Total marks',draftMarks],['Missing keys',missingAnswerKeys],['Need attention',issueCount]].map(([label,value])=><div key={label} className="rounded-lg border p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="text-xl font-semibold">{value}</p></div>)}
                 </div>
-                <div className="rounded-lg border p-3 space-y-2 text-sm"><p><strong>Title:</strong> {form.watch('title')||'Not set'}</p><p><strong>Status:</strong> {form.watch('status')} · <strong>Mode:</strong> {form.watch('examMode')}</p><p><strong>Duration:</strong> {form.watch('durationMinutes')} min · <strong>Negative marking:</strong> {form.watch('negativeMarking')?form.watch('negativeMarkPerQuestion'):'Off'}</p><p><strong>Subject:</strong> {form.watch('subject')||'Not specified (optional)'}</p><Button type="button" size="sm" variant="outline" onClick={()=>navigateStep(0)}>Edit setup</Button></div>
+                <div className="rounded-lg border p-3 space-y-2 text-sm"><p><strong>Title:</strong> {form.watch('title')||'Not set'}</p><p><strong>Status:</strong> {form.watch('status')} · <strong>Mode:</strong> {form.watch('examMode')}</p><p><strong>Duration:</strong> {form.watch('durationMinutes')} min · <strong>Negative marking:</strong> {form.watch('negativeMarking')?form.watch('negativeMarkPerQuestion'):'Off'}</p><p><strong>Subject:</strong> {form.watch('subject')||'Not specified (optional)'}</p>{structured&&<p><strong>Academic syllabus:</strong> {academicSyllabus.map(id=>chapterLabel(id,academicNodes)).join(' · ')||'Not selected'} · {assignedCount}/{draftQuestions.length} classified</p>}<Button type="button" size="sm" variant="outline" onClick={()=>navigateStep(0)}>Edit setup</Button></div>
                 {(issueCount>0||importReviewWarnings.length>0||draftQuestions.length===0)&&<div role="alert" className="rounded-lg border border-amber-500/40 p-3 text-sm">Review required: {issueCount} questions need attention, {importReviewWarnings.length} import warnings.<Button type="button" size="sm" variant="outline" className="ml-2" onClick={()=>{setQuestionSearch('');setReviewOnly(issueCount>0);navigateStep(1);}}>Review questions</Button></div>}
                 <div className="max-h-64 overflow-auto rounded-lg border divide-y">{draftQuestions.map((q,i)=><div key={fields[i]?.id??i} className="flex items-start gap-2 p-2 text-sm"><span className="text-muted-foreground">{i+1}.</span><span className="min-w-0 flex-1 line-clamp-2 break-words">{q.questionText||'Image / PDF question'}</span><span className="shrink-0 text-xs">{q.marks} marks · {q.correctAnswer||'—'}</span><Button type="button" size="sm" variant="ghost" onClick={()=>{setQuestionSearch(String(i+1));setReviewOnly(false);if(fields[i])setExpandedQuestions([fields[i].id]);navigateStep(1);}}>Edit</Button></div>)}</div>
                 <p className="text-xs text-muted-foreground">Saving uses the selected exam status. Choose Draft in Setup if you do not want to schedule the exam yet.</p>
