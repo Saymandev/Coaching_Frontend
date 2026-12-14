@@ -1,5 +1,6 @@
 'use client';
 
+import { AcademicCatalog, type CatalogPath } from '@/modules/exam/components/academic-catalog';
 import { CuratedQuestions } from '@/modules/exam/components/curated-questions';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -19,17 +20,22 @@ const labels:Record<Difficulty,string>={easy:'Easy',medium:'Medium',hard:'Hard',
 const tone:Record<Difficulty,string>={easy:'text-emerald-600 dark:text-emerald-400',medium:'text-amber-600 dark:text-amber-400',hard:'text-red-600 dark:text-red-400',unrated:'text-muted-foreground'};
 
 export default function QuestionBankPage(){
- const [tab,setTab]=useState<'analytics'|'content'>('analytics');
- return <div className="space-y-4"><nav aria-label="Question bank sections" className="flex flex-wrap gap-2"><Button aria-pressed={tab==='analytics'} variant={tab==='analytics'?'default':'outline'} onClick={()=>setTab('analytics')}>Historical analytics</Button><Button aria-pressed={tab==='content'} variant={tab==='content'?'default':'outline'} onClick={()=>setTab('content')}>Content management</Button></nav>{tab==='analytics'?<HistoricalBank/>:<CuratedQuestions/>}</div>;
+ const [tab,setTab]=useState<'analytics'|'content'|'folders'>('analytics');
+ const [folder,setFolder]=useState<CatalogPath|null>(null);
+ return <div className="space-y-4"><nav aria-label="Question bank sections" className="flex flex-wrap gap-2">
+ <Button aria-pressed={tab==='analytics'} variant={tab==='analytics'?'default':'outline'} onClick={()=>setTab('analytics')}>Historical analytics</Button>
+ <Button aria-pressed={tab==='content'} variant={tab==='content'?'default':'outline'} onClick={()=>setTab('content')}>Content management</Button>
+ <Button aria-pressed={tab==='folders'} variant={tab==='folders'?'default':'outline'} onClick={()=>setTab('folders')}>Academic folders</Button>
+ </nav>{tab==='analytics'?<HistoricalBank/>:tab==='content'?<CuratedQuestions/>:<><AcademicCatalog onBrowse={setFolder}/>{folder&&<div className="space-y-3"><div className="flex flex-wrap items-center gap-2 rounded-md border p-3"><span className="mr-auto text-sm font-medium">{[folder.subject,folder.paper,folder.chapter].filter(Boolean).join(' / ')}</span><Button size="sm" variant="outline" onClick={()=>setFolder(null)}>Close folder</Button></div><HistoricalBank key={JSON.stringify(folder)} folder={folder}/></div>}</>}</div>;
 }
-function HistoricalBank(){
+function HistoricalBank({folder}: {folder?:CatalogPath}){
  const [page,setPage]=useState(1),[search,setSearch]=useState(''),[draft,setDraft]=useState(''),[difficulty,setDifficulty]=useState('all'),[preview,setPreview]=useState<string|null>(null);
- const [classification,setClassification]=useState('all'),[subjectFilter,setSubjectFilter]=useState('');
+ const [classification,setClassification]=useState('all'),[subjectFilter,setSubjectFilter]=useState(folder?.subject??'');
  const [selected,setSelected]=useState<Record<string,number>>({}),[subject,setSubject]=useState(''),[paper,setPaper]=useState(''),[chapter,setChapter]=useState('');
  const [editing,setEditing]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const {data,isPending,isError,refetch,isFetching}=useQuery<BankResponse>({
-   queryKey:['admin-question-bank',page,search,difficulty,classification,subjectFilter],
-   queryFn:async({signal})=>(await api.get('/question-bank',{params:{page,search,difficulty,classification,subject:subjectFilter},signal})).data,
+   queryKey:['admin-question-bank',page,search,difficulty,classification,subjectFilter,folder?.paper,folder?.chapter],
+   queryFn:async({signal})=>(await api.get('/question-bank',{params:{page,search,difficulty,classification,subject:subjectFilter,paper:folder?.paper,chapter:folder?.chapter},signal})).data,
    staleTime:30000,retry:1,
  });
  const available=data?.status==='ready';
@@ -66,7 +72,7 @@ function HistoricalBank(){
     <Button type="submit" variant="outline" disabled={busy}><Search className="mr-2 h-4 w-4"/>Search</Button>
     <select className="h-10 rounded-md border bg-background px-3 text-sm" aria-label="Difficulty" value={difficulty} disabled={busy} onChange={e=>{setDifficulty(e.target.value);setPage(1);setPreview(null);}}>{['all','hard','medium','easy','unrated'].map(d=><option key={d} value={d}>{d==='all'?'All difficulties':labels[d as Difficulty]}</option>)}</select>
     <select className="h-10 rounded-md border bg-background px-3 text-sm" aria-label="Classification status" value={classification} disabled={busy} onChange={e=>{setClassification(e.target.value);setPage(1);setPreview(null);resetSelection();}}><option value="all">All classifications</option><option value="unclassified">Needs classification</option><option value="classified">Classified</option></select>
-    <select className="h-10 rounded-md border bg-background px-3 text-sm" aria-label="Confirmed subject" value={subjectFilter} disabled={busy} onChange={e=>{setSubjectFilter(e.target.value);setPage(1);setPreview(null);resetSelection();}}><option value="">All subjects</option>{data.subjects?.map(s=><option key={s.id} value={s.id}>{s.name} — {s.bn}</option>)}</select>
+    <select className="h-10 rounded-md border bg-background px-3 text-sm" aria-label="Confirmed subject" value={subjectFilter} disabled={busy||!!folder} onChange={e=>{setSubjectFilter(e.target.value);setPage(1);setPreview(null);resetSelection();}}><option value="">All subjects</option>{data.subjects?.map(s=><option key={s.id} value={s.id}>{s.name} — {s.bn}</option>)}</select>
    </form>
    <p className="text-xs text-muted-foreground">Suggestions use question keywords and source exam metadata. Review before confirming; mixed or unknown subjects can remain unclassified. Classification does not affect marks or difficulty.</p>
    {message&&<p role="status" className="rounded-md border p-2 text-sm">{message}</p>}
