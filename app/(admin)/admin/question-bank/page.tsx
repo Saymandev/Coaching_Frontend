@@ -1,5 +1,6 @@
 'use client';
 
+import { FolderQuestionPicker } from '@/modules/exam/components/folder-question-picker';
 import { AcademicCatalog, type CatalogPath } from '@/modules/exam/components/academic-catalog';
 import { CuratedQuestions } from '@/modules/exam/components/curated-questions';
 import { useState } from 'react';
@@ -26,7 +27,7 @@ export default function QuestionBankPage(){
  <Button aria-pressed={tab==='analytics'} variant={tab==='analytics'?'default':'outline'} onClick={()=>setTab('analytics')}>Historical analytics</Button>
  <Button aria-pressed={tab==='content'} variant={tab==='content'?'default':'outline'} onClick={()=>setTab('content')}>Content management</Button>
  <Button aria-pressed={tab==='folders'} variant={tab==='folders'?'default':'outline'} onClick={()=>setTab('folders')}>Academic folders</Button>
- </nav>{tab==='analytics'?<HistoricalBank/>:tab==='content'?<CuratedQuestions/>:<><AcademicCatalog onBrowse={setFolder}/>{folder&&<div className="space-y-3"><div className="flex flex-wrap items-center gap-2 rounded-md border p-3"><span className="mr-auto text-sm font-medium">{[folder.subject,folder.paper,folder.chapter].filter(Boolean).join(' / ')}</span><Button size="sm" variant="outline" onClick={()=>setFolder(null)}>Close folder</Button></div><HistoricalBank key={JSON.stringify(folder)} folder={folder}/></div>}</>}</div>;
+ </nav>{tab==='analytics'?<HistoricalBank/>:tab==='content'?<CuratedQuestions/>:<><AcademicCatalog onBrowse={setFolder}/>{folder&&<div className="space-y-3"><div className="flex flex-wrap items-center gap-2 rounded-md border p-3"><span className="mr-auto text-sm font-medium">{[folder.subject,folder.paper,folder.chapter].filter(Boolean).join(' / ')}</span><Button size="sm" variant="outline" onClick={()=>setFolder(null)}>Close folder</Button></div>{folder.folderId&&<FolderQuestionPicker key={folder.folderId} fixedFolderId={folder.folderId}/>}<details className="rounded-lg border p-3"><summary className="cursor-pointer text-sm font-medium">Historical analytics for this folder</summary><div className="mt-3"><HistoricalBank key={JSON.stringify(folder)} folder={folder}/></div></details></div>}</>}</div>;
 }
 function HistoricalBank({folder}: {folder?:CatalogPath}){
  const [page,setPage]=useState(1),[search,setSearch]=useState(''),[draft,setDraft]=useState(''),[difficulty,setDifficulty]=useState('all'),[preview,setPreview]=useState<string|null>(null);
