@@ -7,6 +7,7 @@ import { GeneratorSeed } from '@/lib/academic-intelligence-recommendation';
 import { CuratedQuestions } from './curated-questions';
 import { BatchSmartGenerator, uniqueGeneratedQuestions } from './batch-smart-generator';
 import { PreviousQuestionPicker } from './previous-question-picker';
+import { FolderQuestionPicker } from './folder-question-picker';
 import { AcademicSyllabusPicker, chapterLabel, useAcademicCatalog } from './academic-syllabus-picker';
 import api from '@/lib/api-client';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -117,6 +118,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const [importReviewWarnings, setImportReviewWarnings] = useState<string[]>([]);
   const [showCurated,setShowCurated]=useState(false);
   const [showPreviousQuestions, setShowPreviousQuestions] = useState(false);
+  const [showFolderPicker,setShowFolderPicker]=useState(false);
   const [fullScreenBuilder,setFullScreenBuilder]=useState(false);
   const [bulkChapter,setBulkChapter]=useState('');
   const draftDrag=useRef<string|null>(null);
@@ -445,7 +447,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
     }
   }, [fields]);
   useEffect(() => {
-    if (open) { setFullScreenBuilder(false); setBulkChapter(''); draftDrag.current=null; importedRange.current=null; openNewQuestion.current=false; setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
+    if (open) { setFullScreenBuilder(false); setBulkChapter(''); draftDrag.current=null; importedRange.current=null; openNewQuestion.current=false; setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowFolderPicker(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
     
     if (initialData) {
       form.reset({
@@ -1061,12 +1063,14 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
               <section hidden={builderStep!==1} className="space-y-4">
               <div className="space-y-4">
                 <div className="flex flex-wrap gap-2">
+                {enableAcademicBuilder&&!initialData&&form.watch('examMode')!=='pdf_omr'&&<Button type="button" variant="outline" onClick={()=>setShowFolderPicker(v=>!v)}>{showFolderPicker?'Hide academic folders':'Pick from academic folders'}</Button>}
                 <Button type="button" variant="outline" onClick={() => setShowPreviousQuestions(value => !value)}>{showPreviousQuestions ? 'Hide previous questions' : 'Pick from previous exams'}</Button>
                 {!initialData && form.watch('examMode') !== 'pdf_omr' && <Button type="button" variant="outline" onClick={()=>setShowCurated(v=>!v)}>{showCurated?'Hide reviewed bank':'Pick reviewed bank questions'}</Button>}
                 {!initialData && form.watch('examMode') !== 'pdf_omr' && <Button type="button" variant="outline" onClick={() => setShowSmartGenerator(v => !v)}>{showSmartGenerator ? 'Hide smart generator' : 'Smart Exam Generator'}</Button>}
                 </div>
                 {!initialData && form.watch('examMode') !== 'pdf_omr' && showSmartGenerator && <BatchSmartGenerator seed={generatorSeed} onAdd={questions => { const unique = uniqueGeneratedQuestions(form.getValues('questions') || [], questions); if (unique.length) append(unique); toast({ title: `${unique.length} questions added`, description: `${questions.length - unique.length} existing duplicates skipped. Review questions before saving.` }); setShowSmartGenerator(false); }} />}
                 {!initialData&&form.watch('examMode')!=='pdf_omr'&&showCurated&&<CuratedQuestions onAdd={questions=>{const unique=uniqueGeneratedQuestions(form.getValues('questions')||[],questions);if(unique.length)append(unique);toast({title:unique.length+' questions added',description:(questions.length-unique.length)+' exact duplicates skipped. Review before saving.'});setShowCurated(false);}}/>}
+                {enableAcademicBuilder&&!initialData&&form.watch('examMode')!=='pdf_omr'&&showFolderPicker&&<FolderQuestionPicker allowedChapterIds={academicSyllabus} onAdd={questions=>{const unique=uniqueGeneratedQuestions(form.getValues('questions')||[],questions);if(unique.length)append(unique);toast({title:unique.length+' questions copied',description:(questions.length-unique.length)+' duplicates skipped. Review before saving.'});}}/>}
                 {showPreviousQuestions && <PreviousQuestionPicker excludeExamId={initialData?._id} onAdd={questions => { const copies=!initialData&&form.getValues('examMode')!=='pdf_omr'?uniqueGeneratedQuestions(form.getValues('questions')||[],questions):questions; if(copies.length)append(copies); toast({ title: `${copies.length} questions copied`, description: `${questions.length-copies.length} duplicates skipped. Review questions and marks before saving the exam.` }); }} />}
                 <div className="flex flex-wrap justify-between items-center gap-3 border-b pb-3">
                   <div>
