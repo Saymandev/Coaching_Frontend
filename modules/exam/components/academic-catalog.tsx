@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Folder, FolderOpen, Plus } from 'lucide-react';
 import api from '@/lib/api-client';
@@ -34,7 +34,7 @@ export function AcademicCatalog({ onBrowse }: { onBrowse?: (path: CatalogPath) =
   const pathFor = (n: CatalogNode): CatalogPath => {
     const p: CatalogPath = { subject: '', paper: '', chapter: '' };
     let cursor: CatalogNode | undefined = n;
-    while (cursor) { p[cursor.kind] = cursor.value; const parentId = cursor.parentId; cursor = nodes.find(x => x.id === parentId); }
+    while (cursor) { p[cursor.kind] = cursor.value; const parentId: string | null = cursor.parentId; cursor = nodes.find(x => x.id === parentId); }
     return p;
   };
   async function save(action: object) {
@@ -47,7 +47,7 @@ export function AcademicCatalog({ onBrowse }: { onBrowse?: (path: CatalogPath) =
     finally { setBusy(false); }
   }
   function startEdit(value: Edit, initial = '') { setEdit(value); setName(initial); setMessage(''); }
-  function renderNodes(parentId: string | null, depth = 0) {
+  function renderNodes(parentId: string | null, depth = 0): ReactNode {
     return visible.filter(n => n.parentId === parentId).sort((a, b) => a.name.localeCompare(b.name)).map(n => (
       <div key={n.id} className={depth > 0 ? 'ml-4 border-l pl-2' : ''}>
         <button type="button" aria-pressed={selected === n.id} onClick={() => { setSelected(n.id); setEdit(null); setMessage(''); }} className={'flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-muted ' + (selected === n.id ? 'bg-muted font-medium' : '')}>
