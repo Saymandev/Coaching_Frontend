@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronRight, ChevronDown, Folder, FolderOpen, Plus, Search, Pencil, Archive, RotateCcw } from 'lucide-react';
+import { ChevronRight, ChevronDown, Check, Folder, FolderOpen, Plus, Search, Pencil, Archive, RotateCcw } from 'lucide-react';
 import api from '@/lib/api-client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,13 +34,37 @@ export function AcademicCatalog({ onBrowse, children }: { onBrowse?: (path: Cata
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const nodes = data?.nodes ?? [];
+  const nodes = useMemo(() => data?.nodes ?? [], [data]);
   const node = nodes.find(n => n.id === selected);
-  const visible = nodes.filter(n => showArchived || active(nodes, n));
+  const { byId, activeIds, childrenByParent, visible } = useMemo(() => {
+    const byId = new Map(nodes.map(n => [n.id, n]));
+    const activeIds = new Set<string>();
+    for (const n of nodes) {
+      let current: CatalogNode | undefined = n;
+      let valid = true;
+      for (let depth = 0; current; depth++) {
+        if (depth > 2 || current.archived) { valid = false; break; }
+        if (!current.parentId) break;
+        const parent = byId.get(current.parentId);
+        if (!parent) { valid = false; break; }
+        current = parent;
+      }
+      if (valid) activeIds.add(n.id);
+    }
+    const visible = nodes.filter(n => showArchived || activeIds.has(n.id));
+    const childrenByParent = new Map<string | null, CatalogNode[]>();
+    for (const n of visible) {
+      const siblings = childrenByParent.get(n.parentId) ?? [];
+      siblings.push(n);
+      childrenByParent.set(n.parentId, siblings);
+    }
+    for (const siblings of childrenByParent.values()) siblings.sort((a,b)=>a.name.localeCompare(b.name));
+    return {byId, activeIds, childrenByParent, visible};
+  }, [nodes, showArchived]);
   const parents = (n: CatalogNode, source = nodes): CatalogNode[] => {
     const chain: CatalogNode[] = [];
     let current: CatalogNode | undefined = n;
-    while (current && chain.length < 3) { chain.unshift(current); const parentId: string | null = current.parentId; current = source.find(x => x.id === parentId); }
+    while (current && chain.length < 3) { chain.unshift(current); const parentId: string | null = current.parentId; current = source === nodes ? byId.get(parentId ?? '') : source.find(x => x.id === parentId); }
     return chain;
   };
   const pathFor = (n: CatalogNode, source = nodes): CatalogPath => {
@@ -72,17 +96,17 @@ export function AcademicCatalog({ onBrowse, children }: { onBrowse?: (path: Cata
   function startEdit(value: Edit, initial = '') { setEdit(value); setName(initial); setMessage(''); }
   function toggle(id: string) { setExpanded(old => { const next = new Set(old); if (next.has(id)) next.delete(id); else next.add(id); return next; }); }
   function renderNodes(parentId: string | null, depth = 0): ReactNode {
-    return visible.filter(n => n.parentId === parentId && (!shown || shown.has(n.id))).sort((a, b) => a.name.localeCompare(b.name)).map(n => {
-      const hasChildren = visible.some(x => x.parentId === n.id && (!shown || shown.has(x.id)));
+    return (childrenByParent.get(parentId) ?? []).filter(n => !shown || shown.has(n.id)).map(n => {
+      const hasChildren = (childrenByParent.get(n.id) ?? []).some(x => !shown || shown.has(x.id));
       const open = !!term || expanded.has(n.id);
-      const isActive = active(nodes, n);
+      const isActive = activeIds.has(n.id);
       return <div key={n.id}>
         <div className={'flex items-center rounded-md transition-colors ' + (selected === n.id ? 'bg-primary/10 text-foreground ring-1 ring-inset ring-primary/20' : 'hover:bg-muted/70')} style={{ paddingLeft: depth * 14 }}>
           {hasChildren ? <button type="button" aria-label={(open ? 'Collapse ' : 'Expand ') + n.name} aria-expanded={open} onClick={() => toggle(n.id)} className="flex h-9 w-7 shrink-0 items-center justify-center text-muted-foreground">{open ? <ChevronDown className="h-3.5 w-3.5"/> : <ChevronRight className="h-3.5 w-3.5"/>}</button> : <span className="w-7 shrink-0"/>}
           <button type="button" disabled={busy} aria-pressed={selected === n.id} onClick={() => selectNode(n)} className="flex min-w-0 flex-1 items-center gap-2 py-2 pr-2 text-left text-sm">
             {open && hasChildren ? <FolderOpen className="h-4 w-4 shrink-0 text-muted-foreground"/> : <Folder className="h-4 w-4 shrink-0 text-muted-foreground"/>}
             <span className={'min-w-0 flex-1 break-words '+(selected === n.id ? 'font-semibold' : '')}>{n.name}</span>
-            {!isActive && <span className="text-[10px] text-muted-foreground">Archived</span>}
+            {!isActive && <span className="text-[10px] text-muted-foreground">Archived</span>}{selected === n.id && <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-primary"/>}
           </button>
         </div>
         {depth < 2 && open && renderNodes(n.id, depth + 1)}
@@ -90,7 +114,7 @@ export function AcademicCatalog({ onBrowse, children }: { onBrowse?: (path: Cata
     });
   }
   const childKind = node ? nextKind(node.kind) : undefined;
-  const editable = node && active(nodes, node);
+  const editable = node && activeIds.has(node.id);
   return <div className="space-y-4">
     <header className="flex flex-wrap items-center justify-between gap-3">
       <div><h2 className="text-lg font-semibold tracking-tight">Academic folders</h2><p className="text-sm text-muted-foreground">Organize and reuse your questions by subject, paper and chapter.</p></div>
