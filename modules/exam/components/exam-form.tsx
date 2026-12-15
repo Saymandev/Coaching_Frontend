@@ -543,7 +543,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const visibleDraftIds=fields.flatMap((field,i)=>{const q=draftQuestions[i],query=questionSearch.trim().toLowerCase();return (!query||String(i+1)===query||String(q?.questionText??'').toLowerCase().includes(query))&&(!reviewOnly||hasIssue(q,i))?[field.id]:[];});
   const assignSelected=(chapterId:string)=>{if(!academicSyllabus?.includes(chapterId))return;selectedDraftIndexes.forEach(i=>setChapterFor(i,chapterId));setSelectedDraftIds(new Set());};
   const toggleQuestion = (id: string) => setExpandedQuestions(old => old.includes(id) ? old.filter(x=>x!==id) : [...old,id]);
-  const navigateStep = (step: 0|1|2) => { setBuilderStep(step); builderScroll.current?.scrollTo({top:0}); };
+  const navigateStep = (step: 0|1|2) => { if(step===1&&builderStep!==1&&enableAcademicBuilder&&!initialData&&form.getValues('examMode')!=='pdf_omr')setFullScreenBuilder(true);setBuilderStep(step); builderScroll.current?.scrollTo({top:0}); };
   const discard = () => { if (!form.formState.isDirty || window.confirm('Discard unsaved exam changes?')) onOpenChange(false); };
   return (
     <Dialog open={open} onOpenChange={next => { if (next) onOpenChange(true); else discard(); }}>
@@ -1078,8 +1078,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                 {showPreviousQuestions && <PreviousQuestionPicker excludeExamId={initialData?._id} onAdd={questions => { const copies=!initialData&&form.getValues('examMode')!=='pdf_omr'?uniqueGeneratedQuestions(form.getValues('questions')||[],questions):questions; if(copies.length)append(copies); toast({ title: `${copies.length} questions copied`, description: `${questions.length-copies.length} duplicates skipped. Review questions and marks before saving the exam.` }); }} />}
                 <div className="flex flex-wrap justify-between items-center gap-3 border-b pb-3">
                   <div>
-                    <h3 className="text-xl font-black uppercase italic tracking-tight">Questions</h3>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">Add manually, extract from a PDF, or import verified JSON.</p>
+                    <h3 className="text-lg font-semibold tracking-tight">Questions</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">Add questions, import JSON, or choose a question source. Review answers before saving.</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <input
@@ -1094,17 +1094,17 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                       variant="outline"
                       onClick={() => document.getElementById('pdf-upload')?.click()}
                       disabled={isSynthesizing}
-                      className="h-10 px-6 rounded-xl border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 text-blue-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                      className="gap-2"
                     >
                       {isSynthesizing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
-                      Create AI (PDF)
+                      Extract from PDF
                     </Button>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <Button
                         type="button"
                         variant="outline"
                         onClick={handleConvertBijoyToUnicode}
-                        className="h-10 px-4 rounded-xl border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/10 text-amber-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                        className="gap-2"
                       >
                         <Languages className="h-4 w-4" /> Bijoy to Unicode
                       </Button>
@@ -1117,7 +1117,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                           openNewQuestion.current=true; setQuestionSearch(''); setReviewOnly(false);
                           append({ type: 'mcq', questionText: '', options: ['', '', '', ''], optionImageUrls: ['', '', '', ''], correctAnswer: '', marks: lastMarks, explanation: '', explanationImageUrl: '' });
                         }}
-                        className="h-10 px-6 rounded-xl border-brand-500/20 bg-brand-500/5 hover:bg-brand-500/10 text-brand-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                        className="gap-2"
                       >
                         <Plus className="h-4 w-4" /> Add Question
                       </Button>
@@ -1133,7 +1133,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                         type="button"
                         variant="outline"
                         onClick={() => document.getElementById('json-upload')?.click()}
-                        className="h-10 px-6 rounded-xl border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 gap-2 text-[10px] font-black uppercase tracking-widest"
+                        className="gap-2"
                       >
                         <Upload className="h-4 w-4" /> Import JSON
                       </Button>
