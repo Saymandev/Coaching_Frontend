@@ -22,13 +22,14 @@ const labels:Record<Difficulty,string>={easy:'Easy',medium:'Medium',hard:'Hard',
 const tone:Record<Difficulty,string>={easy:'text-emerald-600 dark:text-emerald-400',medium:'text-amber-600 dark:text-amber-400',hard:'text-red-600 dark:text-red-400',unrated:'text-muted-foreground'};
 
 export default function QuestionBankPage(){
- const [tab,setTab]=useState<'analytics'|'content'|'folders'>('analytics');
+ const [tab,setTab]=useState<'analytics'|'content'|'folders'>('folders');
  const [folder,setFolder]=useState<CatalogPath|null>(null);
- return <div className="space-y-4"><nav aria-label="Question bank sections" className="flex flex-wrap gap-2">
- <Button aria-pressed={tab==='analytics'} variant={tab==='analytics'?'default':'outline'} onClick={()=>setTab('analytics')}>Historical analytics</Button>
- <Button aria-pressed={tab==='content'} variant={tab==='content'?'default':'outline'} onClick={()=>setTab('content')}>Content management</Button>
- <Button aria-pressed={tab==='folders'} variant={tab==='folders'?'default':'outline'} onClick={()=>setTab('folders')}>Academic folders</Button>
- </nav>{tab==='analytics'?<HistoricalBank/>:tab==='content'?<CuratedQuestions/>:<><AcademicCatalog onBrowse={setFolder}/>{folder&&<div className="space-y-3"><div className="flex flex-wrap items-center gap-2 rounded-md border p-3"><span className="mr-auto text-sm font-medium">{[folder.subject,folder.paper,folder.chapter].filter(Boolean).join(' / ')}</span><Button size="sm" variant="outline" onClick={()=>setFolder(null)}>Close folder</Button></div>{folder.folderId&&<FolderQuestionPicker key={folder.folderId} fixedFolderId={folder.folderId}/>}<details className="rounded-lg border p-3"><summary className="cursor-pointer text-sm font-medium">Historical analytics for this folder</summary><div className="mt-3"><HistoricalBank key={JSON.stringify(folder)} folder={folder}/></div></details></div>}</>}</div>;
+ const tabs=[{id:'folders',label:'Academic folders'},{id:'content',label:'Content management'},{id:'analytics',label:'Historical analytics'}] as const;
+ return <div className="space-y-5">
+  <header><h1 className="text-2xl font-semibold tracking-tight">Question bank</h1><p className="mt-1 text-sm text-muted-foreground">Manage reusable questions, academic classifications and historical performance.</p></header>
+  <nav aria-label="Question bank sections" className="flex gap-2 overflow-x-auto border-b">{tabs.map(t=><button key={t.id} type="button" aria-pressed={tab===t.id} onClick={()=>setTab(t.id)} className={'shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors '+(tab===t.id?'border-primary text-foreground':'border-transparent text-muted-foreground hover:text-foreground')}>{t.label}</button>)}</nav>
+  {tab==='analytics'?<HistoricalBank/>:tab==='content'?<CuratedQuestions/>:<AcademicCatalog onBrowse={setFolder}>{folder?.folderId&&<div className="space-y-3"><FolderQuestionPicker key={folder.folderId} fixedFolderId={folder.folderId}/><details className="rounded-lg border bg-card p-3"><summary className="cursor-pointer text-sm font-medium">Historical analytics for this folder</summary><div className="mt-3"><HistoricalBank key={JSON.stringify(folder)} folder={folder}/></div></details></div>}</AcademicCatalog>}
+ </div>;
 }
 function HistoricalBank({folder}: {folder?:CatalogPath}){
  const [page,setPage]=useState(1),[search,setSearch]=useState(''),[draft,setDraft]=useState(''),[difficulty,setDifficulty]=useState('all'),[preview,setPreview]=useState<string|null>(null);
