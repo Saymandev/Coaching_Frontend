@@ -33,3 +33,13 @@ jobs:
       - run: node --test test/admin-ux-navigation.test.cjs
 
       - run: node --test tests/payment-access-gate.test.cjs tests/omr-result-status.test.cjs
+  runtime-dependency-audit:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/academic-exam-builder-messenger'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Audit production dependencies (high and critical)
+        run: npm audit --omit=dev --audit-level=high
