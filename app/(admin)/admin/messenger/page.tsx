@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useSocket } from '@/providers/socket-provider';
 import { ArrowLeft, ChevronLeft, ChevronRight, Copy, CornerUpLeft, Forward, MessageSquare, Paperclip, Plus, RefreshCw, Search, Send, X } from 'lucide-react';
 import api from '@/lib/api-client';
 import { Button } from '@/components/ui/button';
@@ -46,9 +47,54 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
  const [forward,setForward]=useState<{text:string;source:string}|null>(null),[forwardDraft,setForwardDraft]=useState<{threadId:string;text:string}|null>(null);
  const list=useQuery<ThreadPage>({queryKey:['messenger-threads',page.id,after],queryFn:async({signal})=>(await api.get(request(page.id)+'/conversations',{params:{after},signal})).data,retry:false,gcTime:0,refetchOnWindowFocus:false});
  const folders=useQuery<{data:Folder[]}>({queryKey:['messenger-folders',page.id],queryFn:async({signal})=>(await api.get(request(page.id)+'/folders',{signal})).data,retry:false,gcTime:0});
- const activity=useQuery<{changedAt:number}>({queryKey:['messenger-activity',page.id],queryFn:async({signal})=>(await api.get(request(page.id)+'/activity',{signal})).data,enabled:webhookEnabled,refetchInterval:10000,refetchIntervalInBackground:false,retry:false,gcTime:0});
- const seenActivity=useRef(0);
- useEffect(()=>{const stamp=activity.data?.changedAt??0;if(stamp>seenActivity.current){seenActivity.current=stamp;void client.invalidateQueries({queryKey:['messenger-threads',page.id]});void client.invalidateQueries({queryKey:['messenger-messages',page.id]});}},[activity.data?.changedAt,client,page.id]);
+ const {socket,isConnected}=useSocket();
+ const [liveSubscribed,setLiveSubscribed]=useState(false);
+ useEffect(()=>{
+  if(!socket||!webhookEnabled)return;
+  let disposed=false, timer:ReturnType<typeof setTimeout>|undefined;
+  type Change={contactId:string;messageChanged?:boolean;readAt?:number;deliveredAt?:number};
+  const pending=new Set<string>();
+  const refresh=(all=false)=>{
+   void client.invalidateQueries({queryKey:['messenger-threads',page.id],refetchType:'active'});
+   if(all)void client.invalidateQueries({queryKey:['messenger-messages',page.id],refetchType:'active'});
+   else{
+    const contacts=new Set(pending);pending.clear();
+    void client.invalidateQueries({queryKey:['messenger-messages',page.id],predicate:q=>contacts.has((q.state.data as MessagePage|undefined)?.recipient.id??''),refetchType:'active'});
+   }
+  };
+  function activity(event:{pageId:string;changes:Change[]}){
+   if(disposed||event?.pageId!==page.id||!Array.isArray(event.changes))return;
+   for(const change of event.changes){
+    if(!change||typeof change.contactId!=='string')continue;
+    if(change.messageChanged)pending.add(change.contactId);
+    if(typeof change.readAt==='number'||typeof change.deliveredAt==='number'){
+     for(const [key,data] of client.getQueriesData<MessagePage>({queryKey:['messenger-messages',page.id]})){
+      if(data?.recipient.id!==change.contactId)continue;
+      client.setQueryData<MessagePage>(key,old=>old?{...old,messages:old.messages.map(m=>{
+       if(m.fromId!==page.id)return m;
+       const time=Date.parse(m.createdAt);
+       if(!Number.isFinite(time))return m;
+       const deliveryStatus=m.deliveryStatus==='seen'||(change.readAt??0)>=time?'seen':m.deliveryStatus==='delivered'||(change.deliveredAt??0)>=time?'delivered':m.deliveryStatus??'sent';
+       return {...m,deliveryStatus};
+      })}:old);
+     }
+    }
+   }
+   if(pending.size&&!timer)timer=setTimeout(()=>{timer=undefined;if(!disposed)refresh();},350);
+  }
+  function subscribe(){
+   socket.timeout(5000).emit('messenger:subscribe',{pageId:page.id},(err:unknown,ack?:{ok:boolean})=>{
+    if(disposed)return;
+    setLiveSubscribed(!err&&ack?.ok===true);
+    // One catch-up read on initial subscription/reconnect closes the gap; never poll.
+    if(!err&&ack?.ok===true)refresh(true);
+   });
+  }
+  function disconnected(){setLiveSubscribed(false);if(timer)clearTimeout(timer);timer=undefined;pending.clear();}
+  socket.on('messenger:activity',activity);socket.on('connect',subscribe);socket.on('disconnect',disconnected);
+  if(socket.connected)subscribe();
+  return ()=>{disposed=true;if(timer)clearTimeout(timer);socket.off('messenger:activity',activity);socket.off('connect',subscribe);socket.off('disconnect',disconnected);if(socket.connected)socket.emit('messenger:unsubscribe',{pageId:page.id});};
+ },[socket,webhookEnabled,client,page.id]);
  const rows=list.data?.data??[];
  const folderRows=folders.data?.data??[];
  const visible=rows.filter(r=>(folderFilter==='all'||(folderFilter==='none'?!r.folderId:r.folderId===folderFilter))&&r.recipient.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
@@ -93,7 +139,7 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
     {thread?<Conversation key={thread.id} page={page} thread={thread} attachmentsEnabled={attachmentsEnabled} fileUploadEnabled={fileUploadEnabled} folders={folderRows} busyFolder={busyFolder} onAssign={assign} onBack={()=>setMobileThread(false)} onForward={m=>{setForward({text:m.text,source:thread.id});setMobileThread(false);}} initialText={forwardDraft?.threadId===thread.id?forwardDraft.text:''} onSent={()=>void list.refetch()}/>:<div className="flex min-h-96 flex-1 flex-col items-center justify-center gap-3 p-8 text-center text-muted-foreground"><MessageSquare className="h-10 w-10"/><p className="text-sm">Select a conversation to view and reply to messages.</p></div>}
    </section>
   </div>
-  <p className="text-xs text-muted-foreground">{webhookEnabled?'Webhook-assisted refresh is enabled (10-second checks).':'Messages are retrieved from Meta on request.'} Folders are local to this admin inbox. Search and folder filtering apply to the current conversation page.</p>
+  <p className="text-xs text-muted-foreground">{webhookEnabled?(isConnected&&liveSubscribed?'Live updates connected.':'Live updates disconnected. Use Refresh to catch up.'):'Messages are retrieved from Meta on request.'} Folders are local to this admin inbox. Search and folder filtering apply to the current conversation page.</p>
  </div>;
 }
 
