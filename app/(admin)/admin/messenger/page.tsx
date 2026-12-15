@@ -83,7 +83,7 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
    if(pending.size&&!timer)timer=setTimeout(()=>{timer=undefined;if(!disposed)refresh();},350);
   }
   function subscribe(){
-   socket.timeout(5000).emit('messenger:subscribe',{pageId:page.id},(err:unknown,ack?:{ok:boolean})=>{
+   socket?.timeout(5000).emit('messenger:subscribe',{pageId:page.id},(err:unknown,ack?:{ok:boolean})=>{
     if(disposed)return;
     setLiveSubscribed(!err&&ack?.ok===true);
     // One catch-up read on initial subscription/reconnect closes the gap; never poll.
