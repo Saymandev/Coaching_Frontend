@@ -58,13 +58,25 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
   let disposed=false, timer:ReturnType<typeof setTimeout>|undefined;
   type Change={contactId:string;messageChanged?:boolean;readAt?:number;deliveredAt?:number};
   const pending=new Set<string>();
-  const refresh=(all=false)=>{
-   void client.invalidateQueries({queryKey:['messenger-threads',page.id],refetchType:'active'});
-   if(all)void client.invalidateQueries({queryKey:['messenger-messages',page.id],refetchType:'active'});
-   else{
-    const contacts=new Set(pending);pending.clear();
-    void client.invalidateQueries({queryKey:['messenger-messages',page.id],predicate:q=>contacts.has((q.state.data as MessagePage|undefined)?.recipient.id??''),refetchType:'active'});
-   }
+  const refresh=async(all=false)=>{
+   const contacts=new Set(pending);
+   pending.clear();
+   const threads={queryKey:['messenger-threads',page.id],type:'active' as const};
+   const messages={
+    queryKey:['messenger-messages',page.id],
+    type:'active' as const,
+    predicate:(query:{state:{data:unknown}})=>{
+     const data=query.state.data as MessagePage|undefined;
+     return all||!data||contacts.has(data.recipient.id);
+    },
+   };
+   // An initial fetch can predate the webhook. Restart it with the new event.
+   await Promise.all([client.cancelQueries(threads),client.cancelQueries(messages)]);
+   if(disposed)return;
+   await Promise.all([
+    client.invalidateQueries({...threads,refetchType:'active'}),
+    client.invalidateQueries({...messages,refetchType:'active'}),
+   ]);
   };
   function activity(event:{pageId:string;changes:Change[]}){
    if(disposed||event?.pageId!==page.id||!Array.isArray(event.changes))return;
@@ -84,14 +96,14 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
      }
     }
    }
-   if(pending.size&&!timer)timer=setTimeout(()=>{timer=undefined;if(!disposed)refresh();},350);
+   if(pending.size&&!timer)timer=setTimeout(()=>{timer=undefined;if(!disposed)void refresh();},650);
   }
   function subscribe(){
    socket?.timeout(5000).emit('messenger:subscribe',{pageId:page.id},(err:unknown,ack?:{ok:boolean})=>{
     if(disposed)return;
     setLiveSubscribed(!err&&ack?.ok===true);
     // One catch-up read on initial subscription/reconnect closes the gap; never poll.
-    if(!err&&ack?.ok===true)refresh(true);
+    if(!err&&ack?.ok===true)void refresh(true);
    });
   }
   function disconnected(){setLiveSubscribed(false);if(timer)clearTimeout(timer);timer=undefined;pending.clear();}
@@ -128,8 +140,8 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
  return <div className="space-y-3">
   {notice&&<p role="status" className="rounded-md border bg-card p-3 text-sm">{notice}</p>}
   {forward&&<div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/30 p-3 text-sm"><Forward className="h-4 w-4"/><span className="flex-1">Choose a different conversation to prepare the forwarded text. Nothing is sent automatically.</span><Button type="button" size="sm" variant="outline" onClick={()=>setForward(null)}>Cancel</Button></div>}
-  <div className="grid min-w-0 overflow-hidden rounded-xl border bg-card md:grid-cols-[minmax(240px,300px)_minmax(0,1fr)]">
-   <aside className={(mobileThread&&!forward?'hidden md:flex':'flex')+' min-w-0 flex-col border-b md:border-b-0 md:border-r'}>
+  <div className="grid min-w-0 overflow-hidden rounded-xl border bg-card lg:grid-cols-[minmax(240px,300px)_minmax(0,1fr)]">
+   <aside className={(mobileThread&&!forward?'hidden lg:flex':'flex')+' min-w-0 flex-col border-b lg:border-b-0 lg:border-r'}>
     <div className="space-y-2 border-b p-3">
       <div className="flex items-center gap-2"><h2 className="mr-auto text-sm font-semibold">Conversations</h2><Button type="button" size="icon" variant="ghost" title="Refresh conversations" aria-label="Refresh conversations" disabled={list.isFetching} onClick={()=>void list.refetch()}><RefreshCw className="h-4 w-4"/></Button></div>
       <div className="relative"><Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground"/><Input className="pl-9" aria-label="Search conversations on this page" placeholder="Search this page" value={search} onChange={e=>setSearch(e.target.value)}/></div>
@@ -139,7 +151,7 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
       {creatingFolder&&<div className="flex gap-1"><Input aria-label="Folder name" placeholder="Folder name" maxLength={80} value={newFolder} onChange={e=>setNewFolder(e.target.value)}/><Button type="button" size="sm" disabled={busyFolder||!newFolder.trim()} onClick={()=>void createFolder()}>Add</Button></div>}
       {folders.isError&&<p role="alert" className="text-xs text-muted-foreground">Could not load folders. <button type="button" className="underline" onClick={()=>void folders.refetch()}>Retry</button></p>}
     </div>
-    <div className="min-h-64 max-h-[60vh] overflow-auto p-2 md:h-[60vh]">
+    <div className="min-h-48 max-h-[65dvh] overflow-auto overscroll-contain p-2 lg:h-[60dvh]">
       {list.isPending&&<div className="space-y-2">{[1,2,3,4,5].map(i=><Skeleton key={i} className="h-14 w-full"/>)}</div>}
       {list.isError&&<p role="alert" className="p-3 text-sm">{errorText(list.error)} <button type="button" className="underline" onClick={()=>void list.refetch()}>Retry</button></p>}
       {visible.map(t=><button type="button" key={t.id} disabled={!!forward&&forward.source===t.id} onClick={()=>forward?prepareForward(t):open(t)} aria-pressed={thread?.id===t.id} className={'flex w-full items-start gap-3 rounded-lg p-3 text-left transition-colors '+(thread?.id===t.id?'bg-primary/10 ring-1 ring-inset ring-primary/20':'hover:bg-muted/60')}><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold">{t.recipient.name.slice(0,1).toUpperCase()}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{t.recipient.name}</span><span className="block text-xs text-muted-foreground">{date(t.updatedAt)}</span>{t.folderId&&<span className="block text-xs text-muted-foreground">{folderRows.find(f=>f.id===t.folderId)?.name??'Folder'}</span>}{t.assigneeId&&<span className="block truncate text-xs text-muted-foreground">Assigned: {assignees.data?.data.find(a=>a.id===t.assigneeId)?.name??'Unavailable admin'}</span>}</span></button>)}
@@ -147,7 +159,7 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
     </div>
     <div className="flex items-center justify-between gap-2 border-t p-2 text-xs"><Button type="button" size="icon" variant="ghost" aria-label="Previous conversation page" disabled={cursorHistory.length<=1||list.isFetching} onClick={()=>setCursorHistory(old=>old.slice(0,-1))}><ChevronLeft className="h-4 w-4"/></Button><span>Page {cursorHistory.length}</span><Button type="button" size="icon" variant="ghost" aria-label="Next conversation page" disabled={!list.data?.next||list.isFetching} onClick={()=>setCursorHistory(old=>[...old,list.data!.next!])}><ChevronRight className="h-4 w-4"/></Button></div>
    </aside>
-   <section className={(!mobileThread?'hidden md:flex':'flex')+' min-w-0 flex-col'}>
+   <section className={(!mobileThread?'hidden lg:flex':'flex')+' min-w-0 flex-col'}>
     {thread?<Conversation key={thread.id} page={page} thread={thread} attachmentsEnabled={attachmentsEnabled} fileUploadEnabled={fileUploadEnabled} folders={folderRows} assignees={assignees.data?.data??[]} assigneesReady={assignees.isSuccess} busyFolder={busyFolder} onAssign={assign} onAssignAdmin={assignAdmin} onBack={()=>setMobileThread(false)} onForward={m=>{setForward({text:m.text,source:thread.id});setMobileThread(false);}} initialText={forwardDraft?.threadId===thread.id?forwardDraft.text:''} onSent={()=>void list.refetch()}/>:<div className="flex min-h-96 flex-1 flex-col items-center justify-center gap-3 p-8 text-center text-muted-foreground"><MessageSquare className="h-10 w-10"/><p className="text-sm">Select a conversation to view and reply to messages.</p></div>}
    </section>
   </div>
@@ -203,12 +215,12 @@ function Conversation({page,thread,attachmentsEnabled,fileUploadEnabled,folders,
  }
  async function copy(m:Message){try{await navigator.clipboard.writeText(m.text);setError('');}catch{setError('Clipboard unavailable. Select the message text to copy it.');}}
  return <>
-  <header className="flex flex-wrap items-center gap-2 border-b p-3"><Button type="button" size="icon" variant="ghost" className="md:hidden" aria-label="Back to conversations" onClick={onBack}><ArrowLeft className="h-4 w-4"/></Button><div className="min-w-0 flex-1"><h2 className="truncate font-semibold">{thread.recipient.name}</h2><p className="text-xs text-muted-foreground">{page.name} · Facebook Messenger</p></div><select className={field+' max-w-40'} aria-label="Assign conversation folder" disabled={busyFolder} value={thread.folderId??''} onChange={e=>onAssign(e.target.value||null)}><option value="">Unfiled</option>{folders.map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select><select className={field+' max-w-40'} aria-label="Assign admin" disabled={busyFolder||!assigneesReady} value={thread.assigneeId??''} onChange={e=>onAssignAdmin(e.target.value||null)}><option value="">Unassigned</option>{thread.assigneeId&&!assignees.some(a=>a.id===thread.assigneeId)&&<option value={thread.assigneeId}>Unavailable admin</option>}{assignees.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select><Button type="button" size="icon" variant="ghost" aria-label="Refresh messages" disabled={q.isFetching} onClick={()=>void q.refetch()}><RefreshCw className="h-4 w-4"/></Button></header>
+  <header className="flex flex-wrap items-center gap-2 border-b p-3"><Button type="button" size="icon" variant="ghost" className="lg:hidden" aria-label="Back to conversations" onClick={onBack}><ArrowLeft className="h-4 w-4"/></Button><div className="min-w-0 flex-1"><h2 className="truncate font-semibold">{thread.recipient.name}</h2><p className="text-xs text-muted-foreground">{page.name} · Facebook Messenger</p></div><select className={field+' max-w-full flex-1 sm:max-w-40'} aria-label="Assign conversation folder" disabled={busyFolder} value={thread.folderId??''} onChange={e=>onAssign(e.target.value||null)}><option value="">Unfiled</option>{folders.map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select><select className={field+' max-w-full flex-1 sm:max-w-40'} aria-label="Assign admin" disabled={busyFolder||!assigneesReady} value={thread.assigneeId??''} onChange={e=>onAssignAdmin(e.target.value||null)}><option value="">Unassigned</option>{thread.assigneeId&&!assignees.some(a=>a.id===thread.assigneeId)&&<option value={thread.assigneeId}>Unavailable admin</option>}{assignees.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select><Button type="button" size="icon" variant="ghost" aria-label="Refresh messages" disabled={q.isFetching} onClick={()=>void q.refetch()}><RefreshCw className="h-4 w-4"/></Button></header>
   <div className="flex items-center justify-between flex-wrap gap-2 border-b px-3 py-2 text-xs text-muted-foreground"><Button type="button" size="sm" variant="ghost" disabled={!q.data?.next||q.isFetching} onClick={()=>{setReply(null);setHistory(old=>[...old,q.data!.next!]);}}>Older messages</Button><span className="hidden sm:inline">Page {history.length}</span><Button type="button" size="sm" variant="ghost" onClick={jumpToLatest}>Latest</Button><Button type="button" size="sm" variant="ghost" disabled={!after||q.isFetching} onClick={()=>{setReply(null);setHistory(old=>old.slice(0,-1));}}>Newer</Button></div>
-  <div ref={messageScroll} aria-label="Conversation messages" onScroll={e=>{const el=e.currentTarget;followLatest.current=el.scrollHeight-el.clientHeight-el.scrollTop<96;}} className="min-h-64 max-h-[55vh] flex-1 overflow-y-auto overscroll-contain p-3 space-y-3 md:min-h-[45vh]">
+  <div ref={messageScroll} aria-label="Conversation messages" onScroll={e=>{const el=e.currentTarget;followLatest.current=el.scrollHeight-el.clientHeight-el.scrollTop<96;}} className="min-h-36 max-h-[45dvh] flex-1 overflow-y-auto overscroll-contain p-3 space-y-3 lg:min-h-[45dvh] lg:max-h-[55dvh]">
    {q.isPending&&<div className="space-y-3"><Skeleton className="h-12 w-2/3"/><Skeleton className="ml-auto h-12 w-1/2"/><Skeleton className="h-12 w-2/3"/></div>}
    {q.isError&&<p role="alert" className="text-sm text-destructive">{errorText(q.error)} <Button type="button" variant="outline" size="sm" onClick={()=>void q.refetch()}>Retry</Button></p>}
-   {messages.map(m=>{const outgoing=m.fromId===page.id;return <article key={m.id} className={'flex flex-col '+(outgoing?'items-end':'items-start')}><div className={'max-w-[90%] rounded-2xl px-3 py-2 text-sm break-words whitespace-pre-wrap '+(outgoing?'bg-primary text-primary-foreground':'bg-muted text-foreground')}>{m.text||(!m.attachments.length?'Unsupported or unavailable message':'')}{m.attachments.map((a,i)=>{const url=safeLink(a.url);return url?<a key={i} className="mt-1 flex items-center gap-1 break-all underline" href={url} target="_blank" rel="noreferrer noopener"><Paperclip className="h-3 w-3 shrink-0"/>{a.name} ({a.kind})</a>:null;})}</div><div className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground"><span>{date(m.createdAt)}{outgoing&&m.deliveryStatus?' · '+(m.deliveryStatus==='seen'?'Seen':m.deliveryStatus==='delivered'?'Delivered':'Sent'):''}</span><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Reply" aria-label="Reply to message" disabled={!open} onClick={()=>setReply(m)}><CornerUpLeft className="h-3.5 w-3.5"/></Button>{m.text&&<><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Copy" aria-label="Copy message" onClick={()=>void copy(m)}><Copy className="h-3.5 w-3.5"/></Button><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Forward as new text" aria-label="Forward message text" onClick={()=>onForward(m)}><Forward className="h-3.5 w-3.5"/></Button></>}</div></article>;})}
+   {messages.map(m=>{const outgoing=m.fromId===page.id;return <article key={m.id} className={'flex flex-col '+(outgoing?'items-end':'items-start')}><div className={'max-w-[90%] rounded-2xl px-3 py-2 text-sm [overflow-wrap:anywhere] whitespace-pre-wrap '+(outgoing?'bg-primary text-primary-foreground':'bg-muted text-foreground')}>{m.text||(!m.attachments.length?'Unsupported or unavailable message':'')}{m.attachments.map((a,i)=>{const url=safeLink(a.url);return url?<a key={i} className="mt-1 flex items-center gap-1 break-all underline" href={url} target="_blank" rel="noreferrer noopener"><Paperclip className="h-3 w-3 shrink-0"/>{a.name} ({a.kind})</a>:null;})}</div><div className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground"><span>{date(m.createdAt)}{outgoing&&m.deliveryStatus?' · '+(m.deliveryStatus==='seen'?'Seen':m.deliveryStatus==='delivered'?'Delivered':'Sent'):''}</span><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Reply" aria-label="Reply to message" disabled={!open} onClick={()=>setReply(m)}><CornerUpLeft className="h-3.5 w-3.5"/></Button>{m.text&&<><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Copy" aria-label="Copy message" onClick={()=>void copy(m)}><Copy className="h-3.5 w-3.5"/></Button><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Forward as new text" aria-label="Forward message text" onClick={()=>onForward(m)}><Forward className="h-3.5 w-3.5"/></Button></>}</div></article>;})}
    {!q.isPending&&!q.isError&&!messages.length&&<p className="text-center text-sm text-muted-foreground">No messages found.</p>}
   </div>
   <div className="space-y-2 border-t p-3">
