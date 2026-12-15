@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ChevronLeft, ChevronRight, Copy, CornerUpLeft, Forward, MessageSquare, Paperclip, Plus, RefreshCw, Search, Send, X } from 'lucide-react';
 import api from '@/lib/api-client';
@@ -10,9 +10,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
 
 type Page={id:string;name:string};
-type Status={enabled:boolean;pages:Page[];attachmentsEnabled:boolean};
+type Status={enabled:boolean;pages:Page[];attachmentsEnabled:boolean;webhookEnabled?:boolean};
 type Thread={id:string;recipient:{id:string;name:string};updatedAt:string;folderId:string|null};
-type Message={id:string;text:string;fromId:string;fromName:string;createdAt:string;attachments:{name:string;url:string;kind:string}[];unsupported:boolean};
+type Message={id:string;text:string;fromId:string;fromName:string;createdAt:string;attachments:{name:string;url:string;kind:string}[];unsupported:boolean;deliveryStatus?:'sent'|'delivered'|'seen'};
 type MessagePage={id:string;recipient:{id:string;name:string};messages:Message[];next:string|null;canReply:boolean;expiresAt:string|null};
 type Folder={id:string;name:string};
 type ThreadPage={data:Thread[];next:string|null};
@@ -33,11 +33,11 @@ export default function MessengerPage(){
   {status.isPending&&<Skeleton className="h-64 w-full rounded-xl"/>}
   {status.isError&&<div className="rounded-xl border bg-card p-5" role="alert">{errorText(status.error)} <Button type="button" variant="outline" size="sm" onClick={()=>void status.refetch()}>Retry</Button></div>}
   {status.data&&!status.data.enabled&&<div className="rounded-xl border bg-card p-8 text-center space-y-3"><MessageSquare className="mx-auto h-10 w-10 text-muted-foreground"/><h2 className="font-semibold">Connect a Facebook Page</h2><p className="mx-auto max-w-md text-sm text-muted-foreground">A server administrator must configure a Meta Page access token and the required permissions. Messaging is disabled until configured. No token is entered into or stored in this browser.</p><Button type="button" variant="outline" onClick={()=>void status.refetch()}><RefreshCw className="mr-2 h-4 w-4"/>Check connection</Button></div>}
-  {page&&status.data?.enabled&&<Inbox key={page.id} page={page} attachmentsEnabled={status.data.attachmentsEnabled}/>}
+  {page&&status.data?.enabled&&<Inbox key={page.id} page={page} attachmentsEnabled={status.data.attachmentsEnabled} webhookEnabled={!!status.data.webhookEnabled}/>}
  </div>;
 }
 
-function Inbox({page,attachmentsEnabled}:{page:Page;attachmentsEnabled:boolean}){
+function Inbox({page,attachmentsEnabled,webhookEnabled}:{page:Page;attachmentsEnabled:boolean;webhookEnabled:boolean}){
  const client=useQueryClient();
  const [cursorHistory,setCursorHistory]=useState<(string|undefined)[]>([undefined]);
  const after=cursorHistory[cursorHistory.length-1];
@@ -46,6 +46,9 @@ function Inbox({page,attachmentsEnabled}:{page:Page;attachmentsEnabled:boolean})
  const [forward,setForward]=useState<{text:string;source:string}|null>(null),[forwardDraft,setForwardDraft]=useState<{threadId:string;text:string}|null>(null);
  const list=useQuery<ThreadPage>({queryKey:['messenger-threads',page.id,after],queryFn:async({signal})=>(await api.get(request(page.id)+'/conversations',{params:{after},signal})).data,retry:false,gcTime:0,refetchOnWindowFocus:false});
  const folders=useQuery<{data:Folder[]}>({queryKey:['messenger-folders',page.id],queryFn:async({signal})=>(await api.get(request(page.id)+'/folders',{signal})).data,retry:false,gcTime:0});
+ const activity=useQuery<{changedAt:number}>({queryKey:['messenger-activity',page.id],queryFn:async({signal})=>(await api.get(request(page.id)+'/activity',{signal})).data,enabled:webhookEnabled,refetchInterval:10000,refetchIntervalInBackground:false,retry:false,gcTime:0});
+ const seenActivity=useRef(0);
+ useEffect(()=>{const stamp=activity.data?.changedAt??0;if(stamp>seenActivity.current){seenActivity.current=stamp;void client.invalidateQueries({queryKey:['messenger-threads',page.id]});void client.invalidateQueries({queryKey:['messenger-messages',page.id]});}},[activity.data?.changedAt,client,page.id]);
  const rows=list.data?.data??[];
  const folderRows=folders.data?.data??[];
  const visible=rows.filter(r=>(folderFilter==='all'||(folderFilter==='none'?!r.folderId:r.folderId===folderFilter))&&r.recipient.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
@@ -90,7 +93,7 @@ function Inbox({page,attachmentsEnabled}:{page:Page;attachmentsEnabled:boolean})
     {thread?<Conversation key={thread.id} page={page} thread={thread} attachmentsEnabled={attachmentsEnabled} folders={folderRows} busyFolder={busyFolder} onAssign={assign} onBack={()=>setMobileThread(false)} onForward={m=>{setForward({text:m.text,source:thread.id});setMobileThread(false);}} initialText={forwardDraft?.threadId===thread.id?forwardDraft.text:''} onSent={()=>void list.refetch()}/>:<div className="flex min-h-96 flex-1 flex-col items-center justify-center gap-3 p-8 text-center text-muted-foreground"><MessageSquare className="h-10 w-10"/><p className="text-sm">Select a conversation to view and reply to messages.</p></div>}
    </section>
   </div>
-  <p className="text-xs text-muted-foreground">Messages are retrieved from Meta on request. Folders are local to this admin inbox. Search and folder filtering apply to the current conversation page.</p>
+  <p className="text-xs text-muted-foreground">{webhookEnabled?'Webhook-assisted refresh is enabled (10-second checks).':'Messages are retrieved from Meta on request.'} Folders are local to this admin inbox. Search and folder filtering apply to the current conversation page.</p>
  </div>;
 }
 
@@ -99,9 +102,17 @@ function Conversation({page,thread,attachmentsEnabled,folders,busyFolder,onAssig
  const [draft,setDraft]=useState(initialText),[reply,setReply]=useState<Message|null>(null),[attachment,setAttachment]=useState(false),[mediaType,setMediaType]=useState('image'),[mediaUrl,setMediaUrl]=useState('');
  const [busy,setBusy]=useState(false),[error,setError]=useState('');
  const sentRequest=useRef<{fingerprint:string;id:string}|null>(null);
+ const lastTyping=useRef(0);
+ const [actionBusy,setActionBusy]=useState(false);
  const q=useQuery<MessagePage>({queryKey:['messenger-messages',page.id,thread.id,after],queryFn:async({signal})=>(await api.get(threadPath(page.id,thread.id)+'/messages',{params:{after},signal})).data,retry:false,gcTime:0,refetchOnWindowFocus:false});
  const messages=[...(q.data?.messages??[])].sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt));
  const open=!!q.data?.canReply&&!after;
+ async function senderAction(action:'mark_seen'|'typing_on'|'typing_off',quiet=false){
+  if(!open)return;
+  try{await api.post(threadPath(page.id,thread.id)+'/action',{action});}catch(e){if(!quiet)setError(errorText(e));}
+ }
+ async function markSeen(){if(actionBusy)return;setActionBusy(true);try{await senderAction('mark_seen');}finally{setActionBusy(false);}}
+ function typeDraft(value:string){setDraft(value);const now=Date.now();if(value.trim()&&open&&now-lastTyping.current>20000){lastTyping.current=now;void senderAction('typing_on',true);}}
  async function send(){
   if(busy||!open||(!draft.trim()&&!mediaUrl.trim()))return;
   setBusy(true);setError('');
@@ -118,16 +129,16 @@ function Conversation({page,thread,attachmentsEnabled,folders,busyFolder,onAssig
   <div className="min-h-64 max-h-[55vh] flex-1 overflow-y-auto p-3 space-y-3 md:min-h-[45vh]">
    {q.isPending&&<div className="space-y-3"><Skeleton className="h-12 w-2/3"/><Skeleton className="ml-auto h-12 w-1/2"/><Skeleton className="h-12 w-2/3"/></div>}
    {q.isError&&<p role="alert" className="text-sm text-destructive">{errorText(q.error)} <Button type="button" variant="outline" size="sm" onClick={()=>void q.refetch()}>Retry</Button></p>}
-   {messages.map(m=>{const outgoing=m.fromId===page.id;return <article key={m.id} className={'flex flex-col '+(outgoing?'items-end':'items-start')}><div className={'max-w-[90%] rounded-2xl px-3 py-2 text-sm break-words whitespace-pre-wrap '+(outgoing?'bg-primary text-primary-foreground':'bg-muted text-foreground')}>{m.text||(!m.attachments.length?'Unsupported or unavailable message':'')}{m.attachments.map((a,i)=>{const url=safeLink(a.url);return url?<a key={i} className="mt-1 flex items-center gap-1 break-all underline" href={url} target="_blank" rel="noreferrer noopener"><Paperclip className="h-3 w-3 shrink-0"/>{a.name} ({a.kind})</a>:null;})}</div><div className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground"><span>{date(m.createdAt)}</span><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Reply" aria-label="Reply to message" disabled={!open} onClick={()=>setReply(m)}><CornerUpLeft className="h-3.5 w-3.5"/></Button>{m.text&&<><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Copy" aria-label="Copy message" onClick={()=>void copy(m)}><Copy className="h-3.5 w-3.5"/></Button><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Forward as new text" aria-label="Forward message text" onClick={()=>onForward(m)}><Forward className="h-3.5 w-3.5"/></Button></>}</div></article>;})}
+   {messages.map(m=>{const outgoing=m.fromId===page.id;return <article key={m.id} className={'flex flex-col '+(outgoing?'items-end':'items-start')}><div className={'max-w-[90%] rounded-2xl px-3 py-2 text-sm break-words whitespace-pre-wrap '+(outgoing?'bg-primary text-primary-foreground':'bg-muted text-foreground')}>{m.text||(!m.attachments.length?'Unsupported or unavailable message':'')}{m.attachments.map((a,i)=>{const url=safeLink(a.url);return url?<a key={i} className="mt-1 flex items-center gap-1 break-all underline" href={url} target="_blank" rel="noreferrer noopener"><Paperclip className="h-3 w-3 shrink-0"/>{a.name} ({a.kind})</a>:null;})}</div><div className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground"><span>{date(m.createdAt)}{outgoing&&m.deliveryStatus?' · '+(m.deliveryStatus==='seen'?'Seen':m.deliveryStatus==='delivered'?'Delivered':'Sent'):''}</span><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Reply" aria-label="Reply to message" disabled={!open} onClick={()=>setReply(m)}><CornerUpLeft className="h-3.5 w-3.5"/></Button>{m.text&&<><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Copy" aria-label="Copy message" onClick={()=>void copy(m)}><Copy className="h-3.5 w-3.5"/></Button><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Forward as new text" aria-label="Forward message text" onClick={()=>onForward(m)}><Forward className="h-3.5 w-3.5"/></Button></>}</div></article>;})}
    {!q.isPending&&!q.isError&&!messages.length&&<p className="text-center text-sm text-muted-foreground">No messages found.</p>}
   </div>
   <div className="space-y-2 border-t p-3">
    {q.data&&!q.data.canReply&&<p role="status" className="rounded-md border bg-muted/30 p-2 text-xs">Reply unavailable: no incoming message within the verified 24-hour window.</p>}
    {after&&<p className="text-xs text-muted-foreground">Return to the newest page to reply.</p>}
    {reply&&<div className="flex items-start gap-2 rounded-md border p-2 text-xs"><CornerUpLeft className="h-4 w-4 shrink-0"/><span className="min-w-0 flex-1 truncate">Replying to: {reply.text||'Attachment'}</span><Button type="button" variant="ghost" size="icon" className="h-6 w-6" aria-label="Cancel reply" onClick={()=>setReply(null)}><X className="h-4 w-4"/></Button></div>}
-   {attachment?<div className="space-y-2"><div className="flex gap-2"><select aria-label="Attachment type" className={field} value={mediaType} onChange={e=>setMediaType(e.target.value)}>{['image','video','audio','file'].map(t=><option key={t}>{t}</option>)}</select><Input placeholder="Approved HTTPS media URL" value={mediaUrl} onChange={e=>setMediaUrl(e.target.value)} disabled={busy||!open}/></div><p className="text-xs text-muted-foreground">Only configured public media hosts are allowed.</p></div>:<Textarea rows={3} maxLength={2000} placeholder="Write a reply..." value={draft} onChange={e=>setDraft(e.target.value)} disabled={busy||!open}/>}
+   {attachment?<div className="space-y-2"><div className="flex gap-2"><select aria-label="Attachment type" className={field} value={mediaType} onChange={e=>setMediaType(e.target.value)}>{['image','video','audio','file'].map(t=><option key={t}>{t}</option>)}</select><Input placeholder="Approved HTTPS media URL" value={mediaUrl} onChange={e=>setMediaUrl(e.target.value)} disabled={busy||!open}/></div><p className="text-xs text-muted-foreground">Only configured public media hosts are allowed.</p></div>:<Textarea rows={3} maxLength={2000} placeholder="Write a reply..." value={draft} onChange={e=>typeDraft(e.target.value)} onBlur={()=>{if(lastTyping.current){lastTyping.current=0;void senderAction('typing_off',true);}}} disabled={busy||!open}/>}
    {error&&<p role="alert" className="text-xs text-destructive">{error}</p>}
-   <div className="flex items-center gap-2"><Button type="button" size="sm" variant="outline" disabled={!attachmentsEnabled||busy||!open} onClick={()=>setAttachment(v=>!v)}><Paperclip className="mr-1 h-4 w-4"/>{attachment?'Text message':'Attachment'}</Button><span className="mr-auto text-xs text-muted-foreground">{attachment?'':draft.length+'/2000'}</span><Button type="button" size="sm" disabled={busy||!open||!(attachment?mediaUrl.trim():draft.trim())} onClick={()=>void send()}><Send className="mr-1.5 h-4 w-4"/>{busy?'Sending…':'Send'}</Button></div>
+   <div className="flex items-center gap-2"><Button type="button" size="sm" variant="outline" disabled={!attachmentsEnabled||busy||!open} onClick={()=>setAttachment(v=>!v)}><Paperclip className="mr-1 h-4 w-4"/>{attachment?'Text message':'Attachment'}</Button><Button type="button" size="sm" variant="ghost" disabled={!open||actionBusy} onClick={()=>void markSeen()}>Mark seen</Button><span className="mr-auto text-xs text-muted-foreground">{attachment?'':draft.length+'/2000'}</span><Button type="button" size="sm" disabled={busy||!open||!(attachment?mediaUrl.trim():draft.trim())} onClick={()=>void send()}><Send className="mr-1.5 h-4 w-4"/>{busy?'Sending…':'Send'}</Button></div>
   </div>
  </>;
 }
