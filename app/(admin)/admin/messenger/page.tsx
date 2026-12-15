@@ -47,18 +47,24 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
  const [thread,setThread]=useState<Thread|null>(null),[folderFilter,setFolderFilter]=useState('all'),[search,setSearch]=useState('');
  const [mobileThread,setMobileThread]=useState(false),[newFolder,setNewFolder]=useState(''),[creatingFolder,setCreatingFolder]=useState(false),[busyFolder,setBusyFolder]=useState(false),[notice,setNotice]=useState('');
  const [forward,setForward]=useState<{text:string;source:string}|null>(null),[forwardDraft,setForwardDraft]=useState<{threadId:string;text:string}|null>(null);
- const list=useQuery<ThreadPage>({queryKey:['messenger-threads',page.id,after],queryFn:async({signal})=>(await api.get(request(page.id)+'/conversations',{params:{after},signal})).data,retry:false,gcTime:0,refetchOnWindowFocus:false});
+ const list=useQuery<ThreadPage>({queryKey:['messenger-threads',page.id,after],queryFn:async({signal})=>(await api.get(request(page.id)+'/conversations',{params:{after},signal})).data,retry:false,gcTime:0,staleTime:5000,refetchOnWindowFocus:true});
  const folders=useQuery<{data:Folder[]}>({queryKey:['messenger-folders',page.id],queryFn:async({signal})=>(await api.get(request(page.id)+'/folders',{signal})).data,retry:false,gcTime:0});
  const assignees=useQuery<{data:Assignee[]}>({queryKey:['messenger-assignees',page.id],queryFn:async({signal})=>(await api.get(request(page.id)+'/assignees',{signal})).data,retry:false,gcTime:0,refetchOnWindowFocus:false});
  const [assigneeFilter,setAssigneeFilter]=useState('all');
  const {socket,isConnected}=useSocket();
+ const [lastMessageEvent, setLastMessageEvent] = useState('');
  const [liveSubscribed,setLiveSubscribed]=useState(false);
  useEffect(()=>{
+  setLastMessageEvent('');
   if(!socket||!webhookEnabled)return;
   let disposed=false, timer:ReturnType<typeof setTimeout>|undefined;
   type Change={contactId:string;messageChanged?:boolean;readAt?:number;deliveredAt?:number};
   const pending=new Set<string>();
+  let retry: ReturnType<typeof setTimeout> | undefined;
+  let generation = 0;
   const refresh=async(all=false)=>{
+   const request = ++generation;
+   clearTimeout(retry);
    const contacts=new Set(pending);
    pending.clear();
    const threads={queryKey:['messenger-threads',page.id],type:'active' as const};
@@ -70,6 +76,10 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
      return all||!data||contacts.has(data.recipient.id);
     },
    };
+   const latestIds = () => client.getQueriesData<MessagePage>(messages)
+    .filter(([key]) => !key[3])
+    .map(([,data]) => data?.messages.map(message => message.id).join(',')).join('|');
+   const before = all ? '' : latestIds();
    // An initial fetch can predate the webhook. Restart it with the new event.
    await Promise.all([client.cancelQueries(threads),client.cancelQueries(messages)]);
    if(disposed)return;
@@ -77,12 +87,24 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
     client.invalidateQueries({...threads,refetchType:'active'}),
     client.invalidateQueries({...messages,refetchType:'active'}),
    ]);
+   if (disposed || request !== generation || all) return;
+   // One delayed reconciliation if Graph still returned the pre-event conversation.
+   if (before === latestIds()) {
+    retry = setTimeout(() => {
+     if (disposed || request !== generation || !socket?.connected) return;
+     void client.refetchQueries(threads, {cancelRefetch:false});
+     if (before === latestIds()) void client.refetchQueries(messages, {cancelRefetch:false});
+    }, 2500);
+   }
   };
   function activity(event:{pageId:string;changes:Change[]}){
    if(disposed||event?.pageId!==page.id||!Array.isArray(event.changes))return;
    for(const change of event.changes){
     if(!change||typeof change.contactId!=='string')continue;
-    if(change.messageChanged)pending.add(change.contactId);
+    if(change.messageChanged){
+     pending.add(change.contactId);
+     setLastMessageEvent(new Date().toLocaleTimeString());
+    }
     if(typeof change.readAt==='number'||typeof change.deliveredAt==='number'){
      for(const [key,data] of client.getQueriesData<MessagePage>({queryKey:['messenger-messages',page.id]})){
       if(data?.recipient.id!==change.contactId)continue;
@@ -106,10 +128,10 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
     if(!err&&ack?.ok===true)void refresh(true);
    });
   }
-  function disconnected(){setLiveSubscribed(false);if(timer)clearTimeout(timer);timer=undefined;pending.clear();}
+  function disconnected(){generation++;clearTimeout(retry);setLiveSubscribed(false);if(timer)clearTimeout(timer);timer=undefined;pending.clear();}
   socket.on('messenger:activity',activity);socket.on('connect',subscribe);socket.on('disconnect',disconnected);
   if(socket.connected)subscribe();
-  return ()=>{disposed=true;if(timer)clearTimeout(timer);socket.off('messenger:activity',activity);socket.off('connect',subscribe);socket.off('disconnect',disconnected);if(socket.connected)socket.emit('messenger:unsubscribe',{pageId:page.id});};
+  return ()=>{disposed=true;clearTimeout(retry);if(timer)clearTimeout(timer);socket.off('messenger:activity',activity);socket.off('connect',subscribe);socket.off('disconnect',disconnected);if(socket.connected)socket.emit('messenger:unsubscribe',{pageId:page.id});};
  },[socket,webhookEnabled,client,page.id]);
  const rows=list.data?.data??[];
  const folderRows=folders.data?.data??[];
@@ -163,7 +185,7 @@ function Inbox({page,attachmentsEnabled,webhookEnabled,fileUploadEnabled}:{page:
     {thread?<Conversation key={thread.id} page={page} thread={thread} attachmentsEnabled={attachmentsEnabled} fileUploadEnabled={fileUploadEnabled} folders={folderRows} assignees={assignees.data?.data??[]} assigneesReady={assignees.isSuccess} busyFolder={busyFolder} onAssign={assign} onAssignAdmin={assignAdmin} onBack={()=>setMobileThread(false)} onForward={m=>{setForward({text:m.text,source:thread.id});setMobileThread(false);}} initialText={forwardDraft?.threadId===thread.id?forwardDraft.text:''} onSent={()=>void list.refetch()}/>:<div className="flex min-h-96 flex-1 flex-col items-center justify-center gap-3 p-8 text-center text-muted-foreground"><MessageSquare className="h-10 w-10"/><p className="text-sm">Select a conversation to view and reply to messages.</p></div>}
    </section>
   </div>
-  <p className="text-xs text-muted-foreground">{webhookEnabled?(isConnected&&liveSubscribed?'Live updates connected.':'Live updates disconnected. Use Refresh to catch up.'):'Messages are retrieved from Meta on request.'} Folders are local to this admin inbox. Search and folder filtering apply to the current conversation page.</p>
+  <p className="text-xs text-muted-foreground">{webhookEnabled?(isConnected&&liveSubscribed?'Live updates connected.':'Live updates disconnected. Use Refresh to catch up.'):'Messages are retrieved from Meta on request.'} {lastMessageEvent && <span role="status">Last message event · {lastMessageEvent}</span>} Folders are local to this admin inbox. Search and folder filtering apply to the current conversation page.</p>
  </div>;
 }
 
@@ -177,7 +199,7 @@ function Conversation({page,thread,attachmentsEnabled,fileUploadEnabled,folders,
  const lastTyping=useRef(0);
  const [actionBusy,setActionBusy]=useState(false);
  const [showReplies,setShowReplies]=useState(false);
- const q=useQuery<MessagePage>({queryKey:['messenger-messages',page.id,thread.id,after],queryFn:async({signal})=>(await api.get(threadPath(page.id,thread.id)+'/messages',{params:{after},signal})).data,retry:false,gcTime:0,refetchOnWindowFocus:false});
+ const q=useQuery<MessagePage>({queryKey:['messenger-messages',page.id,thread.id,after],queryFn:async({signal})=>(await api.get(threadPath(page.id,thread.id)+'/messages',{params:{after},signal})).data,retry:false,gcTime:0,staleTime:5000,refetchOnWindowFocus:true});
  const messages=useMemo(()=>[...(q.data?.messages??[])].sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt)),[q.data?.messages]);
  const messageScroll=useRef<HTMLDivElement>(null);
  const followLatest=useRef(true);
