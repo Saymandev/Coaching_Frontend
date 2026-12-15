@@ -42,7 +42,7 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - name: Install and build candidate
         if: success() || failure()
-        run: npm ci --ignore-scripts && npm run build
+        run: npm ci --ignore-scripts && npm run build && node --test tests/runtime-dependency-smoke.test.cjs
       - name: Retain candidate for review
         if: always()
         uses: actions/upload-artifact@v4
