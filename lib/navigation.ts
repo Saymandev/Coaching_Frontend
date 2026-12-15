@@ -92,6 +92,7 @@ export const navigationItems = [
     name: 'Communication',
     items: [
       { name: 'Chat', href: '/admin/chat', icon: MessageSquare },
+      { name: 'Messenger inbox', href: '/admin/messenger', icon: MessageSquare },
       { name: 'Student questions', href: '/admin/doubts', icon: Bell },
       { name: 'Notifications', href: '/admin/notifications', icon: Bell },
       { name: 'SMS outbox', href: '/admin/sms', icon: MessageSquare },

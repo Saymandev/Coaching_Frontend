@@ -11,10 +11,13 @@ import { NotificationService, openNotificationAttachment, type NotificationAttac
 function AttachmentItem({ file }: { file: NotificationAttachment }) {
   const { toast } = useToast();
   const image = isNotificationImage(file.mime);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState(image);
-  const [failed, setFailed] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
+  const requestKey = JSON.stringify([file.id, image, retryKey]);
+  const [preview, setPreview] = useState<{ key: string; url: string | null; failed: boolean } | null>(null);
+  const currentPreview = preview?.key === requestKey ? preview : null;
+  const loading = image && !currentPreview;
+  const failed = currentPreview?.failed ?? false;
+  const previewUrl = currentPreview?.url ?? null;
   const [expanded, setExpanded] = useState(false);
   const [expandedUrl, setExpandedUrl] = useState<string | null>(null);
   const [downloading, setDownloading] = useState(false);
@@ -22,15 +25,12 @@ function AttachmentItem({ file }: { file: NotificationAttachment }) {
   useEffect(() => {
     if (!image) return;
     let active = true;
-    setLoading(true);
-    setFailed(false);
-    setPreviewUrl(null);
     void NotificationService.getAttachmentLink(file.id).then(({ url }) => {
       if (!url.startsWith('https://')) throw new Error('Invalid secure image URL');
-      if (active) setPreviewUrl(url);
-    }).catch(() => { if (active) setFailed(true); }).finally(() => { if (active) setLoading(false); });
+      if (active) setPreview({ key: requestKey, url, failed: false });
+    }).catch(() => { if (active) setPreview({ key: requestKey, url: null, failed: true }); });
     return () => { active = false; };
-  }, [file.id, image, retryKey]);
+  }, [file.id, image, requestKey]);
 
   const download = async () => {
     if (downloading) return;
@@ -70,7 +70,7 @@ function AttachmentItem({ file }: { file: NotificationAttachment }) {
         : <button type="button" className="group relative block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Expand image ${file.filename}`} onClick={() => void expand()}>
           {/* The signed file URL is short-lived and intentionally not passed to Next's image optimizer. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={previewUrl} alt={file.filename} loading="lazy" referrerPolicy="no-referrer" className="mx-auto max-h-60 w-full object-contain" onError={() => setFailed(true)}/>
+          <img src={previewUrl} alt={file.filename} loading="lazy" referrerPolicy="no-referrer" className="mx-auto max-h-60 w-full object-contain" onError={() => setPreview({ key: requestKey, url: null, failed: true })}/>
           <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-background/90 px-2 py-1 text-xs font-semibold text-foreground opacity-90 shadow"><Expand className="h-3.5 w-3.5"/> View</span>
         </button>}
     </div>}

@@ -1,0 +1,47 @@
+name: Dependency remediation preview
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.head_ref == 'feature/academic-exam-builder-messenger'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Generate compatible lockfile candidate (no force, no scripts)
+        shell: bash
+        run: |
+          cp package-lock.json /tmp/original-lock.json
+          cp package.json /tmp/original-manifest.json
+          npm audit fix --package-lock-only --ignore-scripts --omit=dev --no-fund || true
+          node <<'NODE'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const before = JSON.parse(fs.readFileSync('/tmp/original-lock.json','utf8'));
+          const after = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          assert.deepEqual(JSON.parse(fs.readFileSync('/tmp/original-manifest.json','utf8')), JSON.parse(fs.readFileSync('package.json','utf8')), 'Non-force candidate must not change the package manifest');
+          for (const key of Object.keys(before.packages)) if (!(key in after.packages)) console.log('LOCK_DELTA '+JSON.stringify({path:key,remove:true}));
+          for (const [key,value] of Object.entries(after.packages)) if (JSON.stringify(before.packages[key]) !== JSON.stringify(value)) console.log('LOCK_DELTA '+JSON.stringify({path:key,value}));
+          const {packages,...metadata}=after;
+          console.log('LOCK_META '+JSON.stringify(metadata));
+          console.log('LOCK_COUNTS '+JSON.stringify({before:Object.keys(before.packages).length,after:Object.keys(after.packages).length}));
+          NODE
+      - name: Audit candidate without suppressing findings
+        run: npm audit --omit=dev --audit-level=high
+      - name: Retain candidate lockfile for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compatible-lockfile-candidate
+          path: |
+            package.json
+            package-lock.json
+          retention-days: 7
