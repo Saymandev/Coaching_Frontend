@@ -36,6 +36,7 @@ import { Badge } from '@/components/ui/badge';
 interface ExamTableProps {
   exams: Exam[];
   isLoading: boolean;
+  onClassify?: (exam: Exam) => void;
   onEdit: (exam: Exam) => void;
   onDelete: (id: string) => void;
   onViewResults?: (examId: string) => void;
@@ -44,7 +45,7 @@ interface ExamTableProps {
   isFetchingExamId?: string | null;
 }
 
-export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, onUnblockStudent, isDeletingId, isFetchingExamId }: ExamTableProps) => {
+export const ExamTable = ({ exams, isLoading, onClassify, onEdit, onDelete, onViewResults, onUnblockStudent, isDeletingId, isFetchingExamId }: ExamTableProps) => {
   const [previewExam, setPreviewExam] = useState<Exam | null>(null);
   const getStatusBadge = (status: string) => {
     const s = status.toLowerCase();
@@ -103,6 +104,9 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
                     <span className="text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest flex items-center gap-2 mt-1">
                       <Clock className="h-3 w-3" /> {exam.durationMinutes} Minutes Duration
                     </span>
+                    {onClassify && exam.examMode !== 'pdf_omr' && (
+                      <ClassificationAction exam={exam} disabled={!!isFetchingExamId} open={onClassify}/>
+                    )}
                   </div>
                 </TableCell>
                 <TableCell className="text-center">
@@ -209,3 +213,21 @@ export const ExamTable = ({ exams, isLoading, onEdit, onDelete, onViewResults, o
     </div>
   );
 };
+
+function ClassificationAction({exam, disabled, open}: {
+  exam: Exam & {classification?: {assigned: number; total: number}};
+  disabled: boolean;
+  open: (exam: Exam) => void;
+}) {
+  const stats = exam.classification;
+  const complete = !!stats?.total && stats.assigned === stats.total;
+  const action = complete ? 'View' : stats?.assigned ? 'Continue' : 'Classify';
+  return <div className="mt-2 flex flex-wrap items-center gap-2">
+    <Button type="button" size="sm" variant={complete ? 'outline' : 'default'}
+      aria-label={action + ' classification for ' + exam.title} disabled={disabled || stats?.total === 0}
+      onClick={() => open(exam)}>{action}</Button>
+    {stats && <span className={complete ? 'text-xs text-emerald-700 dark:text-emerald-400' : 'text-xs text-muted-foreground'}>
+      {stats.assigned}/{stats.total} · {complete ? 'Completed' : stats.assigned ? 'In progress' : 'Unclassified'}
+    </span>}
+  </div>;
+}
