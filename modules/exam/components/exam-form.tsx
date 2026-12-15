@@ -6,7 +6,7 @@ import { preserveUneditedExamQuestions } from '@/lib/exam-update-payload';
 import { GeneratorSeed } from '@/lib/academic-intelligence-recommendation';
 import { CuratedQuestions } from './curated-questions';
 import { BatchSmartGenerator, uniqueGeneratedQuestions } from './batch-smart-generator';
-import { PreviousQuestionPicker } from './previous-question-picker';
+import { PreviousQuestionPicker, QuestionDetails } from './previous-question-picker';
 import { FolderQuestionPicker } from './folder-question-picker';
 import { AcademicSyllabusPicker, chapterLabel, useAcademicCatalog } from './academic-syllabus-picker';
 import { useQueryClient } from '@tanstack/react-query';
@@ -1713,30 +1713,69 @@ function ChapterRanges({ chapters, count, label, current, assign }: {
   </details>;
 }
 
-function ClassificationDialog({exam, back, saved}: {exam: Exam; back: () => void; saved: () => void}) {
+export function ClassificationDialog({exam, back, saved}: {exam: Exam; back: () => void; saved: () => void}) {
   const {toast} = useToast();
   const client = useQueryClient();
   const catalog = useAcademicCatalog();
   const questions = exam.questions ?? [];
-  const [chapters, setChapters] = useState<string[]>(exam.academicSyllabus ?? []);
-  const [tags, setTags] = useState(() => questions.map(q => q.academicChapterId ?? ''));
+  const original = questions.map(q => q.academicChapterId ?? '');
+  const [history, setHistory] = useState<string[][]>([original]);
+  const assigned = history[history.length - 1];
+  const chapters = Array.from(new Set(assigned.filter(Boolean)));
   const [selected, setSelected] = useState<number[]>([]);
   const [target, setTarget] = useState('');
+  const [parent, setParent] = useState('');
+  const [folderQuery, setFolderQuery] = useState('');
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('all');
+  const [range, setRange] = useState({from: '1', to: String(questions.length)});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const label = (id: string) => chapterLabel(id, catalog.data?.nodes ?? []);
-  const assigned = tags.map(id => chapters.length === 1 ? chapters[0] : chapters.includes(id) ? id : '');
+  const searchInput = useRef<HTMLInputElement>(null);
+  const dragged = useRef<number[]>([]);
+  const nodes = catalog.data?.nodes ?? [];
+  const label = (id: string) => chapterLabel(id, nodes);
+  const paper = nodes.find(n => n.id === parent);
+  const subject = nodes.find(n => n.id === paper?.parentId);
+  const trail = [subject, paper].filter(n => !!n);
+  const active = new Set<string>();
+  for (const kind of ['subject','paper','chapter']) {
+    for (const node of nodes) {
+      if (node.kind === kind && !node.archived && (!node.parentId || active.has(node.parentId))) active.add(node.id);
+    }
+  }
+  const term = folderQuery.trim().toLowerCase();
+  const folders = nodes.filter(n => active.has(n.id) && (term
+    ? (n.kind === 'chapter' ? label(n.id) : n.name).toLowerCase().includes(term)
+    : (n.parentId ?? '') === parent));
   const count = assigned.filter(Boolean).length;
-  const unused = chapters.filter(id => !assigned.includes(id));
-  const dirty = JSON.stringify(chapters) !== JSON.stringify(exam.academicSyllabus ?? []) ||
-    assigned.some((id, index) => id !== (questions[index].academicChapterId ?? ''));
+  const dirty = assigned.some((id, index) => id !== original[index]);
+  const ready = dirty && questions.length > 0 && count === questions.length && chapters.length <= 200;
   const leave = () => {
-    if (!busy && (!dirty || window.confirm('Discard these classification changes?'))) back();
+    if (!busy && (!dirty || window.confirm('Discard unsaved folder assignments?'))) back();
   };
-  const assign = (index: number, id: string) => {
-    setTags(old => { const next = [...old]; next[index] = id; return next; });
+  const visible = questions.flatMap((question, index) => {
+    if (filter === 'assigned' && !assigned[index]) return [];
+    if (filter === 'unassigned' && assigned[index]) return [];
+    const term = query.trim().toLowerCase();
+    return !term || String(index + 1) === term ||
+      [question.questionText, ...(question.options ?? [])].join(' ').toLowerCase().includes(term) ? [index] : [];
+  });
+  const undo = () => {
+    if (!busy) setHistory(old => old.length > 1 ? old.slice(0, -1) : old);
   };
-  const ready = dirty && questions.length > 0 && count === questions.length && !unused.length;
+  function assign(indices: number[], id: string) {
+    if (busy || !indices.length || !active.has(id) || !nodes.some(n => n.id === id && n.kind === 'chapter')) return;
+    const next = [...assigned];
+    for (const index of indices) next[index] = id;
+    if (indices.some(index => assigned[index] !== id)) setHistory(old => [...old, next]);
+    setTarget(id);
+    setSelected([]);
+    setError('');
+  }
+  const start = Number(range.from);
+  const end = Number(range.to);
+  const validRange = Number.isInteger(start) && Number.isInteger(end) && start >= 1 && end >= start && end <= questions.length;
   async function save() {
     if (busy || !ready) return;
     setBusy(true);
@@ -1758,52 +1797,110 @@ function ClassificationDialog({exam, back, saved}: {exam: Exam; back: () => void
     }
   }
   return <Dialog open onOpenChange={next => { if (!next) leave(); }}>
-    <DialogContent onInteractOutside={e => e.preventDefault()} className="flex max-h-[94dvh] w-[96vw] flex-col gap-3 overflow-hidden sm:max-w-4xl">
-      <DialogHeader className="pr-6">
-        <DialogTitle>Classify questions</DialogTitle>
-        <DialogDescription>{exam.title} · Assign existing questions to folders in their original order.</DialogDescription>
+    <DialogContent onInteractOutside={e => e.preventDefault()}
+      onKeyDown={e => {
+        if (busy || /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) return;
+        if (e.key === '/') { e.preventDefault(); searchInput.current?.focus(); }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); setSelected(visible); }
+      }}
+      className="flex h-[100dvh] max-h-[100dvh] w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none bg-background p-0 sm:max-w-none">
+      <DialogHeader className="border-b py-3 pl-4 pr-12 text-left">
+        <DialogTitle className="truncate">{exam.title}</DialogTitle>
+        <DialogDescription>Question classification · {questions.length} questions</DialogDescription>
       </DialogHeader>
-      <fieldset disabled={busy} className="min-h-0 min-w-0 space-y-3 overflow-y-auto p-1">
-        <AcademicSyllabusPicker value={chapters} onChange={ids => {
-          setChapters(ids);
-          setTarget('');
-          setSelected([]);
-          setError('');
-        }}/>
-        {chapters.length === 1 && <p className="rounded-lg bg-muted p-3 text-sm">All {questions.length} questions will use {label(chapters[0])}.</p>}
-        {chapters.length > 1 && <>
-          <ChapterRanges key={chapters.join(',')} chapters={chapters} count={questions.length} label={label}
-            current={index => assigned[index]} assign={assign}/>
-          <div className="sticky top-0 z-10 flex flex-wrap gap-2 border-b bg-background py-2">
-            <select className="min-w-0 max-w-full flex-auto rounded-md border bg-background p-2 text-sm" aria-label="Target chapter" value={target} onChange={e => setTarget(e.target.value)}>
-              <option value="">Choose chapter</option>
-              {chapters.map(id => <option key={id} value={id}>{label(id)}</option>)}
-            </select>
-            <Button type="button" size="sm" disabled={!target || !selected.length} onClick={() => {
-              setTags(old => old.map((id, index) => selected.includes(index) ? target : id));
-              setSelected([]);
-            }}>Assign selected ({selected.length})</Button>
-            <Button type="button" size="sm" variant="outline" disabled={!target || count === questions.length}
-              onClick={() => setTags(assigned.map(id => id || target))}>Assign unassigned</Button>
+      <fieldset disabled={busy} className="block min-h-0 min-w-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:overflow-hidden">
+        <aside className="min-w-0 space-y-3 border-b bg-muted/20 p-3 lg:overflow-y-auto lg:border-r">
+          <h3 className="font-semibold">Academic folders</h3>
+          <Input type="search" placeholder="Find a subject, paper or chapter" aria-label="Search folders" value={folderQuery} onChange={e => setFolderQuery(e.target.value)}/>
+          <nav aria-label="Folder path" className="flex flex-wrap items-center gap-2 text-sm">
+            <button type="button" className="font-medium underline" onClick={() => {setParent('');setFolderQuery('');}}>Subjects</button>
+            {trail.map(n => n && <button type="button" className="break-words hover:underline" key={n.id} onClick={() => {setParent(n.id);setFolderQuery('');}}> / {n.name}</button>)}
+          </nav>
+          <div className="max-h-44 space-y-1 overflow-y-auto lg:max-h-none">
+            {catalog.isPending && <p role="status">Loading folders…</p>}
+            {catalog.isError && <Button type="button" variant="outline" onClick={() => void catalog.refetch()}>Retry folders</Button>}
+            {!folders.length && catalog.isSuccess && <p className="text-sm text-muted-foreground">No matching folders.</p>}
+            {folders.map(node => <button type="button" key={node.id}
+              className={'flex w-full items-center gap-2 rounded-lg border p-3 text-left text-sm hover:bg-accent ' + (target === node.id ? 'border-primary bg-accent' : 'border-transparent')}
+              onClick={() => {
+                if (node.kind === 'chapter') setTarget(node.id);
+                else { setParent(node.id); setFolderQuery(''); setTarget(''); }
+              }}
+              onDragOver={e => { if (node.kind === 'chapter' && dragged.current.length) e.preventDefault(); }}
+              onDrop={e => { e.preventDefault(); assign(dragged.current, node.id); dragged.current = []; }}>
+              <span aria-hidden="true">📁</span>
+              <span className="min-w-0 flex-1 break-words">{term && node.kind === 'chapter' ? label(node.id) : node.name}</span>
+              <span>{node.kind === 'chapter' ? assigned.filter(id => id === node.id).length : '›'}</span>
+            </button>)}
           </div>
-        </>}
-        {questions.map((q, index) => <label key={q._id ?? index} className="flex items-start gap-3 border-b p-2 text-sm">
-          {chapters.length > 1 && <input type="checkbox" checked={selected.includes(index)}
-            onChange={e => setSelected(e.target.checked ? [...selected, index] : selected.filter(i => i !== index))}/>}
-          <span>{index + 1}.</span>
-          <span className="min-w-0 break-words">{q.questionText || 'Image question'}
-            {q.questionImageUrl && <img className="mt-1 max-h-32 max-w-full" loading="lazy" alt={'Question ' + (index+1)} src={q.questionImageUrl}/>}
-            {chapters.length > 1 && <span className="block text-xs text-muted-foreground">{assigned[index] ? label(assigned[index]) : 'Unassigned'}</span>}
-          </span>
-        </label>)}
+          <details className="rounded-lg border bg-card p-2">
+            <summary className="cursor-pointer text-sm font-medium">Create or choose a chapter</summary>
+            <AcademicSyllabusPicker value={[]} onChange={ids => {if (ids[0]) setTarget(ids[0]);}}/>
+          </details>
+        </aside>
+        <section className="flex min-h-0 min-w-0 flex-col">
+          <div className="space-y-2 border-b bg-card p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Input ref={searchInput} className="min-w-40 flex-1" type="search" placeholder="Search number, question or option (/)" aria-label="Search questions" value={query} onChange={e => setQuery(e.target.value)}/>
+              <select aria-label="Assignment status" className="h-9 rounded-md border bg-background px-2 text-sm" value={filter} onChange={e => setFilter(e.target.value)}>
+                <option value="all">All ({questions.length})</option><option value="assigned">Assigned ({count})</option><option value="unassigned">Unassigned ({questions.length-count})</option>
+              </select>
+              <Button type="button" size="sm" variant="outline" onClick={() => setSelected(visible)}>Select visible ({visible.length})</Button>
+              <Button type="button" size="sm" variant="ghost" onClick={() => setSelected([])}>Clear</Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              {(['from','to'] as const).map(key => <label key={key} className="flex items-center gap-2">
+                {key === 'from' ? 'From' : 'To'}
+                <Input type="number" min={1} max={questions.length} className="w-20" value={range[key]} onChange={e => setRange({...range,[key]:e.target.value})}/>
+              </label>)}
+              <Button type="button" variant="outline" size="sm" disabled={!validRange} onClick={() => {
+                setSelected(Array.from({length:end-start+1}, (_,i) => start+i));
+                setQuery(''); setFilter('all');
+              }}>Select range</Button>
+              <span className="text-xs text-muted-foreground">Original exam numbers · All filters</span>
+            </div>
+          </div>
+          <div className="space-y-3 bg-muted/20 p-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+            {!visible.length && <p className="p-6 text-center text-sm text-muted-foreground">No questions match this filter.</p>}
+            {visible.map(index => {
+              const q = questions[index];
+              const checked = selected.includes(index);
+              const key = String(q.correctAnswer ?? '').trim().toUpperCase();
+              return <article key={q._id ?? index} className={'rounded-xl border bg-card p-3 ' + (checked ? 'border-primary ring-1 ring-primary' : '')}>
+                <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+                  <label className="flex cursor-pointer items-center gap-2 font-semibold">
+                    <input type="checkbox" className="size-4" checked={checked} onChange={() => setSelected(checked ? selected.filter(i => i !== index) : [...selected,index])}/>
+                    Question {index+1}
+                  </label>
+                  <span draggable title="Drag to a chapter" className="cursor-grab rounded border px-2 py-1 text-xs"
+                    onDragStart={e => {dragged.current=checked ? selected : [index]; e.dataTransfer.setData('text/plain',String(index+1));}}
+                    onDragEnd={() => { dragged.current=[]; }}>⠿ Drag</span>
+                  <span className="ml-auto break-words rounded-md bg-muted px-2 py-1 text-xs">{assigned[index] ? label(assigned[index]) : 'Unassigned'}</span>
+                </div>
+                <QuestionDetails q={{questionText:q.questionText ?? '', questionImageUrl:q.questionImageUrl ?? '', options:q.options ?? [],
+                  optionImageUrls:q.optionImageUrls ?? [], correctIndex:/^[A-Z]$/.test(key) ? key.charCodeAt(0)-65 : -1,
+                  explanation:q.explanation ?? '', explanationImageUrl:q.explanationImageUrl ?? ''}}/>
+                {key && !/^[A-Z]$/.test(key) && <p className="text-sm">Saved answer · {q.correctAnswer}</p>}
+              </article>;
+            })}
+          </div>
+        </section>
       </fieldset>
-      {unused.length > 0 && <p className="text-xs text-muted-foreground">Assign at least one question to each of the {unused.length} unused chapters.</p>}
-      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      <div className="flex flex-wrap items-center gap-2 border-t pt-3">
-        <span className="mr-auto text-sm">{count}/{questions.length} assigned</span>
-        <Button type="button" variant="outline" disabled={busy} onClick={leave}>Back</Button>
-        <Button type="button" disabled={busy || !ready} onClick={() => void save()}>{busy ? 'Saving…' : 'Save Classification Only'}</Button>
-      </div>
+      <footer className="space-y-2 border-t bg-card p-3">
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="min-w-0 flex-auto break-words font-medium">{target ? label(target) : 'Choose a destination chapter'}</span>
+          <Button type="button" size="sm" disabled={busy || !selected.length || !target} onClick={() => assign(selected,target)}>Assign selected ({selected.length})</Button>
+          <Button type="button" size="sm" variant="outline" disabled={busy || history.length < 2} onClick={undo}>Undo</Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span role="status" className="mr-auto text-sm">{count}/{questions.length} assigned</span>
+          <progress className="hidden w-40 sm:block" max={questions.length || 1} value={count} aria-label="Assignment progress"/>
+          <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={leave}>Back</Button>
+          <Button type="button" size="sm" disabled={busy || !ready} onClick={() => void save()}>{busy ? 'Saving…' : 'Save Classification Only'}</Button>
+        </div>
+      </footer>
     </DialogContent>
   </Dialog>;
 }
