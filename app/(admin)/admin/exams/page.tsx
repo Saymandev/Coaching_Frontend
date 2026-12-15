@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useExams } from '@/hooks/api/use-exams';
 import { ExamTable } from '@/modules/exam/components/exam-table';
 import { parseGeneratorSeed, GeneratorSeed } from '@/lib/academic-intelligence-recommendation';
-import { ExamForm } from '@/modules/exam/components/exam-form';
+import { ExamForm, ClassificationDialog } from '@/modules/exam/components/exam-form';
 import { UnblockStudentModal } from '@/modules/exam/components/unblock-student-modal';
 import { ExamService } from '@/services/exam-service';
 import { Exam, ExamFormData } from '@/types/exam';
@@ -106,12 +106,14 @@ export default function ExamsPage() {
 
   const [isFetchingExamId, setIsFetchingExamId] = useState<string | null>(null);
 
-  const handleEdit = async (exam: Exam) => {
+  const [classifyExam, setClassifyExam] = useState<Exam | null>(null);
+  const handleEdit = async (exam: Exam, classify = false) => {
     try {
       setIsFetchingExamId(exam._id);
       // The list endpoint strips questions for optimization, so fetch the full exam before editing
       const fullExam = await ExamService.getById(exam._id);
       setGeneratorSeed(undefined);
+      if (classify) { setClassifyExam(fullExam); return; }
       setSelectedExam(fullExam);
       setIsModalOpen(true);
     } catch (e) {
@@ -193,7 +195,9 @@ export default function ExamsPage() {
       />
 
       {/* Main Table */}
+      {classifyExam && <ClassificationDialog exam={classifyExam} back={() => setClassifyExam(null)} saved={() => setClassifyExam(null)}/>}
       <ExamTable 
+        onClassify={exam => void handleEdit(exam, true)}
         exams={exams} 
         isLoading={isLoading} 
         onEdit={handleEdit} 
