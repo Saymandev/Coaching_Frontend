@@ -9,6 +9,7 @@ import { BatchSmartGenerator, uniqueGeneratedQuestions } from './batch-smart-gen
 import { PreviousQuestionPicker } from './previous-question-picker';
 import { FolderQuestionPicker } from './folder-question-picker';
 import { AcademicSyllabusPicker, chapterLabel, useAcademicCatalog } from './academic-syllabus-picker';
+import { useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api-client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Exam, ExamFormData, examSchema, Question } from '@/types/exam';
@@ -432,6 +433,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
     },
   });
 
+  const [classifying, setClassifying] = useState(false);
+  useEffect(() => { if (!open) setClassifying(false); }, [open]);
   const questionEdits = form.formState.dirtyFields.questions;
 
   const { fields, append, remove, move } = useFieldArray({
@@ -585,6 +588,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const assignSelected=(chapterId:string)=>{if(!academicSyllabus?.includes(chapterId))return;selectedDraftIndexes.forEach(i=>setChapterFor(i,chapterId));setSelectedDraftIds(new Set());};
   const toggleQuestion = (id: string) => setExpandedQuestions(old => old.includes(id) ? old.filter(x=>x!==id) : [...old,id]);
   const navigateStep = (step: 0|1|2) => { if(step===1&&builderStep!==1&&enableAcademicBuilder&&!initialData&&form.getValues('examMode')!=='pdf_omr')setFullScreenBuilder(true);setBuilderStep(step); builderScroll.current?.scrollTo({top:0}); };
+  if (open && classifying && initialData && enableAcademicBuilder && initialData.examMode !== 'pdf_omr') {
+    return <ClassificationDialog key={initialData._id} exam={initialData}
+      back={() => setClassifying(false)} saved={() => { setClassifying(false); onOpenChange(false); }} />;
+  }
   const discard = () => { if (!form.formState.isDirty || window.confirm('Discard unsaved exam changes?')) onOpenChange(false); };
   return (
     <Dialog open={open} onOpenChange={next => { if (next) onOpenChange(true); else discard(); }}>
@@ -603,7 +610,17 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
           <DialogDescription className="sr-only">
             Exam setup, questions and review.
           </DialogDescription>
-          <div><Button type="button" size="sm" variant="outline" onClick={()=>setFullScreenBuilder(v=>!v)}>{fullScreenBuilder?"Exit full screen":"Full-screen workspace"}</Button></div>
+          <div className="flex flex-wrap gap-2 pr-7">
+            {enableAcademicBuilder && initialData && initialData.examMode !== 'pdf_omr' && (
+              <Button type="button" size="sm" onClick={() => {
+                if (form.formState.isDirty) {
+                  toast({ title: 'Save or discard your other exam edits before classifying questions.' });
+                  return;
+                }
+                setClassifying(true);
+              }}>Classify questions</Button>
+            )}
+            <Button type="button" size="sm" variant="outline" onClick={()=>setFullScreenBuilder(v=>!v)}>{fullScreenBuilder?"Exit full screen":"Full-screen workspace"}</Button></div>
         </DialogHeader>
 
         <div ref={builderScroll} className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-6">
@@ -1108,14 +1125,14 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
               <section hidden={builderStep!==1} className="space-y-4">
               <div className="space-y-4">
                 <div className="flex flex-wrap gap-2">
-                {enableAcademicBuilder&&!initialData&&form.watch('examMode')!=='pdf_omr'&&<Button type="button" variant="outline" onClick={()=>setShowFolderPicker(v=>!v)}>{showFolderPicker?'Hide academic folders':'Pick from academic folders'}</Button>}
+                {enableAcademicBuilder&&form.watch('examMode')!=='pdf_omr'&&<Button type="button" variant="outline" onClick={()=>setShowFolderPicker(v=>!v)}>{showFolderPicker?'Hide academic folders':'Pick from academic folders'}</Button>}
                 <Button type="button" variant="outline" onClick={() => setShowPreviousQuestions(value => !value)}>{showPreviousQuestions ? 'Hide previous questions' : 'Pick from previous exams'}</Button>
                 {!initialData && form.watch('examMode') !== 'pdf_omr' && <Button type="button" variant="outline" onClick={()=>setShowCurated(v=>!v)}>{showCurated?'Hide reviewed bank':'Pick reviewed bank questions'}</Button>}
                 {!initialData && form.watch('examMode') !== 'pdf_omr' && <Button type="button" variant="outline" onClick={() => setShowSmartGenerator(v => !v)}>{showSmartGenerator ? 'Hide smart generator' : 'Smart Exam Generator'}</Button>}
                 </div>
                 {!initialData && form.watch('examMode') !== 'pdf_omr' && showSmartGenerator && <BatchSmartGenerator seed={generatorSeed} onAdd={questions => { const unique = uniqueGeneratedQuestions(form.getValues('questions') || [], questions); if (unique.length) append(unique); toast({ title: `${unique.length} questions added`, description: `${questions.length - unique.length} existing duplicates skipped. Review questions before saving.` }); setShowSmartGenerator(false); }} />}
                 {!initialData&&form.watch('examMode')!=='pdf_omr'&&showCurated&&<CuratedQuestions onAdd={questions=>{const unique=uniqueGeneratedQuestions(form.getValues('questions')||[],questions);if(unique.length)append(unique);toast({title:unique.length+' questions added',description:(questions.length-unique.length)+' exact duplicates skipped. Review before saving.'});setShowCurated(false);}}/>}
-                {enableAcademicBuilder&&!initialData&&form.watch('examMode')!=='pdf_omr'&&showFolderPicker&&<FolderQuestionPicker allowedChapterIds={academicSyllabus} onAdd={questions=>{const unique=uniqueGeneratedQuestions(form.getValues('questions')||[],questions);if(unique.length)append(unique);toast({title:unique.length+' questions copied',description:(questions.length-unique.length)+' duplicates skipped. Review before saving.'});}}/>}
+                {enableAcademicBuilder&&form.watch('examMode')!=='pdf_omr'&&showFolderPicker&&(initialData ? <FolderQuestionPicker/> : <FolderQuestionPicker allowedChapterIds={academicSyllabus} onAdd={questions=>{const unique=uniqueGeneratedQuestions(form.getValues('questions')||[],questions);if(unique.length)append(unique);toast({title:unique.length+' questions copied',description:(questions.length-unique.length)+' duplicates skipped. Review before saving.'});}}/>)}
                 {showPreviousQuestions && <PreviousQuestionPicker excludeExamId={initialData?._id} onAdd={questions => { const copies=!initialData&&form.getValues('examMode')!=='pdf_omr'?uniqueGeneratedQuestions(form.getValues('questions')||[],questions):questions; if(copies.length)append(copies); toast({ title: `${copies.length} questions copied`, description: `${questions.length-copies.length} duplicates skipped. Review questions and marks before saving the exam.` }); }} />}
                 <div className="flex flex-wrap justify-between items-center gap-3 border-b pb-3">
                   <div>
@@ -1694,4 +1711,99 @@ function ChapterRanges({ chapters, count, label, current, assign }: {
       }}>Apply assignment</Button>
     </div>
   </details>;
+}
+
+function ClassificationDialog({exam, back, saved}: {exam: Exam; back: () => void; saved: () => void}) {
+  const {toast} = useToast();
+  const client = useQueryClient();
+  const catalog = useAcademicCatalog();
+  const questions = exam.questions ?? [];
+  const [chapters, setChapters] = useState<string[]>(exam.academicSyllabus ?? []);
+  const [tags, setTags] = useState(() => questions.map(q => q.academicChapterId ?? ''));
+  const [selected, setSelected] = useState<number[]>([]);
+  const [target, setTarget] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const label = (id: string) => chapterLabel(id, catalog.data?.nodes ?? []);
+  const assigned = tags.map(id => chapters.length === 1 ? chapters[0] : chapters.includes(id) ? id : '');
+  const count = assigned.filter(Boolean).length;
+  const unused = chapters.filter(id => !assigned.includes(id));
+  const dirty = JSON.stringify(chapters) !== JSON.stringify(exam.academicSyllabus ?? []) ||
+    assigned.some((id, index) => id !== (questions[index].academicChapterId ?? ''));
+  const leave = () => {
+    if (!busy && (!dirty || window.confirm('Discard these classification changes?'))) back();
+  };
+  const assign = (index: number, id: string) => {
+    setTags(old => { const next = [...old]; next[index] = id; return next; });
+  };
+  const ready = dirty && questions.length > 0 && count === questions.length && !unused.length;
+  async function save() {
+    if (busy || !ready) return;
+    setBusy(true);
+    setError('');
+    try {
+      await api.patch('/exam/' + exam._id + '/academic-classification', {
+        updatedAt: exam.updatedAt,
+        chapters,
+        assignments: questions.map((q, index) => ({questionId: q._id ?? null, chapterId: assigned[index]})),
+      });
+      void client.invalidateQueries({queryKey: ['academic-library']});
+      void client.invalidateQueries({queryKey: ['exams']});
+      toast({title: count + ' questions classified'});
+      saved();
+    } catch (e) {
+      const message = (e as {response?: {data?: {message?: unknown}}}).response?.data?.message;
+      setError(typeof message === 'string' ? message : 'Could not save classification. Please retry.');
+      setBusy(false);
+    }
+  }
+  return <Dialog open onOpenChange={next => { if (!next) leave(); }}>
+    <DialogContent onInteractOutside={e => e.preventDefault()} className="flex max-h-[94dvh] w-[96vw] flex-col gap-3 overflow-hidden sm:max-w-4xl">
+      <DialogHeader className="pr-6">
+        <DialogTitle>Classify questions</DialogTitle>
+        <DialogDescription>{exam.title} · Assign existing questions to folders in their original order.</DialogDescription>
+      </DialogHeader>
+      <fieldset disabled={busy} className="min-h-0 min-w-0 space-y-3 overflow-y-auto p-1">
+        <AcademicSyllabusPicker value={chapters} onChange={ids => {
+          setChapters(ids);
+          setTarget('');
+          setSelected([]);
+          setError('');
+        }}/>
+        {chapters.length === 1 && <p className="rounded-lg bg-muted p-3 text-sm">All {questions.length} questions will use {label(chapters[0])}.</p>}
+        {chapters.length > 1 && <>
+          <ChapterRanges key={chapters.join(',')} chapters={chapters} count={questions.length} label={label}
+            current={index => assigned[index]} assign={assign}/>
+          <div className="sticky top-0 z-10 flex flex-wrap gap-2 border-b bg-background py-2">
+            <select className="min-w-0 max-w-full flex-auto rounded-md border bg-background p-2 text-sm" aria-label="Target chapter" value={target} onChange={e => setTarget(e.target.value)}>
+              <option value="">Choose chapter</option>
+              {chapters.map(id => <option key={id} value={id}>{label(id)}</option>)}
+            </select>
+            <Button type="button" size="sm" disabled={!target || !selected.length} onClick={() => {
+              setTags(old => old.map((id, index) => selected.includes(index) ? target : id));
+              setSelected([]);
+            }}>Assign selected ({selected.length})</Button>
+            <Button type="button" size="sm" variant="outline" disabled={!target || count === questions.length}
+              onClick={() => setTags(assigned.map(id => id || target))}>Assign unassigned</Button>
+          </div>
+        </>}
+        {questions.map((q, index) => <label key={q._id ?? index} className="flex items-start gap-3 border-b p-2 text-sm">
+          {chapters.length > 1 && <input type="checkbox" checked={selected.includes(index)}
+            onChange={e => setSelected(e.target.checked ? [...selected, index] : selected.filter(i => i !== index))}/>}
+          <span>{index + 1}.</span>
+          <span className="min-w-0 break-words">{q.questionText || 'Image question'}
+            {q.questionImageUrl && <img className="mt-1 max-h-32 max-w-full" loading="lazy" alt={'Question ' + (index+1)} src={q.questionImageUrl}/>}
+            {chapters.length > 1 && <span className="block text-xs text-muted-foreground">{assigned[index] ? label(assigned[index]) : 'Unassigned'}</span>}
+          </span>
+        </label>)}
+      </fieldset>
+      {unused.length > 0 && <p className="text-xs text-muted-foreground">Assign at least one question to each of the {unused.length} unused chapters.</p>}
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+      <div className="flex flex-wrap items-center gap-2 border-t pt-3">
+        <span className="mr-auto text-sm">{count}/{questions.length} assigned</span>
+        <Button type="button" variant="outline" disabled={busy} onClick={leave}>Back</Button>
+        <Button type="button" disabled={busy || !ready} onClick={() => void save()}>{busy ? 'Saving…' : 'Save Classification Only'}</Button>
+      </div>
+    </DialogContent>
+  </Dialog>;
 }
