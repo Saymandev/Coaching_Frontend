@@ -597,11 +597,11 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
             <FileQuestion className="h-5 w-5" />
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">Exam Details</span>
           </div>
-          <DialogTitle className="text-xl font-semibold">
+          <DialogTitle className="sr-only">
             {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Exam</span>
           </DialogTitle>
-          <DialogDescription className="text-sm text-muted-foreground">
-            Configure, select questions and review before saving.
+          <DialogDescription className="sr-only">
+            Exam setup, questions and review.
           </DialogDescription>
           <div><Button type="button" size="sm" variant="outline" onClick={()=>setFullScreenBuilder(v=>!v)}>{fullScreenBuilder?"Exit full screen":"Full-screen workspace"}</Button></div>
         </DialogHeader>
