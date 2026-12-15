@@ -24,10 +24,14 @@ const tone:Record<Difficulty,string>={easy:'text-emerald-600 dark:text-emerald-4
 export default function QuestionBankPage(){
  const [tab,setTab]=useState<'analytics'|'content'|'folders'>('folders');
  const [folder,setFolder]=useState<CatalogPath|null>(null);
- const tabs=[{id:'folders',label:'Academic folders'},{id:'content',label:'Content management'},{id:'analytics',label:'Historical analytics'}] as const;
+ const tabClass=(id:typeof tab)=>'shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors '+(tab===id?'border-primary text-foreground':'border-transparent text-muted-foreground hover:text-foreground');
  return <div className="space-y-5">
   <header><h1 className="text-2xl font-semibold tracking-tight">Question bank</h1><p className="mt-1 text-sm text-muted-foreground">Manage reusable questions, academic classifications and historical performance.</p></header>
-  <nav aria-label="Question bank sections" className="flex gap-2 overflow-x-auto border-b">{tabs.map(t=><button key={t.id} type="button" aria-pressed={tab===t.id} onClick={()=>setTab(t.id)} className={'shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors '+(tab===t.id?'border-primary text-foreground':'border-transparent text-muted-foreground hover:text-foreground')}>{t.label}</button>)}</nav>
+  <nav aria-label="Question bank sections" className="flex gap-2 overflow-x-auto border-b">
+   <button type="button" aria-pressed={tab==='folders'} onClick={()=>setTab('folders')} className={tabClass('folders')}>Academic folders</button>
+   <button type="button" aria-pressed={tab==='content'} onClick={()=>setTab('content')} className={tabClass('content')}>Content management</button>
+   <button type="button" aria-pressed={tab==='analytics'} onClick={()=>setTab('analytics')} className={tabClass('analytics')}>Historical analytics</button>
+  </nav>
   {tab==='analytics'?<HistoricalBank/>:tab==='content'?<CuratedQuestions/>:<AcademicCatalog onBrowse={setFolder}>{folder?.folderId&&<div className="space-y-3"><FolderQuestionPicker key={folder.folderId} fixedFolderId={folder.folderId}/><details className="rounded-lg border bg-card p-3"><summary className="cursor-pointer text-sm font-medium">Historical analytics for this folder</summary><div className="mt-3"><HistoricalBank key={JSON.stringify(folder)} folder={folder}/></div></details></div>}</AcademicCatalog>}
  </div>;
 }
