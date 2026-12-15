@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSocket } from '@/providers/socket-provider';
 import { ArrowLeft, ChevronLeft, ChevronRight, Copy, CornerUpLeft, Forward, MessageSquare, Paperclip, Plus, RefreshCw, Search, Send, X } from 'lucide-react';
@@ -166,7 +166,24 @@ function Conversation({page,thread,attachmentsEnabled,fileUploadEnabled,folders,
  const [actionBusy,setActionBusy]=useState(false);
  const [showReplies,setShowReplies]=useState(false);
  const q=useQuery<MessagePage>({queryKey:['messenger-messages',page.id,thread.id,after],queryFn:async({signal})=>(await api.get(threadPath(page.id,thread.id)+'/messages',{params:{after},signal})).data,retry:false,gcTime:0,refetchOnWindowFocus:false});
- const messages=[...(q.data?.messages??[])].sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt));
+ const messages=useMemo(()=>[...(q.data?.messages??[])].sort((a,b)=>Date.parse(a.createdAt)-Date.parse(b.createdAt)),[q.data?.messages]);
+ const messageScroll=useRef<HTMLDivElement>(null);
+ const followLatest=useRef(true);
+ const lastPage=useRef<string|undefined>(undefined);
+ const lastMessageId=messages[messages.length-1]?.id;
+ useEffect(()=>{
+  const el=messageScroll.current;
+  if(!el||!lastMessageId)return;
+  const pageChanged=lastPage.current!==after;
+  lastPage.current=after;
+  if(pageChanged&&after){el.scrollTop=0;return;}
+  if(!after&&(pageChanged||followLatest.current))el.scrollTop=el.scrollHeight;
+ },[after,lastMessageId]);
+ function jumpToLatest(){
+  followLatest.current=true;
+  if(after){setReply(null);setHistory([undefined]);}
+  else if(messageScroll.current)messageScroll.current.scrollTop=messageScroll.current.scrollHeight;
+ }
  const open=!!q.data?.canReply&&!after;
  async function senderAction(action:'mark_seen'|'typing_on'|'typing_off',quiet=false){
   if(!open)return;
@@ -181,14 +198,14 @@ function Conversation({page,thread,attachmentsEnabled,fileUploadEnabled,folders,
   const body=attachment?{attachment:{type:mediaType,url:mediaUrl.trim()},replyTo:reply?.id}:{text:draft.trim(),replyTo:reply?.id};
   const fingerprint=JSON.stringify(direct?{file:direct.name,size:direct.size,lastModified:direct.lastModified,replyTo:reply?.id}:body);
   if(sentRequest.current?.fingerprint!==fingerprint)sentRequest.current={fingerprint,id:crypto.randomUUID()};
-  try{if(direct){const form=new FormData();form.append('file',direct);form.append('requestId',sentRequest.current.id);if(reply)form.append('replyTo',reply.id);await api.post(threadPath(page.id,thread.id)+'/send-file',form);}else await api.post(threadPath(page.id,thread.id)+'/send',{...body,requestId:sentRequest.current.id});setDraft('');setMediaUrl('');setLocalFile(null);setReply(null);setAttachment(false);sentRequest.current=null;await q.refetch();onSent();}
+  try{if(direct){const form=new FormData();form.append('file',direct);form.append('requestId',sentRequest.current.id);if(reply)form.append('replyTo',reply.id);await api.post(threadPath(page.id,thread.id)+'/send-file',form);}else await api.post(threadPath(page.id,thread.id)+'/send',{...body,requestId:sentRequest.current.id});followLatest.current=true;setDraft('');setMediaUrl('');setLocalFile(null);setReply(null);setAttachment(false);sentRequest.current=null;await q.refetch();onSent();}
   catch(e){setError(errorText(e));}finally{setBusy(false);}
  }
  async function copy(m:Message){try{await navigator.clipboard.writeText(m.text);setError('');}catch{setError('Clipboard unavailable. Select the message text to copy it.');}}
  return <>
   <header className="flex flex-wrap items-center gap-2 border-b p-3"><Button type="button" size="icon" variant="ghost" className="md:hidden" aria-label="Back to conversations" onClick={onBack}><ArrowLeft className="h-4 w-4"/></Button><div className="min-w-0 flex-1"><h2 className="truncate font-semibold">{thread.recipient.name}</h2><p className="text-xs text-muted-foreground">{page.name} · Facebook Messenger</p></div><select className={field+' max-w-40'} aria-label="Assign conversation folder" disabled={busyFolder} value={thread.folderId??''} onChange={e=>onAssign(e.target.value||null)}><option value="">Unfiled</option>{folders.map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select><select className={field+' max-w-40'} aria-label="Assign admin" disabled={busyFolder||!assigneesReady} value={thread.assigneeId??''} onChange={e=>onAssignAdmin(e.target.value||null)}><option value="">Unassigned</option>{thread.assigneeId&&!assignees.some(a=>a.id===thread.assigneeId)&&<option value={thread.assigneeId}>Unavailable admin</option>}{assignees.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select><Button type="button" size="icon" variant="ghost" aria-label="Refresh messages" disabled={q.isFetching} onClick={()=>void q.refetch()}><RefreshCw className="h-4 w-4"/></Button></header>
-  <div className="flex items-center justify-between gap-2 border-b px-3 py-2 text-xs text-muted-foreground"><Button type="button" size="sm" variant="ghost" disabled={!q.data?.next||q.isFetching} onClick={()=>{setReply(null);setHistory(old=>[...old,q.data!.next!]);}}>Older messages</Button><span>Page {history.length}</span><Button type="button" size="sm" variant="ghost" disabled={!after||q.isFetching} onClick={()=>{setReply(null);setHistory(old=>old.slice(0,-1));}}>Newer</Button></div>
-  <div className="min-h-64 max-h-[55vh] flex-1 overflow-y-auto p-3 space-y-3 md:min-h-[45vh]">
+  <div className="flex items-center justify-between gap-2 border-b px-3 py-2 text-xs text-muted-foreground"><Button type="button" size="sm" variant="ghost" disabled={!q.data?.next||q.isFetching} onClick={()=>{setReply(null);setHistory(old=>[...old,q.data!.next!]);}}>Older messages</Button><span className="hidden sm:inline">Page {history.length}</span><Button type="button" size="sm" variant="ghost" onClick={jumpToLatest}>Latest</Button><Button type="button" size="sm" variant="ghost" disabled={!after||q.isFetching} onClick={()=>{setReply(null);setHistory(old=>old.slice(0,-1));}}>Newer</Button></div>
+  <div ref={messageScroll} aria-label="Conversation messages" onScroll={e=>{const el=e.currentTarget;followLatest.current=el.scrollHeight-el.clientHeight-el.scrollTop<96;}} className="min-h-64 max-h-[55vh] flex-1 overflow-y-auto overscroll-contain p-3 space-y-3 md:min-h-[45vh]">
    {q.isPending&&<div className="space-y-3"><Skeleton className="h-12 w-2/3"/><Skeleton className="ml-auto h-12 w-1/2"/><Skeleton className="h-12 w-2/3"/></div>}
    {q.isError&&<p role="alert" className="text-sm text-destructive">{errorText(q.error)} <Button type="button" variant="outline" size="sm" onClick={()=>void q.refetch()}>Retry</Button></p>}
    {messages.map(m=>{const outgoing=m.fromId===page.id;return <article key={m.id} className={'flex flex-col '+(outgoing?'items-end':'items-start')}><div className={'max-w-[90%] rounded-2xl px-3 py-2 text-sm break-words whitespace-pre-wrap '+(outgoing?'bg-primary text-primary-foreground':'bg-muted text-foreground')}>{m.text||(!m.attachments.length?'Unsupported or unavailable message':'')}{m.attachments.map((a,i)=>{const url=safeLink(a.url);return url?<a key={i} className="mt-1 flex items-center gap-1 break-all underline" href={url} target="_blank" rel="noreferrer noopener"><Paperclip className="h-3 w-3 shrink-0"/>{a.name} ({a.kind})</a>:null;})}</div><div className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground"><span>{date(m.createdAt)}{outgoing&&m.deliveryStatus?' · '+(m.deliveryStatus==='seen'?'Seen':m.deliveryStatus==='delivered'?'Delivered':'Sent'):''}</span><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Reply" aria-label="Reply to message" disabled={!open} onClick={()=>setReply(m)}><CornerUpLeft className="h-3.5 w-3.5"/></Button>{m.text&&<><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Copy" aria-label="Copy message" onClick={()=>void copy(m)}><Copy className="h-3.5 w-3.5"/></Button><Button type="button" variant="ghost" size="icon" className="h-7 w-7" title="Forward as new text" aria-label="Forward message text" onClick={()=>onForward(m)}><Forward className="h-3.5 w-3.5"/></Button></>}</div></article>;})}
