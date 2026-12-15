@@ -121,7 +121,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const [showFolderPicker,setShowFolderPicker]=useState(false);
   const [fullScreenBuilder,setFullScreenBuilder]=useState(false);
   const [bulkChapter,setBulkChapter]=useState('');
-  const [selectedDraftIds,setSelectedDraftIds]=useState<Set<string>>(()=>new Set());
+  const [selectedDraftIds,setSelectedDraftIds]=useState<Set<string>>(()=>new Set()); 
+  const [byChapter, setByChapter] = useState(false);
+  const [closedChapters, setClosedChapters] = useState<string[]>([]);
+  const [bankChapter, setBankChapter] = useState('');
   const draftDrag=useRef<string|null>(null);
   const [showSmartGenerator, setShowSmartGenerator] = useState(!!generatorSeed);
   const [builderStep,setBuilderStep] = useState<0|1|2>(generatorSeed&&!initialData?1:0);
@@ -175,7 +178,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
    * Supports both direct array and wrapped { "questions": [...] } formats.
    * Maps PDF parser output (normalized_text, option objects, solution fields) to exam form format.
    */
-  const handleJsonImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleJsonImport = async (e: React.ChangeEvent<HTMLInputElement>, targetChapter?: string) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -283,6 +286,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
 
         return {
           type,
+          ...(targetChapter ? { academicChapterId: targetChapter } : {}),
           questionText,
           options,
           optionImageUrls,
@@ -448,7 +452,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
     }
   }, [fields]);
   useEffect(() => {
-    if (open) { setFullScreenBuilder(false); setBulkChapter(''); setSelectedDraftIds(new Set()); draftDrag.current=null; importedRange.current=null; openNewQuestion.current=false; setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowFolderPicker(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
+    if (open) { setFullScreenBuilder(false); setBulkChapter(''); setByChapter(false); setClosedChapters([]); setBankChapter(''); setSelectedDraftIds(new Set()); draftDrag.current=null; importedRange.current=null; openNewQuestion.current=false; setIsSubmitting(false); setBuilderStep(generatorSeed&&!initialData?1:0); setExpandedQuestions([]); setQuestionSearch(''); setReviewOnly(false); setShowPreviousQuestions(false); setShowFolderPicker(false); setShowCurated(false); setShowSmartGenerator(!!generatorSeed&&!initialData); setImportReviewWarnings([]); }
     
     if (initialData) {
       form.reset({
@@ -531,7 +535,11 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const academicCatalog=useAcademicCatalog(enableAcademicBuilder&&structured);
   const academicNodes=academicCatalog.data?.nodes??[];
   const assignedCount=structured?draftQuestions.filter(q=>q.academicChapterId&&academicSyllabus.includes(q.academicChapterId)).length:0;
-  const setChapterFor=(i:number,id:string)=>form.setValue(`questions.${i}.academicChapterId`,id||undefined,{shouldDirty:true});
+  const setChapterFor = (index: number, id: string) => {
+    const key = `questions.${index}.academicChapterId` as const;
+    form.setValue(key, id || undefined, { shouldDirty: true });
+    if (id) form.clearErrors(key);
+  };
   const soleChapterId = academicSyllabus?.length === 1 ? academicSyllabus[0] : undefined;
   useEffect(() => {
     if (!open || !enableAcademicBuilder || !soleChapterId) return;
@@ -551,7 +559,29 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
   const hasIssue = (q: Question | undefined, index: number) => Boolean(form.formState.errors.questions?.[index]) || !q || (['mcq','true_false'].includes(q.type) && !q.correctAnswer) || (form.getValues('examMode') !== 'pdf_omr' && !q.questionText?.trim() && !q.questionImageUrl?.trim()) || !Number.isFinite(q.marks) || q.marks < 1 || (structured&&(!q.academicChapterId||!academicSyllabus.includes(q.academicChapterId)));
   const issueCount = draftQuestions.filter(hasIssue).length;
   const selectedDraftIndexes=fields.flatMap((field,i)=>selectedDraftIds.has(field.id)?[i]:[]);
-  const visibleDraftIds=fields.flatMap((field,i)=>{const q=draftQuestions[i],query=questionSearch.trim().toLowerCase();return (!query||String(i+1)===query||String(q?.questionText??'').toLowerCase().includes(query))&&(!reviewOnly||hasIssue(q,i))?[field.id]:[];});
+  const chapters = enableAcademicBuilder && structured ? academicSyllabus : [];
+  const grouped = byChapter && chapters.length > 1;
+  const chapterAt = (index: number) => {
+    const id = draftQuestions[index]?.academicChapterId;
+    return id && chapters.includes(id) ? id : '';
+  };
+  const duplicateNumbers: number[] = [];
+  const seenQuestions = new Set<string>();
+  if (chapters.length) draftQuestions.forEach((question, index) => {
+    const stem = question.questionText?.trim().replace(/\s+/g, ' ');
+    if (!stem && !question.questionImageUrl) return;
+    const signature = JSON.stringify([stem, question.questionImageUrl, question.type, question.options, question.optionImageUrls]);
+    if (seenQuestions.has(signature)) duplicateNumbers.push(index + 1);
+    seenQuestions.add(signature);
+  });
+  const groups = grouped ? ['', ...chapters] : [''];
+  const visibleDraftIds = fields.flatMap((field, index) => {
+    const q = draftQuestions[index];
+    const query = questionSearch.trim().toLowerCase();
+    if (grouped && closedChapters.includes(chapterAt(index))) return [];
+    const matches = !query || String(index + 1) === query || q?.questionText?.toLowerCase().includes(query);
+    return matches && (!reviewOnly || hasIssue(q, index)) ? [field.id] : [];
+  });
   const assignSelected=(chapterId:string)=>{if(!academicSyllabus?.includes(chapterId))return;selectedDraftIndexes.forEach(i=>setChapterFor(i,chapterId));setSelectedDraftIds(new Set());};
   const toggleQuestion = (id: string) => setExpandedQuestions(old => old.includes(id) ? old.filter(x=>x!==id) : [...old,id]);
   const navigateStep = (step: 0|1|2) => { if(step===1&&builderStep!==1&&enableAcademicBuilder&&!initialData&&form.getValues('examMode')!=='pdf_omr')setFullScreenBuilder(true);setBuilderStep(step); builderScroll.current?.scrollTo({top:0}); };
@@ -1173,16 +1203,75 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
 
                 {enableAcademicBuilder&&soleChapterId&&<p className="rounded-lg border px-3 py-2 text-sm text-muted-foreground">All questions use <span className="font-medium text-foreground">{chapterLabel(soleChapterId,academicNodes)}</span>.</p>}
                 {enableAcademicBuilder&&structured&&academicSyllabus.length>1&&<div className="space-y-2 rounded-lg border p-3"><div className="flex flex-wrap items-center gap-2"><span className="mr-auto text-sm font-medium">Chapter assignment: {assignedCount}/{draftQuestions.length}</span><select aria-label="Bulk chapter assignment" className="max-w-full rounded border bg-background p-2 text-sm" value={bulkChapter} onChange={e=>setBulkChapter(e.target.value)}><option value="">Choose chapter</option>{academicSyllabus.map(id=><option key={id} value={id}>{chapterLabel(id,academicNodes)}</option>)}</select><Button type="button" size="sm" variant="outline" disabled={!academicSyllabus.includes(bulkChapter)||assignedCount===draftQuestions.length} onClick={()=>draftQuestions.forEach((q,i)=>{if(!q.academicChapterId||!academicSyllabus.includes(q.academicChapterId))setChapterFor(i,bulkChapter);})}>Assign all unassigned</Button><Button type="button" size="sm" disabled={!academicSyllabus.includes(bulkChapter)||!selectedDraftIndexes.length} onClick={()=>assignSelected(bulkChapter)}>Assign selected ({selectedDraftIndexes.length})</Button></div><div className="flex flex-wrap items-center gap-2 border-t pt-2"><label className="flex items-center gap-2 text-xs"><input type="checkbox" aria-label="Select visible draft questions" disabled={!visibleDraftIds.length} checked={!!visibleDraftIds.length&&visibleDraftIds.every(id=>selectedDraftIds.has(id))} onChange={e=>setSelectedDraftIds(old=>{const next=new Set(old);for(const id of visibleDraftIds)e.target.checked?next.add(id):next.delete(id);return next;})}/>Select visible</label><Button type="button" variant="ghost" size="sm" disabled={!selectedDraftIndexes.length} onClick={()=>setSelectedDraftIds(new Set())}>Clear selection</Button><span className="ml-auto text-xs text-muted-foreground">{selectedDraftIndexes.length} selected</span></div><div className="flex flex-wrap gap-2">{academicSyllabus.map(id=><span className="rounded-md border px-2 py-1 text-xs" key={id}>{chapterLabel(id,academicNodes)} · {draftQuestions.filter(q=>q.academicChapterId===id).length} Q</span>)}</div><p className="text-xs text-muted-foreground">Choose a chapter to assign all unassigned questions at once, or select a group for each chapter.</p></div>}
+                {duplicateNumbers.length > 0 && <p role="status" className="break-words text-sm text-amber-700 dark:text-amber-300">Possible duplicates · Check question {duplicateNumbers.join(', ')}</p>}
+                {chapters.length > 1 && (
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button type="button" size="sm" variant={!grouped ? 'default' : 'outline'} aria-pressed={!grouped} onClick={() => setByChapter(false)}>Exam order</Button>
+                      <Button type="button" size="sm" variant={grouped ? 'default' : 'outline'} aria-pressed={grouped} onClick={() => setByChapter(true)}>By chapter</Button>
+                      <span className="text-sm text-muted-foreground">{draftQuestions.length - assignedCount} unassigned</span>
+                    </div>
+                    {fields.length > 0 && <ChapterRanges
+                      key={JSON.stringify([fields.map(field => field.id), chapters])}
+                      chapters={chapters}
+                      count={fields.length}
+                      label={id => chapterLabel(id, academicNodes)}
+                      current={chapterAt}
+                      assign={setChapterFor}
+                    />}
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center gap-2"><Input className="flex-1 min-w-40" placeholder="Find question by number or text" value={questionSearch} onChange={e=>setQuestionSearch(e.target.value)} aria-label="Find question"/><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={reviewOnly} onChange={e=>setReviewOnly(e.target.checked)}/>Needs attention ({issueCount})</label><Button type="button" variant="outline" size="sm" disabled={!fields.length} onClick={()=>{setQuestionSearch('');setReviewOnly(false);setExpandedQuestions(fields.map(field=>field.id));}}>Expand all</Button><Button type="button" variant="outline" size="sm" onClick={()=>setExpandedQuestions([])}>Collapse all</Button></div>
                 <div className="space-y-2">
-                  {fields.map((field, index) => {
+                  {groups.map(chapter => {
+                    const collapsed = grouped && closedChapters.includes(chapter);
+                    const members = fields.map((field, index) => ({field, index}))
+                      .filter(({index}) => !grouped || chapterAt(index) === chapter);
+                    if (grouped && !chapter && !members.length) return null;
+                    return <section key={chapter || 'draft'} className="min-w-0 space-y-2">
+                      {grouped && <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/50 p-3"
+                        onDragOver={event => { if (chapter && draftDrag.current) event.preventDefault(); }}
+                        onDrop={event => {
+                          if (!chapter || !draftDrag.current) return;
+                          event.preventDefault();
+                          const index = fields.findIndex(field => field.id === draftDrag.current);
+                          draftDrag.current = null;
+                          if (index >= 0) setChapterFor(index, chapter);
+                        }}>
+                        <button type="button" className="min-w-0 flex-auto break-words text-left text-sm font-semibold"
+                          aria-expanded={!collapsed} onClick={() => setClosedChapters(old => collapsed ? old.filter(id => id !== chapter) : [...old, chapter])}>
+                          {collapsed ? '▸' : '▾'} {chapter ? chapterLabel(chapter, academicNodes) : 'Unassigned'} ({members.length})
+                        </button>
+                        {chapter && !initialData && !collapsed && <>
+                          <Button type="button" size="sm" onClick={() => {
+                            setQuestionSearch('');
+                            setReviewOnly(false);
+                            openNewQuestion.current = true;
+                            append({ type: 'mcq', questionText: '', options: ['', '', '', ''], correctAnswer: '', marks: draftQuestions[draftQuestions.length - 1]?.marks ?? 5, optionImageUrls: ['', '', '', ''], explanation: '', explanationImageUrl: '', academicChapterId: chapter });
+                          }}>Add question</Button>
+                          <input id={'chapter-file-' + chapter} type="file" accept=".json" hidden onChange={event => void handleJsonImport(event, chapter)} />
+                          <Button type="button" size="sm" variant="outline" onClick={() => document.getElementById('chapter-file-' + chapter)?.click()}>Import JSON</Button>
+                          <Button type="button" size="sm" variant="outline" aria-expanded={bankChapter === chapter} onClick={() => setBankChapter(bankChapter === chapter ? '' : chapter)}>Question Bank</Button>
+                        </>}
+                      </div>}
+                      {!collapsed && grouped && chapter && bankChapter === chapter && !initialData &&
+                        <FolderQuestionPicker fixedFolderId={chapter} allowedChapterIds={[chapter]} onAdd={questions => {
+                          const unique = uniqueGeneratedQuestions(form.getValues('questions') || [], questions);
+                          if (unique.length) append(unique);
+                          toast({title: unique.length + ' added · ' + (questions.length - unique.length) + ' duplicates skipped'});
+                        }}/>}
+                      {!collapsed && members.map(({field, index}) => {
                     const q=draftQuestions[index], expanded=expandedQuestions.includes(field.id);
                     const query=questionSearch.trim().toLowerCase();
                     const matches=!query||String(index+1)===query||String(q?.questionText??'').toLowerCase().includes(query);
                     const invalid=hasIssue(q,index);
-                    const canReorder=!initialData&&form.getValues('examMode')!=='pdf_omr'&&!questionSearch.trim()&&!reviewOnly;
+                    const canReorder=!grouped&&!initialData&&form.getValues('examMode')!=='pdf_omr'&&!questionSearch.trim()&&!reviewOnly;
                     return <div key={field.id} hidden={!matches||(reviewOnly&&!invalid)} className="rounded-lg border bg-card" onDragOver={e=>{if(canReorder&&draftDrag.current)e.preventDefault();}} onDrop={e=>{if(!canReorder||!draftDrag.current)return;e.preventDefault();const from=fields.findIndex(f=>f.id===draftDrag.current);draftDrag.current=null;if(from>=0&&from!==index)move(from,index);}}>
                       <div className="flex flex-wrap items-center gap-2 p-2 sm:p-3">
+                        {grouped && <span draggable className="cursor-grab p-2" title="Drag to another chapter heading" onDragStart={event => {
+                          draftDrag.current = field.id;
+                          event.dataTransfer.setData('text/plain', field.id);
+                        }} onDragEnd={() => { draftDrag.current = null; }}><GripVertical className="h-4 w-4"/></span>}
                         {canReorder&&<><span draggable onDragStart={e=>{draftDrag.current=field.id;e.dataTransfer.setData("text/plain",field.id);e.dataTransfer.effectAllowed="move";}} onDragEnd={()=>{draftDrag.current=null;}} className="cursor-grab text-muted-foreground" title="Drag to reorder question"><GripVertical className="h-4 w-4"/></span><Button type="button" size="sm" variant="ghost" aria-label={"Move question "+(index+1)+" up"} disabled={index===0} onClick={()=>move(index,index-1)}>↑</Button><Button type="button" size="sm" variant="ghost" aria-label={"Move question "+(index+1)+" down"} disabled={index===fields.length-1} onClick={()=>move(index,index+1)}>↓</Button></>}
                         {enableAcademicBuilder&&structured&&<input type="checkbox" className="shrink-0" aria-label={"Select question "+(index+1)} checked={selectedDraftIds.has(field.id)} onChange={e=>setSelectedDraftIds(old=>{const next=new Set(old);if(e.target.checked)next.add(field.id);else next.delete(field.id);return next;})}/>}
                         <span className="w-8 shrink-0 text-xs font-mono text-muted-foreground">{index+1}.</span>
@@ -1190,7 +1279,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                         <Button type="button" variant="ghost" size="icon" aria-label={expanded?'Collapse question':'Edit question'} onClick={()=>toggleQuestion(field.id)}>{expanded?<ChevronDown className="h-4 w-4"/>:<Pencil className="h-4 w-4"/>}</Button>
                         <Button type="button" variant="ghost" size="icon" aria-label={'Remove question '+(index+1)} onClick={()=>{if(window.confirm('Remove question '+(index+1)+' from this exam?'))remove(index);}} className="text-destructive"><Trash2 className="h-4 w-4"/></Button>
                       </div>
-                      {enableAcademicBuilder&&structured&&academicSyllabus.length>1&&<div className="border-t px-3 py-2"><label className="flex flex-wrap items-center gap-2 text-xs font-medium"><span>Chapter folder *</span><select className="min-w-0 flex-1 rounded border bg-background p-2 text-sm" aria-label={'Chapter for question '+(index+1)} value={q?.academicChapterId&&academicSyllabus.includes(q.academicChapterId)?q.academicChapterId:''} onChange={e=>setChapterFor(index,e.target.value)}><option value="">Select chapter</option>{academicSyllabus.map(id=><option key={id} value={id}>{chapterLabel(id,academicNodes)}</option>)}</select></label>{form.formState.errors.questions?.[index]?.academicChapterId&&<p className="mt-1 text-xs text-destructive">Select a chapter folder.</p>}</div>}
+                      {enableAcademicBuilder&&structured&&expanded&&academicSyllabus.length>1&&<div className="border-t px-3 py-2"><label className="flex flex-wrap items-center gap-2 text-xs font-medium"><span>Chapter folder *</span><select className="min-w-0 flex-1 rounded border bg-background p-2 text-sm" aria-label={'Chapter for question '+(index+1)} value={q?.academicChapterId&&academicSyllabus.includes(q.academicChapterId)?q.academicChapterId:''} onChange={e=>setChapterFor(index,e.target.value)}><option value="">Select chapter</option>{academicSyllabus.map(id=><option key={id} value={id}>{chapterLabel(id,academicNodes)}</option>)}</select></label>{form.formState.errors.questions?.[index]?.academicChapterId&&<p className="mt-1 text-xs text-destructive">Select a chapter folder.</p>}</div>}
                       {expanded&&<div className="border-t p-3 sm:p-4 relative">
                       <div className="hidden">
                         <Button
@@ -1476,6 +1565,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                     </div>}
                     </div>;
                   })}
+                    </section>;
+                  })}
 
                   {/* Floating Footer Add Actions */}
                   {fields.length > 5 && (
@@ -1543,4 +1634,64 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
       </DialogContent>
     </Dialog>
   );
+}
+
+type AssignmentRange = { from: string; to: string; chapter: string };
+
+function buildRangePlan(rows: AssignmentRange[], count: number, chapters: string[]) {
+  const plan = new Map<number, string>();
+  for (const row of rows) {
+    const start = Number(row.from);
+    const end = Number(row.to);
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start || end > count || !chapters.includes(row.chapter)) {
+      return { plan, error: 'Choose a chapter and enter a valid range from 1 to ' + count + '.' };
+    }
+    for (let index = start - 1; index < end; index++) {
+      if (plan.has(index)) return { plan, error: 'Question ' + (index + 1) + ' occurs in overlapping ranges.' };
+      plan.set(index, row.chapter);
+    }
+  }
+  return { plan, error: '' };
+}
+
+function ChapterRanges({ chapters, count, label, current, assign }: {
+  chapters: string[];
+  count: number;
+  label: (id: string) => string;
+  current: (index: number) => string;
+  assign: (index: number, id: string) => void;
+}) {
+  const [rows, setRows] = useState<AssignmentRange[]>([{from: '1', to: '', chapter: chapters[0]}]);
+  const {plan, error} = buildRangePlan(rows, count, chapters);
+  const changes = [...plan].filter(([index, id]) => current(index) !== id);
+  const replacements = changes.filter(([index]) => current(index)).length;
+  const update = (index: number, patch: Partial<AssignmentRange>) =>
+    setRows(old => old.map((row, i) => i === index ? {...row, ...patch} : row));
+  return <details className="rounded-lg border p-3 text-sm">
+    <summary className="cursor-pointer font-medium">Assign by question range</summary>
+    <p className="my-2 text-muted-foreground">Use original exam numbers, including questions hidden by filters.</p>
+    {rows.map((row, index) => <div key={index} className="mb-2 flex flex-wrap items-end gap-2">
+      {(['from','to'] as const).map(key => <label key={key} className="w-20 text-xs">
+        {key === 'from' ? 'From' : 'To'}
+        <Input type="number" min={1} max={count} value={row[key]} onChange={event => update(index, {[key]:event.target.value})}
+          onKeyDown={event => { if (event.key === 'Enter') event.preventDefault(); }} />
+      </label>)}
+      <select aria-label={'Chapter for range ' + (index + 1)} className="h-9 min-w-0 max-w-full flex-auto rounded-md border bg-background px-2" value={row.chapter} onChange={event => update(index, {chapter:event.target.value})}>
+        {chapters.map(id => <option key={id} value={id}>{label(id)}</option>)}
+      </select>
+      <Button type="button" size="sm" variant="ghost" disabled={rows.length === 1} onClick={() => setRows(rows.filter((_, i) => i !== index))}>Remove</Button>
+    </div>)}
+    <p role="status" className="my-2 text-muted-foreground">{error || plan.size + ' of ' + count + ' covered · ' + replacements + ' reassigned'}</p>
+    <div className="flex flex-wrap gap-2">
+      <Button type="button" variant="outline" disabled={!!error || plan.size === count} onClick={() => {
+        let start = 0;
+        while (plan.has(start)) start++;
+        setRows([...rows, {from:String(start + 1), to:'', chapter:chapters[rows.length % chapters.length]}]);
+      }}>Add range</Button>
+      <Button type="button" disabled={!!error || !changes.length} onClick={() => {
+        if (replacements && !window.confirm('Change the chapter of ' + replacements + ' already assigned questions?')) return;
+        changes.forEach(([index, id]) => assign(index, id));
+      }}>Apply assignment</Button>
+    </div>
+  </details>;
 }
