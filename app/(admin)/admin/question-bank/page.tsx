@@ -32,7 +32,17 @@ export default function QuestionBankPage(){
    <button type="button" aria-pressed={tab==='content'} onClick={()=>setTab('content')} className={tabClass('content')}>Content management</button>
    <button type="button" aria-pressed={tab==='analytics'} onClick={()=>setTab('analytics')} className={tabClass('analytics')}>Historical analytics</button>
   </nav>
-  {tab==='analytics'?<HistoricalBank/>:tab==='content'?<CuratedQuestions/>:<AcademicCatalog onBrowse={setFolder}>{folder?.folderId&&<div className="space-y-3"><FolderQuestionPicker key={folder.folderId} fixedFolderId={folder.folderId}/><details className="rounded-lg border bg-card p-3"><summary className="cursor-pointer text-sm font-medium">Historical analytics for this folder</summary><div className="mt-3"><HistoricalBank key={JSON.stringify(folder)} folder={folder}/></div></details></div>}</AcademicCatalog>}
+  {tab==='analytics'?<HistoricalBank/>:tab==='content'?<CuratedQuestions/>:<AcademicCatalog onBrowse={setFolder}>{folder?.folderId&&<FolderWorkspace key={folder.folderId} folder={folder}/>}</AcademicCatalog>}
+ </div>;
+}
+function FolderWorkspace({folder}:{folder:CatalogPath}){
+ const [showAnalytics,setShowAnalytics]=useState(false);
+ return <div className="min-w-0 space-y-3">
+  <FolderQuestionPicker fixedFolderId={folder.folderId}/>
+  <section className="rounded-lg border bg-card p-3">
+   <Button type="button" variant="ghost" className="w-full justify-between text-left" aria-expanded={showAnalytics} onClick={()=>setShowAnalytics(v=>!v)}>Historical analytics for this folder <span aria-hidden="true">{showAnalytics?'−':'+'}</span></Button>
+   {showAnalytics&&<div className="mt-3"><HistoricalBank folder={folder}/></div>}
+  </section>
  </div>;
 }
 function HistoricalBank({folder}: {folder?:CatalogPath}){
