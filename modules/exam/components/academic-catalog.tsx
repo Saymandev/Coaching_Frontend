@@ -7,6 +7,7 @@ import api from '@/lib/api-client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
+import { HistoricalFolderImport } from './historical-folder-import';
 
 export type CatalogKind = 'subject' | 'paper' | 'chapter';
 export type CatalogNode = { id: string; kind: CatalogKind; parentId: string | null; name: string; value: string; archived: boolean };
@@ -25,6 +26,7 @@ export function AcademicCatalog({ onBrowse, children }: { onBrowse?: (path: Cata
   const client = useQueryClient();
   const { data, isPending, isError, refetch } = useQuery<Catalog>({ queryKey: ['academic-catalog'], queryFn: async ({ signal }) => (await api.get(endpoint, { signal })).data, retry: 1 });
   const [showArchived, setShowArchived] = useState(false);
+  const [showImport,setShowImport]=useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [search, setSearch] = useState('');
@@ -92,8 +94,9 @@ export function AcademicCatalog({ onBrowse, children }: { onBrowse?: (path: Cata
   return <div className="space-y-4">
     <header className="flex flex-wrap items-center justify-between gap-3">
       <div><h2 className="text-lg font-semibold tracking-tight">Academic folders</h2><p className="text-sm text-muted-foreground">Organize and reuse your questions by subject, paper and chapter.</p></div>
-      <Button type="button" size="sm" disabled={busy || !data} onClick={() => startEdit({ action: 'create', kind: 'subject', parentId: null })}><Plus className="mr-1.5 h-4 w-4"/>New subject</Button>
+      <div className="flex flex-wrap gap-2"><Button type="button" variant="outline" size="sm" disabled={busy||!data} onClick={()=>setShowImport(v=>!v)}>{showImport?"Hide historical import":"Import confirmed folders"}</Button><Button type="button" size="sm" disabled={busy || !data} onClick={() => startEdit({ action: 'create', kind: 'subject', parentId: null })}><Plus className="mr-1.5 h-4 w-4"/>New subject</Button></div>
     </header>
+    {showImport&&data&&<HistoricalFolderImport catalog={data} onClose={()=>setShowImport(false)}/>}
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(240px,280px)_minmax(0,1fr)]">
       <aside className="min-w-0 overflow-hidden rounded-xl border bg-card lg:sticky lg:top-4">
         <div className="space-y-3 border-b p-3">
