@@ -272,3 +272,16 @@ test('admin ranking and PDF use the same student-status filter and distinguish h
   assert.ok(page.includes('...payload, limit: exportLimit'));
   assert.ok(page.includes("setStudentStatus('active')"));
 });
+
+test('admin exam editor does not duplicate standalone classification and keeps full-screen access', () => {
+  const page = read('app/(admin)/admin/exams/page.tsx');
+  const editor = read('modules/exam/components/exam-form.tsx');
+  const table = read('modules/exam/components/exam-table.tsx');
+  assert.ok(page.includes('classificationManagedExternally'));
+  assert.ok(page.includes('onClassify={exam => void handleEdit(exam, true)}'));
+  assert.ok(page.includes('<ClassificationDialog exam={classifyExam}'));
+  assert.ok(table.includes('<ClassificationAction exam={exam}'));
+  assert.ok(editor.includes('!classificationManagedExternally && enableAcademicBuilder && initialData'));
+  assert.ok(editor.includes("initialData ? 'Edit exam' : 'Create exam'"));
+  assert.ok(editor.includes('aria-pressed={fullScreenBuilder}'));
+});
