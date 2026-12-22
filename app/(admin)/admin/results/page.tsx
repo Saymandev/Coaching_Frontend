@@ -120,8 +120,10 @@ export default function ResultsPage() {
       : ResultService.publishResultsAndSendSms(selectedExamId as string, selectedBatchId || undefined, customText),
     onSuccess: (data) => {
       toast({
-        title: 'SMS Broadcast Complete',
-        description: data.message || 'Result SMS queued for delivery.',
+        title: data.success === false ? 'SMS broadcast partially queued' : 'SMS broadcast summary',
+        description: typeof data.restrictedCount === 'number'
+          ? `${data.sentCount ?? 0} SMS queued · ${data.restrictedStudentCount ?? 0} restricted students / ${data.restrictedCount} contacts skipped · ${data.failedCount ?? 0} failed. Delivery tracked separately.`
+          : data.message || 'Result SMS queued for delivery.',
       });
       void queryClient.invalidateQueries({ queryKey: ['academic-leaderboard'] });
       void queryClient.invalidateQueries({ queryKey: ['admin-academic-leaderboard'] });

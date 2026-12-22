@@ -1,6 +1,10 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import api from '@/lib/api-client';
+import { sameTokenSession } from '@/lib/jwt-sid';
+
+let accountStatusRequest = 0;
+let lastAppliedAccountStatus = 0;
 
 interface User {
   id: string;
@@ -75,9 +79,16 @@ export const useAuthStore = create<AuthState>()(
         if (token) writeSessionCookies(token, user?.role, user?.mustChangePassword);
       },
       refreshUser: async () => {
+        const started = get();
+        if (!started.token || !started.user?.id) return;
+        const request = ++accountStatusRequest;
         try {
           const { data } = await api.get('/auth/account-status');
           const currentState = get();
+          if (!currentState.token || (currentState.token !== started.token && !sameTokenSession(started.token, currentState.token)) ||
+              request < lastAppliedAccountStatus || currentState.user?.id !== started.user.id ||
+              String(data.id || data._id || '') !== started.user.id) return;
+          if (typeof data.isAccountRestricted !== 'boolean') return;
 
           const updatedUser = {
             ...currentState.user,
@@ -89,6 +100,7 @@ export const useAuthStore = create<AuthState>()(
             writeSessionCookies(currentState.token, updatedUser.role, updatedUser.mustChangePassword);
           }
 
+          lastAppliedAccountStatus = request;
           set({ user: updatedUser });
         } catch (error) {
           console.error('[Auth] Failed to refresh account:', error);

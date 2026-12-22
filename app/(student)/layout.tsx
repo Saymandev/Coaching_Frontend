@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { useUIStore } from '@/store/use-ui-store';
 import { cn } from '@/lib/utils';
 import QueryProvider from '@/components/providers/query-provider';
@@ -31,6 +32,33 @@ export default function StudentLayout({
   // Enforce session security
   const { token, user } = useSession();
   const refreshUser = useAuthStore((state) => state.refreshUser);
+  const [checkingAccount, setCheckingAccount] = useState(false);
+  const checkingRef = useRef(false);
+  useEffect(() => {
+    if (!token || !user?.isAccountRestricted) return;
+    let disposed = false;
+    const check = async () => {
+      if (document.visibilityState !== 'visible' || checkingRef.current) return;
+      checkingRef.current = true;
+      setCheckingAccount(true);
+      try { await refreshUser(); }
+      finally {
+        checkingRef.current = false;
+        if (!disposed) setCheckingAccount(false);
+      }
+    };
+    void check();
+    const interval = window.setInterval(() => void check(), 15000);
+    window.addEventListener('focus', check);
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      disposed = true;
+      setCheckingAccount(false);
+      window.clearInterval(interval);
+      window.removeEventListener('focus', check);
+      document.removeEventListener('visibilitychange', check);
+    };
+  }, [token, user?.id, user?.isAccountRestricted, refreshUser]);
   const signOutRestrictedStudent = async () => {
     try { await api.post('/auth/logout'); } catch { /* Local sign-out must still work if the network is unavailable. */ }
     useAuthStore.getState().logout();
@@ -45,8 +73,8 @@ export default function StudentLayout({
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10 text-destructive text-2xl" aria-hidden="true">!</div>
           <h1 className="text-xl font-bold">Account restricted</h1>
           <p className="mt-2 text-muted-foreground">Your account is restricted. Contact our office.</p>
-          <button className="mt-6 min-h-11 w-full rounded-xl border border-border px-4 font-semibold" onClick={() => { void refreshUser(); }}>
-            Check account status
+          <button className="mt-6 min-h-11 w-full rounded-xl border border-border px-4 font-semibold" disabled={checkingAccount} onClick={() => { void refreshUser(); }}>
+            {checkingAccount ? 'Checking account status…' : 'Check account status'}
           </button>
           <button className="mt-6 min-h-11 w-full rounded-xl bg-brand-600 px-4 font-semibold text-white" onClick={() => { void signOutRestrictedStudent(); }}>
             Sign out
