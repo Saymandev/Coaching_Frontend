@@ -15,6 +15,7 @@ import {
   BookOpen,
   Bookmark,
   CalendarCheck,
+  Bell,
   FileText,
   HelpCircle,
   Award,
@@ -39,6 +40,7 @@ const studentNavItems = [
       { name: 'My reviews', href: '/dashboard/reviews', icon: MessageSquareHeart },
       { name: 'Classes', href: '/courses', icon: BookOpen },
       { name: 'My routine', href: '/courses/routine', icon: CalendarCheck },
+      { name: 'Notifications', href: '/notifications', icon: Bell },
       { name: 'Study materials', href: '/explore', icon: Rocket },
       { name: 'Live classes', href: '/courses/live', icon: Video },
     ]
