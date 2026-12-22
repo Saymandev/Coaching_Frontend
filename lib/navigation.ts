@@ -30,9 +30,18 @@ import {
   Settings,
 } from 'lucide-react';
 
-// Order each group by day-to-day priority; sidebar and command search share this list.
+// Order groups and their items by day-to-day priority; sidebar and search share this list.
 export const navigationItems = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
+  {
+    name: 'Exams & results',
+    items: [
+      { name: 'Exams', href: '/admin/exams', icon: FileText },
+      { name: 'Results', href: '/admin/results', icon: BarChart3 },
+      { name: 'OMR scan', href: '/admin/offline-exams', icon: Printer },
+      { name: 'Question bank', href: '/admin/question-bank', icon: Database },
+    ],
+  },
   {
     name: 'Students & admissions',
     items: [
@@ -50,15 +59,6 @@ export const navigationItems = [
       { name: 'Live classes', href: '/admin/live-classes', icon: Video },
       { name: 'Content library', href: '/admin/content', icon: Layers },
       { name: 'Assignments', href: '/admin/assignments', icon: ClipboardList },
-    ],
-  },
-  {
-    name: 'Exams & results',
-    items: [
-      { name: 'Exams', href: '/admin/exams', icon: FileText },
-      { name: 'Results', href: '/admin/results', icon: BarChart3 },
-      { name: 'OMR scan', href: '/admin/offline-exams', icon: Printer },
-      { name: 'Question bank', href: '/admin/question-bank', icon: Database },
     ],
   },
   {
@@ -101,21 +101,21 @@ export const navigationItems = [
     ],
   },
   {
-    name: 'Website & promotion',
-    items: [
-      { name: 'Landing page', href: '/admin/landing', icon: Layers },
-      { name: 'Reviews', href: '/admin/reviews', icon: MessageSquareHeart },
-      { name: 'Branding', href: '/admin/branding', icon: Layers },
-      { name: 'Promotion', href: '/admin/promotion', icon: Gift },
-    ],
-  },
-  {
     name: 'Administration',
     items: [
       { name: 'Settings', href: '/admin/settings', icon: Settings },
       { name: 'Users', href: '/admin/users', icon: ShieldCheck },
       { name: 'Active sessions', href: '/admin/sessions', icon: Activity },
       { name: 'Audit logs', href: '/admin/audit-logs', icon: ShieldAlert },
+    ],
+  },
+  {
+    name: 'Website & promotion',
+    items: [
+      { name: 'Landing page', href: '/admin/landing', icon: Layers },
+      { name: 'Reviews', href: '/admin/reviews', icon: MessageSquareHeart },
+      { name: 'Branding', href: '/admin/branding', icon: Layers },
+      { name: 'Promotion', href: '/admin/promotion', icon: Gift },
     ],
   },
 ];
