@@ -40,3 +40,59 @@ test('separate admin and student routes; student uses identity-scoped published 
   assert.match(studentPage,/\['routine','my-week',userId,week\]/);
   assert.doesNotMatch(studentPage,/mutateDay|saveSyllabus|send-targeted/);
 });
+
+const React = require('react');
+const { renderToStaticMarkup } = require('react-dom/server');
+const componentCache = new Map();
+// Render real components. Query data is controlled locally and no API is contacted.
+let queryResult = { data: undefined, isFetching: false, isError: false };
+function componentModule(relative) {
+  if (componentCache.has(relative)) return componentCache.get(relative);
+  const filename = path.join(root, 'modules/academic-routine', relative + '.tsx');
+  const output = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+    fileName: filename,
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
+  }).outputText;
+  const result = {};
+  new Function('require', 'exports', output)(name => {
+    if (name === '@tanstack/react-query') return { useQuery: () => queryResult };
+    if (name === './routine-api') return exportsObj;
+    if (name === './routine-ui') return componentModule('routine-ui');
+    return require(name);
+  }, result);
+  componentCache.set(relative, result);
+  return result;
+}
+const render = (Component, props) => renderToStaticMarkup(React.createElement(Component, props));
+const setup = { batches: [{ id: 'a', name: 'Batch A', status: 'ongoing' }], teachers: [], chapters: [] };
+test('session editor renders empty syllabus and batch state without hiding required controls', () => {
+  const { EntryEditor } = componentModule('admin-editor');
+  const html = render(EntryEditor, { initial: emptyEntry(), date: '2026-12-22', setup, exams: [], busy: false, editing: false, onClose() {}, onSave() {} });
+  assert.match(html, /Select batches first/);
+  assert.match(html, /Save draft/);
+  assert.match(html, /All active batches/);
+  assert.match(html, /step|type="time"/);
+});
+test('progress displays unconfigured state instead of claiming completed syllabus', () => {
+  const { ProgressPanel } = componentModule('admin-syllabus');
+  const progress = { batchId: 'a', configured: false, deadline: null, topics: [], summary: { total: 0, completed: 0, remaining: 0, examPending: 0, percent: null } };
+  const html = render(ProgressPanel, { progress, setup });
+  assert.match(html, /no active syllabus/);
+  assert.match(html, /Not configured/);
+  assert.doesNotMatch(html, /100% taught/);
+});
+test('coverage editor requires explicit recording and labels partial coverage', () => {
+  const { CompletionEditor } = componentModule('admin-editor');
+  const entry = { ...emptyEntry(['a']), id: 'session', title: 'Class A', topics: [{ id: 'topic', name: 'Vector', path: 'Physics / 1 / Vector' }], completion: [], status: 'published' };
+  const html = render(CompletionEditor, { entry, date: '2026-12-20', setup, busy: false, onClose() {}, onSave() {} });
+  assert.match(html, /Not covered/);
+  assert.match(html, /Partial/);
+  assert.match(html, /Record coverage/);
+});
+test('routine session titles and room names are escaped in rendered markup', () => {
+  const { EntryCard } = componentModule('routine-ui');
+  const entry = { ...emptyEntry(['a']), id: 'session', title: '<img src=x onerror=alert(1)>', room: '<script>alert(1)</script>', topics: [], completion: [], status: 'published' };
+  const html = render(EntryCard, { entry });
+  assert.match(html, /&lt;img/);
+  assert.doesNotMatch(html, /<img src=x|<script>/);
+});

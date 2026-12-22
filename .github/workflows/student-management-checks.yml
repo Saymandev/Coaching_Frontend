@@ -19,6 +19,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npx tsc --noEmit
+      - run: node --test test/fractional-question-marks.test.cjs
       - run: node --test test/academic-routine-ui.test.cjs
       - run: npx eslint modules/student/components/bulk-account-restriction-modal.tsx modules/student/components/account-restriction-history-modal.tsx
       - run: npx eslint modules/notification/components/notification-attachments.tsx modules/notification/components/sent-notifications.tsx modules/notification/components/notification-inbox.tsx modules/notification/components/notification-popups.tsx modules/notification/components/notification-composer.tsx
@@ -45,4 +46,3 @@ jobs:
           node-version: 24
       - name: Audit production dependencies (high and critical)
         run: npm audit --omit=dev --audit-level=high
-
