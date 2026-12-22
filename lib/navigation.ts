@@ -30,7 +30,7 @@ import {
   Settings,
 } from 'lucide-react';
 
-// Keep each destination in one group so sidebar and command search stay aligned.
+// Order each group by day-to-day priority; sidebar and command search share this list.
 export const navigationItems = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   {
@@ -44,11 +44,11 @@ export const navigationItems = [
   {
     name: 'Academics',
     items: [
+      { name: 'Academic routine', href: '/admin/academic-routine', icon: CalendarDays },
       { name: 'Batches', href: '/admin/batches', icon: TableProperties },
       { name: 'Courses', href: '/admin/courses', icon: BookOpen },
-      { name: 'Academic routine', href: '/admin/academic-routine', icon: CalendarDays },
-      { name: 'Content library', href: '/admin/content', icon: Layers },
       { name: 'Live classes', href: '/admin/live-classes', icon: Video },
+      { name: 'Content library', href: '/admin/content', icon: Layers },
       { name: 'Assignments', href: '/admin/assignments', icon: ClipboardList },
     ],
   },
@@ -56,9 +56,9 @@ export const navigationItems = [
     name: 'Exams & results',
     items: [
       { name: 'Exams', href: '/admin/exams', icon: FileText },
-      { name: 'Question bank', href: '/admin/question-bank', icon: Database },
-      { name: 'OMR scan', href: '/admin/offline-exams', icon: Printer },
       { name: 'Results', href: '/admin/results', icon: BarChart3 },
+      { name: 'OMR scan', href: '/admin/offline-exams', icon: Printer },
+      { name: 'Question bank', href: '/admin/question-bank', icon: Database },
     ],
   },
   {
@@ -66,27 +66,27 @@ export const navigationItems = [
     items: [
       { name: 'Payments', href: '/admin/payments', icon: CreditCard },
       { name: 'Outstanding fees', href: '/admin/overdue-payments', icon: Wallet },
-      { name: 'Coupons', href: '/admin/payments/coupons', icon: Layers },
       { name: 'Financial reports', href: '/admin/reports', icon: ClipboardList },
+      { name: 'Coupons', href: '/admin/payments/coupons', icon: Layers },
     ],
   },
   {
     name: 'Student follow-up',
     items: [
-      { name: 'Missed exams', href: '/admin/missed-exams', icon: CalendarX },
       { name: 'Student follow-ups', href: '/admin/student-follow-ups', icon: PhoneCall },
-      { name: 'Inactive students', href: '/admin/inactive-students', icon: UserMinus },
+      { name: 'Missed exams', href: '/admin/missed-exams', icon: CalendarX },
       { name: 'Restricted students', href: '/admin/restricted-students', icon: ShieldAlert },
+      { name: 'Inactive students', href: '/admin/inactive-students', icon: UserMinus },
       { name: 'Device recovery', href: '/admin/device-recovery', icon: Smartphone },
     ],
   },
   {
     name: 'Reports & rankings',
     items: [
-      { name: 'Analytics', href: '/admin/analytics', icon: BarChart3 },
+      { name: 'Academic rank', href: '/admin/academic-leaderboard', icon: Trophy },
       { name: 'Academic performance', href: '/admin/academic-performance', icon: BarChart3 },
       { name: 'Student performance', href: '/admin/student-performance', icon: Activity },
-      { name: 'Academic rank', href: '/admin/academic-leaderboard', icon: Trophy },
+      { name: 'Analytics', href: '/admin/analytics', icon: BarChart3 },
       { name: 'XP leaderboard', href: '/admin/gamification', icon: Gamepad2 },
     ],
   },
@@ -95,8 +95,8 @@ export const navigationItems = [
     items: [
       { name: 'Notifications', href: '/admin/notifications', icon: Bell },
       { name: 'SMS outbox', href: '/admin/sms', icon: MessageSquare },
-      { name: 'Chat', href: '/admin/chat', icon: MessageSquare },
       { name: 'Messenger inbox', href: '/admin/messenger', icon: MessageSquare },
+      { name: 'Chat', href: '/admin/chat', icon: MessageSquare },
       { name: 'Student questions', href: '/admin/doubts', icon: Bell },
     ],
   },
@@ -104,18 +104,18 @@ export const navigationItems = [
     name: 'Website & promotion',
     items: [
       { name: 'Landing page', href: '/admin/landing', icon: Layers },
+      { name: 'Reviews', href: '/admin/reviews', icon: MessageSquareHeart },
       { name: 'Branding', href: '/admin/branding', icon: Layers },
       { name: 'Promotion', href: '/admin/promotion', icon: Gift },
-      { name: 'Reviews', href: '/admin/reviews', icon: MessageSquareHeart },
     ],
   },
   {
     name: 'Administration',
     items: [
+      { name: 'Settings', href: '/admin/settings', icon: Settings },
       { name: 'Users', href: '/admin/users', icon: ShieldCheck },
       { name: 'Active sessions', href: '/admin/sessions', icon: Activity },
       { name: 'Audit logs', href: '/admin/audit-logs', icon: ShieldAlert },
-      { name: 'Settings', href: '/admin/settings', icon: Settings },
     ],
   },
 ];
