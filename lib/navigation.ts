@@ -60,6 +60,7 @@ export const navigationItems = [
     items: [
       { name: 'Courses', href: '/admin/courses', icon: BookOpen },
       { name: 'Batches', href: '/admin/batches', icon: TableProperties },
+      { name: 'Academic routine', href: '/admin/academic-routine', icon: CalendarDays },
       { name: 'Content library', href: '/admin/content', icon: Layers },
       { name: 'Live classes', href: '/admin/live-classes', icon: Video },
     ],
@@ -111,3 +112,4 @@ export const navigationItems = [
     ],
   },
 ];
+
