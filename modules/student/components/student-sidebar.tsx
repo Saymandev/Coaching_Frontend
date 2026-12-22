@@ -38,6 +38,7 @@ const studentNavItems = [
       { name: 'Dashboard', href: '/dashboard', icon: LayoutGrid },
       { name: 'My reviews', href: '/dashboard/reviews', icon: MessageSquareHeart },
       { name: 'Classes', href: '/courses', icon: BookOpen },
+      { name: 'My routine', href: '/courses/routine', icon: CalendarCheck },
       { name: 'Study materials', href: '/explore', icon: Rocket },
       { name: 'Live classes', href: '/courses/live', icon: Video },
     ]
@@ -280,4 +281,5 @@ const StudentSidebarLink = ({ item, isOpen, isActive }: { item: any, isOpen: boo
     </Link>
   );
 };
+
 
