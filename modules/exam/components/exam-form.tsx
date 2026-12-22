@@ -559,7 +559,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
     ['mcq', 'true_false'].includes(question.type) && !question.correctAnswer,
   ).length;
 
-  const hasIssue = (q: Question | undefined, index: number) => Boolean(form.formState.errors.questions?.[index]) || !q || (['mcq','true_false'].includes(q.type) && !q.correctAnswer) || (form.getValues('examMode') !== 'pdf_omr' && !q.questionText?.trim() && !q.questionImageUrl?.trim()) || !Number.isFinite(q.marks) || q.marks < 1 || (structured&&(!q.academicChapterId||!academicSyllabus.includes(q.academicChapterId)));
+  const hasIssue = (q: Question | undefined, index: number) => Boolean(form.formState.errors.questions?.[index]) || !q || (['mcq','true_false'].includes(q.type) && !q.correctAnswer) || (form.getValues('examMode') !== 'pdf_omr' && !q.questionText?.trim() && !q.questionImageUrl?.trim()) || !Number.isFinite(q.marks) || q.marks <= 0 || (structured&&(!q.academicChapterId||!academicSyllabus.includes(q.academicChapterId)));
   const issueCount = draftQuestions.filter(hasIssue).length;
   const selectedDraftIndexes=fields.flatMap((field,i)=>selectedDraftIds.has(field.id)?[i]:[]);
   const chapters = enableAcademicBuilder && structured ? academicSyllabus : [];
@@ -1341,6 +1341,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                                   <span className="text-[9px] font-black uppercase tracking-tighter text-muted-foreground/40">Marks:</span>
                                   <Input
                                     type="number"
+                                    step="any"
                                     {...field}
                                     onChange={e => field.onChange(Number(e.target.value))}
                                     className="h-8 w-16 bg-background border-border/50 text-[10px] text-center"
