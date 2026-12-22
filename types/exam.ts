@@ -8,7 +8,7 @@ export const questionSchema = z.object({
   options: z.array(z.string()).optional(),
   optionImageUrls: z.array(z.string()).optional(),
   correctAnswer: z.string().optional(),
-  marks: z.number().min(1, "Marks must be at least 1"),
+  marks: z.number().finite().positive("Marks must be greater than 0"),
   explanation: z.string().optional(),
   explanationImageUrl: z.string().optional(),
   questionImageUrl: z.string().optional(),
