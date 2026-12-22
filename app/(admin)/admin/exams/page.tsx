@@ -226,6 +226,7 @@ export default function ExamsPage() {
           onSubmit={handleFormSubmit}
           initialData={selectedExam}
           enableAcademicBuilder
+          classificationManagedExternally
           generatorSeed={generatorSeed}
           isLoading={createExam.isPending || updateExam.isPending}
         />

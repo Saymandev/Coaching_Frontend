@@ -108,9 +108,10 @@ interface ExamFormProps {
   generatorSeed?: GeneratorSeed;
   isLoading?: boolean;
   enableAcademicBuilder?: boolean;
+  classificationManagedExternally?: boolean;
 }
 
-export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading, generatorSeed, enableAcademicBuilder=false }: ExamFormProps) {
+export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading, generatorSeed, enableAcademicBuilder=false, classificationManagedExternally=false }: ExamFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const { batches, isLoading: isBatchesLoading } = useBatches();
@@ -599,28 +600,31 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
         onInteractOutside={(e) => e.preventDefault()}
         className={fullScreenBuilder ? "h-[100dvh] w-screen max-w-none sm:max-w-none max-h-[100dvh] flex flex-col border-border bg-card p-0 overflow-hidden gap-0 rounded-none" : "w-[96vw] sm:max-w-[960px] lg:max-w-[1200px] max-h-[94vh] flex flex-col border-border bg-card p-0 overflow-hidden gap-0 rounded-xl"}
       >
-        <DialogHeader className="px-4 pt-4 pb-3 sm:px-6 border-b">
-          <div className="hidden">
-            <FileQuestion className="h-5 w-5" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Exam Details</span>
+        <DialogHeader className="shrink-0 border-b px-4 py-3 pr-12 sm:px-6 sm:pr-14">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <DialogTitle className="flex items-center gap-2 text-base font-semibold tracking-tight">
+                <FileQuestion className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                {initialData ? 'Edit exam' : 'Create exam'}
+              </DialogTitle>
+              <DialogDescription className="sr-only">
+                Exam setup, questions and review.
+              </DialogDescription>
+              {initialData?.title && <p className="mt-1 truncate text-xs text-muted-foreground" title={initialData.title}>{initialData.title}</p>}
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {!classificationManagedExternally && enableAcademicBuilder && initialData && initialData.examMode !== 'pdf_omr' && (
+                <Button type="button" size="sm" variant="outline" onClick={() => {
+                  if (form.formState.isDirty) {
+                    toast({ title: 'Save or discard your other exam edits before classifying questions.' });
+                    return;
+                  }
+                  setClassifying(true);
+                }}>Classify questions</Button>
+              )}
+              <Button type="button" size="sm" variant="outline" aria-pressed={fullScreenBuilder} onClick={()=>setFullScreenBuilder(v=>!v)}>{fullScreenBuilder?'Exit full screen':'Full screen'}</Button>
+            </div>
           </div>
-          <DialogTitle className="sr-only">
-            {initialData ? 'Update' : 'Create'} <span className="text-brand-500">Exam</span>
-          </DialogTitle>
-          <DialogDescription className="sr-only">
-            Exam setup, questions and review.
-          </DialogDescription>
-          <div className="flex flex-wrap gap-2 pr-7">
-            {enableAcademicBuilder && initialData && initialData.examMode !== 'pdf_omr' && (
-              <Button type="button" size="sm" onClick={() => {
-                if (form.formState.isDirty) {
-                  toast({ title: 'Save or discard your other exam edits before classifying questions.' });
-                  return;
-                }
-                setClassifying(true);
-              }}>Classify questions</Button>
-            )}
-            <Button type="button" size="sm" variant="outline" onClick={()=>setFullScreenBuilder(v=>!v)}>{fullScreenBuilder?"Exit full screen":"Full-screen workspace"}</Button></div>
         </DialogHeader>
 
         <div ref={builderScroll} className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-6">
