@@ -52,6 +52,7 @@ export interface BroadcastReceipt {
   recipientCount: number;
   queuedCount: number;
   skippedCount?: number;
+  restrictedCount?: number;
   failedCount: number;
   failedRecipients: string[];
   campaignId: string;
@@ -79,6 +80,16 @@ export const SmsService = {
 
   resend: async (id: string) => {
     const { data } = await api.post<{ success: boolean }>(`/sms/resend/${id}`);
+    return data;
+  },
+
+  previewBulk: async (payload: {
+    batchId?: string;
+    audience?: 'student' | 'guardian' | 'both';
+    rawNumbers?: string;
+    recipients?: { phone: string; name?: string; role?: string }[];
+  }) => {
+    const { data } = await api.post<{ recipientCount: number; restrictedCount: number; eligibleCount: number }>('/sms/preview-bulk', payload);
     return data;
   },
 

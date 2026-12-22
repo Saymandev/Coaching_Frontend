@@ -501,7 +501,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
                 </div>
               </div>
 
-              {selectedStudent && (eligibility.isFetching || eligibility.isError || eligibility.data?.allowed===false) && <div role="alert" className="rounded-xl border p-3 text-sm"><p className={eligibility.data?.allowed===false?'text-destructive':''}>{eligibility.isFetching?'Checking exam-time eligibility…':eligibility.isError?'Could not verify eligibility.':eligibility.data?.reason}</p>{eligibility.isError&&<Button variant="outline" size="sm" onClick={()=>void eligibility.refetch()}>Retry</Button>}</div>}
+              {selectedStudent && (eligibility.isFetching || eligibility.isError || eligibility.data?.allowed===false) && <div role="alert" className="rounded-xl border p-3 text-sm"><p className={eligibility.data?.allowed===false?'text-destructive':''}>{eligibility.isFetching?'Checking exam-time eligibility…':eligibility.isError?'Could not verify eligibility.':eligibility.data?.reason}</p>{!eligibility.isFetching&&(eligibility.isError||eligibility.data?.allowed===false)&&<Button variant="outline" size="sm" className="mt-2" onClick={()=>void eligibility.refetch()}>Recheck eligibility</Button>}</div>}
               {scanResult.requiresReview && <p role="alert" className="rounded-xl border border-amber-500 p-3 text-sm">
                 This scan needs review. Check the student roll and flagged answers against the original sheet before saving.
               </p>}

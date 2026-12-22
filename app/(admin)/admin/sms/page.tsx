@@ -173,6 +173,19 @@ export default function SmsOutboxPage() {
     }
   };
 
+  const loadAllSmsStudents = async (batchId?: string) => {
+    const rows: any[] = [];
+    const pageSize = 1000;
+    for (let page = 1; ; page++) {
+      const response = await StudentService.getAll({ batchId, page, limit: pageSize });
+      rows.push(...response.data);
+      if (rows.length >= response.total || response.data.length === 0) {
+        if (rows.length < response.total) throw new Error('Incomplete recipient list');
+        return { data: rows };
+      }
+      if (page >= 500) throw new Error('Recipient list too large; select a batch instead');
+    }
+  };
   const handleBatchSelect = async (batchId: string, audience = recipientAudience) => {
     setSelectedBatchId(batchId);
     setIsTargetingAll(false);
@@ -187,7 +200,7 @@ export default function SmsOutboxPage() {
 
     setIsFetchingStudents(true);
     try {
-      const data = await StudentService.getAll({ batchId, limit: 1000 });
+      const data = await loadAllSmsStudents(batchId);
       const list: BroadcasterRecipient[] = [];
       data.data.forEach((student: any) => {
         const studentName = student.user?.fullName || 'Student';
@@ -224,6 +237,7 @@ export default function SmsOutboxPage() {
         description: `Loaded ${list.length} student/guardian numbers from targeted batch.`,
       });
     } catch (err) {
+      setRecipients([]); setRawNumbers('');
       toast({
         title: 'Failed to Load Batch',
         description: 'Failed to retrieve student numbers for this batch.',
@@ -237,8 +251,9 @@ export default function SmsOutboxPage() {
   const handleTargetAllStudents = async (audience = recipientAudience) => {
     setSelectedBatchId('');
     setIsTargetingAll(true);
+    setIsFetchingStudents(true);
     try {
-      const data = await StudentService.getAll({ limit: 10000 });
+      const data = await loadAllSmsStudents();
       const list: BroadcasterRecipient[] = [];
       data.data.forEach((student: any) => {
         const studentName = student.user?.fullName || 'Student';
@@ -253,7 +268,7 @@ export default function SmsOutboxPage() {
             role: `Student (Roll: ${roll})` as any,
           });
         }
-        if (audience !== 'student' && student.guardianPhone && student.guardianPhone !== student.user?.phoneNumber) {
+        if (audience !== 'student' && student.guardianPhone && (audience === 'guardian' || student.guardianPhone !== student.user?.phoneNumber)) {
           list.push({
             id: `${student._id}-guardian`,
             studentId: student._id,
@@ -268,7 +283,7 @@ export default function SmsOutboxPage() {
       setRawNumbers(list.map((r) => r.phone).join(', '));
       toast({
         title: 'All System Recipients Loaded',
-        description: `Successfully enqueued ${list.length} student/guardian numbers.`,
+        description: `Loaded ${list.length} student/guardian numbers. Restrictions will be checked before sending.`,
       });
     } catch (err) {
       toast({
@@ -276,8 +291,10 @@ export default function SmsOutboxPage() {
         description: 'Could not fetch all students in the system.',
         variant: 'destructive',
       });
-    } finally {
       setIsTargetingAll(false);
+      setRecipients([]); setRawNumbers('');
+    } finally {
+      setIsFetchingStudents(false);
     }
   };
 
@@ -440,7 +457,7 @@ export default function SmsOutboxPage() {
 
   const handleBroadcast = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (sendingRef.current || partialCampaign) return;
+    if (sendingRef.current || partialCampaign || isFetchingStudents) return;
     if (!message.trim()) {
       toast({
         title: 'Validation Failed',
@@ -480,6 +497,15 @@ export default function SmsOutboxPage() {
       const fingerprint = JSON.stringify(payload);
       let saved: { fingerprint: string; key: string } | null = null;
       try { saved = JSON.parse(sessionStorage.getItem('sms-broadcast-action') || 'null'); } catch {}
+      if (saved?.fingerprint !== fingerprint) {
+        const preview = await SmsService.previewBulk(payload);
+        if (!window.confirm(`SMS recipients (unique valid numbers)
+Total: ${preview.recipientCount}
+Restricted — skipped: ${preview.restrictedCount}
+Eligible to queue: ${preview.eligibleCount}
+
+Current restrictions are checked again during dispatch. Continue?`)) return;
+      }
       const actionKey = saved?.fingerprint === fingerprint ? saved.key : crypto.randomUUID();
       requestKey = actionKey;
       sessionStorage.setItem('sms-broadcast-action', JSON.stringify({ fingerprint, key: actionKey }));
@@ -488,7 +514,7 @@ export default function SmsOutboxPage() {
       if (response.success) {
         toast({
           title: 'Broadcast Dispatched',
-          description: `${response.queuedCount ?? response.recipientCount} contact(s) confirmed in queue.${response.skippedCount ? ` ${response.skippedCount} restricted contact(s) skipped.` : ''} Delivery will be tracked separately.`,
+          description: `${response.queuedCount} contact(s) confirmed in queue. ${response.restrictedCount ?? response.skippedCount ?? 0} restricted contact(s) skipped. Delivery will be tracked separately.`,
         });
         setMessage('');
         setSelectedBatchId('');
@@ -960,7 +986,7 @@ export default function SmsOutboxPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Option 1: Target Specific Academic Batch</label>
-                        <Select value={selectedBatchId} onValueChange={handleBatchSelect}>
+                        <Select value={selectedBatchId} onValueChange={handleBatchSelect} disabled={isFetchingStudents || isSending}>
                           <SelectTrigger className="bg-muted/50 border-border/50 rounded-xl text-xs py-5">
                             <SelectValue placeholder={isFetchingStudents ? "Fetching students..." : "Choose batch to target students & guardians..."} />
                           </SelectTrigger>
@@ -979,11 +1005,11 @@ export default function SmsOutboxPage() {
                         <Button
                           type="button"
                           onClick={() => void handleTargetAllStudents()}
-                          disabled={isTargetingAll || isFetchingStudents}
+                          disabled={isFetchingStudents}
                           variant="outline"
                           className="w-full border-border/50 bg-muted/50 hover:bg-muted rounded-xl py-5 font-bold uppercase tracking-widest text-[10px] h-[42px] gap-1.5"
                         >
-                          {isTargetingAll ? (
+                          {isTargetingAll && isFetchingStudents ? (
                             <>
                               <Loader2 className="h-4 w-4 animate-spin text-brand-500" />
                               Targeting all system students...
@@ -1002,6 +1028,7 @@ export default function SmsOutboxPage() {
                       <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Send to</label>
                       <Select
                         value={recipientAudience}
+                        disabled={isFetchingStudents || isSending}
                         onValueChange={(value) => {
                           const audience = value as 'student' | 'guardian' | 'both';
                           setRecipientAudience(audience);
@@ -1028,6 +1055,7 @@ export default function SmsOutboxPage() {
                         <Input
                           placeholder="e.g. 01712345678, 01812345678"
                           value={rawNumbers}
+                          readOnly={recipients.length > 0}
                           onChange={(e) => setRawNumbers(e.target.value)}
                           className="bg-muted/50 border-border/50 rounded-xl text-xs py-5 flex-1"
                         />
@@ -1104,7 +1132,7 @@ export default function SmsOutboxPage() {
                         )}
                       </div>
                       <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-wider">
-                        Populates automatically when Option 1 or 2 is selected. Add custom contact numbers manually or click Manage to review and exclude students.
+                        Use Manage to review or remove loaded contacts. Enter custom numbers when no roster is selected.
                       </p>
                     </div>
 
@@ -1137,7 +1165,7 @@ export default function SmsOutboxPage() {
                     {/* Action button */}
                     <Button
                       type="submit"
-                      disabled={isSending || !!partialCampaign}
+                      disabled={isSending || isFetchingStudents || !!partialCampaign}
                       className="w-full bg-brand-500 hover:bg-brand-400 text-black rounded-xl font-bold py-6 uppercase tracking-widest text-[10px] shadow-lg shadow-brand-500/10"
                     >
                       {isSending ? (
