@@ -24,6 +24,8 @@ export interface Result {
   totalMarksObtained: number;
   writtenMaxMarks?: number;
   writtenMarks?: number;
+  writtenAbsent?: boolean;
+  writtenAbsentCount?: number;
   netMcqMarks?: number;
   isPassed: boolean;
   submittedAt: string;

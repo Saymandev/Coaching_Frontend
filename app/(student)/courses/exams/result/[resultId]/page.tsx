@@ -215,7 +215,7 @@ export default function ExamResultPage() {
          {result.writtenMaxMarks > 0 && (
           <section aria-label="Score breakdown" className="flex flex-wrap gap-4 rounded-2xl border border-border bg-card p-5 text-sm tabular-nums">
             <span>Net MCQ <strong>{result.netMcqMarks} / {Number((result.totalMarks - result.writtenMaxMarks).toFixed(8))}</strong></span>
-            <span>Written <strong>{result.writtenMarks} / {result.writtenMaxMarks}</strong></span>
+            <span>Written <strong>{result.writtenAbsent ? 'Absent · ' : ''}{result.writtenMarks} / {result.writtenMaxMarks}</strong></span>
             <span>Total <strong>{result.totalMarksObtained} / {result.totalMarks}</strong></span>
           </section>
         )}
@@ -527,6 +527,9 @@ export default function ExamResultPage() {
                   </tbody>
                </table>
 
+               {result.writtenMaxMarks > 0 && <p style={{ fontSize: '12px', marginTop: '8px' }}>
+                  Net MCQ {result.netMcqMarks} · Written {result.writtenAbsent ? 'Absent · ' : ''}{result.writtenMarks} / {result.writtenMaxMarks}
+               </p>}
                {/* 4. Detailed Answers Section (Only in student version) */}
                <h3 style={{ fontSize: '14px', fontWeight: '900', textTransform: 'uppercase', margin: '40px 0 10px 0', borderBottom: '2px solid black', paddingBottom: '5px' }}>Question-by-Question Analysis</h3>
                {!isExamCompleted ? (

@@ -333,7 +333,9 @@ export default function ResultsPage() {
           const penalty = res.totalNegativeMarks ?? 0;
           const examTotalMarks = res.totalMarks || (selectedExam?.totalMarks || 100);
 
-          const writtenMarks = res.writtenMarks ?? fullExam?.globalBonusMarks ?? 0;
+          const writtenScore = res.writtenMarks ?? fullExam?.globalBonusMarks ?? 0;
+          const writtenMarks = res.writtenAbsent ? 'Absent' : res.writtenAbsentCount
+            ? writtenScore + ' (' + Number(res.writtenAbsentCount) + ' absent)' : writtenScore;
 
           return `
             <tr>

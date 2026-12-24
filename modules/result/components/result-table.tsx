@@ -145,6 +145,8 @@ export const ResultTable = ({
                     <span className="text-sm text-foreground">{result.writtenMaxMarks && result.isGraded === false ? 'Written pending' : result.totalMarksObtained}</span>
                     <span className="text-[10px] text-muted-foreground uppercase opacity-40">{result.writtenMaxMarks && result.isGraded === false ? '' : 'Pts'}</span>
                   </div>
+                  {result.writtenAbsent ? <p className="mt-1 text-xs text-muted-foreground">Written absent</p> :
+                    !!result.writtenAbsentCount && <p className="mt-1 text-xs text-muted-foreground">Written absences · {result.writtenAbsentCount}</p>}
                 </TableCell>
                 <TableCell className="text-center">
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/50 border border-border/50">
