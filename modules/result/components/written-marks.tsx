@@ -50,14 +50,17 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
       setEditing(false);
     }
   }
-  const url = '/result/exam/' + examId + '/written';
+  // A debounced filter can settle while an entry is already being typed.
+  // Keep the same query and revision until the operator saves or discards it.
+  const [currentExam, currentBatch, currentSource, currentSearch] = JSON.parse(count ? lastScope : scope);
+  const url = '/result/exam/' + currentExam + '/written';
   const query = useQuery({
-    queryKey: ['results', 'written', examId, batchId, source, search, page, pending],
+    queryKey: ['results', 'written', currentExam, currentBatch, currentSource, currentSearch, page, pending],
     enabled: !!examId && !count,
     refetchOnWindowFocus: !count,
     queryFn: async ({ signal }) => (await api.get<Sheet>(url, { signal, params: {
-      page, batchId: batchId || undefined, search: search || undefined,
-      source: source === 'all' ? undefined : source, pending,
+      page, batchId: currentBatch || undefined, search: currentSearch || undefined,
+      source: currentSource === 'all' ? undefined : currentSource, pending,
     } })).data,
   });
   const sheet = query.data;
@@ -207,7 +210,9 @@ export function WrittenMarks({ state }: { state: ReturnType<typeof useWrittenShe
             if (window.confirm('Discard unsaved marks and reload?')) { setDrafts({}); void query.refetch(); }
           }}>Discard</Button>}
           <Button ref={saveButton} disabled={busy || stale || !count || rows.some(r => r.invalid)}
-            onClick={() => save.mutate()}>{save.isPending ? 'Saving…' : 'Save marks'}</Button>
+            onClick={() => {
+              if (!sheet.exam.isResultPublished || window.confirm('Apply these corrections to published results without sending SMS?')) save.mutate();
+            }}>{save.isPending ? 'Saving…' : 'Save marks'}</Button>
         </footer>
       </>}
     </section>

@@ -882,8 +882,8 @@ export default function ResultsPage() {
         </div>
       </div>
 
-      {mixed && <WrittenMarks state={written} />}
-      {mixed && written.editing ? null : (isCombinedMode ? isCombinedError : isNormalError) ? (
+      {(mixed || written.locked) && <WrittenMarks state={written} />}
+      {(mixed || written.locked) && written.editing ? null : (isCombinedMode ? isCombinedError : isNormalError) ? (
         <div role="alert" className="rounded-2xl border border-destructive/30 bg-card p-6 space-y-3">
           <h3 className="font-semibold">Could not load results</h3>
           <p className="text-sm text-muted-foreground">{isCombinedMode ? 'Check that all written marks are complete by selecting each exam separately.' : 'The results request failed. This does not mean there are no results.'}</p>

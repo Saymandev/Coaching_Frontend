@@ -240,6 +240,7 @@ export function BulkOmrScanner({ open, onOpenChange, examId, examTitle }: BulkOm
         examId,
         studentId,
         totalScore: flagItem.scanResult.totalScore,
+        detectedSetCode: flagItem.scanResult.detectedSetCode || 'A',
         answers: flagItem.scanResult.results.map((r: any) => ({
           questionNumber: r.questionNumber,
           detectedAnswer: r.detectedAnswer,
