@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useExams } from '@/hooks/api/use-exams';
 import { useResults, useCombinedResults } from '@/hooks/api/use-results';
+import { WrittenMarks, useWrittenSheet } from '@/modules/result/components/written-marks';
 import { ResultTable } from '@/modules/result/components/result-table';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Result } from '@/types/result';
@@ -125,6 +126,7 @@ export default function ResultsPage() {
           ? `${data.sentCount ?? 0} SMS queued · ${data.restrictedStudentCount ?? 0} restricted students / ${data.restrictedCount} contacts skipped · ${data.failedCount ?? 0} failed. Delivery tracked separately.`
           : data.message || 'Result SMS queued for delivery.',
       });
+      void queryClient.invalidateQueries({ queryKey: ['results', 'written'] });
       void queryClient.invalidateQueries({ queryKey: ['academic-leaderboard'] });
       void queryClient.invalidateQueries({ queryKey: ['admin-academic-leaderboard'] });
       void queryClient.invalidateQueries({ queryKey: ['exams'] });
@@ -174,6 +176,9 @@ export default function ResultsPage() {
           globalResults = allResults;
         }
         fullExam = await ExamService.getById(selectedExamId as string);
+        if (globalResults.some((r: any) => r.writtenMaxMarks && !r.isGraded)) {
+          throw new Error('Complete all written marks before printing.');
+        }
       }
 
       if (!allResults || allResults.length === 0) {
@@ -266,8 +271,8 @@ export default function ResultsPage() {
            : (fullExam?.questions?.filter((q: any) => q.isGraceMark) || []).length > 0;
            
         const hasWritten = isCombinedMode 
-           ? allResults.some(r => (r.writtenMarks || 0) > 0) 
-           : (fullExam?.globalBonusMarks || 0) > 0;
+           ? allResults.some(r => (r.writtenMaxMarks || r.writtenMarks || 0) > 0) 
+           : (fullExam?.writtenMaxMarks || fullExam?.globalBonusMarks || 0) > 0;
 
         const columnCount = Object.entries(printCols).reduce((count, [column, enabled]) => {
           if (!enabled || (column === 'written' && !hasWritten) || (column === 'grace' && !hasGrace)) return count;
@@ -328,7 +333,7 @@ export default function ResultsPage() {
           const penalty = res.totalNegativeMarks ?? 0;
           const examTotalMarks = res.totalMarks || (selectedExam?.totalMarks || 100);
 
-          const writtenMarks = isCombinedMode ? (res.writtenMarks || 0) : (fullExam?.globalBonusMarks || 0);
+          const writtenMarks = res.writtenMarks ?? fullExam?.globalBonusMarks ?? 0;
 
           return `
             <tr>
@@ -554,6 +559,10 @@ export default function ResultsPage() {
   const results = resultSource === 'all'
     ? unfilteredResults
     : unfilteredResults.filter((result: any) => (result.submissionSource || 'online') === resultSource);
+  const mixed = !!selectedExamId && !isCombinedMode &&
+    (!!selectedExam?.writtenMaxMarks || normalResults.some((r: Result) => !!r.writtenMaxMarks));
+  const written = useWrittenSheet(mixed ? selectedExamId : null, selectedBatchId, resultSource, debouncedSearch);
+  const releaseBlocked = mixed ? written.blocked : isCombinedMode && (isCombinedLoading || isCombinedError);
   const isResultsLoading = isCombinedMode ? isCombinedLoading : isNormalLoading;
 
   const handleSelectResult = (id: string) => {
@@ -692,7 +701,7 @@ export default function ResultsPage() {
           <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 md:mt-0 relative z-10 w-full md:w-auto">
             <Button
               onClick={() => setIsPrintConfigOpen(true)}
-              disabled={isPrintingNoticeBoard}
+              disabled={isPrintingNoticeBoard || releaseBlocked}
               className="h-12 px-6 rounded-2xl bg-muted/50 text-foreground border border-border hover:bg-muted font-black uppercase text-[10px] tracking-widest flex items-center gap-2"
             >
               {isPrintingNoticeBoard ? (
@@ -719,7 +728,7 @@ export default function ResultsPage() {
                     publishMutation.mutate(text);
                   }
                 }}
-                disabled={publishMutation.isPending || !results || results.length === 0}
+                disabled={releaseBlocked || publishMutation.isPending || !results || results.length === 0}
                 className="h-12 px-6 rounded-2xl bg-brand-500 text-black hover:bg-brand-400 font-black uppercase text-[10px] tracking-widest flex items-center gap-2 shadow-lg shadow-brand-500/20"
               >
                 {publishMutation.isPending ? (
@@ -731,7 +740,7 @@ export default function ResultsPage() {
               </Button>
             )}
 
-            {selectedIds.length > 0 && (
+            {!written.editing && selectedIds.length > 0 && (
               <Button
                 onClick={handleBulkDelete}
                 disabled={bulkDeleteResults.isPending}
@@ -745,7 +754,7 @@ export default function ResultsPage() {
         )}
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div inert={written.locked} className={written.locked ? "flex flex-col gap-4 opacity-60" : "flex flex-col gap-4"}>
         <MatrixFilter
           fields={resultFilterFields}
           onFilterChange={handleFilterChange}
@@ -873,10 +882,11 @@ export default function ResultsPage() {
         </div>
       </div>
 
-      {(isCombinedMode ? isCombinedError : isNormalError) ? (
+      {mixed && <WrittenMarks state={written} />}
+      {mixed && written.editing ? null : (isCombinedMode ? isCombinedError : isNormalError) ? (
         <div role="alert" className="rounded-2xl border border-destructive/30 bg-card p-6 space-y-3">
           <h3 className="font-semibold">Could not load results</h3>
-          <p className="text-sm text-muted-foreground">The results request failed. This does not mean there are no results.</p>
+          <p className="text-sm text-muted-foreground">{isCombinedMode ? 'Check that all written marks are complete by selecting each exam separately.' : 'The results request failed. This does not mean there are no results.'}</p>
           <Button variant="outline" onClick={() => isCombinedMode ? retryCombined() : retryNormal()}>Try again</Button>
         </div>
       ) : results.length === 0 && !isResultsLoading ? (
@@ -893,7 +903,7 @@ export default function ResultsPage() {
         </div>
       ) : (
         <div className="space-y-8 animate-in slide-in-from-right-8 duration-500">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {!releaseBlocked && !results.some((r: any) => r.writtenMaxMarks && r.isGraded === false) && <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-8 rounded-[2.5rem] bg-brand-500 text-black shadow-2xl shadow-brand-500/20 flex flex-col justify-between h-48 group overflow-hidden relative">
               <div className="absolute top-0 right-0 p-12 bg-muted rounded-full -m-12 group-hover:scale-110 transition-transform" />
               <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-60">Average Score</span>
@@ -924,7 +934,7 @@ export default function ResultsPage() {
                 <span className="text-xs font-black uppercase text-muted-foreground mb-1 ml-2">Passed</span>
               </div>
             </div>
-          </div>
+          </div>}
 
           <div className="space-y-4">
             <div className="flex items-center justify-between px-4">
@@ -936,7 +946,7 @@ export default function ResultsPage() {
               isLoading={isResultsLoading}
               onViewDetails={handleViewDetails}
               onDelete={handleDeleteResult}
-              isSendingSms={sendIndividualSms.isPending}
+              isSendingSms={releaseBlocked || sendIndividualSms.isPending}
               onSendSms={(id) => sendIndividualSms.mutate(id)}
               selectedIds={selectedIds}
               onSelect={handleSelectResult}
@@ -1064,7 +1074,7 @@ export default function ResultsPage() {
             </Button>
             <Button
               onClick={handleSubmitAssessment}
-              disabled={gradeResult.isPending}
+              disabled={!!selectedResult?.writtenMaxMarks || gradeResult.isPending}
               className="h-12 px-10 rounded-2xl bg-brand-500 text-black text-[10px] font-black uppercase tracking-[0.3em] hover:bg-brand-400 transition-all shadow-xl"
             >
               {gradeResult.isPending ? (
@@ -1072,7 +1082,7 @@ export default function ResultsPage() {
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Updating...
                 </div>
-              ) : "Update Result"}
+              ) : selectedResult?.writtenMaxMarks ? "Use Written marks" : "Update Result"}
             </Button>
           </div>
         </DialogContent>

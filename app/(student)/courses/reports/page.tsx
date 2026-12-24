@@ -186,14 +186,14 @@ export default function ReportsPage() {
                        <td className="p-4 sm:p-6">
                           <Badge className={cn(
                              "border-none text-sm font-medium px-2 sm:px-3 py-1",
-                             result.isPassed ? "bg-brand-500/10 text-brand-700 dark:text-brand-500" : "bg-red-500/10 text-red-700 dark:text-red-500"
+                             result.writtenMaxMarks && !result.isGraded ? "bg-muted text-muted-foreground" : result.isPassed ? "bg-brand-500/10 text-brand-700 dark:text-brand-500" : "bg-red-500/10 text-red-700 dark:text-red-500"
                           )}>
-                             {result.isPassed ? 'Passed' : 'Not passed'}
+                             {result.writtenMaxMarks && !result.isGraded ? 'Pending' : result.isPassed ? 'Passed' : 'Not passed'}
                           </Badge>
                           {(countOmrDuplicateMarks(result.submissionSource, result.answers) ?? 0) > 0 && <Badge className="bg-amber-500/10 text-amber-800 dark:text-amber-300">Duplicate marks: {countOmrDuplicateMarks(result.submissionSource, result.answers)}</Badge>}
                        </td>
                        <td className="p-4 sm:p-6 text-center">
-                          <span className="text-base sm:text-lg font-black italic text-foreground/80">{result.totalMarksObtained}</span>
+                          <span className="text-base sm:text-lg font-black italic text-foreground/80">{result.writtenMaxMarks && !result.isGraded ? '—' : result.totalMarksObtained}</span>
                        </td>
                        <td className="p-4 sm:p-6 text-center">
                           <span className="text-[9px] sm:text-[10px] font-bold text-muted-foreground dark:text-muted-foreground uppercase tracking-widest">

@@ -107,6 +107,17 @@ export default function ExamResultPage() {
 
   if (!result) return <div role="alert" className="m-4 rounded-xl border border-border bg-card p-6"><p>Could not load this exam result.</p><Button variant="outline" onClick={() => void refetch()}>Retry result</Button></div>;
 
+  if (result.writtenMaxMarks && !result.isGraded) return (
+    <section className="mx-auto mt-12 max-w-lg space-y-4 rounded-2xl border border-border bg-card p-6">
+      <h1 className="text-xl font-semibold">{result.exam?.title}</h1>
+      <p>Submission received. Your MCQ and written scores will appear together after publication.</p>
+      <div className="flex gap-3">
+        <Button variant="outline" onClick={() => router.push('/courses/exams')}>Back to exams</Button>
+        <Button disabled={isFetching} onClick={() => void refetch()}>Check result</Button>
+      </div>
+    </section>
+  );
+
   const duplicateMarks = countOmrDuplicateMarks(result.submissionSource, result.answers);
   const percentage = (result.totalMarksObtained / (result.totalMarks || 100)) * 100;
   const isPerfect = percentage === 100;
@@ -201,8 +212,14 @@ export default function ExamResultPage() {
              </div>
           </div>
 
-         {(
-           <section className="rounded-2xl border border-border bg-card p-4 sm:p-6 space-y-4" aria-label="Exam ranking">
+         {result.writtenMaxMarks > 0 && (
+          <section aria-label="Score breakdown" className="flex flex-wrap gap-4 rounded-2xl border border-border bg-card p-5 text-sm tabular-nums">
+            <span>Net MCQ <strong>{result.netMcqMarks} / {Number((result.totalMarks - result.writtenMaxMarks).toFixed(8))}</strong></span>
+            <span>Written <strong>{result.writtenMarks} / {result.writtenMaxMarks}</strong></span>
+            <span>Total <strong>{result.totalMarksObtained} / {result.totalMarks}</strong></span>
+          </section>
+        )}
+        {(<section className="rounded-2xl border border-border bg-card p-4 sm:p-6 space-y-4" aria-label="Exam ranking">
              <div className="flex flex-wrap items-center justify-between gap-3">
                <h2 className="flex items-center gap-2 text-base font-semibold"><Trophy className="h-5 w-5 text-brand-500" /> Exam ranking</h2>
                <Button type="button" variant="outline" size="sm" disabled={isFetching} onClick={() => void refetch()}>{isFetching ? 'Refreshing…' : 'Refresh rank'}</Button>

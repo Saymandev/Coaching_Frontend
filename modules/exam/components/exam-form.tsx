@@ -429,6 +429,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
       examMode: 'traditional',
       pdfUrl: '',
       globalBonusMarks: 0,
+      writtenMaxMarks: 0,
       questions: [],
     },
   });
@@ -484,6 +485,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
         examMode: initialData.examMode || 'traditional',
         pdfUrl: initialData.pdfUrl || '',
         globalBonusMarks: initialData.globalBonusMarks || 0,
+        writtenMaxMarks: initialData.writtenMaxMarks || 0,
         questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '', explanationImageUrl: q.explanationImageUrl || '', isGraceMark: q.isGraceMark || false, optionImageUrls: (q.optionImageUrls && q.optionImageUrls.length > 0) ? q.optionImageUrls : ['', '', '', ''] })) || [],
       });
     } else if (open) {
@@ -511,6 +513,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
         examMode: 'traditional',
         pdfUrl: '',
         globalBonusMarks: 0,
+        writtenMaxMarks: 0,
         questions: [],
       });
     }
@@ -555,6 +558,8 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
     });
   }, [open, enableAcademicBuilder, soleChapterId, draftQuestions, form]);
   const draftMarks = draftQuestions.reduce((total, question) => total + (Number(question.marks) || 0), 0);
+  const writtenMax = form.watch('writtenMaxMarks') || 0;
+  const draftTotal = Number((draftMarks + writtenMax).toFixed(8));
   const missingAnswerKeys = draftQuestions.filter((question) =>
     ['mcq', 'true_false'].includes(question.type) && !question.correctAnswer,
   ).length;
@@ -670,7 +675,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
               // Convert local datetime strings to full UTC ISO strings before sending to backend
               const payload: any = {
                 ...data,
-                totalMarks,
+                totalMarks: totalMarks + (data.writtenMaxMarks || 0),
                 startTime: data.startTime ? new Date(data.startTime).toISOString() : data.startTime,
                 endTime: data.endTime ? new Date(data.endTime).toISOString() : data.endTime,
               };
@@ -935,10 +940,29 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                   name="globalBonusMarks"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] uppercase font-black tracking-widest text-emerald-500/80">Global Bonus / Fixed Written Marks</FormLabel>
+                      <FormLabel className="text-[10px] uppercase font-black tracking-widest text-emerald-500/80">Fixed bonus · same for everyone</FormLabel>
                       <FormControl>
                         <Input type="number" step="0.5" {...field} onChange={e => field.onChange(Number(e.target.value))} className="bg-background/40 h-10 border-emerald-500/20" />
                       </FormControl>
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="writtenMaxMarks"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[10px] uppercase font-black tracking-widest text-brand-600 dark:text-brand-400">Written maximum · per student</FormLabel>
+                      <FormControl>
+                        <Input type="number" step="0.01" min="0" placeholder="0" {...field}
+                          value={field.value || ''} onChange={e => field.onChange(Number(e.target.value))}
+                          className="h-10 bg-background/40" />
+                      </FormControl>
+                      <p className="text-xs text-muted-foreground">
+                        {writtenMax > 0 ? <>MCQ {draftMarks} + Written {writtenMax} = {draftTotal}. Enter scores in Results → Written marks.</> : 'Leave blank for MCQ only. Set before the first attempt.'}
+                      </p>
+                      <FormMessage />
                     </FormItem>
                   )}
                 />
@@ -1633,7 +1657,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
               {builderStep===2&&<section className="space-y-4">
                 <h3 className="text-lg font-semibold">Review exam</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {[['Questions',draftQuestions.length],['Total marks',draftMarks],['Missing keys',missingAnswerKeys],['Need attention',issueCount]].map(([label,value])=><div key={label} className="rounded-lg border p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="text-xl font-semibold">{value}</p></div>)}
+                  {[['Questions',draftQuestions.length],['Total marks',draftTotal],['Missing keys',missingAnswerKeys],['Need attention',issueCount]].map(([label,value])=><div key={label} className="rounded-lg border p-3"><p className="text-xs text-muted-foreground">{label}</p><p className="text-xl font-semibold">{value}</p></div>)}
                 </div>
                 <div className="rounded-lg border p-3 space-y-2 text-sm"><p><strong>Title:</strong> {form.watch('title')||'Not set'}</p><p><strong>Status:</strong> {form.watch('status')} · <strong>Mode:</strong> {form.watch('examMode')}</p><p><strong>Duration:</strong> {form.watch('durationMinutes')} min · <strong>Negative marking:</strong> {form.watch('negativeMarking')?form.watch('negativeMarkPerQuestion'):'Off'}</p><p><strong>Subject:</strong> {form.watch('subject')||'Not specified (optional)'}</p>{structured&&<p><strong>Academic syllabus:</strong> {academicSyllabus.map(id=>chapterLabel(id,academicNodes)).join(' · ')||'Not selected'} · {assignedCount}/{draftQuestions.length} classified</p>}<Button type="button" size="sm" variant="outline" onClick={()=>navigateStep(0)}>Edit setup</Button></div>
                 {(issueCount>0||importReviewWarnings.length>0||draftQuestions.length===0)&&<div role="alert" className="rounded-lg border border-amber-500/40 p-3 text-sm">Review required: {issueCount} questions need attention, {importReviewWarnings.length} import warnings.<Button type="button" size="sm" variant="outline" className="ml-2" onClick={()=>{setQuestionSearch('');setReviewOnly(issueCount>0);navigateStep(1);}}>Review questions</Button></div>}
@@ -1641,7 +1665,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                 <p className="text-xs text-muted-foreground">Saving uses the selected exam status. Choose Draft in Setup if you do not want to schedule the exam yet.</p>
               </section>}
               <div className="sticky bottom-0 z-20 flex flex-wrap items-center gap-2 border-t bg-card py-3">
-                <span className="mr-auto text-xs text-muted-foreground">{draftQuestions.length} questions · {draftMarks} marks</span>
+                <span className="mr-auto text-xs text-muted-foreground">{draftQuestions.length} questions · {draftTotal} marks</span>
                 <Button type="button" variant="ghost" onClick={discard}>Discard</Button>
                 {builderStep>0&&<Button type="button" variant="outline" onClick={()=>navigateStep((builderStep-1) as 0|1)}><ChevronLeft className="mr-1 h-4 w-4"/>Back</Button>}
                 {builderStep<2?<Button type="button" onClick={()=>navigateStep((builderStep+1) as 1|2)}>Next<ChevronRight className="ml-1 h-4 w-4"/></Button>:<Button type="submit" disabled={isLoading||isSubmitting}>{isLoading?<Loader2 className="h-4 w-4 animate-spin"/>:initialData?'Update Exam':'Save Exam'}</Button>}
