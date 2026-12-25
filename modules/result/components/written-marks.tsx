@@ -67,7 +67,7 @@ function recover(key: string) {
 
 type Preview = { token: string; count: number; data: {roll: string; name: string; submissionSource: string}[] };
 type HistoryItem = { _id: string; name: string; roll: string; by?: string; visibleAt?: string; writtenRevision: number;
-  writtenHistory: { revision: number; before: ChangeValue; after: ChangeValue; actor: string; at: string; reason: string; action: string } };
+  writtenHistory: { revision: number; before: ChangeValue; after: ChangeValue; actor: string; at: string; reason: string; action: string; published?: boolean } };
 type ChangeValue = { marks: number | null; absent: boolean };
 const display = (value: ChangeValue) => value.absent ? 'Absent' : value.marks ?? 'Pending';
 
@@ -145,8 +145,15 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
       setDrafts(cached);
     } else stash(draftKey,null);
   }, [operator,currentExam,sheet,restored,draftKey,count,quick,toast]);
+  const dirtyKey = useRef<string | null>(null);
   useEffect(() => {
-    if (operator && count) stash(draftKey,drafts);
+    if (operator && count) {
+      stash(draftKey,drafts);
+      dirtyKey.current = draftKey;
+    } else if (dirtyKey.current === draftKey) {
+      stash(draftKey,null);
+      dirtyKey.current = null;
+    }
   }, [operator,count,draftKey,drafts]);
   const rows = (sheet?.data ?? []).map(row => {
     const draft = drafts[row._id];
@@ -185,6 +192,7 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
     onSuccess: async (data, body) => {
       if (body.action === 'preview') { setPreview(data); return; }
       setPreview(null);
+      if (quick && body.action === 'undo') await query.refetch();
       await refresh();
       toast({title: body.action === 'absent' ? data.saved + ' marked absent' : body.action === 'undo' ? 'Entry restored' :
         body.action === 'omr-complete' ? 'OMR count confirmed' : 'Results released',description:'No SMS sent.'});
@@ -196,8 +204,6 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
     },
   });
   const busy = save.isPending || action.isPending;
-  const locked = !!count || busy || quickLocked || !!preview;
-  const blocked = locked || !sheet || query.isError || query.isFetching || !sheet.examTotal || sheet.examTotal !== sheet.marked;
   const openEntry = useMutation({
     mutationFn: async (item: HistoryItem) => {
       const {data} = await api.get<Row>(url + '/lookup', {params:{roll:item.roll,batchId:currentBatch || undefined,
@@ -209,6 +215,8 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
     onSuccess: data => { setSelected(data); setEditing(true); setQuick(true); setQuickLocked(true); },
     onError: () => toast({title:'Check the latest entry and filters',variant:'destructive'}),
   });
+  const locked = !!count || busy || quickLocked || !!preview || openEntry.isPending;
+  const blocked = locked || !sheet || query.isError || query.isFetching || !sheet.examTotal || sheet.examTotal !== sheet.marked;
   const changeMode = (mode: 'results' | 'sheet' | 'quick') => {
     if (locked) return;
     setSelected(null);
@@ -377,6 +385,7 @@ function QuickEntry({ state }: { state: ReturnType<typeof useWrittenSheet> }) {
 
   useEffect(() => {
     if (row && changed) stash(state.quickKey,{roll,id:row._id,draft});
+    else if (row && recover(state.quickKey)?.id === row._id) stash(state.quickKey,null);
   },[state.quickKey,roll,row,changed,draft]);
   const clear = () => {
     stash(state.quickKey,null);
