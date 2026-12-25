@@ -49,6 +49,8 @@ export const examSchema = z.object({
   chapters: z.array(z.string()).optional(),
   academicSyllabus: z.array(z.string().regex(/^[a-f0-9]{64}$/)).max(200).optional(),
   globalBonusMarks: z.number().optional(),
+  writtenHold: z.boolean().optional(),
+  writtenExpectOmr: z.boolean().optional(),
   writtenMaxMarks: z.number().finite().nonnegative().refine(n => Number(n.toFixed(2)) === n, 'Use up to two decimals').optional(),
 }).superRefine((exam, ctx) => {
   if (exam.writtenMaxMarks && (exam.globalBonusMarks || exam.isPracticeMode ||
@@ -95,6 +97,8 @@ export interface Exam {
   totalMarks: number;
   globalBonusMarks?: number;
   writtenMaxMarks?: number;
+  writtenHold?: boolean;
+  writtenExpectOmr?: boolean;
   passingMarks?: number;
   durationMinutes: number;
   startTime: string;

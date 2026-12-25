@@ -429,7 +429,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
       examMode: 'traditional',
       pdfUrl: '',
       globalBonusMarks: 0,
-      writtenMaxMarks: 0,
+      writtenMaxMarks: 0, writtenHold: false, writtenExpectOmr: false,
       questions: [],
     },
   });
@@ -486,6 +486,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
         pdfUrl: initialData.pdfUrl || '',
         globalBonusMarks: initialData.globalBonusMarks || 0,
         writtenMaxMarks: initialData.writtenMaxMarks || 0,
+        writtenHold: !!initialData.writtenHold, writtenExpectOmr: !!initialData.writtenExpectOmr,
         questions: initialData.questions?.map(q => ({ ...q, explanation: q.explanation || '', explanationImageUrl: q.explanationImageUrl || '', isGraceMark: q.isGraceMark || false, optionImageUrls: (q.optionImageUrls && q.optionImageUrls.length > 0) ? q.optionImageUrls : ['', '', '', ''] })) || [],
       });
     } else if (open) {
@@ -513,7 +514,7 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
         examMode: 'traditional',
         pdfUrl: '',
         globalBonusMarks: 0,
-        writtenMaxMarks: 0,
+        writtenMaxMarks: 0, writtenHold: false, writtenExpectOmr: false,
         questions: [],
       });
     }
@@ -680,6 +681,10 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                 endTime: data.endTime ? new Date(data.endTime).toISOString() : data.endTime,
               };
 
+              if (!data.writtenMaxMarks) {
+                delete payload.writtenHold;
+                delete payload.writtenExpectOmr;
+              }
               // Clean up empty relation IDs so class-validator @IsMongoId doesn't fail
               if (!payload.course) delete payload.course;
               if (!payload.batch) delete payload.batch;
@@ -966,6 +971,19 @@ export function ExamForm({ open, onOpenChange, onSubmit, initialData, isLoading,
                     </FormItem>
                   )}
                 />
+
+                {writtenMax > 0 && <div className="col-span-full space-y-2 rounded-xl border border-border p-3 text-sm">
+                  <p className="font-medium">Result visibility</p>
+                  <p className="text-xs text-muted-foreground">Results appear automatically after the exam ends and all scripts are marked. SMS is separate.</p>
+                  <label className="flex items-center gap-2">
+                    <input type="checkbox" {...form.register('writtenHold')} /> Hold results for manual release
+                  </label>
+                  {form.watch('examVisibility') === 'offline_only' ?
+                    <p className="text-xs">Confirm OMR completion in Results after the last upload.</p> :
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" {...form.register('writtenExpectOmr')} /> Wait for offline scripts even if none have been uploaded yet
+                    </label>}
+                </div>}
 
                 {form.watch('negativeMarking') && (
                   <FormField

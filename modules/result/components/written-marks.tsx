@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import api from '@/lib/api-client';
-import { ResultService } from '@/services/result-service';
+import { useAuthStore } from '@/store/use-auth-store';
 
 interface Row {
   _id: string;
@@ -22,7 +22,10 @@ interface Row {
   submissionSource?: string;
 }
 interface Sheet {
-  exam: { title: string; writtenMaxMarks: number; isResultPublished: boolean };
+  exam: { title: string; writtenMaxMarks: number; isResultPublished: boolean; writtenHold?: boolean;
+    writtenExpectOmr?: boolean; writtenOmrCount?: number; examVisibility?: string; endTime: string };
+  offline: number;
+  released: number;
   data: Row[];
   page: number;
   totalPages: number;
@@ -50,7 +53,31 @@ function score(row: Row, draft: Draft, max: number, published: boolean) {
   return { marks, total, invalid, absent, value };
 }
 
-export function useWrittenSheet(examId: string | null, batchId: string | null, source: string, search: string) {
+function stash(key: string, value: unknown) {
+  try {
+    if (value) sessionStorage.setItem(key, JSON.stringify(value));
+    else sessionStorage.removeItem(key);
+  } catch { /* Private browsing may block local recovery. Server validation is unchanged. */ }
+}
+
+function recover(key: string) {
+  try { return JSON.parse(sessionStorage.getItem(key) || 'null'); }
+  catch { return null; }
+}
+
+type Preview = { token: string; count: number; data: {roll: string; name: string; submissionSource: string}[] };
+type HistoryItem = { _id: string; name: string; roll: string; by?: string; visibleAt?: string; writtenRevision: number;
+  writtenHistory: { revision: number; before: ChangeValue; after: ChangeValue; actor: string; at: string; reason: string; action: string } };
+type ChangeValue = { marks: number | null; absent: boolean };
+const display = (value: ChangeValue) => value.absent ? 'Absent' : value.marks ?? 'Pending';
+
+export function useWrittenSheet(examId: string | null, batchId: string | null, source: string, search: string, batchName?: string) {
+  const operator = useAuthStore(s => s.user?.id);
+  const [preview, setPreview] = useState<Preview | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyPage, setHistoryPage] = useState(1);
+  const [selected, setSelected] = useState<Row | null>(null);
+  const [restored, setRestored] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState(false);
@@ -62,8 +89,11 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
   const count = Object.keys(drafts).length;
   const scope = JSON.stringify([examId, batchId, source, search]);
   const [lastScope, setLastScope] = useState(scope);
-  if (lastScope !== scope && !count && !quick) {
+  if (lastScope !== scope && !count && !quick && !preview) {
     setLastScope(scope);
+    setHistoryPage(1);
+    setHistoryOpen(false);
+    setSelected(null);
     setPage(1);
     if (JSON.parse(lastScope)[0] !== examId) {
       setPending(false);
@@ -72,13 +102,22 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
   }
   // A debounced filter can settle while an entry is already being typed.
   // Keep the same query and revision until the operator saves or discards it.
-  const [currentExam, currentBatch, currentSource, currentSearch] = JSON.parse(count || quick ? lastScope : scope);
+  const [currentExam, currentBatch, currentSource, currentSearch] = JSON.parse(count || quick || preview ? lastScope : scope);
   const url = '/result/exam/' + currentExam + '/written';
-  const queryKey = ['results', 'written', currentExam, currentBatch, currentSource, currentSearch, page, pending];
-  const query = useQuery({
+  const draftKey = JSON.stringify(['written-v1',operator,currentExam,currentBatch,currentSource,currentSearch,page,pending]);
+  const quickKey = JSON.stringify(['quick-v1',operator,currentExam,currentBatch,currentSource]);
+  const queryKey = ['results', 'written', operator, currentExam, currentBatch, currentSource, currentSearch, page, pending];
+  const query = useQuery<Sheet>({
     queryKey,
     enabled: !!examId && !count && !quick,
-    refetchOnWindowFocus: !count,
+    refetchOnWindowFocus: !count && !preview,
+    refetchInterval: q => {
+      const data = q.state.data;
+      if (!data || data.exam.writtenHold || data.marked !== data.examTotal || data.released === data.examTotal) return false;
+      if ((data.offline || data.exam.writtenExpectOmr || data.exam.examVisibility === 'offline_only') &&
+          data.offline !== data.exam.writtenOmrCount) return false;
+      return 30000;
+    },
     queryFn: async ({ signal }) => (await api.get<Sheet>(url, { signal, params: {
       page, batchId: currentBatch || undefined, search: currentSearch || undefined,
       source: currentSource === 'all' ? undefined : currentSource, pending,
@@ -86,9 +125,32 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
   });
   const sheet = query.data;
   const max = sheet?.exam.writtenMaxMarks ?? 0;
+  const history = useQuery({
+    queryKey: ['written-history',operator,currentExam,historyPage],
+    enabled: !!currentExam && (historyOpen || quick),
+    queryFn: async ({signal}) => (await api.get<{data:HistoryItem[];more:boolean}>(url + '/history', {signal,params:{page:historyPage}})).data,
+  });
+  useEffect(() => {
+    if (!operator || !currentExam || !sheet || restored === draftKey || count || quick) return;
+    setRestored(draftKey);
+    const cached = recover(draftKey);
+    if (!cached || !Object.keys(cached).length) return;
+    const valid = Object.keys(cached).every(id => sheet.data.some(r => r._id === id && r.writtenRevision === cached[id].revision));
+    if (!valid) {
+      toast({title:'Old draft needs review',description:'The saved results or list changed. No marks were overwritten.'});
+      return;
+    }
+    if (window.confirm('Restore unsaved marks for ' + sheet.exam.title + ' on this page?')) {
+      setEditing(true);
+      setDrafts(cached);
+    } else stash(draftKey,null);
+  }, [operator,currentExam,sheet,restored,draftKey,count,quick,toast]);
+  useEffect(() => {
+    if (operator && count) stash(draftKey,drafts);
+  }, [operator,count,draftKey,drafts]);
   const rows = (sheet?.data ?? []).map(row => {
     const draft = drafts[row._id];
-    return { ...row, draft, ...score(row, draft ?? original(row), max, !!sheet?.exam.isResultPublished) };
+    return { ...row, draft, ...score(row, draft ?? original(row), max, !!row.isResultPublished) };
   });
   const edit = (row: Row, change: Partial<Pick<Draft, 'value' | 'absent'>>) => {
     setDrafts(prev => {
@@ -102,34 +164,54 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
   };
   const stale = rows.filter(r => r.draft && r.draft.revision === r.writtenRevision).length !== count;
   const refresh = async () => {
-    await Promise.all(['results', 'exam-results', 'exam-result', 'exams', 'exam',
+    await Promise.all(['written-history','results', 'exam-results', 'exam-result', 'exams', 'exam',
       'academic-leaderboard', 'admin-academic-leaderboard'].map(key => client.invalidateQueries({ queryKey: [key] })));
   };
   const save = useMutation({
-    mutationFn: async () => {
-      const entries = rows.filter(r => r.draft).map(r => ({id: r._id, revision: r.writtenRevision, marks: r.marks, absent: r.absent}));
+    mutationFn: async (reason: string) => {
+      const entries = rows.filter(r => r.draft).map(r => ({id: r._id, revision: r.writtenRevision, marks: r.marks, absent: r.absent, reason}));
       await api.patch(url, {entries});
     },
     onSuccess: async () => {
+      stash(draftKey,null);
       setDrafts({});
       await refresh();
       toast({ title: 'Written marks saved', description: 'No SMS sent.' });
     },
     onError: (error: any) => toast({title: 'Check your entries', description: errorMessage(error), variant: 'destructive'}),
   });
-  const publish = useMutation({
-    mutationFn: () => ResultService.publishAcademicOnly([examId!]),
-    onSuccess: async () => {
+  const action = useMutation({
+    mutationFn: async (body: Record<string, unknown>) => (await api.post(url + '/actions', body)).data,
+    onSuccess: async (data, body) => {
+      if (body.action === 'preview') { setPreview(data); return; }
+      setPreview(null);
       await refresh();
-      toast({title: 'Results published without SMS'});
+      toast({title: body.action === 'absent' ? data.saved + ' marked absent' : body.action === 'undo' ? 'Entry restored' :
+        body.action === 'omr-complete' ? 'OMR count confirmed' : 'Results released',description:'No SMS sent.'});
     },
-    onError: (error: any) => toast({title: 'Publication failed', description: errorMessage(error), variant: 'destructive'}),
+    onError: (error: any) => {
+      setPreview(null);
+      void refresh();
+      toast({title:'Please review the current results',description:errorMessage(error),variant:'destructive'});
+    },
   });
-  const busy = save.isPending || publish.isPending;
-  const locked = !!count || busy || quickLocked;
+  const busy = save.isPending || action.isPending;
+  const locked = !!count || busy || quickLocked || !!preview;
   const blocked = locked || !sheet || query.isError || query.isFetching || !sheet.examTotal || sheet.examTotal !== sheet.marked;
+  const openEntry = useMutation({
+    mutationFn: async (item: HistoryItem) => {
+      const {data} = await api.get<Row>(url + '/lookup', {params:{roll:item.roll,batchId:currentBatch || undefined,
+        source:currentSource === 'all' ? undefined : currentSource}});
+      if (data._id !== item._id || data.writtenRevision !== item.writtenHistory.revision)
+        throw new Error('Entry changed');
+      return data;
+    },
+    onSuccess: data => { setSelected(data); setEditing(true); setQuick(true); setQuickLocked(true); },
+    onError: () => toast({title:'Check the latest entry and filters',variant:'destructive'}),
+  });
   const changeMode = (mode: 'results' | 'sheet' | 'quick') => {
     if (locked) return;
+    setSelected(null);
     setEditing(mode !== 'results');
     setQuick(mode === 'quick');
     if (quick && mode !== 'quick') void refresh();
@@ -141,6 +223,8 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
       absent: (old.absent || 0) + Number(absent) - Number(!!row.writtenAbsent),
     }));
     void client.invalidateQueries({queryKey: ['results'], refetchType: 'none'});
+    setHistoryPage(1);
+    void client.invalidateQueries({queryKey:['written-history']});
   };
   useEffect(() => {
     if (!locked) return;
@@ -160,13 +244,16 @@ export function useWrittenSheet(examId: string | null, batchId: string | null, s
   }, [locked]);
 
   return { sheet, query, pending, setPending, setPage, editing, changeMode, count, rows, max, stale, edit,
-    busy, blocked: blocked || quick, locked: locked || quick, modeLocked: locked, save, publish, setDrafts,
+    busy, blocked: blocked || quick, locked: locked || quick, modeLocked: locked || openEntry.isPending, save, action, setDrafts,
+    countLocked: locked || query.isFetching || query.isError || openEntry.isPending,
+    selected, setSelected, openEntry, quickKey, draftKey, historyOpen, setHistoryOpen, history, historyPage, setHistoryPage,
+    preview, setPreview, batchName, search: currentSearch,
     quick, setQuickLocked, onQuickSave, url, batchId: currentBatch, source: currentSource };
 }
 
 export function WrittenMarks({ state }: { state: ReturnType<typeof useWrittenSheet> }) {
   const { sheet, query, pending, setPending, setPage, editing, changeMode, count, rows, max, stale,
-    busy, blocked, locked, save, publish, setDrafts, edit, quick, modeLocked } = state;
+    busy, locked, save, setDrafts, edit, quick, modeLocked } = state;
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const saveButton = useRef<HTMLButtonElement>(null);
   if (!sheet) return query.isError ?
@@ -191,15 +278,11 @@ export function WrittenMarks({ state }: { state: ReturnType<typeof useWrittenShe
         </div>
       </header>
       {query.isError && <p role="alert">Refresh failed. <button className="underline" disabled={locked} onClick={() => void query.refetch()}>Retry</button></p>}
-      {quick ? <QuickEntry state={state} /> : <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-        {remaining > 0 ? <p className="text-amber-700 dark:text-amber-400">Complete written marks before printing or publishing.</p> :
-          sheet.exam.isResultPublished ? <p>Published · Saved corrections will be visible to students.</p> :
-          <Button disabled={blocked} variant="outline" onClick={() => {
-            if (window.confirm('Publish this exam for all batches without sending SMS?')) publish.mutate();
-          }}>Publish without SMS</Button>}
-        {editing && <label className="flex items-center gap-2"><input type="checkbox" checked={pending} disabled={locked}
-          onChange={e => { setPage(1); setPending(e.target.checked); }}/>Pending only</label>}
-      </div>}
+      {!quick && <Controls state={state} />}
+      {quick && <QuickEntry key={state.selected?._id || 'new'} state={state} />}
+      <History state={state} />
+      {editing && !quick && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={pending} disabled={locked}
+        onChange={e => { setPage(1); setPending(e.target.checked); }}/>Pending only</label>}
       {editing && !quick && <>
         <p className="text-xs text-muted-foreground">MCQ includes penalties. Leave blank for pending, enter 0 for an earned zero or tick Absent for a missed paper. Enter moves to the next student.</p>
         <div className="divide-y divide-border text-sm tabular-nums">
@@ -247,11 +330,13 @@ export function WrittenMarks({ state }: { state: ReturnType<typeof useWrittenShe
           <div className="mr-auto text-sm" aria-live="polite">{stale ? 'Results changed. Discard and reload.' :
             count ? count + ' unsaved · Save before changing filters' : 'Saving does not send SMS'}</div>
           {!!count && <Button variant="outline" disabled={busy} onClick={() => {
-            if (window.confirm('Discard unsaved marks and reload?')) { setDrafts({}); void query.refetch(); }
+            if (window.confirm('Discard unsaved marks and reload?')) { stash(state.draftKey,null); setDrafts({}); void query.refetch(); }
           }}>Discard</Button>}
           <Button ref={saveButton} disabled={busy || stale || !count || rows.some(r => r.invalid)}
             onClick={() => {
-              if (!sheet.exam.isResultPublished || window.confirm('Apply these corrections to published results without sending SMS?')) save.mutate();
+              const correction = rows.some(r => r.draft && r.writtenMarks != null);
+              const reason = correction ? window.prompt('Why are you correcting these marks? Released scores update immediately.')?.trim() : '';
+              if (!correction || reason) save.mutate(reason || '');
             }}>{save.isPending ? 'Saving…' : 'Save marks'}</Button>
         </footer>
       </>}
@@ -261,9 +346,9 @@ export function WrittenMarks({ state }: { state: ReturnType<typeof useWrittenShe
 
 function QuickEntry({ state }: { state: ReturnType<typeof useWrittenSheet> }) {
   const { url, batchId, source, max, sheet, onQuickSave, setQuickLocked } = state;
-  const [roll, setRoll] = useState('');
-  const [row, setRow] = useState<Row | null>(null);
-  const [draft, setDraft] = useState<Draft>({value: '', absent: false, revision: 0});
+  const [roll, setRoll] = useState(state.selected?.roll || '');
+  const [row, setRow] = useState<Row | null>(state.selected);
+  const [draft, setDraft] = useState<Draft>(state.selected ? original(state.selected) : {value: '', absent: false, revision: 0});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [last, setLast] = useState('');
@@ -271,7 +356,8 @@ function QuickEntry({ state }: { state: ReturnType<typeof useWrittenSheet> }) {
   const marksBox = useRef<HTMLInputElement>(null);
   const absentBox = useRef<HTMLInputElement>(null);
   const inFlight = useRef(false);
-  const published = !!(row?.isResultPublished || sheet?.exam.isResultPublished);
+  const published = !!row?.isResultPublished;
+  const [resume, setResume] = useState<{roll:string;id:string;draft:Draft} | null>(()=>recover(state.quickKey));
   const preview = row && score(row, draft, max, published);
   const changed = row && preview && (preview.marks !== (row.writtenMarks ?? null) || draft.absent !== !!row.writtenAbsent);
   const canSave = !!changed && preview?.marks != null && !preview.invalid;
@@ -289,7 +375,13 @@ function QuickEntry({ state }: { state: ReturnType<typeof useWrittenSheet> }) {
     }
   }, [row, busy, draft.absent]);
 
+  useEffect(() => {
+    if (row && changed) stash(state.quickKey,{roll,id:row._id,draft});
+  },[state.quickKey,roll,row,changed,draft]);
   const clear = () => {
+    stash(state.quickKey,null);
+    setResume(null);
+    state.setSelected(null);
     setRow(null);
     setRoll('');
     setError('');
@@ -299,8 +391,10 @@ function QuickEntry({ state }: { state: ReturnType<typeof useWrittenSheet> }) {
   async function submit() {
     if (inFlight.current || !roll.trim()) return;
     if (row && !canSave) return;
-    if (row && (published || row.writtenMarks != null) &&
-      !window.confirm('Update ' + (published ? 'published ' : '') + 'written result for ' + row.name + ' (' + row.roll + ') without SMS?')) return;
+    const correction = row && (published || row.writtenMarks != null);
+    const reason = correction ? window.prompt('Reason for correcting ' + row.name + ' (' + row.roll + ')' +
+      (published ? '. Students will see this update immediately.' : ''))?.trim() : '';
+    if (correction && !reason) return;
     inFlight.current = true;
     setQuickLocked(true);
     setBusy(true);
@@ -311,10 +405,16 @@ function QuickEntry({ state }: { state: ReturnType<typeof useWrittenSheet> }) {
           roll: roll.trim(), batchId: batchId || undefined, source: source === 'all' ? undefined : source,
         }});
         setRow(data);
-        setDraft(original(data));
+        if (resume && resume.id === data._id && resume.draft.revision === data.writtenRevision) {
+          setDraft(resume.draft);
+        } else {
+          if (resume) setError('Draft no longer matches this result. Check the latest marks.');
+          setDraft(original(data));
+        }
+        setResume(null);
       } else if (preview) {
         await api.patch(url, { entries: [{ id: row._id, revision: draft.revision,
-          marks: preview.marks, absent: draft.absent }] });
+          marks: preview.marks, absent: draft.absent, reason }] });
         onQuickSave(row, draft.absent);
         setLast('Saved · ' + row.roll + ' · ' + row.name + ' · Written ' +
           (draft.absent ? 'Absent' : preview.marks) + ' · Total ' + preview.total + '/' + row.totalMarks);
@@ -336,6 +436,11 @@ function QuickEntry({ state }: { state: ReturnType<typeof useWrittenSheet> }) {
         if (row && !busy && e.key === 'Escape' && (!changed || window.confirm('Discard this entry?'))) clear();
       }}>
       <p className="text-muted-foreground">Enter the exact roll or student ID, then press Enter. Batch and source filters apply.</p>
+      {resume && !row && <div className="flex flex-wrap items-center gap-2">
+        Unsaved entry for {resume.roll}
+        <Button type="button" variant="outline" onClick={()=>{setRoll(resume.roll);searchBox.current?.focus();}}>Load roll</Button>
+        <Button type="button" variant="outline" onClick={clear}>Discard draft</Button>
+      </div>}
       <div className="flex items-end gap-2">
         <label className="min-w-0 flex-1 space-y-1 font-medium">
           <span>Roll or student ID</span>
@@ -387,4 +492,100 @@ function QuickEntry({ state }: { state: ReturnType<typeof useWrittenSheet> }) {
       <p role="status" className="font-medium text-brand-700 dark:text-brand-400">{last}</p>
     </form>
   );
+}
+
+type MarkingState = ReturnType<typeof useWrittenSheet>;
+
+function Controls({state}: {state: MarkingState}) {
+  const {sheet, batchId, batchName, source, search, preview, setPreview, countLocked, action, editing} = state;
+  if (!sheet) return null;
+  const {exam, offline, marked, examTotal, released} = sheet;
+  const needsOmr = (offline>0 || exam.writtenExpectOmr || exam.examVisibility==='offline_only') &&
+    exam.writtenOmrCount !== offline;
+  const ready = !needsOmr && marked === examTotal && examTotal>0;
+  const scope = (batchId ? batchName || 'Selected batch' : 'All batches');
+  const filters = {batchId:batchId || undefined, source:source==='all' ? undefined : source};
+  const label = scope + ' · ' + (source==='all' ? 'Online and OMR' : source.toUpperCase());
+  const visible = released === examTotal && examTotal>0;
+  const beforeEnd = Date.parse(exam.endTime)>Date.now();
+  return <div className="space-y-3 text-sm">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p className="font-medium">{visible ? 'Results released' : exam.writtenHold ? 'Results on hold' : 'Automatic release'}</p>
+        <p className="text-muted-foreground">{released || 0} of {examTotal} visible · {offline} offline</p>
+        {!visible && <p className="text-xs text-muted-foreground">
+          {needsOmr ? 'Confirm all offline imports before release.' :
+            !ready ? 'Complete all written marks before release.' : beforeEnd ? 'Waiting for the exam to end.' :
+            exam.writtenHold ? 'Ready for review.' : 'Waiting for final checks. No SMS will be sent.'}
+        </p>}
+      </div>
+      {needsOmr && <Button variant="outline" disabled={countLocked} onClick={()=>{
+        if (window.confirm('All batches · ' + offline + ' offline results. Have all OMR files and manual scores been entered? This can release completed results automatically.'))
+          action.mutate({action:'omr-complete',count:offline});
+      }}>Confirm OMR complete</Button>}
+      {!visible && exam.writtenHold && ready && <Button disabled={countLocked || beforeEnd} onClick={()=>{
+        if (window.confirm('Release results for ' + scope + ' across all sources? Students will be notified without SMS.'))
+          action.mutate({action:'release',batchId:batchId || undefined});
+      }}>Release · {scope}</Button>}
+      {editing && marked<examTotal && !preview &&
+        <Button variant="outline" disabled={countLocked || !!search} onClick={()=>action.mutate({action:'preview',...filters})}>
+          Review remaining for absence
+        </Button>}
+    </div>
+    {editing && !!search && <p className="text-xs text-muted-foreground">Clear the name or roll search to review bulk absences.</p>}
+    {preview && <section aria-label="Confirm written absences" className="space-y-3 rounded-xl border border-amber-500/50 bg-amber-500/5 p-4">
+      <h3 className="font-semibold">{preview.count} pending · {label} · All pages</h3>
+      <p>Only the students listed below will receive a written absence and zero written marks. Existing scores stay unchanged.</p>
+      {preview.count>0 && <ol className="max-h-52 divide-y divide-border overflow-y-auto rounded-lg bg-card px-3">
+        {preview.data.map((r,i)=><li key={i} className="flex justify-between gap-3 py-2"><span>{r.roll} · {r.name}</span><span>{r.submissionSource==='omr'?'OMR':'Online'}</span></li>)}
+      </ol>}
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" disabled={action.isPending} onClick={()=>setPreview(null)}>Cancel</Button>
+        {preview.count>0 && <Button disabled={action.isPending} onClick={()=>
+          action.mutate({action:'absent',...filters,count:preview.count,token:preview.token})}>
+          Confirm {preview.count} absent
+        </Button>}
+      </div>
+    </section>}
+  </div>;
+}
+
+function History({state}: {state: MarkingState}) {
+  const {history,historyOpen,setHistoryOpen,historyPage,setHistoryPage,quick,action,openEntry,countLocked} = state;
+  const open = historyOpen || quick;
+  return <section className="space-y-2 text-sm">
+    {quick ? <p className="font-semibold">Recent entries · All batches</p> :
+      <button type="button" className="font-medium underline underline-offset-4" aria-expanded={open}
+        onClick={()=>setHistoryOpen(!open)}>{open?'Hide history':'View marking history'}</button>}
+    {open && <>
+      {history.isLoading && <p>Loading history…</p>}
+      {history.isError && <button className="underline" onClick={()=>void history.refetch()}>Retry history</button>}
+      {history.data?.data.length===0 && <p className="text-muted-foreground">No written entries yet.</p>}
+      <div className="max-h-64 divide-y divide-border overflow-auto">
+        {history.data?.data.map(item=>{
+          const change = item.writtenHistory;
+          const current = change.revision===item.writtenRevision;
+          const reversible = current && (!item.visibleAt || change.before.marks!==null);
+          return <div className="flex flex-wrap items-center justify-between gap-2 py-2" key={item._id+':'+change.revision}>
+            <div className="min-w-0 break-words">
+              <strong>{item.roll} · {item.name}</strong> · {display(change.before)} → {display(change.after)}
+              <p className="text-xs text-muted-foreground">{item.by || change.actor} · {new Date(change.at).toLocaleString()} · {change.action}{change.published?' · After release':''}</p>
+              {change.reason && <p className="text-xs">{change.reason}</p>}
+            </div>
+            {current && <div className="flex gap-3">
+              <button className="underline disabled:opacity-50" disabled={countLocked} onClick={()=>openEntry.mutate(item)}>Edit</button>
+              {reversible && <button className="underline disabled:opacity-50" disabled={countLocked} onClick={()=>{
+                const reason=window.prompt('Restore ' + display(change.before) + ' for ' + item.name + ' (' + item.roll + ')? Enter a reason.')?.trim();
+                if(reason) action.mutate({action:'undo',id:item._id,revision:change.revision,reason});
+              }}>Undo</button>}
+            </div>}
+          </div>;
+        })}
+      </div>
+      {(historyPage>1 || history.data?.more) && <div className="flex gap-4">
+        <button disabled={historyPage<=1} className="underline disabled:opacity-50" onClick={()=>setHistoryPage(historyPage-1)}>Newer</button>
+        <button disabled={!history.data?.more} className="underline disabled:opacity-50" onClick={()=>setHistoryPage(historyPage+1)}>Older</button>
+      </div>}
+    </>}
+  </section>;
 }

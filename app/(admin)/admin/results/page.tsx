@@ -563,7 +563,7 @@ export default function ResultsPage() {
     : unfilteredResults.filter((result: any) => (result.submissionSource || 'online') === resultSource);
   const mixed = !!selectedExamId && !isCombinedMode &&
     (!!selectedExam?.writtenMaxMarks || normalResults.some((r: Result) => !!r.writtenMaxMarks));
-  const written = useWrittenSheet(mixed ? selectedExamId : null, selectedBatchId, resultSource, debouncedSearch);
+  const written = useWrittenSheet(mixed ? selectedExamId : null, selectedBatchId, resultSource, debouncedSearch, batches?.find((b: any) => b._id === selectedBatchId)?.name);
   const releaseBlocked = mixed ? written.blocked : isCombinedMode && (isCombinedLoading || isCombinedError);
   const isResultsLoading = isCombinedMode ? isCombinedLoading : isNormalLoading;
 
@@ -725,7 +725,7 @@ export default function ResultsPage() {
                     return;
                   }
 
-                  const text = window.prompt(`Publish results and send the compact SMS? GR is the rank across every student who took this exam.${selectedBatchId ? ' BR is the rank within the selected batch.' : ''}\n\nOptional correction note (it will be shortened as needed to keep one SMS):`, '');
+                  const text = window.prompt(`Send result SMS? GR is the rank across every student who took this exam.${selectedBatchId ? ' BR is the rank within the selected batch.' : ''}\n\nOptional correction note (it will be shortened as needed to keep one SMS):`, '');
                   if (text !== null) {
                     publishMutation.mutate(text);
                   }
@@ -738,7 +738,7 @@ export default function ResultsPage() {
                 ) : (
                   <Activity className="w-4 h-4" />
                 )}
-                {publishMutation.isPending ? 'Broadcasting...' : 'Publish & Send SMS'}
+                {publishMutation.isPending ? 'Broadcasting...' : 'Send Result SMS'}
               </Button>
             )}
 
