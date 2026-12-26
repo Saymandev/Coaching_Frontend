@@ -49,7 +49,15 @@ export const examSchema = z.object({
   chapters: z.array(z.string()).optional(),
   academicSyllabus: z.array(z.string().regex(/^[a-f0-9]{64}$/)).max(200).optional(),
   globalBonusMarks: z.number().optional(),
+  writtenHold: z.boolean().optional(),
+  writtenExpectOmr: z.boolean().optional(),
+  writtenMaxMarks: z.number().finite().nonnegative().refine(n => Number(n.toFixed(2)) === n, 'Use up to two decimals').optional(),
 }).superRefine((exam, ctx) => {
+  if (exam.writtenMaxMarks && (exam.globalBonusMarks || exam.isPracticeMode ||
+      exam.questions.some(q => q.type !== 'mcq' && q.type !== 'true_false'))) {
+    ctx.addIssue({ code: 'custom', path: ['writtenMaxMarks'],
+      message: 'Use only objective questions and turn off practice mode and fixed bonus.' });
+  }
   if(exam.academicSyllabus!==undefined){
     const ids=exam.academicSyllabus,selected=new Set(ids);
     if(!ids.length||selected.size!==ids.length)ctx.addIssue({code:'custom',path:['academicSyllabus'],message:'Add one or more unique chapter folders'});
@@ -88,6 +96,9 @@ export interface Exam {
   questions: Question[];
   totalMarks: number;
   globalBonusMarks?: number;
+  writtenMaxMarks?: number;
+  writtenHold?: boolean;
+  writtenExpectOmr?: boolean;
   passingMarks?: number;
   durationMinutes: number;
   startTime: string;

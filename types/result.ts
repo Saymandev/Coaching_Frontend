@@ -22,6 +22,11 @@ export interface Result {
   };
   answers: Answer[];
   totalMarksObtained: number;
+  writtenMaxMarks?: number;
+  writtenMarks?: number;
+  writtenAbsent?: boolean;
+  writtenAbsentCount?: number;
+  netMcqMarks?: number;
   isPassed: boolean;
   submittedAt: string;
   isGraded: boolean;

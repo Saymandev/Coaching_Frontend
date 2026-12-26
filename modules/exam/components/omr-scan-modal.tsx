@@ -301,6 +301,7 @@ export function OmrScanModal({ open, onOpenChange, examId, examTitle }: OmrScanM
           {
             studentId: selectedStudent,
             marksObtained: scanResult.totalScore,
+            detectedSetCode: scanResult.detectedSetCode || 'A',
             answers: scanResult.results
           }
         ]

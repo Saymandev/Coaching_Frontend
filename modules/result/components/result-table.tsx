@@ -142,9 +142,11 @@ export const ResultTable = ({
                 <TableCell className="text-center">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-muted/50 border border-border/50 font-black italic">
                     <Award className="h-4 w-4 text-brand-500" />
-                    <span className="text-sm text-foreground">{result.totalMarksObtained}</span>
-                    <span className="text-[10px] text-muted-foreground uppercase opacity-40">Pts</span>
+                    <span className="text-sm text-foreground">{result.writtenMaxMarks && result.isGraded === false ? 'Written pending' : result.totalMarksObtained}</span>
+                    <span className="text-[10px] text-muted-foreground uppercase opacity-40">{result.writtenMaxMarks && result.isGraded === false ? '' : 'Pts'}</span>
                   </div>
+                  {result.writtenAbsent ? <p className="mt-1 text-xs text-muted-foreground">Written absent</p> :
+                    !!result.writtenAbsentCount && <p className="mt-1 text-xs text-muted-foreground">Written absences · {result.writtenAbsentCount}</p>}
                 </TableCell>
                 <TableCell className="text-center">
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/50 border border-border/50">
@@ -182,7 +184,7 @@ export const ResultTable = ({
                     </Button>
                     {onSendSms && (
                       <Button 
-                        disabled={isSendingSms}
+                        disabled={isSendingSms || (!!result.writtenMaxMarks && result.isGraded === false)}
                         onClick={() => onSendSms(result._id)}
                         variant="ghost" 
                         className="h-10 w-10 p-0 hover:bg-blue-500 hover:text-black rounded-xl transition-all text-blue-500"

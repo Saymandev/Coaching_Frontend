@@ -89,3 +89,39 @@ test('question marks input allows decimal values through the browser number cont
   visit(source);
   assert.ok(found, 'Question marks input was checked');
 });
+
+test('written maximum is optional, fractional and separate from a fixed bonus', () => {
+  const setup = { ...validExam([question(60)]), writtenMaxMarks: 39.75 };
+  assert.equal(examSchema.parse(setup).writtenMaxMarks, 39.75);
+  assert.equal(examSchema.safeParse({...setup, writtenMaxMarks:0, globalBonusMarks:5}).success, true);
+  for (const edit of [{globalBonusMarks:1}, {isPracticeMode:true}, {writtenMaxMarks:-1},
+      {writtenMaxMarks:1.001}, {questions:[{...question(60),type:'essay'}]}]) {
+    const result = examSchema.safeParse({...setup, ...edit});
+    assert.equal(result.success, false);
+    assert.ok(result.error.issues.some(issue => issue.path[0] === 'writtenMaxMarks'));
+  }
+  assert.equal(evaluate(initializer('draftTotal'), {draftMarks:60, writtenMax:39.75}),99.75);
+});
+
+test('quick and list entry distinguish pending, absent, zero and fractional marks', () => {
+  const fileName = 'written-marks.tsx';
+  const entry = fs.readFileSync(path.join(root, 'modules/result/components', fileName), 'utf8');
+  const ctx = { exports: {}, require: () => ({}) };
+  vm.runInNewContext(ts.transpileModule(entry + '\nexport { score, original };', {
+    fileName, compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText, ctx);
+  const { score, original } = ctx.exports;
+  const row = { netMcqMarks: 42.75, writtenRevision: 7 };
+  const preview = (value, absent = false) => score(row, { value, absent }, 40, false);
+  assert.equal(preview('').total, null);
+  assert.equal(preview('0').absent, false);
+  assert.equal(preview('0').total, 42.75);
+  assert.equal(preview('32', true).marks, 0);
+  assert.equal(preview('32', true).total, 42.75);
+  assert.equal(preview('32.25').total, 75);
+  for (const value of ['40.01', '-1', '0.125', '1e1']) assert.equal(preview(value).invalid, true);
+  assert.equal(original({...row, writtenMarks:0}).value, '0');
+  const previous = {...row, writtenMarks:0, writtenAbsent:true};
+  assert.equal(original(previous).absent, true);
+  assert.equal(score(previous, {value:'', absent:false}, 40, true).invalid, true);
+});
