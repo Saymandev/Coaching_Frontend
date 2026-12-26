@@ -6,7 +6,8 @@ import {useQuery,useQueryClient} from '@tanstack/react-query';
 import { CalendarDays,BookOpen,BarChart3,Plus,Copy,CalendarPlus,RefreshCw,ChevronDown } from 'lucide-react';
 import api from '@/lib/api-client';
 import { routineApi,addDays,dayLabel,dateKey,startOfWeek,emptyEntry,entryInput,formatError,type Entry,type EntryInput,type Day } from '@/modules/academic-routine/routine-api';
-import {ActualExamCard,EntryCard,WeekControls,PrintButton,PrintStyles,buttonClass,primaryClass,cardClass,inputClass} from '@/modules/academic-routine/routine-ui';
+import {ActualExamCard,EntryCard,WeekControls,PrintButton,buttonClass,primaryClass,cardClass,inputClass} from '@/modules/academic-routine/routine-ui';
+import {WeeklyPrint} from '@/modules/academic-routine/weekly-print';
 import {SyllabusEditor,ProgressPanel} from '@/modules/academic-routine/admin-syllabus';
 import {EntryEditor,CompletionEditor,SuggestionPanel} from '@/modules/academic-routine/admin-editor';
 
@@ -119,7 +120,7 @@ export default function AcademicRoutinePage(){
       {editor&&<EntryEditor key={editor.key} initial={editor.initial} date={editor.date} setup={setup} exams={exams} editing={!!editor.id} busy={busy} onClose={()=>setEditor(null)} onSave={(date,entry)=>void run(async()=>{const d=await dayAt(date);await routineApi.mutateDay(date,d.revision,editor.id?{action:'edit',id:editor.id,entry}:{action:'create',entries:[entry]});setEditor(null);if(!days.some(d=>d.date===date))setWeek(startOfWeek(date));return editor.id?'Session updated.':'Draft session saved.';})}/>}
       {coverage&&<CompletionEditor key={coverage.entry.id} entry={coverage.entry} date={coverage.date} setup={setup} busy={busy} onClose={()=>setCoverage(null)} onSave={(batchId,states)=>void run(async()=>{const d=await dayAt(coverage.date);await routineApi.mutateDay(d.date,d.revision,{action:'complete',id:coverage.entry.id,batchId,states});setCoverage(null);return 'Coverage recorded.';})}/>}
       <section id="routine-print" className={cardClass+' min-w-0 space-y-3'}>
-        <PrintStyles/>
+        {days.length>0 && <WeeklyPrint days={days} exams={exams} batches={visibleBatches} teachers={teacherNames}/>}
         <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-semibold">Weekly timetable</h2><p className="text-sm text-muted-foreground">{dayLabel(week)} – {dayLabel(addDays(week,6))} · Asia/Dhaka</p></div><div className="flex flex-wrap gap-3 text-xs text-muted-foreground"><span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-blue-500"/> Class</span><span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-amber-500"/> Exam plan</span><span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-violet-500"/> Existing exam</span></div></div>
         {weekQuery.isPending?<div className="h-64 animate-pulse rounded-lg bg-muted"/>:!days.length?<p className="py-8 text-center text-sm text-muted-foreground">Unable to load the weekly timetable.</p>:!visibleBatches.length?<p className="py-8 text-center text-sm text-muted-foreground">No matching batches. Choose all batches or create a batch.</p>:<>
           <div className="hidden overflow-x-auto rounded-lg border border-border lg:block" data-routine-scroll>
