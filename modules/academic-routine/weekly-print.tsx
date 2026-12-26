@@ -10,7 +10,24 @@ const printCss = `
   #weekly-report { display: none; }
   @media print {
     /* Suppress browser metadata so it cannot overlap the report bands. */
-    @page { size: A4 landscape; margin: 0 9mm; }
+    @page {
+      size: A4 landscape;
+      margin: 0 9mm;
+      /* Move the page count into the space reserved at the foot of each sheet. */
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        margin-top: -12mm;
+        margin-bottom: 6mm;
+        width: 19mm;
+        text-align: center;
+        vertical-align: middle;
+        font: bold 9pt Arial, sans-serif;
+        color: white;
+        background: #252137;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
     html:has(#weekly-report), body:has(#weekly-report) { background: white !important; color-scheme: only light !important; display: block !important; margin: 0 !important; height: auto !important; overflow: visible !important; }
     body :has(#weekly-report) { display: contents !important; }
     body *:not(:has(#weekly-report), #weekly-report, #weekly-report *) { display: none !important; }
@@ -27,7 +44,7 @@ const printCss = `
     }
     #weekly-sheet thead .band { margin: 7mm 0 2mm; }
     #weekly-sheet tfoot { display: table-footer-group; }
-    #weekly-sheet tfoot .band { margin: 2mm 0 7mm; }
+    #weekly-sheet tfoot .band { margin: 2mm 0 13mm; }
     #weekly-sheet { display: table !important; width: 100%; border-collapse: collapse; table-layout: fixed;
       font: 10pt/1.25 Arial, "Noto Sans Bengali", sans-serif; color: black; background: transparent; }
     #weekly-sheet thead { display: table-header-group; }
